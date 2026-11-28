@@ -1,149 +1,566 @@
 {
   "schema": "progresso.v1",
-  "iniciativa": "PLAN.md",
+  "iniciativa": "ELEV",
   "plano": "docs/plans/PLAN.md",
-  "atualizado_em": "2026-11-26T20:55:29Z",
+  "atualizado_em": "2026-11-28T00:00:00Z",
   "resumo": {
-    "total": 7,
+    "total": 28,
     "aprovados": 0,
     "em_andamento": 0,
     "reprovados": 0,
     "bloqueados": 0,
-    "pendentes": 7
+    "pendentes": 28
   },
   "tickets": [
     {
-      "id": "TICK-KD-01.1",
-      "epico": "E01",
-      "titulo": "Criar contratos estritos de DeployConfig e DeployReceipt com validacao sentinela ErrInvalidDeployInput",
+      "id": "TICK-ELEV-00",
+      "epico": "E07",
+      "titulo": "T00: molde universal de pre-voo (internal/prevoo) com requisitos, entradas, Stop-Gate 1/2/0, 3 SO e agregador",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestDeployConfig",
+      "comando": "go test -count=1 ./internal/prevoo/ ./internal/dag/ \u0026\u0026 go vet ./internal/prevoo/",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/schemas.go",
-        "internal/kraften/schemas_test.go"
+        "internal/prevoo/prevoo.go",
+        "internal/prevoo/requisitos.go",
+        "internal/prevoo/agregador.go",
+        "internal/prevoo/prevoo_test.go",
+        "internal/dag/requisitos.go"
       ],
       "criterios": [
-        "AC-E01.3"
+        "AC-E07.1",
+        "AC-E07.2",
+        "AC-E07.3",
+        "AC-E07.4",
+        "AC-E07.6",
+        "AC-E03.1",
+        "AC-E03.2",
+        "AC-E03.3",
+        "AC-E03.4",
+        "AC-E03.5",
+        "AC-E03.6",
+        "AC-E03.7",
+        "AC-E03.8",
+        "AC-E03.10"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
     },
     {
-      "id": "TICK-KD-01.2",
-      "epico": "E01",
-      "titulo": "Implementar n01_preflight_zip: extracao anti-zip-slip e validacao dos 3 artefatos universais (Dockerfile, docker-stack.yml em network_conexao, HEALTHCHECK, ADMIN_USER/ADMIN_PASS)",
+      "id": "TICK-ELEV-01",
+      "epico": "E07",
+      "titulo": "Migrar o pre-voo de roteiro e ativos para delegar ao molde",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestPreflightZip",
+      "comando": "go test -count=1 ./internal/video/roteiro/ ./internal/video/ativos/",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/preflight.go",
-        "internal/kraften/preflight_test.go"
+        "internal/video/roteiro/prevoo.go",
+        "internal/video/ativos/prevoo.go"
       ],
       "criterios": [
-        "AC-E01.1",
+        "AC-E07.5"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-02",
+      "epico": "E01",
+      "titulo": "Validador de DAG: no de Stop-Gate com entrada e saida, id e nome obrigatorios (ErrInvalidProcess)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/dag/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/dag/parse.go",
+        "internal/cli/cli.go"
+      ],
+      "criterios": [
         "AC-E01.2",
         "AC-E01.3"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
     },
     {
-      "id": "TICK-KD-01.3",
+      "id": "TICK-ELEV-03",
       "epico": "E01",
-      "titulo": "Implementar n02_sync_metadata: cliente Cloudflare REST v4 idempotente (cfEnsureCNAME) e registro de metadados no Studio Launcher com CNAME criado antes de qualquer consulta DNS",
+      "titulo": "Processo legoloop-video-roteiro-entrevista (Etapa 0)",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestSyncMetadata",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-entrevista/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/cloudflare.go",
-        "internal/kraften/cloudflare_test.go",
-        "internal/kraften/sync.go",
-        "internal/kraften/sync_test.go"
+        "processos/legoloop-video-roteiro-entrevista/pipeline.dag.json",
+        "skills/legoloop-video-roteiro-entrevista/SKILL.md"
       ],
       "criterios": [
-        "AC-E01.4"
+        "AC-E01.1",
+        "AC-E01.7"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
     },
     {
-      "id": "TICK-KD-02.1",
-      "epico": "E02",
-      "titulo": "Implementar n03_deploy_stream: envio do .zip para o Studio Launcher e acompanhamento do deploy-job ate status done",
+      "id": "TICK-ELEV-04",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-roteiro-descoberta (Etapa 1)",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestDeployStream",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/deploy.go",
-        "internal/kraften/deploy_test.go"
+        "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json",
+        "skills/legoloop-video-roteiro-descoberta/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-05",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-roteiro-redacao (Etapa 2)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-redacao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-roteiro-redacao/pipeline.dag.json",
+        "skills/legoloop-video-roteiro-redacao/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-06",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-ativos-elenco (Etapa 3)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-elenco/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-ativos-elenco/pipeline.dag.json",
+        "skills/legoloop-video-ativos-elenco/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-07",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-ativos-cenarios (Etapa 4)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-cenarios/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-ativos-cenarios/pipeline.dag.json",
+        "skills/legoloop-video-ativos-cenarios/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-08",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-ativos-storyboard (Etapa 5)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-storyboard/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-ativos-storyboard/pipeline.dag.json",
+        "skills/legoloop-video-ativos-storyboard/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-09",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-render-voz (Etapa 6) com Stop-Gate novo de aprovacao do audio",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-voz/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-render-voz/pipeline.dag.json",
+        "skills/legoloop-video-render-voz/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.4",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-10",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-render-timeline (Etapa 7)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-timeline/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-render-timeline/pipeline.dag.json",
+        "skills/legoloop-video-render-timeline/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-11",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-render-mix (Etapa 8) com Stop-Gate novo de aprovacao do video renderizado",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-mix/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-render-mix/pipeline.dag.json",
+        "skills/legoloop-video-render-mix/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.5",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-12",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-render-cortes (Etapa 8b) sobre internal/video/motor/cortes.go",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-cortes/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/motor/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-render-cortes/pipeline.dag.json",
+        "skills/legoloop-video-render-cortes/SKILL.md",
+        "internal/video/motor/cortes.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.6",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-13",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-distribuicao-revisao (Etapa 9)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-revisao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-distribuicao-revisao/pipeline.dag.json",
+        "skills/legoloop-video-distribuicao-revisao/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-14",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-distribuicao-vitrine (Etapa 10)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json",
+        "skills/legoloop-video-distribuicao-vitrine/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-15",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-distribuicao-agenda (Etapas 11 e 11b)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-agenda/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-distribuicao-agenda/pipeline.dag.json",
+        "skills/legoloop-video-distribuicao-agenda/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-16",
+      "epico": "E01",
+      "titulo": "Processo legoloop-video-distribuicao-aprendizado (Etapas 12 e 13)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json",
+        "skills/legoloop-video-distribuicao-aprendizado/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-17",
+      "epico": "E02",
+      "titulo": "Composto legoloop-video-roteiro chama os 3 filhos por subprocesso",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro/pipeline.dag.json",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-roteiro/pipeline.dag.json"
       ],
       "criterios": [
         "AC-E02.1"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
     },
     {
-      "id": "TICK-KD-02.2",
+      "id": "TICK-ELEV-18",
       "epico": "E02",
-      "titulo": "Implementar n04_verify_gates: gates binarios CF_OLD=0, CF_NEW=1, TLS=0, HTTP=200 com aborto sem recibo de sucesso em HTTP 500",
+      "titulo": "Composto legoloop-video-ativos chama os 3 filhos por subprocesso",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestVerifyGates",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos/pipeline.dag.json",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/gates.go",
-        "internal/kraften/gates_test.go"
+        "processos/legoloop-video-ativos/pipeline.dag.json"
       ],
       "criterios": [
-        "AC-E02.1",
-        "AC-E02.2"
+        "AC-E02.1"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
     },
     {
-      "id": "TICK-KD-02.3",
+      "id": "TICK-ELEV-19",
       "epico": "E02",
-      "titulo": "Implementar n05_receipt: gravacao do DEPLOY_RECEIPT.json integro na raiz do projeto",
+      "titulo": "Composto legoloop-video-render chama os 4 filhos por subprocesso",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestReceipt",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render/pipeline.dag.json",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/receipt.go",
-        "internal/kraften/receipt_test.go"
+        "processos/legoloop-video-render/pipeline.dag.json"
       ],
       "criterios": [
-        "AC-NF.1"
+        "AC-E02.1"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
     },
     {
-      "id": "TICK-KD-02.4",
+      "id": "TICK-ELEV-20",
       "epico": "E02",
-      "titulo": "Implementar costura ExecutePipeline dos 5 nos e comando CLI legoloop kraften-deploy em cmd/legoloop",
+      "titulo": "Composto legoloop-video-distribuicao chama os 4 filhos por subprocesso",
       "estado": "PENDING",
       "responsavel": "",
-      "comando": "go test -count=1 ./internal/kraften/ -run TestExecutePipeline",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao/pipeline.dag.json",
       "exit_code": -1,
       "prova": "",
       "alvos": [
-        "internal/kraften/pipeline.go",
-        "internal/kraften/pipeline_test.go",
-        "internal/cli/kraften_deploy.go"
+        "processos/legoloop-video-distribuicao/pipeline.dag.json"
       ],
       "criterios": [
-        "AC-E02.1",
-        "AC-NF.1"
+        "AC-E02.1"
       ],
-      "atualizado_em": "2026-11-26T20:55:29Z"
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-21",
+      "epico": "E02",
+      "titulo": "Macroprocesso legoloop-video-animado compoe os 4 compostos; comandos atuais intactos",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-animado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/cli/...",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-video-animado/pipeline.dag.json",
+        "internal/cli/video_alias.go"
+      ],
+      "criterios": [
+        "AC-E02.2",
+        "AC-E02.3",
+        "AC-E02.4"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-22",
+      "epico": "E03",
+      "titulo": "Pre-voo agregador do macro e de cada composto, sem requisito repetido, em ate 300 ms",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/prevoo/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/prevoo/agregador.go",
+        "internal/cli/video_alias.go"
+      ],
+      "criterios": [
+        "AC-E03.9"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-23",
+      "epico": "E03",
+      "titulo": "Pre-voo nas vias do Studio (cartao com 3 botoes) e de agentes (pergunta no chat)",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studio/ ./internal/prevoo/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studio/prevoo.go",
+        "internal/prevoo/perguntador.go"
+      ],
+      "criterios": [
+        "AC-E03.11"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-24",
+      "epico": "E04",
+      "titulo": "Sonda HTTP de fontes vira Gate de entrada do Processo descoberta",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/video/roteiro/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/video/roteiro/prevoo.go",
+        "internal/video/roteiro/sonda.go",
+        "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json"
+      ],
+      "criterios": [
+        "AC-E04.1",
+        "AC-E04.2",
+        "AC-E04.3"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-25",
+      "epico": "E05",
+      "titulo": "Flow na porta 9222, na aba do usuario, sem 9333 e sem new_page",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/browser/ ./internal/video/ativos/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/browser/browser.go",
+        "internal/cli/diorama_ativos.go",
+        "internal/video/ativos/drivers.go",
+        "internal/video/ativos/prevoo.go",
+        "internal/video/ativos/scripts/flow_driver.py"
+      ],
+      "criterios": [
+        "AC-E05.1",
+        "AC-E05.2",
+        "AC-E05.3",
+        "AC-E05.4",
+        "AC-E05.5"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-26",
+      "epico": "E06",
+      "titulo": "Corrigir o BL-03 do backlog: cortes 9:16 ja existem",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "grep -n \"internal/video/motor/cortes.go\" docs/backlog/BACKLOG_VIDEO_ANIMADO.md",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "docs/backlog/BACKLOG_VIDEO_ANIMADO.md"
+      ],
+      "criterios": [
+        "AC-E06.1"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    },
+    {
+      "id": "TICK-ELEV-27",
+      "epico": "E08",
+      "titulo": "Fechamento: suite completa, vet em 3 SO, gofmt, sem TODO, go.mod e motor-local intactos",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./... \u0026\u0026 go vet ./... \u0026\u0026 git diff --exit-code go.mod go.sum motor-local",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "bin/legoloop.exe"
+      ],
+      "criterios": [
+        "AC-NF.1",
+        "AC-NF.2",
+        "AC-NF.3",
+        "AC-NF.4",
+        "AC-NF.5",
+        "AC-NF.6"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
     }
   ]
 }

@@ -4,24 +4,24 @@
   "template_version": "2.2.0",
   "name": "ROUTE",
   "version": "1.0.0",
-  "date": "2026-11-26",
+  "date": "2026-11-28",
   "session_id": null,
-  "intent_ref": "docs/intents/INTENT.md",
+  "intent_ref": "docs/intents/2026-11-28_INTENT_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md",
   "spec_ref": "docs/specs/SPEC.md",
   "plan_ref": "docs/plans/PLAN.md",
   "initiative_ref": null,
   "upstream_signatures": {
     "intent": {
-      "path": "docs/intents/INTENT.md",
-      "sha256": "47bda2822b7cbc4f9158ed028c1b7f60e87a62892e80785affefd1230af1b59e"
+      "path": "docs/intents/2026-11-28_INTENT_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md",
+      "sha256": "29daca4ae07f35eaead3bcbda45b403ce99a729bde863e1476b19e088f9291e9"
     },
     "spec": {
       "path": "docs/specs/SPEC.md",
-      "sha256": "009a4057733ac4310166c9a29d63b77779c47333d60c0fa663b9fcbbc100e9c5"
+      "sha256": "c1dfb6946b5835a9230cfd70475459bed9d73bfad7cad4f25511f3ccbc49ed78"
     },
     "plan": {
       "path": "docs/plans/PLAN.md",
-      "sha256": "4e720078720a99e120e26ccc0591f0d0e9c491fb09f476540a0445a836417fd6"
+      "sha256": "9fc005c2303d84d0db0ae7cf7dafc37ce2ca18c5005d69dfd6eb6f7cb205f6a7"
     }
   },
   "execution_strategy": {
@@ -50,10 +50,10 @@
   },
   "nodes": [
     {
-      "id": "TICK-01.1",
-      "initiative_id": null,
-      "epic_id": "E01",
-      "label": "Criar contratos estritos de DeployConfig e DeployReceipt com validacao sentinela ErrInvalidDeployInput",
+      "id": "TICK-ELEV-00",
+      "initiative_id": "ELEV",
+      "epic_id": "E07",
+      "label": "T00: molde universal de pre-voo (internal/prevoo) com requisitos, entradas, Stop-Gate 1/2/0, 3 SO e agregador",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -95,39 +95,49 @@
       },
       "inputs": {
         "source_files": [
-          "internal/kraften/schemas.go"
+          "internal/prevoo/prevoo.go",
+          "internal/prevoo/requisitos.go",
+          "internal/prevoo/agregador.go",
+          "internal/dag/requisitos.go"
         ],
-        "spec_anchor": "docs/specs/SPEC.md#AC-E01.3",
+        "spec_anchor": "docs/specs/SPEC.md#AC-E07.1",
         "context_artifacts": []
       },
-      "spec_ref": "AC-E01.3",
-      "test_target": "internal/kraften/schemas_test.go",
+      "spec_ref": "AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.6, AC-E03.1, AC-E03.2, AC-E03.3, AC-E03.4, AC-E03.5, AC-E03.6, AC-E03.7, AC-E03.8, AC-E03.10",
+      "test_target": "internal/prevoo/prevoo_test.go",
       "defects": [],
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "internal/kraften/schemas.go",
-          "internal/kraften/schemas_test.go"
+          "internal/prevoo/prevoo.go",
+          "internal/prevoo/requisitos.go",
+          "internal/prevoo/agregador.go",
+          "internal/prevoo/prevoo_test.go",
+          "internal/dag/requisitos.go"
         ],
         "verify": [
           [
             "go",
             "test",
             "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestDeployConfig"
+            "./internal/prevoo/",
+            "./internal/dag/"
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/prevoo/"
           ]
         ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/schemas.go') \u0026\u0026 file_exists('internal/kraften/schemas_test.go')"
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/prevoo/prevoo.go') \u0026\u0026 file_exists('internal/prevoo/requisitos.go') \u0026\u0026 file_exists('internal/prevoo/agregador.go') \u0026\u0026 file_exists('internal/prevoo/prevoo_test.go') \u0026\u0026 file_exists('internal/dag/requisitos.go')"
       },
       "telemetry": null
     },
     {
-      "id": "TICK-01.2",
-      "initiative_id": null,
-      "epic_id": "E01",
-      "label": "Implementar n01_preflight_zip: extracao anti-zip-slip e validacao dos 3 artefatos universais (Dockerfile, docker-stack.yml em network_conexao, HEALTHCHECK, ADMIN_USER/ADMIN_PASS)",
+      "id": "TICK-ELEV-01",
+      "initiative_id": "ELEV",
+      "epic_id": "E07",
+      "label": "Migrar o pre-voo de roteiro e ativos para delegar ao molde",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -152,7 +162,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-01.1"
+        "TICK-ELEV-00"
       ],
       "routing": {
         "mode": "suggested",
@@ -171,39 +181,246 @@
       },
       "inputs": {
         "source_files": [
-          "internal/kraften/preflight.go"
+          "internal/video/roteiro/prevoo.go",
+          "internal/video/ativos/prevoo.go"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E07.5",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E07.5",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/video/roteiro/prevoo.go",
+          "internal/video/ativos/prevoo.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/video/roteiro/",
+            "./internal/video/ativos/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/video/roteiro/prevoo.go') \u0026\u0026 file_exists('internal/video/ativos/prevoo.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E07",
+      "initiative_id": null,
+      "epic_id": "E07",
+      "label": "Stop-Gate Humano: SG-E07",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-01"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 07 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-02",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Validador de DAG: no de Stop-Gate com entrada e saida, id e nome obrigatorios (ErrInvalidProcess)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/dag/parse.go",
+          "internal/cli/cli.go"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.2, AC-E01.3",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/dag/parse.go",
+          "internal/cli/cli.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/dag/",
+            "./internal/cli/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/dag/parse.go') \u0026\u0026 file_exists('internal/cli/cli.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-03",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-roteiro-entrevista (Etapa 0)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-roteiro-entrevista/pipeline.dag.json",
+          "skills/legoloop-video-roteiro-entrevista/SKILL.md"
         ],
         "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
         "context_artifacts": []
       },
-      "spec_ref": "AC-E01.1, AC-E01.2, AC-E01.3",
-      "test_target": "internal/kraften/preflight_test.go",
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
       "defects": [],
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "internal/kraften/preflight.go",
-          "internal/kraften/preflight_test.go"
+          "processos/legoloop-video-roteiro-entrevista/pipeline.dag.json",
+          "skills/legoloop-video-roteiro-entrevista/SKILL.md"
         ],
-        "verify": [
-          [
-            "go",
-            "test",
-            "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestPreflightZip"
-          ]
-        ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/preflight.go') \u0026\u0026 file_exists('internal/kraften/preflight_test.go')"
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-entrevista/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/')"
       },
       "telemetry": null
     },
     {
-      "id": "TICK-01.3",
-      "initiative_id": null,
+      "id": "TICK-ELEV-04",
+      "initiative_id": "ELEV",
       "epic_id": "E01",
-      "label": "Implementar n02_sync_metadata: cliente Cloudflare REST v4 idempotente (cfEnsureCNAME) e registro de metadados no Studio Launcher com CNAME criado antes de qualquer consulta DNS",
+      "label": "Processo legoloop-video-roteiro-descoberta (Etapa 1)",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -228,7 +445,9 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-01.2"
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
       ],
       "routing": {
         "mode": "suggested",
@@ -247,34 +466,865 @@
       },
       "inputs": {
         "source_files": [
-          "internal/kraften/cloudflare.go",
-          "internal/kraften/sync.go"
+          "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json",
+          "skills/legoloop-video-roteiro-descoberta/SKILL.md"
         ],
-        "spec_anchor": "docs/specs/SPEC.md#AC-E01.4",
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
         "context_artifacts": []
       },
-      "spec_ref": "AC-E01.4",
-      "test_target": "internal/kraften/cloudflare_test.go",
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
       "defects": [],
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "internal/kraften/cloudflare.go",
-          "internal/kraften/cloudflare_test.go",
-          "internal/kraften/sync.go",
-          "internal/kraften/sync_test.go"
+          "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json",
+          "skills/legoloop-video-roteiro-descoberta/SKILL.md"
         ],
-        "verify": [
-          [
-            "go",
-            "test",
-            "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestSyncMetadata"
-          ]
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-05",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-roteiro-redacao (Etapa 2)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-roteiro-redacao/pipeline.dag.json",
+          "skills/legoloop-video-roteiro-redacao/SKILL.md"
         ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/cloudflare.go') \u0026\u0026 file_exists('internal/kraften/cloudflare_test.go') \u0026\u0026 file_exists('internal/kraften/sync.go') \u0026\u0026 file_exists('internal/kraften/sync_test.go')"
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-roteiro-redacao/pipeline.dag.json",
+          "skills/legoloop-video-roteiro-redacao/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-redacao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-06",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-ativos-elenco (Etapa 3)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-ativos-elenco/pipeline.dag.json",
+          "skills/legoloop-video-ativos-elenco/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-ativos-elenco/pipeline.dag.json",
+          "skills/legoloop-video-ativos-elenco/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-elenco/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-07",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-ativos-cenarios (Etapa 4)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-ativos-cenarios/pipeline.dag.json",
+          "skills/legoloop-video-ativos-cenarios/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-ativos-cenarios/pipeline.dag.json",
+          "skills/legoloop-video-ativos-cenarios/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-cenarios/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-08",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-ativos-storyboard (Etapa 5)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-ativos-storyboard/pipeline.dag.json",
+          "skills/legoloop-video-ativos-storyboard/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-ativos-storyboard/pipeline.dag.json",
+          "skills/legoloop-video-ativos-storyboard/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-storyboard/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-09",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-render-voz (Etapa 6) com Stop-Gate novo de aprovacao do audio",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-render-voz/pipeline.dag.json",
+          "skills/legoloop-video-render-voz/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.4, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-render-voz/pipeline.dag.json",
+          "skills/legoloop-video-render-voz/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-voz/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-10",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-render-timeline (Etapa 7)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-render-timeline/pipeline.dag.json",
+          "skills/legoloop-video-render-timeline/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-render-timeline/pipeline.dag.json",
+          "skills/legoloop-video-render-timeline/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-timeline/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-11",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-render-mix (Etapa 8) com Stop-Gate novo de aprovacao do video renderizado",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-render-mix/pipeline.dag.json",
+          "skills/legoloop-video-render-mix/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.5, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-render-mix/pipeline.dag.json",
+          "skills/legoloop-video-render-mix/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-mix/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-12",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-render-cortes (Etapa 8b) sobre internal/video/motor/cortes.go",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-render-cortes/pipeline.dag.json",
+          "skills/legoloop-video-render-cortes/SKILL.md",
+          "internal/video/motor/cortes.go"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.6, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-render-cortes/pipeline.dag.json",
+          "skills/legoloop-video-render-cortes/SKILL.md",
+          "internal/video/motor/cortes.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-cortes/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/motor/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-13",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-distribuicao-revisao (Etapa 9)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-distribuicao-revisao/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-revisao/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-distribuicao-revisao/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-revisao/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-revisao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-14",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-distribuicao-vitrine (Etapa 10)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-vitrine/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-vitrine/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-15",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-distribuicao-agenda (Etapas 11 e 11b)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-distribuicao-agenda/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-agenda/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-distribuicao-agenda/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-agenda/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-agenda/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-16",
+      "initiative_id": "ELEV",
+      "epic_id": "E01",
+      "label": "Processo legoloop-video-distribuicao-aprendizado (Etapas 12 e 13)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-00",
+        "TICK-ELEV-02",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-aprendizado/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json",
+          "skills/legoloop-video-distribuicao-aprendizado/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
       },
       "telemetry": null
     },
@@ -307,9 +1357,21 @@
         "max_output_tokens": 0
       },
       "depends_on": [
-        "TICK-01.1",
-        "TICK-01.2",
-        "TICK-01.3"
+        "TICK-ELEV-02",
+        "TICK-ELEV-03",
+        "TICK-ELEV-04",
+        "TICK-ELEV-05",
+        "TICK-ELEV-06",
+        "TICK-ELEV-07",
+        "TICK-ELEV-08",
+        "TICK-ELEV-09",
+        "TICK-ELEV-10",
+        "TICK-ELEV-11",
+        "TICK-ELEV-12",
+        "TICK-ELEV-13",
+        "TICK-ELEV-14",
+        "TICK-ELEV-15",
+        "TICK-ELEV-16"
       ],
       "routing": {
         "mode": "manual",
@@ -340,10 +1402,10 @@
       "telemetry": null
     },
     {
-      "id": "TICK-02.1",
-      "initiative_id": null,
+      "id": "TICK-ELEV-17",
+      "initiative_id": "ELEV",
       "epic_id": "E02",
-      "label": "Implementar n03_deploy_stream: envio do .zip para o Studio Launcher e acompanhamento do deploy-job ate status done",
+      "label": "Composto legoloop-video-roteiro chama os 3 filhos por subprocesso",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -368,7 +1430,9 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-01.3",
+        "TICK-ELEV-03",
+        "TICK-ELEV-04",
+        "TICK-ELEV-05",
         "SG-E01"
       ],
       "routing": {
@@ -388,39 +1452,29 @@
       },
       "inputs": {
         "source_files": [
-          "internal/kraften/deploy.go"
+          "processos/legoloop-video-roteiro/pipeline.dag.json"
         ],
         "spec_anchor": "docs/specs/SPEC.md#AC-E02.1",
         "context_artifacts": []
       },
       "spec_ref": "AC-E02.1",
-      "test_target": "internal/kraften/deploy_test.go",
+      "test_target": null,
       "defects": [],
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "internal/kraften/deploy.go",
-          "internal/kraften/deploy_test.go"
+          "processos/legoloop-video-roteiro/pipeline.dag.json"
         ],
-        "verify": [
-          [
-            "go",
-            "test",
-            "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestDeployStream"
-          ]
-        ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/deploy.go') \u0026\u0026 file_exists('internal/kraften/deploy_test.go')"
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro/pipeline.dag.json')"
       },
       "telemetry": null
     },
     {
-      "id": "TICK-02.2",
-      "initiative_id": null,
+      "id": "TICK-ELEV-18",
+      "initiative_id": "ELEV",
       "epic_id": "E02",
-      "label": "Implementar n04_verify_gates: gates binarios CF_OLD=0, CF_NEW=1, TLS=0, HTTP=200 com aborto sem recibo de sucesso em HTTP 500",
+      "label": "Composto legoloop-video-ativos chama os 3 filhos por subprocesso",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -445,7 +1499,9 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-02.1",
+        "TICK-ELEV-06",
+        "TICK-ELEV-07",
+        "TICK-ELEV-08",
         "SG-E01"
       ],
       "routing": {
@@ -465,39 +1521,29 @@
       },
       "inputs": {
         "source_files": [
-          "internal/kraften/gates.go"
+          "processos/legoloop-video-ativos/pipeline.dag.json"
         ],
         "spec_anchor": "docs/specs/SPEC.md#AC-E02.1",
         "context_artifacts": []
       },
-      "spec_ref": "AC-E02.1, AC-E02.2",
-      "test_target": "internal/kraften/gates_test.go",
+      "spec_ref": "AC-E02.1",
+      "test_target": null,
       "defects": [],
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "internal/kraften/gates.go",
-          "internal/kraften/gates_test.go"
+          "processos/legoloop-video-ativos/pipeline.dag.json"
         ],
-        "verify": [
-          [
-            "go",
-            "test",
-            "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestVerifyGates"
-          ]
-        ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/gates.go') \u0026\u0026 file_exists('internal/kraften/gates_test.go')"
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos/pipeline.dag.json')"
       },
       "telemetry": null
     },
     {
-      "id": "TICK-02.3",
-      "initiative_id": null,
+      "id": "TICK-ELEV-19",
+      "initiative_id": "ELEV",
       "epic_id": "E02",
-      "label": "Implementar n05_receipt: gravacao do DEPLOY_RECEIPT.json integro na raiz do projeto",
+      "label": "Composto legoloop-video-render chama os 4 filhos por subprocesso",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -522,7 +1568,10 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-02.2",
+        "TICK-ELEV-09",
+        "TICK-ELEV-10",
+        "TICK-ELEV-11",
+        "TICK-ELEV-12",
         "SG-E01"
       ],
       "routing": {
@@ -542,110 +1591,937 @@
       },
       "inputs": {
         "source_files": [
-          "internal/kraften/receipt.go"
+          "processos/legoloop-video-render/pipeline.dag.json"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E02.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.1",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-render/pipeline.dag.json"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render/pipeline.dag.json')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-20",
+      "initiative_id": "ELEV",
+      "epic_id": "E02",
+      "label": "Composto legoloop-video-distribuicao chama os 4 filhos por subprocesso",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-13",
+        "TICK-ELEV-14",
+        "TICK-ELEV-15",
+        "TICK-ELEV-16",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-distribuicao/pipeline.dag.json"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E02.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.1",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-distribuicao/pipeline.dag.json"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao/pipeline.dag.json')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-21",
+      "initiative_id": "ELEV",
+      "epic_id": "E02",
+      "label": "Macroprocesso legoloop-video-animado compoe os 4 compostos; comandos atuais intactos",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-17",
+        "TICK-ELEV-18",
+        "TICK-ELEV-19",
+        "TICK-ELEV-20",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "processos/legoloop-video-animado/pipeline.dag.json",
+          "internal/cli/video_alias.go"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E02.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.2, AC-E02.3, AC-E02.4",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-video-animado/pipeline.dag.json",
+          "internal/cli/video_alias.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-animado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/cli/...')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E02",
+      "initiative_id": null,
+      "epic_id": "E02",
+      "label": "Stop-Gate Humano: SG-E02",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-ELEV-17",
+        "TICK-ELEV-18",
+        "TICK-ELEV-19",
+        "TICK-ELEV-20",
+        "TICK-ELEV-21"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-22",
+      "initiative_id": "ELEV",
+      "epic_id": "E03",
+      "label": "Pre-voo agregador do macro e de cada composto, sem requisito repetido, em ate 300 ms",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-21",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/prevoo/agregador.go",
+          "internal/cli/video_alias.go"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E03.9",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E03.9",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/prevoo/agregador.go",
+          "internal/cli/video_alias.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/prevoo/",
+            "./internal/cli/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/prevoo/agregador.go') \u0026\u0026 file_exists('internal/cli/video_alias.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-23",
+      "initiative_id": "ELEV",
+      "epic_id": "E03",
+      "label": "Pre-voo nas vias do Studio (cartao com 3 botoes) e de agentes (pergunta no chat)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-22",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/studio/prevoo.go",
+          "internal/prevoo/perguntador.go"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E03.11",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E03.11",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/studio/prevoo.go",
+          "internal/prevoo/perguntador.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/studio/",
+            "./internal/prevoo/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studio/prevoo.go') \u0026\u0026 file_exists('internal/prevoo/perguntador.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E03",
+      "initiative_id": null,
+      "epic_id": "E03",
+      "label": "Stop-Gate Humano: SG-E03",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-ELEV-22",
+        "TICK-ELEV-23"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-24",
+      "initiative_id": "ELEV",
+      "epic_id": "E04",
+      "label": "Sonda HTTP de fontes vira Gate de entrada do Processo descoberta",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-01",
+        "TICK-ELEV-04",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/video/roteiro/prevoo.go",
+          "internal/video/roteiro/sonda.go",
+          "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E04.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.1, AC-E04.2, AC-E04.3",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/video/roteiro/prevoo.go",
+          "internal/video/roteiro/sonda.go",
+          "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go test -count=1 ./internal/video/roteiro/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E04",
+      "initiative_id": null,
+      "epic_id": "E04",
+      "label": "Stop-Gate Humano: SG-E04",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-ELEV-24"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-25",
+      "initiative_id": "ELEV",
+      "epic_id": "E05",
+      "label": "Flow na porta 9222, na aba do usuario, sem 9333 e sem new_page",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-01",
+        "SG-E04"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/browser/browser.go",
+          "internal/cli/diorama_ativos.go",
+          "internal/video/ativos/drivers.go",
+          "internal/video/ativos/prevoo.go",
+          "internal/video/ativos/scripts/flow_driver.py"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E05.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E05.1, AC-E05.2, AC-E05.3, AC-E05.4, AC-E05.5",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/browser/browser.go",
+          "internal/cli/diorama_ativos.go",
+          "internal/video/ativos/drivers.go",
+          "internal/video/ativos/prevoo.go",
+          "internal/video/ativos/scripts/flow_driver.py"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/browser/",
+            "./internal/video/ativos/",
+            "./internal/cli/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/browser.go') \u0026\u0026 file_exists('internal/cli/diorama_ativos.go') \u0026\u0026 file_exists('internal/video/ativos/drivers.go') \u0026\u0026 file_exists('internal/video/ativos/prevoo.go') \u0026\u0026 file_exists('internal/video/ativos/scripts/flow_driver.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E05",
+      "initiative_id": null,
+      "epic_id": "E05",
+      "label": "Stop-Gate Humano: SG-E05",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-ELEV-25"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 05 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-26",
+      "initiative_id": "ELEV",
+      "epic_id": "E06",
+      "label": "Corrigir o BL-03 do backlog: cortes 9:16 ja existem",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "nature=nano",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 8000,
+        "max_output_tokens": 300
+      },
+      "depends_on": [
+        "SG-E05"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-fast",
+        "effort": "low",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "docs/backlog/BACKLOG_VIDEO_ANIMADO.md"
+        ],
+        "spec_anchor": "docs/specs/SPEC.md#AC-E06.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E06.1",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "docs/backlog/BACKLOG_VIDEO_ANIMADO.md"
+        ],
+        "verify": [
+          [
+            "grep",
+            "-n",
+            "internal/video/motor/cortes.go",
+            "docs/backlog/BACKLOG_VIDEO_ANIMADO.md"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/backlog/BACKLOG_VIDEO_ANIMADO.md')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E06",
+      "initiative_id": null,
+      "epic_id": "E06",
+      "label": "Stop-Gate Humano: SG-E06",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-ELEV-26"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 06 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-ELEV-27",
+      "initiative_id": "ELEV",
+      "epic_id": "E08",
+      "label": "Fechamento: suite completa, vet em 3 SO, gofmt, sem TODO, go.mod e motor-local intactos",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-ELEV-22",
+        "TICK-ELEV-23",
+        "TICK-ELEV-24",
+        "TICK-ELEV-25",
+        "TICK-ELEV-26",
+        "SG-E06"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "bin/legoloop.exe"
         ],
         "spec_anchor": "docs/specs/SPEC.md#AC-NF.1",
         "context_artifacts": []
       },
-      "spec_ref": "AC-NF.1",
-      "test_target": "internal/kraften/receipt_test.go",
+      "spec_ref": "AC-NF.1, AC-NF.2, AC-NF.3, AC-NF.4, AC-NF.5, AC-NF.6",
+      "test_target": null,
       "defects": [],
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "internal/kraften/receipt.go",
-          "internal/kraften/receipt_test.go"
+          "bin/legoloop.exe"
         ],
         "verify": [
           [
             "go",
             "test",
             "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestReceipt"
-          ]
-        ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/receipt.go') \u0026\u0026 file_exists('internal/kraften/receipt_test.go')"
-      },
-      "telemetry": null
-    },
-    {
-      "id": "TICK-02.4",
-      "initiative_id": null,
-      "epic_id": "E02",
-      "label": "Implementar costura ExecutePipeline dos 5 nos e comando CLI legoloop kraften-deploy em cmd/legoloop",
-      "nature": "micro",
-      "extreme": false,
-      "class_rule": "nature=micro",
-      "type": "unit_no",
-      "ref": null,
-      "status": "PENDING",
-      "execution_mode": "tdd_red_green",
-      "isolation": {
-        "workspace": "local",
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "write_boundary": "strict"
-      },
-      "timeout_sec": 180,
-      "retry_policy": {
-        "max_retries": 1,
-        "backoff_ms": 1000,
-        "fallback_model_on_retry": true
-      },
-      "token_budget": {
-        "max_input_tokens": 16000,
-        "max_output_tokens": 600
-      },
-      "depends_on": [
-        "TICK-02.3",
-        "SG-E01"
-      ],
-      "routing": {
-        "mode": "suggested",
-        "harness": "9router",
-        "model": "code-pro",
-        "effort": "high",
-        "fallback": {
-          "harness": "antigravity",
-          "model": "flash"
-        }
-      },
-      "tooling": {
-        "runtime": "legoloop",
-        "mcps_required": false,
-        "mcps_allowed": []
-      },
-      "inputs": {
-        "source_files": [
-          "internal/kraften/pipeline.go",
-          "internal/cli/kraften_deploy.go"
-        ],
-        "spec_anchor": "docs/specs/SPEC.md#AC-E02.1",
-        "context_artifacts": []
-      },
-      "spec_ref": "AC-E02.1, AC-NF.1",
-      "test_target": "internal/kraften/pipeline_test.go",
-      "defects": [],
-      "rollback_strategy": "stash_changes",
-      "output": {
-        "artifacts": [
-          "internal/kraften/pipeline.go",
-          "internal/kraften/pipeline_test.go",
-          "internal/cli/kraften_deploy.go"
-        ],
-        "verify": [
+            "./..."
+          ],
           [
             "go",
-            "test",
-            "-count=1",
-            "./internal/kraften/",
-            "-run",
-            "TestExecutePipeline"
+            "vet",
+            "./..."
+          ],
+          [
+            "git",
+            "diff",
+            "--exit-code",
+            "go.mod",
+            "go.sum",
+            "motor-local"
           ]
         ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/kraften/pipeline.go') \u0026\u0026 file_exists('internal/kraften/pipeline_test.go') \u0026\u0026 file_exists('internal/cli/kraften_deploy.go')"
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
       },
       "telemetry": null
     },
@@ -678,7 +2554,7 @@
         "max_output_tokens": 0
       },
       "depends_on": [
-        "TICK-02.4"
+        "TICK-ELEV-27"
       ],
       "routing": {
         "mode": "manual",

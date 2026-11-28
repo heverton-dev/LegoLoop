@@ -1,18 +1,14 @@
-# INTERVIEW — legoloop-kraften-deploy
+# INTERVIEW: Elevar Etapas a Processos no legoloop-video-animado
 
-> **Sessão:** `intv_1795723484496401600` (cofre de sessões do motor `legoloop fabricar entrevista`)
-> **Data:** 2026-11-26
-> **Motor:** 9router/code-fast — entrevista estacionou em 10% de confiança; Espelho Canônico emitido e reconciliado manualmente.
+Data: 2026-11-28. Superfície escolhida pelo usuário: chat textual.
 
-## Resumo dos Turnos
+Sessão final: intv_1795871015465663000 (cofre de sessões). A sessão anterior, intv_1795870104395003900, foi descartada porque o motor a finalizou com Espelho incorreto ("uso exclusivo de Go", pergunta sobre YAML).
 
-**Turno 1 — Pergunta:** Os 5 nós especificados em `PROCESSO_DEPLOY_DETERMINISTICO_LEGOLOOP.md` utilizam exclusivamente comandos Go nativos e chamadas Docker/Cloudflare, sem dependência de agentes LLM internos?
-**Resposta do usuário:** Confirmado — 100% determinístico zero-LLM; o `.md` é a especificação de referência, implementada sem alterações estruturais.
+Turnos relevantes:
+1. Validação dos Stop-Gates: híbrida (scripts mais humano), nas 3 vias (CLI, agentes, Studio).
+2. Lista de 14 Processos aprovada com ressalvas; Etapa 8b entra como Processo (existe em `internal/video/motor/cortes.go`).
+3. Pré-voo: nasce com todo Processo; varredura do SO em milissegundos; silencioso se ok; Stop-Gate de instalação se faltar algo.
+4. Motor de render: não muda (não usar otto nem goja).
+5. Molde universal de pré-voo: iniciativa própria, anterior a esta (palpite aceito).
 
-**Turno 2 — Pergunta (motor):** A estrutura de diretórios deve seguir `pkg/fabrica/` ou `cmd/legoloop/`?
-**Reconciliação humana (pós-finalização do motor):**
-1. `pkg/fabrica/` não existe — padrão real do repo: motor em `internal/kraften/`, comando em `cmd/legoloop` (como `internal/diorama/roteiro` + `legoloop diorama-roteiro`).
-2. Fora de escopo corrigido: a esteira atende QUALQUER stack com `Dockerfile` e `docker-stack.yml` (Go, Node, Python, Rust, PHP, estático); Go nativo é a implementação da esteira, não restrição das apps.
-
-## Espelho Canônico
-Consolidado em `docs/intents/ESPELHO_CANONICO.md` (registro ISO: `2026-11-26_ESPELHO_CANONICO_KRAFTEN_DEPLOY.md`).
+Espelho Canônico: `docs/intents/ESPELHO_CANONICO.md`.

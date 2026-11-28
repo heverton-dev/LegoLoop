@@ -1,12 +1,11 @@
-# SPEC APROVADA — legoloop-kraften-deploy
+# Stop-Gate 02: SPEC aprovada
 
-> **Data:** 2026-11-26
-> **Stop-Gate 02:** APROVADO pelo usuário no chat (sessão `ses_ffe5de6a05040ffelVrsrUnDoh`).
-> **SPEC:** `docs/specs/2026-11-26_SPEC_KRAFTEN_DEPLOY.md` (alias `docs/specs/SPEC.md`, `status: APPROVED`).
-> **Upstream:** `INTENT-intv_1795723484496401600` aprovada no Stop-Gate 01.
-
-## Decisão
-O usuário aprova formalmente a SPEC da esteira `legoloop-kraften-deploy`: motor `internal/kraften/` + comando `cmd/legoloop`, costura `ExecutePipeline`, contratos `DeployConfig`/`DeployReceipt`, 7 critérios binários de aceite (AC-E01.1–AC-E01.4, AC-E02.1–AC-E02.2, AC-NF.1) e fronteiras de governança (TDD, zero stubs, `Dockerfile` da app intocável).
-
-## Handoff
-Autoriza o planejamento (`legoloop-planejamento`): PLAN, ROUTE e DAG (Stop-Gate 03).
+Data: 2026-11-28.
+SPEC: docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (alias docs/specs/SPEC.md; versão 1.2.0, 43 critérios binários, 7 épicos).
+INTENT: docs/intents/2026-11-28_INTENT_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (alias docs/intents/INTENT.md, APPROVED).
+Aprovação da INTENT: docs/intents/2026-11-28_INTENT_APROVADA_ELEVAR_ETAPAS_A_PROCESSOS.md.
+Sessão da entrevista: intv_1795871015465663000.
+Decisão: APROVADA pelo usuário no chat (resposta "aprovar").
+Emenda de 2026-11-28 (decisão do usuário no chat): o molde universal de pré-voo não existia e entra na SPEC (Épico 07, ticket T00) e na INTENT (Objetivo 7).
+Próxima fase: PLAN e ROUTE com `legoloop-planejamento`, em contexto novo (um ticket por contexto).
+Registro datado: docs/specs/2026-11-28_SPEC_APROVADA_ELEVAR_ETAPAS_A_PROCESSOS.md.

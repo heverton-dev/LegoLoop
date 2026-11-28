@@ -1,35 +1,17 @@
-# Espelho Canônico — legoloop-kraften-deploy
+# Espelho Canônico: Elevar Etapas a Processos no legoloop-video-animado
 
-> **Sessão:** `intv_1795723484496401600` (INTERVIEW gravada no cofre de sessões)
-> **Data:** 2026-11-26
-> **Reconciliação humana:** divergências do motor corrigidas e confirmadas pelo usuário.
+Sessão: intv_1795871015465663000. Data: 2026-11-28. Reconhecido pelo usuário no chat.
 
-## Os 6 Campos Consolidados
+1. resultado_esperado: 14 Processos isolados e idempotentes, agrupados em 4 Processos compostos em `pipeline.dag.json`. Cada Processo tem pré-voo e Stop-Gate próprios. O macro `legoloop-video-animado` compõe os 4. O motor de render fica como está.
+2. quem_se_beneficia: o operador do canal e os desenvolvedores do pipeline, com teste isolado por Processo.
+3. por_que_agora: o Processo de roteiro concentra Etapas demais e perde assertividade. Isolar melhora o teste.
+4. criterio_de_sucesso: os 14 Processos passam no `legoloop validate`, têm pré-voo próprio e funcionam isolados nas 3 vias (CLI, agentes por linguagem natural ou slash commands, Studio). O macro compõe os 4 sem regressão dos testes atuais.
+5. restricoes_inegociaveis: zero stubs; Lei #15 (um termo por significado); pré-voo em milissegundos, silencioso se tudo estiver certo; idempotência; Stop-Gate humano antes de qualquer instalação (o usuário instala ou autoriza o pré-voo a instalar); validação híbrida (scripts mais humano); DAG em JSON.
+6. fora_de_escopo: o motor de render (`motor-local/`); estilo palito (BL-02); bebê (BL-01); o ajuste do molde universal de pré-voo do LegoLoop (iniciativa própria, anterior a esta, e dependência desta).
 
-### 1. resultado_esperado
-Esteira LegoLoop `legoloop-kraften-deploy` funcional com 5 nós determinísticos (`n01_preflight_zip`, `n02_sync_metadata`, `n03_deploy_stream`, `n04_verify_gates`, `n05_receipt`), zero LLM, publicando aplicações de qualquer stack (Go, Node, Python, Rust, PHP, estático) com subdomínio e TLS automáticos na VPS.
-
-### 2. quem_se_beneficia
-Desenvolvedores e operadores do ecossistema LegoLoop/Studio Launcher.
-
-### 3. por_que_agora
-Migrar o deploy manual/legado do Studio Launcher para um processo padronizado, auditável e 100% determinístico no LegoLoop.
-
-### 4. criterio_de_sucesso
-Execução completa dos 5 nós em sequência, gerando build, DNS Cloudflare, Docker Swarm deploy, verificação de gates binários e recibo JSON sem falhas.
-
-### 5. restricoes_inegociaveis
-- Zero LLM (nenhum agente intermediário nos nós).
-- Implementação da esteira em Go nativo (motor em `internal/kraften/`, comando em `cmd/legoloop` — padrão real do repo, como `internal/diorama/roteiro` + `legoloop diorama-roteiro`).
-- Chamadas Docker/Cloudflare CLI e REST API v4.
-- Respeito rigoroso à especificação de `PROCESSO_DEPLOY_DETERMINISTICO_LEGOLOOP.md` sem alterações estruturais.
-
-### 6. fora_de_escopo
-- Edição do `Dockerfile` da aplicação (nunca mutado pelo Launcher).
-- Agentes de IA/LLM intermediários nos nós.
-- Stacks sem `Dockerfile`/`docker-stack.yml` (fronteira universal do `.zip`).
-- Suporte a redes diferentes de `network_conexao`.
-
-## Notas de Reconciliação
-1. **Correção sobre stacks suportadas:** o motor sugeriu excluir Node e Python do escopo; incorreto — a esteira atende QUALQUER stack com `Dockerfile` e `docker-stack.yml` (seção 4 do documento de referência). Go nativo é a implementação da esteira, não restrição das aplicações.
-2. **Correção sobre estrutura de diretórios:** o motor sugeriu `pkg/fabrica/`; este caminho não existe no repo. Padrão canônico real: motor em `internal/kraften/`, comando CLI em `cmd/legoloop`.
+## Decisões do usuário nesta entrevista
+- Taxonomia: Macroprocesso, Processo, Etapa. Etapa com entrada, saída e Stop-Gate próprios vira Processo.
+- Lista dos 14 Processos: roteiro (entrevista, descoberta, roteiro); ativos (elenco, cenários, storyboard); render (voz, timeline, mix-render, cortes verticais 9:16 / Etapa 8b); distribuição (revisão, vitrine, agenda-Postiz, comentários-aprendizado).
+- Etapa 8b existe em `internal/video/motor/cortes.go` e na CLI `video-render cortes`. O BL-03 do backlog está desatualizado e precisa de correção.
+- Pré-voo: verifica as dependências do Processo no sistema operacional. Nasce com todo Processo e roda em qualquer das 3 vias. Se faltar algo, avisa o que o Processo exige e abre Stop-Gate: o usuário instala ou autoriza o pré-voo a instalar.
+- O macro ganha um pré-voo agregador, que chama o de cada filho.

@@ -1,14 +1,11 @@
-# PLAN APROVADO — legoloop-kraften-deploy
+# PLAN aprovado: elevar Etapas a Processos no legoloop-video-animado
 
-> **Data:** 2026-11-26
-> **Stop-Gate 03:** APROVADO pelo usuário no chat (sessão `ses_ffe5de6a05040ffelVrsrUnDoh`).
-> **PLAN:** `docs/plans/2026-11-26_PLAN_KRAFTEN_DEPLOY.md` (alias `docs/plans/PLAN.md`, `status: APPROVED`).
-> **ROUTE:** `docs/routes/2026-11-26_ROUTE_KRAFTEN_DEPLOY.json`
-> **DAG:** `docs/dags/2026-11-26_DAG_LEGOLOOP_KRAFTEN_DEPLOY.json` (válido: 9 nós, sem ciclos).
-> **Upstream:** `SPEC-intv_1795723484496401600` aprovada no Stop-Gate 02.
-
-## Decisão
-O usuário aprova formalmente o PLAN com 7 Tickets (TICK-01.1 a TICK-02.4), 2 Épicos, execução TDD red-green sob `orchestrix_hermetic`, cobrindo os 7 ACs da SPEC.
-
-## Handoff
-Autoriza a execução dos Tickets em ordem topológica (SG-E01 após Épico 01; SG-FINAL após Épico 02).
+Stop-Gate 03 aprovado pelo usuario em 2026-11-28 (resposta "aprovado").
+Plano: docs/plans/PLAN.md (28 tickets, 36 nos, 43 criterios da SPEC v1.2.0).
+ROUTE: docs/routes/ROUTE.json. DAG: docs/dags/2026-11-28_DAG_ROUTE.json.
+Tickets: docs/plans/2026-11-28_TICKETS_ELEVAR_ETAPAS_A_PROCESSOS.json.
+SPEC: docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md. INTENT aprovada: docs/intents/2026-11-28_INTENT_APROVADA_ELEVAR_ETAPAS_A_PROCESSOS.md.
+Ordem: TICK-ELEV-00 (molde de pre-voo) primeiro; os Epicos 01 a 05 dependem dele.
+Execucao: autorizada em modo swarm por um agente AGY. O usuario ainda NAO mandou iniciar.
+Prompt de execucao: docs/prompts/2026-11-28_PROMPT_EXECUCAO_SWARM_ELEVAR_ETAPAS.md.
+Regeracao permitida: incluir executor native_swarm e command nos tickets, com o mesmo escopo; esta aprovacao do Stop-Gate 03 continua valida.
