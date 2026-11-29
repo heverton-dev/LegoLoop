@@ -162,6 +162,10 @@ func failDAG(d Deps, err error) int {
 		fmt.Fprintln(d.Stderr, "erro:", err)
 		return 2
 	}
+	if errors.Is(err, dag.ErrInvalidProcess) {
+		fmt.Fprintf(d.Stderr, "erro: %v: %v\n", dag.ErrInvalidProcess, err)
+		return 1
+	}
 	return fail(d, err)
 }
 

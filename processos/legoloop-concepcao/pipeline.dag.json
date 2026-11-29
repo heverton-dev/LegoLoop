@@ -72,10 +72,10 @@
         "docs/intents/"
       ],
       "context_out": [
-        "docs/intents/INTERVIEW.md"
+        "docs/intents/${DATA}_INTERVIEW_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/intents/INTERVIEW.md",
+        "artifact": "docs/intents/${DATA}_INTERVIEW_${TEMA}.md",
         "gate": "exit_code == 0"
       },
       "spec_ref": "AC-entrevista_socratica",
@@ -120,14 +120,14 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/intents/INTERVIEW.md"
+        "docs/intents/${DATA}_INTERVIEW_${TEMA}.md"
       ],
       "context_out": [
-        "docs/intents/ESPELHO_CANONICO.md"
+        "docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/intents/ESPELHO_CANONICO.md",
-        "gate": "file_exists('docs/intents/ESPELHO_CANONICO.md')"
+        "artifact": "docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md",
+        "gate": "file_exists('docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md')"
       },
       "spec_ref": "AC-interview_gravada",
       "status": "pending",
@@ -140,7 +140,7 @@
       },
       "rollback_strategy": "abort_and_pause",
       "verification": {
-        "gate": "file_exists('docs/intents/ESPELHO_CANONICO.md')"
+        "gate": "file_exists('docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md')"
       }
     },
     {
@@ -177,14 +177,14 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/intents/ESPELHO_CANONICO.md"
+        "docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md"
       ],
       "context_out": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/intents/INTENT.md",
-        "gate": "file_exists('docs/intents/INTENT.md')"
+        "artifact": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+        "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "spec_ref": "AC-materializar_intent",
       "status": "pending",
@@ -197,7 +197,7 @@
       },
       "rollback_strategy": "abort_and_pause",
       "verification": {
-        "gate": "file_exists('docs/intents/INTENT.md')"
+        "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       }
     },
     {
@@ -227,14 +227,14 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "context_out": [
-        "docs/intents/INTENT_APROVADA.md"
+        "docs/intents/${DATA}_INTENT_APROVADA_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/intents/INTENT_APROVADA.md",
-        "gate": "prompt('Aprovar a INTENT materializada em docs/intents/INTENT.md?')"
+        "artifact": "docs/intents/${DATA}_INTENT_APROVADA_${TEMA}.md",
+        "gate": "prompt('Aprovar a INTENT materializada em docs/intents/${DATA}_INTENT_${TEMA}.md?')"
       },
       "spec_ref": "AC-stop_gate_01",
       "status": "pending",
@@ -247,7 +247,7 @@
       },
       "rollback_strategy": "abort_and_pause",
       "verification": {
-        "gate": "prompt('Aprovar a INTENT materializada em docs/intents/INTENT.md?')"
+        "gate": "prompt('Aprovar a INTENT materializada em docs/intents/${DATA}_INTENT_${TEMA}.md?')"
       }
     }
   ]

@@ -1,7 +1,7 @@
 ---
 name: legoloop-video-animado
 author: LegoLoop
-description: Use quando precisar executar o Macroprocesso legoloop-video-animado composto (P1 a P4): encadeia video-roteiro, video-ativos, video-render e video-distribuicao com gate final de prova e ritmo no alvo (12 a 21 cortes por minuto) em video real. O usuario invoca o macro e ele conduz todas as etapas.
+description: Use quando precisar executar o Processo legoloop-video-animado composto (P1 a P4): encadeia video-roteiro, video-ativos, video-render e video-distribuicao com gate final de prova e ritmo no alvo (12 a 21 cortes por minuto) em video real. O usuario invoca o processo e ele conduz todas as etapas.
 consumes: Artifact:TopicOrHome
 produces: Artifact:DistributedVideo
 artifact: renders/cena1.mp4
@@ -20,7 +20,7 @@ suggested_model: sonnet
 
 ## 1. Contexto e Contratos de I/O
 
-**Quando usar:** para produzir um video animado vertical completo do zero a publicacao, passando pelas 4 fases canonicas (roteiro, ativos, renderizacao e distribuicao). O usuario nao precisa fornecer tema antecipadamente: o processo faz as perguntas na Etapa 0 do P1 (nicho, fontes, formato, duracao, politica de gates e pautas).  
+**Quando usar:** para produzir um video animado vertical completo do zero a publicacao, passando pelos 4 processos canonicos (roteiro, ativos, renderizacao e distribuicao). O usuario nao precisa fornecer tema antecipadamente: o processo faz as perguntas na Etapa 0 do P1 (nicho, fontes, formato, duracao, politica de gates e pautas).  
 **Quando NAO usar:** para rodar apenas um processo isolado que ja possui skill propria (`video-roteiro`, `video-ativos`, `video-render` ou `video-distribuicao`).  
 
 * **Entradas (Consumes):** `Artifact:TopicOrHome` (dialogo de alinhamento com o usuario na Etapa 0 do roteiro).

@@ -122,3 +122,45 @@ Sem as seções obrigatórias.
 		t.Errorf("mensagem de erro inesperada: %v", err)
 	}
 }
+
+const specMinima = `# 📋 SPEC: Tema
+
+## 1. Premissas Técnicas Assumidas
+- Go
+
+## 2. Fronteiras de Ação & Regras de Governança
+- Nunca: stubs
+
+## 3. Visão Geral, Arquitetura & Costuras de Teste
+Costura
+
+## 4. Contratos de Dados & Schemas Formais
+Structs.
+
+## 5. Critérios Binários de Aceite por Nó
+* [ ] AC-E01.1: Suite
+  * **Então:** exit_code == 0
+
+## 6. Comandos Operacionais & Critério de Conclusão Global
+- Test: go test ./...
+
+🛑 STOP-GATE 02 DE AUDITORIA HUMANA
+`
+
+// A SPEC nunca sai sem data, mesmo quando a INTENT entra com nome sem data.
+func TestSpecGenerator_IntentSemDataGeraSpecDatada(t *testing.T) {
+	tempDir := t.TempDir()
+	intentFile := filepath.Join(tempDir, "INTENT.md")
+	intent := "---\nstatus: APPROVED\ndate: 2026-11-20\n---\n\n# INTENT: Autonomia por Stop-Gates\n"
+	if err := os.WriteFile(intentFile, []byte(intent), 0644); err != nil {
+		t.Fatal(err)
+	}
+	idx, _ := graph.NewIndex(graph.DefaultCatalog())
+	res, err := specgen.NewGenerator(&mockSpecLLM{output: specMinima}, idx).Generate(context.Background(), tempDir, intentFile)
+	if err != nil {
+		t.Fatalf("Generate falhou: %v", err)
+	}
+	if got := filepath.Base(res.FilePath); got != "2026-11-20_SPEC_AUTONOMIA_POR_STOP_GATES.md" {
+		t.Errorf("nome da SPEC = %q, quer 2026-11-20_SPEC_AUTONOMIA_POR_STOP_GATES.md", got)
+	}
+}

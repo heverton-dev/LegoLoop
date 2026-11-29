@@ -34,7 +34,6 @@ func TestPreVoo(t *testing.T) {
 			ChecarLegoloop: func(context.Context) error { return nil },
 			ChecarCofreRea: func() bool { return true },
 			ChecarOpcional: func(nome string) bool { return false },
-			HTTPClient:     srvOK.Client(),
 		}
 		rel := ExecutarPreVoo(context.Background(), projetoValidoTeste(), catBase(srvOK.URL), dir, acervoDir, deps)
 		if rel.Bloqueado {
@@ -51,7 +50,6 @@ func TestPreVoo(t *testing.T) {
 			ChecarLegoloop: func(context.Context) error { return ErrPreVooBloqueado },
 			ChecarCofreRea: func() bool { return true },
 			ChecarOpcional: func(string) bool { return true },
-			HTTPClient:     srvOK.Client(),
 		}
 		rel := ExecutarPreVoo(context.Background(), projetoValidoTeste(), catBase(srvOK.URL), dir, dir, deps)
 		if !rel.Bloqueado {
@@ -59,17 +57,15 @@ func TestPreVoo(t *testing.T) {
 		}
 	})
 
-	t.Run("bloqueia quando nenhum conector responde status 200", func(t *testing.T) {
-		dir := t.TempDir()
-		deps := DepsPreVoo{
-			ChecarLegoloop: func(context.Context) error { return nil },
-			ChecarCofreRea: func() bool { return true },
-			ChecarOpcional: func(string) bool { return true },
-			HTTPClient:     srvFail.Client(),
+	t.Run("sonda de fontes reporta falha quando servidor retorna 503", func(t *testing.T) {
+		p := projetoValidoTeste()
+		cat := catBase(srvFail.URL)
+		relSonda := SondarFontes(context.Background(), p, cat, srvFail.Client())
+		if relSonda.TotalOk != 0 {
+			t.Fatalf("esperava 0 fontes ativas quando servidor retorna 503")
 		}
-		rel := ExecutarPreVoo(context.Background(), projetoValidoTeste(), catBase(srvFail.URL), dir, dir, deps)
-		if !rel.Bloqueado {
-			t.Fatalf("esperava bloqueio quando sonda HTTP retorna 503")
+		if len(relSonda.Falhas) == 0 {
+			t.Fatalf("esperava lista de falhas preenchida")
 		}
 	})
 
@@ -81,7 +77,6 @@ func TestPreVoo(t *testing.T) {
 			ChecarLegoloop: func(context.Context) error { return nil },
 			ChecarCofreRea: func() bool { return false },
 			ChecarOpcional: func(string) bool { return true },
-			HTTPClient:     srvOK.Client(),
 		}
 		rel := ExecutarPreVoo(context.Background(), p, catBase(srvOK.URL), dir, dir, deps)
 		if !rel.Bloqueado {

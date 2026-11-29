@@ -11,27 +11,27 @@ import (
 	"testing"
 )
 
-func TestResolverCDPURLOrdem9222e9333(t *testing.T) {
-	srv9333 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+func TestResolverCDPURLEmLista(t *testing.T) {
+	srvSecundario := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/json/version" {
 			w.WriteHeader(http.StatusOK)
 			return
 		}
 		w.WriteHeader(http.StatusNotFound)
 	}))
-	defer srv9333.Close()
+	defer srvSecundario.Close()
 
 	srvOff := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusServiceUnavailable)
 	}))
 	defer srvOff.Close()
 
-	got, err := ResolverCDPURL(context.Background(), srv9333.Client(), []string{srvOff.URL, srv9333.URL})
+	got, err := ResolverCDPURL(context.Background(), srvSecundario.Client(), []string{srvOff.URL, srvSecundario.URL})
 	if err != nil {
 		t.Fatalf("esperado sucesso na segunda URL, obtido: %v", err)
 	}
-	if got != srv9333.URL {
-		t.Fatalf("esperado %q, obtido %q", srv9333.URL, got)
+	if got != srvSecundario.URL {
+		t.Fatalf("esperado %q, obtido %q", srvSecundario.URL, got)
 	}
 
 	if _, err := ResolverCDPURL(context.Background(), srvOff.Client(), []string{srvOff.URL}); !errors.Is(err, ErrNavegadorFechado) {
@@ -98,7 +98,7 @@ func TestErrosBrowser(t *testing.T) {
 	if _, err := ResolverCDPURL(context.Background(), nil, []string{"http://[::1]:namedport"}); !errors.Is(err, ErrNavegadorFechado) {
 		t.Fatalf("esperado ErrNavegadorFechado para URL invalida, obtido: %v", err)
 	}
-	if got := PortasPadrao(); len(got) != 2 || got[0] != "http://127.0.0.1:9222" || got[1] != "http://127.0.0.1:9333" {
+	if got := PortasPadrao(); len(got) != 1 || got[0] != "http://127.0.0.1:9222" {
 		t.Fatalf("PortasPadrao inesperadas: %v", got)
 	}
 	errSemExe := AbrirPersistente(context.Background(), OpcoesAbertura{

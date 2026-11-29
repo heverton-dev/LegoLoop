@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 3 do video animado: gera sprites de personagens e valida estilo visual.",
+  "entradas": [
+    {
+      "artefato": "script.json",
+      "comando": "legoloop video-roteiro executar",
+      "produzido_por": "legoloop-video-roteiro-redacao"
+    }
+  ],
+  "id": "legoloop-video-ativos-elenco",
+  "name": "legoloop-video-ativos-elenco",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-ativos",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_gerar_elenco",
+      "name": "Geracao de sprites de personagens",
+      "nature": "micro",
+      "output": {
+        "artifact": "sprites/elenco.json",
+        "gate": "file_exists('sprites/elenco.json')"
+      },
+      "ref": "legoloop video-ativos executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_gerar_elenco"
+      ],
+      "id": "n02_stop_gate_elenco",
+      "name": "Aprovacao humana do elenco de personagens",
+      "nature": "micro",
+      "output": {
+        "artifact": "sprites/elenco_aprovado.json",
+        "gate": "file_exists('sprites/elenco_aprovado.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "rembg",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "pip install rembg",
+        "macos": "pip install rembg",
+        "windows": "pip install rembg"
+      },
+      "nome": "rembg",
+      "obrigatorio": false
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

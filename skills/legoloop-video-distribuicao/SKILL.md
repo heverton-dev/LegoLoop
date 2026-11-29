@@ -67,7 +67,7 @@ suggested_model: sonnet
 
 ```bash
 legoloop video-distribuicao --help
-legoloop validate processos/legoloop-video-distribuicao/pipeline.dag.json
+legoloop validate legoloop-video-distribuicao
 go test -count=1 -cover ./internal/video/distribuicao/...
 legoloop fechar legoloop-video-distribuicao
 ```

@@ -181,3 +181,23 @@ func TestRender_RecognizesCriteriaInTheTemplateFormat(t *testing.T) {
 		t.Errorf("os critérios entre crases devem ser reconhecidos (o AC-E01.2 não tem ticket): %v", res.Warnings)
 	}
 }
+
+// PLAN e ROUTE nunca saem sem data, mesmo quando a SPEC entra com nome sem data.
+func TestRender_SpecSemDataGeraPlanERouteDatados(t *testing.T) {
+	base := t.TempDir()
+	spec := filepath.Join(base, "SPEC.md")
+	if err := os.WriteFile(spec, []byte("# \U0001F4CB SPEC: Tema Novo\n\n* [ ] AC-E01.1: x\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	tk := []plangen.Ticket{{ID: "TICK-01.1", Title: "t", SpecCriteria: []string{"AC-E01.1"}}}
+	res, err := plangen.Render(base, spec, tk, plangen.SupervisionEpic, fixedNow)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := filepath.Base(res.PlanMarkdownPath); got != "2026-11-03_PLAN_TEMA_NOVO.md" {
+		t.Errorf("nome do PLAN = %q", got)
+	}
+	if got := filepath.Base(res.RouteJSONPath); got != "2026-11-03_ROUTE_TEMA_NOVO.json" {
+		t.Errorf("nome da ROUTE = %q", got)
+	}
+}

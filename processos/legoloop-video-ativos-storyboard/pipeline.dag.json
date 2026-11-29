@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 5 do video animado: combina script, sprites e cenarios gerando cenas.json.",
+  "entradas": [
+    {
+      "artefato": "cenarios/cenarios.json",
+      "comando": "legoloop video-ativos executar",
+      "produzido_por": "legoloop-video-ativos-cenarios"
+    }
+  ],
+  "id": "legoloop-video-ativos-storyboard",
+  "name": "legoloop-video-ativos-storyboard",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-ativos",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_montar_storyboard",
+      "name": "Montagem estruturada de storyboard",
+      "nature": "micro",
+      "output": {
+        "artifact": "cenas.json",
+        "gate": "file_exists('cenas.json')"
+      },
+      "ref": "legoloop video-ativos executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_montar_storyboard"
+      ],
+      "id": "n02_stop_gate_storyboard",
+      "name": "Aprovacao humana do storyboard de cenas",
+      "nature": "micro",
+      "output": {
+        "artifact": "storyboard_aprovado.json",
+        "gate": "file_exists('storyboard_aprovado.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

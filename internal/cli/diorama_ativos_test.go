@@ -92,6 +92,19 @@ func TestDioramaAtivosCLI(t *testing.T) {
 	b, _ := json.MarshalIndent(pj, "", "  ")
 	_ = os.WriteFile(filepath.Join(dirHibrido, "projeto.json"), b, 0o644)
 	if code := cmdDioramaAtivos(context.Background(), []string{"executar", "--projeto", dirHibrido, "--json"}, d); code != 1 {
-		t.Fatalf("esperado exit 1 para executar modo hibrido sem Chrome CDP 9333 aberto, obtido %d", code)
+		t.Fatalf("esperado exit 1 para executar modo hibrido sem Chrome CDP 9222 aberto, obtido %d", code)
+	}
+}
+
+func TestDioramaAtivosAbrirFlow_PortaFechadaAvisaUsuario(t *testing.T) {
+	var out, errb bytes.Buffer
+	d := Deps{Stdout: &out, Stderr: &errb}
+	// Porta 1 está fechada
+	code := cmdDioramaAtivos(context.Background(), []string{"abrir-flow", "--porta", "1"}, d)
+	if code != 1 {
+		t.Fatalf("esperado code 1 com porta fechada, obteve %d", code)
+	}
+	if !strings.Contains(errb.String(), "--remote-debugging-port=1") {
+		t.Errorf("mensagem de orientação ausente em stderr: %s", errb.String())
 	}
 }

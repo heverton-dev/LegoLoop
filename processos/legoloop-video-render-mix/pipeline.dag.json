@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 8 do video animado: renderiza o video final mp4 e legendas srt.",
+  "entradas": [
+    {
+      "artefato": "timeline.json",
+      "comando": "legoloop video-render executar",
+      "produzido_por": "legoloop-video-render-timeline"
+    }
+  ],
+  "id": "legoloop-video-render-mix",
+  "name": "legoloop-video-render-mix",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-render",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_render_video_mix",
+      "name": "Renderizacao e mixagem audiovisual via ffmpeg",
+      "nature": "micro",
+      "output": {
+        "artifact": "renders/v1.mp4",
+        "gate": "file_exists('renders/v1.mp4')"
+      },
+      "ref": "legoloop video-render executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_render_video_mix"
+      ],
+      "id": "n02_stop_gate_mix",
+      "name": "Aprovacao humana do video renderizado",
+      "nature": "micro",
+      "output": {
+        "artifact": "legenda.srt",
+        "gate": "file_exists('legenda.srt')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "ffmpeg",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "sudo apt install ffmpeg",
+        "macos": "brew install ffmpeg",
+        "windows": "winget install Gyan.FFmpeg"
+      },
+      "nome": "ffmpeg",
+      "obrigatorio": false
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,633 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-11-28",
+  "description": "Espelho executável da ROUTE 2026-11-28_ROUTE_AUTONOMIA_POR_GRADUA_O_DE_STOP",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-autonomia-por-gradua-o-de-stop",
+  "nodes": [
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-01.1: Registro graduacao.json: tipos, validacao, criacao tardia, recibos so de acrescimo, caminho seguro e arquivo corrompido. Criterios AC-E01.1, AC-E03.1, AC-NF.2, AC-NF.3 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/registro.go, internal/graduacao/registro_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente usando processo.FS, jail, lock e gravacao atomica no padrao de internal/triagem e backup .legoloop-bak; rode go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "internal/graduacao/registro.go",
+        "docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md"
+      ],
+      "context_out": [
+        "internal/graduacao/registro.go",
+        "internal/graduacao/registro_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-01.1",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_01_1",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-01.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/graduacao/registro.go') \u0026\u0026 file_exists('internal/graduacao/registro_test.go')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E03.1, AC-NF.2, AC-NF.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/graduacao/registro_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/graduacao/"
+      }
+    },
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-01.2: Avaliar: conta execucao limpa, gradua na setima, zera por discordancia ou correcao humana. Criterios AC-E01.2, AC-E01.3, AC-E01.4, AC-E01.5, AC-E01.6 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/avaliar.go, internal/graduacao/avaliar_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente Avaliar; rode go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "internal/graduacao/avaliar.go",
+        "docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md"
+      ],
+      "context_out": [
+        "internal/graduacao/avaliar.go",
+        "internal/graduacao/avaliar_test.go"
+      ],
+      "depends_on": [
+        "TICK-01.1"
+      ],
+      "id": "TICK-01.2",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_01_2",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-01.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/graduacao/avaliar.go') \u0026\u0026 file_exists('internal/graduacao/avaliar_test.go')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.2, AC-E01.3, AC-E01.4, AC-E01.5, AC-E01.6",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/graduacao/avaliar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/graduacao/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-01.1",
+        "TICK-01.2"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-02.1: Reversao automatica por falha mecanica ou mudanca de contrato, com contador recomecando do zero. Criterios AC-E02.2, AC-E02.3, AC-E02.5 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/reversao.go, internal/graduacao/reversao_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente; rode go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "internal/graduacao/reversao.go",
+        "docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md"
+      ],
+      "context_out": [
+        "internal/graduacao/reversao.go",
+        "internal/graduacao/reversao_test.go"
+      ],
+      "depends_on": [
+        "TICK-01.2",
+        "SG-E01"
+      ],
+      "id": "TICK-02.1",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_02_1",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-02.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/graduacao/reversao.go') \u0026\u0026 file_exists('internal/graduacao/reversao_test.go')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.2, AC-E02.3, AC-E02.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/graduacao/reversao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/graduacao/"
+      }
+    },
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-02.2: Pedir: graduacao e reversao por pedido explicito, com origem no recibo e imunidade dos Stop-Gates criticos. Criterios AC-E02.1, AC-E02.4, AC-NF.1 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/pedir.go, internal/graduacao/pedir_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente Pedir e imunidade (ErrGateImune e recibo recusou/imune); rode go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "internal/graduacao/pedir.go",
+        "docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md"
+      ],
+      "context_out": [
+        "internal/graduacao/pedir.go",
+        "internal/graduacao/pedir_test.go"
+      ],
+      "depends_on": [
+        "TICK-01.2",
+        "SG-E01"
+      ],
+      "id": "TICK-02.2",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_02_2",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-02.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/graduacao/pedir.go') \u0026\u0026 file_exists('internal/graduacao/pedir_test.go')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-E02.4, AC-NF.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/graduacao/pedir_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/graduacao/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-02.1",
+        "TICK-02.2"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-03.1: Historico e ligacao com a pontuacao: matriz.Generate le o graduacao.json do Processo. Criterios AC-E03.2, AC-E03.3 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/historico.go, internal/graduacao/historico_test.go, internal/matriz/generate.go, internal/matriz/generate_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente Historico(fs, dir) e ligue em internal/matriz/generate.go:214 substituindo ScorePiece(..., 0, 0); rode go test -count=1 ./internal/graduacao/ ./internal/matriz/ \u0026\u0026 go vet ./internal/graduacao/ ./internal/matriz/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "internal/graduacao/historico.go",
+        "internal/matriz/generate.go",
+        "docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md"
+      ],
+      "context_out": [
+        "internal/graduacao/historico.go",
+        "internal/graduacao/historico_test.go",
+        "internal/matriz/generate.go",
+        "internal/matriz/generate_test.go"
+      ],
+      "depends_on": [
+        "TICK-02.1",
+        "TICK-02.2",
+        "SG-E02"
+      ],
+      "id": "TICK-03.1",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_03_1",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-03.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/graduacao/historico.go') \u0026\u0026 file_exists('internal/graduacao/historico_test.go') \u0026\u0026 file_exists('internal/matriz/generate.go') \u0026\u0026 file_exists('internal/matriz/generate_test.go')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.2, AC-E03.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/graduacao/historico_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/graduacao/ ./internal/matriz/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-03.1"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-04.1: Verbo legoloop graduacao nas 3 vias (CLI, agentes, Studio): avaliar, graduar e reverter, com exit code 2 para gate imune. Criterios AC-E02.1, AC-E02.4, AC-NF.1 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/cli/graduacao.go, internal/cli/graduacao_test.go, internal/cli/cli.go, espinha/registro.json (alem das vias MCP e Studio se aplicavel). Ciclo TDD: escreva o teste e rode para ver falhar; implemente verbo graduacao, registre em cli.go e espinha/registro.json; garanta exit code 2 para gate imune; rode go test -count=1 ./internal/cli/ ./internal/espinha/ \u0026\u0026 go vet ./internal/cli/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "internal/cli/graduacao.go",
+        "internal/cli/cli.go",
+        "espinha/registro.json",
+        "docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md"
+      ],
+      "context_out": [
+        "internal/cli/graduacao.go",
+        "internal/cli/graduacao_test.go",
+        "internal/cli/cli.go",
+        "espinha/registro.json"
+      ],
+      "depends_on": [
+        "TICK-03.1",
+        "SG-E03"
+      ],
+      "id": "TICK-04.1",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_04_1",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-04.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/graduacao.go') \u0026\u0026 file_exists('internal/cli/graduacao_test.go') \u0026\u0026 file_exists('internal/cli/cli.go') \u0026\u0026 file_exists('espinha/registro.json')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-E02.4, AC-NF.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/graduacao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/cli/ ./internal/espinha/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-04.1"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-05.1: Fechamento: build, vet, gofmt, dependencias intactas, binario recompilado e documentacao viva atualizada. Plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; SPEC em docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: AGENTS.md, README.md, bin/legoloop.exe, alem de MEMORY.md, docs/reports/2026-11-28_REPORT_AUTONOMIA_STOPGATES.md e reindexacao do grafo. Rode go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 go vet ./... \u0026\u0026 git diff --exit-code go.mod go.sum, gofmt -l ., funclen e legoloop espinha verificar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; artefatos sempre datados (Lei 19); comandos de shell com timeout e \u003c /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+      ],
+      "context_in": [
+        "AGENTS.md",
+        "README.md",
+        "bin/legoloop.exe"
+      ],
+      "context_out": [
+        "AGENTS.md",
+        "README.md",
+        "bin/legoloop.exe"
+      ],
+      "depends_on": [
+        "TICK-04.1",
+        "SG-E04"
+      ],
+      "id": "TICK-05.1",
+      "isolation": {
+        "executor": "native_swarm",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_05_1",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-05.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('AGENTS.md') \u0026\u0026 file_exists('README.md') \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "role": "engenheiro-tdd",
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go build -o bin/legoloop.exe ./cmd/legoloop"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-05.1"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-11-28_plan-autonomia-por-gradua-o-de-stop/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "f5acb1cdab6de562319c3c9e2fb1b03a4918f61bba14265e57cdb43a10021ab2",
+    "plan": "e83fe2facd9643b328f7e7ab021748561f5ded6605c236f2d4265f22b87ead65",
+    "spec": "0bd1a85e2180bd4f3b184644a8cf738ef3ed8991c4f6c84447aac3bf2f4033eb"
+  },
+  "version": "1.0.0"
+}

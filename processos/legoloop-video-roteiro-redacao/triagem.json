@@ -1,0 +1,48 @@
+{
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Processo legoloop-video-roteiro-redacao",
+    "etapas": [
+      "n01_redacao_roteiro",
+      "n02_stop_gate_roteiro"
+    ]
+  },
+  "etapas": [
+    {
+      "flag_cli": "--etapa n01_redacao_roteiro",
+      "id": "n01_redacao_roteiro",
+      "palavras_chave": [
+        "redacao",
+        "script.json",
+        "cenas"
+      ],
+      "slash_command": "/legoloop-video-roteiro-redacao-n01_redacao_roteiro"
+    },
+    {
+      "flag_cli": "--etapa n02_stop_gate_roteiro",
+      "id": "n02_stop_gate_roteiro",
+      "palavras_chave": [
+        "aprovacao roteiro",
+        "plano.md"
+      ],
+      "slash_command": "/legoloop-video-roteiro-redacao-n02_stop_gate_roteiro"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop legoloop-video-roteiro-redacao",
+    "chat:/legoloop-video-roteiro-redacao"
+  ],
+  "processo": "legoloop-video-roteiro-redacao",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [
+        "script.json"
+      ],
+      "comandos_cli": [
+        "legoloop legoloop-video-roteiro-redacao"
+      ],
+      "padrao_slug": "legoloop-video-roteiro-redacao",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
+}

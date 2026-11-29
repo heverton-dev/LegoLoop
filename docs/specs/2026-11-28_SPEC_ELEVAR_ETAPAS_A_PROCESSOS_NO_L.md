@@ -114,70 +114,70 @@ Campo `requisitos` no `pipeline.dag.json` de cada Processo:
 
 ### Épico 07: Molde universal de pré-voo (Objetivo 7, ticket T00, bloqueia os Épicos 01 a 05)
 
-* [ ] `AC-E07.1`: Dado o repositório, quando rodar `ls internal/prevoo`, então o pacote existe com código e testes.
-* [ ] `AC-E07.2`: Dado o pacote `internal/prevoo`, quando rodar `grep -rn "internal/video" internal/prevoo`, então não há resultado (o molde é genérico).
-* [ ] `AC-E07.3`: Dado o molde, quando o teste o chama com `Requisitos`, `SO`, `Detector`, `Instalador`, `Relogio` e `Perguntador` injetados, então ele cumpre `AC-E03.1` a `AC-E03.6` sem importar nenhum pacote de vídeo.
-* [ ] `AC-E07.4`: Dado o validador de DAG, quando lê um `pipeline.dag.json` com `requisitos` válido, então retorna exit code 0. Dado `requisitos` com `nome`, `deteccao` ou `instalacao` vazio, então devolve `ErrRequisitoInvalido` e exit code 1.
-* [ ] `AC-E07.5`: Dado `internal/video/roteiro/prevoo.go` e `internal/video/ativos/prevoo.go`, quando o teste existente roda, então os dois delegam ao molde e os testes anteriores seguem verdes.
-* [ ] `AC-E07.6`: Dado o agregador do molde, quando recebe a lista de requisitos de vários Processos, então devolve relatório único sem repetição (base de `AC-E03.9`).
+* [x] `AC-E07.1`: Dado o repositório, quando rodar `ls internal/prevoo`, então o pacote existe com código e testes.
+* [x] `AC-E07.2`: Dado o pacote `internal/prevoo`, quando rodar `grep -rn "internal/video" internal/prevoo`, então não há resultado (o molde é genérico).
+* [x] `AC-E07.3`: Dado o molde, quando o teste o chama com `Requisitos`, `SO`, `Detector`, `Instalador`, `Relogio` e `Perguntador` injetados, então ele cumpre `AC-E03.1` a `AC-E03.6` sem importar nenhum pacote de vídeo.
+* [x] `AC-E07.4`: Dado o validador de DAG, quando lê um `pipeline.dag.json` com `requisitos` válido, então retorna exit code 0. Dado `requisitos` com `nome`, `deteccao` ou `instalacao` vazio, então devolve `ErrRequisitoInvalido` e exit code 1.
+* [x] `AC-E07.5`: Dado `internal/video/roteiro/prevoo.go` e `internal/video/ativos/prevoo.go`, quando o teste existente roda, então os dois delegam ao molde e os testes anteriores seguem verdes.
+* [x] `AC-E07.6`: Dado o agregador do molde, quando recebe a lista de requisitos de vários Processos, então devolve relatório único sem repetição (base de `AC-E03.9`).
 
 ### Épico 01: 14 Processos e DAGs (Objetivo 1, INTENT critério 2)
 
-* [ ] `AC-E01.1`: Dado `TABELA_ETAPA_PROCESSO.md`, quando rodar `legoloop validate processos/<processo>/pipeline.dag.json` para cada um dos 14 nomes da tabela, então os 14 retornam exit code 0.
-* [ ] `AC-E01.2`: Dado um DAG com `id` ou `nome` vazio, quando rodar `legoloop validate`, então o comando devolve exit code 1 e escreve `ErrInvalidProcess` na saída de erro.
-* [ ] `AC-E01.3`: Dado o DAG de cada Processo, quando o validador lê os nós, então existe um nó de Stop-Gate com entrada e saída iguais às da tabela.
-* [ ] `AC-E01.4`: Dado `legoloop-video-render-voz`, quando o Processo termina, então o Stop-Gate de aprovação do áudio bloqueia o avanço até resposta humana.
-* [ ] `AC-E01.5`: Dado `legoloop-video-render-mix`, quando o Processo termina, então o Stop-Gate de aprovação do vídeo renderizado bloqueia o avanço até resposta humana.
-* [ ] `AC-E01.6`: Dado `legoloop-video-render-cortes`, quando roda sobre `timeline.json`, então a saída fica em `renders/shorts/` com cortes 9:16 de 15 a 59 s, usando `internal/video/motor/cortes.go`.
-* [ ] `AC-E01.7`: Dado qualquer Processo rodado duas vezes sobre a mesma entrada, quando a segunda execução termina, então os artefatos de saída têm o mesmo conteúdo e nenhum arquivo extra aparece (idempotência).
+* [x] `AC-E01.1`: Dado `TABELA_ETAPA_PROCESSO.md`, quando rodar `legoloop validate processos/<processo>/pipeline.dag.json` para cada um dos 14 nomes da tabela, então os 14 retornam exit code 0.
+* [x] `AC-E01.2`: Dado um DAG com `id` ou `nome` vazio, quando rodar `legoloop validate`, então o comando devolve exit code 1 e escreve `ErrInvalidProcess` na saída de erro.
+* [x] `AC-E01.3`: Dado o DAG de cada Processo, quando o validador lê os nós, então existe um nó de Stop-Gate com entrada e saída iguais às da tabela.
+* [x] `AC-E01.4`: Dado `legoloop-video-render-voz`, quando o Processo termina, então o Stop-Gate de aprovação do áudio bloqueia o avanço até resposta humana.
+* [x] `AC-E01.5`: Dado `legoloop-video-render-mix`, quando o Processo termina, então o Stop-Gate de aprovação do vídeo renderizado bloqueia o avanço até resposta humana.
+* [x] `AC-E01.6`: Dado `legoloop-video-render-cortes`, quando roda sobre `timeline.json`, então a saída fica em `renders/shorts/` com cortes 9:16 de 15 a 59 s, usando `internal/video/motor/cortes.go`.
+* [x] `AC-E01.7`: Dado qualquer Processo rodado duas vezes sobre a mesma entrada, quando a segunda execução termina, então os artefatos de saída têm o mesmo conteúdo e nenhum arquivo extra aparece (idempotência).
 
 ### Épico 02: Composição (Objetivo 2, INTENT critério 6)
 
-* [ ] `AC-E02.1`: Dado o composto `legoloop-video-roteiro`, quando o DAG é lido, então ele chama `legoloop-video-roteiro-entrevista`, `-descoberta` e `-redacao` por `subprocesso`. O mesmo vale para ativos (3 filhos), render (4 filhos) e distribuição (4 filhos).
-* [ ] `AC-E02.2`: Dado o Macroprocesso `legoloop-video-animado`, quando o DAG é lido, então ele compõe os 4 compostos e `legoloop validate` retorna exit code 0 para os 4 compostos e para o macro.
-* [ ] `AC-E02.3`: Dado os comandos atuais, quando rodar `legoloop video-roteiro executar`, `video-ativos executar`, `video-render executar` e `video-distribuicao publicar` com `--help`, então os 4 comandos existem e retornam exit code 0.
-* [ ] `AC-E02.4`: Dado o teste de regressão da suíte atual de `internal/cli`, quando rodar `go test -count=1 ./internal/cli/...`, então todos os testes dos 4 comandos passam sem alteração de contrato.
+* [x] `AC-E02.1`: Dado o composto `legoloop-video-roteiro`, quando o DAG é lido, então ele chama `legoloop-video-roteiro-entrevista`, `-descoberta` e `-redacao` por `subprocesso`. O mesmo vale para ativos (3 filhos), render (4 filhos) e distribuição (4 filhos).
+* [x] `AC-E02.2`: Dado o Macroprocesso `legoloop-video-animado`, quando o DAG é lido, então ele compõe os 4 compostos e `legoloop validate` retorna exit code 0 para os 4 compostos e para o macro.
+* [x] `AC-E02.3`: Dado os comandos atuais, quando rodar `legoloop video-roteiro executar`, `video-ativos executar`, `video-render executar` e `video-distribuicao publicar` com `--help`, então os 4 comandos existem e retornam exit code 0.
+* [x] `AC-E02.4`: Dado o teste de regressão da suíte atual de `internal/cli`, quando rodar `go test -count=1 ./internal/cli/...`, então todos os testes dos 4 comandos passam sem alteração de contrato.
 
 ### Épico 03: Pré-voo e Stop-Gate de instalação (Objetivo 3, INTENT critérios 3 e 4)
 
-* [ ] `AC-E03.1`: Dado todos os requisitos e artefatos presentes, quando o pré-voo roda, então ele termina em até 300 ms, não escreve nada na saída e o Processo segue.
-* [ ] `AC-E03.2`: Dado um requisito obrigatório ausente, quando o pré-voo roda, então ele escreve o que o Processo exige e abre o Stop-Gate `[1] eu instalo, [2] autorizo o pré-voo a instalar, [0] cancelar`.
-* [ ] `AC-E03.3`: Dado resposta `[2]`, quando o instalador injetado é chamado, então ele recebe o comando do SO atual (Windows, Linux ou macOS) e o pré-voo roda de novo. Dado resposta `[1]`, nenhum instalador é chamado. Dado resposta `[0]`, o Processo para com erro claro.
-* [ ] `AC-E03.4`: Dado nenhuma resposta humana (terminal sem interação), quando o pré-voo precisa instalar, então o instalador não é chamado e o comando para com erro claro e exit code diferente de 0.
-* [ ] `AC-E03.5`: Dado um requisito opcional ausente, quando o pré-voo roda, então ele registra um aviso e o Processo segue sem Stop-Gate.
-* [ ] `AC-E03.6`: Dado o SO injetado como `windows`, `linux` e `macos`, quando o teste roda `AC-E03.1` a `AC-E03.3`, então os 3 SO passam.
-* [ ] `AC-E03.7`: Dado uma entrada ausente ou com schema errado, quando o pré-voo roda, então ele informa o Processo que produz o artefato e o comando que o roda, e não executa esse Processo.
-* [ ] `AC-E03.8`: Dado o pacote do pré-voo, quando o teste de análise estática procura chamadas de rede (`net/http`, `net.Dial`), então não há nenhuma dentro do pré-voo.
-* [ ] `AC-E03.9`: Dado o pré-voo agregador do macro e de cada composto, quando roda sobre os filhos, então o relatório não repete requisito, sai em até 300 ms e usa o mesmo Stop-Gate.
-* [ ] `AC-E03.10`: Dado o teste de privacidade, quando o pré-voo roda com variáveis de chave definidas, então a saída e os logs não contêm o valor delas.
-* [ ] `AC-E03.11`: Dado a via do Studio e a via de agentes, quando o pré-voo precisa de resposta, então o Studio mostra um cartão com 3 botões e o agente pergunta no chat, ambos com as mesmas 3 opções (INTENT critério 8).
+* [x] `AC-E03.1`: Dado todos os requisitos e artefatos presentes, quando o pré-voo roda, então ele termina em até 300 ms, não escreve nada na saída e o Processo segue.
+* [x] `AC-E03.2`: Dado um requisito obrigatório ausente, quando o pré-voo roda, então ele escreve o que o Processo exige e abre o Stop-Gate `[1] eu instalo, [2] autorizo o pré-voo a instalar, [0] cancelar`.
+* [x] `AC-E03.3`: Dado resposta `[2]`, quando o instalador injetado é chamado, então ele recebe o comando do SO atual (Windows, Linux ou macOS) e o pré-voo roda de novo. Dado resposta `[1]`, nenhum instalador é chamado. Dado resposta `[0]`, o Processo para com erro claro.
+* [x] `AC-E03.4`: Dado nenhuma resposta humana (terminal sem interação), quando o pré-voo precisa instalar, então o instalador não é chamado e o comando para com erro claro e exit code diferente de 0.
+* [x] `AC-E03.5`: Dado um requisito opcional ausente, quando o pré-voo roda, então ele registra um aviso e o Processo segue sem Stop-Gate.
+* [x] `AC-E03.6`: Dado o SO injetado como `windows`, `linux` e `macos`, quando o teste roda `AC-E03.1` a `AC-E03.3`, então os 3 SO passam.
+* [x] `AC-E03.7`: Dado uma entrada ausente ou com schema errado, quando o pré-voo roda, então ele informa o Processo que produz o artefato e o comando que o roda, e não executa esse Processo.
+* [x] `AC-E03.8`: Dado o pacote do pré-voo, quando o teste de análise estática procura chamadas de rede (`net/http`, `net.Dial`), então não há nenhuma dentro do pré-voo.
+* [x] `AC-E03.9`: Dado o pré-voo agregador do macro e de cada composto, quando roda sobre os filhos, então o relatório não repete requisito, sai em até 300 ms e usa o mesmo Stop-Gate.
+* [x] `AC-E03.10`: Dado o teste de privacidade, quando o pré-voo roda com variáveis de chave definidas, então a saída e os logs não contêm o valor delas.
+* [x] `AC-E03.11`: Dado a via do Studio e a via de agentes, quando o pré-voo precisa de resposta, então o Studio mostra um cartão com 3 botões e o agente pergunta no chat, ambos com as mesmas 3 opções (INTENT critério 8).
 
 ### Épico 04: Sonda de fontes (Objetivo 4)
 
-* [ ] `AC-E04.1`: Dado `legoloop-video-roteiro-descoberta`, quando o DAG é lido, então o primeiro nó é o Gate de entrada com a sonda HTTP de fontes.
-* [ ] `AC-E04.2`: Dado `internal/video/roteiro/prevoo.go`, quando procurar `http.` no arquivo, então não há sonda de rede (o código sai de `prevoo.go:138`).
-* [ ] `AC-E04.3`: Dado falha da sonda, quando o Gate de entrada roda, então o Stop-Gate oferece `tentar de novo` ou `seguir com o acervo local`, e nenhum avanço ocorre sem resposta.
+* [x] `AC-E04.1`: Dado `legoloop-video-roteiro-descoberta`, quando o DAG é lido, então o primeiro nó é o Gate de entrada com a sonda HTTP de fontes.
+* [x] `AC-E04.2`: Dado `internal/video/roteiro/prevoo.go`, quando procurar `http.` no arquivo, então não há sonda de rede (o código sai de `prevoo.go:138`).
+* [x] `AC-E04.3`: Dado falha da sonda, quando o Gate de entrada roda, então o Stop-Gate oferece `tentar de novo` ou `seguir com o acervo local`, e nenhum avanço ocorre sem resposta.
 
 ### Épico 05: Flow na porta 9222 (Objetivo 5, INTENT critério 7)
 
-* [ ] `AC-E05.1`: Dado o código Go, quando rodar `grep -rnw 9333 internal`, então não há resultado.
-* [ ] `AC-E05.2`: Dado `scripts/flow_driver.py` e `scripts`, quando rodar `grep -rnw 9333 scripts` e `grep -rn "new_page" scripts`, então não há resultado.
-* [ ] `AC-E05.3`: Dado o comando `abrir-flow`, quando o código é lido, então ele não lança o Chrome e só confere a porta 9222.
-* [ ] `AC-E05.4`: Dado o requisito de Flow no DAG, quando o pré-voo roda sem Chrome na 9222, então o Stop-Gate `[1][2][0]` abre. Se o Chrome responde, o requisito passa em silêncio.
-* [ ] `AC-E05.5`: Dado o driver do Flow, quando o teste injeta uma conexão CDP, então ele anexa a uma aba existente do usuário e nunca chama `new_page`.
+* [x] `AC-E05.1`: Dado o código Go, quando rodar `grep -rnw 9333 internal`, então não há resultado.
+* [x] `AC-E05.2`: Dado `scripts/flow_driver.py` e `scripts`, quando rodar `grep -rnw 9333 scripts` e `grep -rn "new_page" scripts`, então não há resultado.
+* [x] `AC-E05.3`: Dado o comando `abrir-flow`, quando o código é lido, então ele não lança o Chrome e só confere a porta 9222.
+* [x] `AC-E05.4`: Dado o requisito de Flow no DAG, quando o pré-voo roda sem Chrome na 9222, então o Stop-Gate `[1][2][0]` abre. Se o Chrome responde, o requisito passa em silêncio.
+* [x] `AC-E05.5`: Dado o driver do Flow, quando o teste injeta uma conexão CDP, então ele anexa a uma aba existente do usuário e nunca chama `new_page`.
 
 ### Épico 06: Backlog (Objetivo 6)
 
-* [ ] `AC-E06.1`: Dado `docs/backlog/BACKLOG_VIDEO_ANIMADO.md`, quando ler o item BL-03, então ele diz que os cortes 9:16 já existem em `internal/video/motor/cortes.go`.
+* [x] `AC-E06.1`: Dado `docs/backlog/BACKLOG_VIDEO_ANIMADO.md`, quando ler o item BL-03, então ele diz que os cortes 9:16 já existem em `internal/video/motor/cortes.go`.
 
 ### Requisitos não funcionais
 
-* [ ] `AC-NF.1`: Dado o repositório, quando rodar `go test -count=1 ./...`, então o exit code é 0.
-* [ ] `AC-NF.2`: Dado os pacotes de vídeo, quando rodar `go test -cover ./internal/video/...`, então cada pacote tem cobertura de 95% ou mais.
-* [ ] `AC-NF.3`: Dado o código, quando rodar `GOOS=linux go vet ./...` e `GOOS=darwin go vet ./...`, então ambos retornam exit code 0.
-* [ ] `AC-NF.4`: Dado o código de produção, quando procurar `TODO`, `panic("not implemented")` e funções vazias, então não há resultado.
-* [ ] `AC-NF.5`: Dado o `go.mod`, quando rodar `git diff --exit-code go.mod go.sum`, então não há diferença.
-* [ ] `AC-NF.6`: Dado `motor-local/`, quando rodar `git diff --exit-code motor-local`, então não há diferença.
+* [x] `AC-NF.1`: Dado o repositório, quando rodar `go test -count=1 ./...`, então o exit code é 0.
+* [x] `AC-NF.2`: Dado os pacotes de vídeo, quando rodar `go test -cover ./internal/video/...`, então cada pacote tem cobertura de 95% ou mais.
+* [x] `AC-NF.3`: Dado o código, quando rodar `GOOS=linux go vet ./...` e `GOOS=darwin go vet ./...`, então ambos retornam exit code 0.
+* [x] `AC-NF.4`: Dado o código de produção, quando procurar `TODO`, `panic("not implemented")` e funções vazias, então não há resultado.
+* [x] `AC-NF.5`: Dado o `go.mod`, quando rodar `git diff --exit-code go.mod go.sum`, então não há diferença.
+* [x] `AC-NF.6`: Dado `motor-local/`, quando rodar `git diff --exit-code motor-local`, então não há diferença.
 
 ### Rastreabilidade
 

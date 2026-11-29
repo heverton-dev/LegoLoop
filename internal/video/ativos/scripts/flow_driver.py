@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Driver autoral LegoLoop para Google Flow via Chrome CDP (porta 9333)."""
+"""Driver autoral LegoLoop para Google Flow via Chrome CDP (porta 9222)."""
 import argparse
 import base64
 import json
@@ -28,7 +28,9 @@ def anexar_ref(pg, termo):
 def criar_projeto(p, cdp_url):
     browser = p.chromium.connect_over_cdp(cdp_url)
     ctx = browser.contexts[0]
-    pg = next((x for x in ctx.pages if "flow.google.com" in x.url), None) or ctx.new_page()
+    if not ctx.pages:
+        sys.exit("nenhuma aba aberta encontrada no Chrome do Flow")
+    pg = next((x for x in ctx.pages if "flow.google.com" in x.url), None) or ctx.pages[0]
     pg.goto("https://flow.google.com/", wait_until="domcontentloaded")
     pg.wait_for_timeout(2500)
     if "/about" in pg.url or "accounts.google.com" in pg.url or "signin" in pg.url:
@@ -69,9 +71,11 @@ def main():
             sys.exit("--flow-projeto, --prompt e --saida-arquivo sao obrigatorios para gerar")
         browser = p.chromium.connect_over_cdp(args.cdp)
         ctx = browser.contexts[0]
+        if not ctx.pages:
+            sys.exit("nenhuma aba aberta encontrada no Chrome do Flow")
         pg = next((x for x in ctx.pages if args.flow_projeto in x.url), None)
         if not pg:
-            pg = ctx.new_page()
+            pg = next((x for x in ctx.pages if "flow.google.com" in x.url), None) or ctx.pages[0]
             pg.goto(f"https://flow.google.com/project/{args.flow_projeto}", wait_until="domcontentloaded")
         pg.wait_for_timeout(2000)
         if args.flow_projeto not in pg.url:

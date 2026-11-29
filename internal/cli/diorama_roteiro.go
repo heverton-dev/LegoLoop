@@ -19,6 +19,8 @@ Subcomandos:
   validar-config   --projeto DIR [--catalogo ARQ] [--json]
   coletar          --projeto DIR [--acervo ARQ] [--catalogo ARQ] [--json]
   validar-roteiro  --projeto DIR [--catalogo ARQ] [--json]
+  executar         --projeto DIR [--acervo DIR] [--catalogo ARQ] [--json]
+  sonda-fontes     --projeto DIR [--catalogo ARQ] [--json]
 `
 
 func cmdDioramaRoteiro(ctx context.Context, args []string, d Deps) int {
@@ -35,6 +37,10 @@ func cmdDioramaRoteiro(ctx context.Context, args []string, d Deps) int {
 		return cmdDioramaColetar(ctx, args[1:], d)
 	case "validar-roteiro":
 		return cmdDioramaValidarRoteiro(args[1:], d)
+	case "executar":
+		return cmdDioramaExecutar(ctx, args[1:], d)
+	case "sonda-fontes":
+		return cmdDioramaSondaFontes(ctx, args[1:], d)
 	default:
 		fmt.Fprintf(d.Stderr, "subcomando desconhecido %q\n%s", args[0], usoDioramaRoteiro)
 		return 2
@@ -142,6 +148,50 @@ func cmdDioramaValidarRoteiro(args []string, d Deps) int {
 	rel := roteiro.ValidarRoteiro(sc, proj, cat)
 	code := 0
 	if !rel.Aprovado {
+		code = 1
+	}
+	return responderDiorama(d, emJSON, rel, code)
+}
+
+func cmdDioramaExecutar(ctx context.Context, args []string, d Deps) int {
+	projDir, acervoArg, catPath, emJSON, ok := parseDioramaFlags("executar", args, d.Stderr)
+	if !ok {
+		return 0
+	}
+	proj, marca, cat, err := carregarConfigDiorama(projDir, catPath)
+	if err != nil {
+		return responderDiorama(d, emJSON, map[string]any{"ok": false, "erro": err.Error()}, 1)
+	}
+	acervoPath := acervoArg
+	if acervoPath == "" {
+		acervoPath = filepath.Join(projDir, "acervo", "temas.json")
+	}
+	proc := &roteiro.Processo{}
+	res, err := proc.Executar(ctx, roteiro.OpcoesExecucao{
+		ProjetoDir: projDir,
+		AcervoPath: acervoPath,
+		Projeto:    proj,
+		Marca:      marca,
+		Catalogo:   cat,
+	})
+	if err != nil {
+		return responderDiorama(d, emJSON, map[string]any{"ok": false, "erro": err.Error()}, 1)
+	}
+	return responderDiorama(d, emJSON, map[string]any{"ok": true, "resultado": res}, 0)
+}
+
+func cmdDioramaSondaFontes(ctx context.Context, args []string, d Deps) int {
+	projDir, _, catPath, emJSON, ok := parseDioramaFlags("sonda-fontes", args, d.Stderr)
+	if !ok {
+		return 0
+	}
+	proj, cat, err := carregarProjetoECatalogo(projDir, catPath)
+	if err != nil {
+		return responderDiorama(d, emJSON, map[string]any{"ok": false, "erro": err.Error()}, 1)
+	}
+	rel := roteiro.SondarFontes(ctx, proj, cat, nil)
+	code := 0
+	if rel.TotalOk == 0 {
 		code = 1
 	}
 	return responderDiorama(d, emJSON, rel, code)

@@ -5,7 +5,9 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"os"
 
+	"github.com/heverton-dev/LegoLoop/internal/prevoo"
 	"github.com/heverton-dev/LegoLoop/internal/video/render"
 )
 
@@ -103,5 +105,55 @@ func cmdVideoRenderExecutar(ctx context.Context, args []string, d Deps) int {
 		return 1
 	}
 	fmt.Fprintf(d.Stdout, "render concluído: encoder %s, %.1f LUFS, %d saídas\n", rel.Encoder, rel.LUFS, len(rel.Renders))
+	return 0
+}
+
+const usoVideoAnimado = `Uso: legoloop video-animado <subcomando> [opções]
+
+Subcomandos:
+  prevoo    [--projeto DIR] [--json]   executa o pré-voo agregado dos 14 Processos de vídeo animado
+`
+
+func cmdVideoAnimado(ctx context.Context, args []string, d Deps) int {
+	if len(args) == 0 || args[0] == "-h" || args[0] == "--help" || args[0] == "help" {
+		fmt.Fprint(d.Stdout, usoVideoAnimado)
+		return 0
+	}
+	switch args[0] {
+	case "prevoo":
+		return cmdVideoAnimadoPrevoo(ctx, args[1:], d)
+	default:
+		fmt.Fprintf(d.Stderr, "subcomando desconhecido %q\n%s", args[0], usoVideoAnimado)
+		return 2
+	}
+}
+
+func cmdVideoAnimadoPrevoo(ctx context.Context, args []string, d Deps) int {
+	fs := flag.NewFlagSet("video-animado prevoo", flag.ContinueOnError)
+	fs.SetOutput(d.Stderr)
+	projeto := fs.String("projeto", ".", "diretório do projeto de vídeo")
+	if err := fs.Parse(args); err != nil {
+		return 0
+	}
+	reqs, err := prevoo.CarregarRequisitosVideoAnimado(".")
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "video-animado prevoo: carregar requisitos: %v\n", err)
+		return 1
+	}
+	cfg := prevoo.Config{
+		Requisitos:  reqs,
+		SO:          prevoo.DetectarSO(),
+		Detector:    prevoo.DetectorPadrao{BaseDir: *projeto},
+		Instalador:  prevoo.InstaladorShell{Stdout: d.Stdout, Stderr: d.Stderr},
+		Perguntador: &prevoo.PerguntadorChat{Leitor: os.Stdin, Saida: d.Stdout},
+		Out:         d.Stdout,
+		ErrOut:      d.Stderr,
+	}
+	res, err := prevoo.ExecutarPreVooAgregado(ctx, cfg, reqs)
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "video-animado prevoo: %v\n", err)
+		return 1
+	}
+	fmt.Fprintf(d.Stdout, "pré-voo agregado aprovado: %d requisitos checados em %v\n", len(res.Itens), res.Duracao)
 	return 0
 }

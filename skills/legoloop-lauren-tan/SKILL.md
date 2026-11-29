@@ -22,7 +22,7 @@ suggested_model: sonnet
 **Quando NÃO usar:** Para prototipagem descartável sem critérios formais de modelagem.
 
 * **Consumes:** Contexto inicial em `docs/intents/`.
-* **Produces:** `docs/intents/INTENT.md`, `docs/specs/SPEC.md`, `docs/plans/PLAN.md`, relatórios de TDD, relatório formal e retrospectiva em `docs/reports/RETRO.md`.
+* **Produces:** `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md`, `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md`, `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md`, relatórios de TDD, relatório formal e retrospectiva em `docs/reports/RETRO.md`.
 
 ---
 
@@ -32,9 +32,9 @@ O processo organiza-se em 6 subprocessos estritos:
 
 | Nó ID | Nome do Nó | Tipo / Ref | Saída / Gate |
 | :--- | :--- | :--- | :--- |
-| `subprocesso-1-intencao-dominio` | Intenção & Modelagem de Domínio | `skills/aidd-lauren` | `docs/intents/INTENT.md` |
-| `subprocesso-2-arquitetura-exploracao` | Arquitetura & Exploração Competitiva | `skills/aidd-lauren` | `docs/specs/SPEC.md` |
-| `subprocesso-3-decomposicao-verificavel` | Decomposição em Unidades Verificáveis | `skills/aidd-lauren` | `docs/plans/PLAN.md` |
+| `subprocesso-1-intencao-dominio` | Intenção & Modelagem de Domínio | `skills/aidd-lauren` | `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md` |
+| `subprocesso-2-arquitetura-exploracao` | Arquitetura & Exploração Competitiva | `skills/aidd-lauren` | `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md` |
+| `subprocesso-3-decomposicao-verificavel` | Decomposição em Unidades Verificáveis | `skills/aidd-lauren` | `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md` |
 | `subprocesso-4-construcao-tdd` | Construção Rigorosa TDD | `skills/aidd-lauren` | `docs/reports/TDD_REPORT.md` |
 | `subprocesso-5-verificacao-artefato-real` | Verificação Formal no Artefato Real | `skills/aidd-lauren` | `docs/reports/REPORT.md` |
 | `subprocesso-6-unslop-ship` | Higiene de Código (Unslop) & Ship | `skills/aidd-lauren` | `docs/reports/RETRO.md` |
@@ -43,9 +43,9 @@ O processo organiza-se em 6 subprocessos estritos:
 
 ## 3. Procedimento Operacional Passo a Passo
 
-1. **Intenção & Modelagem de Domínio (`subprocesso-1-intencao-dominio`):** Modelar entidades puras e restrições formais de domínio em `docs/intents/INTENT.md`.
-2. **Arquitetura & Exploração Competitiva (`subprocesso-2-arquitetura-exploracao`):** Definir fronteiras arquiteturais e especificações estruturadas em `docs/specs/SPEC.md`.
-3. **Decomposição em Unidades Verificáveis (`subprocesso-3-decomposicao-verificavel`):** Dividir entregáveis em unidades atômicas com testes no plano `docs/plans/PLAN.md`.
+1. **Intenção & Modelagem de Domínio (`subprocesso-1-intencao-dominio`):** Modelar entidades puras e restrições formais de domínio em `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md`.
+2. **Arquitetura & Exploração Competitiva (`subprocesso-2-arquitetura-exploracao`):** Definir fronteiras arquiteturais e especificações estruturadas em `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md`.
+3. **Decomposição em Unidades Verificáveis (`subprocesso-3-decomposicao-verificavel`):** Dividir entregáveis em unidades atômicas com testes no plano `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md`.
 4. **Construção Rigorosa TDD (`subprocesso-4-construcao-tdd`):** Desenvolver testes unitários que falham antes da implementação e comprovar com `docs/reports/TDD_REPORT.md`.
 5. **Verificação Formal no Artefato Real (`subprocesso-5-verificacao-artefato-real`):** Testar binários e ambientes em runtime real, compilando o relatório `docs/reports/REPORT.md`.
 6. **Higiene de Código (Unslop) & Ship (`subprocesso-6-unslop-ship`):** Eliminar redundâncias, polir abstrações e registrar retro em `docs/reports/RETRO.md`.

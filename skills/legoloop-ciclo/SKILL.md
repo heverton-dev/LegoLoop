@@ -3,8 +3,8 @@ name: legoloop-ciclo
 description: Processo composto que encadeia concepção, especificação e planejamento.
 consumes: Artifact:Home
 produces: Artifact:Plan
-artifact: docs/plans/PLAN.md
-gate: file_exists('docs/plans/PLAN.md')
+artifact: docs/plans/${DATA}_PLAN_${TEMA}.md
+gate: file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')
 suggested_model: sonnet
 ---
 
@@ -32,10 +32,10 @@ suggested_model: sonnet
 
 1. **Concepção (`legoloop-concepcao`):**
    - Entrevista socrática e alinhamento de intenção até atingir confiança estrita.
-   - Gera e aprova a INTENT canônica (`docs/intents/INTENT.md`) no Stop-Gate 01.
+   - Gera e aprova a INTENT canônica (`docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md`) no Stop-Gate 01.
 2. **Especificação (`legoloop-especificacao`):**
    - Formalização de requisitos binários EARS/ASD-STE100 a partir da INTENT.
-   - Gera e aprova a SPEC formal (`docs/specs/SPEC.md`) no Stop-Gate 02.
+   - Gera e aprova a SPEC formal (`docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md`) no Stop-Gate 02.
 3. **Planejamento (`legoloop-planejamento`):**
    - Decomposição técnica em tickets e validação da cadeia de upstream.
    - Gera PLAN, ROUTE e DAG e aprova no Stop-Gate 03.
@@ -47,3 +47,5 @@ suggested_model: sonnet
 1. **NUNCA** execute a especificação sem a INTENT ter sido aprovada no Stop-Gate 01.
 2. **NUNCA** execute o planejamento sem a SPEC ter sido aprovada no Stop-Gate 02.
 3. **NUNCA** pule nenhum dos três subprocessos do ciclo canônico.
+4. **NUNCA** grave INTENT, SPEC, PLAN, ROUTE ou DAG sem data. O nome é `YYYY-MM-DD_<TIPO>_<TEMA>.<ext>`. NUNCA crie cópia ou alias sem data (`INTENT.md`, `SPEC.md`, `PLAN.md`, `ROUTE.json`).
+5. Rodando pelo runner, informe `--var DATA=AAAA-MM-DD --var TEMA=<TEMA>`. Sem as duas variáveis o runner recusa o DAG.

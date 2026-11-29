@@ -14,9 +14,9 @@ import (
 )
 
 func TestInstalarSkills(t *testing.T) {
-	// 0. Quantidade canônica de funções nativas (51 skills embutidas no ecossistema (kraften-deploy acrescentou legoloop-kraften-deploy; video-animado acrescentou legoloop-video-animado; video-render e video-distribuicao acrescentaram 2 em 2026-11-27))
-	if len(skills.FuncoesNativas) != 54 {
-		t.Fatalf("esperava 54 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
+	// 0. Quantidade canônica de funções nativas (54 + 14 novos processos de elevar etapas a processos = 68 embutidas)
+	if len(skills.FuncoesNativas) != 68 {
+		t.Fatalf("esperava 68 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
 	}
 	for _, nome := range []string{"legoloop-video-rea-transcrever", "legoloop-video-rea-relatorio", "legoloop-auditoria-atomica", "legoloop-diagram-design", "legoloop-matriz", "legoloop-diorama-roteiro", "legoloop-diorama-ativos"} {
 		if _, err := skills.ObterSkill(nome); err != nil {

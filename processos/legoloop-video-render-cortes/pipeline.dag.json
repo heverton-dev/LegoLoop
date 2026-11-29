@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 8b do video animado: produz cortes de 15 a 59s em renders/shorts/.",
+  "entradas": [
+    {
+      "artefato": "timeline.json",
+      "comando": "legoloop video-render executar",
+      "produzido_por": "legoloop-video-render-timeline"
+    }
+  ],
+  "id": "legoloop-video-render-cortes",
+  "name": "legoloop-video-render-cortes",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-render",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_cortes_verticais",
+      "name": "Extracao automatica de cortes de ritmo 9:16",
+      "nature": "micro",
+      "output": {
+        "artifact": "renders/shorts/corte_01.mp4",
+        "gate": "file_exists('renders/shorts/corte_01.mp4')"
+      },
+      "ref": "legoloop video-render executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_cortes_verticais"
+      ],
+      "id": "n02_stop_gate_cortes",
+      "name": "Aprovacao humana dos cortes verticais",
+      "nature": "micro",
+      "output": {
+        "artifact": "renders/shorts/manifesto.json",
+        "gate": "file_exists('renders/shorts/manifesto.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "ffmpeg",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "sudo apt install ffmpeg",
+        "macos": "brew install ffmpeg",
+        "windows": "winget install Gyan.FFmpeg"
+      },
+      "nome": "ffmpeg",
+      "obrigatorio": false
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

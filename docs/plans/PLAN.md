@@ -56,7 +56,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-00` — T00: molde universal de pre-voo (internal/prevoo) com requisitos, entradas, Stop-Gate 1/2/0, 3 SO e agregador
 * **Iniciativa:** `ELEV` | **Épico:** `E07` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `[]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -70,7 +70,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-01` — Migrar o pre-voo de roteiro e ativos para delegar ao molde
 * **Iniciativa:** `ELEV` | **Épico:** `E07` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -94,7 +94,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-02` — Validador de DAG: no de Stop-Gate com entrada e saida, id e nome obrigatorios (ErrInvalidProcess)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -108,7 +108,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-03` — Processo legoloop-video-roteiro-entrevista (Etapa 0)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -122,7 +122,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-04` — Processo legoloop-video-roteiro-descoberta (Etapa 1)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -136,7 +136,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-05` — Processo legoloop-video-roteiro-redacao (Etapa 2)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -150,7 +150,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-06` — Processo legoloop-video-ativos-elenco (Etapa 3)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -164,7 +164,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-07` — Processo legoloop-video-ativos-cenarios (Etapa 4)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -178,7 +178,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-08` — Processo legoloop-video-ativos-storyboard (Etapa 5)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -192,7 +192,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-09` — Processo legoloop-video-render-voz (Etapa 6) com Stop-Gate novo de aprovacao do audio
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -206,7 +206,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-10` — Processo legoloop-video-render-timeline (Etapa 7)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -220,7 +220,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-11` — Processo legoloop-video-render-mix (Etapa 8) com Stop-Gate novo de aprovacao do video renderizado
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -234,7 +234,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-12` — Processo legoloop-video-render-cortes (Etapa 8b) sobre internal/video/motor/cortes.go
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -248,7 +248,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-13` — Processo legoloop-video-distribuicao-revisao (Etapa 9)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -262,7 +262,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-14` — Processo legoloop-video-distribuicao-vitrine (Etapa 10)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -276,7 +276,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-15` — Processo legoloop-video-distribuicao-agenda (Etapas 11 e 11b)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -290,7 +290,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-16` — Processo legoloop-video-distribuicao-aprendizado (Etapas 12 e 13)
 * **Iniciativa:** `ELEV` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-00","TICK-ELEV-02","SG-E07"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -314,7 +314,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-17` — Composto legoloop-video-roteiro chama os 3 filhos por subprocesso
 * **Iniciativa:** `ELEV` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-03","TICK-ELEV-04","TICK-ELEV-05","SG-E01"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -328,7 +328,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-18` — Composto legoloop-video-ativos chama os 3 filhos por subprocesso
 * **Iniciativa:** `ELEV` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-06","TICK-ELEV-07","TICK-ELEV-08","SG-E01"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -342,7 +342,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-19` — Composto legoloop-video-render chama os 4 filhos por subprocesso
 * **Iniciativa:** `ELEV` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-09","TICK-ELEV-10","TICK-ELEV-11","TICK-ELEV-12","SG-E01"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -356,7 +356,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-20` — Composto legoloop-video-distribuicao chama os 4 filhos por subprocesso
 * **Iniciativa:** `ELEV` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-13","TICK-ELEV-14","TICK-ELEV-15","TICK-ELEV-16","SG-E01"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -370,7 +370,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-21` — Macroprocesso legoloop-video-animado compoe os 4 compostos; comandos atuais intactos
 * **Iniciativa:** `ELEV` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-17","TICK-ELEV-18","TICK-ELEV-19","TICK-ELEV-20","SG-E01"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -394,7 +394,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-22` — Pre-voo agregador do macro e de cada composto, sem requisito repetido, em ate 300 ms
 * **Iniciativa:** `ELEV` | **Épico:** `E03` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-21","SG-E02"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -408,7 +408,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-23` — Pre-voo nas vias do Studio (cartao com 3 botoes) e de agentes (pergunta no chat)
 * **Iniciativa:** `ELEV` | **Épico:** `E03` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-22","SG-E02"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -432,7 +432,7 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 #### Ticket `TICK-ELEV-24` — Sonda HTTP de fontes vira Gate de entrada do Processo descoberta
 * **Iniciativa:** `ELEV` | **Épico:** `E04` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
 * **Dependências:** `["TICK-ELEV-01","TICK-ELEV-04","SG-E03"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -454,9 +454,9 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 ### Épico 05 — Épico E05
 
 #### Ticket `TICK-ELEV-25` — Flow na porta 9222, na aba do usuario, sem 9333 e sem new_page
-* **Iniciativa:** `ELEV` | **Épico:** `E05` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
+* **Iniciativa:** `ELEV` | **Épico:** `E05` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `DONE`
 * **Dependências:** `["TICK-ELEV-01","SG-E04"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
@@ -478,9 +478,9 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 ### Épico 06 — Épico E06
 
 #### Ticket `TICK-ELEV-26` — Corrigir o BL-03 do backlog: cortes 9:16 ja existem
-* **Iniciativa:** `ELEV` | **Épico:** `E06` | **Nature:** `nano` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `PENDING`
+* **Iniciativa:** `ELEV` | **Épico:** `E06` | **Nature:** `nano` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `DONE`
 * **Dependências:** `["SG-E05"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-fast` · Effort `low` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `8000` tokens · Teto de saída `300` tokens · Rollback `stash_changes`
@@ -502,9 +502,9 @@ covers: [AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5, AC-E07.6, AC-E01.1, A
 ### Épico 08 — Épico E08
 
 #### Ticket `TICK-ELEV-27` — Fechamento: suite completa, vet em 3 SO, gofmt, sem TODO, go.mod e motor-local intactos
-* **Iniciativa:** `ELEV` | **Épico:** `E08` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `PENDING`
+* **Iniciativa:** `ELEV` | **Épico:** `E08` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `DONE`
 * **Dependências:** `["TICK-ELEV-22","TICK-ELEV-23","TICK-ELEV-24","TICK-ELEV-25","TICK-ELEV-26","SG-E06"]`
-* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Isolamento:** Workspace `local` · Executor `native_swarm` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`

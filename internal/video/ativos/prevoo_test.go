@@ -111,11 +111,11 @@ func TestPreVooAprovadoModoFlowComTrava(t *testing.T) {
 		t.Fatalf("erro inesperado: %v", err)
 	}
 	if rel.Bloqueado {
-		t.Fatalf("pre-voo nao deveria bloquear com CDP 9333 e modulos ativos: %+v", rel)
+		t.Fatalf("pre-voo nao deveria bloquear com CDP 9222 e modulos ativos: %+v", rel)
 	}
 }
 
-func TestPreVooBloqueiaFlowSemChrome9333OuSemRembg(t *testing.T) {
+func TestPreVooBloqueiaFlowSemChrome9222OuSemRembg(t *testing.T) {
 	srvOff := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.WriteHeader(http.StatusServiceUnavailable)
 	}))

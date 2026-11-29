@@ -30,11 +30,13 @@
   "nodes": [
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/prevoo/",
-        "./internal/dag/"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-00: T00: molde universal de pre-voo (internal/prevoo) com requisitos, entradas, Stop-Gate 1/2/0, 3 SO e agregador. Criterios AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.6, AC-E03.1, AC-E03.2, AC-E03.3, AC-E03.4, AC-E03.5, AC-E03.6, AC-E03.7, AC-E03.8, AC-E03.10 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/prevoo/prevoo.go, internal/prevoo/requisitos.go, internal/prevoo/agregador.go, internal/prevoo/prevoo_test.go, internal/dag/requisitos.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/prevoo/ ./internal/dag/ \u0026\u0026 go vet ./internal/prevoo/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "internal/prevoo/prevoo.go",
@@ -53,7 +55,7 @@
       "depends_on": [],
       "id": "TICK-ELEV-00",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -69,6 +71,7 @@
         "artifact": "scratch/gates/TICK-ELEV-00.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/prevoo/prevoo.go') \u0026\u0026 file_exists('internal/prevoo/requisitos.go') \u0026\u0026 file_exists('internal/prevoo/agregador.go') \u0026\u0026 file_exists('internal/prevoo/prevoo_test.go') \u0026\u0026 file_exists('internal/dag/requisitos.go')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -97,11 +100,13 @@
     },
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/video/roteiro/",
-        "./internal/video/ativos/"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-01: Migrar o pre-voo de roteiro e ativos para delegar ao molde. Criterios AC-E07.5 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/video/roteiro/prevoo.go, internal/video/ativos/prevoo.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/video/roteiro/ ./internal/video/ativos/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "internal/video/roteiro/prevoo.go",
@@ -117,7 +122,7 @@
       ],
       "id": "TICK-ELEV-01",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -133,6 +138,7 @@
         "artifact": "scratch/gates/TICK-ELEV-01.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/video/roteiro/prevoo.go') \u0026\u0026 file_exists('internal/video/ativos/prevoo.go')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -181,11 +187,13 @@
     },
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/dag/",
-        "./internal/cli/"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-02: Validador de DAG: no de Stop-Gate com entrada e saida, id e nome obrigatorios (ErrInvalidProcess). Criterios AC-E01.2, AC-E01.3 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/dag/parse.go, internal/cli/cli.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/dag/ ./internal/cli/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "internal/dag/parse.go",
@@ -202,7 +210,7 @@
       ],
       "id": "TICK-ELEV-02",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -218,6 +226,7 @@
         "artifact": "scratch/gates/TICK-ELEV-02.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/dag/parse.go') \u0026\u0026 file_exists('internal/cli/cli.go')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -240,6 +249,15 @@
       }
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-03: Processo legoloop-video-roteiro-entrevista (Etapa 0). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-roteiro-entrevista/pipeline.dag.json, skills/legoloop-video-roteiro-entrevista/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-entrevista/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-roteiro-entrevista/pipeline.dag.json",
         "skills/legoloop-video-roteiro-entrevista/SKILL.md",
@@ -256,7 +274,7 @@
       ],
       "id": "TICK-ELEV-03",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -272,6 +290,7 @@
         "artifact": "scratch/gates/TICK-ELEV-03.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-entrevista/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -290,6 +309,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-04: Processo legoloop-video-roteiro-descoberta (Etapa 1). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-roteiro-descoberta/pipeline.dag.json, skills/legoloop-video-roteiro-descoberta/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json",
         "skills/legoloop-video-roteiro-descoberta/SKILL.md",
@@ -306,7 +334,7 @@
       ],
       "id": "TICK-ELEV-04",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -322,6 +350,7 @@
         "artifact": "scratch/gates/TICK-ELEV-04.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -340,6 +369,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-05: Processo legoloop-video-roteiro-redacao (Etapa 2). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-roteiro-redacao/pipeline.dag.json, skills/legoloop-video-roteiro-redacao/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-redacao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-roteiro-redacao/pipeline.dag.json",
         "skills/legoloop-video-roteiro-redacao/SKILL.md",
@@ -356,7 +394,7 @@
       ],
       "id": "TICK-ELEV-05",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -372,6 +410,7 @@
         "artifact": "scratch/gates/TICK-ELEV-05.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-redacao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/roteiro/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -390,6 +429,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-06: Processo legoloop-video-ativos-elenco (Etapa 3). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-ativos-elenco/pipeline.dag.json, skills/legoloop-video-ativos-elenco/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-elenco/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-ativos-elenco/pipeline.dag.json",
         "skills/legoloop-video-ativos-elenco/SKILL.md",
@@ -406,7 +454,7 @@
       ],
       "id": "TICK-ELEV-06",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -422,6 +470,7 @@
         "artifact": "scratch/gates/TICK-ELEV-06.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-elenco/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -440,6 +489,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-07: Processo legoloop-video-ativos-cenarios (Etapa 4). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-ativos-cenarios/pipeline.dag.json, skills/legoloop-video-ativos-cenarios/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-cenarios/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-ativos-cenarios/pipeline.dag.json",
         "skills/legoloop-video-ativos-cenarios/SKILL.md",
@@ -456,7 +514,7 @@
       ],
       "id": "TICK-ELEV-07",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -472,6 +530,7 @@
         "artifact": "scratch/gates/TICK-ELEV-07.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-cenarios/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -490,6 +549,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-08: Processo legoloop-video-ativos-storyboard (Etapa 5). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-ativos-storyboard/pipeline.dag.json, skills/legoloop-video-ativos-storyboard/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-storyboard/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-ativos-storyboard/pipeline.dag.json",
         "skills/legoloop-video-ativos-storyboard/SKILL.md",
@@ -506,7 +574,7 @@
       ],
       "id": "TICK-ELEV-08",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -522,6 +590,7 @@
         "artifact": "scratch/gates/TICK-ELEV-08.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos-storyboard/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/ativos/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -540,6 +609,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-09: Processo legoloop-video-render-voz (Etapa 6) com Stop-Gate novo de aprovacao do audio. Criterios AC-E01.1, AC-E01.4, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-render-voz/pipeline.dag.json, skills/legoloop-video-render-voz/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-voz/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-render-voz/pipeline.dag.json",
         "skills/legoloop-video-render-voz/SKILL.md",
@@ -556,7 +634,7 @@
       ],
       "id": "TICK-ELEV-09",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -572,6 +650,7 @@
         "artifact": "scratch/gates/TICK-ELEV-09.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-voz/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -590,6 +669,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-10: Processo legoloop-video-render-timeline (Etapa 7). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-render-timeline/pipeline.dag.json, skills/legoloop-video-render-timeline/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-timeline/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-render-timeline/pipeline.dag.json",
         "skills/legoloop-video-render-timeline/SKILL.md",
@@ -606,7 +694,7 @@
       ],
       "id": "TICK-ELEV-10",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -622,6 +710,7 @@
         "artifact": "scratch/gates/TICK-ELEV-10.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-timeline/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -640,6 +729,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-11: Processo legoloop-video-render-mix (Etapa 8) com Stop-Gate novo de aprovacao do video renderizado. Criterios AC-E01.1, AC-E01.5, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-render-mix/pipeline.dag.json, skills/legoloop-video-render-mix/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-mix/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-render-mix/pipeline.dag.json",
         "skills/legoloop-video-render-mix/SKILL.md",
@@ -656,7 +754,7 @@
       ],
       "id": "TICK-ELEV-11",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -672,6 +770,7 @@
         "artifact": "scratch/gates/TICK-ELEV-11.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-mix/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/render/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -690,6 +789,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-12: Processo legoloop-video-render-cortes (Etapa 8b) sobre internal/video/motor/cortes.go. Criterios AC-E01.1, AC-E01.6, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-render-cortes/pipeline.dag.json, skills/legoloop-video-render-cortes/SKILL.md, internal/video/motor/cortes.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-cortes/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/motor/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-render-cortes/pipeline.dag.json",
         "skills/legoloop-video-render-cortes/SKILL.md",
@@ -708,7 +816,7 @@
       ],
       "id": "TICK-ELEV-12",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -724,6 +832,7 @@
         "artifact": "scratch/gates/TICK-ELEV-12.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render-cortes/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/motor/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -742,6 +851,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-13: Processo legoloop-video-distribuicao-revisao (Etapa 9). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-distribuicao-revisao/pipeline.dag.json, skills/legoloop-video-distribuicao-revisao/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-revisao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-distribuicao-revisao/pipeline.dag.json",
         "skills/legoloop-video-distribuicao-revisao/SKILL.md",
@@ -758,7 +876,7 @@
       ],
       "id": "TICK-ELEV-13",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -774,6 +892,7 @@
         "artifact": "scratch/gates/TICK-ELEV-13.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-revisao/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -792,6 +911,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-14: Processo legoloop-video-distribuicao-vitrine (Etapa 10). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json, skills/legoloop-video-distribuicao-vitrine/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json",
         "skills/legoloop-video-distribuicao-vitrine/SKILL.md",
@@ -808,7 +936,7 @@
       ],
       "id": "TICK-ELEV-14",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -824,6 +952,7 @@
         "artifact": "scratch/gates/TICK-ELEV-14.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -842,6 +971,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-15: Processo legoloop-video-distribuicao-agenda (Etapas 11 e 11b). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-distribuicao-agenda/pipeline.dag.json, skills/legoloop-video-distribuicao-agenda/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-agenda/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-distribuicao-agenda/pipeline.dag.json",
         "skills/legoloop-video-distribuicao-agenda/SKILL.md",
@@ -858,7 +996,7 @@
       ],
       "id": "TICK-ELEV-15",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -874,6 +1012,7 @@
         "artifact": "scratch/gates/TICK-ELEV-15.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-agenda/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -892,6 +1031,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-16: Processo legoloop-video-distribuicao-aprendizado (Etapas 12 e 13). Criterios AC-E01.1, AC-E01.7 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json, skills/legoloop-video-distribuicao-aprendizado/SKILL.md. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json",
         "skills/legoloop-video-distribuicao-aprendizado/SKILL.md",
@@ -908,7 +1056,7 @@
       ],
       "id": "TICK-ELEV-16",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -924,6 +1072,7 @@
         "artifact": "scratch/gates/TICK-ELEV-16.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/video/distribuicao/')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -980,6 +1129,15 @@
       "type": "stop_gate"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-17: Composto legoloop-video-roteiro chama os 3 filhos por subprocesso. Criterios AC-E02.1 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-roteiro/pipeline.dag.json. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro/pipeline.dag.json. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-roteiro/pipeline.dag.json",
         "docs/specs/SPEC.md"
@@ -995,7 +1153,7 @@
       ],
       "id": "TICK-ELEV-17",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1011,6 +1169,7 @@
         "artifact": "scratch/gates/TICK-ELEV-17.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro/pipeline.dag.json')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1029,6 +1188,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-18: Composto legoloop-video-ativos chama os 3 filhos por subprocesso. Criterios AC-E02.1 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-ativos/pipeline.dag.json. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos/pipeline.dag.json. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-ativos/pipeline.dag.json",
         "docs/specs/SPEC.md"
@@ -1044,7 +1212,7 @@
       ],
       "id": "TICK-ELEV-18",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1060,6 +1228,7 @@
         "artifact": "scratch/gates/TICK-ELEV-18.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-ativos/pipeline.dag.json')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1078,6 +1247,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-19: Composto legoloop-video-render chama os 4 filhos por subprocesso. Criterios AC-E02.1 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-render/pipeline.dag.json. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render/pipeline.dag.json. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-render/pipeline.dag.json",
         "docs/specs/SPEC.md"
@@ -1094,7 +1272,7 @@
       ],
       "id": "TICK-ELEV-19",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1110,6 +1288,7 @@
         "artifact": "scratch/gates/TICK-ELEV-19.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-render/pipeline.dag.json')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1128,6 +1307,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-20: Composto legoloop-video-distribuicao chama os 4 filhos por subprocesso. Criterios AC-E02.1 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-distribuicao/pipeline.dag.json. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao/pipeline.dag.json. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-distribuicao/pipeline.dag.json",
         "docs/specs/SPEC.md"
@@ -1144,7 +1332,7 @@
       ],
       "id": "TICK-ELEV-20",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1160,6 +1348,7 @@
         "artifact": "scratch/gates/TICK-ELEV-20.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-distribuicao/pipeline.dag.json')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1178,6 +1367,15 @@
       "type": "unit_no"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-21: Macroprocesso legoloop-video-animado compoe os 4 compostos; comandos atuais intactos. Criterios AC-E02.2, AC-E02.3, AC-E02.4 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): processos/legoloop-video-animado/pipeline.dag.json, internal/cli/video_alias.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-animado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/cli/.... Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "processos/legoloop-video-animado/pipeline.dag.json",
         "internal/cli/video_alias.go",
@@ -1196,7 +1394,7 @@
       ],
       "id": "TICK-ELEV-21",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1212,6 +1410,7 @@
         "artifact": "scratch/gates/TICK-ELEV-21.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-animado/pipeline.dag.json \u0026\u0026 go test -count=1 ./internal/cli/...')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1259,11 +1458,13 @@
     },
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/prevoo/",
-        "./internal/cli/"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-22: Pre-voo agregador do macro e de cada composto, sem requisito repetido, em ate 300 ms. Criterios AC-E03.9 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/prevoo/agregador.go, internal/cli/video_alias.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/prevoo/ ./internal/cli/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "internal/prevoo/agregador.go",
@@ -1280,7 +1481,7 @@
       ],
       "id": "TICK-ELEV-22",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1296,6 +1497,7 @@
         "artifact": "scratch/gates/TICK-ELEV-22.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/prevoo/agregador.go') \u0026\u0026 file_exists('internal/cli/video_alias.go')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1319,11 +1521,13 @@
     },
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/studio/",
-        "./internal/prevoo/"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-23: Pre-voo nas vias do Studio (cartao com 3 botoes) e de agentes (pergunta no chat). Criterios AC-E03.11 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/studio/prevoo.go, internal/prevoo/perguntador.go. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/studio/ ./internal/prevoo/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "internal/studio/prevoo.go",
@@ -1340,7 +1544,7 @@
       ],
       "id": "TICK-ELEV-23",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1356,6 +1560,7 @@
         "artifact": "scratch/gates/TICK-ELEV-23.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studio/prevoo.go') \u0026\u0026 file_exists('internal/prevoo/perguntador.go')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1403,6 +1608,15 @@
       "type": "stop_gate"
     },
     {
+      "command": [
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-24: Sonda HTTP de fontes vira Gate de entrada do Processo descoberta. Criterios AC-E04.1, AC-E04.2, AC-E04.3 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/video/roteiro/prevoo.go, internal/video/roteiro/sonda.go, processos/legoloop-video-roteiro-descoberta/pipeline.dag.json. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/video/roteiro/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
+      ],
       "context_in": [
         "internal/video/roteiro/prevoo.go",
         "internal/video/roteiro/sonda.go",
@@ -1421,7 +1635,7 @@
       ],
       "id": "TICK-ELEV-24",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1437,6 +1651,7 @@
         "artifact": "scratch/gates/TICK-ELEV-24.json",
         "gate": "prompt('Execute manualmente e confirme exit code 0: go test -count=1 ./internal/video/roteiro/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-video-roteiro-descoberta/pipeline.dag.json')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1480,12 +1695,13 @@
     },
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/browser/",
-        "./internal/video/ativos/",
-        "./internal/cli/"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-25: Flow na porta 9222, na aba do usuario, sem 9333 e sem new_page. Criterios AC-E05.1, AC-E05.2, AC-E05.3, AC-E05.4, AC-E05.5 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): internal/browser/browser.go, internal/cli/diorama_ativos.go, internal/video/ativos/drivers.go, internal/video/ativos/prevoo.go, internal/video/ativos/scripts/flow_driver.py. Ciclo TDD obrigatorio: escreva ou ajuste o teste primeiro e rode para ver falhar (Red); implemente o codigo real sem stub nem TODO (Green); fatore mantendo funcoes com no maximo 35 linhas; prove que mutacao faz o teste falhar; valide com go test -count=1 ./internal/browser/ ./internal/video/ativos/ ./internal/cli/. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; sem global mutavel e sem ignorar erro com _; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo; gofmt e go vet limpos. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "internal/browser/browser.go",
@@ -1508,7 +1724,7 @@
       ],
       "id": "TICK-ELEV-25",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1524,6 +1740,7 @@
         "artifact": "scratch/gates/TICK-ELEV-25.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/browser.go') \u0026\u0026 file_exists('internal/cli/diorama_ativos.go') \u0026\u0026 file_exists('internal/video/ativos/drivers.go') \u0026\u0026 file_exists('internal/video/ativos/prevoo.go') \u0026\u0026 file_exists('internal/video/ativos/scripts/flow_driver.py')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1571,10 +1788,13 @@
     },
     {
       "command": [
-        "grep",
-        "-n",
-        "internal/video/motor/cortes.go",
-        "docs/backlog/BACKLOG_VIDEO_ANIMADO.md"
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-26: Corrigir o BL-03 do backlog: cortes 9:16 ja existem. Criterios AC-E06.1 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): docs/backlog/BACKLOG_VIDEO_ANIMADO.md. Edite diretamente o BL-03 em docs/backlog/BACKLOG_VIDEO_ANIMADO.md com Edit/Write para registrar que os cortes 9:16 ja existem em internal/video/motor/cortes.go e valide com grep -n \"internal/video/motor/cortes.go\" docs/backlog/BACKLOG_VIDEO_ANIMADO.md. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; nao toque BL-01 nem BL-02; taxonomia Lei 15 estrita; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "docs/backlog/BACKLOG_VIDEO_ANIMADO.md",
@@ -1588,7 +1808,7 @@
       ],
       "id": "TICK-ELEV-26",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1604,6 +1824,7 @@
         "artifact": "scratch/gates/TICK-ELEV-26.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/backlog/BACKLOG_VIDEO_ANIMADO.md')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "low",
@@ -1651,10 +1872,13 @@
     },
     {
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./..."
+        "claude",
+        "-p",
+        "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-ELEV-27: Fechamento: suite completa, vet em 3 SO, gofmt, sem TODO, go.mod e motor-local intactos. Criterios AC-NF.1, AC-NF.2, AC-NF.3, AC-NF.4, AC-NF.5, AC-NF.6 da SPEC docs/specs/2026-11-28_SPEC_ELEVAR_ETAPAS_A_PROCESSOS_NO_L.md (espelho docs/specs/SPEC.md); plano em docs/plans/PLAN.md. Arquivos permitidos (target_files): bin/legoloop.exe. Execute go test -count=1 ./..., go test -cover ./internal/video/..., go vet ./..., GOOS=linux go vet ./..., GOOS=darwin go vet ./..., go run ./tools/funclen internal, gofmt -l ., git diff --exit-code go.mod go.sum motor-local e go build -o bin/legoloop.exe ./cmd/legoloop. Regras inviolaveis: siga AGENTS.md; altere somente os target_files deste ticket; sem subagentes; sem commit nem push; sem nova dependencia em go.mod; nao toque motor-local/; pre-voo sem rede e sem ler valor de chave; Flow somente porta 9222 sem abrir aba nova; taxonomia Lei 15 estrita; todo comando de shell com timeout e \u003c /dev/null, sem heredoc e sem servidor longo. Responda em PT-BR no formato STE-PT com comando e resultado.",
+        "--permission-mode",
+        "acceptEdits",
+        "--allowedTools",
+        "Read,Write,Edit,Glob,Grep,Bash(timeout:*),Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*),Bash(./bin/legoloop.exe:*),Bash(grep:*)"
       ],
       "context_in": [
         "bin/legoloop.exe",
@@ -1673,7 +1897,7 @@
       ],
       "id": "TICK-ELEV-27",
       "isolation": {
-        "executor": "orchestrix_hermetic",
+        "executor": "native_swarm",
         "subagents_allowed": false,
         "workspace": "local",
         "write_boundary": "strict"
@@ -1689,6 +1913,7 @@
         "artifact": "scratch/gates/TICK-ELEV-27.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
       },
+      "role": "engenheiro-tdd",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1741,7 +1966,7 @@
   },
   "upstream_signatures": {
     "intent": "29daca4ae07f35eaead3bcbda45b403ce99a729bde863e1476b19e088f9291e9",
-    "plan": "9fc005c2303d84d0db0ae7cf7dafc37ce2ca18c5005d69dfd6eb6f7cb205f6a7",
+    "plan": "8e078cadc6efeb553117bcbbff271b0fa72c7f8d8995e930bed9e30137780c5d",
     "spec": "c1dfb6946b5835a9230cfd70475459bed9d73bfad7cad4f25511f3ccbc49ed78"
   },
   "version": "1.0.0"

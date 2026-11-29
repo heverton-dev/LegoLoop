@@ -203,6 +203,8 @@ func (s *Server) registerProcessoRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/processos/{id}/cancel", s.handleProcessoAndonCancel)
 	mux.HandleFunc("GET /api/pecas", s.handlePecasListar)
 	mux.HandleFunc("POST /api/pecas/{id}/exec", s.handlePecasExec)
+	mux.HandleFunc("GET /api/processos/{id}/graduacao", s.handleProcessoGraduacaoGet)
+	mux.HandleFunc("POST /api/processos/{id}/graduacao", s.handleProcessoGraduacaoPost)
 }
 
 func deprecada(h http.HandlerFunc) http.HandlerFunc {

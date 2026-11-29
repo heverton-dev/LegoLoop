@@ -1,0 +1,59 @@
+{
+  "description": "Etapa 0 do video animado: coleta ideia, nicho e referencias do usuario gerando projeto.json e marca.json.",
+  "entradas": [],
+  "id": "legoloop-video-roteiro-entrevista",
+  "name": "legoloop-video-roteiro-entrevista",
+  "nodes": [
+    {
+      "id": "n01_entrevista",
+      "name": "Entrevista estruturada e extracao de marca",
+      "nature": "micro",
+      "output": {
+        "artifact": "projeto.json",
+        "gate": "file_exists('projeto.json')"
+      },
+      "ref": "skills/legoloop-video-roteiro-entrevista",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "skill"
+    },
+    {
+      "depends_on": [
+        "n01_entrevista"
+      ],
+      "id": "n02_stop_gate_config",
+      "name": "Aprovacao humana da configuracao de projeto e marca",
+      "nature": "micro",
+      "output": {
+        "artifact": "marca.json",
+        "gate": "file_exists('marca.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

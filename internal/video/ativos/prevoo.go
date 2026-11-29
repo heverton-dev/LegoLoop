@@ -15,6 +15,7 @@ import (
 
 	"github.com/heverton-dev/LegoLoop/internal/browser"
 	"github.com/heverton-dev/LegoLoop/internal/jail"
+	"github.com/heverton-dev/LegoLoop/internal/prevoo"
 	"github.com/heverton-dev/LegoLoop/internal/video/roteiro"
 )
 
@@ -178,7 +179,7 @@ func checarDependenciasFlow(ctx context.Context, rel *RelatorioPreVoo, deps Deps
 	}
 	cdpURL, err := browser.ResolverCDPURL(ctx, deps.HTTPClient, candidatas)
 	if err != nil {
-		cdpErr := fmt.Errorf("%w: nenhuma porta CDP ativa (9222/9333); rode 'legoloop diorama-ativos abrir-flow' (%v)", ErrPreVooBloqueado, err)
+		cdpErr := fmt.Errorf("%w: porta CDP 9222 inativa; rode 'legoloop video-ativos abrir-flow' (%v)", ErrPreVooBloqueado, err)
 		adicionarPreVoo(rel, ItemPreVoo{Nome: "chrome_flow_cdp", Nivel: "FALTA", Detalhe: cdpErr.Error()})
 		return cdpErr
 	}
@@ -316,12 +317,9 @@ func testarPermissaoEscrita(dir string) error {
 }
 
 func registrarAvisosOpcionais(rel *RelatorioPreVoo, checar func(string) bool) {
-	for _, opt := range []string{"rembg", "chrome_flow_9333"} {
-		if checar(opt) {
-			adicionarPreVoo(rel, ItemPreVoo{Nome: opt, Nivel: "OK"})
-		} else {
-			adicionarPreVoo(rel, ItemPreVoo{Nome: opt, Nivel: "AVISO", Detalhe: "ausente no PATH local"})
-		}
+	for _, opt := range []string{"rembg", "chrome_flow_9222"} {
+		res := prevoo.ChecarOpcional(opt, checar, "ausente no PATH local")
+		adicionarPreVoo(rel, ItemPreVoo{Nome: res.Nome, Nivel: res.Nivel, Detalhe: res.Detalhe})
 	}
 }
 

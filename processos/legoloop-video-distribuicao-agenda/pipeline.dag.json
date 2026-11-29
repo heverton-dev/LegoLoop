@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 11 do video animado: agenda publicacao no Postiz (privado por padrao, trava dupla para publico).",
+  "entradas": [
+    {
+      "artefato": "vitrine/copys.json",
+      "comando": "legoloop video-distribuicao publicar",
+      "produzido_por": "legoloop-video-distribuicao-vitrine"
+    }
+  ],
+  "id": "legoloop-video-distribuicao-agenda",
+  "name": "legoloop-video-distribuicao-agenda",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-distribuicao",
+        "publicar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_agendar_postiz",
+      "name": "Agendamento seguro em modo rascunho privado",
+      "nature": "micro",
+      "output": {
+        "artifact": "agendamento.json",
+        "gate": "file_exists('agendamento.json')"
+      },
+      "ref": "legoloop video-distribuicao publicar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_agendar_postiz"
+      ],
+      "id": "n02_stop_gate_agenda",
+      "name": "Trava dupla para publicacao publica",
+      "nature": "micro",
+      "output": {
+        "artifact": "agendamento_confirmado.json",
+        "gate": "file_exists('agendamento_confirmado.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

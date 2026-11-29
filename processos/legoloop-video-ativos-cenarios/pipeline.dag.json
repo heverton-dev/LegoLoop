@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 4 do video animado: produz quadros de cenario e objetos de cena.",
+  "entradas": [
+    {
+      "artefato": "sprites/elenco.json",
+      "comando": "legoloop video-ativos executar",
+      "produzido_por": "legoloop-video-ativos-elenco"
+    }
+  ],
+  "id": "legoloop-video-ativos-cenarios",
+  "name": "legoloop-video-ativos-cenarios",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-ativos",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_gerar_cenarios",
+      "name": "Renderizacao de quadros-teste de cenario",
+      "nature": "micro",
+      "output": {
+        "artifact": "cenarios/cenarios.json",
+        "gate": "file_exists('cenarios/cenarios.json')"
+      },
+      "ref": "legoloop video-ativos executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_gerar_cenarios"
+      ],
+      "id": "n02_stop_gate_cenarios",
+      "name": "Aprovacao humana dos quadros-teste de cenario",
+      "nature": "micro",
+      "output": {
+        "artifact": "cenarios/cenarios_aprovados.json",
+        "gate": "file_exists('cenarios/cenarios_aprovados.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

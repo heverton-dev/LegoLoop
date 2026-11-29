@@ -330,6 +330,10 @@ func agendaEntradas(o opcoesDist) (distribuicao.ConfigAgenda, time.Time, error) 
 }
 
 func distPublicar(ctx context.Context, args []string, d Deps) int {
+	if len(args) > 0 && (args[0] == "-h" || args[0] == "--help" || args[0] == "help") {
+		fmt.Fprint(d.Stdout, "Uso: legoloop video-distribuicao publicar <canais|enviar> [opções]\n")
+		return 0
+	}
 	sub, resto, ok := subDist("publicar", args, d)
 	if !ok {
 		return 2

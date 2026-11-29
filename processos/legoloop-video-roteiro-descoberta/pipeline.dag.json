@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 1 do video animado: sonda fontes gratuitas e bloqueia temas repetidos para escolha da pauta.",
+  "entradas": [
+    {
+      "artefato": "projeto.json",
+      "comando": "legoloop video-roteiro executar",
+      "produzido_por": "legoloop-video-roteiro-entrevista"
+    }
+  ],
+  "id": "legoloop-video-roteiro-descoberta",
+  "name": "legoloop-video-roteiro-descoberta",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-roteiro",
+        "sonda-fontes",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_sonda_fontes",
+      "name": "Gate de entrada: sonda HTTP de fontes gratuitas",
+      "nature": "micro",
+      "output": {
+        "artifact": "acervo/temas.json",
+        "gate": "file_exists('acervo/temas.json')"
+      },
+      "ref": "legoloop video-roteiro sonda-fontes",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_sonda_fontes"
+      ],
+      "id": "n02_stop_gate_pauta",
+      "name": "Escolha e aprovacao humana da pauta",
+      "nature": "micro",
+      "output": {
+        "artifact": "pauta.json",
+        "gate": "file_exists('pauta.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

@@ -14,7 +14,6 @@
 - Quando retomar: recriar inventario/video/estilos/palito/estilo.json (mesmos dados, ja registrados em docs/progress/2026-11-25_plan-legoloop-diorama-render/achados.md, camada 23) e seguir TICK-V01-08.2.
 
 ## BL-03: cortes verticais 9:16 a partir do master longo (Etapa 8b)
-- Status: FUTURO. Registrado no ticket 2b (2026-11-27) ao canonizar o legoloop-video-render.
-- O que falta: SPEC AC-E05.4 e AC-E05.5 (janela 9:16 que contem o narrador, legenda fora da caixa dele, saida de 15 a 59 s, sem short quando a timeline tem menos de 15 s). Nao existe funcao de corte vertical em internal/video/render; so o erro tipado ErrCorteVertical.
-- Motivo do adiamento: o motor ja renderiza o video em 9:16 com voz; o corte so importa para um master longo 16:9, que ainda nao e o formato de producao.
-- Quando retomar: ticket proprio com TDD, depois de existir um master longo 16:9 pelo motor.
+- Status: ATENDIDO. Os cortes 9:16 já existem em internal/video/motor/cortes.go.
+- O que foi feito: O motor de cortes verticais foi implementado em internal/video/motor/cortes.go com extração de intervalos (15 a 59 s), cartão CTA e janelas contíguas.
+- Motivo: Etapa 8b já coberta pelo pacote motor com suporte a cortes verticais 9:16 a partir da timeline principal.

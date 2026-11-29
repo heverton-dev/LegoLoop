@@ -8,7 +8,9 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"time"
 
+	"github.com/heverton-dev/LegoLoop/internal/artefato"
 	"github.com/heverton-dev/LegoLoop/internal/brain"
 )
 
@@ -93,12 +95,14 @@ func writeLocalGovernance(b *TargetBundle, r *CurationReport) error {
 	return nil
 }
 
+// buildGovernanceArtifacts monta os arquivos de governança do bundle, todos com nome datado (YYYY-MM-DD_TIPO_TEMA).
 func buildGovernanceArtifacts(slug string, r *CurationReport) map[string]string {
+	hoje := time.Now()
 	return map[string]string{
-		"INTENT.md":  buildIntentMD(slug, r),
-		"SPEC.md":    buildSpecMD(slug, r),
-		"PLAN.md":    buildPlanMD(slug, r),
-		"ROUTE.json": buildRouteJSON(slug, r),
+		artefato.Nome(hoje, "INTENT", slug, ".md"):  buildIntentMD(slug, r),
+		artefato.Nome(hoje, "SPEC", slug, ".md"):    buildSpecMD(slug, r),
+		artefato.Nome(hoje, "PLAN", slug, ".md"):    buildPlanMD(slug, r),
+		artefato.Nome(hoje, "ROUTE", slug, ".json"): buildRouteJSON(slug, r),
 	}
 }
 

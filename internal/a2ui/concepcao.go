@@ -2,6 +2,7 @@ package a2ui
 
 import (
 	"fmt"
+	"path/filepath"
 	"sort"
 	"strings"
 )
@@ -106,7 +107,7 @@ func buildConcepcaoComponents(st ConcepcaoState, meta int) []ComponentRef {
 			ID:   "concepcao-intent",
 			Kind: "LegoArtifactViewer",
 			Props: map[string]any{
-				"title": "INTENT.md",
+				"title": filepath.Base(strings.ReplaceAll(st.IntentPath, `\`, "/")),
 				"path":  st.IntentPath,
 			},
 		})

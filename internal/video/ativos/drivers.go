@@ -22,14 +22,14 @@ var scriptSpriteDespill []byte
 // ExecFunc abstrai chamadas de processo externo para manter testes 100% hermeticos.
 type ExecFunc func(ctx context.Context, name string, args ...string) ([]byte, error)
 
-// ClienteFlowCDP conecta ao Google Flow via Chrome CDP (porta 9333) usando Playwright.
+// ClienteFlowCDP conecta ao Google Flow via Chrome CDP (porta 9222) usando Playwright.
 type ClienteFlowCDP struct {
 	CDPURL     string
 	ProjetoDir string
 	ExecCmd    ExecFunc
 }
 
-// NovoClienteFlowCDP cria o driver real de Google Flow conectado ao Chrome CDP (9222/9333).
+// NovoClienteFlowCDP cria o driver real de Google Flow conectado ao Chrome CDP (9222).
 func NovoClienteFlowCDP(cdpURL, projDir string) *ClienteFlowCDP {
 	return &ClienteFlowCDP{CDPURL: strings.TrimSpace(cdpURL), ProjetoDir: projDir}
 }

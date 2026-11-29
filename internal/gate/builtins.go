@@ -35,6 +35,7 @@ type builtin struct {
 func builtins() map[string]builtin {
 	return map[string]builtin{
 		"file_exists":             {[]valKind{kStr}, kBool, fileExists},
+		"artefato_datado":         {[]valKind{kStr, kStr}, kBool, artefatoDatado},
 		"word_count":              {[]valKind{kStr}, kNum, countWith(bytes.Fields)},
 		"line_count":              {[]valKind{kStr}, kNum, countWith(splitLines)},
 		"has_pattern":             {[]valKind{kStr, kStr}, kBool, hasPattern},

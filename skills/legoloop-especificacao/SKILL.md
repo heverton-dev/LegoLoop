@@ -3,8 +3,8 @@ name: legoloop-especificacao
 description: Use quando precisar executar o processo legoloop-especificacao: Geração formal da SPEC a partir de uma INTENT aprovada com trava de integridade upstream, validação de critérios binários de aceite (EARS/ASD-STE100) e aprovação no Stop-Gate 02 humano. NÃO use para outros Processos.
 consumes: Artifact:Intent
 produces: Artifact:Spec
-artifact: docs/specs/SPEC.md
-gate: file_exists('docs/specs/SPEC.md')
+artifact: docs/specs/${DATA}_SPEC_${TEMA}.md
+gate: file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')
 suggested_model: sonnet
 ---
 
@@ -24,8 +24,8 @@ suggested_model: sonnet
 * **Consumes (Entradas):**
   - `Artifact:Intent`: arquivo de INTENT aprovado em `docs/intents/` (status `APPROVED`).
 * **Produces (Saídas Mecânicas):**
-  - `Artifact:Spec`: documento formal `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md` e alias canônico `docs/specs/SPEC.md`.
-  - `docs/specs/SPEC_APROVADA.md`: registro de aprovação humana no Stop-Gate 02.
+  - `Artifact:Spec`: documento formal `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md`. O nome datado é o único nome válido: não existe alias sem data.
+  - `docs/specs/YYYY-MM-DD_SPEC_APROVADA_<TEMA>.md`: registro de aprovação humana no Stop-Gate 02.
 
 ---
 
@@ -34,7 +34,7 @@ suggested_model: sonnet
 1. **Verificar Pré-requisito:** certificar que a INTENT de entrada em `docs/intents/` possui `status: APPROVED` no cabeçalho formal.
 2. **Executar Motor Oficial:**
    ```bash
-   legoloop fabricar spec --intent docs/intents/INTENT.md
+   legoloop fabricar spec --intent docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md
    ```
    O motor valida a trava upstream, sintetiza os critérios binários e grava o documento formal em `docs/specs/`.
 3. **Validar Critérios Mecânicos:** conferir que o arquivo gerado atende aos padrões ASD-STE100 e possui critérios de aceite binários verificáveis.

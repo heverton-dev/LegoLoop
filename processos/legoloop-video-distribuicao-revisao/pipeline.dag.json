@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 9 do video animado: inspeciona artefatos e gera parecer humano de publicacao.",
+  "entradas": [
+    {
+      "artefato": "script.json",
+      "comando": "legoloop video-roteiro executar",
+      "produzido_por": "legoloop-video-roteiro-redacao"
+    }
+  ],
+  "id": "legoloop-video-distribuicao-revisao",
+  "name": "legoloop-video-distribuicao-revisao",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-distribuicao",
+        "publicar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_analise_qualidade",
+      "name": "Inspecao de integridade de video e metadados",
+      "nature": "micro",
+      "output": {
+        "artifact": "review/v1_parecer.json",
+        "gate": "file_exists('review/v1_parecer.json')"
+      },
+      "ref": "legoloop video-distribuicao publicar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_analise_qualidade"
+      ],
+      "id": "n02_stop_gate_revisao",
+      "name": "Aprovacao humana final de publicacao (parecer ENVIAR)",
+      "nature": "micro",
+      "output": {
+        "artifact": "review/v1_aprovado.json",
+        "gate": "file_exists('review/v1_aprovado.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

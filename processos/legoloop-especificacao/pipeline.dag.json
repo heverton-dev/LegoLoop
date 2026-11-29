@@ -7,7 +7,7 @@
   "date": "2026-11-23",
   "description": "Processo canônico de Especificação (legoloop-especificacao): gera formalmente a SPEC a partir de uma INTENT aprovada com trava de integridade upstream e validação mecânica de critérios de aceite.",
   "upstream_signatures": {
-    "intent": "docs/intents/INTENT.md",
+    "intent": "docs/intents/${DATA}_INTENT_${TEMA}.md",
     "template_spec": "docs/templates/TEMPLATE_SPEC.md"
   },
   "execution_strategy": {
@@ -47,7 +47,7 @@
         "fabricar",
         "spec",
         "--intent",
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "ref": "legoloop fabricar spec",
       "routing": {
@@ -69,13 +69,13 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "context_out": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/specs/SPEC.md",
+        "artifact": "docs/specs/${DATA}_SPEC_${TEMA}.md",
         "gate": "exit_code == 0"
       },
       "spec_ref": "AC-E03.1",
@@ -119,14 +119,14 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "context_out": [
-        "docs/specs/SPEC_APROVADA.md"
+        "docs/specs/${DATA}_SPEC_APROVADA_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/specs/SPEC_APROVADA.md",
-        "gate": "prompt('Aprovar a SPEC gerada em docs/specs/SPEC.md?')"
+        "artifact": "docs/specs/${DATA}_SPEC_APROVADA_${TEMA}.md",
+        "gate": "prompt('Aprovar a SPEC gerada em docs/specs/${DATA}_SPEC_${TEMA}.md?')"
       },
       "spec_ref": "AC-E03.3",
       "status": "pending",
@@ -139,7 +139,7 @@
       },
       "rollback_strategy": "abort_and_pause",
       "verification": {
-        "gate": "prompt('Aprovar a SPEC gerada em docs/specs/SPEC.md?')"
+        "gate": "prompt('Aprovar a SPEC gerada em docs/specs/${DATA}_SPEC_${TEMA}.md?')"
       }
     }
   ]

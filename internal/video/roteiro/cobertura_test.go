@@ -158,7 +158,7 @@ func TestCoberturaPreVooSchemasEValidador(t *testing.T) {
 		t.Fatalf("URL invalida nao pode retornar 200")
 	}
 	depsDef := preencherDepsPadrao(DepsPreVoo{})
-	if depsDef.HTTPClient == nil || depsDef.ChecarLegoloop == nil || depsDef.ChecarCofreRea == nil || depsDef.ChecarOpcional == nil {
+	if depsDef.ChecarLegoloop == nil || depsDef.ChecarCofreRea == nil || depsDef.ChecarOpcional == nil {
 		t.Fatalf("deps padrao devem ser preenchidas")
 	}
 	_ = depsDef.ChecarCofreRea()
@@ -200,23 +200,24 @@ func TestCoberturaProcessoRamosAdicionais(t *testing.T) {
 		ChecarLegoloop: func(context.Context) error { return nil },
 		ChecarCofreRea: func() bool { return true },
 		ChecarOpcional: func(string) bool { return true },
-		HTTPClient:     srv.Client(),
 	}
 
 	t.Run("config invalida e pre-voo bloqueado", func(t *testing.T) {
 		dir := t.TempDir()
 		p := projetoValidoTeste()
 		p.Nicho = ""
-		pipe := Processo{DepsPreVoo: depsOK}
+		pipe := Processo{DepsPreVoo: depsOK, HTTPClient: srv.Client()}
 		if _, err := pipe.Executar(context.Background(), OpcoesExecucao{ProjetoDir: dir, AcervoPath: filepath.Join(dir, "a.json"), Projeto: p, Marca: marcaValidaTeste(), Catalogo: cat}); !errors.Is(err, ErrSchemaInvalido) {
 			t.Fatalf("esperava ErrSchemaInvalido, obteve %v", err)
 		}
-		pipeFail := Processo{DepsPreVoo: DepsPreVoo{
-			ChecarLegoloop: func(context.Context) error { return ErrPreVooBloqueado },
-			ChecarCofreRea: func() bool { return true },
-			ChecarOpcional: func(string) bool { return true },
-			HTTPClient:     srv.Client(),
-		}}
+		pipeFail := Processo{
+			DepsPreVoo: DepsPreVoo{
+				ChecarLegoloop: func(context.Context) error { return ErrPreVooBloqueado },
+				ChecarCofreRea: func() bool { return true },
+				ChecarOpcional: func(string) bool { return true },
+			},
+			HTTPClient: srv.Client(),
+		}
 		if _, err := pipeFail.Executar(context.Background(), OpcoesExecucao{ProjetoDir: dir, AcervoPath: filepath.Join(dir, "a.json"), Projeto: projetoValidoTeste(), Marca: marcaValidaTeste(), Catalogo: cat}); !errors.Is(err, ErrPreVooBloqueado) {
 			t.Fatalf("esperava ErrPreVooBloqueado, obteve %v", err)
 		}

@@ -3,8 +3,8 @@ name: legoloop-planejamento
 description: Use quando precisar executar o processo legoloop-planejamento: Geração formal de PLAN, ROUTE e DAG a partir de uma SPEC aprovada e tickets técnicos com trava de integridade upstream e aprovação no Stop-Gate 03 humano. NÃO use para outros Processos.
 consumes: Artifact:Spec
 produces: Artifact:Plan
-artifact: docs/plans/PLAN.md
-gate: file_exists('docs/plans/PLAN.md')
+artifact: docs/plans/${DATA}_PLAN_${TEMA}.md
+gate: file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')
 suggested_model: sonnet
 ---
 
@@ -23,12 +23,12 @@ suggested_model: sonnet
 
 * **Consumes (Entradas):**
   - `Artifact:Spec`: documento de especificação técnica formal aprovada em `docs/specs/` (status `APPROVED` ou Stop-Gate 02 aprovado).
-  - `tickets.json`: arquivo JSON contendo a lista formal de tickets cobrindo os critérios da SPEC.
+  - `docs/plans/YYYY-MM-DD_TICKETS_<TEMA>.json`: arquivo JSON contendo a lista formal de tickets cobrindo os critérios da SPEC.
 * **Produces (Saídas Mecânicas):**
-  - `Artifact:Plan`: documento formal `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md` e alias canônico `docs/plans/PLAN.md`.
+  - `Artifact:Plan`: documento formal `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md`. O nome datado é o único nome válido: não existe alias sem data.
   - `ROUTE`: arquivo `docs/routes/YYYY-MM-DD_ROUTE_<TEMA>.json`.
   - `DAG`: arquivo `docs/dags/YYYY-MM-DD_DAG_<TEMA>.json`.
-  - `docs/plans/PLAN_APROVADO.md`: registro de aprovação humana no Stop-Gate 03.
+  - `docs/plans/YYYY-MM-DD_PLAN_APROVADO_<TEMA>.md`: registro de aprovação humana no Stop-Gate 03.
 
 ---
 
@@ -37,7 +37,7 @@ suggested_model: sonnet
 1. **Verificar Pré-requisito:** certificar que a SPEC de entrada possui cadeia upstream válida (`status: APPROVED` na INTENT e na SPEC).
 2. **Executar Motor Oficial:**
    ```bash
-   legoloop fabricar plano --spec docs/specs/SPEC.md --tickets docs/plans/tickets.json
+   legoloop fabricar plano --spec docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md --tickets docs/plans/YYYY-MM-DD_TICKETS_<TEMA>.json
    ```
    O motor valida a trava upstream, sintetiza os tickets, converte via `internal/routedag` e gera atomicamente os três artefatos.
 3. **Validar Critérios Mecânicos:** conferir integridade do DAG gerado com `legoloop validate`.

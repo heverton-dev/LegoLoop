@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/assets"
+	"github.com/heverton-dev/LegoLoop/internal/graduacao"
 	"github.com/heverton-dev/LegoLoop/internal/interview"
 	"github.com/heverton-dev/LegoLoop/internal/matriz"
 	"github.com/heverton-dev/LegoLoop/internal/processo"
@@ -480,5 +481,48 @@ func TestGenerate_PendentesContaSoAsNovasEFilaSoMudaComNovidade(t *testing.T) {
 	c.skill("zeta-nova", "") // peça igual é reaproveitada; a proposta nova precisa de uma peça nova
 	if s := c.gerar(&spyBrain{resp: `{"casos_de_uso":["raspagem-web","coleta-de-dados"],"etapas":[],"naturezas":[]}`}); s.Pendentes != 1 {
 		t.Errorf("com 1 proposta nova (e 1 antiga na fila) Pendentes = %d, quer 1", s.Pendentes)
+	}
+}
+
+func criarProcessoTeste(t *testing.T, raiz, slug string) string {
+	t.Helper()
+	dir := filepath.Join(raiz, "processos", slug)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	dagPath := filepath.Join(dir, "pipeline.dag.json")
+	if err := os.WriteFile(dagPath, []byte(`{"name":"`+slug+`","nodes":[]}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	return dagPath
+}
+
+func TestGenerate_HistoricoGraduacao_AC_E03_2_E03_3(t *testing.T) {
+	c := novoCofre(t)
+	dagA := criarProcessoTeste(t, c.dir, "proc-a")
+	dagB := criarProcessoTeste(t, c.dir, "proc-b")
+	procA := filepath.Dir(dagA)
+	for i := 0; i < 7; i++ {
+		if _, err := graduacao.Avaliar(context.Background(), procA, graduacao.Execucao{GateID: "sg-01", AprovadoHumano: true, SombraConcorda: true}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := graduacao.Avaliar(context.Background(), procA, graduacao.Execucao{GateID: "sg-01", FalhaMecanica: true}); err != nil {
+		t.Fatal(err)
+	}
+	c.items = []assets.Item{
+		{Kind: assets.KindProcesso, Name: "proc-a", Path: dagA, Meta: map[string]string{}},
+		{Kind: assets.KindProcesso, Name: "proc-b", Path: dagB, Meta: map[string]string{}},
+	}
+	c.gerar(&spyBrain{resp: respPadrao})
+	hist := map[string]float64{}
+	for _, r := range lerRegistro(t, c.vault).Ratings {
+		hist[r.Name] = r.Dimensions.History
+	}
+	if hist["proc-a"] != 0.88 {
+		t.Fatalf("AC-E03.2: esperava History=0.88 para proc-a (7/8), obtive %.2f", hist["proc-a"])
+	}
+	if hist["proc-b"] != 0.50 {
+		t.Fatalf("AC-E03.3: esperava History=0.50 para proc-b sem arquivo, obtive %.2f", hist["proc-b"])
 	}
 }

@@ -22,7 +22,7 @@ const (
 )
 
 // descricaoGateway anuncia os servidores embutidos em poucos bytes: é a única descrição que o modelo recebe.
-const descricaoGateway = "ws: bash, read_file, write_file, edit_file. legoloop: skill_search, call_skill, mcp_search, instalar, swarm_*. Erro mostra o uso."
+const descricaoGateway = "ws: bash, read_file, write_file, edit_file. legoloop: skill_search, call_skill, mcp_search, instalar, swarm_*, graduacao. Erro mostra o uso."
 
 // gatewayToolDefs é a única ferramenta exposta em modo gateway (piso de contexto).
 func gatewayToolDefs() []map[string]any {
@@ -71,6 +71,9 @@ func (r *Router) runLegoloop(id any, tool string, args map[string]any) (JSONRPCR
 		return r.chamarToolProcesso(id, tool, args), true
 	}
 	if resp, ok := r.handleSessaoTool(id, tool, args); ok {
+		return resp, true
+	}
+	if resp, ok := r.handleGraduacaoTool(id, tool, args); ok {
 		return resp, true
 	}
 	return r.handleSwarmTool(id, tool, args)

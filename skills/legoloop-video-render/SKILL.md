@@ -62,7 +62,7 @@ Fallback: `legoloop video-render executar --projeto <DIR>` renderiza o master 16
 
 ```bash
 legoloop video-render --help
-legoloop validate processos/legoloop-video-render/pipeline.dag.json
+legoloop validate legoloop-video-render
 go test -count=1 -cover ./internal/video/render/... ./internal/video/motor/...
 legoloop fechar legoloop-video-render
 ```

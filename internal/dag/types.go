@@ -194,18 +194,20 @@ func (n Node) HasSlots() bool {
 
 // DAG é o Processo validado. Só é obtido via Parse, garantindo invariantes.
 type DAG struct {
-	Schema             string         `json:"$schema,omitempty"`
-	ID                 string         `json:"id,omitempty"`
-	Name               string         `json:"name"`
-	Description        string         `json:"description,omitempty"`
-	Version            string         `json:"version,omitempty"`
-	SchemaVersion      int            `json:"schema_version,omitempty"`
-	Date               string         `json:"date,omitempty"`
-	Progresso          string         `json:"progresso,omitempty"` // arquivo de progresso vivo do PLAN, relativo ao workdir
-	UpstreamSignatures map[string]any `json:"upstream_signatures,omitempty"`
-	ExecutionStrategy  map[string]any `json:"execution_strategy,omitempty"`
-	Trigger            *Trigger       `json:"trigger,omitempty"`
-	Nodes              []Node         `json:"nodes"`
+	Schema             string            `json:"$schema,omitempty"`
+	ID                 string            `json:"id,omitempty"`
+	Name               string            `json:"name"`
+	Description        string            `json:"description,omitempty"`
+	Version            string            `json:"version,omitempty"`
+	SchemaVersion      int               `json:"schema_version,omitempty"`
+	Date               string            `json:"date,omitempty"`
+	Progresso          string            `json:"progresso,omitempty"` // arquivo de progresso vivo do PLAN, relativo ao workdir
+	UpstreamSignatures map[string]any    `json:"upstream_signatures,omitempty"`
+	ExecutionStrategy  map[string]any    `json:"execution_strategy,omitempty"`
+	Trigger            *Trigger          `json:"trigger,omitempty"`
+	Requisitos         []Requisito       `json:"requisitos,omitempty"`
+	Entradas           []EntradaProcesso `json:"entradas,omitempty"`
+	Nodes              []Node            `json:"nodes"`
 
 	gates    map[string]*gate.Expr
 	layers   [][]string

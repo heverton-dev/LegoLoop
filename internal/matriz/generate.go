@@ -16,6 +16,8 @@ import (
 	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/assets"
+	"github.com/heverton-dev/LegoLoop/internal/caminhos"
+	"github.com/heverton-dev/LegoLoop/internal/graduacao"
 	"github.com/heverton-dev/LegoLoop/internal/processo"
 	"github.com/heverton-dev/LegoLoop/internal/reputation"
 )
@@ -179,12 +181,19 @@ func (g *gerador) itemBase(ctx context.Context, it assets.Item) (Entrada, error)
 	r, hash, conteudo, lido := identidade(it, g.d)
 	if prev, ok := g.prev[r]; ok && !g.opts.Forcar && prev.Hash == hash && !prev.Retentar {
 		prev.Tipado = tipado(it)
+		if g.d.Score == nil && it.Kind == kindProcesso {
+			prev.Rating = g.pontuarProcesso(it, r, conteudo, lido)
+		}
 		g.sum.Reaproveitadas++
 		return prev, nil
 	}
 	if c, ok := g.porHash[chaveHash(string(it.Kind), hash)]; ok {
 		g.sum.Copias++
-		return copiaDe(c, it, r), nil
+		out := copiaDe(c, it, r)
+		if g.d.Score == nil && it.Kind == kindProcesso {
+			out.Rating = g.pontuarProcesso(it, r, conteudo, lido)
+		}
+		return out, nil
 	}
 	if leConteudo(it.Kind) && !lido {
 		conteudo = lerArquivo(it.Path, g.d)
@@ -201,9 +210,17 @@ func chaveHash(tipo, hash string) string { return tipo + "|" + hash }
 
 // copiaDe monta a entrada de uma cópia idêntica de uma peça já catalogada: mesmo perfil e mesma nota, Ref própria.
 func copiaDe(c Entrada, it assets.Item, r string) Entrada {
-	c.Ref, c.Tipado = r, tipado(it)
-	c.Rating.Ref = r
+	c.Ref, c.Nome, c.Tipado = r, it.Name, tipado(it)
+	c.Rating.Ref, c.Rating.Name = r, it.Name
 	return c
+}
+
+func (g *gerador) pontuarProcesso(it assets.Item, r, conteudo string, lido bool) reputation.PieceRating {
+	aprovadas, total := g.historicoItem(it)
+	if !lido {
+		conteudo = lerArquivo(it.Path, g.d)
+	}
+	return reputation.ScorePiece(r, it.Name, conteudo, aprovadas, total)
 }
 
 func (g *gerador) catalogar(ctx context.Context, it assets.Item, r, hash, conteudo string) (Entrada, error) {
@@ -211,7 +228,8 @@ func (g *gerador) catalogar(ctx context.Context, it assets.Item, r, hash, conteu
 	score := g.d.Score
 	if score == nil {
 		score = func(ref, nome, texto string) reputation.PieceRating {
-			return reputation.ScorePiece(ref, nome, texto, 0, 0)
+			aprovadas, total := g.historicoItem(it)
+			return reputation.ScorePiece(ref, nome, texto, aprovadas, total)
 		}
 	}
 	e.Rating = score(r, it.Name, conteudo)
@@ -230,6 +248,37 @@ func (g *gerador) catalogar(ctx context.Context, it assets.Item, r, hash, conteu
 	completaIO(e.Perfil, it)
 	g.novas = append(g.novas, res.Pendentes...)
 	return e, err
+}
+
+func (g *gerador) historicoItem(it assets.Item) (int, int) {
+	if it.Kind != kindProcesso || it.Path == "" {
+		return 0, 0
+	}
+	dir := dirProcessoDeItem(it.Path)
+	if dir == "" {
+		return 0, 0
+	}
+	aprovadas, total, err := graduacao.Historico(g.d.FS, dir)
+	if err != nil {
+		g.sum.Erros = append(g.sum.Erros, it.Name+": "+err.Error())
+		return 0, 0
+	}
+	return aprovadas, total
+}
+
+func dirProcessoDeItem(path string) string {
+	dir := filepath.Dir(path)
+	base := filepath.Base(path)
+	if base == caminhos.ArquivoDAG || base == caminhos.ArquivoProcessoDAG {
+		return dir
+	}
+	if filepath.Base(dir) == caminhos.DirProcessos {
+		slug := strings.TrimSuffix(strings.TrimSuffix(base, caminhos.SufixoStudio), caminhos.SufixoLoop)
+		if slug != "" && slug != base {
+			return filepath.Join(dir, slug)
+		}
+	}
+	return dir
 }
 
 // filtrar fica só com os tipos catalogados e ordena por caminho: a saída não depende da ordem da varredura.

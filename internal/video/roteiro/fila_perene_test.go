@@ -145,8 +145,8 @@ func TestProcesso_EstocaPerenesERemoveAprovadaDaFila(t *testing.T) {
 			ChecarLegoloop: func(context.Context) error { return nil },
 			ChecarCofreRea: func() bool { return true },
 			ChecarOpcional: func(string) bool { return true },
-			HTTPClient:     srv.Client(),
 		},
+		HTTPClient: srv.Client(),
 		GerarRoteiro: func(_ context.Context, p PautaCandidata, _ *RelatorioValidacao) (Script, string, error) {
 			return Script{
 				SchemaVersion: 1,

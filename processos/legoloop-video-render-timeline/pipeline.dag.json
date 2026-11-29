@@ -1,0 +1,77 @@
+{
+  "description": "Etapa 7 do video animado: constroi timeline.json sincronizando cenas, sprites e timings.",
+  "entradas": [
+    {
+      "artefato": "cenas.json",
+      "comando": "legoloop video-ativos executar",
+      "produzido_por": "legoloop-video-ativos-storyboard"
+    },
+    {
+      "artefato": "timings.json",
+      "comando": "legoloop video-render executar",
+      "produzido_por": "legoloop-video-render-voz"
+    }
+  ],
+  "id": "legoloop-video-render-timeline",
+  "name": "legoloop-video-render-timeline",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-render",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_compor_timeline",
+      "name": "Composicao matematica da timeline de animacao",
+      "nature": "micro",
+      "output": {
+        "artifact": "timeline.json",
+        "gate": "file_exists('timeline.json')"
+      },
+      "ref": "legoloop video-render executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_compor_timeline"
+      ],
+      "id": "n02_stop_gate_timeline",
+      "name": "Aprovacao humana da cena de 10s da timeline",
+      "nature": "micro",
+      "output": {
+        "artifact": "timeline_aprovada.json",
+        "gate": "file_exists('timeline_aprovada.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

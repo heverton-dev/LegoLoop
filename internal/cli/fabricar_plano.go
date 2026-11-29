@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/heverton-dev/LegoLoop/internal/artefato"
 	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/plangen"
 	"github.com/heverton-dev/LegoLoop/internal/progresso"
@@ -123,7 +124,7 @@ func limparDAGResidual(raiz, specPath, caminhoDAG string) {
 		removerArquivoSeExistir(caminhoDAG)
 		return
 	}
-	if specPath != "" {
+	if specPath != "" && artefato.Datado(filepath.Base(specPath)) {
 		base := filepath.Base(specPath)
 		dagName := strings.Replace(strings.Replace(base, "SPEC", "DAG", 1), ".md", ".json", 1)
 		removerArquivoSeExistir(filepath.Join(raiz, "docs", "dags", dagName))
@@ -134,8 +135,8 @@ func derivarCaminhosPlanoERota(raiz, specPath string, res *plangen.PlanResult) (
 	if res != nil {
 		return res.PlanMarkdownPath, res.RouteJSONPath
 	}
-	if specPath == "" {
-		return "", ""
+	if specPath == "" || !artefato.Datado(filepath.Base(specPath)) {
+		return "", "" // SPEC sem data: o motor ainda não gravou nada, então não há o que limpar
 	}
 	base := filepath.Base(specPath)
 	planName := strings.Replace(base, "SPEC", "PLAN", 1)

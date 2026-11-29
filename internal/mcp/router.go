@@ -80,6 +80,7 @@ type Router struct {
 	runner        ProcessRunner
 	skills        *SkillEngine
 	skillRoot     string
+	projectDir    string
 	swarm         bool
 	gateway       bool
 	proxy         *Proxy
@@ -121,7 +122,7 @@ func NewConfiguredRouter(home, vault, projectDir string) *Router {
 	specs, _ := LoadRegistry(RegistryPath(home))
 	catalog, _ := LoadCatalog(CatalogPath(home))
 	lv := &localVault{home: home, vault: vault, projectDir: projectDir, skills: engine, specs: specs, catalog: catalog}
-	r := &Router{vault: lv, skills: engine, skillRoot: skillRoot, swarm: true}
+	r := &Router{vault: lv, skills: engine, skillRoot: skillRoot, projectDir: projectDir, swarm: true}
 	r.proxy = NewProxy(specs, idleMcp)
 	r.proxy.recarregar = func() (map[string]ServerSpec, error) { return LoadRegistry(RegistryPath(home)) }
 	r.runner = &localRunner{router: r}
@@ -264,6 +265,9 @@ func (r *Router) handleToolCall(req JSONRPCRequest) JSONRPCResponse {
 		if resp, ok := r.handleSwarmTool(req.ID, params.Name, params.Arguments); ok {
 			return resp
 		}
+		if resp, ok := r.handleGraduacaoTool(req.ID, params.Name, params.Arguments); ok {
+			return resp
+		}
 		return r.toolCallError(req.ID, fmt.Sprintf("unknown tool: %s", params.Name))
 	}
 }
@@ -357,7 +361,7 @@ func (r *Router) toolsInternas() []map[string]any {
 		tools = append(tools, sessaoToolDefs()...)
 	}
 	if !r.gateway && (r.swarm || r.vault != nil || r.runner != nil) {
-		tools = append(tools, instalarToolDef())
+		tools = append(tools, instalarToolDef(), graduacaoToolDef())
 		tools = append(tools, swarmToolDefs()...)
 	}
 	return tools

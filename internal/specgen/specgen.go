@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/heverton-dev/LegoLoop/docs/templates"
+	"github.com/heverton-dev/LegoLoop/internal/artefato"
 	"github.com/heverton-dev/LegoLoop/internal/graph"
 	"github.com/heverton-dev/LegoLoop/internal/interview"
 	"github.com/heverton-dev/LegoLoop/internal/upstream"
@@ -93,7 +94,7 @@ func (g *Generator) Generate(ctx context.Context, baseDir, intentPath string) (*
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrContract, err)
 	}
-	specsDir, specFileName := specLocation(baseDir, intentPath, today)
+	specsDir, specFileName := specLocation(baseDir, intentPath, string(intentContent), g.now())
 	doc, err := stampHeader(rawMarkdown, newHeader(today, intentPath, specsDir, string(intentContent)))
 	if err != nil {
 		return nil, fmt.Errorf("%w: %w", ErrContract, err)
@@ -117,18 +118,14 @@ Atenção: Garanta que todas as structs propostas sejam compatíveis com a arqui
 	}
 }
 
-// specLocation devolve a pasta docs/specs (criada) e o nome do arquivo derivado do nome da INTENT.
-func specLocation(baseDir, intentPath, today string) (dir, name string) {
+// specLocation devolve a pasta docs/specs (criada) e o nome datado do arquivo (YYYY-MM-DD_SPEC_TEMA.md).
+// INTENT com nome sem data gera a SPEC com a data e o tema tirados do texto da INTENT.
+func specLocation(baseDir, intentPath, intentText string, now time.Time) (dir, name string) {
 	dir = filepath.Join(baseDir, "docs", "specs")
 	if err := os.MkdirAll(dir, 0755); err != nil {
 		dir = baseDir
 	}
-	base := filepath.Base(intentPath)
-	name = strings.Replace(base, "INTENT", "SPEC", 1)
-	if name == base {
-		name = fmt.Sprintf("%s_SPEC_%s.md", today, "GERADA")
-	}
-	return dir, name
+	return dir, artefato.Derivar(filepath.Base(intentPath), "INTENT", "SPEC", ".md", now, intentText)
 }
 
 // header reúne os campos do cabeçalho do TEMPLATE_SPEC que o motor conhece com certeza.

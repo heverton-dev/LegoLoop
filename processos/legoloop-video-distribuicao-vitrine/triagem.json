@@ -1,0 +1,48 @@
+{
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Processo legoloop-video-distribuicao-vitrine",
+    "etapas": [
+      "n01_gerar_vitrine",
+      "n02_stop_gate_vitrine"
+    ]
+  },
+  "etapas": [
+    {
+      "flag_cli": "--etapa n01_gerar_vitrine",
+      "id": "n01_gerar_vitrine",
+      "palavras_chave": [
+        "vitrine",
+        "capas",
+        "titulos"
+      ],
+      "slash_command": "/legoloop-video-distribuicao-vitrine-n01_gerar_vitrine"
+    },
+    {
+      "flag_cli": "--etapa n02_stop_gate_vitrine",
+      "id": "n02_stop_gate_vitrine",
+      "palavras_chave": [
+        "aprovacao vitrine",
+        "vitrine aprovada"
+      ],
+      "slash_command": "/legoloop-video-distribuicao-vitrine-n02_stop_gate_vitrine"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop legoloop-video-distribuicao-vitrine",
+    "chat:/legoloop-video-distribuicao-vitrine"
+  ],
+  "processo": "legoloop-video-distribuicao-vitrine",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [
+        "vitrine/copys.json"
+      ],
+      "comandos_cli": [
+        "legoloop legoloop-video-distribuicao-vitrine"
+      ],
+      "padrao_slug": "legoloop-video-distribuicao-vitrine",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
+}

@@ -1,0 +1,48 @@
+{
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Processo legoloop-video-distribuicao-aprendizado",
+    "etapas": [
+      "n01_coletar_metricas",
+      "n02_stop_gate_aprendizado"
+    ]
+  },
+  "etapas": [
+    {
+      "flag_cli": "--etapa n01_coletar_metricas",
+      "id": "n01_coletar_metricas",
+      "palavras_chave": [
+        "metricas",
+        "engajamento",
+        "comentarios"
+      ],
+      "slash_command": "/legoloop-video-distribuicao-aprendizado-n01_coletar_metricas"
+    },
+    {
+      "flag_cli": "--etapa n02_stop_gate_aprendizado",
+      "id": "n02_stop_gate_aprendizado",
+      "palavras_chave": [
+        "aprendizado",
+        "consolidacao"
+      ],
+      "slash_command": "/legoloop-video-distribuicao-aprendizado-n02_stop_gate_aprendizado"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop legoloop-video-distribuicao-aprendizado",
+    "chat:/legoloop-video-distribuicao-aprendizado"
+  ],
+  "processo": "legoloop-video-distribuicao-aprendizado",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [
+        "respostas.json"
+      ],
+      "comandos_cli": [
+        "legoloop legoloop-video-distribuicao-aprendizado"
+      ],
+      "padrao_slug": "legoloop-video-distribuicao-aprendizado",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
+}

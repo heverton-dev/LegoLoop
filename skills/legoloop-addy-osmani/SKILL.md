@@ -22,7 +22,7 @@ suggested_model: sonnet
 **Quando NÃO usar:** Para processos genéricos sem foco em engenharia e performance web.
 
 * **Consumes:** Requisitos do projeto e especificações em `docs/specs/`.
-* **Produces:** Artefatos em `docs/intents/INTENT.md`, `docs/specs/SPEC.md`, `docs/plans/PLAN.md`, relatórios de TDD, métricas de performance e revisão.
+* **Produces:** Artefatos em `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md`, `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md`, `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md`, relatórios de TDD, métricas de performance e revisão.
 
 ---
 
@@ -32,9 +32,9 @@ O processo é composto por 7 subprocessos sequenciais e auditáveis:
 
 | Nó ID | Nome do Nó | Tipo / Ref | Saída / Gate |
 | :--- | :--- | :--- | :--- |
-| `subprocesso-1-alinhar-contexto` | Alinhamento & Contexto | `skills/aidd-osmani` | `docs/intents/INTENT.md` |
-| `subprocesso-2-especificar-restricoes` | Especificação & Restrições | `skills/aidd-osmani` | `docs/specs/SPEC.md` |
-| `subprocesso-3-planejar-tickets` | Decomposição Tracer-Bullet | `skills/aidd-osmani` | `docs/plans/PLAN.md` |
+| `subprocesso-1-alinhar-contexto` | Alinhamento & Contexto | `skills/aidd-osmani` | `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md` |
+| `subprocesso-2-especificar-restricoes` | Especificação & Restrições | `skills/aidd-osmani` | `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md` |
+| `subprocesso-3-planejar-tickets` | Decomposição Tracer-Bullet | `skills/aidd-osmani` | `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md` |
 | `subprocesso-4-construir-tdd` | Construção TDD Cirúrgica | `skills/aidd-osmani` | `docs/reports/TDD_REPORT.md` |
 | `subprocesso-5-runtime-webperf` | Runtime Real & Web Vitals | `skills/aidd-osmani` | `docs/reports/PERF_REPORT.md` |
 | `subprocesso-6-review-hardening` | Auditoria 5 Eixos & Hardening | `skills/aidd-osmani` | `docs/reports/CODE_REVIEW.md` |
@@ -44,9 +44,9 @@ O processo é composto por 7 subprocessos sequenciais e auditáveis:
 
 ## 3. Procedimento Operacional Passo a Passo
 
-1. **Alinhamento & Contexto (`subprocesso-1-alinhar-contexto`):** Conduzir alinhamento de escopo e produzir `docs/intents/INTENT.md`.
-2. **Especificação & Restrições (`subprocesso-2-especificar-restricoes`):** Elaborar especificação técnica detalhada com restrições arquiteturais em `docs/specs/SPEC.md`.
-3. **Decomposição Tracer-Bullet (`subprocesso-3-planejar-tickets`):** Decompor requisitos em tickets incrementais verticais em `docs/plans/PLAN.md`.
+1. **Alinhamento & Contexto (`subprocesso-1-alinhar-contexto`):** Conduzir alinhamento de escopo e produzir `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md`.
+2. **Especificação & Restrições (`subprocesso-2-especificar-restricoes`):** Elaborar especificação técnica detalhada com restrições arquiteturais em `docs/specs/YYYY-MM-DD_SPEC_<TEMA>.md`.
+3. **Decomposição Tracer-Bullet (`subprocesso-3-planejar-tickets`):** Decompor requisitos em tickets incrementais verticais em `docs/plans/YYYY-MM-DD_PLAN_<TEMA>.md`.
 4. **Construção TDD Cirúrgica (`subprocesso-4-construir-tdd`):** Executar ciclo Red-Green-Refactor estrito com zero stubs e gerar `docs/reports/TDD_REPORT.md`.
 5. **Runtime Real & Web Vitals (`subprocesso-5-runtime-webperf`):** Coletar métricas em runtime de LCP, FID/INP, CLS e gerar `docs/reports/PERF_REPORT.md`.
 6. **Auditoria 5 Eixos & Hardening (`subprocesso-6-review-hardening`):** Executar revisão de segurança OWASP, concorrência e tipagem gerando `docs/reports/CODE_REVIEW.md`.

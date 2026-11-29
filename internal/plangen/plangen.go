@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/heverton-dev/LegoLoop/internal/artefato"
 	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/interview"
 	"github.com/heverton-dev/LegoLoop/internal/upstream"
@@ -216,7 +217,7 @@ func materialize(baseDir, specPath, specText string, level SupervisionLevel, tic
 	if err := validateTicketExecutors(tickets); err != nil {
 		return nil, err
 	}
-	ps, err := newPathSet(baseDir, specPath)
+	ps, err := newPathSet(baseDir, specPath, specText, now)
 	if err != nil {
 		return nil, err
 	}
@@ -244,11 +245,12 @@ func materialize(baseDir, specPath, specText string, level SupervisionLevel, tic
 	}, nil
 }
 
-// newPathSet deriva os nomes de PLAN e ROUTE do nome da SPEC e cria docs/plans e docs/routes.
-func newPathSet(baseDir, specPath string) (pathSet, error) {
+// newPathSet deriva os nomes datados de PLAN e ROUTE (YYYY-MM-DD_TIPO_TEMA) do nome e do texto da SPEC e cria
+// docs/plans e docs/routes. SPEC com nome sem data gera nomes com a data do texto ou de now.
+func newPathSet(baseDir, specPath, specText string, now time.Time) (pathSet, error) {
 	base := filepath.Base(specPath)
-	planName := strings.Replace(base, "SPEC", "PLAN", 1)
-	routeName := strings.Replace(strings.Replace(base, "SPEC", "ROUTE", 1), ".md", ".json", 1)
+	planName := artefato.Derivar(base, "SPEC", "PLAN", ".md", now, specText)
+	routeName := artefato.Derivar(base, "SPEC", "ROUTE", ".json", now, specText)
 	plansDir, routesDir := filepath.Join(baseDir, "docs", "plans"), filepath.Join(baseDir, "docs", "routes")
 	for _, d := range []string{plansDir, routesDir} {
 		if err := os.MkdirAll(d, 0755); err != nil {

@@ -1,595 +1,402 @@
 {
-  "schema": "espinha.v1",
-  "verbos": [
-    {
-      "nome": "doctor",
-      "camada": "espinha",
-      "motor": "internal/provider",
-      "contrato": "Inventario de harnesses, modelos e chaves do Cofre"
-    },
-    {
-      "nome": "diorama-roteiro",
-      "camada": "dominio",
-      "motor": "internal/video/roteiro",
-      "contrato": "Pre-voo modular, descoberta por nicho e validacao epistemica de script.json"
-    },
-    {
-      "nome": "diorama-ativos",
-      "camada": "dominio",
-      "motor": "internal/video/ativos",
-      "contrato": "Elenco, sprites rembg/despill, cenarios SVG/Flow e storyboard cenas.json"
-    },
-    {
-      "nome": "video-roteiro",
-      "camada": "dominio",
-      "motor": "internal/video/roteiro",
-      "contrato": "Pre-voo modular, descoberta por nicho e validacao epistemica de script.json"
-    },
-    {
-      "nome": "video-ativos",
-      "camada": "dominio",
-      "motor": "internal/video/ativos",
-      "contrato": "Elenco, sprites rembg/despill, cenarios SVG/Flow e storyboard cenas.json"
-    },
-    {
-      "nome": "video-render",
-      "camada": "dominio",
-      "motor": "internal/video/render",
-      "contrato": "Pre-voo, voz com Whisper, timeline com gate de ritmo, mix medido e render 9:16 com voz pelo motor"
-    },
-    {
-      "nome": "video-inventario",
-      "camada": "dominio",
-      "motor": "internal/video/inventario",
-      "contrato": "Validacao humana de estilo por arquivo de aprovacao e conferencia por hash dos itens"
-    },
-    {
-      "nome": "canonize",
-      "camada": "espinha",
-      "motor": "internal/canon",
-      "contrato": "Canonizacao de Pecas e Skills para o Cofre"
-    },
-    {
-      "nome": "validate",
-      "camada": "espinha",
-      "motor": "internal/dag",
-      "contrato": "Validacao de contrato, Gates, ciclos e documento do Studio"
-    },
-    {
-      "nome": "run",
-      "camada": "espinha",
-      "motor": "internal/runner",
-      "contrato": "Execucao deterministica de um arquivo de DAG"
-    },
-    {
-      "nome": "exec",
-      "camada": "espinha",
-      "motor": "internal/runner",
-      "contrato": "Execucao de Processo pelo slug com gravacao de artefatos"
-    },
-    {
-      "nome": "route",
-      "camada": "espinha",
-      "motor": "internal/graph",
-      "contrato": "Calculo de rota otima no grafo semantico de artefatos"
-    },
-    {
-      "nome": "studio",
-      "camada": "espinha",
-      "motor": "internal/studio",
-      "contrato": "Abertura do servidor HTTP do Looping Studio"
-    },
-    {
-      "nome": "forge",
-      "camada": "espinha",
-      "motor": "internal/studio",
-      "contrato": "Abertura do Studio com disparo inicial de varredura"
-    },
-    {
-      "nome": "import",
-      "camada": "espinha",
-      "motor": "internal/canon",
-      "contrato": "Importacao e canonizacao de Skill a partir de repositorio externo"
-    },
-    {
-      "nome": "upgrade",
-      "camada": "espinha",
-      "motor": "internal/canon",
-      "contrato": "Diagnostico e elevacao de arquivo para o Padrao Ouro"
-    },
-    {
-      "nome": "fabricar",
-      "camada": "espinha",
-      "motor": "internal/fabricar",
-      "contrato": "Criacao de Processo novo com Skill, DAG e documentos"
-    },
-    {
-      "nome": "matriz",
-      "camada": "espinha",
-      "motor": "internal/matriz",
-      "contrato": "Geracao e consulta da Matriz de Pecas"
-    },
-    {
-      "nome": "listar",
-      "camada": "espinha",
-      "motor": "internal/listar",
-      "contrato": "Listagem dos Processos canonizados no Cofre"
-    },
-    {
-      "nome": "dissecar",
-      "camada": "dominio",
-      "motor": "internal/dissecar",
-      "contrato": "Dissecacao tecnica e extracao estrutural de alvo"
-    },
-    {
-      "nome": "refinar",
-      "camada": "espinha",
-      "motor": "internal/refinar",
-      "contrato": "Alteracao versionada de Etapa de um Processo"
-    },
-    {
-      "nome": "remover",
-      "camada": "espinha",
-      "motor": "internal/remover",
-      "contrato": "Remocao controlada de Processo do Cofre e vinculos"
-    },
-    {
-      "nome": "renomear",
-      "camada": "espinha",
-      "motor": "internal/renomear",
-      "contrato": "Renomeacao de Processo com copia de seguranca e registro"
-    },
-    {
-      "nome": "compor",
-      "camada": "espinha",
-      "motor": "internal/compor",
-      "contrato": "Composicao de um Processo como Etapa de outro sem ciclos"
-    },
-    {
-      "nome": "forjar",
-      "camada": "espinha",
-      "motor": "internal/forja",
-      "contrato": "Execucao da Forja e verificacao do orcamento de tokens por harness"
-    },
-    {
-      "nome": "instalar",
-      "camada": "espinha",
-      "motor": "internal/instalar",
-      "contrato": "Instalacao do LegoLoop encadeando a Forja, relatorios e atalho do grafo"
-    },
-    {
-      "nome": "atualizar",
-      "camada": "espinha",
-      "motor": "internal/atualizar",
-      "contrato": "Atualizacao segura do binario por canal com verificacao SHA-256, copia .prev e revalidacao da Forja"
-    },
-    {
-      "nome": "instalar-skills",
-      "camada": "espinha",
-      "motor": "internal/skills",
-      "contrato": "Instalacao do indice lazy de Skills nativas nos harnesses"
-    },
-    {
-      "nome": "skills-custo",
-      "camada": "espinha",
-      "motor": "internal/skills",
-      "contrato": "Medicao do custo de frontmatter por harness"
-    },
-    {
-      "nome": "skills-migrar",
-      "camada": "espinha",
-      "motor": "internal/skills",
-      "contrato": "Migracao de Skills eager para indice lazy nos harnesses"
-    },
-    {
-      "nome": "stept",
-      "camada": "espinha",
-      "motor": "internal/ste",
-      "contrato": "Alternador e verificador de governanca STE-PT"
-    },
-    {
-      "nome": "sync-harnesses",
-      "camada": "espinha",
-      "motor": "internal/mcp",
-      "contrato": "Sincronizacao dos harnesses ao legoloop mcp-router"
-    },
-    {
-      "nome": "mcp-router",
-      "camada": "espinha",
-      "motor": "internal/mcp",
-      "contrato": "Servidor MCP STDIO com descoberta lazy sob demanda"
-    },
-    {
-      "nome": "mcp-registry",
-      "camada": "espinha",
-      "motor": "internal/mcp",
-      "contrato": "Listagem e indexacao de servidores MCP externos"
-    },
-    {
-      "nome": "bootstrap",
-      "camada": "espinha",
-      "motor": "internal/skills",
-      "contrato": "Orquestracao inicial de Skills, mcp-router e ambiente"
-    },
-    {
-      "nome": "legopress",
-      "camada": "dominio",
-      "motor": "internal/legopress",
-      "contrato": "Processo industrial de livros tecnicos"
-    },
-    {
-      "nome": "video-motion",
-      "camada": "dominio",
-      "motor": "internal/videomotion",
-      "contrato": "Processo deterministico de edicao e motion video"
-    },
-    {
-      "nome": "video-rea",
-      "camada": "dominio",
-      "motor": "internal/videorea",
-      "contrato": "Processo de engenharia reversa audiovisual"
-    },
-    {
-      "nome": "fechar",
-      "camada": "espinha",
-      "motor": "internal/fechar",
-      "contrato": "Cadeia deterministica de 9 Etapas de fechamento e canonizacao"
-    },
-    {
-      "nome": "commit",
-      "camada": "espinha",
-      "motor": "internal/commit",
-      "contrato": "Gravacao deterministica de commit apos verificacao de Gates"
-    },
-    {
-      "nome": "rota",
-      "camada": "espinha",
-      "motor": "internal/roteamento",
-      "contrato": "Geracao de ROUTE com harness, via, modelo e esforco resolvidos"
-    },
-    {
-      "nome": "homologar",
-      "camada": "espinha",
-      "motor": "internal/orchestrix",
-      "contrato": "Medicao de conformidade de cada harness e via"
-    },
-    {
-      "nome": "canal",
-      "camada": "dominio",
-      "motor": "internal/redc",
-      "contrato": "Processo REDC de canais e clonagem estrutural"
-    },
-    {
-      "nome": "cartoon-shorts",
-      "camada": "dominio",
-      "motor": "internal/motion",
-      "contrato": "Processo de geracao de Cartoon Shorts 1080x1920"
-    },
-    {
-      "nome": "legoloop-cartoon-shorts",
-      "camada": "dominio",
-      "motor": "internal/motion",
-      "contrato": "Alias canonico do Processo de Cartoon Shorts 1080x1920"
-    },
-    {
-      "nome": "swarm",
-      "camada": "espinha",
-      "motor": "internal/board",
-      "contrato": "Coordenacao de agentes em enxame no quadro compartilhado"
-    },
-    {
-      "nome": "web-qa",
-      "camada": "dominio",
-      "motor": "internal/cli",
-      "contrato": "QA web deterministico com Playwright, axe-core e auditores"
-    },
-    {
-      "nome": "sessoes",
-      "camada": "espinha",
-      "motor": "internal/processo",
-      "contrato": "Listagem de sessoes ativas de memoria de execucao"
-    },
-    {
-      "nome": "anticorpos",
-      "camada": "espinha",
-      "motor": "internal/brain",
-      "contrato": "Sincronizacao e inspecao do espelho de anticorpos"
-    },
-    {
-      "nome": "espinha",
-      "camada": "espinha",
-      "motor": "internal/espinha",
-      "contrato": "Verificacao e auditoria da espinha dorsal do LegoLoop"
-    },
-    {
-      "nome": "progresso",
-      "camada": "espinha",
-      "motor": "internal/progresso",
-      "contrato": "Acompanhamento vivo de Tickets validado por Gate mecanico"
-    },
-    {
-      "nome": "kraften-deploy",
-      "camada": "dominio",
-      "motor": "internal/kraften",
-      "contrato": "Esteira deterministica de deploy do Studio Launcher: preflight, sync de metadados e DNS, deploy-job, gates binarios e recibo JSON"
-    },
-    {
-      "nome": "video-distribuicao",
-      "camada": "dominio",
-      "motor": "internal/video/distribuicao",
-      "contrato": "Revisao com parecer, vitrine, acervo e agenda quente/perene, publicacao via Postiz (privada por padrao), comentarios com aprovacao e aprendizado semanal"
-    }
+  "globais_justificadas": [
+    "internal/video/ativos.scriptFlowDriver",
+    "internal/video/ativos.scriptSpriteDespill",
+    "internal/video/distribuicao.scriptCapa",
+    "internal/artefato.camposObrigatorios",
+    "internal/artefato.resultadosValidos",
+    "internal/assets.ignoredDirNames",
+    "internal/assets.ontologyRules",
+    "internal/assets.projectMarkers",
+    "internal/assets.scriptExts",
+    "internal/cli.legoloopYAML",
+    "internal/cli.origensVer",
+    "internal/cli.tiersVer",
+    "internal/cli.tiposVer",
+    "internal/combo.CatalogoCombos",
+    "internal/combo.mapaLegado",
+    "internal/dag.TabelaTipos",
+    "internal/espinha.tiposPredeclarados",
+    "internal/fabricar.TiposPeca",
+    "internal/fabricar.VerbosAuditados",
+    "internal/fabricar.etapasDeDados",
+    "internal/fabricar.extensoesPorSO",
+    "internal/fabricar.ferramentasDoWorker",
+    "internal/fabricar.tiposDeIO",
+    "internal/gate.contentCalls",
+    "internal/gate.docs",
+    "internal/gate.hedgingTerms",
+    "internal/gate.twoCharOps",
+    "internal/interview.projectDocs",
+    "internal/inventario.arquivosGovernanca",
+    "internal/inventario.diretoriosDeLei",
+    "internal/inventario.tiposDocumento",
+    "internal/inventario.tiposQuinteto",
+    "internal/inventario.todasClasses",
+    "internal/legopress.slopPatterns",
+    "internal/matriz.camposPorTipo",
+    "internal/matriz.tiposCatalogados",
+    "internal/matriz.vocabDefaultJSON",
+    "internal/mcp.palavrasVazias",
+    "internal/motion.repoCatalog",
+    "internal/orchestrix.domainRulesByTag",
+    "internal/orchestrix.injectionRules",
+    "internal/orchestrix.unitDeniedTools",
+    "internal/orchestrix.unitModelAliases",
+    "internal/orchestrix.unitTools",
+    "internal/plangen.allowedCapabilities",
+    "internal/plangen.allowedModes",
+    "internal/processo.harnessesConhecidos",
+    "internal/processo.layoutsEspeciais",
+    "internal/processo.layoutsLegados",
+    "internal/processo.tiposDeSaida",
+    "internal/reputation.knownAuthors",
+    "internal/roteamento/homologacao.ordem",
+    "internal/roteamento/homologacao.sinaisBanimento",
+    "internal/skills.marcadoresDeFerramenta",
+    "internal/ste.glossarioJSON",
+    "internal/ste.imperativos",
+    "internal/studio.builtinMCPCatalog",
+    "internal/studio.builtinTemplatesJSON",
+    "internal/studio.suggestKinds",
+    "internal/studiodoc.accentMap",
+    "internal/taxonomy.CatalogoCanonico",
+    "internal/taxonomy.cachedDict",
+    "internal/taxonomy.dictionaryData",
+    "internal/taxonomy.guildasOrdem",
+    "internal/taxonomy.synonymMap",
+    "internal/videorea.defaultCommercialCosts",
+    "internal/videorea.defaultFreeTools",
+    "internal/videorea.knownReplacements",
+    "internal/videorea.sovereignDetails",
+    "internal/videorea.toolAliases",
+    "internal/videorea.toolKeywords"
   ],
+  "inits_justificados": {
+    "internal/brain/pick.go": "Registra mensagens estaticas STE-PT do seletor de cerebro em ste.Default.",
+    "internal/cli/compor.go": "Registra mensagens estaticas STE-PT do subcomando compor em ste.Default.",
+    "internal/cli/fabricar.go": "Registra mensagens estaticas STE-PT do subcomando fabricar em ste.Default.",
+    "internal/cli/fabricar_entrevista.go": "Registra mensagens estaticas STE-PT da entrevista de fabricar em ste.Default.",
+    "internal/cli/fabricar_interactive.go": "Registra mensagens estaticas STE-PT do modo interativo de fabricar em ste.Default.",
+    "internal/cli/matriz.go": "Registra mensagens estaticas STE-PT do subcomando matriz em ste.Default.",
+    "internal/cli/matriz_perfil.go": "Registra mensagens estaticas STE-PT do subcomando matriz perfil em ste.Default.",
+    "internal/cli/refinar.go": "Registra mensagens estaticas STE-PT do subcomando refinar em ste.Default.",
+    "internal/cli/remover.go": "Registra mensagens estaticas STE-PT do subcomando remover em ste.Default.",
+    "internal/compor/compor.go": "Registra mensagens estaticas STE-PT do motor compor em ste.Default.",
+    "internal/fabricar/camada4.go": "Registra mensagens estaticas STE-PT da camada 4 de fabricar em ste.Default.",
+    "internal/fabricar/confianca.go": "Registra mensagens estaticas STE-PT de confianca de fabricar em ste.Default.",
+    "internal/fabricar/explain.go": "Registra mensagens estaticas STE-PT de explicacao de fabricar em ste.Default.",
+    "internal/fabricar/fonte_matriz.go": "Registra mensagens estaticas STE-PT de leitura da matriz em fabricar em ste.Default.",
+    "internal/fabricar/lacunas.go": "Registra mensagens estaticas STE-PT de lacunas de fabricar em ste.Default.",
+    "internal/fabricar/natureza.go": "Registra mensagens estaticas STE-PT de natureza de fabricar em ste.Default.",
+    "internal/listar/listar.go": "Registra mensagens estaticas STE-PT do motor listar em ste.Default.",
+    "internal/listar/sugestao.go": "Registra mensagens estaticas STE-PT de sugestoes de listar em ste.Default.",
+    "internal/matriz/catalogador.go": "Registra mensagens estaticas STE-PT do catalogador da matriz em ste.Default.",
+    "internal/matriz/stale.go": "Registra mensagens estaticas STE-PT de staleness da matriz em ste.Default.",
+    "internal/processo/gates.go": "Registra mensagens estaticas STE-PT de gates de processo em ste.Default.",
+    "internal/refinar/adicionar.go": "Registra mensagens estaticas STE-PT de adicao de etapa em refinar em ste.Default.",
+    "internal/refinar/curado_v2.go": "Registra mensagens estaticas STE-PT de preservacao v2 curado em refinar em ste.Default.",
+    "internal/refinar/refinar.go": "Registra mensagens estaticas STE-PT do motor refinar em ste.Default.",
+    "internal/remover/cartao.go": "Registra mensagens estaticas STE-PT do cartao de remover em ste.Default.",
+    "internal/remover/remover.go": "Registra mensagens estaticas STE-PT do motor remover em ste.Default."
+  },
+  "limites_erro_ignorado": {
+    "internal/board": 30,
+    "internal/brain": 1,
+    "internal/canon": 1,
+    "internal/cli": 24,
+    "internal/combo": 2,
+    "internal/fechar": 2,
+    "internal/interview": 2,
+    "internal/mcp": 6,
+    "internal/motion": 3,
+    "internal/orchestrix": 15,
+    "internal/processo": 6,
+    "internal/refinar": 1,
+    "internal/roteamento/homologacao": 4,
+    "internal/runner": 16,
+    "internal/skills": 2,
+    "internal/studio": 30,
+    "internal/studiodoc": 1,
+    "internal/triagem": 4,
+    "internal/videomotion": 1,
+    "internal/videorea": 6
+  },
   "motores": [
     {
-      "pacote": "internal/artefato",
+      "deterministico": true,
       "interface": "Classificar",
-      "deterministico": true
+      "pacote": "internal/artefato"
     },
     {
-      "pacote": "internal/assets",
+      "deterministico": true,
       "interface": "ArgvFor",
-      "deterministico": true
+      "pacote": "internal/assets"
     },
     {
-      "pacote": "internal/atualizar",
+      "deterministico": true,
       "interface": "Executar",
-      "deterministico": true
+      "pacote": "internal/atualizar"
     },
     {
-      "pacote": "internal/board",
+      "deterministico": true,
       "interface": "BoardClient",
-      "deterministico": true
+      "pacote": "internal/board"
     },
     {
-      "pacote": "internal/brain",
+      "deterministico": false,
       "interface": "Brain",
-      "deterministico": false
+      "pacote": "internal/brain"
     },
     {
-      "pacote": "internal/caminhos",
+      "deterministico": true,
       "interface": "Literais",
-      "deterministico": true
+      "pacote": "internal/caminhos"
     },
     {
-      "pacote": "internal/canon",
+      "deterministico": true,
       "interface": "Elect",
-      "deterministico": true
+      "pacote": "internal/canon"
     },
     {
-      "pacote": "internal/cli",
+      "deterministico": true,
       "interface": "Run",
-      "deterministico": true
+      "pacote": "internal/cli"
     },
     {
-      "pacote": "internal/combo",
+      "deterministico": true,
       "interface": "CatalogoHonesto",
-      "deterministico": true
+      "pacote": "internal/combo"
     },
     {
-      "pacote": "internal/commit",
+      "deterministico": true,
       "interface": "Executar",
-      "deterministico": true
+      "pacote": "internal/commit"
     },
     {
-      "pacote": "internal/compor",
+      "deterministico": true,
       "interface": "Run",
-      "deterministico": true
+      "pacote": "internal/compor"
     },
     {
-      "pacote": "internal/dag",
+      "deterministico": true,
       "interface": "Validate",
-      "deterministico": true
+      "pacote": "internal/dag"
     },
     {
-      "pacote": "internal/descoberta",
+      "deterministico": true,
       "interface": "Provedor",
-      "deterministico": true
+      "pacote": "internal/descoberta"
     },
     {
-      "pacote": "internal/dissecar",
+      "deterministico": true,
       "interface": "ExtractAST",
-      "deterministico": true
+      "pacote": "internal/dissecar"
     },
     {
-      "pacote": "internal/escrita",
+      "deterministico": true,
       "interface": "GravarAtomico",
-      "deterministico": true
+      "pacote": "internal/escrita"
     },
     {
-      "pacote": "internal/espinha",
+      "deterministico": true,
       "interface": "CarregarRegistro",
-      "deterministico": true
+      "pacote": "internal/espinha"
     },
     {
-      "pacote": "internal/fabricar",
+      "deterministico": false,
       "interface": "Auditar",
-      "deterministico": false
+      "pacote": "internal/fabricar"
     },
     {
-      "pacote": "internal/fechar",
+      "deterministico": true,
       "interface": "Executar",
-      "deterministico": true
+      "pacote": "internal/fechar"
     },
     {
-      "pacote": "internal/gate",
+      "deterministico": true,
       "interface": "RootFS",
-      "deterministico": true
+      "pacote": "internal/gate"
     },
     {
-      "pacote": "internal/graph",
+      "deterministico": true,
+      "interface": "Avaliar",
+      "pacote": "internal/graduacao"
+    },
+    {
+      "deterministico": true,
       "interface": "NewIndex",
-      "deterministico": true
+      "pacote": "internal/graph"
     },
     {
-      "pacote": "internal/interview",
+      "deterministico": false,
       "interface": "LLMClient",
-      "deterministico": false
+      "pacote": "internal/interview"
     },
     {
-      "pacote": "internal/inventario",
+      "deterministico": true,
       "interface": "Protegido",
-      "deterministico": true
+      "pacote": "internal/inventario"
     },
     {
-      "pacote": "internal/jail",
+      "deterministico": true,
       "interface": "DentroDaRaiz",
-      "deterministico": true
+      "pacote": "internal/jail"
     },
     {
-      "pacote": "internal/legopress",
+      "deterministico": true,
       "interface": "NewCompiler",
-      "deterministico": true
+      "pacote": "internal/legopress"
     },
     {
-      "pacote": "internal/listar",
+      "deterministico": true,
       "interface": "Run",
-      "deterministico": true
+      "pacote": "internal/listar"
     },
     {
-      "pacote": "internal/matriz",
+      "deterministico": true,
       "interface": "Run",
-      "deterministico": true
+      "pacote": "internal/matriz"
     },
     {
-      "pacote": "internal/mcp",
+      "deterministico": true,
       "interface": "VaultRegistry",
-      "deterministico": true
+      "pacote": "internal/mcp"
     },
     {
-      "pacote": "internal/migrar",
+      "deterministico": true,
       "interface": "MigrarProcessos",
-      "deterministico": true
+      "pacote": "internal/migrar"
     },
     {
-      "pacote": "internal/motion",
+      "deterministico": true,
       "interface": "BuildHTML",
-      "deterministico": true
+      "pacote": "internal/motion"
     },
     {
-      "pacote": "internal/orchestrix",
+      "deterministico": false,
       "interface": "AntibodyStore",
-      "deterministico": false
+      "pacote": "internal/orchestrix"
     },
     {
-      "pacote": "internal/plangen",
+      "deterministico": true,
       "interface": "Generate",
-      "deterministico": true
+      "pacote": "internal/plangen"
     },
     {
-      "pacote": "internal/processo",
+      "deterministico": true,
       "interface": "FS",
-      "deterministico": true
+      "pacote": "internal/processo"
     },
     {
-      "pacote": "internal/progresso",
+      "deterministico": true,
       "interface": "ValidarTicket",
-      "deterministico": true
+      "pacote": "internal/progresso"
     },
     {
-      "pacote": "internal/provider",
+      "deterministico": true,
       "interface": "Discover",
-      "deterministico": true
+      "pacote": "internal/provider"
     },
     {
-      "pacote": "internal/redc",
+      "deterministico": true,
       "interface": "GenerateStructuralVideo",
-      "deterministico": true
+      "pacote": "internal/redc"
     },
     {
-      "pacote": "internal/refinar",
+      "deterministico": true,
       "interface": "Run",
-      "deterministico": true
+      "pacote": "internal/refinar"
     },
     {
-      "pacote": "internal/remover",
+      "deterministico": true,
       "interface": "Run",
-      "deterministico": true
+      "pacote": "internal/remover"
     },
     {
-      "pacote": "internal/renomear",
+      "deterministico": true,
       "interface": "Executar",
-      "deterministico": true
+      "pacote": "internal/renomear"
     },
     {
-      "pacote": "internal/reputation",
+      "deterministico": true,
       "interface": "ScorePiece",
-      "deterministico": true
+      "pacote": "internal/reputation"
     },
     {
-      "pacote": "internal/roteamento",
+      "deterministico": true,
       "interface": "Classificar",
-      "deterministico": true
+      "pacote": "internal/roteamento"
     },
     {
-      "pacote": "internal/router",
+      "deterministico": true,
       "interface": "New",
-      "deterministico": true
+      "pacote": "internal/router"
     },
     {
-      "pacote": "internal/runner",
+      "deterministico": true,
       "interface": "Executor",
-      "deterministico": true
+      "pacote": "internal/runner"
     },
     {
-      "pacote": "internal/skills",
+      "deterministico": true,
       "interface": "CustoGrupo",
-      "deterministico": true
+      "pacote": "internal/skills"
     },
     {
-      "pacote": "internal/specgen",
+      "deterministico": false,
       "interface": "NewGenerator",
-      "deterministico": false
+      "pacote": "internal/specgen"
     },
     {
-      "pacote": "internal/ste",
+      "deterministico": true,
       "interface": "LintCartao",
-      "deterministico": true
+      "pacote": "internal/ste"
     },
     {
-      "pacote": "internal/studio",
+      "deterministico": true,
       "interface": "Resolver",
-      "deterministico": true
+      "pacote": "internal/studio"
     },
     {
-      "pacote": "internal/studiodoc",
+      "deterministico": true,
       "interface": "DerivePorts",
-      "deterministico": true
+      "pacote": "internal/studiodoc"
     },
     {
-      "pacote": "internal/suggest",
+      "deterministico": true,
       "interface": "Suggest",
-      "deterministico": true
+      "pacote": "internal/suggest"
     },
     {
-      "pacote": "internal/taxonomy",
+      "deterministico": true,
       "interface": "ValidarPapel",
-      "deterministico": true
+      "pacote": "internal/taxonomy"
     },
     {
-      "pacote": "internal/triagem",
+      "deterministico": false,
       "interface": "ResolvedorLLM",
-      "deterministico": false
+      "pacote": "internal/triagem"
     },
     {
-      "pacote": "internal/upstream",
+      "deterministico": true,
       "interface": "IntencaoAprovada",
-      "deterministico": true
+      "pacote": "internal/upstream"
     },
     {
-      "pacote": "internal/videomotion",
+      "deterministico": true,
       "interface": "GenerateDidacticBook",
-      "deterministico": true
+      "pacote": "internal/videomotion"
     },
     {
-      "pacote": "internal/videorea",
+      "deterministico": true,
       "interface": "Runner",
-      "deterministico": true
+      "pacote": "internal/videorea"
     },
     {
-      "pacote": "internal/wave",
+      "deterministico": true,
       "interface": "ExtractAffectedFiles",
-      "deterministico": true
+      "pacote": "internal/wave"
     }
   ],
   "processos": [
@@ -718,211 +525,468 @@
     },
     {
       "slug": "legoloop-video-distribuicao"
+    },
+    {
+      "slug": "legoloop-video-roteiro-entrevista"
+    },
+    {
+      "slug": "legoloop-video-roteiro-descoberta"
+    },
+    {
+      "slug": "legoloop-video-roteiro-redacao"
+    },
+    {
+      "slug": "legoloop-video-ativos-elenco"
+    },
+    {
+      "slug": "legoloop-video-ativos-cenarios"
+    },
+    {
+      "slug": "legoloop-video-ativos-storyboard"
+    },
+    {
+      "slug": "legoloop-video-render-voz"
+    },
+    {
+      "slug": "legoloop-video-render-timeline"
+    },
+    {
+      "slug": "legoloop-video-render-mix"
+    },
+    {
+      "slug": "legoloop-video-render-cortes"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-revisao"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-vitrine"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-agenda"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-aprendizado"
     }
   ],
   "requisitos": [
     {
       "lei": "Lei 1",
-      "verificador": "internal/fechar",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/fechar"
     },
     {
+      "justificativa": "Conduta operacional de consulta ao grafo codebase-memory-mcp antes de leitura ampla; nao possui Gate estatico em Go.",
       "lei": "Lei 2",
-      "mecanico": false,
-      "justificativa": "Conduta operacional de consulta ao grafo codebase-memory-mcp antes de leitura ampla; nao possui Gate estatico em Go."
+      "mecanico": false
     },
     {
+      "justificativa": "Politica de economia de tokens e concisao de resposta; avaliada por revisao de sessao.",
       "lei": "Lei 3",
-      "mecanico": false,
-      "justificativa": "Politica de economia de tokens e concisao de resposta; avaliada por revisao de sessao."
+      "mecanico": false
     },
     {
       "lei": "Lei 4",
-      "verificador": "internal/runner",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/runner"
     },
     {
       "lei": "Lei 5",
-      "verificador": "go test -count=1 ./... && go build -o bin/legoloop.exe ./cmd/legoloop",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "go test -count=1 ./... \u0026\u0026 go build -o bin/legoloop.exe ./cmd/legoloop"
     },
     {
       "lei": "Lei 6",
-      "verificador": "internal/fechar",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/fechar"
     },
     {
+      "justificativa": "Exigencia de idioma PT-BR em documentacao, planos e respostas; verificada em revisao.",
       "lei": "Lei 7",
-      "mecanico": false,
-      "justificativa": "Exigencia de idioma PT-BR em documentacao, planos e respostas; verificada em revisao."
+      "mecanico": false
     },
     {
       "lei": "Lei 8",
-      "verificador": "go test -count=1 ./... && go vet ./... && go run ./tools/funclen internal && gofmt -l .",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "go test -count=1 ./... \u0026\u0026 go vet ./... \u0026\u0026 go run ./tools/funclen internal \u0026\u0026 gofmt -l ."
     },
     {
+      "justificativa": "Convencao de sintaxe de diagramas Mermaid em Markdown; nao ha validador estatico ativo na espinha.",
       "lei": "Lei 9",
-      "mecanico": false,
-      "justificativa": "Convencao de sintaxe de diagramas Mermaid em Markdown; nao ha validador estatico ativo na espinha."
+      "mecanico": false
     },
     {
       "lei": "Lei 10",
-      "verificador": "internal/ste",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/ste"
     },
     {
       "lei": "Lei 11",
-      "verificador": "internal/fechar",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/fechar"
     },
     {
       "lei": "Lei 12",
-      "verificador": "go run ./tools/taxlinter internal cmd loops skills docs/templates",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "go run ./tools/taxlinter internal cmd loops skills docs/templates"
     },
     {
       "lei": "Lei 13",
-      "verificador": "internal/migrar",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/migrar"
     },
     {
       "lei": "Lei 16",
-      "verificador": "internal/brain; internal/espinha (debito-marcado); internal/progresso",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/brain; internal/espinha (debito-marcado); internal/progresso"
     },
     {
+      "justificativa": "Regra de comunicacao com o usuario exigindo sugestao tecnica; verificada por revisao humana.",
       "lei": "Lei 17",
-      "mecanico": false,
-      "justificativa": "Regra de comunicacao com o usuario exigindo sugestao tecnica; verificada por revisao humana."
+      "mecanico": false
     },
     {
       "lei": "Lei 18",
-      "verificador": "internal/upstream",
-      "mecanico": true
+      "mecanico": true,
+      "verificador": "internal/upstream"
+    },
+    {
+      "lei": "Lei 19",
+      "mecanico": true,
+      "verificador": "internal/artefato"
     }
   ],
-  "limites_erro_ignorado": {
-    "internal/board": 30,
-    "internal/brain": 1,
-    "internal/canon": 1,
-    "internal/cli": 24,
-    "internal/combo": 2,
-    "internal/fechar": 2,
-    "internal/interview": 2,
-    "internal/mcp": 6,
-    "internal/motion": 3,
-    "internal/orchestrix": 15,
-    "internal/processo": 6,
-    "internal/refinar": 1,
-    "internal/roteamento/homologacao": 4,
-    "internal/runner": 16,
-    "internal/skills": 2,
-    "internal/studio": 30,
-    "internal/studiodoc": 1,
-    "internal/triagem": 4,
-    "internal/videomotion": 1,
-    "internal/videorea": 6
-  },
-  "globais_justificadas": [
-    "internal/video/ativos.scriptFlowDriver",
-    "internal/video/ativos.scriptSpriteDespill",
-    "internal/video/distribuicao.scriptCapa",
-    "internal/artefato.camposObrigatorios",
-    "internal/artefato.resultadosValidos",
-    "internal/assets.ignoredDirNames",
-    "internal/assets.ontologyRules",
-    "internal/assets.projectMarkers",
-    "internal/assets.scriptExts",
-    "internal/cli.legoloopYAML",
-    "internal/cli.origensVer",
-    "internal/cli.tiersVer",
-    "internal/cli.tiposVer",
-    "internal/combo.CatalogoCombos",
-    "internal/combo.mapaLegado",
-    "internal/dag.TabelaTipos",
-    "internal/espinha.tiposPredeclarados",
-    "internal/fabricar.TiposPeca",
-    "internal/fabricar.VerbosAuditados",
-    "internal/fabricar.etapasDeDados",
-    "internal/fabricar.extensoesPorSO",
-    "internal/fabricar.ferramentasDoWorker",
-    "internal/fabricar.tiposDeIO",
-    "internal/gate.contentCalls",
-    "internal/gate.docs",
-    "internal/gate.hedgingTerms",
-    "internal/gate.twoCharOps",
-    "internal/interview.projectDocs",
-    "internal/inventario.arquivosGovernanca",
-    "internal/inventario.diretoriosDeLei",
-    "internal/inventario.tiposDocumento",
-    "internal/inventario.tiposQuinteto",
-    "internal/inventario.todasClasses",
-    "internal/legopress.slopPatterns",
-    "internal/matriz.camposPorTipo",
-    "internal/matriz.tiposCatalogados",
-    "internal/matriz.vocabDefaultJSON",
-    "internal/mcp.palavrasVazias",
-    "internal/motion.repoCatalog",
-    "internal/orchestrix.domainRulesByTag",
-    "internal/orchestrix.injectionRules",
-    "internal/orchestrix.unitDeniedTools",
-    "internal/orchestrix.unitModelAliases",
-    "internal/orchestrix.unitTools",
-    "internal/plangen.allowedCapabilities",
-    "internal/plangen.allowedModes",
-    "internal/processo.harnessesConhecidos",
-    "internal/processo.layoutsEspeciais",
-    "internal/processo.layoutsLegados",
-    "internal/processo.tiposDeSaida",
-    "internal/reputation.knownAuthors",
-    "internal/roteamento/homologacao.ordem",
-    "internal/roteamento/homologacao.sinaisBanimento",
-    "internal/skills.marcadoresDeFerramenta",
-    "internal/ste.glossarioJSON",
-    "internal/ste.imperativos",
-    "internal/studio.builtinMCPCatalog",
-    "internal/studio.builtinTemplatesJSON",
-    "internal/studio.suggestKinds",
-    "internal/studiodoc.accentMap",
-    "internal/taxonomy.CatalogoCanonico",
-    "internal/taxonomy.cachedDict",
-    "internal/taxonomy.dictionaryData",
-    "internal/taxonomy.guildasOrdem",
-    "internal/taxonomy.synonymMap",
-    "internal/videorea.defaultCommercialCosts",
-    "internal/videorea.defaultFreeTools",
-    "internal/videorea.knownReplacements",
-    "internal/videorea.sovereignDetails",
-    "internal/videorea.toolAliases",
-    "internal/videorea.toolKeywords"
-  ],
-  "inits_justificados": {
-    "internal/brain/pick.go": "Registra mensagens estaticas STE-PT do seletor de cerebro em ste.Default.",
-    "internal/cli/compor.go": "Registra mensagens estaticas STE-PT do subcomando compor em ste.Default.",
-    "internal/cli/fabricar.go": "Registra mensagens estaticas STE-PT do subcomando fabricar em ste.Default.",
-    "internal/cli/fabricar_entrevista.go": "Registra mensagens estaticas STE-PT da entrevista de fabricar em ste.Default.",
-    "internal/cli/fabricar_interactive.go": "Registra mensagens estaticas STE-PT do modo interativo de fabricar em ste.Default.",
-    "internal/cli/matriz.go": "Registra mensagens estaticas STE-PT do subcomando matriz em ste.Default.",
-    "internal/cli/matriz_perfil.go": "Registra mensagens estaticas STE-PT do subcomando matriz perfil em ste.Default.",
-    "internal/cli/refinar.go": "Registra mensagens estaticas STE-PT do subcomando refinar em ste.Default.",
-    "internal/cli/remover.go": "Registra mensagens estaticas STE-PT do subcomando remover em ste.Default.",
-    "internal/compor/compor.go": "Registra mensagens estaticas STE-PT do motor compor em ste.Default.",
-    "internal/fabricar/camada4.go": "Registra mensagens estaticas STE-PT da camada 4 de fabricar em ste.Default.",
-    "internal/fabricar/confianca.go": "Registra mensagens estaticas STE-PT de confianca de fabricar em ste.Default.",
-    "internal/fabricar/explain.go": "Registra mensagens estaticas STE-PT de explicacao de fabricar em ste.Default.",
-    "internal/fabricar/fonte_matriz.go": "Registra mensagens estaticas STE-PT de leitura da matriz em fabricar em ste.Default.",
-    "internal/fabricar/lacunas.go": "Registra mensagens estaticas STE-PT de lacunas de fabricar em ste.Default.",
-    "internal/fabricar/natureza.go": "Registra mensagens estaticas STE-PT de natureza de fabricar em ste.Default.",
-    "internal/listar/listar.go": "Registra mensagens estaticas STE-PT do motor listar em ste.Default.",
-    "internal/listar/sugestao.go": "Registra mensagens estaticas STE-PT de sugestoes de listar em ste.Default.",
-    "internal/matriz/catalogador.go": "Registra mensagens estaticas STE-PT do catalogador da matriz em ste.Default.",
-    "internal/matriz/stale.go": "Registra mensagens estaticas STE-PT de staleness da matriz em ste.Default.",
-    "internal/processo/gates.go": "Registra mensagens estaticas STE-PT de gates de processo em ste.Default.",
-    "internal/refinar/adicionar.go": "Registra mensagens estaticas STE-PT de adicao de etapa em refinar em ste.Default.",
-    "internal/refinar/curado_v2.go": "Registra mensagens estaticas STE-PT de preservacao v2 curado em refinar em ste.Default.",
-    "internal/refinar/refinar.go": "Registra mensagens estaticas STE-PT do motor refinar em ste.Default.",
-    "internal/remover/cartao.go": "Registra mensagens estaticas STE-PT do cartao de remover em ste.Default.",
-    "internal/remover/remover.go": "Registra mensagens estaticas STE-PT do motor remover em ste.Default."
-  }
+  "schema": "espinha.v1",
+  "verbos": [
+    {
+      "camada": "espinha",
+      "contrato": "Inventario de harnesses, modelos e chaves do Cofre",
+      "motor": "internal/provider",
+      "nome": "doctor"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Pre-voo modular, descoberta por nicho e validacao epistemica de script.json",
+      "motor": "internal/video/roteiro",
+      "nome": "diorama-roteiro"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Elenco, sprites rembg/despill, cenarios SVG/Flow e storyboard cenas.json",
+      "motor": "internal/video/ativos",
+      "nome": "diorama-ativos"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Pre-voo modular, descoberta por nicho e validacao epistemica de script.json",
+      "motor": "internal/video/roteiro",
+      "nome": "video-roteiro"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Elenco, sprites rembg/despill, cenarios SVG/Flow e storyboard cenas.json",
+      "motor": "internal/video/ativos",
+      "nome": "video-ativos"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Pre-voo, voz com Whisper, timeline com gate de ritmo, mix medido e render 9:16 com voz pelo motor",
+      "motor": "internal/video/render",
+      "nome": "video-render"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Macroprocesso composto e pre-voo agregado de video animado",
+      "motor": "internal/video/render",
+      "nome": "video-animado"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Validacao humana de estilo por arquivo de aprovacao e conferencia por hash dos itens",
+      "motor": "internal/video/inventario",
+      "nome": "video-inventario"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Canonizacao de Pecas e Skills para o Cofre",
+      "motor": "internal/canon",
+      "nome": "canonize"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Validacao de contrato, Gates, ciclos e documento do Studio",
+      "motor": "internal/dag",
+      "nome": "validate"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Execucao deterministica de um arquivo de DAG",
+      "motor": "internal/runner",
+      "nome": "run"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Execucao de Processo pelo slug com gravacao de artefatos",
+      "motor": "internal/runner",
+      "nome": "exec"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Calculo de rota otima no grafo semantico de artefatos",
+      "motor": "internal/graph",
+      "nome": "route"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Abertura do servidor HTTP do Looping Studio",
+      "motor": "internal/studio",
+      "nome": "studio"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Abertura do Studio com disparo inicial de varredura",
+      "motor": "internal/studio",
+      "nome": "forge"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Importacao e canonizacao de Skill a partir de repositorio externo",
+      "motor": "internal/canon",
+      "nome": "import"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Diagnostico e elevacao de arquivo para o Padrao Ouro",
+      "motor": "internal/canon",
+      "nome": "upgrade"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Criacao de Processo novo com Skill, DAG e documentos",
+      "motor": "internal/fabricar",
+      "nome": "fabricar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Geracao e consulta da Matriz de Pecas",
+      "motor": "internal/matriz",
+      "nome": "matriz"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Listagem dos Processos canonizados no Cofre",
+      "motor": "internal/listar",
+      "nome": "listar"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Dissecacao tecnica e extracao estrutural de alvo",
+      "motor": "internal/dissecar",
+      "nome": "dissecar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Alteracao versionada de Etapa de um Processo",
+      "motor": "internal/refinar",
+      "nome": "refinar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Remocao controlada de Processo do Cofre e vinculos",
+      "motor": "internal/remover",
+      "nome": "remover"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Renomeacao de Processo com copia de seguranca e registro",
+      "motor": "internal/renomear",
+      "nome": "renomear"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Composicao de um Processo como Etapa de outro sem ciclos",
+      "motor": "internal/compor",
+      "nome": "compor"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Execucao da Forja e verificacao do orcamento de tokens por harness",
+      "motor": "internal/forja",
+      "nome": "forjar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Instalacao do LegoLoop encadeando a Forja, relatorios e atalho do grafo",
+      "motor": "internal/instalar",
+      "nome": "instalar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Atualizacao segura do binario por canal com verificacao SHA-256, copia .prev e revalidacao da Forja",
+      "motor": "internal/atualizar",
+      "nome": "atualizar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Instalacao do indice lazy de Skills nativas nos harnesses",
+      "motor": "internal/skills",
+      "nome": "instalar-skills"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Medicao do custo de frontmatter por harness",
+      "motor": "internal/skills",
+      "nome": "skills-custo"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Migracao de Skills eager para indice lazy nos harnesses",
+      "motor": "internal/skills",
+      "nome": "skills-migrar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Alternador e verificador de governanca STE-PT",
+      "motor": "internal/ste",
+      "nome": "stept"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Sincronizacao dos harnesses ao legoloop mcp-router",
+      "motor": "internal/mcp",
+      "nome": "sync-harnesses"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Servidor MCP STDIO com descoberta lazy sob demanda",
+      "motor": "internal/mcp",
+      "nome": "mcp-router"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Listagem e indexacao de servidores MCP externos",
+      "motor": "internal/mcp",
+      "nome": "mcp-registry"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Orquestracao inicial de Skills, mcp-router e ambiente",
+      "motor": "internal/skills",
+      "nome": "bootstrap"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Processo industrial de livros tecnicos",
+      "motor": "internal/legopress",
+      "nome": "legopress"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Processo deterministico de edicao e motion video",
+      "motor": "internal/videomotion",
+      "nome": "video-motion"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Processo de engenharia reversa audiovisual",
+      "motor": "internal/videorea",
+      "nome": "video-rea"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Cadeia deterministica de 9 Etapas de fechamento e canonizacao",
+      "motor": "internal/fechar",
+      "nome": "fechar"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Gravacao deterministica de commit apos verificacao de Gates",
+      "motor": "internal/commit",
+      "nome": "commit"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Geracao de ROUTE com harness, via, modelo e esforco resolvidos",
+      "motor": "internal/roteamento",
+      "nome": "rota"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Medicao de conformidade de cada harness e via",
+      "motor": "internal/orchestrix",
+      "nome": "homologar"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Processo REDC de canais e clonagem estrutural",
+      "motor": "internal/redc",
+      "nome": "canal"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Processo de geracao de Cartoon Shorts 1080x1920",
+      "motor": "internal/motion",
+      "nome": "cartoon-shorts"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Alias canonico do Processo de Cartoon Shorts 1080x1920",
+      "motor": "internal/motion",
+      "nome": "legoloop-cartoon-shorts"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Coordenacao de agentes em enxame no quadro compartilhado",
+      "motor": "internal/board",
+      "nome": "swarm"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "QA web deterministico com Playwright, axe-core e auditores",
+      "motor": "internal/cli",
+      "nome": "web-qa"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Listagem de sessoes ativas de memoria de execucao",
+      "motor": "internal/processo",
+      "nome": "sessoes"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Sincronizacao e inspecao do espelho de anticorpos",
+      "motor": "internal/brain",
+      "nome": "anticorpos"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Verificacao e auditoria da espinha dorsal do LegoLoop",
+      "motor": "internal/espinha",
+      "nome": "espinha"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Acompanhamento vivo de Tickets validado por Gate mecanico",
+      "motor": "internal/progresso",
+      "nome": "progresso"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Esteira deterministica de deploy do Studio Launcher: preflight, sync de metadados e DNS, deploy-job, gates binarios e recibo JSON",
+      "motor": "internal/kraften",
+      "nome": "kraften-deploy"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Revisao com parecer, vitrine, acervo e agenda quente/perene, publicacao via Postiz (privada por padrao), comentarios com aprovacao e aprendizado semanal",
+      "motor": "internal/video/distribuicao",
+      "nome": "video-distribuicao"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Avaliacao, graduacao, reversao e consulta de Stop-Gates de um Processo",
+      "motor": "internal/graduacao",
+      "nome": "graduacao"
+    }
+  ]
 }

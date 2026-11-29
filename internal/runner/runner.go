@@ -113,6 +113,10 @@ func Run(ctx context.Context, d *dag.DAG, opts Options) (Report, error) {
 	if d == nil || opts.Executor == nil {
 		return Report{}, errors.New("runner: dag e executor são obrigatórios")
 	}
+	d, err := expandirArtefatos(d, opts.Vars)
+	if err != nil {
+		return Report{}, err
+	}
 	if err := d.ValidarExecutores(); err != nil {
 		return Report{}, err
 	}

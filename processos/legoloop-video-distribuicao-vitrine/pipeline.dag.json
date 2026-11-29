@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 10 do video animado: elabora titulos de alto clique, descricoes e capas.",
+  "entradas": [
+    {
+      "artefato": "review/v1_parecer.json",
+      "comando": "legoloop video-distribuicao publicar",
+      "produzido_por": "legoloop-video-distribuicao-revisao"
+    }
+  ],
+  "id": "legoloop-video-distribuicao-vitrine",
+  "name": "legoloop-video-distribuicao-vitrine",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-distribuicao",
+        "publicar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_gerar_vitrine",
+      "name": "Criacao de variantes de titulos e copys",
+      "nature": "micro",
+      "output": {
+        "artifact": "vitrine/copys.json",
+        "gate": "file_exists('vitrine/copys.json')"
+      },
+      "ref": "legoloop video-distribuicao publicar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_gerar_vitrine"
+      ],
+      "id": "n02_stop_gate_vitrine",
+      "name": "Aprovacao humana da vitrine e capas",
+      "nature": "micro",
+      "output": {
+        "artifact": "vitrine/copys_aprovadas.json",
+        "gate": "file_exists('vitrine/copys_aprovadas.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

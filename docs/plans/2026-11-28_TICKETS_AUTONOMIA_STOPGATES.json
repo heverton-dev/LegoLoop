@@ -1,0 +1,149 @@
+[
+  {
+    "id": "TICK-01.1",
+    "title": "Registro graduacao.json: tipos, validação, criação tardia, recibos só de acréscimo, caminho seguro e arquivo corrompido",
+    "epic_id": "E01",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [],
+    "target_files": ["internal/graduacao/registro.go", "internal/graduacao/registro_test.go"],
+    "spec_criteria": ["AC-E01.1", "AC-E03.1", "AC-NF.2", "AC-NF.3"],
+    "validation_cmd": "go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-01.1: Registro graduacao.json: tipos, validacao, criacao tardia, recibos so de acrescimo, caminho seguro e arquivo corrompido. Criterios AC-E01.1, AC-E03.1, AC-NF.2, AC-NF.3 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/registro.go, internal/graduacao/registro_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente usando processo.FS, jail, lock e gravacao atomica no padrao de internal/triagem e backup .legoloop-bak; rode go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  },
+  {
+    "id": "TICK-01.2",
+    "title": "Avaliar: conta execução limpa, gradua na sétima, zera por discordância ou correção humana",
+    "epic_id": "E01",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.1"],
+    "target_files": ["internal/graduacao/avaliar.go", "internal/graduacao/avaliar_test.go"],
+    "spec_criteria": ["AC-E01.2", "AC-E01.3", "AC-E01.4", "AC-E01.5", "AC-E01.6"],
+    "validation_cmd": "go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-01.2: Avaliar: conta execucao limpa, gradua na setima, zera por discordancia ou correcao humana. Criterios AC-E01.2, AC-E01.3, AC-E01.4, AC-E01.5, AC-E01.6 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/avaliar.go, internal/graduacao/avaliar_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente Avaliar; rode go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  },
+  {
+    "id": "TICK-02.1",
+    "title": "Reversão automática por falha mecânica ou mudança de contrato, com contador recomeçando do zero",
+    "epic_id": "E02",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.2"],
+    "target_files": ["internal/graduacao/reversao.go", "internal/graduacao/reversao_test.go"],
+    "spec_criteria": ["AC-E02.2", "AC-E02.3", "AC-E02.5"],
+    "validation_cmd": "go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-02.1: Reversao automatica por falha mecanica ou mudanca de contrato, com contador recomecando do zero. Criterios AC-E02.2, AC-E02.3, AC-E02.5 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/reversao.go, internal/graduacao/reversao_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente; rode go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  },
+  {
+    "id": "TICK-02.2",
+    "title": "Pedir: graduação e reversão por pedido explícito, com origem no recibo e imunidade dos Stop-Gates críticos",
+    "epic_id": "E02",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.2"],
+    "target_files": ["internal/graduacao/pedir.go", "internal/graduacao/pedir_test.go"],
+    "spec_criteria": ["AC-E02.1", "AC-E02.4", "AC-NF.1"],
+    "validation_cmd": "go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-02.2: Pedir: graduacao e reversao por pedido explicito, com origem no recibo e imunidade dos Stop-Gates criticos. Criterios AC-E02.1, AC-E02.4, AC-NF.1 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/pedir.go, internal/graduacao/pedir_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente Pedir e imunidade (ErrGateImune e recibo recusou/imune); rode go test -count=1 ./internal/graduacao/ && go vet ./internal/graduacao/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  },
+  {
+    "id": "TICK-03.1",
+    "title": "Historico e ligação com a pontuação: matriz.Generate lê o graduacao.json do Processo",
+    "epic_id": "E03",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-02.1", "TICK-02.2"],
+    "target_files": ["internal/graduacao/historico.go", "internal/graduacao/historico_test.go", "internal/matriz/generate.go", "internal/matriz/generate_test.go"],
+    "spec_criteria": ["AC-E03.2", "AC-E03.3"],
+    "validation_cmd": "go test -count=1 ./internal/graduacao/ ./internal/matriz/ && go vet ./internal/graduacao/ ./internal/matriz/",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-03.1: Historico e ligacao com a pontuacao: matriz.Generate le o graduacao.json do Processo. Criterios AC-E03.2, AC-E03.3 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/graduacao/historico.go, internal/graduacao/historico_test.go, internal/matriz/generate.go, internal/matriz/generate_test.go. Ciclo TDD: escreva o teste e rode para ver falhar; implemente Historico(fs, dir) e ligue em internal/matriz/generate.go:214 substituindo ScorePiece(..., 0, 0); rode go test -count=1 ./internal/graduacao/ ./internal/matriz/ && go vet ./internal/graduacao/ ./internal/matriz/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  },
+  {
+    "id": "TICK-04.1",
+    "title": "Verbo legoloop graduacao nas 3 vias (CLI, agentes, Studio): avaliar, graduar e reverter, com exit code 2 para gate imune",
+    "epic_id": "E04",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-03.1"],
+    "target_files": ["internal/cli/graduacao.go", "internal/cli/graduacao_test.go", "internal/cli/cli.go", "espinha/registro.json"],
+    "spec_criteria": ["AC-E02.1", "AC-E02.4", "AC-NF.1"],
+    "validation_cmd": "go test -count=1 ./internal/cli/ ./internal/espinha/ && go vet ./internal/cli/",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-04.1: Verbo legoloop graduacao nas 3 vias (CLI, agentes, Studio): avaliar, graduar e reverter, com exit code 2 para gate imune. Criterios AC-E02.1, AC-E02.4, AC-NF.1 da SPEC docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: internal/cli/graduacao.go, internal/cli/graduacao_test.go, internal/cli/cli.go, espinha/registro.json (alem das vias MCP e Studio se aplicavel). Ciclo TDD: escreva o teste e rode para ver falhar; implemente verbo graduacao, registre em cli.go e espinha/registro.json; garanta exit code 2 para gate imune; rode go test -count=1 ./internal/cli/ ./internal/espinha/ && go vet ./internal/cli/ ate passar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; sem dependência nova; sem stub ou TODO; gofmt e go vet limpos; funcao com no maximo 35 linhas; sem global mutavel e sem atribuicao de erro a _; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  },
+  {
+    "id": "TICK-05.1",
+    "title": "Fechamento: build, vet, gofmt, dependências intactas, binário recompilado e documentação viva atualizada",
+    "epic_id": "E05",
+    "nature": "micro",
+    "execution_mode": "sequential",
+    "depends_on": ["TICK-04.1"],
+    "target_files": ["AGENTS.md", "README.md", "bin/legoloop.exe"],
+    "spec_criteria": [],
+    "validation_cmd": "go build -o bin/legoloop.exe ./cmd/legoloop && go vet ./... && git diff --exit-code go.mod go.sum",
+    "executor": "native_swarm",
+    "command": [
+      "claude",
+      "-p",
+      "Voce e o engenheiro-tdd do LegoLoop. Execute SOMENTE o ticket TICK-05.1: Fechamento: build, vet, gofmt, dependencias intactas, binario recompilado e documentacao viva atualizada. Plano em docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md; SPEC em docs/specs/2026-11-28_SPEC_AUTONOMIA_POR_GRADUA_O_DE_STOP.md. Arquivos do ticket: AGENTS.md, README.md, bin/legoloop.exe, alem de MEMORY.md, docs/reports/2026-11-28_REPORT_AUTONOMIA_STOPGATES.md e reindexacao do grafo. Rode go build -o bin/legoloop.exe ./cmd/legoloop && go vet ./... && git diff --exit-code go.mod go.sum, gofmt -l ., funclen e legoloop espinha verificar. Regras: siga AGENTS.md (leis 1-19); sem commit nem push; sem subagentes; artefatos sempre datados (Lei 19); comandos de shell com timeout e < /dev/null; sem heredoc; taxonomia ASD-STE100 sem termos proibidos; lei da prova com comando e resultado em STE-PT (uma frase por linha, ate 20 palavras).",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "Read,Write,Edit,Glob,Grep,Bash(go test:*),Bash(go build:*),Bash(go vet:*),Bash(go run:*),Bash(gofmt:*),Bash(bin/legoloop.exe:*)"
+    ]
+  }
+]

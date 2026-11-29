@@ -47,10 +47,29 @@ func (e *CycleError) Error() string {
 	return "dag: ciclo detectado entre " + strings.Join(e.Nodes, ", ")
 }
 
+// ErrInvalidProcess é retornado quando id ou name do DAG forem vazios ou o processo for inválido.
+var ErrInvalidProcess = errors.New("ErrInvalidProcess")
+
+func checkProcessID(data []byte) error {
+	var rawMap map[string]json.RawMessage
+	if err := json.Unmarshal(data, &rawMap); err == nil {
+		if rawID, ok := rawMap["id"]; ok {
+			var idStr string
+			if err := json.Unmarshal(rawID, &idStr); err == nil && strings.TrimSpace(idStr) == "" {
+				return fmt.Errorf("%w: dag: campo id vazio", ErrInvalidProcess)
+			}
+		}
+	}
+	return nil
+}
+
 // Parse decodifica de forma estrita (campos desconhecidos rejeitados) e valida o DAG.
 func Parse(data []byte) (*DAG, error) {
 	if len(data) > MaxDAGBytes {
 		return nil, fmt.Errorf("dag: contrato excede %d bytes", MaxDAGBytes)
+	}
+	if err := checkProcessID(data); err != nil {
+		return nil, err
 	}
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
@@ -85,7 +104,10 @@ func (d *DAG) Marshal() ([]byte, error) {
 
 func (d *DAG) validate() error {
 	if strings.TrimSpace(d.Name) == "" {
-		return errors.New("dag: campo name obrigatório")
+		return fmt.Errorf("%w: dag: campo name obrigatório", ErrInvalidProcess)
+	}
+	if err := d.validarRequisitos(); err != nil {
+		return err
 	}
 	if len(d.Nodes) == 0 {
 		return errors.New("dag: ao menos um nó é obrigatório")

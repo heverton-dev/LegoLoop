@@ -1,121 +1,65 @@
 {
-  "schema_version": "triagem.v1",
-  "processo": "legoloop-video-distribuicao",
-  "regras_deterministicas": [
-    {
-      "padrao_slug": "legoloop-video-distribuicao",
-      "comandos_cli": [
-        "legoloop video-distribuicao",
-        "/legoloop-video-distribuicao"
-      ],
-      "artefatos_ativos": [
-        "acervo/acervo.json",
-        "review/v1_parecer.json",
-        "publicacao.md"
-      ],
-      "prioridade": 100
-    }
-  ],
   "criterio_ambiguidade": {
-    "descricao": "Classificacao para o Processo legoloop-video-distribuicao",
+    "descricao": "Classificacao para o Processo composto legoloop-video-distribuicao",
     "etapas": [
-      "n01_prevoo",
-      "n02_folhas_revisao",
-      "n03_parecer",
-      "n04_liberar",
-      "n05_vitrine",
-      "n06_agenda",
-      "n07_publicar",
-      "n08_comentarios",
-      "n09_aprendizado"
+      "sub01_revisao",
+      "sub02_vitrine",
+      "sub03_agenda",
+      "sub04_aprendizado"
     ]
   },
   "etapas": [
     {
-      "id": "n01_prevoo",
+      "flag_cli": "--etapa sub01_revisao",
+      "id": "sub01_revisao",
       "palavras_chave": [
-        "prevoo",
-        "pre-voo"
+        "legoloop-video-distribuicao-revisao",
+        "sub01_revisao"
       ],
-      "slash_command": "/legoloop-video-distribuicao-prevoo",
-      "flag_cli": "--etapa n01_prevoo"
+      "slash_command": "/legoloop-video-distribuicao-sub01_revisao"
     },
     {
-      "id": "n02_folhas_revisao",
+      "flag_cli": "--etapa sub02_vitrine",
+      "id": "sub02_vitrine",
       "palavras_chave": [
-        "revisao",
-        "folhas de contato e pacote do revisor sem contexto"
+        "legoloop-video-distribuicao-vitrine",
+        "sub02_vitrine"
       ],
-      "slash_command": "/legoloop-video-distribuicao-revisao-folhas",
-      "flag_cli": "--etapa n02_folhas_revisao"
+      "slash_command": "/legoloop-video-distribuicao-sub02_vitrine"
     },
     {
-      "id": "n03_parecer",
+      "flag_cli": "--etapa sub03_agenda",
+      "id": "sub03_agenda",
       "palavras_chave": [
-        "revisao",
-        "parecer do revisor sem contexto (enviar ou nao enviar)"
+        "legoloop-video-distribuicao-agenda",
+        "sub03_agenda"
       ],
-      "slash_command": "/legoloop-video-distribuicao-revisao-parecer",
-      "flag_cli": "--etapa n03_parecer"
+      "slash_command": "/legoloop-video-distribuicao-sub03_agenda"
     },
     {
-      "id": "n04_liberar",
+      "flag_cli": "--etapa sub04_aprendizado",
+      "id": "sub04_aprendizado",
       "palavras_chave": [
-        "revisao",
-        "liberar a vitrine somente com enviar"
+        "legoloop-video-distribuicao-aprendizado",
+        "sub04_aprendizado"
       ],
-      "slash_command": "/legoloop-video-distribuicao-revisao-liberar",
-      "flag_cli": "--etapa n04_liberar"
-    },
-    {
-      "id": "n05_vitrine",
-      "palavras_chave": [
-        "vitrine",
-        "vitrine"
-      ],
-      "slash_command": "/legoloop-video-distribuicao-vitrine-gravar",
-      "flag_cli": "--etapa n05_vitrine"
-    },
-    {
-      "id": "n06_agenda",
-      "palavras_chave": [
-        "agenda",
-        "agenda quente e perene, estoque e reels"
-      ],
-      "slash_command": "/legoloop-video-distribuicao-agenda",
-      "flag_cli": "--etapa n06_agenda"
-    },
-    {
-      "id": "n07_publicar",
-      "palavras_chave": [
-        "publicar",
-        "publicacao pelo postiz (dry-run por padrao; --executar envia)"
-      ],
-      "slash_command": "/legoloop-video-distribuicao-publicar-enviar",
-      "flag_cli": "--etapa n07_publicar"
-    },
-    {
-      "id": "n08_comentarios",
-      "palavras_chave": [
-        "comentarios",
-        "comentarios pendentes e rascunhos aprovados pelo usuario"
-      ],
-      "slash_command": "/legoloop-video-distribuicao-comentarios-listar",
-      "flag_cli": "--etapa n08_comentarios"
-    },
-    {
-      "id": "n09_aprendizado",
-      "palavras_chave": [
-        "aprendizado",
-        "aprendizado semanal que volta para a descoberta de pautas"
-      ],
-      "slash_command": "/legoloop-video-distribuicao-aprendizado",
-      "flag_cli": "--etapa n09_aprendizado"
+      "slash_command": "/legoloop-video-distribuicao-sub04_aprendizado"
     }
   ],
   "pontos_entrada": [
-    "cli:legoloop video-distribuicao",
-    "chat:/legoloop-video-distribuicao",
-    "studio:Video Distribuicao"
-  ]
+    "cli:legoloop legoloop-video-distribuicao",
+    "chat:/legoloop-video-distribuicao"
+  ],
+  "processo": "legoloop-video-distribuicao",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [],
+      "comandos_cli": [
+        "legoloop legoloop-video-distribuicao"
+      ],
+      "padrao_slug": "legoloop-video-distribuicao",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
 }

@@ -191,9 +191,18 @@ func TestTargetBundle_DAGValidoEAntiStub(t *testing.T) {
 	}
 
 	// 2. Governança não pode ter arquivos esqueléticos / stubs (< 200 bytes)
-	govFiles := []string{"INTENT.md", "SPEC.md", "PLAN.md", "ROUTE.json"}
-	for _, gf := range govFiles {
-		p := filepath.Join(bundle.GovernanceDir, gf)
+	// Os arquivos de governança usam o nome datado YYYY-MM-DD_TIPO_TEMA; alias sem data não existe.
+	govFiles := map[string]string{"INTENT": ".md", "SPEC": ".md", "PLAN": ".md", "ROUTE": ".json"}
+	for tipo, ext := range govFiles {
+		achados, _ := filepath.Glob(filepath.Join(bundle.GovernanceDir, "????-??-??_"+tipo+"_*"+ext))
+		if len(achados) != 1 {
+			t.Errorf("esperava 1 arquivo datado de %s na governança, achou %d", tipo, len(achados))
+			continue
+		}
+		if _, err := os.Stat(filepath.Join(bundle.GovernanceDir, tipo+ext)); err == nil {
+			t.Errorf("alias sem data %s%s não pode existir", tipo, ext)
+		}
+		gf, p := filepath.Base(achados[0]), achados[0]
 		info, err := os.Stat(p)
 		if err != nil {
 			t.Errorf("arquivo de governança %s não encontrado: %v", gf, err)

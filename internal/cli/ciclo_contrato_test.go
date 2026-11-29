@@ -134,9 +134,10 @@ func verificarNosEncadeados(t *testing.T, dp dagProcesso) {
 
 func verificarArtefatosEncadeados(t *testing.T, dp dagProcesso) {
 	t.Helper()
-	artIntent := "docs/intents/INTENT.md"
-	artSpec := "docs/specs/SPEC.md"
-	artPlan := "docs/plans/PLAN.md"
+	// Lei 19: os artefatos do ciclo têm nome datado; o DAG o escreve com ${DATA} e ${TEMA}.
+	artIntent := "docs/intents/${DATA}_INTENT_${TEMA}.md"
+	artSpec := "docs/specs/${DATA}_SPEC_${TEMA}.md"
+	artPlan := "docs/plans/${DATA}_PLAN_${TEMA}.md"
 
 	if dp.Nodes[0].Output.Artifact != artIntent {
 		t.Errorf("concepcao output %q != %q", dp.Nodes[0].Output.Artifact, artIntent)

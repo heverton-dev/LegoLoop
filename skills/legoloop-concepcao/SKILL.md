@@ -3,8 +3,8 @@ name: legoloop-concepcao
 description: Use quando precisar executar o processo legoloop-concepcao: Concepção e Alinhamento de Intenção por entrevista socrática até confiança igual ou acima de 95% com Espelho Canônico, gravando a INTERVIEW, materializando a INTENT em docs/intents/ e parando no Stop-Gate 01 humano. NÃO use para outros Processos.
 consumes: Artifact:Idea
 produces: Artifact:Intent
-artifact: docs/intents/INTENT.md
-gate: file_exists('docs/intents/INTENT.md')
+artifact: docs/intents/${DATA}_INTENT_${TEMA}.md
+gate: file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')
 suggested_model: sonnet
 ---
 
@@ -23,10 +23,10 @@ suggested_model: sonnet
 
 * **Consumes (Entradas):** a ideia inicial do usuário, em linguagem natural.
 * **Produces (Saídas Mecânicas):**
-  - `INTERVIEW` gravada — a sessão `intv_*` persistida pelo motor (cofre de sessões), registrada em `docs/intents/INTERVIEW.md`.
-  - `docs/intents/ESPELHO_CANONICO.md` — registro do Espelho Canônico consolidado (6 campos).
-  - `docs/intents/INTENT.md` — a INTENT materializada pelo motor (alias canônico do Gate; o motor grava `YYYY-MM-DD_INTENT_<TEMA>.md` e o Processo promove o arquivo ao alias do contrato).
-  - `docs/intents/INTENT_APROVADA.md` — registro da decisão humana do Stop-Gate 01.
+  - `INTERVIEW` gravada — a sessão `intv_*` persistida pelo motor (cofre de sessões), registrada em `docs/intents/YYYY-MM-DD_INTERVIEW_<TEMA>.md`.
+  - `docs/intents/YYYY-MM-DD_ESPELHO_CANONICO_<TEMA>.md` — registro do Espelho Canônico consolidado (6 campos).
+  - `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md` — a INTENT materializada pelo motor. O nome datado é o único nome válido: não existe alias sem data.
+  - `docs/intents/YYYY-MM-DD_INTENT_APROVADA_<TEMA>.md` — registro da decisão humana do Stop-Gate 01.
 
 ---
 
@@ -42,9 +42,9 @@ suggested_model: sonnet
 5. **Critério de parada da entrevista:** pare quando a `confianca` alcançar a `meta` (95%) ou quando o motor emitir a premonição com 3 perguntas (premissas) — o que ocorrer primeiro.
    **Se o motor estacionar** abaixo da meta com a `pergunta` vazia ou repetida, e o usuário já tiver respondido tudo, rode `legoloop fabricar entrevista concluir <sessao> --model sonnet`. O verbo envia o pedido padronizado de Espelho. Um modelo fraco (`code-fast`) costuma estacionar em 85%.
    **Documento da INTENT:** o título é a primeira frase da ideia (até 100 caracteres); a ideia completa fica só em "O Problema Real". Confira o documento contra as decisões do usuário antes de pedir o Stop-Gate 01.
-6. **Espelho Canônico obrigatório antes da materialização.** O Espelho consolida: `resultado_esperado`, `quem_se_beneficia`, `por_que_agora`, `criterio_de_sucesso`, `restricoes_inegociaveis`, `fora_de_escopo`. Mostre o Espelho ao usuário, reconcilie qualquer divergência e grave o registro consolidado em `docs/intents/ESPELHO_CANONICO.md` (Gate do nó `interview_gravada`).
-7. **Materializar a INTENT:** `legoloop fabricar entrevista intent <sessao>`. O motor grava `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md` seguindo o `TEMPLATE_INTENT.md`, com `upstream: [INTERVIEW-<sessao>]`. Em seguida, promova o arquivo ao alias canônico do contrato com `Copy-Item docs/intents/<data>_INTENT_<TEMA>.md docs/intents/INTENT.md` — é esse alias que o Gate determinístico `file_exists('docs/intents/INTENT.md')` valida. A INTERVIEW gravada permanece no cofre de sessões como prova da entrevista.
-8. **Stop-Gate 01 humano:** apresente a INTENT ao usuário e aguarde a aprovação explícita. Grave a decisão em `docs/intents/INTENT_APROVADA.md` (Gate do nó `stop_gate_01`). Sem aprovação, o Processo permanece parado. Nenhuma etapa posterior (SPEC, PLAN ou execução) começa antes do Stop-Gate 01 aprovado.
+6. **Espelho Canônico obrigatório antes da materialização.** O Espelho consolida: `resultado_esperado`, `quem_se_beneficia`, `por_que_agora`, `criterio_de_sucesso`, `restricoes_inegociaveis`, `fora_de_escopo`. Mostre o Espelho ao usuário, reconcilie qualquer divergência e grave o registro consolidado em `docs/intents/YYYY-MM-DD_ESPELHO_CANONICO_<TEMA>.md` (Gate do nó `interview_gravada`).
+7. **Materializar a INTENT:** `legoloop fabricar entrevista intent <sessao>`. O motor grava `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md` seguindo o `TEMPLATE_INTENT.md`, com `upstream: [INTERVIEW-<sessao>]`. NÃO crie cópia ou alias sem data (`INTENT.md`): o Gate determinístico `file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')` valida o próprio arquivo datado, com `--var DATA=AAAA-MM-DD --var TEMA=<TEMA>`. A INTERVIEW gravada permanece no cofre de sessões como prova da entrevista.
+8. **Stop-Gate 01 humano:** apresente a INTENT ao usuário e aguarde a aprovação explícita. Grave a decisão em `docs/intents/YYYY-MM-DD_INTENT_APROVADA_<TEMA>.md` (Gate do nó `stop_gate_01`). Sem aprovação, o Processo permanece parado. Nenhuma etapa posterior (SPEC, PLAN ou execução) começa antes do Stop-Gate 01 aprovado.
 
 ---
 
@@ -71,11 +71,11 @@ legoloop validate <caminho_do_DAG_do_processo>
 ## 5. Critério de Parada (Stopping Checklist)
 
 - [ ] Entrevista concluída com `confianca >= 95` (meta) ou premonição com 3 perguntas.
-- [ ] Espelho Canônico consolidado, reconhecido pelo usuário e gravado em `docs/intents/ESPELHO_CANONICO.md`.
+- [ ] Espelho Canônico consolidado, reconhecido pelo usuário e gravado em `docs/intents/YYYY-MM-DD_ESPELHO_CANONICO_<TEMA>.md`.
 - [ ] INTERVIEW gravada no cofre de sessões (`intv_*`).
-- [ ] INTENT materializada e promovida a `docs/intents/INTENT.md` (Gate `file_exists`).
+- [ ] INTENT materializada em `docs/intents/YYYY-MM-DD_INTENT_<TEMA>.md` (Gate `file_exists`), sem alias sem data.
 - [ ] O grafo passou em `legoloop validate` com exit code 0.
-- [ ] Stop-Gate 01 humano aprovado formalmente e gravado em `docs/intents/INTENT_APROVADA.md`.
+- [ ] Stop-Gate 01 humano aprovado formalmente e gravado em `docs/intents/YYYY-MM-DD_INTENT_APROVADA_<TEMA>.md`.
 
 ---
 
@@ -84,5 +84,5 @@ legoloop validate <caminho_do_DAG_do_processo>
 | ID do Nó | Nome do Nó | Descrição |
 | :--- | :--- | :--- |
 | `entrevista_socratica` | Entrevista Socrática com Espelho Canônico até confiança maior ou igual a 95% | Condução do diálogo investigativo socrático e consolidação do espelho |
-| `materializar_intent` | Materialização da INTENT em docs/intents/ a partir do Espelho Canônico | Síntese do documento INTENT e promoção para o alias canônico |
+| `materializar_intent` | Materialização da INTENT em docs/intents/ a partir do Espelho Canônico | Síntese do documento INTENT com nome datado |
 

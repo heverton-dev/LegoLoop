@@ -31,8 +31,8 @@ func TestProcessoLimiteDuasCorrecoesEGravacaoPosGate(t *testing.T) {
 				ChecarLegoloop: func(context.Context) error { return nil },
 				ChecarCofreRea: func() bool { return true },
 				ChecarOpcional: func(string) bool { return true },
-				HTTPClient:     srv.Client(),
 			},
+			HTTPClient: srv.Client(),
 			GerarRoteiro: func(ctx context.Context, pauta PautaCandidata, anterior *RelatorioValidacao) (Script, string, error) {
 				chamadas++
 				return Script{
@@ -69,8 +69,8 @@ func TestProcessoLimiteDuasCorrecoesEGravacaoPosGate(t *testing.T) {
 				ChecarLegoloop: func(context.Context) error { return nil },
 				ChecarCofreRea: func() bool { return true },
 				ChecarOpcional: func(string) bool { return true },
-				HTTPClient:     srv.Client(),
 			},
+			HTTPClient: srv.Client(),
 			GerarRoteiro: func(ctx context.Context, pauta PautaCandidata, anterior *RelatorioValidacao) (Script, string, error) {
 				tentativa++
 				if tentativa == 1 {

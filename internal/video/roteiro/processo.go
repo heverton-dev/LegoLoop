@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"time"
@@ -37,6 +38,7 @@ type ResultadoExecucao struct {
 
 type Processo struct {
 	DepsPreVoo    DepsPreVoo
+	HTTPClient    *http.Client
 	GerarRoteiro  FuncaoGerarRoteiro
 	EscolherPauta FuncaoEscolherPauta
 	AprovarHumano FuncaoAprovarHumano
@@ -56,7 +58,7 @@ func (p *Processo) Executar(ctx context.Context, opts OpcoesExecucao) (*Resultad
 	if err != nil {
 		return nil, err
 	}
-	pautas, err := ColetarPautas(ctx, opts.Projeto, opts.Catalogo, acervo, p.DepsPreVoo.HTTPClient)
+	pautas, err := ColetarPautas(ctx, opts.Projeto, opts.Catalogo, acervo, p.HTTPClient)
 	if err != nil {
 		return nil, err
 	}

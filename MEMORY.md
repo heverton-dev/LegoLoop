@@ -762,3 +762,12 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
 * **Processo Canonizado `legoloop-video-ativos` (2026-11-27):** `skills/legoloop-video-ativos/SKILL.md` · `docs/reports/`
 
 * **Processo Canonizado `legoloop-video-distribuicao` (2026-11-27):** `skills/legoloop-video-distribuicao/SKILL.md` · `docs/reports/`
+
+* **Demanda Elevação de Etapas a Processos (2026-11-28) — ENTREGUE:**
+  - **Iniciativa ELEV:** SPEC v1.2.0 (43 critérios, 8 Épicos), PLAN (28 Tickets: `TICK-ELEV-00` a `TICK-ELEV-27`) concluídos via TDD estrito e hermético.
+  - **14 Processos Unitários 5/5:** `legoloop-video-roteiro-descoberta`, `legoloop-video-roteiro-entrevista`, `legoloop-video-roteiro-redacao`, `legoloop-video-ativos-cenarios`, `legoloop-video-ativos-elenco`, `legoloop-video-ativos-storyboard`, `legoloop-video-render-cortes`, `legoloop-video-render-mix`, `legoloop-video-render-timeline`, `legoloop-video-render-voz`, `legoloop-video-distribuicao-agenda`, `legoloop-video-distribuicao-aprendizado`, `legoloop-video-distribuicao-revisao`, `legoloop-video-distribuicao-vitrine`. Todos com manifestos `manifest.json`, `pipeline.dag.json`, `quadrantes.json`, `anticorpos.json`, `memoria_execucao.json`, `triagem.json` e `SKILL.md`.
+  - **4 Processos Compostos Atualizados:** `legoloop-video-roteiro`, `legoloop-video-ativos`, `legoloop-video-render`, `legoloop-video-distribuicao` agora delegam para seus filhos via nós `subprocesso`.
+  - **Piloto Universal de Pré-Voo (`internal/prevoo`):** Agregador de requisitos, perguntador interativo com opções de Stop-Gate, purificação de rede e CLI `legoloop video-animado prevoo`.
+  - **Sonda HTTP de Fontes:** Isolada em `internal/video/roteiro/sonda.go` e atuando como Gate de entrada `n01_sonda_fontes` no DAG.
+  - **Google Flow:** Migrado exclusivamente para porta 9222, sem chamadas a `new_page()` (anexação a aba existente) e eliminação total da porta legada 9333.
+  - **Backlog & Portões:** BL-03 atualizado; suíte completa 100% verde (`go test ./...`), `go vet` multiplataforma (Windows, Linux, Darwin) e espinha dorsal com 0 violações. Relatório final: `docs/reports/2026-11-28_REPORT_ELEVAR_ETAPAS_A_PROCESSOS.md`.

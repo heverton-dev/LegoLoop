@@ -28,7 +28,7 @@ func TestDriversClienteFlowCDPComExecutorInjetado(t *testing.T) {
 	var argsCapturados []string
 
 	cli := &ClienteFlowCDP{
-		CDPURL:     "http://127.0.0.1:9333",
+		CDPURL:     "http://127.0.0.1:9222",
 		ProjetoDir: dir,
 		ExecCmd: func(_ context.Context, name string, args ...string) ([]byte, error) {
 			cmdCapturado = name
@@ -118,7 +118,7 @@ func TestDriversErrosEBordas(t *testing.T) {
 
 	t.Run("falhas de execucao e Path Jail no ClienteFlowCDP", func(t *testing.T) {
 		cli := &ClienteFlowCDP{
-			CDPURL:     "http://127.0.0.1:9333",
+			CDPURL:     "http://127.0.0.1:9222",
 			ProjetoDir: dir,
 			ExecCmd: func(_ context.Context, _ string, _ ...string) ([]byte, error) {
 				return []byte("boom"), errors.New("exit 1")
@@ -189,7 +189,7 @@ func TestDriversErrosEBordas(t *testing.T) {
 			t.Fatalf("esperado erro para projDir invalido em checarEscritaSubpastas")
 		}
 		if _, err := (&ClienteFlowCDP{ProjetoDir: dir}).GerarCenario(context.Background(), RequisicaoFlow{CenarioID: "c1", FlowProjeto: "u1"}); err == nil {
-			t.Fatalf("esperado erro quando script python real nao tem Chrome 9333")
+			t.Fatalf("esperado erro quando script python real nao tem Chrome 9222")
 		}
 		dirArqFlow := t.TempDir()
 		if err := os.WriteFile(filepath.Join(dirArqFlow, "flow"), []byte("arquivo"), 0o644); err != nil {

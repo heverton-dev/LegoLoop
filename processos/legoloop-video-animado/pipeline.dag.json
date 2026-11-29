@@ -253,7 +253,7 @@
     {
       "id": "n05_prova_reproducao",
       "name": "Gate final de prova e reproducao em video real com ritmo no alvo (12 a 21 cortes/min)",
-      "nature": "macro",
+      "nature": "micro",
       "type": "script",
       "command": [
         "legoloop",

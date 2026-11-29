@@ -50,7 +50,7 @@
         "runtime": "legoloop"
       },
       "verification": {
-        "gate": "file_exists('docs/intents/INTENT.md')"
+        "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "spec_ref": "AC-FAB-01",
       "status": "PENDING",
@@ -58,14 +58,14 @@
         "docs/templates/TEMPLATE_INTENT.md"
       ],
       "context_out": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "inputs": {
         "template": "file('docs/templates/TEMPLATE_INTENT.md')"
       },
       "output": {
-        "artifact": "docs/intents/INTENT.md",
-        "gate": "file_exists('docs/intents/INTENT.md')"
+        "artifact": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+        "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       }
     },
     {
@@ -110,13 +110,13 @@
       "spec_ref": "AC-FAB-02",
       "status": "PENDING",
       "context_in": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "context_out": [
         "docs/intents/matriz_pecas.json"
       ],
       "inputs": {
-        "intent": "file('docs/intents/INTENT.md')"
+        "intent": "file('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "output": {
         "artifact": "docs/intents/matriz_pecas.json",
@@ -209,26 +209,26 @@
         "runtime": "legoloop"
       },
       "verification": {
-        "gate": "file_exists('docs/specs/SPEC.md')"
+        "gate": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "spec_ref": "AC-FAB-04",
       "status": "PENDING",
       "context_in": [
-        "docs/intents/INTENT.md",
+        "docs/intents/${DATA}_INTENT_${TEMA}.md",
         "docs/intents/matriz_pecas.json",
         "docs/reports/curadoria_fronteira.md"
       ],
       "context_out": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "inputs": {
-        "intent": "file('docs/intents/INTENT.md')",
+        "intent": "file('docs/intents/${DATA}_INTENT_${TEMA}.md')",
         "matriz": "file('docs/intents/matriz_pecas.json')",
         "curadoria": "file('docs/reports/curadoria_fronteira.md')"
       },
       "output": {
-        "artifact": "docs/specs/SPEC.md",
-        "gate": "file_exists('docs/specs/SPEC.md')"
+        "artifact": "docs/specs/${DATA}_SPEC_${TEMA}.md",
+        "gate": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       }
     },
     {
@@ -263,22 +263,22 @@
         "runtime": "legoloop"
       },
       "verification": {
-        "gate": "file_exists('docs/dags/DAG.json')"
+        "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json')"
       },
       "spec_ref": "AC-FAB-05",
       "status": "PENDING",
       "context_in": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "context_out": [
-        "docs/dags/DAG.json"
+        "docs/dags/${DATA}_DAG_${TEMA}.json"
       ],
       "inputs": {
-        "spec": "file('docs/specs/SPEC.md')"
+        "spec": "file('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "output": {
-        "artifact": "docs/dags/DAG.json",
-        "gate": "file_exists('docs/dags/DAG.json')"
+        "artifact": "docs/dags/${DATA}_DAG_${TEMA}.json",
+        "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json')"
       }
     },
     {
@@ -312,22 +312,22 @@
         "runtime": "legoloop"
       },
       "verification": {
-        "gate": "file_exists('docs/dags/DAG.json') && prompt('Aprovar a gravação do processo canônico no cofre?')"
+        "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') && prompt('Aprovar a gravação do processo canônico no cofre?')"
       },
       "spec_ref": "AC-FAB-06",
       "status": "PENDING",
       "context_in": [
-        "docs/dags/DAG.json"
+        "docs/dags/${DATA}_DAG_${TEMA}.json"
       ],
       "context_out": [
         "docs/dags/DAG.approved.json"
       ],
       "inputs": {
-        "dag": "file('docs/dags/DAG.json')"
+        "dag": "file('docs/dags/${DATA}_DAG_${TEMA}.json')"
       },
       "output": {
         "artifact": "docs/dags/DAG.approved.json",
-        "gate": "file_exists('docs/dags/DAG.json') && prompt('Aprovar a gravação do processo canônico no cofre?')"
+        "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') && prompt('Aprovar a gravação do processo canônico no cofre?')"
       }
     },
     {

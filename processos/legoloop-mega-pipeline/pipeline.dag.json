@@ -38,7 +38,7 @@
         "docs/specs/"
       ],
       "context_out": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "id": "l1-concepcao",
       "isolation": {
@@ -54,8 +54,8 @@
       "name": "Concepção \u0026 Alinhamento Socrático",
       "nature": "micro",
       "output": {
-        "artifact": "docs/intents/INTENT.md",
-        "gate": "file_exists('docs/intents/INTENT.md')"
+        "artifact": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+        "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "ref": "legoloop fabricar entrevista",
       "rollback_strategy": "git_reset",
@@ -70,7 +70,7 @@
       "spec_ref": "AC-l1-concepcao",
       "status": "pending",
       "test_seam": {
-        "target": "file_exists('docs/intents/INTENT.md')",
+        "target": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')",
         "type": "contract_gate"
       },
       "token_budget": {
@@ -88,7 +88,7 @@
     {
       "cognitive_complexity": "medio",
       "context_in": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "context_out": [
         "DESIGN.md"
@@ -98,7 +98,7 @@
       ],
       "id": "l2-design",
       "inputs": {
-        "intencao": "file('docs/intents/INTENT.md')"
+        "intencao": "file('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "isolation": {
         "executor": "orchestrix_hermetic",
@@ -150,7 +150,7 @@
         "DESIGN.md"
       ],
       "context_out": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "depends_on": [
         "l2-design"
@@ -172,8 +172,8 @@
       "name": "Tríade de Especificação \u0026 Rota",
       "nature": "micro",
       "output": {
-        "artifact": "docs/specs/SPEC.md",
-        "gate": "file_exists('docs/specs/SPEC.md')"
+        "artifact": "docs/specs/${DATA}_SPEC_${TEMA}.md",
+        "gate": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "ref": "skills/aidd-spec",
       "rollback_strategy": "git_reset",
@@ -188,7 +188,7 @@
       "spec_ref": "AC-l3-triade",
       "status": "pending",
       "test_seam": {
-        "target": "file_exists('docs/specs/SPEC.md')",
+        "target": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')",
         "type": "contract_gate"
       },
       "token_budget": {
@@ -206,7 +206,7 @@
     {
       "cognitive_complexity": "medio",
       "context_in": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "context_out": [
         "docs/reports/SWARM_RUN_REPORT.json"
@@ -216,7 +216,7 @@
       ],
       "id": "l3b-swarm",
       "inputs": {
-        "spec": "file('docs/specs/SPEC.md')"
+        "spec": "file('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "isolation": {
         "executor": "orchestrix_hermetic",
@@ -265,7 +265,7 @@
     {
       "cognitive_complexity": "alto",
       "context_in": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "context_out": [
         "docs/reports/TDD_REPORT.md"
@@ -275,7 +275,7 @@
       ],
       "id": "l4-tdd",
       "inputs": {
-        "spec": "file('docs/specs/SPEC.md')"
+        "spec": "file('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "isolation": {
         "executor": "orchestrix_hermetic",

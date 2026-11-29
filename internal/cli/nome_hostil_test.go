@@ -47,6 +47,9 @@ func casosNomeHostil(hostil string) []casoHostil {
 		{verbo: "sessoes", args: func(_, _, d string) []string {
 			return []string{"sessoes", hostil, "--processos-dir", d}
 		}},
+		{verbo: "graduacao", args: func(_, _, d string) []string {
+			return []string{"graduacao", "status", hostil, "--processos-dir", d}
+		}},
 	}
 }
 

@@ -34,7 +34,7 @@
         "docs/intents/"
       ],
       "context_out": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "id": "subprocesso-1-intencao-dominio",
       "inputs": {
@@ -53,8 +53,8 @@
       "name": "Intenção \u0026 Modelagem de Domínio",
       "nature": "micro",
       "output": {
-        "artifact": "docs/intents/INTENT.md",
-        "gate": "file_exists('docs/intents/INTENT.md')"
+        "artifact": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+        "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "ref": "skills/aidd-lauren",
       "rollback_strategy": "git_reset",
@@ -83,17 +83,17 @@
     {
       "cognitive_complexity": "alto",
       "context_in": [
-        "docs/intents/INTENT.md"
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
       ],
       "context_out": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "depends_on": [
         "subprocesso-1-intencao-dominio"
       ],
       "id": "subprocesso-2-arquitetura-exploracao",
       "inputs": {
-        "intent": "file('docs/intents/INTENT.md')"
+        "intent": "file('docs/intents/${DATA}_INTENT_${TEMA}.md')"
       },
       "isolation": {
         "executor": "orchestrix_hermetic",
@@ -108,8 +108,8 @@
       "name": "Arquitetura \u0026 Exploração Competitiva",
       "nature": "micro",
       "output": {
-        "artifact": "docs/specs/SPEC.md",
-        "gate": "file_exists('docs/specs/SPEC.md')"
+        "artifact": "docs/specs/${DATA}_SPEC_${TEMA}.md",
+        "gate": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "ref": "skills/aidd-lauren",
       "rollback_strategy": "git_reset",
@@ -138,17 +138,17 @@
     {
       "cognitive_complexity": "medio",
       "context_in": [
-        "docs/specs/SPEC.md"
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
       ],
       "context_out": [
-        "docs/plans/PLAN.md"
+        "docs/plans/${DATA}_PLAN_${TEMA}.md"
       ],
       "depends_on": [
         "subprocesso-2-arquitetura-exploracao"
       ],
       "id": "subprocesso-3-decomposicao-verificavel",
       "inputs": {
-        "spec": "file('docs/specs/SPEC.md')"
+        "spec": "file('docs/specs/${DATA}_SPEC_${TEMA}.md')"
       },
       "isolation": {
         "executor": "orchestrix_hermetic",
@@ -163,8 +163,8 @@
       "name": "Decomposição em Unidades Verificáveis",
       "nature": "micro",
       "output": {
-        "artifact": "docs/plans/PLAN.md",
-        "gate": "file_exists('docs/plans/PLAN.md')"
+        "artifact": "docs/plans/${DATA}_PLAN_${TEMA}.md",
+        "gate": "file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')"
       },
       "ref": "skills/aidd-lauren",
       "rollback_strategy": "git_reset",
@@ -193,7 +193,7 @@
     {
       "cognitive_complexity": "alto",
       "context_in": [
-        "docs/plans/PLAN.md"
+        "docs/plans/${DATA}_PLAN_${TEMA}.md"
       ],
       "context_out": [
         "docs/reports/TDD_REPORT.md"
@@ -203,7 +203,7 @@
       ],
       "id": "subprocesso-4-construcao-tdd",
       "inputs": {
-        "plan": "file('docs/plans/PLAN.md')"
+        "plan": "file('docs/plans/${DATA}_PLAN_${TEMA}.md')"
       },
       "isolation": {
         "executor": "orchestrix_hermetic",

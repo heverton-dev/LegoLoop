@@ -7,7 +7,7 @@
   "date": "2026-11-23",
   "description": "Processo canônico de Planejamento (legoloop-planejamento): gera formalmente PLAN, ROUTE e DAG a partir de uma SPEC aprovada e tickets técnicos com trava de integridade upstream.",
   "upstream_signatures": {
-    "spec": "docs/specs/SPEC.md",
+    "spec": "docs/specs/${DATA}_SPEC_${TEMA}.md",
     "template_plan": "docs/templates/TEMPLATE_PLAN.md"
   },
   "execution_strategy": {
@@ -47,7 +47,7 @@
         "fabricar",
         "plano",
         "--spec",
-        "docs/specs/SPEC.md",
+        "docs/specs/${DATA}_SPEC_${TEMA}.md",
         "--tickets",
         "docs/plans/tickets.json"
       ],
@@ -71,16 +71,16 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/specs/SPEC.md",
+        "docs/specs/${DATA}_SPEC_${TEMA}.md",
         "docs/plans/tickets.json"
       ],
       "context_out": [
-        "docs/plans/PLAN.md",
-        "docs/routes/ROUTE.json",
-        "docs/dags/DAG.json"
+        "docs/plans/${DATA}_PLAN_${TEMA}.md",
+        "docs/routes/${DATA}_ROUTE_${TEMA}.json",
+        "docs/dags/${DATA}_DAG_${TEMA}.json"
       ],
       "output": {
-        "artifact": "docs/plans/PLAN.md",
+        "artifact": "docs/plans/${DATA}_PLAN_${TEMA}.md",
         "gate": "exit_code == 0"
       },
       "spec_ref": "AC-E04.3",
@@ -124,16 +124,16 @@
         "runtime": "legoloop"
       },
       "context_in": [
-        "docs/plans/PLAN.md",
-        "docs/routes/ROUTE.json",
-        "docs/dags/DAG.json"
+        "docs/plans/${DATA}_PLAN_${TEMA}.md",
+        "docs/routes/${DATA}_ROUTE_${TEMA}.json",
+        "docs/dags/${DATA}_DAG_${TEMA}.json"
       ],
       "context_out": [
-        "docs/plans/PLAN_APROVADO.md"
+        "docs/plans/${DATA}_PLAN_APROVADO_${TEMA}.md"
       ],
       "output": {
-        "artifact": "docs/plans/PLAN_APROVADO.md",
-        "gate": "prompt('Aprovar o plano de execução gerado em docs/plans/PLAN.md?')"
+        "artifact": "docs/plans/${DATA}_PLAN_APROVADO_${TEMA}.md",
+        "gate": "prompt('Aprovar o plano de execução gerado em docs/plans/${DATA}_PLAN_${TEMA}.md?')"
       },
       "spec_ref": "AC-E04.1",
       "status": "pending",
@@ -146,7 +146,7 @@
       },
       "rollback_strategy": "abort_and_pause",
       "verification": {
-        "gate": "prompt('Aprovar o plano de execução gerado em docs/plans/PLAN.md?')"
+        "gate": "prompt('Aprovar o plano de execução gerado em docs/plans/${DATA}_PLAN_${TEMA}.md?')"
       }
     }
   ]

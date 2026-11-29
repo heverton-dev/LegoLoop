@@ -1,64 +1,55 @@
 {
-  "schema_version": "triagem.v1",
-  "processo": "legoloop-video-ativos",
-  "regras_deterministicas": [
-    {
-      "padrao_slug": "legoloop-video-ativos",
-      "comandos_cli": [
-        "legoloop video-ativos",
-        "/legoloop-video-ativos"
-      ],
-      "artefatos_ativos": [
-        "flow/elenco.json",
-        "flow/cenarios.json",
-        "cenas.json"
-      ],
-      "prioridade": 100
-    }
-  ],
   "criterio_ambiguidade": {
-    "descricao": "Classificacao para o Processo legoloop-video-ativos",
+    "descricao": "Classificacao para o Processo composto legoloop-video-ativos",
     "etapas": [
-      "n01_prevoo_ciclo2",
-      "n02_executar_etapas_3_4_5",
-      "n03_validar_storyboard"
+      "sub01_elenco",
+      "sub02_cenarios",
+      "sub03_storyboard"
     ]
   },
   "etapas": [
     {
-      "id": "n01_prevoo_ciclo2",
+      "flag_cli": "--etapa sub01_elenco",
+      "id": "sub01_elenco",
       "palavras_chave": [
-        "prevoo ciclo 2",
-        "trava flow_projeto",
-        "contratos ciclo 1"
+        "legoloop-video-ativos-elenco",
+        "sub01_elenco"
       ],
-      "slash_command": "/legoloop-video-ativos-prevoo",
-      "flag_cli": "--etapa n01_prevoo_ciclo2"
+      "slash_command": "/legoloop-video-ativos-sub01_elenco"
     },
     {
-      "id": "n02_executar_etapas_3_4_5",
+      "flag_cli": "--etapa sub02_cenarios",
+      "id": "sub02_cenarios",
       "palavras_chave": [
-        "elenco sprites",
-        "cenarios flow svg",
-        "storyboard cenas.json"
+        "legoloop-video-ativos-cenarios",
+        "sub02_cenarios"
       ],
-      "slash_command": "/legoloop-video-ativos-executar",
-      "flag_cli": "--etapa n02_executar_etapas_3_4_5"
+      "slash_command": "/legoloop-video-ativos-sub02_cenarios"
     },
     {
-      "id": "n03_validar_storyboard",
+      "flag_cli": "--etapa sub03_storyboard",
+      "id": "sub03_storyboard",
       "palavras_chave": [
-        "validar storyboard",
-        "cenas.json",
-        "elementos moveis"
+        "legoloop-video-ativos-storyboard",
+        "sub03_storyboard"
       ],
-      "slash_command": "/legoloop-video-ativos-validar-storyboard",
-      "flag_cli": "--etapa n03_validar_storyboard"
+      "slash_command": "/legoloop-video-ativos-sub03_storyboard"
     }
   ],
   "pontos_entrada": [
-    "cli:legoloop video-ativos",
-    "chat:/legoloop-video-ativos",
-    "studio:Video Ativos"
-  ]
+    "cli:legoloop legoloop-video-ativos",
+    "chat:/legoloop-video-ativos"
+  ],
+  "processo": "legoloop-video-ativos",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [],
+      "comandos_cli": [
+        "legoloop legoloop-video-ativos"
+      ],
+      "padrao_slug": "legoloop-video-ativos",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
 }

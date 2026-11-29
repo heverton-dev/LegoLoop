@@ -1,81 +1,65 @@
 {
-  "schema_version": "triagem.v1",
-  "processo": "legoloop-video-render",
-  "regras_deterministicas": [
-    {
-      "padrao_slug": "legoloop-video-render",
-      "comandos_cli": [
-        "legoloop video-render",
-        "/legoloop-video-render"
-      ],
-      "artefatos_ativos": [
-        "timeline.json",
-        "audio/voice.wav",
-        "render.mp4"
-      ],
-      "prioridade": 100
-    }
-  ],
   "criterio_ambiguidade": {
-    "descricao": "Classificacao para o Processo legoloop-video-render",
+    "descricao": "Classificacao para o Processo composto legoloop-video-render",
     "etapas": [
-      "n01_prevoo",
-      "n02_voz",
-      "n03_timeline",
-      "n04_mix",
-      "n05_motor"
+      "sub01_voz",
+      "sub02_timeline",
+      "sub03_mix",
+      "sub04_cortes"
     ]
   },
   "etapas": [
     {
-      "id": "n01_prevoo",
+      "flag_cli": "--etapa sub01_voz",
+      "id": "sub01_voz",
       "palavras_chave": [
-        "prevoo",
-        "pre-voo"
+        "legoloop-video-render-voz",
+        "sub01_voz"
       ],
-      "slash_command": "/legoloop-video-render-prevoo",
-      "flag_cli": "--etapa n01_prevoo"
+      "slash_command": "/legoloop-video-render-sub01_voz"
     },
     {
-      "id": "n02_voz",
+      "flag_cli": "--etapa sub02_timeline",
+      "id": "sub02_timeline",
       "palavras_chave": [
-        "voz",
-        "voz neural, conferencia whisper e timings por linha"
+        "legoloop-video-render-timeline",
+        "sub02_timeline"
       ],
-      "slash_command": "/legoloop-video-render-voz",
-      "flag_cli": "--etapa n02_voz"
+      "slash_command": "/legoloop-video-render-sub02_timeline"
     },
     {
-      "id": "n03_timeline",
+      "flag_cli": "--etapa sub03_mix",
+      "id": "sub03_mix",
       "palavras_chave": [
-        "timeline",
-        "timeline em camadas e gate de ritmo"
+        "legoloop-video-render-mix",
+        "sub03_mix"
       ],
-      "slash_command": "/legoloop-video-render-timeline",
-      "flag_cli": "--etapa n03_timeline"
+      "slash_command": "/legoloop-video-render-sub03_mix"
     },
     {
-      "id": "n04_mix",
+      "flag_cli": "--etapa sub04_cortes",
+      "id": "sub04_cortes",
       "palavras_chave": [
-        "mix",
-        "mix com ducking, sfx e loudness medido"
+        "legoloop-video-render-cortes",
+        "sub04_cortes"
       ],
-      "slash_command": "/legoloop-video-render-mix",
-      "flag_cli": "--etapa n04_mix"
-    },
-    {
-      "id": "n05_motor",
-      "palavras_chave": [
-        "motor",
-        "timeline do motor com check ok e render 9"
-      ],
-      "slash_command": "/legoloop-video-render-motor",
-      "flag_cli": "--etapa n05_motor"
+      "slash_command": "/legoloop-video-render-sub04_cortes"
     }
   ],
   "pontos_entrada": [
-    "cli:legoloop video-render",
-    "chat:/legoloop-video-render",
-    "studio:Video Render"
-  ]
+    "cli:legoloop legoloop-video-render",
+    "chat:/legoloop-video-render"
+  ],
+  "processo": "legoloop-video-render",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [],
+      "comandos_cli": [
+        "legoloop legoloop-video-render"
+      ],
+      "padrao_slug": "legoloop-video-render",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
 }

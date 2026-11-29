@@ -1,0 +1,158 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md",
+  "plano": "docs/plans/2026-11-28_PLAN_AUTONOMIA_POR_GRADUA_O_DE_STOP.md",
+  "atualizado_em": "2026-11-28T23:26:25Z",
+  "resumo": {
+    "total": 7,
+    "aprovados": 6,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 1
+  },
+  "tickets": [
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Registro graduacao.json: tipos, validação, criação tardia, recibos só de acréscimo, caminho seguro e arquivo corrompido",
+      "estado": "PASSED",
+      "responsavel": "agy",
+      "comando": "go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/graduacao\t0.039s |",
+      "alvos": [
+        "internal/graduacao/registro.go",
+        "internal/graduacao/registro_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E03.1",
+        "AC-NF.2",
+        "AC-NF.3"
+      ],
+      "atualizado_em": "2026-11-28T22:50:33Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Avaliar: conta execução limpa, gradua na sétima, zera por discordância ou correção humana",
+      "estado": "PASSED",
+      "responsavel": "agy",
+      "comando": "go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/graduacao\t0.359s |",
+      "alvos": [
+        "internal/graduacao/avaliar.go",
+        "internal/graduacao/avaliar_test.go"
+      ],
+      "criterios": [
+        "AC-E01.2",
+        "AC-E01.3",
+        "AC-E01.4",
+        "AC-E01.5",
+        "AC-E01.6"
+      ],
+      "atualizado_em": "2026-11-28T22:51:30Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Reversão automática por falha mecânica ou mudança de contrato, com contador recomeçando do zero",
+      "estado": "PASSED",
+      "responsavel": "agy",
+      "comando": "go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/graduacao\t0.767s |",
+      "alvos": [
+        "internal/graduacao/reversao.go",
+        "internal/graduacao/reversao_test.go"
+      ],
+      "criterios": [
+        "AC-E02.2",
+        "AC-E02.3",
+        "AC-E02.5"
+      ],
+      "atualizado_em": "2026-11-28T23:01:37Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "Pedir: graduação e reversão por pedido explícito, com origem no recibo e imunidade dos Stop-Gates críticos",
+      "estado": "PASSED",
+      "responsavel": "agy",
+      "comando": "go test -count=1 ./internal/graduacao/ \u0026\u0026 go vet ./internal/graduacao/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/graduacao\t3.098s |",
+      "alvos": [
+        "internal/graduacao/pedir.go",
+        "internal/graduacao/pedir_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.4",
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-11-28T23:02:32Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Historico e ligação com a pontuação: matriz.Generate lê o graduacao.json do Processo",
+      "estado": "PASSED",
+      "responsavel": "agy",
+      "comando": "go test -count=1 ./internal/graduacao/ ./internal/matriz/ \u0026\u0026 go vet ./internal/graduacao/ ./internal/matriz/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/graduacao\t3.970s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/matriz\t2.668s |",
+      "alvos": [
+        "internal/graduacao/historico.go",
+        "internal/graduacao/historico_test.go",
+        "internal/matriz/generate.go",
+        "internal/matriz/generate_test.go"
+      ],
+      "criterios": [
+        "AC-E03.2",
+        "AC-E03.3"
+      ],
+      "atualizado_em": "2026-11-28T23:09:29Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Verbo legoloop graduacao nas 3 vias (CLI, agentes, Studio): avaliar, graduar e reverter, com exit code 2 para gate imune",
+      "estado": "PASSED",
+      "responsavel": "agy",
+      "comando": "go test -count=1 ./internal/cli/ ./internal/espinha/ \u0026\u0026 go vet ./internal/cli/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t72.173s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/espinha\t26.588s |",
+      "alvos": [
+        "internal/cli/graduacao.go",
+        "internal/cli/graduacao_test.go",
+        "internal/cli/cli.go",
+        "espinha/registro.json"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.4",
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-11-28T23:26:25Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "Fechamento: build, vet, gofmt, dependências intactas, binário recompilado e documentação viva atualizada",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 go vet ./... \u0026\u0026 git diff --exit-code go.mod go.sum",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "AGENTS.md",
+        "README.md",
+        "bin/legoloop.exe"
+      ],
+      "atualizado_em": "2026-11-28T00:00:00Z"
+    }
+  ]
+}

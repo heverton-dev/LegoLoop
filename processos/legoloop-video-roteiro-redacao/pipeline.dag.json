@@ -1,0 +1,65 @@
+{
+  "description": "Etapa 2 do video animado: redige script.json e plano.md com base na pauta aprovada.",
+  "entradas": [
+    {
+      "artefato": "pauta.json",
+      "comando": "legoloop video-roteiro executar",
+      "produzido_por": "legoloop-video-roteiro-descoberta"
+    }
+  ],
+  "id": "legoloop-video-roteiro-redacao",
+  "name": "legoloop-video-roteiro-redacao",
+  "nodes": [
+    {
+      "id": "n01_redacao_roteiro",
+      "name": "Redacao epistemica de script.json",
+      "nature": "micro",
+      "output": {
+        "artifact": "script.json",
+        "gate": "file_exists('script.json')"
+      },
+      "ref": "skills/legoloop-video-roteiro-redacao",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "skill"
+    },
+    {
+      "depends_on": [
+        "n01_redacao_roteiro"
+      ],
+      "id": "n02_stop_gate_roteiro",
+      "name": "Aprovacao humana do roteiro e plano de cenas",
+      "nature": "micro",
+      "output": {
+        "artifact": "plano.md",
+        "gate": "file_exists('plano.md')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "legoloop",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "go install ./cmd/legoloop",
+        "macos": "go install ./cmd/legoloop",
+        "windows": "go install ./cmd/legoloop"
+      },
+      "nome": "legoloop",
+      "obrigatorio": true
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,72 @@
+{
+  "description": "Etapa 6 do video animado: sintetiza voz com edge-tts e gera audio/voice.wav e timings.json.",
+  "entradas": [
+    {
+      "artefato": "script.json",
+      "comando": "legoloop video-roteiro executar",
+      "produzido_por": "legoloop-video-roteiro-redacao"
+    }
+  ],
+  "id": "legoloop-video-render-voz",
+  "name": "legoloop-video-render-voz",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "video-render",
+        "executar",
+        "--projeto",
+        "."
+      ],
+      "id": "n01_sintetizar_voz",
+      "name": "Sintese de locucao e marcadores foneticos",
+      "nature": "micro",
+      "output": {
+        "artifact": "audio/voice.wav",
+        "gate": "file_exists('audio/voice.wav')"
+      },
+      "ref": "legoloop video-render executar",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "script"
+    },
+    {
+      "depends_on": [
+        "n01_sintetizar_voz"
+      ],
+      "id": "n02_stop_gate_voz",
+      "name": "Aprovacao humana do audio gerado",
+      "nature": "micro",
+      "output": {
+        "artifact": "timings.json",
+        "gate": "file_exists('timings.json')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "stop_gate"
+    }
+  ],
+  "requisitos": [
+    {
+      "deteccao": {
+        "alvo": "edge-tts",
+        "tipo": "binario_no_path"
+      },
+      "instalacao": {
+        "linux": "pip install edge-tts",
+        "macos": "pip install edge-tts",
+        "windows": "pip install edge-tts"
+      },
+      "nome": "edge-tts",
+      "obrigatorio": false
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

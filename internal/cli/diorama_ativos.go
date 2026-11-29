@@ -112,25 +112,28 @@ func cmdDioramaAtivosAbrirFlow(ctx context.Context, args []string, d Deps) int {
 	fs := flag.NewFlagSet("diorama-ativos abrir-flow", flag.ContinueOnError)
 	fs.SetOutput(d.Stderr)
 	porta := fs.Int("porta", browser.PortaPadrao, "porta CDP do navegador persistente")
-	urlInicial := fs.String("url", "https://flow.google.com", "URL inicial do navegador")
+	var urlInicial string
+	fs.StringVar(&urlInicial, "url", "https://flow.google.com", "URL inicial do navegador")
 	emJSON := fs.Bool("json", false, "saida em JSON")
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
-	if err := browser.AbrirPersistente(ctx, browser.OpcoesAbertura{
-		Porta:      *porta,
-		URLInicial: *urlInicial,
-	}); err != nil {
-		return responderDiorama(d, *emJSON, map[string]any{"ok": false, "erro": err.Error()}, 1)
+	if !browser.PortaAberta(*porta) {
+		msg := fmt.Sprintf("Chrome na porta %d não detectado. Abra o Chrome manualmente com a flag: chrome --remote-debugging-port=%d", *porta, *porta)
+		if *emJSON {
+			return responderDiorama(d, true, map[string]any{"ok": false, "erro": msg, "porta": *porta}, 1)
+		}
+		fmt.Fprintln(d.Stderr, msg)
+		return 1
 	}
-	return responderDiorama(d, *emJSON, map[string]any{"ok": true, "porta": *porta, "perfil": browser.PerfilPadrao("")}, 0)
+	return responderDiorama(d, *emJSON, map[string]any{"ok": true, "porta": *porta, "status": "conectado"}, 0)
 }
 
 func cmdDioramaAtivosCriarProjetoFlow(ctx context.Context, args []string, d Deps) int {
 	fs := flag.NewFlagSet("diorama-ativos criar-projeto-flow", flag.ContinueOnError)
 	fs.SetOutput(d.Stderr)
 	projDir := fs.String("projeto", ".", "diretorio do projeto")
-	cdpURL := fs.String("cdp", "", "URL CDP opcional (padrao auto 9222/9333)")
+	cdpURL := fs.String("cdp", "", "URL CDP opcional (padrao auto 9222)")
 	emJSON := fs.Bool("json", false, "saida em JSON")
 	if err := fs.Parse(args); err != nil {
 		return 2

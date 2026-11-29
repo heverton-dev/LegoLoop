@@ -3,13 +3,12 @@ package roteiro
 import (
 	"context"
 	"fmt"
-	"net/http"
-	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
-	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/prevoo"
 )
 
 type ItemPreVoo struct {
@@ -27,7 +26,6 @@ type DepsPreVoo struct {
 	ChecarLegoloop func(context.Context) error
 	ChecarCofreRea func() bool
 	ChecarOpcional func(nome string) bool
-	HTTPClient     *http.Client
 }
 
 // TotalAvisos retorna a quantidade de itens apenas informativos (AVISO).
@@ -41,18 +39,17 @@ func (r RelatorioPreVoo) TotalAvisos() int {
 	return n
 }
 
-// ExecutarPreVoo verifica os 5 bloqueantes do Processo 1 e registra itens de P2/P3 como AVISO.
+// ExecutarPreVoo verifica os bloqueantes determinísticos do Processo 1 e registra itens como AVISO.
 func ExecutarPreVoo(ctx context.Context, p Projeto, cat CatalogoFontes, projDir, acervoDir string, deps DepsPreVoo) RelatorioPreVoo {
 	deps = preencherDepsPadrao(deps)
 	var rel RelatorioPreVoo
 	adicionarItem(&rel, checarBinarioLegoloop(ctx, deps.ChecarLegoloop))
 	adicionarItem(&rel, checarCatalogoPreVoo(cat))
 	adicionarItem(&rel, checarPermissoesPastas(projDir, acervoDir))
-	adicionarItem(&rel, checarConectividadeHTTP(ctx, p, cat, deps.HTTPClient))
 	if strings.TrimSpace(p.VideoReferencia) != "" {
 		adicionarItem(&rel, checarCofreVideoRea(deps.ChecarCofreRea))
 	}
-	for _, opt := range []string{"chrome_flow_9333", "ffmpeg", "chromium", "edge-tts", "gitleaks"} {
+	for _, opt := range []string{"chrome_flow_9222", "ffmpeg", "chromium", "edge-tts", "gitleaks"} {
 		adicionarItem(&rel, checarOpcionalAviso(opt, deps.ChecarOpcional))
 	}
 	return rel
@@ -75,9 +72,6 @@ func preencherDepsPadrao(d DepsPreVoo) DepsPreVoo {
 			_, err := exec.LookPath(nome)
 			return err == nil
 		}
-	}
-	if d.HTTPClient == nil {
-		d.HTTPClient = &http.Client{Timeout: 8 * time.Second}
 	}
 	return d
 }
@@ -135,39 +129,6 @@ func testarEscritaLeitura(dir string) error {
 	return remErr
 }
 
-func checarConectividadeHTTP(ctx context.Context, p Projeto, cat CatalogoFontes, client *http.Client) ItemPreVoo {
-	ativos := cat.ConectoresParaProjeto(p)
-	if len(ativos) == 0 {
-		return ItemPreVoo{Nome: "conectividade_http", Nivel: "FALTA", Detalhe: "nenhum conector compativel com perfis_fonte"}
-	}
-	for _, c := range ativos {
-		if sondaHTTP200(ctx, client, montarURLConector(c.URL, p.Nicho)) {
-			return ItemPreVoo{Nome: "conectividade_http", Nivel: "OK", Detalhe: c.ID}
-		}
-	}
-	return ItemPreVoo{Nome: "conectividade_http", Nivel: "FALTA", Detalhe: "nenhum conector respondeu status 200 em <= 8s"}
-}
-
-func sondaHTTP200(ctx context.Context, client *http.Client, alvo string) bool {
-	cctx, cancel := context.WithTimeout(ctx, 8*time.Second)
-	defer cancel()
-	req, err := http.NewRequestWithContext(cctx, http.MethodGet, alvo, nil)
-	if err != nil {
-		return false
-	}
-	req.Header.Set("User-Agent", "LegoLoop-Diorama-Roteiro/1.0")
-	resp, err := client.Do(req)
-	if err != nil {
-		return false
-	}
-	defer resp.Body.Close()
-	return resp.StatusCode == http.StatusOK
-}
-
-func montarURLConector(rawURL, nicho string) string {
-	return strings.ReplaceAll(rawURL, "{{QUERY}}", url.QueryEscape(strings.TrimSpace(nicho)))
-}
-
 func checarCofreVideoRea(fn func() bool) ItemPreVoo {
 	if !fn() {
 		return ItemPreVoo{Nome: "cofre_video_rea", Nivel: "FALTA", Detalhe: "legoloop-video-rea ausente no Cofre"}
@@ -176,8 +137,6 @@ func checarCofreVideoRea(fn func() bool) ItemPreVoo {
 }
 
 func checarOpcionalAviso(nome string, fn func(string) bool) ItemPreVoo {
-	if fn(nome) {
-		return ItemPreVoo{Nome: nome, Nivel: "OK"}
-	}
-	return ItemPreVoo{Nome: nome, Nivel: "AVISO", Detalhe: "opcional no Processo 1"}
+	res := prevoo.ChecarOpcional(nome, fn, "opcional no Processo 1")
+	return ItemPreVoo{Nome: res.Nome, Nivel: res.Nivel, Detalhe: res.Detalhe}
 }

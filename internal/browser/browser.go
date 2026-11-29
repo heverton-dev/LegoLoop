@@ -15,7 +15,7 @@ import (
 const PortaPadrao = 9222
 
 var (
-	ErrNavegadorFechado       = errors.New("browser: nenhuma porta CDP ativa (9222/9333)")
+	ErrNavegadorFechado       = errors.New("browser: porta CDP 9222 fechada")
 	ErrNavegadorNaoEncontrado = errors.New("browser: Chrome ou Edge nao encontrado no sistema")
 )
 
@@ -27,12 +27,12 @@ type OpcoesAbertura struct {
 	IniciarProcesso func(ctx context.Context, exe string, args []string) error
 }
 
-// PortasPadrao retorna as URLs CDP sondadas por ordem de prioridade.
+// PortasPadrao retorna a URL CDP sondada por padrao (porta 9222).
 func PortasPadrao() []string {
-	return []string{"http://127.0.0.1:9222", "http://127.0.0.1:9333"}
+	return []string{"http://127.0.0.1:9222"}
 }
 
-// ResolverCDPURL sonda as URLs CDP informadas (ou 9222 e 9333) e retorna a primeira ativa.
+// ResolverCDPURL sonda a URL CDP informada (ou 9222) e retorna a primeira ativa.
 func ResolverCDPURL(ctx context.Context, cli *http.Client, candidatas []string) (string, error) {
 	if cli == nil {
 		cli = &http.Client{Timeout: 2 * time.Second}
@@ -46,6 +46,12 @@ func ResolverCDPURL(ctx context.Context, cli *http.Client, candidatas []string) 
 		}
 	}
 	return "", ErrNavegadorFechado
+}
+
+// PortaAberta sonda se o navegador está ativo na porta CDP informada.
+func PortaAberta(porta int) bool {
+	cli := &http.Client{Timeout: 500 * time.Millisecond}
+	return sondarCDP(context.Background(), cli, fmt.Sprintf("http://127.0.0.1:%d", porta)) == nil
 }
 
 func sondarCDP(ctx context.Context, cli *http.Client, baseURL string) error {

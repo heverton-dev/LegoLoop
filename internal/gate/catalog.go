@@ -11,6 +11,7 @@ type Doc struct {
 
 // docs é indexado pelo nome do builtin; TestCatalogCoversEveryBuiltin garante a cobertura.
 var docs = map[string]Doc{
+	"artefato_datado":         {Signature: "artefato_datado(pasta, tipo)", Description: "Verdadeiro se a pasta tem um arquivo no padrão YYYY-MM-DD_TIPO_TEMA.ext (alias sem data não vale); com a variável TEMA, o nome traz esse tema."},
 	"file_exists":             {Signature: "file_exists(caminho)", Description: "Verdadeiro se o arquivo existe dentro do projeto."},
 	"word_count":              {Signature: "word_count(caminho)", Description: "Número de palavras do arquivo, para comparar com um mínimo."},
 	"line_count":              {Signature: "line_count(caminho)", Description: "Número de linhas do arquivo."},

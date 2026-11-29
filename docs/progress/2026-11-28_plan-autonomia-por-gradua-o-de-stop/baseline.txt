@@ -1,0 +1,6 @@
+Baseline 2026-11-28 (retomada autonomia-por-graduacao-de-stop):
+- ./bin/legoloop.exe espinha verificar --json => [] (exit 0)
+- ./bin/legoloop.exe validate docs/dags/2026-11-28_DAG_AUTONOMIA_POR_GRADUA_O_DE_STOP.json => 12 nos validos, sem ciclos (exit 0)
+- ./bin/legoloop.exe progresso verificar --arquivo docs/progress/2026-11-28_plan-autonomia-por-gradua-o-de-stop/progresso.json => progresso coerente (exit 0)
+- go test -count=1 ./... => todos os pacotes ok, exceto contencao pontual em internal/orchestrix (TestMCPClientSTDIOAndRunnerIntegration/TimeoutCancelaSubprocesso 9.33s durante execucao paralela total)
+- go test -count=1 ./internal/orchestrix/ => ok 22.159s (100% verde isolado)
