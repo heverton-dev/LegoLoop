@@ -1,0 +1,25 @@
+{
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-motion-audit",
+  "globais": [],
+  "dominio": [
+    {
+      "slug": "tingimento-marca-externa-no-palco",
+      "assinatura": "sha256:1a3db376fb34347d4fd69f5fbf7d98606d1503446c7aca61157ed48c78c5a35f",
+      "erro": "Aplicar cor do BrandTheme sobre logos de terceiros ou telas reais de aplicacoes",
+      "antidoto": "Manter BrandTheme apenas no palco (fundo, moldura, CTA, tipografia); preservar cores e logos nativos de ferramentas e apps externas",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-motion-audit",
+      "causa_raiz": "Nao separar camada palco_marca da camada identidade_nativa"
+    },
+    {
+      "slug": "quebra-contrato-props-v2",
+      "assinatura": "sha256:4dc87b8c2fba5a98bd170c90ab18f06bd1a61f0d5f72465f9ec7070af00b8cec",
+      "erro": "Refatoracao v2 renomeia ou remove props obrigatorias quebrando composicoes existentes",
+      "antidoto": "Preservar todas as props publicas existentes e adicionar melhorias apenas como props opcionais com valores padrao",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-motion-audit",
+      "causa_raiz": "Alterar assinatura publica da Peca sem retrocompatibilidade"
+    }
+  ]
+}

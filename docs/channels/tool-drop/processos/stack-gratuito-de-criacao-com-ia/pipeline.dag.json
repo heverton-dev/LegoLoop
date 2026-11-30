@@ -1,0 +1,25 @@
+{
+  "name": "processo-stack-gratuito-de-criacao-com-ia",
+  "nodes": [
+    {
+      "id": "N01_ENTRADA",
+      "inputs": [
+        "contexto"
+      ],
+      "label": "Ingestão de Parâmetros para Stack Gratuito de Criacao com IA",
+      "type": "unit_no"
+    },
+    {
+      "depends_on": [
+        "N01_ENTRADA"
+      ],
+      "id": "N02_EXECUCAO",
+      "label": "Execução da Metodologia Stack Gratuito de Criacao com IA",
+      "outputs": [
+        "resultado.md"
+      ],
+      "type": "unit_no"
+    }
+  ],
+  "version": "1.0.0"
+}

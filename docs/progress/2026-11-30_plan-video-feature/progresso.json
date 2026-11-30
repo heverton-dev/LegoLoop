@@ -1,0 +1,145 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "VF",
+  "plano": "docs/plans/2026-11-30_PLAN_VIDEO_FEATURE.md",
+  "atualizado_em": "2026-11-30T22:07:52Z",
+  "resumo": {
+    "total": 6,
+    "aprovados": 6,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-VF-01",
+      "epico": "E01",
+      "titulo": "Contratos FeatureSpec em 3 atos, normalizacao fonetica PT-BR e validacao de Safe Zones 9:16",
+      "estado": "PASSED",
+      "responsavel": "antigravity",
+      "comando": "go test -count=1 ./internal/videofeature/ \u0026\u0026 go vet ./internal/videofeature/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/videofeature\t0.016s |",
+      "alvos": [
+        "internal/videofeature/types.go",
+        "internal/videofeature/phonetics.go",
+        "internal/videofeature/safezone.go",
+        "internal/videofeature/types_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.2",
+        "AC-E01.3",
+        "AC-E01.4"
+      ],
+      "atualizado_em": "2026-11-30T21:40:50Z"
+    },
+    {
+      "id": "TICK-VF-02",
+      "epico": "E02",
+      "titulo": "Construtor de Timeline audio-first 30fps (15s-30s) e validador de captura PNG mobile 390x844 @2x",
+      "estado": "PASSED",
+      "responsavel": "antigravity",
+      "comando": "go test -count=1 ./internal/videofeature/ \u0026\u0026 go vet ./internal/videofeature/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/videofeature\t0.071s |",
+      "alvos": [
+        "internal/videofeature/timeline.go",
+        "internal/videofeature/viewport.go",
+        "internal/videofeature/timeline_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.2",
+        "AC-E02.3"
+      ],
+      "atualizado_em": "2026-11-30T21:42:54Z"
+    },
+    {
+      "id": "TICK-VF-03",
+      "epico": "E03",
+      "titulo": "Componentes Remotion verticais 9:16 (FeatureHookIntro, FeatureMobileShowcase, FeatureOutroCta) sem regressao no 16:9",
+      "estado": "PASSED",
+      "responsavel": "antigravity",
+      "comando": "cd docs/motion-style/5w1MaQHh-xc/scratch/out/remotion \u0026\u0026 npx remotion compositions src/index-racha.ts",
+      "exit_code": 0,
+      "prova": "npm notice run legoloop-motion-style-bundle@1.0.0 npx | npm notice run remotion compositions src/index-racha.ts | 🧹 Webpack config change detected. Clearing cache...  | Bundling code        \u001b[34m━\u001b[39m\u001b[2m╺━━━━━━━━━━━...",
+      "alvos": [
+        "docs/motion-style/library/FeatureHookIntro.tsx",
+        "docs/motion-style/library/FeatureMobileShowcase.tsx",
+        "docs/motion-style/library/FeatureOutroCta.tsx",
+        "docs/motion-style/library/index.ts"
+      ],
+      "criterios": [
+        "AC-E03.1",
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-11-30T21:47:56Z"
+    },
+    {
+      "id": "TICK-VF-04",
+      "epico": "E04",
+      "titulo": "Orquestrador Pipeline.Run com MediaRunner, Path Jail, mux FFmpeg ducking, ffprobe gate e FEATURE_RECEIPT.json",
+      "estado": "PASSED",
+      "responsavel": "antigravity",
+      "comando": "go test -count=1 ./internal/videofeature/ \u0026\u0026 go run ./tools/funclen internal/videofeature",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/videofeature\t0.444s |",
+      "alvos": [
+        "internal/videofeature/pipeline.go",
+        "internal/videofeature/runner.go",
+        "internal/videofeature/pipeline_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1",
+        "AC-E04.2",
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-11-30T21:54:12Z"
+    },
+    {
+      "id": "TICK-VF-05",
+      "epico": "E04",
+      "titulo": "Subcomando CLI legoloop video-feature, despachante e recompilacao fresca bin/legoloop.exe",
+      "estado": "PASSED",
+      "responsavel": "antigravity",
+      "comando": "go test -count=1 ./internal/cli/ -run TestVideoFeature \u0026\u0026 go build -o bin/legoloop.exe ./cmd/legoloop",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t0.138s |",
+      "alvos": [
+        "internal/cli/video_feature.go",
+        "internal/cli/video_feature_test.go",
+        "internal/cli/cli.go"
+      ],
+      "criterios": [
+        "AC-E04.1",
+        "AC-E04.2",
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-11-30T21:56:24Z"
+    },
+    {
+      "id": "TICK-VF-06",
+      "epico": "E05",
+      "titulo": "Canonizacao 5 de 5 (processos/legoloop-video-feature, Skill, manual, livro) e piloto real 9:16 Pix no Studio Racha",
+      "estado": "PASSED",
+      "responsavel": "antigravity",
+      "comando": "bin/legoloop.exe validate processos/legoloop-video-feature/pipeline.dag.json",
+      "exit_code": 0,
+      "prova": "✓ legoloop-video-feature v1.0.0 — 3 nós válidos, sem ciclos |   camada 1: n01_captura_mobile |   camada 2: n02_voz_e_timeline_3atos |   camada 3: n03_render_mux_probe_9x16 |",
+      "alvos": [
+        "processos/legoloop-video-feature/pipeline.dag.json",
+        "skills/legoloop-video-feature/SKILL.md",
+        "docs/manuals/2026-11-30_MANUAL_VIDEO_FEATURE.md",
+        "docs/video-feature/studio-racha/pix/scratch/out/feature-studio-racha-pix.mp4"
+      ],
+      "criterios": [
+        "AC-E05.1",
+        "AC-E05.2",
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-11-30T22:07:52Z"
+    }
+  ]
+}

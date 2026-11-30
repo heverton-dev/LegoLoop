@@ -14,11 +14,11 @@ import (
 )
 
 func TestInstalarSkills(t *testing.T) {
-	// 0. Quantidade canônica de funções nativas (54 + 14 novos processos de elevar etapas a processos = 68 embutidas)
-	if len(skills.FuncoesNativas) != 68 {
-		t.Fatalf("esperava 68 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
+	// 0. Quantidade canônica de funções nativas (70 + legoloop-motion-audit + legoloop-video-feature = 72 embutidas)
+	if len(skills.FuncoesNativas) != 72 {
+		t.Fatalf("esperava 72 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
 	}
-	for _, nome := range []string{"legoloop-video-rea-transcrever", "legoloop-video-rea-relatorio", "legoloop-auditoria-atomica", "legoloop-diagram-design", "legoloop-matriz", "legoloop-diorama-roteiro", "legoloop-diorama-ativos"} {
+	for _, nome := range []string{"legoloop-video-rea-transcrever", "legoloop-video-rea-relatorio", "legoloop-auditoria-atomica", "legoloop-diagram-design", "legoloop-matriz", "legoloop-diorama-roteiro", "legoloop-diorama-ativos", "legoloop-video-feature"} {
 		if _, err := skills.ObterSkill(nome); err != nil {
 			t.Fatalf("esperava %s embutida em skills.FS: %v", nome, err)
 		}

@@ -60,6 +60,7 @@ LegoLoop/
 │   ├── diorama/roteiro/     # Processo legoloop-diorama-roteiro: pré-voo, descoberta por nicho e validação epistêmica
 │   ├── diorama/ativos/      # Processo legoloop-diorama-ativos: elenco, sprites, cenários SVG/Flow e storyboard cenas.json
 │   ├── kraften/             # Processo legoloop-kraften-deploy: deploy determinístico zero-LLM com gates binários e recibo
+│   ├── videofeature/        # Processo legoloop-video-feature: vídeos verticais 9:16 (15-30s) em 3 atos com captura mobile 390x844
 │   ├── browser/             # Navegador persistente via CDP (9222/9333) com perfil isolado e cadência conservadora
 │   ├── e2e/                 # Testes E2E herméticos dos cenários de referência (tag e2e)
 │   ├── redc/                # MEGA-PIPELINE REDC: engenharia reversa de canais, DNA, ganchos e Brand Swap

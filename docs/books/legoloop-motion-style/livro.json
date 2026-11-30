@@ -1,0 +1,39 @@
+{
+  "capitulos": [
+    {
+      "id": "n01",
+      "peca": "legoloop-motion-style",
+      "titulo": "Decodificação de clipe de referência em arquivo de estilo"
+    },
+    {
+      "id": "n02",
+      "peca": "legoloop-motion-style",
+      "titulo": "Injeção de identidade da marca (BRAND.md) e plano de cenas"
+    },
+    {
+      "id": "n03",
+      "peca": "legoloop-motion-style",
+      "titulo": "Geração do bundle Remotion e síntese procedural de áudio WAV 48 kHz"
+    },
+    {
+      "id": "n04",
+      "peca": "legoloop-motion-style",
+      "titulo": "Auditoria visual iterativa com nota mínima 8/10 e teto de 2 rodadas"
+    }
+  ],
+  "descricao": "Livro didático do Processo legoloop-motion-style: recriação determinística de estilos de motion graphics em Remotion com BRAND.md, áudio WAV 48 kHz e auditoria visual com teto de 2 rodadas.",
+  "slug": "legoloop-motion-style",
+  "titulo": "Manual Didático: legoloop-motion-style",
+  "versao_manifesto": "1.0",
+  "nome_base": "2026-11-30_PROCESSO_LEGOLOOP_MOTION_STYLE",
+  "pasta_partes": "partes",
+  "template": "ativos/livro.typst",
+  "partes": [
+    "00-frontmatter.md",
+    "01-macro-fundacao.md",
+    "02-meso-arquitetura.md",
+    "03-micro-passo-a-passo.md"
+  ],
+  "hash_fonte": "legoloop-motion-style-v1",
+  "ultima_compilacao": "2026-11-30"
+}

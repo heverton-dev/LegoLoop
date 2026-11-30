@@ -1,0 +1,132 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-motion-style",
+  "name": "legoloop-motion-style",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-11-30",
+  "description": "Processo de recriação do estilo de motion graphics em Remotion com identidade de marca (BRAND.md), áudio procedural em WAV 48kHz (música e SFX separados) e auditoria visual iterativa com nota mínima 8/10 e teto rígido de 2 rodadas.",
+  "upstream_signatures": {
+    "intent": "docs/intents/2026-11-30_INTENT_RECRIAR_O_ESTILO_DE_QUALQUER_M.md",
+    "spec": "docs/specs/2026-11-30_SPEC_RECRIAR_O_ESTILO_DE_QUALQUER_M.md",
+    "plan": "docs/plans/2026-11-30_PLAN_RECRIAR_O_ESTILO_DE_QUALQUER_M.md",
+    "route": "docs/routes/2026-11-30_ROUTE_RECRIAR_O_ESTILO_DE_QUALQUER_M.json"
+  },
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 0,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "write_boundary": "strict"
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 300,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_decodificar_estilo",
+      "name": "Decodificar estilo visual, ritmo, transições e paleta do vídeo ou URL de referência",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "motion-style", "--source", "$SOURCE", "--style", "${DATA}_STYLE_${TEMA}.json", "--out", "$OUT", "--json"],
+      "ref": "legoloop motion-style",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 120,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": [],
+      "context_out": ["${DATA}_STYLE_${TEMA}.json"],
+      "output": {"artifact": "${DATA}_STYLE_${TEMA}.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E01.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 120},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": []
+    },
+    {
+      "id": "n02_planejar_marca_brand",
+      "name": "Aplicar BRAND.md (cores hex, tipografia, energia, som e regras nunca-fazer) e planejar cenas com tempo de leitura",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "motion-style", "--source", "$SOURCE", "--brand", "$BRAND", "--style", "${DATA}_STYLE_${TEMA}.json", "--script", "$SCRIPT", "--out", "$OUT", "--json"],
+      "ref": "legoloop motion-style",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 120,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["${DATA}_STYLE_${TEMA}.json"],
+      "context_out": ["${DATA}_SCENE_PLAN_${TEMA}.json"],
+      "output": {"artifact": "${DATA}_SCENE_PLAN_${TEMA}.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E01.2",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 120},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n01_decodificar_estilo"]
+    },
+    {
+      "id": "n03_construir_remotion_audio",
+      "name": "Construir bundle Remotion (config de cenas e src/recreations) e sintetizar stems WAV PCM 16-bit 48000Hz separados",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "motion-style", "--source", "$SOURCE", "--brand", "$BRAND", "--style", "${DATA}_STYLE_${TEMA}.json", "--script", "$SCRIPT", "--out", "$OUT", "--json"],
+      "ref": "legoloop motion-style",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "medium", "fallback": "none"},
+      "timeout_sec": 300,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["${DATA}_SCENE_PLAN_${TEMA}.json"],
+      "context_out": ["${DATA}_AUDIO_MUSIC_${TEMA}.wav", "${DATA}_AUDIO_SFX_${TEMA}.wav"],
+      "output": {"artifact": "${DATA}_AUDIO_MUSIC_${TEMA}.wav", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E02.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 300},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n02_planejar_marca_brand"]
+    },
+    {
+      "id": "n04_auditar_corrigir_visual",
+      "name": "Executar auditoria visual multimodal (nota >= 8/10) com teto rígido de 2 rodadas de correção cirúrgica",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "motion-style", "--source", "$SOURCE", "--brand", "$BRAND", "--style", "${DATA}_STYLE_${TEMA}.json", "--script", "$SCRIPT", "--out", "$OUT", "--json"],
+      "ref": "legoloop motion-style",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "medium", "fallback": "none"},
+      "timeout_sec": 300,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["${DATA}_AUDIO_MUSIC_${TEMA}.wav", "${DATA}_AUDIO_SFX_${TEMA}.wav"],
+      "context_out": ["${DATA}_MOTION_RECEIPT_${TEMA}.json"],
+      "output": {"artifact": "${DATA}_MOTION_RECEIPT_${TEMA}.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-NF.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 300},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n03_construir_remotion_audio"]
+    }
+  ]
+}

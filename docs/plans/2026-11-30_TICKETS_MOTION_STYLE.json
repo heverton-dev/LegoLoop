@@ -1,0 +1,92 @@
+[
+  {
+    "id": "TICK-MS-01",
+    "title": "Contratos MotionInput/MotionOutput, validacao e parser de BRAND.md e style file",
+    "epic_id": "E01",
+    "initiative_id": "MS",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/motion/types.go",
+      "internal/motion/brand.go",
+      "internal/motion/brand_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E01.1",
+      "AC-E01.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/motion/ && go vet ./internal/motion/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-MS-02",
+    "title": "Motor Engine.Process, gerador Remotion, sintese WAV 48kHz e auditoria visual max 2 rodadas",
+    "epic_id": "E02",
+    "initiative_id": "MS",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-MS-01"
+    ],
+    "target_files": [
+      "internal/motion/audio.go",
+      "internal/motion/engine.go",
+      "internal/motion/engine_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E02.1",
+      "AC-NF.1"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/motion/ && go vet ./internal/motion/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-MS-03",
+    "title": "Subcomando CLI legoloop motion-style e integracao no despachante",
+    "epic_id": "E02",
+    "initiative_id": "MS",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-MS-02"
+    ],
+    "target_files": [
+      "internal/cli/motion_style.go",
+      "internal/cli/motion_style_test.go",
+      "internal/cli/cli.go"
+    ],
+    "spec_criteria": [
+      "AC-E01.1",
+      "AC-E02.1"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/cli/ -run TestMotionStyle && go build -o bin/legoloop.exe ./cmd/legoloop",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-MS-04",
+    "title": "Processo 5 de 5, Skill canonica, manual e livro LegoPress para legoloop-motion-style",
+    "epic_id": "E02",
+    "initiative_id": "MS",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-MS-03"
+    ],
+    "target_files": [
+      "processos/legoloop-motion-style/pipeline.dag.json",
+      "skills/legoloop-motion-style/SKILL.md",
+      "docs/manuals/2026-11-30_MANUAL_MOTION_STYLE.md"
+    ],
+    "spec_criteria": [
+      "AC-E02.1",
+      "AC-NF.1"
+    ],
+    "validation_cmd": "legoloop validate processos/legoloop-motion-style/pipeline.dag.json",
+    "human_gate_after": true
+  }
+]

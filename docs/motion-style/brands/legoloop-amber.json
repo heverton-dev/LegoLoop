@@ -1,0 +1,15 @@
+{
+  "brandName": "LegoLoop",
+  "handle": "@legoloop",
+  "tagline": "100% soberano · WAV 48 kHz",
+  "badge": "LEGOLOOP MOTION STYLE v1.0",
+  "bg": "#070C18",
+  "panel": "rgba(15, 23, 42, 0.78)",
+  "text": "#FFFFFF",
+  "muted": "#94A3B8",
+  "accent": "#F59E0B",
+  "accent2": "#F97316",
+  "statusOk": "#22C55E",
+  "font": "Montserrat, Segoe UI, sans-serif",
+  "logoPath": ""
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-explicativo",
+  "pontos_entrada": [
+    "n01_roteiro_copy"
+  ],
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-explicativo",
+      "comandos_cli": [
+        "/legoloop-video-explicativo"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o macroprocesso composto legoloop-video-explicativo",
+    "etapas": [
+      "n01_roteiro_copy",
+      "n02_voz_neural",
+      "n03_cortes_sincronia",
+      "n04_timeline_frames",
+      "n05_motion_style",
+      "n06_mix_final_ffmpeg"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_roteiro_copy",
+      "palavras_chave": ["roteiro", "copy", "explicativo"]
+    },
+    {
+      "id": "n02_voz_neural",
+      "palavras_chave": ["voz", "narracao", "tts", "neural"]
+    },
+    {
+      "id": "n03_cortes_sincronia",
+      "palavras_chave": ["cortes", "sincronia", "pausas"]
+    },
+    {
+      "id": "n04_timeline_frames",
+      "palavras_chave": ["timeline", "frames", "timestamps"]
+    },
+    {
+      "id": "n05_motion_style",
+      "palavras_chave": ["motion", "remotion", "library", "brand"]
+    },
+    {
+      "id": "n06_mix_final_ffmpeg",
+      "palavras_chave": ["mix", "ducking", "ffmpeg", "sfx"]
+    }
+  ]
+}

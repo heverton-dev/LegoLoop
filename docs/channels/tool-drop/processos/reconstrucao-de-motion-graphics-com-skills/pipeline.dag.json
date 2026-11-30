@@ -1,0 +1,25 @@
+{
+  "name": "processo-reconstrucao-de-motion-graphics-com-skills",
+  "nodes": [
+    {
+      "id": "N01_ENTRADA",
+      "inputs": [
+        "contexto"
+      ],
+      "label": "Ingestão de Parâmetros para Reconstrucao de Motion Graphics com Skills",
+      "type": "unit_no"
+    },
+    {
+      "depends_on": [
+        "N01_ENTRADA"
+      ],
+      "id": "N02_EXECUCAO",
+      "label": "Execução da Metodologia Reconstrucao de Motion Graphics com Skills",
+      "outputs": [
+        "resultado.md"
+      ],
+      "type": "unit_no"
+    }
+  ],
+  "version": "1.0.0"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-video-feature",
+  "globais": [],
+  "dominio": [
+    {
+      "slug": "screenshot-desktop-comprimido-em-quadro-vertical",
+      "assinatura": "sha256:a28b6b4d47e7e291cb14ac05ddfb0a256a7d35162992edbf64548e4c3ea737f6",
+      "erro": "Interface panoramica 1920x1080 fica ilegivel e cria espacos mortos quando encaixada em video 9:16",
+      "antidoto": "Capturar a funcionalidade exclusivamente em viewport mobile nativa 390x844 (@2x = 780x1688) e bloquear capturas horizontais com ValidateMobilePNG",
+      "recorrencias": 1,
+      "pacote": "internal/videofeature",
+      "causa_raiz": "Reaproveitar capturas de navegador desktop em composicoes verticais de Reels e Shorts"
+    },
+    {
+      "slug": "colisao-com-icones-e-legendas-de-redes-sociais",
+      "assinatura": "sha256:daf157b6dc36378720017f99c91846887f9248e46954c2b5fc03d4503d9407e6",
+      "erro": "Textos e botoes de CTA cobertos pelos botoes laterais e legenda inferior do Reels/TikTok",
+      "antidoto": "Aplicar Safe Zone estrita (top >= 140px, bottom >= 220px, right >= 110px, left >= 48px) validada por ValidateSafeZone",
+      "recorrencias": 1,
+      "pacote": "internal/videofeature",
+      "causa_raiz": "Posicionar elementos proximos demais das bordas do canvas 1080x1920"
+    }
+  ]
+}

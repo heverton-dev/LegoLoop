@@ -1,0 +1,344 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-11-30",
+  "description": "Espelho executável da ROUTE 2026-11-30_ROUTE_RECRIAR_O_ESTILO_DE_QUALQUER_M",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-recriar-o-estilo-de-qualquer-m",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/motion/"
+      ],
+      "context_in": [
+        "internal/motion/types.go",
+        "internal/motion/brand.go",
+        "docs/specs/2026-11-30_SPEC_RECRIAR_O_ESTILO_DE_QUALQUER_M.md"
+      ],
+      "context_out": [
+        "internal/motion/types.go",
+        "internal/motion/brand.go",
+        "internal/motion/brand_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-MS-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ms_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-MS-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/motion/types.go') \u0026\u0026 file_exists('internal/motion/brand.go') \u0026\u0026 file_exists('internal/motion/brand_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/motion/brand_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/motion/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-MS-01"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/motion/"
+      ],
+      "context_in": [
+        "internal/motion/audio.go",
+        "internal/motion/engine.go",
+        "docs/specs/2026-11-30_SPEC_RECRIAR_O_ESTILO_DE_QUALQUER_M.md"
+      ],
+      "context_out": [
+        "internal/motion/audio.go",
+        "internal/motion/engine.go",
+        "internal/motion/engine_test.go"
+      ],
+      "depends_on": [
+        "TICK-MS-01",
+        "SG-E01"
+      ],
+      "id": "TICK-MS-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ms_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-MS-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/motion/audio.go') \u0026\u0026 file_exists('internal/motion/engine.go') \u0026\u0026 file_exists('internal/motion/engine_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-NF.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/motion/engine_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/motion/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/cli/",
+        "-run",
+        "TestMotionStyle"
+      ],
+      "context_in": [
+        "internal/cli/motion_style.go",
+        "internal/cli/cli.go",
+        "docs/specs/2026-11-30_SPEC_RECRIAR_O_ESTILO_DE_QUALQUER_M.md"
+      ],
+      "context_out": [
+        "internal/cli/motion_style.go",
+        "internal/cli/motion_style_test.go",
+        "internal/cli/cli.go"
+      ],
+      "depends_on": [
+        "TICK-MS-02",
+        "SG-E01"
+      ],
+      "id": "TICK-MS-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ms_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-MS-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/motion_style.go') \u0026\u0026 file_exists('internal/cli/motion_style_test.go') \u0026\u0026 file_exists('internal/cli/cli.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E02.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/motion_style_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/cli/ -run TestMotionStyle"
+      }
+    },
+    {
+      "command": [
+        "legoloop",
+        "validate",
+        "processos/legoloop-motion-style/pipeline.dag.json"
+      ],
+      "context_in": [
+        "processos/legoloop-motion-style/pipeline.dag.json",
+        "skills/legoloop-motion-style/SKILL.md",
+        "docs/manuals/2026-11-30_MANUAL_MOTION_STYLE.md",
+        "docs/specs/2026-11-30_SPEC_RECRIAR_O_ESTILO_DE_QUALQUER_M.md"
+      ],
+      "context_out": [
+        "processos/legoloop-motion-style/pipeline.dag.json",
+        "skills/legoloop-motion-style/SKILL.md",
+        "docs/manuals/2026-11-30_MANUAL_MOTION_STYLE.md"
+      ],
+      "depends_on": [
+        "TICK-MS-03",
+        "SG-E01"
+      ],
+      "id": "TICK-MS-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ms_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-MS-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('processos/legoloop-motion-style/pipeline.dag.json') \u0026\u0026 file_exists('skills/legoloop-motion-style/SKILL.md') \u0026\u0026 file_exists('docs/manuals/2026-11-30_MANUAL_MOTION_STYLE.md')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-NF.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "legoloop validate processos/legoloop-motion-style/pipeline.dag.json"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-MS-04"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-11-30_plan-recriar-o-estilo-de-qualquer-m/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "3527d7d4033ed64707d2ded8629c164b034dae63021f6bb2fbb2e4ae2b8cd0db",
+    "plan": "664e2d2549b7747f09a22a419b88bb8192d2d7d038defda49254679f6c9ca40d",
+    "spec": "d7e3de1aa1826b73855f82a627995d36a5f759b7d32d6031af5c39af33694c60"
+  },
+  "version": "1.0.0"
+}

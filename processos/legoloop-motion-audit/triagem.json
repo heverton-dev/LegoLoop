@@ -1,0 +1,36 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-motion-audit",
+  "pontos_entrada": [
+    "n01_inventariar_biblioteca"
+  ],
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-motion-audit",
+      "comandos_cli": [
+        "/legoloop-motion-audit"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Processo legoloop-motion-audit",
+    "etapas": [
+      "n01_inventariar_biblioteca",
+      "n02_diagnosticar_v1",
+      "n03_pesquisar_referencias_web",
+      "n04_implementar_v2",
+      "n05_avaliar_v2",
+      "n06_relatorio_auditoria"
+    ]
+  },
+  "etapas": [
+    {"id": "n01_inventariar_biblioteca", "palavras_chave": ["inventario", "biblioteca", "library", "listar"]},
+    {"id": "n02_diagnosticar_v1", "palavras_chave": ["diagnosticar", "nota antes", "auditar", "v1"]},
+    {"id": "n03_pesquisar_referencias_web", "palavras_chave": ["pesquisar", "github", "referencias", "web"]},
+    {"id": "n04_implementar_v2", "palavras_chave": ["v2", "melhorar", "evoluir", "refinar"]},
+    {"id": "n05_avaliar_v2", "palavras_chave": ["nota depois", "validar", "stills", "build"]},
+    {"id": "n06_relatorio_auditoria", "palavras_chave": ["relatorio", "report", "justificativa"]}
+  ]
+}

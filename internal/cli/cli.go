@@ -16,7 +16,9 @@ import (
 	"text/tabwriter"
 
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/motion"
 	"github.com/heverton-dev/LegoLoop/internal/provider"
+	"github.com/heverton-dev/LegoLoop/internal/videofeature"
 	"github.com/heverton-dev/LegoLoop/internal/videorea"
 )
 
@@ -50,6 +52,10 @@ type Deps struct {
 	LegoPress *LegoPressDeps
 	// WebQARunner injeta o executor do script Node do comando web-qa (nil = node real; usado em testes).
 	WebQARunner func(ctx context.Context, args []string, stdout, stderr io.Writer) int
+	// MotionRenderer injeta o renderizador de vídeo do motion-style (nil = Remotion real; usado em testes).
+	MotionRenderer motion.VideoRenderer
+	// VideoFeatureRunner injeta o executor de mídia do video-feature (nil = sistema real; usado em testes).
+	VideoFeatureRunner videofeature.MediaRunner
 }
 
 func (d Deps) discover(ctx context.Context) provider.Inventory {
@@ -116,6 +122,8 @@ Comandos:
   diorama-ativos  [opções]  alias depreciado de video-ativos (aviso em stderr)
   video-inventario <validar|verificar> --estilo ID [opções]                 validação humana de estilo e conferência por hash do inventário
   kraften-deploy --zip PACOTE.zip --app ID --subdominio SUB --alvo HOST [opções]  Processo determinístico de deploy (5 nós, zero LLM)
+  motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
+  video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
   version
 `
 
@@ -134,6 +142,8 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"diorama-roteiro": aliasDepreciado("diorama-roteiro", "video-roteiro", cmdDioramaRoteiro),
 		"diorama-ativos":  aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),
 		"kraften-deploy":  cmdKraftenDeploy,
+		"motion-style":    cmdMotionStyle,
+		"video-feature":   cmdVideoFeature,
 	}
 }
 

@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "description": "Catálogo global de peças de motion graphics do LegoLoop. Qualquer apresentação ou aplicação combina estas peças injetando seu próprio arquivo de brand JSON.",
+  "components": [
+    {
+      "id": "HudScanScene",
+      "file": "HudScanScene.tsx",
+      "use_when": "Abertura de impacto, proposta de valor central ou diagnóstico/visão de produto."
+    },
+    {
+      "id": "TimelineScene",
+      "file": "TimelineScene.tsx",
+      "use_when": "Sincronia temporal, velocidade, marcos cronológicos ou precisão de execução."
+    },
+    {
+      "id": "Cards3DScene",
+      "file": "Cards3DScene.tsx",
+      "use_when": "Showcase de interface, múltiplos recursos simultâneos ou módulos da aplicação."
+    },
+    {
+      "id": "TerminalKPIScene",
+      "file": "TerminalKPIScene.tsx",
+      "use_when": "Demonstração técnica/CLI acompanhada de 3 métricas ou provas numéricas."
+    },
+    {
+      "id": "DagFlowScene",
+      "file": "DagFlowScene.tsx",
+      "use_when": "Fluxo sequencial, arquitetura em 4 etapas ou pipeline passo a passo."
+    },
+    {
+      "id": "FlywheelScene",
+      "file": "FlywheelScene.tsx",
+      "use_when": "Ciclo virtuoso de crescimento, aprendizado contínuo ou efeito composto do produto."
+    },
+    {
+      "id": "AppScreenShowcase",
+      "file": "AppScreenShowcase.tsx",
+      "use_when": "Demonstrar a interface real da aplicação em moldura 3D com zoom cirúrgico, cursor, clique animado e callout sobre capturas reais."
+    },
+    {
+      "id": "OutroLogoScene",
+      "file": "OutroLogoScene.tsx",
+      "use_when": "Fechamento com logo, nome da aplicação, badge e chamada final no design system da app."
+    },
+    {
+      "id": "EditorialObjectReveal",
+      "file": "EditorialObjectReveal.tsx",
+      "use_when": "Abertura editorial em fundo claro com micro-grid, código de barras, objeto recortado e reveal tipográfico com blur."
+    },
+    {
+      "id": "HalftoneSilhouetteCallout",
+      "file": "HalftoneSilhouetteCallout.tsx",
+      "use_when": "Pergunta de impacto ou provocação sobre fundo escuro com silhueta halftone e balão circular de alto contraste."
+    },
+    {
+      "id": "KineticGlowTypo",
+      "file": "KineticGlowTypo.tsx",
+      "use_when": "Frase de alto impacto em fundo escuro com palavra-âncora em glow vibrante da marca."
+    },
+    {
+      "id": "RibbonTrackMotion",
+      "file": "RibbonTrackMotion.tsx",
+      "use_when": "Contraste visual claro com fita curva diagonal e emblemas deslizando ao longo do trilho."
+    },
+    {
+      "id": "PinnedChecklistCard",
+      "file": "PinnedChecklistCard.tsx",
+      "use_when": "Cartão fixado por alfinete 3D revelando três pontos ou dores em staccato sincronizado ao beat."
+    },
+    {
+      "id": "SocialProfileCard",
+      "file": "SocialProfileCard.tsx",
+      "use_when": "Prova social ou cartão de autoridade em modo escuro com selo pulsante de notificação e métricas."
+    },
+    {
+      "id": "TapedHardwareReveal",
+      "file": "TapedHardwareReveal.tsx",
+      "use_when": "Fechamento editorial claro com objeto físico colado por fita adesiva e chamada de ação destacada."
+    },
+    {
+      "id": "DepthChatBackdropScene",
+      "file": "DepthChatBackdropScene.tsx",
+      "use_when": "Abertura escura com grade tecnológica, balões de chat desfocados em profundidade e tipografia com glow."
+    },
+    {
+      "id": "CableDisconnectHudScene",
+      "file": "CableDisconnectHudScene.tsx",
+      "use_when": "Ruptura de paradigma em moldura viewfinder com cabos se desconectando e faísca central."
+    },
+    {
+      "id": "CursorSelectionGridScene",
+      "file": "CursorSelectionGridScene.tsx",
+      "use_when": "Destaque de problema ou padrão com reflexo anamórfico, cursores orbitando e caixa de seleção de editor."
+    },
+    {
+      "id": "PortalChatBubblesScene",
+      "file": "PortalChatBubblesScene.tsx",
+      "use_when": "Sequência de objeções ou mensagens saltando de um portal circular escuro sobre fundo editorial claro."
+    },
+    {
+      "id": "HalftoneStampImpactScene",
+      "file": "HalftoneStampImpactScene.tsx",
+      "use_when": "Impacto editorial claro com grandes formas halftone laterais, rotas vetoriais e carimbo tipográfico itálico."
+    },
+    {
+      "id": "ChromeKeywordCtaScene",
+      "file": "ChromeKeywordCtaScene.tsx",
+      "use_when": "Chamada final cinematográfica com palavra-chave gigante em acabamento metálico cromo da marca."
+    },
+    {
+      "id": "OrbitEngineHubScene",
+      "file": "OrbitEngineHubScene.tsx",
+      "use_when": "Apresentação de motor central sobre dot-matrix escuro com satélites orbitando na circunferência."
+    },
+    {
+      "id": "BrandKitNodeGraphScene",
+      "file": "BrandKitNodeGraphScene.tsx",
+      "use_when": "Grafo de nós em canvas infinito ligando Brand Kit (logo, fonte, paleta) às entregas geradas."
+    },
+    {
+      "id": "SplitCompareCardsScene",
+      "file": "SplitCompareCardsScene.tsx",
+      "use_when": "Comparação direta lado a lado entre fluxo com Brand Kit aprovado e improviso sem padrão."
+    },
+    {
+      "id": "BrandScoreCardScene",
+      "file": "BrandScoreCardScene.tsx",
+      "use_when": "Painel glassmorphism com anel circular 100% e critérios de identidade iluminando em sequência."
+    },
+    {
+      "id": "ComingUpChecklistScene",
+      "file": "ComingUpChecklistScene.tsx",
+      "use_when": "Cartão flutuante minimalista apresentando os próximos 3 tópicos do vídeo com check animado."
+    },
+    {
+      "id": "CanvasBoardGridScene",
+      "file": "CanvasBoardGridScene.tsx",
+      "use_when": "Visão geral de canvas infinito escuro exibindo 8 módulos ou estilos em grade modular."
+    },
+    {
+      "id": "AtelierTitleIntroScene",
+      "file": "AtelierTitleIntroScene.tsx",
+      "use_when": "Abertura autoral Swiss Kinetic Editorial sem brilho borrado, com grade arquitetural, masked reveal tipográfico e cartão de arquitetura do produto."
+    },
+    {
+      "id": "AtelierSignatureOutroScene",
+      "file": "AtelierSignatureOutroScene.tsx",
+      "use_when": "Fechamento autoral pareado à introdução Atelier, com logo oficial em squircle, anel geométrico fino 1px, masked reveal e pílula de domínio."
+    }
+  ]
+}

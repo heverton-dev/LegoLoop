@@ -1,0 +1,212 @@
+{
+  "date": "2026-11-29",
+  "alvo": "studio-orca",
+  "targetUrl": "https://orca.vpsconexao.org",
+  "routes": [
+    "/",
+    "/manifest.webmanifest",
+    "/$%7BwaIssuer%7D",
+    "/api/backup/export"
+  ],
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "storageState": null,
+  "status": "FAILED",
+  "failures": [
+    "lychee: 2 link(s) quebrado(s)",
+    "playwright: console=4, rotas=4",
+    "axe-core: critical=0, serious=12",
+    "renderlint: 3 violação(ões) de layout/botão"
+  ],
+  "metrics": {
+    "lychee": {
+      "brokenLinks": 2
+    },
+    "playwright": {
+      "consoleErrors": 4,
+      "routeErrors": 4
+    },
+    "axe": {
+      "critical": 0,
+      "serious": 12
+    },
+    "renderlint": {
+      "violations": 3
+    },
+    "designLinter": {
+      "violations": 0
+    },
+    "obscura": {
+      "errors": 0
+    },
+    "unlighthouse": {
+      "minScore": 100
+    },
+    "lostPixel": {
+      "hasBaseline": false,
+      "diffCount": 0
+    }
+  },
+  "findings": [
+    {
+      "tool": "lychee",
+      "severity": "critical",
+      "route": "https://orca.vpsconexao.org/$%7BwaIssuer%7D",
+      "message": "Error: Cannot read input content from URL: status code 404 Not Found. To check links in error pages, download and check locally instead."
+    },
+    {
+      "tool": "lychee",
+      "severity": "critical",
+      "route": "https://orca.vpsconexao.org/api/backup/export",
+      "message": "Error: Cannot read input content from URL: status code 401 Unauthorized. To check links in error pages, download and check locally instead."
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/manifest.webmanifest (desktop)",
+      "message": "document-title: Documents must have <title> element to aid in navigation (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/manifest.webmanifest (desktop)",
+      "message": "html-has-lang: <html> element must have a lang attribute (1 elemento(s))"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/$%7BwaIssuer%7D (desktop)",
+      "message": "HTTP 404"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/$%7BwaIssuer%7D (desktop)",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/$%7BwaIssuer%7D (desktop)",
+      "message": "document-title: Documents must have <title> element to aid in navigation (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/$%7BwaIssuer%7D (desktop)",
+      "message": "html-has-lang: <html> element must have a lang attribute (1 elemento(s))"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/api/backup/export (desktop)",
+      "message": "HTTP 401"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/api/backup/export (desktop)",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/api/backup/export (desktop)",
+      "message": "document-title: Documents must have <title> element to aid in navigation (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/api/backup/export (desktop)",
+      "message": "html-has-lang: <html> element must have a lang attribute (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/manifest.webmanifest (mobile)",
+      "message": "document-title: Documents must have <title> element to aid in navigation (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/manifest.webmanifest (mobile)",
+      "message": "html-has-lang: <html> element must have a lang attribute (1 elemento(s))"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/$%7BwaIssuer%7D (mobile)",
+      "message": "HTTP 404"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/$%7BwaIssuer%7D (mobile)",
+      "message": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/$%7BwaIssuer%7D (mobile)",
+      "message": "document-title: Documents must have <title> element to aid in navigation (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/$%7BwaIssuer%7D (mobile)",
+      "message": "html-has-lang: <html> element must have a lang attribute (1 elemento(s))"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/api/backup/export (mobile)",
+      "message": "HTTP 401"
+    },
+    {
+      "tool": "playwright",
+      "severity": "critical",
+      "route": "/api/backup/export (mobile)",
+      "message": "Failed to load resource: the server responded with a status of 401 ()"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/api/backup/export (mobile)",
+      "message": "document-title: Documents must have <title> element to aid in navigation (1 elemento(s))"
+    },
+    {
+      "tool": "axe-core",
+      "severity": "serious",
+      "route": "/api/backup/export (mobile)",
+      "message": "html-has-lang: <html> element must have a lang attribute (1 elemento(s))"
+    },
+    {
+      "tool": "renderlint",
+      "severity": "critical",
+      "route": "https://orca.vpsconexao.org/manifest.webmanifest",
+      "message": "Checking 1 page(s) at 375/768/1280px…\n  /manifest.webmanifest @768px light: 1 finding(s) in 14984ms\n  /manifest.webmanifest @375px light: 1 finding(s) in 15020ms\n  /manifest.webmanifest @1280px light: 1 finding(s) in 15033ms\n  /manifest.webmanifest @375px dark: 1 finding(s) in 1504ms (+ stress findings of light: same layout)\n  /manifest.webmanifest @1280px dark: 1 finding(s) in 1300ms (+ stress findings of light: same layout)\n  /manifest.webmanifest @768px dark: 1 finding(s) in 1377ms (+ stress findings of light: same layout)"
+    },
+    {
+      "tool": "renderlint",
+      "severity": "critical",
+      "route": "https://orca.vpsconexao.org/$%7BwaIssuer%7D",
+      "message": "Checking 1 page(s) at 375/768/1280px…\n  /$%7BwaIssuer%7D @768px light: 2 finding(s) in 2204ms\n  /$%7BwaIssuer%7D @375px light: 2 finding(s) in 2206ms\n  /$%7BwaIssuer%7D @1280px light: 2 finding(s) in 2257ms\n  /$%7BwaIssuer%7D @375px dark: 2 finding(s) in 2044ms (+ stress findings of light: same layout)\n  /$%7BwaIssuer%7D @768px dark: 2 finding(s) in 1784ms (+ stress findings of light: same layout)\n  /$%7BwaIssuer%7D @1280px dark: 2 finding(s) in 1818ms (+ stress findings of light: same layout)"
+    },
+    {
+      "tool": "renderlint",
+      "severity": "critical",
+      "route": "https://orca.vpsconexao.org/api/backup/export",
+      "message": "Checking 1 page(s) at 375/768/1280px…\n  /api/backup/export @375px light: 2 finding(s) in 2086ms\n  /api/backup/export @768px light: 2 finding(s) in 2086ms\n  /api/backup/export @1280px light: 2 finding(s) in 2137ms\n  /api/backup/export @375px dark: 2 finding(s) in 1786ms (+ stress findings of light: same layout)\n  /api/backup/export @768px dark: 2 finding(s) in 1742ms (+ stress findings of light: same layout)\n  /api/backup/export @1280px dark: 2 finding(s) in 1773ms (+ stress findings of light: same layout)"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "brandName": "Studio Racha",
+  "handle": "studio-racha.hevertonperes.org",
+  "tagline": "Suíte Studio Apps · Kraften V5 · Licença MIT",
+  "badge": "STUDIO APPS · FINANÇAS · v5.0.0",
+  "bg": "#09090B",
+  "panel": "rgba(24, 24, 27, 0.86)",
+  "text": "#FAFAFA",
+  "muted": "#A1A1AA",
+  "accent": "#FDBA74",
+  "accent2": "#F97316",
+  "statusOk": "#10B981",
+  "font": "Inter, Montserrat, Segoe UI, sans-serif",
+  "logoPath": "logos/studio-racha.png"
+}

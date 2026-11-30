@@ -1,0 +1,80 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-motion-style",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-motion-style",
+      "comandos_cli": [
+        "legoloop motion-style",
+        "/legoloop-motion-style"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-motion-style",
+    "etapas": [
+      "n01_decodificar_estilo",
+      "n02_planejar_marca_brand",
+      "n03_construir_remotion_audio",
+      "n04_auditar_corrigir_visual"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_decodificar_estilo",
+      "palavras_chave": [
+        "decodificar",
+        "estilo",
+        "referencia",
+        "motion",
+        "style"
+      ],
+      "slash_command": "/legoloop-motion-style-decodificar",
+      "flag_cli": "--etapa n01_decodificar_estilo"
+    },
+    {
+      "id": "n02_planejar_marca_brand",
+      "palavras_chave": [
+        "brand",
+        "marca",
+        "tipografia",
+        "paleta",
+        "cenas"
+      ],
+      "slash_command": "/legoloop-motion-style-brand",
+      "flag_cli": "--etapa n02_planejar_marca_brand"
+    },
+    {
+      "id": "n03_construir_remotion_audio",
+      "palavras_chave": [
+        "remotion",
+        "audio",
+        "wav",
+        "48khz",
+        "stems",
+        "sfx"
+      ],
+      "slash_command": "/legoloop-motion-style-construir",
+      "flag_cli": "--etapa n03_construir_remotion_audio"
+    },
+    {
+      "id": "n04_auditar_corrigir_visual",
+      "palavras_chave": [
+        "auditar",
+        "auditoria",
+        "visual",
+        "nota",
+        "rodadas"
+      ],
+      "slash_command": "/legoloop-motion-style-auditar",
+      "flag_cli": "--etapa n04_auditar_corrigir_visual"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

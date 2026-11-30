@@ -25,6 +25,24 @@ tmp/
 .cache/
 *.log
 docs/videorea/**/scratch/
+docs/motion-style/**/scratch/
+docs/video-explicativo/**/scratch/
+docs/motion-style/**/*.mp4
+docs/motion-style/**/*.mov
+docs/motion-style/**/*.mkv
+docs/motion-style/**/*.wav
+docs/motion-style/**/*.mp3
+docs/video-explicativo/**/*.mp4
+docs/video-explicativo/**/*.mov
+docs/video-explicativo/**/*.mkv
+docs/video-explicativo/**/*.wav
+docs/video-explicativo/**/*.mp3
+docs/video-feature/**/scratch/
+docs/video-feature/**/*.mp4
+docs/video-feature/**/*.mov
+docs/video-feature/**/*.mkv
+docs/video-feature/**/*.wav
+docs/video-feature/**/*.mp3
 
 # IDEs e editores
 .vscode/

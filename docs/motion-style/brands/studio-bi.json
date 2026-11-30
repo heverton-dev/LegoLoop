@@ -1,0 +1,15 @@
+{
+  "brandName": "Studio BI",
+  "handle": "studio-bi.hevertonperes.org",
+  "tagline": "Suíte Studio Apps · v1.1.0 · Licença MIT",
+  "badge": "STUDIO APPS · DADOS · v1.1.0",
+  "bg": "#0B1215",
+  "panel": "rgba(17, 24, 39, 0.84)",
+  "text": "#F8FAFC",
+  "muted": "#94A3B8",
+  "accent": "#6EE7B7",
+  "accent2": "#10B981",
+  "statusOk": "#6EE7B7",
+  "font": "Inter, Montserrat, Segoe UI, sans-serif",
+  "logoPath": "logos/studio-bi.png"
+}

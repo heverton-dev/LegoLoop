@@ -1,0 +1,34 @@
+{
+  "capitulos": [
+    {
+      "id": "n01",
+      "peca": "legoloop-video-feature",
+      "titulo": "Captura mobile nativa 390x844 @2x sem barras laterais"
+    },
+    {
+      "id": "n02",
+      "peca": "legoloop-video-feature",
+      "titulo": "Narrativa em 3 atos, fonetica PT-BR e timeline de 15 a 30 segundos"
+    },
+    {
+      "id": "n03",
+      "peca": "legoloop-video-feature",
+      "titulo": "Renderizacao 1080x1920 com Safe Zones Reels, mux ducking e recibo"
+    }
+  ],
+  "descricao": "Livro didatico do Processo legoloop-video-feature: producao deterministica audio-first de videos verticais nativos 9:16 (15 a 30s) focados em funcionalidades individuais.",
+  "slug": "legoloop-video-feature",
+  "titulo": "Manual Didatico: legoloop-video-feature",
+  "versao_manifesto": "1.0",
+  "nome_base": "2026-11-30_PROCESSO_LEGOLOOP_VIDEO_FEATURE",
+  "pasta_partes": "partes",
+  "template": "ativos/livro.typst",
+  "partes": [
+    "00-frontmatter.md",
+    "01-macro-fundacao.md",
+    "02-meso-arquitetura.md",
+    "03-micro-passo-a-passo.md"
+  ],
+  "hash_fonte": "legoloop-video-feature-v1",
+  "ultima_compilacao": "2026-11-30"
+}

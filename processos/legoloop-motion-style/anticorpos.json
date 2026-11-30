@@ -1,0 +1,52 @@
+{
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-motion-style",
+  "globais": [],
+  "dominio": [
+    {
+      "assinatura": "sha256:5fbae9a3c55060cbf4dc3ac15a869b0dd4363bf51e3f31202d8dbc68a44eb5d4",
+      "erro": "auditoria visual sem limite de rodadas entra em ciclo infinito",
+      "antidoto": "teto rígido de 2 rodadas de correção cirúrgica com retorno de ErrMaxRoundsExceeded quando VisualScore \u003c 8.0",
+      "recorrencias": 1,
+      "pacote": "internal/motion",
+      "causa_raiz": "correções sucessivas sem contador determinístico desperdiçavam recursos e degradavam o layout",
+      "timestamp": "2026-11-30T12:26:00Z"
+    },
+    {
+      "assinatura": "sha256:58eed2ad50a29ab50e698348898bd1b7904dd98edd33cc7f94559b317e813b9a",
+      "erro": "stems de áudio fora do padrão WAV PCM 16-bit 48000Hz",
+      "antidoto": "validar cabeçalho RIFF/WAVE em ValidateAudioSpec exigindo taxa de amostragem exatamente 48000Hz para música e SFX separados",
+      "recorrencias": 1,
+      "pacote": "internal/motion",
+      "causa_raiz": "taxa de amostragem divergente causava dessincronização no Remotion e no ffmpeg",
+      "timestamp": "2026-11-30T12:26:00Z"
+    },
+    {
+      "assinatura": "sha256:be586938bdd1f06a72882b69c57d5b42029d0f25e9f50352687cb55600f1c37b",
+      "erro": "output.mp4 gravava placeholder de 23 bytes e Root.tsx gerado nao chamava registerRoot",
+      "antidoto": "VideoRenderer injetavel com remotionRenderer real (npm install, npx remotion render, mux AAC) e registerRoot no Root.tsx com dependencias declaradas; testes Red TestEngineNaoGravaMP4Placeholder e TestRenderRootTSXRegistraRoot",
+      "recorrencias": 1,
+      "pacote": "internal/motion",
+      "causa_raiz": "writeRenderManifestArtifact fabricava bytes de video e renderRootTSX/renderRemotionPackageJSON emitiam bundle nao renderizavel, sem dependencias declaradas",
+      "timestamp": "2026-11-30T21:58:07Z"
+    },
+    {
+      "assinatura": "sha256:d404d31215c33680ce93fe4b4bc95d62a6389d117de8b363e1a9a8145518ffc9",
+      "erro": "fonte da marca nao carregava, faixa de cards vazia e palavra-chave virava artigo",
+      "antidoto": "FONT_FAMILY limpo dedicado, modulos gerados a partir de todos os textos do bloco e palavra-chave pela palavra mais longa; teste Red TestCompositionImportaFonteComNomeLimpo",
+      "recorrencias": 1,
+      "pacote": "internal/motion",
+      "causa_raiz": "URL do @import recebia o nome da familia entre aspas, modulos descartavam a primeira cena e a palavra-chave usava a primeira palavra da frase",
+      "timestamp": "2026-11-30T23:35:18Z"
+    },
+    {
+      "assinatura": "sha256:d4baa839e0e30e689081a62106ac6592f6d8b94c500acb1661bb3aea66c32007",
+      "erro": "manifestos 5 por 5 em schema legado nao validam contra anticorpos.v1 e memoria_execucao.v1",
+      "antidoto": "migrar os manifestos para o schema vigente preservando o conteudo e derivando assinatura sha256 do erro; teste TestProcessosCincoPorCinco passa",
+      "recorrencias": 1,
+      "pacote": "processos",
+      "causa_raiz": "processos gravados antes da virada de schema ainda usavam versao mais anticorpos e execucoes em vez de schema_version, globais, dominio e sessoes",
+      "timestamp": "2026-11-30T23:43:56Z"
+    }
+  ]
+}

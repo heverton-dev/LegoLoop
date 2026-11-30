@@ -1,0 +1,61 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-feature",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-feature",
+      "comandos_cli": [
+        "/legoloop-video-feature",
+        "legoloop video-feature"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para geracao de videos verticais curtos 9:16 (15 a 30s) focados em funcionalidades individuais",
+    "etapas": [
+      "n01_captura_mobile",
+      "n02_voz_e_timeline_3atos",
+      "n03_render_mux_probe_9x16"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_captura_mobile",
+      "palavras_chave": [
+        "mobile",
+        "390x844",
+        "captura",
+        "viewport",
+        "smartphone"
+      ]
+    },
+    {
+      "id": "n02_voz_e_timeline_3atos",
+      "palavras_chave": [
+        "hook",
+        "demo",
+        "cta",
+        "timeline",
+        "narracao",
+        "fonetica"
+      ]
+    },
+    {
+      "id": "n03_render_mux_probe_9x16",
+      "palavras_chave": [
+        "9x16",
+        "reels",
+        "tiktok",
+        "shorts",
+        "remotion",
+        "ducking",
+        "ffprobe"
+      ]
+    }
+  ],
+  "pontos_entrada": [
+    "n01_captura_mobile"
+  ]
+}

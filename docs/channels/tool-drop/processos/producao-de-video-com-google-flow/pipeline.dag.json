@@ -1,0 +1,25 @@
+{
+  "name": "processo-producao-de-video-com-google-flow",
+  "nodes": [
+    {
+      "id": "N01_ENTRADA",
+      "inputs": [
+        "contexto"
+      ],
+      "label": "Ingestão de Parâmetros para Producao de Video com Google Flow",
+      "type": "unit_no"
+    },
+    {
+      "depends_on": [
+        "N01_ENTRADA"
+      ],
+      "id": "N02_EXECUCAO",
+      "label": "Execução da Metodologia Producao de Video com Google Flow",
+      "outputs": [
+        "resultado.md"
+      ],
+      "type": "unit_no"
+    }
+  ],
+  "version": "1.0.0"
+}

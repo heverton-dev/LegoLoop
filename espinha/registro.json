@@ -567,6 +567,18 @@
     },
     {
       "slug": "legoloop-video-distribuicao-aprendizado"
+    },
+    {
+      "slug": "legoloop-motion-style"
+    },
+    {
+      "slug": "legoloop-video-explicativo"
+    },
+    {
+      "slug": "legoloop-motion-audit"
+    },
+    {
+      "slug": "legoloop-video-feature"
     }
   ],
   "requisitos": [
@@ -987,6 +999,18 @@
       "contrato": "Avaliacao, graduacao, reversao e consulta de Stop-Gates de um Processo",
       "motor": "internal/graduacao",
       "nome": "graduacao"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Recriacao deterministica de estilo motion graphic em Remotion com BRAND.md, audio WAV 48kHz e auditoria visual limitada a 2 rodadas",
+      "motor": "internal/motion",
+      "nome": "motion-style"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Geracao deterministica audio-first de videos verticais 9:16 (1080x1920, 15 a 30s) em 3 atos com captura mobile 390x844 e ffprobe gate",
+      "motor": "internal/videofeature",
+      "nome": "video-feature"
     }
   ]
 }

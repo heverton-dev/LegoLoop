@@ -1,0 +1,43 @@
+{
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-video-explicativo",
+  "globais": [],
+  "dominio": [
+    {
+      "slug": "sfx-dessincronizado-por-timeline-estatica",
+      "assinatura": "sha256:6b51292b4f5accbd2a579877fab8fd44715334dd997afc6d1af015bd4bdc4791",
+      "erro": "Efeitos sonoros e transicoes fora do tempo das cenas",
+      "antidoto": "Executar sempre em ordem audio-first: voz neural -> cortes/timeline -> motion + SFX lendo o mesmo timeline_sincronizada.json",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-video-explicativo",
+      "causa_raiz": "Sintetizar audio antes de medir os timestamps reais da narracao"
+    },
+    {
+      "slug": "banding-em-fundo-escuro-remotion",
+      "assinatura": "sha256:c6336da3b5a23091ec5ea76b2cce4f61a1cde05abf00fc930cc4455d7c0a6262",
+      "erro": "Queda de nitidez ou banding em fundos escuros com gradiente",
+      "antidoto": "Renderizar video base com --crf=14 e preservar o stream de video (-c:v copy) no mux final FFmpeg",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-video-explicativo",
+      "causa_raiz": "Renderizar Remotion com CRF padrao alto"
+    },
+    {
+      "slug": "pronuncia-incorreta-siglas-ingles-tts",
+      "assinatura": "sha256:d845a2865225cd6c4b74af9730f4e938532ccac06f3a9d02e5203f4c5516fac8",
+      "erro": "Voz neural PT-BR pronuncia siglas e termos em ingles de forma literal (ex.: Studio BI como Bi, Remotion como Remochao)",
+      "antidoto": "Separar texto_tela de texto_voz e aplicar docs/motion-style/pronuncia_ptbr.json antes de invocar edge-tts",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-video-explicativo",
+      "causa_raiz": "Enviar texto cru para edge-tts sem transliteracao fonetica previa"
+    },
+    {
+      "slug": "thalita-multilingual-troca-idioma-em-dominios",
+      "assinatura": "sha256:a9f0292c2decf1913d246e55c123cccaeeb9e1ac5e16eb8c1e36c8065c6e3d94",
+      "erro": "Voz pt-BR-ThalitaMultilingualNeural alterna idioma no meio da frase ao encontrar dominios ou nomes compostos em ingles",
+      "antidoto": "Manter URLs e nomes em ingles apenas na tela (texto_tela) e escrever texto_voz em portugues limpo (ou usar pt-BR-FranciscaNeural)",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-video-explicativo",
+      "causa_raiz": "Colocar URLs soletradas ou frases mistas na mesma sentenca da voz Multilingual"
+    }
+  ]
+}
