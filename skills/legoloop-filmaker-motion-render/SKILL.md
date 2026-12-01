@@ -21,6 +21,7 @@ Se `motion_mapa` não estiver `concluido`, pare e sugira concluí-la.
 - **Preview gratuito antes do render pesado:** abrir `npx remotion studio` para o usuário assistir à timeline no navegador (quadro a quadro, grátis para uso individual/até 3 pessoas) e aprovar o visual antes de renderizar todos os arquivos pesados.
 - **Transparência real em sobreposições:** renderizar sobreposições com canal alfa (`--image-format=png --codec=prores --prores-profile=4444` ou WebM VP9 com alfa) e testar um clipe curto no primeiro vídeo para confirmar composição limpa no FFmpeg.
 - **Alternativa secundária:** `hyperframes` (`C:\Users\trcnologia\.bun\bin\hyperframes.exe`) fica disponível apenas se o usuário pedir explicitamente uma cena HTML/GSAP avulsa.
+- **Guardar na biblioteca ao fechar a etapa:** toda cena de motion criada para o vídeo vai para `docs/motion-style/library/` (arquivo `.tsx`, export em `index.ts` e entrada em `catalog.json` com `use_when`) antes de marcar `motion_render=concluido`. Cena que só reutiliza peça existente não precisa. Modelo: `StudioPontoScenes.tsx` (`configureSceneKit` para ativos, domínio e câmeras).
 
 ## Perfil
 Leia `identidade.md` e `estilo-motion.md` em `docs/edicoes-video/_ferramentas/perfis/<perfil>/`.
