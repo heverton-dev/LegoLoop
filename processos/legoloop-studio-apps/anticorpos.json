@@ -1,0 +1,24 @@
+{
+  "dominio": [
+    {
+      "antidoto": "sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome",
+      "assinatura": "sha256:4e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f01",
+      "causa_raiz": "execucao web iniciada sem conta selecionada ou com sessao expirada na porta 9222",
+      "erro": "sessao do navegador nao verificada antes do disparo da onda",
+      "pacote": "processos/legoloop-studio-apps",
+      "recorrencias": 1,
+      "timestamp": "2026-12-01T20:20:00Z"
+    },
+    {
+      "antidoto": "exigir DISCOVERY_RECEIPT.json aprovado (exit_code == 0) como pre-condicao antes de iniciar studio-creator",
+      "assinatura": "sha256:5f2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f02",
+      "causa_raiz": "passagem de especificacoes sem auditoria de paleta, taxonomia ou contagem N+1 para a etapa de criacao",
+      "erro": "especificacoes nao auditadas enviadas ao legoloop-studio-creator",
+      "pacote": "processos/legoloop-studio-apps",
+      "recorrencias": 1,
+      "timestamp": "2026-12-01T20:20:00Z"
+    }
+  ],
+  "globais": [],
+  "schema_version": "anticorpos.v1"
+}

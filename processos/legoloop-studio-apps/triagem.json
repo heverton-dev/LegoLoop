@@ -1,0 +1,76 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-studio-apps",
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Macroprocesso composto legoloop-studio-apps",
+    "etapas": [
+      "n01_browser_automation",
+      "n02_studio_discovery",
+      "n03_studio_creator",
+      "n04_studio_deploy"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_browser_automation",
+      "flag_cli": "browser-automation verificar",
+      "palavras_chave": [
+        "conta google",
+        "chrome 9222",
+        "sessao navegador"
+      ],
+      "slash_command": "/legoloop-browser-automation"
+    },
+    {
+      "id": "n02_studio_discovery",
+      "flag_cli": "studio-discovery",
+      "palavras_chave": [
+        "nova onda studio",
+        "descoberta top 10",
+        "wave_manifest"
+      ],
+      "slash_command": "/legoloop-studio-discovery"
+    },
+    {
+      "id": "n03_studio_creator",
+      "flag_cli": "studio-creator",
+      "palavras_chave": [
+        "criar apps studio",
+        "fabricar onda",
+        "para-deploy"
+      ],
+      "slash_command": "/legoloop-studio-creator"
+    },
+    {
+      "id": "n04_studio_deploy",
+      "flag_cli": "studio-deploy",
+      "palavras_chave": [
+        "deploy studio",
+        "publicar producao",
+        "em-producao"
+      ],
+      "slash_command": "/legoloop-studio-deploy"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop run processos/legoloop-studio-apps/dag.json",
+    "chat:/legoloop-studio-apps",
+    "studio:Studio Apps"
+  ],
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [
+        "BROWSER_SESSION.json",
+        "wave_manifest.json",
+        "DISCOVERY_RECEIPT.json",
+        "CREATOR_RECEIPT.json",
+        "DEPLOY_RECEIPT.json"
+      ],
+      "comandos_cli": [
+        "/legoloop-studio-apps"
+      ],
+      "padrao_slug": "legoloop-studio-apps",
+      "prioridade": 100
+    }
+  ]
+}
