@@ -1,0 +1,109 @@
+{
+  "projeto": "2026-11-30_Studio_Terminal",
+  "perfil": "legoloop-light",
+  "marca": "studio-terminal-light",
+  "tipo": "video_explicativo_app",
+  "formato": "16:9 (1920x1080) + corte 9:16",
+  "fps": 30,
+  "app_origem": "C:\\Users\\trcnologia\\Desktop\\APPS\\Apps Analistas\\studio-terminal.zip",
+  "etapas": {
+    "iniciar": "concluido",
+    "roteiro": "concluido",
+    "preparar": "concluido",
+    "cortes": "concluido",
+    "motion_mapa": "concluido",
+    "assets": "concluido",
+    "motion_render": "concluido",
+    "camera": "concluido",
+    "sfx": "concluido",
+    "render": "concluido"
+  },
+  "roteiro": {
+    "arquivo": "Docs/roteiro_v02.md",
+    "versao_audio": 2,
+    "voz": "pt-BR-ThalitaMultilingualNeural",
+    "audio_wav": "_AGENTS/narracao/voz_v02.wav",
+    "duracao_s": 83.62,
+    "total_cenas": 5
+  },
+  "midia": {
+    "audio_principal": "_AGENTS/narracao/voz_v02.wav",
+    "duracao_s": 83.624,
+    "info": {
+      "arquivo": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\edicoes-video\\2026-11-30_Studio_Terminal\\_AGENTS\\narracao\\voz_v02.wav",
+      "duracao_s": 83.624,
+      "streams": [
+        {
+          "tipo": "audio",
+          "codec": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 1,
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    }
+  },
+  "transcricao": {
+    "device": "cuda",
+    "modelo": "medium",
+    "palavras_json": "_AGENTS/transcricao/palavras.json",
+    "frases_txt": "_AGENTS/transcricao/frases.txt",
+    "silencios_json": "_AGENTS/transcricao/silencios.json",
+    "total_segmentos": 12,
+    "total_palavras": 197,
+    "total_silencios": 13
+  },
+  "notas_edicao": [
+    {
+      "id": "n01",
+      "cena": "Cena 1 — Gancho (00:00–00:14)",
+      "texto": "Vinheta modular Studio Apps 1,8s + abertura cinética caos de abas -> logo Studio Terminal com borda fina.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n02",
+      "cena": "Cena 2 — Dados Macro Oficiais do Banco Central (00:14–00:34)",
+      "texto": "Vídeo real operando o painel macroeconômico com pílulas sincronizadas Selic, CDI, IPCA, IGP-M, PTAX e Euro.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n03",
+      "cena": "Cena 3 — Watchlists, Múltiplos e Multiplataforma (00:34–00:54)",
+      "texto": "Trio de dispositivos (Computador, Tablet e Celular) com telas reais + selos Windows, macOS, Linux, iOS e Android.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n04",
+      "cena": "Cena 4 — Arquitetura Soberana e MCP Nativo (00:54–01:12)",
+      "texto": "Diagrama SVG com cabos animados ligando Go Binary, API REST v1, MCP studioTerminal e Agentes IA + Studio Launcher.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n05",
+      "cena": "Cena 5 — Fechamento e CTA (01:12–01:24)",
+      "texto": "Fechamento Light com logo oficial Studio Terminal (borda fina) + Studio Apps e domínio studio-terminal.hevertonperes.org.",
+      "origem": "roteiro"
+    }
+  ],
+  "cortes": {
+    "versao": 0,
+    "segmentos": []
+  },
+  "marcadores": [],
+  "motions": {
+    "trechos": {},
+    "itens": []
+  },
+  "camera": {
+    "movimentos": []
+  },
+  "sfx": {
+    "itens": []
+  },
+  "pendencias": [],
+  "alertas": [],
+  "serie": "studio-terminal"
+}

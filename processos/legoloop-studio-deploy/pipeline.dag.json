@@ -1,0 +1,88 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-studio-deploy",
+  "name": "legoloop-studio-deploy",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-01",
+  "description": "Processo determinístico universal de deploy via Dockerfile e stack YAML: leitura segura do .env sem segredos no chat, guias passo a passo por provedor, publicação via Launcher (cookie) ou Swarm direto por SSH, provisionamento de Launcher ausente, sincronização do repositório satélite no GitHub, gates binários e movimentação de para-deploy para em-producao.",
+  "upstream_signatures": {
+    "intent": "docs/intents/2026-12-01_INTENT_STUDIO_DEPLOY.md",
+    "spec": "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md",
+    "plan": "docs/plans/2026-12-01_PLAN_STUDIO_DEPLOY.md",
+    "route": "docs/routes/2026-12-01_ROUTE_STUDIO_DEPLOY.json"
+  },
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 0,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "write_boundary": "strict"
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 300,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_conferir_env",
+      "name": "Conferência segura do .env sem expor segredos no chat",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-deploy", "--conferir", "--env", "$ENV_PATH", "--perfil", "$PERFIL", "--nicho", "$NICHO", "--json"],
+      "ref": "legoloop studio-deploy --conferir",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 30,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": [],
+      "context_out": ["env_resumo.json"],
+      "output": {"artifact": "env_resumo.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E01.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 30},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": []
+    },
+    {
+      "id": "n02_publicar_e_mover",
+      "name": "Deploy agnóstico (Launcher ou Swarm), GitHub satélite, gates e mudança para em-producao",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-deploy", "--env", "$ENV_PATH", "--perfil", "$PERFIL", "--nicho", "$NICHO", "--zip", "$ZIP", "--em-producao", "$EM_PRODUCAO", "--repo-satelite", "$REPO_SATELITE", "--saida", "$SAIDA", "--json"],
+      "ref": "legoloop studio-deploy",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 300,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["env_resumo.json"],
+      "context_out": ["DEPLOY_RECEIPT.json"],
+      "output": {"artifact": "DEPLOY_RECEIPT.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E04.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 300},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n01_conferir_env"]
+    }
+  ]
+}

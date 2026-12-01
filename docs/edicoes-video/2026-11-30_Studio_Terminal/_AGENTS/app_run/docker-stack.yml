@@ -1,0 +1,46 @@
+version: "3.8"
+
+services:
+  studio-terminal:
+    image: studio-terminal:latest
+    environment:
+      - PORT=8080
+      - DATA_DIR=/data
+      - TZ=America/Sao_Paulo
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASS=${ADMIN_PASS:-troque-no-env}
+      - KF_LAUNCHER_URL=${KF_LAUNCHER_URL:-}
+      - KF_SSO_SECRET=${KF_SSO_SECRET:-}
+      - STUDIO_VALUATION_INTERNAL_URL=${STUDIO_VALUATION_INTERNAL_URL:-}
+      - STUDIO_VALUATION_URL=${STUDIO_VALUATION_URL:-https://valuation.vpsconexao.org}
+      - STUDIO_RISK_INTERNAL_URL=${STUDIO_RISK_INTERNAL_URL:-}
+      - STUDIO_RISK_URL=${STUDIO_RISK_URL:-https://risk.vpsconexao.org}
+      - STUDIO_BI_INTERNAL_URL=${STUDIO_BI_INTERNAL_URL:-}
+      - STUDIO_BI_URL=${STUDIO_BI_URL:-https://bi.vpsconexao.org}
+    volumes:
+      - studio_terminal_data:/data
+    networks:
+      - network_conexao
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.studio-terminal.rule=Host(`terminal.vpsconexao.org`)"
+        - "traefik.http.routers.studio-terminal.entrypoints=websecure"
+        - "traefik.http.routers.studio-terminal.tls=true"
+        - "traefik.http.routers.studio-terminal.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.studio-terminal.loadbalancer.server.port=8080"
+        - "traefik.docker.network=network_conexao"
+
+volumes:
+  studio_terminal_data:
+
+networks:
+  network_conexao:
+    external: true

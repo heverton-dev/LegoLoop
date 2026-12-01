@@ -1,0 +1,56 @@
+[
+  {
+    "arquivo": "bloco_01.wav",
+    "categoria": "clique",
+    "duracao_s": 0.085,
+    "tempo_pico_s": 0.004
+  },
+  {
+    "arquivo": "bloco_02.wav",
+    "categoria": "clique",
+    "duracao_s": 0.085,
+    "tempo_pico_s": 0.005
+  },
+  {
+    "arquivo": "bloco_03.wav",
+    "categoria": "clique",
+    "duracao_s": 0.085,
+    "tempo_pico_s": 0.004
+  },
+  {
+    "arquivo": "trava_45.wav",
+    "categoria": "impacto",
+    "duracao_s": 0.22,
+    "tempo_pico_s": 0.012
+  },
+  {
+    "arquivo": "whoosh_editorial.wav",
+    "categoria": "whoosh",
+    "duracao_s": 0.4,
+    "tempo_pico_s": 0.262
+  },
+  {
+    "arquivo": "whoosh_rapido.wav",
+    "categoria": "whoosh",
+    "duracao_s": 0.28,
+    "tempo_pico_s": 0.174
+  },
+  {
+    "arquivo": "pop_card.wav",
+    "categoria": "pop",
+    "duracao_s": 0.095,
+    "tempo_pico_s": 0.004
+  },
+  {
+    "arquivo": "pop_tag.wav",
+    "categoria": "pop",
+    "duracao_s": 0.095,
+    "tempo_pico_s": 0.004
+  },
+  {
+    "arquivo": "confirm_suave.wav",
+    "categoria": "ding",
+    "duracao_s": 0.48,
+    "tempo_pico_s": 0.005
+  }
+]

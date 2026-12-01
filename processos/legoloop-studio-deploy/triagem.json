@@ -1,0 +1,50 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-studio-deploy",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-studio-deploy",
+      "comandos_cli": [
+        "legoloop studio-deploy",
+        "/legoloop-studio-deploy"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-studio-deploy",
+    "etapas": [
+      "n01_conferir_env",
+      "n02_publicar_e_mover"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_conferir_env",
+      "palavras_chave": [
+        "env",
+        "conferir",
+        "guia",
+        "cloudflare",
+        "github",
+        "vps"
+      ],
+      "slash_command": "/legoloop-studio-deploy-conferir",
+      "flag_cli": "--conferir"
+    },
+    {
+      "id": "n02_publicar_e_mover",
+      "palavras_chave": [
+        "deploy",
+        "launcher",
+        "swarm",
+        "para-deploy",
+        "em-producao",
+        "satelite"
+      ],
+      "slash_command": "/legoloop-studio-deploy",
+      "flag_cli": "--zip"
+    }
+  ]
+}

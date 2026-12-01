@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+  <style>
+    .t-heavy { font-family: 'Inter', 'DejaVu Sans', sans-serif; font-weight: 900; letter-spacing: -0.03em; }
+    .t-light { font-family: 'Inter', 'DejaVu Sans', sans-serif; font-weight: 300; letter-spacing: -0.02em; }
+    .t-bold  { font-family: 'Inter', 'DejaVu Sans', sans-serif; font-weight: 700; letter-spacing: -0.02em; }
+    .t-semi  { font-family: 'Inter', 'DejaVu Sans', sans-serif; font-weight: 600; letter-spacing: -0.01em; }
+    .t-reg   { font-family: 'Inter', 'DejaVu Sans', sans-serif; font-weight: 400; }
+    .t-mono  { font-family: 'Noto Sans Mono', 'DejaVu Sans Mono', monospace; font-weight: 600; letter-spacing: 0.04em; }
+  </style>
+  <rect width="1600" height="500" fill="#09090B"/>
+  
+    <rect x="158" y="108" width="284" height="284" rx="64" fill="none" stroke="#27272A" stroke-width="3"/>
+    <g transform="translate(160,110) scale(2.187500)">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#09090B"/>
+  <rect x="24" y="30" width="34" height="34" rx="2" fill="#96A0F8"/>
+  <rect x="24" y="69" width="34" height="34" rx="2" fill="#5EEAD4"/>
+  <rect x="63" y="69" width="34" height="34" rx="2" fill="#FCD34D"/>
+  <rect x="69" y="25" width="31" height="31" rx="2" fill="#FDA4AF" transform="rotate(45 84.5 40.5)"/>
+</g>
+    <text x="495" y="305" font-size="162" fill="#FFFFFF">
+      <tspan class="t-heavy">Studio</tspan><tspan class="t-light" dx="22">Apps</tspan>
+    </text>
+</svg>

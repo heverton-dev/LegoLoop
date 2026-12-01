@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#E2E8F0">
+  <title>Studio Terminal • Mercado e Macro BR</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/tokens/tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; height: 100dvh; min-height: 100dvh; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 13px; line-height: 1.4;
+      background: var(--kf-surface-canvas); color: var(--kf-text-primary);
+      display: flex; flex-direction: column;
+    }
+    * { scrollbar-width: thin; scrollbar-color: var(--kf-border-focus) transparent; }
+    *::-webkit-scrollbar { width: 3px; height: 3px; }
+    *::-webkit-scrollbar-thumb { background: var(--kf-border-focus); border-radius: 3px; }
+    *::-webkit-scrollbar-track { background: transparent; }
+
+    /* Header 56px */
+    .topbar {
+      position: sticky; top: 0; z-index: 30; height: 56px; flex-shrink: 0;
+      padding: 0 14px; background: var(--kf-surface-card);
+      border-bottom: 0.8px solid var(--kf-border-subtle);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-shrink: 0; }
+    .squircle {
+      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+      background: var(--kf-app-brand); color: #18181B;
+      display: flex; align-items: center; justify-content: center;
+      border: 0.8px solid var(--kf-border-subtle);
+    }
+    .brand-title { font-size: 15px; white-space: nowrap; letter-spacing: -0.01em; }
+    .brand-title strong { font-weight: 900; }
+    .brand-title span { font-weight: 300; }
+
+    .nav-tabs { display: flex; align-items: center; gap: 4px; height: 56px; }
+    .nav-tab {
+      height: 56px; padding: 0 12px; background: transparent; border: none;
+      border-bottom: 2px solid transparent; color: var(--kf-text-secondary);
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--kf-text-primary); }
+    .nav-tab.active { color: var(--kf-text-primary); font-weight: 600; border-bottom-color: var(--kf-app-brand); }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .cmd-input-wrap { position: relative; display: flex; align-items: center; }
+    .cmd-input {
+      width: 170px; height: 30px; padding: 0 8px 0 26px; font-size: 12px;
+      background: var(--kf-surface-subtle); color: var(--kf-text-primary);
+      border: 0.8px solid var(--kf-border-subtle); border-radius: 6px; outline: none;
+    }
+    .cmd-input:focus { border-color: var(--kf-app-brand); }
+    .cmd-icon { position: absolute; left: 8px; color: var(--kf-text-tertiary); pointer-events: none; }
+
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 6px;
+      background: var(--kf-surface-card); color: var(--kf-text-primary);
+      border: 0.8px solid var(--kf-border-subtle);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .icon-btn:hover { border-color: var(--kf-app-brand); background: var(--kf-surface-subtle); }
+
+    /* Buttons & Inputs */
+    .btn {
+      height: 30px; padding: 0 11px; border-radius: 6px; font-size: 12px; font-weight: 500;
+      background: var(--kf-surface-card); color: var(--kf-text-primary);
+      border: 0.8px solid var(--kf-border-subtle); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--kf-border-focus); background: var(--kf-surface-subtle); }
+    .btn-sm { height: 28px; padding: 0 9px; font-size: 12px; }
+    .btn-primary {
+      background: var(--kf-border-strong); color: var(--kf-surface-card);
+      border-color: var(--kf-border-strong);
+    }
+    .btn-primary:hover {
+      background: var(--kf-app-brand); border-color: var(--kf-app-brand);
+      color: var(--kf-brand-ink);
+    }
+    .btn-danger {
+      background: var(--kf-status-crit); color: #FFFFFF; border-color: var(--kf-status-crit);
+    }
+    .input, .select, .textarea {
+      width: 100%; height: 30px; padding: 0 9px; font-size: 12px;
+      background: var(--kf-surface-subtle); color: var(--kf-text-primary);
+      border: 0.8px solid var(--kf-border-subtle); border-radius: 6px; outline: none;
+    }
+    .select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+    .textarea { height: auto; min-height: 76px; padding: 8px 9px; resize: vertical; font-family: inherit; }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--kf-app-brand); }
+
+    /* Main workspace 100dvh */
+    .main-area {
+      flex: 1; min-height: 0; overflow: hidden; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .tab-panel { display: none; flex: 1; min-height: 0; flex-direction: column; gap: 10px; }
+    .tab-panel.active { display: flex; }
+
+    /* Cards & Grids */
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; flex-shrink: 0;
+    }
+    .kpi-card {
+      background: var(--kf-surface-card); border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px; padding: 8px 10px; height: 66px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .kpi-label { font-size: 11px; color: var(--kf-text-tertiary); display: flex; justify-content: space-between; }
+    .kpi-val { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--kf-text-secondary); }
+
+    .split-2 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; flex: 1; min-height: 0; }
+    .card {
+      background: var(--kf-surface-card); border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; min-height: 0;
+    }
+    .card-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 8px; flex-shrink: 0; flex-wrap: wrap;
+    }
+    .card-title { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .chart-box { position: relative; flex: 1; min-height: 150px; width: 100%; }
+    .chart-box canvas { width: 100%; height: 100%; display: block; }
+
+    .scroll-box { flex: 1; min-height: 0; overflow-y: auto; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+    th, td {
+      padding: 6px 8px; text-align: left; border-bottom: 0.8px solid var(--kf-border-subtle);
+      white-space: nowrap;
+    }
+    th {
+      position: sticky; top: 0; background: var(--kf-surface-subtle);
+      color: var(--kf-text-secondary); font-weight: 600; font-size: 11px; z-index: 1;
+    }
+    tr:hover td { background: var(--kf-surface-subtle); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+    }
+    .badge-ok { background: rgba(16,185,129,0.09); color: #059669; border: 0.8px solid rgba(16,185,129,0.22); }
+    .badge-warn { background: rgba(245,158,11,0.09); color: #d97706; border: 0.8px solid rgba(245,158,11,0.22); }
+    .badge-crit { background: rgba(239,68,68,0.09); color: #dc2626; border: 0.8px solid rgba(239,68,68,0.22); }
+    .badge-neutral { background: var(--kf-surface-subtle); color: var(--kf-text-secondary); border: 0.8px solid var(--kf-border-subtle); }
+
+    /* Watchlist fixed cards */
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+    .chip-group { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .chip {
+      height: 28px; padding: 0 10px; border-radius: 6px; font-size: 12px;
+      background: var(--kf-surface-card); color: var(--kf-text-secondary);
+      border: 0.8px solid var(--kf-border-subtle); cursor: pointer;
+    }
+    .chip.active {
+      background: var(--kf-app-brand); color: var(--kf-brand-ink);
+      border-color: var(--kf-app-brand); font-weight: 600;
+    }
+    .asset-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 8px; flex: 1; min-height: 0; align-content: start; overflow: hidden;
+    }
+    .asset-card {
+      height: 128px; background: var(--kf-surface-card); border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+      cursor: pointer; transition: border-color 0.18s ease;
+    }
+    .asset-card:hover { border-color: var(--kf-app-brand); }
+    .pager { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--kf-text-secondary); flex-shrink: 0; }
+
+    /* Footer */
+    .footer {
+      height: 32px; flex-shrink: 0; padding: 0 14px;
+      background: var(--kf-surface-card); border-top: 0.8px solid var(--kf-border-subtle);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; color: var(--kf-text-tertiary);
+    }
+
+    /* Drawer 440px */
+    .drawer-overlay {
+      position: fixed; inset: 0; z-index: 60; background: rgba(9,9,11,0.55);
+      display: none; justify-content: flex-end;
+    }
+    .drawer-overlay.open { display: flex; }
+    .drawer {
+      width: 440px; max-width: 100vw; height: 100%; padding: 18px; overflow-y: auto;
+      background: var(--kf-surface-card); border-left: 0.8px solid var(--kf-border-subtle);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 80; background: rgba(9,9,11,0.55);
+      backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-overlay.open { display: flex; }
+    .kf-modal {
+      width: 420px; max-width: 92vw; max-height: 88dvh;
+      background: var(--kf-surface-card); border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 10px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .kf-modal-head {
+      padding: 12px 14px; border-bottom: 0.8px solid var(--kf-border-subtle);
+      display: flex; align-items: center; justify-content: space-between; font-weight: 600;
+    }
+    .kf-modal-body { padding: 14px; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: 10px; }
+    .kf-modal-body::-webkit-scrollbar { display: none; }
+    .kf-modal-foot {
+      padding: 10px 14px; border-top: 0.8px solid var(--kf-border-subtle);
+      display: flex; justify-content: flex-end; gap: 8px;
+    }
+
+    /* Password eye */
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap .input { padding-right: 34px; }
+    .kfw-eye {
+      position: absolute; right: 6px; background: transparent; border: none;
+      color: var(--kf-text-tertiary); cursor: pointer; padding: 4px; display: inline-flex;
+    }
+
+    /* Toast */
+    .toast-box {
+      position: fixed; right: 14px; bottom: 44px; z-index: 95;
+      display: flex; flex-direction: column; gap: 6px; pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto; min-width: 240px; max-width: 360px; padding: 9px 12px;
+      background: var(--kf-surface-card); color: var(--kf-text-primary);
+      border: 0.8px solid var(--kf-border-subtle); border-radius: 8px;
+      display: flex; align-items: center; gap: 8px; font-size: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    /* Mobile bottom nav */
+    .mobile-nav {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--kf-surface-card); border-top: 0.8px solid var(--kf-border-subtle);
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom));
+      justify-content: space-around;
+    }
+    .mobile-nav button {
+      min-height: 40px; min-width: 64px; background: transparent; border: none;
+      color: var(--kf-text-secondary); font-size: 11px; display: flex;
+      flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+    }
+    .mobile-nav button.active { color: var(--kf-app-brand-text); font-weight: 700; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .split-2 { grid-template-columns: 1fr; overflow-y: auto; }
+    }
+    @media (max-width: 767px) {
+      .nav-tabs, .cmd-input-wrap,
+      .icon-btn { width: 40px; height: 40px; }
+      .input, .select, .textarea { font-size: 16px; min-height: 38px; }
+      .main-area { padding: 10px; padding-bottom: 58px; overflow-y: auto; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mobile-nav { display: flex; }
+      .footer { display: none; }
+      .toast-box { top: 64px; bottom: auto; right: 10px; left: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="squircle" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2"/>
+          <line x1="3" y1="8.5" x2="21" y2="8.5"/>
+          <line x1="8" y1="11.5" x2="8" y2="17.5"/>
+          <rect x="6.7" y="13" width="2.6" height="3" rx="0.5"/>
+          <line x1="12" y1="10.8" x2="12" y2="17"/>
+          <rect x="10.7" y="12" width="2.6" height="3.5" rx="0.5"/>
+          <line x1="16" y1="10.2" x2="16" y2="16.2"/>
+          <rect x="14.7" y="11.2" width="2.6" height="3" rx="0.5"/>
+        </svg>
+      </div>
+      <div class="brand-title"><strong>Studio</strong> <span>Terminal</span></div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Navegação principal">
+      <button class="nav-tab active" data-tab="macro">Macro</button>
+      <button class="nav-tab" data-tab="ativos">Ativos</button>
+      <button class="nav-tab" data-tab="comparador">Comparador</button>
+      <button class="nav-tab" data-tab="radar">Radar</button>
+      <button class="nav-tab" data-tab="relatorios">Relatórios</button>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="cmd-input-wrap">
+        <svg class="cmd-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+        <input id="quickCmd" class="cmd-input" type="text" placeholder="Comando: PETR4, SELIC" autocomplete="off">
+      </div>
+      <button id="themeBtn" class="icon-btn" title="Alternar tema" aria-label="Alternar tema">
+        <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+      </button>
+      <button id="suiteSwitcherBtn" data-kf-launcher class="icon-btn" title="Apps da Suíte Studio" aria-label="Apps da Suíte Studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <rect x="4" y="4" width="3.5" height="3.5" rx="0.8"/><rect x="10.25" y="4" width="3.5" height="3.5" rx="0.8"/><rect x="16.5" y="4" width="3.5" height="3.5" rx="0.8"/>
+          <rect x="4" y="10.25" width="3.5" height="3.5" rx="0.8"/><rect x="10.25" y="10.25" width="3.5" height="3.5" rx="0.8"/><rect x="16.5" y="10.25" width="3.5" height="3.5" rx="0.8"/>
+          <rect x="4" y="16.5" width="3.5" height="3.5" rx="0.8"/><rect x="10.25" y="16.5" width="3.5" height="3.5" rx="0.8"/><rect x="16.5" y="16.5" width="3.5" height="3.5" rx="0.8"/>
+        </svg>
+      </button>
+      <button id="menuBtn" class="icon-btn" title="Menu e Configurações" aria-label="Menu e Configurações">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-area">
+    <!-- TAB 1: MACRO -->
+    <section id="tab-macro" class="tab-panel active">
+      <div class="kpi-grid" id="macroKpis"></div>
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Séries Históricas BCB SGS <span id="macroCorrBadge" class="badge badge-neutral">Correlação: --</span></div>
+            <div class="chip-group">
+              <select id="macroSeriesA" class="select" style="width:128px">
+                <option value="selic">Selic Meta (432)</option>
+                <option value="cdi">CDI Anual (4389)</option>
+                <option value="ipca">IPCA 12m (13522)</option>
+                <option value="igpm">IGP-M 12m (189)</option>
+                <option value="ptax">PTAX USD (1)</option>
+                <option value="eur">EUR/BRL (21619)</option>
+              </select>
+              <select id="macroSeriesB" class="select" style="width:128px">
+                <option value="ipca">vs IPCA 12m</option>
+                <option value="selic">vs Selic Meta</option>
+                <option value="cdi">vs CDI Anual</option>
+                <option value="ptax">vs PTAX USD</option>
+                <option value="igpm">vs IGP-M 12m</option>
+              </select>
+              <button class="chip" data-win="6">6M</button>
+              <button class="chip" data-win="12">1A</button>
+              <button class="chip active" data-win="24">2A</button>
+              <button id="macroBase100Btn" class="chip">Base 100</button>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="macroCanvas"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Curva de Juros (ETTJ • DI Futuro)</div>
+            <span class="badge badge-ok">Spot vs Forward</span>
+          </div>
+          <div class="chart-box" style="min-height:140px; flex:0.95"><canvas id="diCanvas"></canvas></div>
+          <div class="scroll-box" style="flex:1; margin-top:6px">
+            <table>
+              <thead><tr><th>Vértice</th><th>Taxa %</th><th>Var (bps)</th><th>Forward Impl.</th></tr></thead>
+              <tbody id="diTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ATIVOS -->
+    <section id="tab-ativos" class="tab-panel">
+      <div class="toolbar">
+        <div class="chip-group" id="assetFilters">
+          <button class="chip active" data-class="Todos">Todos</button>
+          <button class="chip" data-class="Ação B3">Ação B3</button>
+          <button class="chip" data-class="FII">FII</button>
+          <button class="chip" data-class="Ação US">Ação US</button>
+          <button class="chip" data-class="Índice">Índice</button>
+        </div>
+        <div class="chip-group">
+          <input id="assetSearch" class="input" style="width:180px" placeholder="Filtrar ticker ou setor...">
+          <button id="addTickerBtn" class="btn btn-primary">+ Adicionar Ticker</button>
+        </div>
+      </div>
+      <div class="asset-grid" id="assetGrid"></div>
+      <div class="pager">
+        <span id="assetCountLabel">0 ativos</span>
+        <div class="chip-group">
+          <button id="prevAssetPage" class="btn btn-sm">Anterior</button>
+          <span id="assetPageInfo">1 / 1</span>
+          <button id="nextAssetPage" class="btn btn-sm">Próxima</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: COMPARADOR -->
+    <section id="tab-comparador" class="tab-panel">
+      <div class="toolbar">
+        <div class="chip-group">
+          <span style="font-weight:600">Ativos (Base 100):</span>
+          <select id="cmp1" class="select" style="width:110px"></select>
+          <select id="cmp2" class="select" style="width:110px"></select>
+          <select id="cmp3" class="select" style="width:110px"></select>
+          <select id="cmp4" class="select" style="width:110px"></select>
+        </div>
+        <div class="chip-group">
+          <button id="sendValuationBtn" class="btn btn-sm">Enviar para Valuation</button>
+          <button id="sendRiskBtn" class="btn btn-sm">Enviar para Risk</button>
+        </div>
+      </div>
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Desempenho Normalizado (Base 100 • 24M)</div>
+            <span class="badge badge-neutral">Retorno Relativo</span>
+          </div>
+          <div class="chart-box"><canvas id="cmpCanvas"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Tabela de Múltiplos & Risco</div>
+          </div>
+          <div class="scroll-box">
+            <table>
+              <thead>
+                <tr><th>Ticker</th><th>Preço</th><th>P/L</th><th>P/VP</th><th>EV/EBITDA</th><th>ROE</th><th>DY</th><th>Vol 12m</th><th>Sharpe</th></tr>
+              </thead>
+              <tbody id="cmpTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RADAR & STRESS -->
+    <section id="tab-radar" class="tab-panel">
+      <div class="split-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Matriz de Correlação Macro × Ativos (24M)</div>
+            <span class="badge badge-neutral">Pearson [-1, +1]</span>
+          </div>
+          <div class="chart-box"><canvas id="corrCanvas"></canvas></div>
+        </div>
+        <div class="card" style="gap:10px">
+          <div class="card-head" style="margin-bottom:0">
+            <div class="card-title">Simulador Renda Fixa &amp; Marcação a Mercado</div>
+            <span class="badge badge-ok">Edge Calc</span>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px">
+            <div>
+              <label style="font-size:11px; font-weight:600">LCI / LCA (% do CDI)</label>
+              <input id="rfLciPct" class="input" type="number" value="92" step="1">
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600">Prazo (dias corridos)</label>
+              <select id="rfDays" class="select">
+                <option value="180">Até 180 dias (IR 22,5%)</option>
+                <option value="360" selected>181 a 360 dias (IR 20%)</option>
+                <option value="720">361 a 720 dias (IR 17,5%)</option>
+                <option value="1080">Acima de 720 dias (IR 15%)</option>
+              </select>
+            </div>
+          </div>
+          <div id="rfEquivOut" class="kpi-card" style="height:56px; background:var(--kf-surface-subtle)"></div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:4px">
+            <div>
+              <label style="font-size:11px; font-weight:600">Título (R$)</label>
+              <input id="mtmFace" class="input" type="number" value="10000" step="500">
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600">Duration (anos)</label>
+              <input id="mtmDur" class="input" type="number" value="4.5" step="0.5">
+            </div>
+            <div>
+              <label style="font-size:11px; font-weight:600">Choque DI (bps)</label>
+              <input id="mtmShock" class="input" type="number" value="-100" step="25">
+            </div>
+          </div>
+          <div id="mtmOut" class="kpi-card" style="height:56px; background:var(--kf-surface-subtle)"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RELATÓRIOS -->
+    <section id="tab-relatorios" class="tab-panel">
+      <div class="split-2">
+        <div class="card" style="gap:10px">
+          <div class="card-head" style="margin-bottom:0">
+            <div class="card-title">Lâmina de Pesquisa (One-Pager) & Exportação</div>
+          </div>
+          <label style="font-size:12px; font-weight:600">Título do Relatório</label>
+          <input id="repTitle" class="input" value="Studio Terminal • Panorama Macro BR & Watchlist">
+          <label style="font-size:12px; font-weight:600">Tese de Investimento / Notas</label>
+          <textarea id="repThesis" class="textarea">Cenario base projeta fechamento gradual da curva DI curta com Selic terminal em 11,25% a.a. e IPCA ancorado em 3,90%. Alocacao prioriza geradores de caixa com DY acima de 7% e baixa alavancagem.</textarea>
+          <div class="chip-group">
+            <button id="renderPdfBtn" class="btn btn-primary">Gerar Lâmina PDF 1.4</button>
+            <button id="downloadPdfBtn" class="btn">Baixar PDF</button>
+            <button id="exportCsvBtn" class="btn">Exportar CSV (BCB)</button>
+            <button id="exportJsonBtn" class="btn">Exportar JSON</button>
+          </div>
+          <div class="card-head" style="margin:4px 0 0">
+            <div class="card-title">Integrações Suíte Studio</div>
+          </div>
+          <div class="chip-group">
+            <button class="btn btn-sm" data-suite-action="valuation">Studio Valuation</button>
+            <button class="btn btn-sm" data-suite-action="risk">Studio Risk</button>
+            <button class="btn btn-sm" data-suite-action="bi">Studio BI</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Pré-visualização PDF 1.4 Vetorial (Canvas)</div>
+            <span class="badge badge-ok">Página 1 de 1</span>
+          </div>
+          <div class="chart-box" style="display:flex; justify-content:center; align-items:center; background:var(--kf-surface-subtle); border-radius:6px; padding:8px">
+            <canvas id="pdfPreviewCanvas" style="max-width:100%; max-height:100%; aspect-ratio:595/842; background:#FFFFFF; border:0.8px solid var(--kf-border-subtle)"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Desenvolvido por Heverton Eduardo Peres • Licença MIT</span>
+    <span id="connStatus">Edge PWA • BCB SGS Cache</span>
+  </footer>
+
+  <nav class="mobile-nav" aria-label="Navegação mobile">
+    <button class="active" data-tab="macro">Macro</button>
+    <button data-tab="ativos">Ativos</button>
+    <button data-tab="comparador">Comparar</button>
+    <button data-tab="radar">Radar</button>
+    <button data-tab="relatorios">Relatórios</button>
+  </nav>
+
+  <!-- Gaveta Lateral 440px -->
+  <div id="drawerOverlay" class="drawer-overlay" role="dialog" aria-modal="true" aria-label="Gaveta do aplicativo">
+    <aside class="drawer">
+      <div style="display:flex; align-items:center; justify-content:space-between">
+        <strong>Configurações & Conta</strong>
+        <button id="closeDrawerBtn" class="icon-btn" aria-label="Fechar gaveta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-tabs">
+        <button class="btn btn-sm btn-primary" data-dtab="manual">Manual</button>
+        <button class="btn btn-sm" data-dtab="config">Configurações</button>
+        <button class="btn btn-sm" data-dtab="conta">Conta & Backup</button>
+        <button class="btn btn-sm" data-dtab="admin">Admin</button>
+      </div>
+      <div id="drawerBody" style="flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:10px"></div>
+    </aside>
+  </div>
+
+  <!-- Modal Próprio AC-MODAL-001 -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="kf-modal">
+      <div class="kf-modal-head">
+        <span id="modalTitle">Título</span>
+        <button id="modalCloseBtn" class="icon-btn" style="width:28px; height:28px" aria-label="Fechar modal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modalBody" class="kf-modal-body"></div>
+      <div id="modalFoot" class="kf-modal-foot"></div>
+    </div>
+  </div>
+
+  <div id="toastBox" class="toast-box" aria-live="polite"></div>
+
+  <script src="/vendor/terminal-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.TerminalEngine;
+      const state = {
+        theme: localStorage.getItem('st_theme') || 'light',
+        tab: 'macro',
+        macroWin: 24,
+        macroBase100: false,
+        macroA: 'selic',
+        macroB: 'ipca',
+        assetFilter: 'Todos',
+        assetQuery: '',
+        assetPage: 1,
+        assetCapacity: 8,
+        assets: E.ASSETS_CATALOG.slice(),
+        user: null,
+        ssoActive: false,
+        registerUrl: 'https://laucher.vpsconexao.org/?register=1',
+        drawerTab: 'manual',
+        lastPdfText: ''
+      };
+
+      function applyTheme(t) {
+        state.theme = t;
+        localStorage.setItem('st_theme', t);
+        if (t === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+        drawAllCharts();
+      }
+      applyTheme(state.theme);
+
+      function showToast(msg, type) {
+        const box = document.getElementById('toastBox');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        const color = type === 'crit' ? 'var(--kf-status-crit)' : type === 'warn' ? 'var(--kf-status-warn)' : 'var(--kf-status-ok)';
+        el.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="' + color + '" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.6" fill="' + color + '"/></svg><span></span>';
+        el.querySelector('span').textContent = msg;
+        box.appendChild(el);
+        setTimeout(function () { el.remove(); }, 3400);
+      }
+
+      // Modal Engine (AC-MODAL-001)
+      const modalOverlay = document.getElementById('modalOverlay');
+      function openModal(title, bodyHtml, buttons) {
+        document.getElementById('modalTitle').textContent = title;
+        const body = document.getElementById('modalBody');
+        body.innerHTML = bodyHtml;
+        const foot = document.getElementById('modalFoot');
+        foot.innerHTML = '';
+        (buttons || []).forEach(function (b) {
+          const btn = document.createElement('button');
+          btn.className = 'btn ' + (b.cls || '');
+          btn.textContent = b.label;
+          btn.onclick = function () {
+            if (b.onClick) b.onClick(closeModal);
+            else closeModal();
+          };
+          foot.appendChild(btn);
+        });
+        modalOverlay.classList.add('open');
+      }
+      function closeModal() { modalOverlay.classList.remove('open'); }
+      document.getElementById('modalCloseBtn').onclick = closeModal;
+      modalOverlay.addEventListener('click', function (e) { if (e.target === modalOverlay) closeModal(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeDrawer(); } });
+
+      // Tabs
+      function switchTab(tab) {
+        state.tab = tab;
+        document.querySelectorAll('.nav-tab, .mobile-nav button').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.tab === tab);
+        });
+        document.querySelectorAll('.tab-panel').forEach(function (p) {
+          p.classList.toggle('active', p.id === 'tab-' + tab);
+        });
+        if (tab === 'ativos') recalcAssetCapacity();
+        drawAllCharts();
+      }
+      document.querySelectorAll('[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+      });
+
+      // Theme
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      });
+
+      // Quick command
+      document.getElementById('quickCmd').addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        const q = e.target.value.trim().toUpperCase();
+        if (!q) return;
+        if (['SELIC', 'CDI', 'IPCA', 'IGPM', 'PTAX', 'EUR'].includes(q)) {
+          state.macroA = q.toLowerCase();
+          document.getElementById('macroSeriesA').value = state.macroA;
+          switchTab('macro');
+          showToast('Série macro carregada: ' + q, 'ok');
+        } else {
+          state.assetQuery = q;
+          document.getElementById('assetSearch').value = q;
+          switchTab('ativos');
+          renderAssets();
+        }
+      });
+
+      // Macro KPIs & Charts
+      function renderMacroKpis() {
+        const s = E.getMacroSeriesFallback('selic').points.slice(-1)[0].value;
+        const c = E.getMacroSeriesFallback('cdi').points.slice(-1)[0].value;
+        const i = E.getMacroSeriesFallback('ipca').points.slice(-1)[0].value;
+        const p = E.getMacroSeriesFallback('ptax').points.slice(-1)[0].value;
+        const realRate = (((1 + s / 100) / (1 + i / 100)) - 1) * 100;
+        const curve = E.DI_CURVE_FALLBACK;
+        const slope = Math.round((curve[7].rate - curve[3].rate) * 100);
+        const items = [
+          { lbl: 'Selic Meta', val: s.toFixed(2).replace('.', ',') + '%', sub: 'BCB SGS 432' },
+          { lbl: 'CDI Anual', val: c.toFixed(2).replace('.', ',') + '%', sub: 'BCB SGS 4389' },
+          { lbl: 'IPCA 12m', val: i.toFixed(2).replace('.', ',') + '%', sub: 'BCB SGS 13522' },
+          { lbl: 'PTAX USD', val: 'R$ ' + p.toFixed(2).replace('.', ','), sub: 'BCB SGS 1' },
+          { lbl: 'Juro Real', val: '+' + realRate.toFixed(2).replace('.', ',') + '%', sub: 'Ex-post Selic/IPCA' },
+          { lbl: 'Inclinação DI', val: (slope >= 0 ? '+' : '') + slope + ' bps', sub: '10A vs 1A' }
+        ];
+        document.getElementById('macroKpis').innerHTML = items.map(function (k) {
+          return '<div class="kpi-card"><div class="kpi-label"><span>' + k.lbl + '</span></div><div class="kpi-val">' + k.val + '</div><div class="kpi-sub">' + k.sub + '</div></div>';
+        }).join('');
+      }
+
+      function drawMultiLineCanvas(canvas, labels, seriesList) {
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width < 40 || rect.height < 40) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const w = rect.width, h = rect.height;
+        const padL = 44, padR = 16, padT = 30, padB = 24;
+        const pw = w - padL - padR, ph = h - padT - padB;
+        ctx.clearRect(0, 0, w, h);
+
+        const allVals = seriesList.reduce(function (acc, s) { return acc.concat(s.data); }, []);
+        let minV = Math.min.apply(null, allVals);
+        let maxV = Math.max.apply(null, allVals);
+        if (maxV === minV) { maxV += 1; minV -= 1; }
+        const span = maxV - minV;
+        minV -= span * 0.08; maxV += span * 0.08;
+
+        const isDark = state.theme === 'dark';
+        const gridColor = isDark ? 'rgba(255,255,255,0.08)' : '#E5E7EB';
+        const textColor = isDark ? '#a1a1aa' : '#6B7280';
+
+        ctx.font = '10px sans-serif';
+        ctx.fillStyle = textColor;
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 0.8;
+        for (let g = 0; g <= 4; g++) {
+          const y = padT + (ph * g) / 4;
+          const val = maxV - ((maxV - minV) * g) / 4;
+          ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+          ctx.fillText(val.toFixed(1), 4, y + 3);
+        }
+
+        // Legend at topPad
+        let lx = padL;
+        seriesList.forEach(function (s) {
+          ctx.fillStyle = s.color;
+          ctx.fillRect(lx, 8, 10, 3);
+          ctx.fillStyle = isDark ? '#fafafa' : '#111827';
+          ctx.fillText(s.label, lx + 14, 13);
+          lx += ctx.measureText(s.label).width + 28;
+        });
+
+        seriesList.forEach(function (s) {
+          ctx.strokeStyle = s.color;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          s.data.forEach(function (v, idx) {
+            const x = padL + (pw * idx) / Math.max(1, s.data.length - 1);
+            const y = padT + ph - ((v - minV) / (maxV - minV)) * ph;
+            if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+        });
+
+        ctx.fillStyle = textColor;
+        const step = Math.max(1, Math.floor(labels.length / 5));
+        for (let i = 0; i < labels.length; i += step) {
+          const x = padL + (pw * i) / Math.max(1, labels.length - 1);
+          ctx.fillText(labels[i], Math.max(padL, x - 16), h - 6);
+        }
+      }
+
+      function drawMacroChart() {
+        const sA = E.getMacroSeriesFallback(state.macroA);
+        const sB = E.getMacroSeriesFallback(state.macroB);
+        const sliceA = sA.points.slice(-state.macroWin);
+        const sliceB = sB.points.slice(-state.macroWin);
+        let vA = sliceA.map(function (p) { return p.value; });
+        let vB = sliceB.map(function (p) { return p.value; });
+        const corr = E.calcPearsonCorrelation(vA, vB);
+        document.getElementById('macroCorrBadge').textContent = 'Correlação: ' + corr.toFixed(2);
+        if (state.macroBase100) {
+          vA = E.normalizeBase100(vA);
+          vB = E.normalizeBase100(vB);
+        }
+        const isDark = state.theme === 'dark';
+        drawMultiLineCanvas(document.getElementById('macroCanvas'), sliceA.map(function (p) { return p.label; }), [
+          { label: sA.meta.label, data: vA, color: isDark ? '#E2E8F0' : '#334155' },
+          { label: sB.meta.label, data: vB, color: '#10B981' }
+        ]);
+      }
+
+      function drawDiCurve() {
+        const fwd = E.calcForwardRates(E.DI_CURVE_FALLBACK);
+        document.getElementById('diTableBody').innerHTML = fwd.map(function (r) {
+          const cls = r.deltaBps > 0 ? 'badge-crit' : r.deltaBps < 0 ? 'badge-ok' : 'badge-neutral';
+          return '<tr><td><strong>' + r.vertex + '</strong></td><td>' + r.rate.toFixed(2) + '%</td><td><span class="badge ' + cls + '">' + (r.deltaBps > 0 ? '+' : '') + r.deltaBps + '</span></td><td>' + r.forwardRate.toFixed(2) + '%</td></tr>';
+        }).join('');
+        const isDark = state.theme === 'dark';
+        drawMultiLineCanvas(document.getElementById('diCanvas'), fwd.map(function (r) { return r.vertex; }), [
+          { label: 'Spot DI %', data: fwd.map(function (r) { return r.rate; }), color: isDark ? '#E2E8F0' : '#334155' },
+          { label: 'Forward Impl.', data: fwd.map(function (r) { return r.forwardRate; }), color: '#F59E0B' }
+        ]);
+      }
+
+      document.getElementById('macroSeriesA').addEventListener('change', function (e) { state.macroA = e.target.value; drawMacroChart(); });
+      document.getElementById('macroSeriesB').addEventListener('change', function (e) { state.macroB = e.target.value; drawMacroChart(); });
+      document.querySelectorAll('[data-win]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('[data-win]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.macroWin = Number(btn.dataset.win);
+          drawMacroChart();
+        });
+      });
+      document.getElementById('macroBase100Btn').addEventListener('click', function (e) {
+        state.macroBase100 = !state.macroBase100;
+        e.target.classList.toggle('active', state.macroBase100);
+        drawMacroChart();
+      });
+
+      // Assets & Fixed Capacity Pagination (Lei 8)
+      function getFilteredAssets() {
+        return state.assets.filter(function (a) {
+          const okClass = state.assetFilter === 'Todos' || a.class === state.assetFilter;
+          const q = state.assetQuery.toUpperCase();
+          const okQ = !q || a.ticker.includes(q) || a.name.toUpperCase().includes(q) || a.sector.toUpperCase().includes(q);
+          return okClass && okQ;
+        });
+      }
+
+      function recalcAssetCapacity() {
+        const grid = document.getElementById('assetGrid');
+        if (!grid) return;
+        const rect = grid.getBoundingClientRect();
+        if (rect.width < 100 || rect.height < 100) return;
+        const cols = Math.max(1, Math.floor((rect.width + 8) / 243));
+        const rows = Math.max(1, Math.floor((rect.height + 8) / 136));
+        state.assetCapacity = cols * rows;
+        renderAssets();
+      }
+
+      function renderAssets() {
+        const list = getFilteredAssets();
+        const totalPages = Math.max(1, Math.ceil(list.length / state.assetCapacity));
+        if (state.assetPage > totalPages) state.assetPage = totalPages;
+        const start = (state.assetPage - 1) * state.assetCapacity;
+        const slice = list.slice(start, start + state.assetCapacity);
+        document.getElementById('assetCountLabel').textContent = list.length + ' ativos';
+        document.getElementById('assetPageInfo').textContent = state.assetPage + ' / ' + totalPages;
+        document.getElementById('assetGrid').innerHTML = slice.map(function (a) {
+          const cur = a.class === 'Ação US' ? 'USD' : 'BRL';
+          const badgeCls = a.changePct >= 0 ? 'badge-ok' : 'badge-crit';
+          const sign = a.changePct >= 0 ? '+' : '';
+          return '<div class="asset-card" data-ticker="' + a.ticker + '">' +
+            '<div style="display:flex; justify-content:space-between; align-items:center">' +
+              '<div><strong>' + a.ticker + '</strong> <span class="badge badge-neutral">' + a.class + '</span></div>' +
+              '<span class="badge ' + badgeCls + '">' + sign + a.changePct.toFixed(2) + '%</span>' +
+            '</div>' +
+            '<div style="font-size:12px; color:var(--kf-text-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap">' + a.name + ' • ' + a.sector + '</div>' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-end">' +
+              '<strong style="font-size:15px">' + E.formatCentsBRL(a.priceCents, cur) + '</strong>' +
+              '<span style="font-size:11px; color:var(--kf-text-tertiary)">P/L ' + a.pl + ' • DY ' + a.dy + '%</span>' +
+            '</div></div>';
+        }).join('');
+
+        document.querySelectorAll('.asset-card').forEach(function (card) {
+          card.addEventListener('click', function () {
+            const t = card.dataset.ticker;
+            const asset = state.assets.find(function (x) { return x.ticker === t; });
+            if (!asset) return;
+            openModal(asset.ticker + ' • ' + asset.name,
+              '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:12px">' +
+              '<div><strong>Classe:</strong> ' + asset.class + '</div><div><strong>Setor:</strong> ' + asset.sector + '</div>' +
+              '<div><strong>P/L:</strong> ' + asset.pl + '</div><div><strong>P/VP:</strong> ' + asset.pvp + '</div>' +
+              '<div><strong>EV/EBITDA:</strong> ' + asset.evEbitda + '</div><div><strong>ROE:</strong> ' + asset.roe + '%</div>' +
+              '<div><strong>Dividend Yield:</strong> ' + asset.dy + '%</div><div><strong>Dív.Líq/EBITDA:</strong> ' + asset.netDebtEbitda + '</div>' +
+              '</div>',
+              [
+                { label: 'Enviar para Valuation', onClick: function (close) { close(); showToast('Dados de ' + asset.ticker + ' enfileirados para Studio Valuation.', 'warn'); } },
+                { label: 'Fechar', cls: 'btn-primary' }
+              ]
+            );
+          });
+        });
+      }
+
+      document.querySelectorAll('#assetFilters .chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#assetFilters .chip').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          state.assetFilter = btn.dataset.class;
+          state.assetPage = 1;
+          renderAssets();
+        });
+      });
+      document.getElementById('assetSearch').addEventListener('input', function (e) {
+        state.assetQuery = e.target.value; state.assetPage = 1; renderAssets();
+      });
+      document.getElementById('prevAssetPage').addEventListener('click', function () {
+        if (state.assetPage > 1) { state.assetPage--; renderAssets(); }
+      });
+      document.getElementById('nextAssetPage').addEventListener('click', function () {
+        const total = Math.max(1, Math.ceil(getFilteredAssets().length / state.assetCapacity));
+        if (state.assetPage < total) { state.assetPage++; renderAssets(); }
+      });
+      document.getElementById('addTickerBtn').addEventListener('click', function () {
+        openModal('Adicionar Ticker à Watchlist',
+          '<label>Ticker</label><input id="newTicker" class="input" placeholder="Ex: ITUB4">' +
+          '<label>Nome</label><input id="newName" class="input" placeholder="Ex: Itaú Unibanco">' +
+          '<label>Classe</label><select id="newClass" class="select"><option>Ação B3</option><option>FII</option><option>Ação US</option></select>' +
+          '<label>Preço (R$)</label><input id="newPrice" class="input" type="number" step="0.01" value="25.00">',
+          [
+            { label: 'Cancelar' },
+            { label: 'Salvar', cls: 'btn-primary', onClick: function (close) {
+              const tk = (document.getElementById('newTicker').value || '').trim().toUpperCase();
+              const nm = (document.getElementById('newName').value || tk).trim();
+              const cl = document.getElementById('newClass').value;
+              const pr = Math.round(Number(document.getElementById('newPrice').value || 25) * 100);
+              if (!tk) { showToast('Informe o ticker.', 'crit'); return; }
+              state.assets.unshift({
+                ticker: tk, name: nm, class: cl, sector: 'Watchlist', priceCents: pr, changePct: 0.45,
+                marketCapM: 10000, pl: 9.5, pvp: 1.5, evEbitda: 5.8, netMargin: 15, roe: 16, dy: 6.2, netDebtEbitda: 1.0,
+                series: E.ASSETS_CATALOG[0].series.slice()
+              });
+              close();
+              renderAssets();
+              populateComparators();
+              showToast('Ticker ' + tk + ' adicionado.', 'ok');
+            }}
+          ]
+        );
+      });
+
+      // Comparador
+      function populateComparators() {
+        const opts = state.assets.map(function (a) { return '<option value="' + a.ticker + '">' + a.ticker + '</option>'; }).join('');
+        ['cmp1', 'cmp2', 'cmp3', 'cmp4'].forEach(function (id, idx) {
+          const sel = document.getElementById(id);
+          sel.innerHTML = opts;
+          if (state.assets[idx]) sel.value = state.assets[idx].ticker;
+        });
+      }
+      function drawComparator() {
+        const tickers = ['cmp1', 'cmp2', 'cmp3', 'cmp4'].map(function (id) { return document.getElementById(id).value; });
+        const colors = [state.theme === 'dark' ? '#E2E8F0' : '#334155', '#10B981', '#F59E0B', '#EF4444'];
+        const selAssets = tickers.map(function (tk) { return state.assets.find(function (a) { return a.ticker === tk; }); }).filter(Boolean);
+        const series = selAssets.map(function (a, i) {
+          return { label: a.ticker, data: E.normalizeBase100(a.series), color: colors[i % colors.length] };
+        });
+        drawMultiLineCanvas(document.getElementById('cmpCanvas'), E.MONTHS_24, series);
+        const rf = E.getMacroSeriesFallback('selic').points.slice(-1)[0].value;
+        document.getElementById('cmpTableBody').innerHTML = selAssets.map(function (a) {
+          const vol = E.calcAnnualizedVolatility(a.series, 12);
+          const cagr = E.calcCagr(a.series[0], a.series[a.series.length - 1], 2);
+          const sharpe = E.calcSharpe(cagr, rf, vol);
+          return '<tr><td><strong>' + a.ticker + '</strong></td><td>' + E.formatCentsBRL(a.priceCents, a.class === 'Ação US' ? 'USD' : 'BRL') +
+            '</td><td>' + a.pl + '</td><td>' + a.pvp + '</td><td>' + a.evEbitda + '</td><td>' + a.roe + '%</td><td>' + a.dy +
+            '%</td><td>' + vol.toFixed(1) + '%</td><td>' + sharpe.toFixed(2) + '</td></tr>';
+        }).join('');
+      }
+      ['cmp1', 'cmp2', 'cmp3', 'cmp4'].forEach(function (id) {
+        document.getElementById(id).addEventListener('change', drawComparator);
+      });
+
+      // Reports & PDF 1.4 Canvas Preview (AC-PDFVIEW-001)
+      function renderPdfPreview() {
+        const title = document.getElementById('repTitle').value;
+        const thesis = document.getElementById('repThesis').value;
+        const macroRows = ['selic', 'cdi', 'ipca', 'ptax'].map(function (k) {
+          const s = E.getMacroSeriesFallback(k);
+          return { label: s.meta.label, latest: s.points.slice(-1)[0].value, unit: s.meta.unit, source: s.meta.source };
+        });
+        const assetRows = state.assets.slice(0, 6).map(function (a) {
+          return { ticker: a.ticker, name: a.name, price: E.formatCentsBRL(a.priceCents), pl: a.pl, dy: a.dy, roe: a.roe };
+        });
+        state.lastPdfText = E.generateOnePagerPdf({ title: title, macroRows: macroRows, assetRows: assetRows, thesis: thesis });
+
+        const canvas = document.getElementById('pdfPreviewCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 595; canvas.height = 842;
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, 595, 842);
+        ctx.fillStyle = '#E2E8F0'; ctx.fillRect(36, 36, 523, 52);
+        ctx.strokeStyle = '#111827'; ctx.lineWidth = 1; ctx.strokeRect(36, 36, 523, 52);
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(title.slice(0, 58), 48, 60);
+        ctx.fillStyle = '#4B5563'; ctx.font = '11px sans-serif';
+        ctx.fillText('Lamina de Pesquisa Macro & Watchlist | Fonte: BCB SGS & Studio Terminal', 48, 78);
+
+        let y = 120;
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('1. Indicadores Macroeconomicos BR', 36, y); y += 22;
+        ctx.font = '11px sans-serif';
+        macroRows.forEach(function (r) {
+          ctx.fillStyle = '#334155';
+          ctx.fillText(r.label + ': ' + r.latest + ' ' + r.unit + ' (' + r.source + ')', 44, y);
+          y += 18;
+        });
+
+        y += 16;
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('2. Watchlist & Multiplos Comparados', 36, y); y += 22;
+        ctx.font = '11px sans-serif';
+        assetRows.forEach(function (a) {
+          ctx.fillStyle = '#1F2937';
+          ctx.fillText(a.ticker + ' • ' + a.name + ' | ' + a.price + ' | P/L ' + a.pl + ' | DY ' + a.dy + '% | ROE ' + a.roe + '%', 44, y);
+          y += 18;
+        });
+
+        y += 18;
+        ctx.fillStyle = '#111827'; ctx.font = 'bold 13px sans-serif';
+        ctx.fillText('3. Tese & Observacoes', 36, y); y += 20;
+        ctx.font = '11px sans-serif'; ctx.fillStyle = '#374151';
+        const words = thesis.split(/\s+/);
+        let buf = '';
+        words.forEach(function (w) {
+          if ((buf + ' ' + w).length > 76) { ctx.fillText(buf, 44, y); y += 16; buf = w; }
+          else buf = buf ? buf + ' ' + w : w;
+        });
+        if (buf) ctx.fillText(buf, 44, y);
+
+        ctx.strokeStyle = '#E5E7EB'; ctx.beginPath(); ctx.moveTo(36, 796); ctx.lineTo(559, 796); ctx.stroke();
+        ctx.fillStyle = '#6B7280'; ctx.font = '10px sans-serif';
+        ctx.fillText('© 2026 Desenvolvido por Heverton Eduardo Peres • Licença MIT', 36, 814);
+        ctx.fillText('Página 1 de 1', 502, 814);
+      }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename; a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('renderPdfBtn').addEventListener('click', function () {
+        renderPdfPreview();
+        showToast('Lâmina PDF 1.4 atualizada no canvas.', 'ok');
+      });
+      document.getElementById('downloadPdfBtn').addEventListener('click', function () {
+        if (!state.lastPdfText) renderPdfPreview();
+        downloadFile('studio-terminal-lamina.pdf', state.lastPdfText, 'application/pdf');
+        showToast('PDF 1.4 baixado.', 'ok');
+      });
+      document.getElementById('exportCsvBtn').addEventListener('click', function () {
+        const s = E.getMacroSeriesFallback(state.macroA);
+        downloadFile('studio-terminal-' + state.macroA + '.csv', E.exportSeriesCsv(s.meta.label, s.points, ';'), 'text/csv;charset=utf-8');
+        showToast('CSV exportado.', 'ok');
+      });
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        downloadFile('studio-terminal-snapshot.json', JSON.stringify({ assets: state.assets, macroA: state.macroA }, null, 2), 'application/json');
+        showToast('JSON exportado.', 'ok');
+      });
+
+      document.querySelectorAll('[data-suite-action], #sendValuationBtn, #sendRiskBtn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.dataset.suiteAction || (btn.id === 'sendValuationBtn' ? 'valuation' : 'risk');
+          showToast('Integração com Studio ' + target.charAt(0).toUpperCase() + target.slice(1) + ' indisponível offline (degradação graciosa).', 'warn');
+        });
+      });
+
+      // Drawer 440px
+      const drawerOverlay = document.getElementById('drawerOverlay');
+      function openDrawer() { drawerOverlay.classList.add('open'); renderDrawer(); }
+      function closeDrawer() { drawerOverlay.classList.remove('open'); }
+      document.getElementById('menuBtn').addEventListener('click', openDrawer);
+      document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+      drawerOverlay.addEventListener('click', function (e) { if (e.target === drawerOverlay) closeDrawer(); });
+
+      document.querySelectorAll('[data-dtab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.drawerTab = btn.dataset.dtab;
+          document.querySelectorAll('[data-dtab]').forEach(function (b) {
+            b.classList.toggle('btn-primary', b.dataset.dtab === state.drawerTab);
+          });
+          renderDrawer();
+        });
+      });
+
+      function renderDrawer() {
+        const body = document.getElementById('drawerBody');
+        if (state.drawerTab === 'manual') {
+          body.innerHTML = '<strong>Manual Rápido</strong>' +
+            '<p>Use a barra de comando superior para saltar direto para <code>SELIC</code>, <code>IPCA</code>, <code>PTAX</code> ou qualquer ticker da watchlist.</p>' +
+            '<p>Na aba <strong>Macro</strong>, compare duas séries do BCB SGS em janela de 6M, 1A ou 2A com correlação de Pearson e Base 100.</p>' +
+            '<p>Na aba <strong>Relatórios</strong>, gere a Lâmina PDF 1.4 vetorial diretamente no navegador.</p>';
+        } else if (state.drawerTab === 'config') {
+          body.innerHTML = '<strong>Chaves API (BYOK Local)</strong>' +
+            '<label>Token Brapi (opcional)</label>' +
+            '<div class="pw-wrap"><input id="byokBrapi" type="password" class="input" placeholder="Chave armazenada localmente"><button type="button" class="kfw-eye" data-eye="byokBrapi" aria-label="Mostrar senha"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>' +
+            '<button id="saveByokBtn" class="btn btn-primary">Salvar Localmente</button>';
+          bindEyeToggles(body);
+          document.getElementById('saveByokBtn').onclick = function () {
+            localStorage.setItem('st_brapi_key', document.getElementById('byokBrapi').value);
+            showToast('Configuração salva no navegador.', 'ok');
+          };
+        } else if (state.drawerTab === 'conta') {
+          const ssoMsg = state.ssoActive ? '<p style="font-size:12px; color:var(--kf-text-secondary)">Use a mesma conta que você criou no Studio Launcher.</p>' : '';
+          body.innerHTML = '<strong>Conta & Backup</strong>' + ssoMsg +
+            '<div id="authStatusBox">' + (state.user ? 'Sessão ativa: <strong>' + state.user.email + '</strong>' : 'Modo local (sem sessão iniciada)') + '</div>' +
+            '<button id="openLoginModalBtn" class="btn btn-primary">' + (state.user ? 'Trocar / Sair' : 'Entrar no Studio Terminal') + '</button>' +
+            (state.ssoActive ? '<a class="btn" href="' + state.registerUrl + '" target="_blank" rel="noopener">Criar conta no Studio Launcher</a>' : '') +
+            '<button id="backupExportBtn" class="btn">Exportar Backup (.json)</button>';
+          document.getElementById('openLoginModalBtn').onclick = openLoginModal;
+          document.getElementById('backupExportBtn').onclick = function () {
+            downloadFile('studio-terminal-backup.json', JSON.stringify({ assets: state.assets }, null, 2), 'application/json');
+          };
+        } else {
+          body.innerHTML = '<strong>Administração</strong>' +
+            '<p style="font-size:12px; color:var(--kf-text-secondary)">Disponível para superadmin autenticado no backend Go.</p>';
+        }
+      }
+
+      function bindEyeToggles(root) {
+        root.querySelectorAll('[data-eye]').forEach(function (btn) {
+          btn.onclick = function () {
+            const inp = document.getElementById(btn.dataset.eye);
+            if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+          };
+        });
+      }
+
+      function openLoginModal() {
+        openModal('Entrar no Studio Terminal',
+          '<label>E-mail ou Usuário</label><input id="loginId" class="input" placeholder="seu@email.com">' +
+          '<label>Senha</label><div class="pw-wrap"><input id="loginPw" type="password" class="input" placeholder="Senha"><button type="button" class="kfw-eye" data-eye="loginPw" aria-label="Mostrar senha"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button></div>',
+          [
+            { label: 'Cancelar' },
+            { label: 'Entrar', cls: 'btn-primary', onClick: function (close) {
+              const id = document.getElementById('loginId').value.trim();
+              const pw = document.getElementById('loginPw').value;
+              fetch('/api/auth/login', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: id, password: pw })
+              }).then(function (r) {
+                if (!r.ok) throw new Error('Credenciais inválidas');
+                return r.json();
+              }).then(function (u) {
+                state.user = u; close(); renderDrawer(); showToast('Sessão iniciada.', 'ok');
+              }).catch(function () {
+                showToast('Modo preview ou credenciais inválidas.', 'warn'); close();
+              });
+            }}
+          ]
+        );
+        bindEyeToggles(document.getElementById('modalBody'));
+      }
+
+
+      function drawCorrelationHeatmap() {
+        const canvas = document.getElementById('corrCanvas');
+        if (!canvas || !canvas.parentElement) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        if (rect.width < 60 || rect.height < 60) return;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        const w = rect.width, h = rect.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const series = [
+          { label: 'SELIC', values: E.getMacroSeriesFallback('selic').points.map(function (p) { return p.value; }) },
+          { label: 'IPCA', values: E.getMacroSeriesFallback('ipca').points.map(function (p) { return p.value; }) },
+          { label: 'PTAX', values: E.getMacroSeriesFallback('ptax').points.map(function (p) { return p.value; }) },
+          { label: 'PETR4', values: state.assets[0].series },
+          { label: 'VALE3', values: state.assets[1].series },
+          { label: 'WEGE3', values: state.assets[2].series },
+          { label: 'IBOV', values: state.assets[9].series }
+        ];
+        const mat = E.calcCorrelationMatrix(series);
+        const n = series.length;
+        const padL = 54, padT = 32, padR = 12, padB = 12;
+        const cellW = (w - padL - padR) / n;
+        const cellH = (h - padT - padB) / n;
+        const isDark = state.theme === 'dark';
+
+        ctx.font = '10px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        for (let i = 0; i < n; i++) {
+          ctx.fillStyle = isDark ? '#a1a1aa' : '#4B5563';
+          ctx.fillText(series[i].label, padL + i * cellW + cellW / 2, 16);
+          ctx.fillText(series[i].label, 26, padT + i * cellH + cellH / 2);
+          for (let j = 0; j < n; j++) {
+            const v = mat[i][j];
+            const alpha = (Math.abs(v) * 0.42 + 0.08).toFixed(2);
+            ctx.fillStyle = v >= 0 ? 'rgba(16,185,129,' + alpha + ')' : 'rgba(239,68,68,' + alpha + ')';
+            ctx.fillRect(padL + j * cellW + 1, padT + i * cellH + 1, cellW - 2, cellH - 2);
+            ctx.fillStyle = isDark ? '#fafafa' : '#111827';
+            ctx.fillText(v.toFixed(2), padL + j * cellW + cellW / 2, padT + i * cellH + cellH / 2);
+          }
+        }
+      }
+
+      function updateStressCalc() {
+        const lci = Number(document.getElementById('rfLciPct').value || 92);
+        const days = Number(document.getElementById('rfDays').value || 360);
+        const eq = E.calcFixedIncomeEquivalence(lci, days);
+        document.getElementById('rfEquivOut').innerHTML =
+          '<div class="kpi-label"><span>CDB Equivalente (IR ' + eq.irPct + '%)</span><span>Empate líquido</span></div>' +
+          '<div class="kpi-val">' + eq.equivCdbPctCdi.toFixed(2).replace('.', ',') + '% do CDI</div>';
+
+        const faceCents = Math.round(Number(document.getElementById('mtmFace').value || 10000) * 100);
+        const dur = Number(document.getElementById('mtmDur').value || 4.5);
+        const shock = Number(document.getElementById('mtmShock').value || -100);
+        const mtm = E.calcBondMarkToMarket(faceCents, 11.86, shock, dur);
+        const sign = mtm.pctChange >= 0 ? '+' : '';
+        document.getElementById('mtmOut').innerHTML =
+          '<div class="kpi-label"><span>Marcação a Mercado (Dur. Mod ' + mtm.modDuration + ')</span><span>' + sign + mtm.pctChange + '%</span></div>' +
+          '<div class="kpi-val">' + E.formatCentsBRL(mtm.newCents) + '</div>';
+      }
+      ['rfLciPct', 'rfDays', 'mtmFace', 'mtmDur', 'mtmShock'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', updateStressCalc);
+      });
+
+      function drawAllCharts() {
+        drawMacroChart();
+        drawDiCurve();
+        drawComparator();
+        drawCorrelationHeatmap();
+        updateStressCalc();
+        renderPdfPreview();
+      }
+
+      // Init
+      renderMacroKpis();
+      populateComparators();
+      recalcAssetCapacity();
+      drawAllCharts();
+      window.addEventListener('resize', function () {
+        recalcAssetCapacity();
+        drawAllCharts();
+      });
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      }
+      fetch('/api/auth/sso-config').then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+        if (cfg && cfg.ssoActive) { state.ssoActive = true; state.registerUrl = cfg.registerUrl || state.registerUrl; }
+      }).catch(function () {});
+    })();
+  </script>
+  <script src="https://laucher.vpsconexao.org/widget.js" data-app="studio-terminal"></script>
+</body>
+</html>

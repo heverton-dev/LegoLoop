@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Motion Mapa v01 — Studio Terminal (legoloop-light)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+    background: var(--background, #f8f9fa);
+    color: var(--foreground, #09090b);
+    padding: 16px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+  .card {
+    background: var(--card, #ffffff);
+    color: var(--card-foreground, #09090b);
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  .title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .subtitle { font-size: 12px; color: var(--muted-foreground, #3f3f46); }
+  .mono { font-family: 'JetBrains Mono', var(--font-mono, monospace); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .btn {
+    border: 1px solid var(--border, #e4e4e7);
+    background: var(--secondary, #f3f4f6);
+    color: var(--secondary-foreground, #09090b);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .btn:hover { background: var(--accent, #e4e4e7); color: var(--accent-foreground, #09090b); }
+
+  /* Mockup isolado na paleta oficial Studio Apps Light (#F8F9FA) */
+  .stage {
+    margin-top: 12px;
+    background: #F8F9FA;
+    background-image:
+      linear-gradient(to right, rgba(228,228,231,0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(228,228,231,0.55) 1px, transparent 1px);
+    background-size: 32px 32px;
+    border: 1px solid #E4E4E7;
+    border-radius: 10px;
+    aspect-ratio: 16 / 6.2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stage-badge {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    color: #312E81;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .stage-time {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    color: #3F3F46;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .intro-lockup {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transform: translateX(0);
+  }
+  .logo-svg { width: 88px; height: 88px; overflow: visible; }
+  .wordmark {
+    font-family: 'Inter', sans-serif;
+    font-size: 46px;
+    color: #09090B;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .w-heavy { font-weight: 900; letter-spacing: -0.03em; }
+  .w-light { font-weight: 300; letter-spacing: -0.02em; margin-left: 8px; }
+
+  /* Animação modular da vinheta 1.8s */
+  .play .sq-base { animation: sqIn 0.30s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform-origin: 64px 64px; }
+  .play .blk-1 { animation: blk1In 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.22s forwards; opacity: 0; }
+  .play .blk-2 { animation: blk2In 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.38s forwards; opacity: 0; }
+  .play .blk-3 { animation: blk3In 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.54s forwards; opacity: 0; }
+  .play .blk-4 { animation: blk4In 0.36s cubic-bezier(0.22, 1.25, 0.36, 1) 0.72s forwards; opacity: 0; transform-origin: 84.5px 40.5px; }
+  .play .wordmark { animation: wordIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.96s forwards; opacity: 0; }
+
+  @keyframes sqIn {
+    from { opacity: 0; transform: scale(0.76); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes blk1In {
+    from { opacity: 0; transform: translate(-18px, -18px); }
+    to { opacity: 1; transform: translate(0, 0); }
+  }
+  @keyframes blk2In {
+    from { opacity: 0; transform: translate(-18px, 18px); }
+    to { opacity: 1; transform: translate(0, 0); }
+  }
+  @keyframes blk3In {
+    from { opacity: 0; transform: translate(18px, 18px); }
+    to { opacity: 1; transform: translate(0, 0); }
+  }
+  @keyframes blk4In {
+    0% { opacity: 0; transform: translate(22px, -22px) rotate(15deg) scale(0.8); }
+    75% { opacity: 1; transform: translate(0, 0) rotate(49deg) scale(1.04); }
+    100% { opacity: 1; transform: translate(0, 0) rotate(45deg) scale(1); }
+  }
+  @keyframes wordIn {
+    from { opacity: 0; transform: translateX(-16px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Swatches da Paleta */
+  .swatch-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+  }
+  .swatch {
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+    background: var(--card, #fff);
+  }
+  .swatch:hover { transform: translateY(-2px); }
+  .swatch-color {
+    height: 46px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 4px 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .swatch-info { padding: 7px 9px; }
+  .swatch-name { font-size: 12px; font-weight: 700; }
+  .swatch-role { font-size: 10px; color: var(--muted-foreground, #52525b); margin-top: 2px; }
+
+  /* Timeline Proporcional */
+  .timeline-bar {
+    margin-top: 12px;
+    display: flex;
+    gap: 4px;
+    height: 28px;
+    width: 100%;
+  }
+  .tl-seg {
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    color: #09090B;
+    border: 1px solid rgba(9,9,11,0.12);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  /* Storyboard das Cenas */
+  .scenes-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .scene-card {
+    background: #F8F9FA;
+    color: #09090B;
+    border: 1px solid #E4E4E7;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .scene-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .scene-id {
+    background: #09090B;
+    color: #FAFAFA;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .scene-time { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #3F3F46; }
+  .scene-title { font-size: 13px; font-weight: 700; color: #09090B; }
+  .scene-desc { font-size: 11.5px; color: #3F3F46; line-height: 1.4; }
+  .scene-chips { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #FFFFFF;
+    border: 1px solid #E4E4E7;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    color: #312E81;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,0.18); }
+  .toast {
+    position: fixed; bottom: 12px; right: 12px;
+    background: #09090B; color: #FAFAFA;
+    padding: 6px 10px; border-radius: 8px;
+    font-size: 11px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Bloco 1: Prévia animada da vinheta mo00 -->
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <div class="title">Prévia da Vinheta — mo00 (StudioAppsBlockIntro • 1,8s / 54 frames)</div>
+        <div class="subtitle">Fundo #F8F9FA • Squircle #09090B • 4 bloquinhos oficiais encaixando (coral trava em 45°)</div>
+      </div>
+      <button class="btn" id="replayBtn">Reproduzir vinheta (1,8s)</button>
+    </div>
+    <div class="stage">
+      <div class="stage-badge">MO00 • 00:00.00 – 00:01.80</div>
+      <div class="stage-time">30 FPS • LIGHT WCAG AAA</div>
+      <div class="intro-lockup play" id="introLockup">
+        <svg class="logo-svg" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+          <rect class="sq-base" x="4" y="4" width="120" height="120" rx="28" fill="#09090B"/>
+          <rect class="blk-1" x="24" y="30" width="34" height="34" rx="2" fill="#96A0F8"/>
+          <rect class="blk-2" x="24" y="69" width="34" height="34" rx="2" fill="#5EEAD4"/>
+          <rect class="blk-3" x="63" y="69" width="34" height="34" rx="2" fill="#FCD34D"/>
+          <rect class="blk-4" x="69" y="25" width="31" height="31" rx="2" fill="#FDA4AF" transform="rotate(45 84.5 40.5)"/>
+        </svg>
+        <div class="wordmark">
+          <span class="w-heavy">Studio</span><span class="w-light">Apps</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloco 2: Paleta Oficial Light (clicável) -->
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <div class="title">Paleta Oficial — Perfil legoloop-light (Studio Apps • WCAG AAA)</div>
+        <div class="subtitle">Clique em qualquer cor para copiar o código HEX</div>
+      </div>
+      <span class="mono" style="color:var(--muted-foreground,#3f3f46)">85% Acromático • 15% Módulos</span>
+    </div>
+    <div class="swatch-grid" id="swatchGrid"></div>
+  </div>
+
+  <!-- Bloco 3: Linha do Tempo e Storyboard mo00 a mo05 -->
+  <div class="card">
+    <div class="header-row">
+      <div>
+        <div class="title">Linha do Tempo &amp; Cenas — Studio Terminal (84,5s • 2.535 frames)</div>
+        <div class="subtitle">1,8s vinheta modular + 82,7s narração Thalita sincronizada por WhisperX</div>
+      </div>
+      <span class="mono" style="color:var(--muted-foreground,#3f3f46)">16:9 (1080p) + Corte 9:16</span>
+    </div>
+    <div class="timeline-bar" id="timelineBar"></div>
+    <div class="scenes-grid" id="scenesGrid"></div>
+  </div>
+
+</div>
+<div class="toast" id="toast">HEX copiado!</div>
+
+<script>
+const PALETA = [
+  { hex: '#F8F9FA', nome: 'Paper Light', role: 'Fundo principal', ink: '#09090B', badge: 'BASE' },
+  { hex: '#FFFFFF', nome: 'Pure White', role: 'Cards e janelas', ink: '#09090B', badge: 'BASE' },
+  { hex: '#F3F4F6', nome: 'Muted Gray', role: 'Superfície secundária', ink: '#09090B', badge: 'BASE' },
+  { hex: '#E4E4E7', nome: 'Zinc 200', role: 'Bordas e grade', ink: '#09090B', badge: 'GRID' },
+  { hex: '#09090B', nome: 'Zinc 950', role: 'Títulos e squircle', ink: '#FAFAFA', badge: 'AAA 18.8:1' },
+  { hex: '#3F3F46', nome: 'Zinc 700', role: 'Texto secundário', ink: '#FAFAFA', badge: 'AAA 9.9:1' },
+  { hex: '#312E81', nome: 'Indigo 900', role: 'Acento técnico / badges', ink: '#FAFAFA', badge: 'AAA 10.8:1' },
+  { hex: '#96A0F8', nome: 'Módulo 01', role: 'Periwinkle (Launcher)', ink: '#09090B', badge: 'AAA 8.2:1' },
+  { hex: '#5EEAD4', nome: 'Módulo 02', role: 'Teal (Scan)', ink: '#09090B', badge: 'AAA 13.4:1' },
+  { hex: '#FCD34D', nome: 'Módulo 03', role: 'Amber (Precifica)', ink: '#09090B', badge: 'AAA 13.8:1' },
+  { hex: '#FDA4AF', nome: 'Módulo 04', role: 'Coral 45° (PDF)', ink: '#09090B', badge: 'AAA 10.5:1' },
+];
+
+const CENAS = [
+  { id: 'mo00', tempo: '00:00–00:01.8', dur: 1.8, cor: '#FDA4AF', titulo: 'StudioAppsBlockIntro', desc: 'Vinheta modular: squircle #09090B + 4 bloquinhos encaixando até o coral travar em 45° + Studio Apps.', cores: ['#F8F9FA','#09090B','#96A0F8','#5EEAD4','#FCD34D','#FDA4AF'] },
+  { id: 'mo01', tempo: '00:01.8–00:18.0', dur: 16.2, cor: '#96A0F8', titulo: 'FeatureHookIntro (Light)', desc: 'Gancho: tipografia Inter forte contrastando dezenas de abas quebradas com o cartão limpo Studio Terminal.', cores: ['#F8F9FA','#09090B','#312E81'] },
+  { id: 'mo02', tempo: '00:18.0–00:38.1', dur: 20.1, cor: '#5EEAD4', titulo: 'AppScreenShowcase + Macro BCB', desc: 'Tela real clara do Studio Terminal em janela #FFFFFF com zoom 1.25x em Selic, CDI, IPCA, IGP-M e PTAX.', cores: ['#F8F9FA','#FFFFFF','#10B981'] },
+  { id: 'mo03', tempo: '00:38.1–00:54.6', dur: 16.5, cor: '#FCD34D', titulo: 'Watchlists & Notas (Overlay)', desc: 'Captura real de watchlists e notas com rótulos minimalistas Noto Sans Mono #312E81 e zoom 1.30x.', cores: ['#F8F9FA','#FFFFFF','#312E81'] },
+  { id: 'mo04', tempo: '00:54.6–01:13.7', dur: 19.1, cor: '#96A0F8', titulo: 'DagFlowScene (Go + MCP)', desc: 'Diagrama modular ligando Go Binary → API /v1 → MCP studioTerminal → Agentes IA + selo Studio Launcher.', cores: ['#F8F9FA','#09090B','#96A0F8','#5EEAD4'] },
+  { id: 'mo05', tempo: '01:13.7–01:24.5', dur: 10.8, cor: '#E4E4E7', titulo: 'OutroLogoScene (CTA Light)', desc: 'Fechamento editorial claro: logo horizontal Studio Apps, Studio Terminal e URLs terminal.vpsconexao.org.', cores: ['#F8F9FA','#09090B','#312E81'] },
+];
+
+const toast = document.getElementById('toast');
+function copiar(hex) {
+  if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(()=>{});
+  toast.textContent = hex + ' copiado!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 1200);
+}
+
+const grid = document.getElementById('swatchGrid');
+PALETA.forEach(p => {
+  const el = document.createElement('div');
+  el.className = 'swatch';
+  el.onclick = () => copiar(p.hex);
+  el.innerHTML = `
+    <div class="swatch-color" style="background:${p.hex};color:${p.ink}">${p.badge}</div>
+    <div class="swatch-info">
+      <div class="swatch-name">${p.nome} <span class="mono" style="color:#312E81">${p.hex}</span></div>
+      <div class="swatch-role">${p.role}</div>
+    </div>`;
+  grid.appendChild(el);
+});
+
+const totalDur = CENAS.reduce((a, c) => a + c.dur, 0);
+const tl = document.getElementById('timelineBar');
+const scGrid = document.getElementById('scenesGrid');
+CENAS.forEach(c => {
+  const seg = document.createElement('div');
+  seg.className = 'tl-seg';
+  seg.style.flex = String(Math.max(c.dur, 5));
+  seg.style.background = c.cor;
+  seg.title = `${c.id} • ${c.tempo} (${c.dur}s)`;
+  seg.textContent = c.id;
+  tl.appendChild(seg);
+
+  const card = document.createElement('div');
+  card.className = 'scene-card';
+  const chips = c.cores.map(h => `<span class="chip"><span class="dot" style="background:${h}"></span>${h}</span>`).join('');
+  card.innerHTML = `
+    <div class="scene-top">
+      <span class="scene-id">${c.id}</span>
+      <span class="scene-time">${c.tempo}</span>
+    </div>
+    <div class="scene-title">${c.titulo}</div>
+    <div class="scene-desc">${c.desc}</div>
+    <div class="scene-chips">${chips}</div>`;
+  scGrid.appendChild(card);
+});
+
+const lockup = document.getElementById('introLockup');
+document.getElementById('replayBtn').onclick = () => {
+  lockup.classList.remove('play');
+  void lockup.offsetWidth;
+  lockup.classList.add('play');
+};
+</script>
+</body>
+</html>

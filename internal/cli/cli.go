@@ -121,9 +121,11 @@ Comandos:
   diorama-roteiro [opções]  alias depreciado de video-roteiro (aviso em stderr)
   diorama-ativos  [opções]  alias depreciado de video-ativos (aviso em stderr)
   video-inventario <validar|verificar> --estilo ID [opções]                 validação humana de estilo e conferência por hash do inventário
-  kraften-deploy --zip PACOTE.zip --app ID --subdominio SUB --alvo HOST [opções]  Processo determinístico de deploy (5 nós, zero LLM)
+  kraften-deploy --zip PACOTE.zip --app ID --subdominio SUB --alvo HOST [opções]  alias depreciado de studio-deploy
+  studio-deploy  --env ARQ --zip PACOTE.zip [opções]                              deploy universal via Dockerfile + Swarm, .env seguro e GitHub satélite
   motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
   video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
+  gemini-creator --bastao ARQ --spec ARQ --mestre ARQ [--alvo chrome|gemini-app] [--lote] [--dry-run] [--json]  automatiza criação de apps no Gemini via Chrome 9222 ou Gemini.exe UIA
   version
 `
 
@@ -141,9 +143,11 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"video-roteiro": cmdDioramaRoteiro, "video-ativos": cmdDioramaAtivos, "video-render": cmdVideoRender, "video-distribuicao": cmdVideoDistribuicao, "video-inventario": cmdVideoInventario, "video-animado": cmdVideoAnimado,
 		"diorama-roteiro": aliasDepreciado("diorama-roteiro", "video-roteiro", cmdDioramaRoteiro),
 		"diorama-ativos":  aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),
-		"kraften-deploy":  cmdKraftenDeploy,
+		"kraften-deploy":  aliasDepreciado("kraften-deploy", "studio-deploy", cmdKraftenDeploy),
+		"studio-deploy":   cmdStudioDeploy,
 		"motion-style":    cmdMotionStyle,
 		"video-feature":   cmdVideoFeature,
+		"gemini-creator":  cmdGeminiCreator,
 	}
 }
 

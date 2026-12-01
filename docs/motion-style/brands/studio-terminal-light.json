@@ -1,0 +1,20 @@
+﻿{
+  "brandName": "Studio Terminal",
+  "suiteName": "Studio Apps",
+  "handle": "studio-terminal.hevertonperes.org",
+  "tagline": "Suíte Studio Apps • Finanças & Macro BCB • v1.0.0",
+  "badge": "STUDIO APPS • FINANÇAS • v1.0.0",
+  "bg": "#F8F9FA",
+  "panel": "#FFFFFF",
+  "panelSubtle": "#F3F4F6",
+  "border": "#E4E4E7",
+  "text": "#09090B",
+  "muted": "#3F3F46",
+  "accent": "#312E81",
+  "accent2": "#10B981",
+  "statusOk": "#10B981",
+  "modules": ["#96A0F8", "#5EEAD4", "#FCD34D", "#FDA4AF"],
+  "font": "Inter, DejaVu Sans, Segoe UI, sans-serif",
+  "fontMono": "Noto Sans Mono, JetBrains Mono, monospace",
+  "logoPath": "docs/edicoes-video/_ferramentas/perfis/legoloop-light/marca/logo-simbolo-studio-apps.svg"
+}

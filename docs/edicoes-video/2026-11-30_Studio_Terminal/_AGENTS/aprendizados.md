@@ -1,0 +1,16 @@
+# Caderno de aprendizados — 2026-11-30_Studio_Terminal
+
+Formato: `- [x] <etapa> · <o que foi pedido, com contexto> · <dd/mm> → <onde entrou>`
+- [x] motion_mapa · Sempre apresentar cores, paletas, storyboards e prévias de movimento como visual HTML interativo inline (swatches reais + botão de replay) antes de pedir aprovação · 30/11 → `skills/legoloop-filmaker/regras-comuns.md` & Orca visual
+- [x] motion_render · Vinheta de abertura oficial Studio Apps (1,8s, 4 bloquinhos encaixando no squircle #09090B com coral travando em 45° + Studio Apps sobre #F8F9FA) aprovada como padrão do perfil legoloop-light · 30/11 → `docs/motion-style/library/StudioAppsBlockIntro.tsx` & `perfis/legoloop-light/estilo-motion.md`
+- [x] motion_render · Proibido texto estático ou print parado: toda cena precisa de motion graphics reais sincronizados às palavras do WhisperX e movimento secundário contínuo · 30/11 → `skills/legoloop-filmaker-motion-mapa/SKILL.md` (regra 3s)
+- [x] assets · Para demonstração de aplicativos, gravar vídeo real da aplicação funcionando (Playwright record_video) em vez de screenshots estáticos · 30/11 → `docs/edicoes-video/_ferramentas/scripts/gravar_app_video.py`
+- [x] sfx · Nunca entregar vídeo para revisão final sem SFX sincronizados e trilha musical opcional com ducking sob a voz · 30/11 → `skills/legoloop-filmaker-sfx/SKILL.md` & `gerar_sfx_base.py`
+- [x] assets · Sempre exibir o logo oficial do aplicativo apresentado com borda fina (1px) e conferir o domínio real no briefing · 30/11 → `skills/legoloop-filmaker/regras-comuns.md`
+- [x] motion_render · Nunca colocar borda larga ou caixa pesada em volta do logo; abolir bordas espessas unilaterais em cartões (usar borda uniforme 4 lados ou nenhuma) · 30/11 → `skills/legoloop-filmaker/regras-comuns.md` & `perfis/legoloop-light/identidade.md` & `perfis/legoloop-dark/identidade.md`
+- [x] motion_render · Na apresentação de aplicativos da suíte, exibir o app dentro de 3 mockups (Computador, Tablet e Celular) com selos Windows • macOS • Linux e iOS • Android · 30/11 → `StudioTerminalVideo.tsx`
+- [x] motion_render · Não queimar legenda fixa na base de vídeos horizontais 16:9; manter quadro limpo · 30/11 → `skills/legoloop-filmaker-render/SKILL.md`
+- [x] motion_render · Tipografia obrigatória de nomes Studio Apps: "Studio" sempre peso 900 (Black) e o nome do aplicativo peso 300 (Light) · 30/11 → `skills/legoloop-filmaker/regras-comuns.md` & `perfis/legoloop-light/identidade.md`
+- [x] motion_render · Em cenas desktop/macro (ex.: 18s–37s), exibir a tela/vídeo dentro de um mockup completo de computador (moldura e base) · 30/11 → `StudioTerminalVideo.tsx`
+- [x] motion_render · WCAG AAA (>= 7:1) obrigatório em motion graphics nos modos Light e Dark, validado por `auditar_wcag.py` · 30/11 → `docs/edicoes-video/_ferramentas/scripts/auditar_wcag.py` & `skills/legoloop-filmaker-motion-render/SKILL.md`
+- [x] render · Thumbnails devem usar layout CSS Flexbox/Grid via Playwright (nunca centralização manual em Pillow) garantindo alinhamento vertical/horizontal exato em badges, lockups (logo + título), pílulas e URLs, com respiro, hierarquia visual e WCAG AAA · 01/12 → `gerar_thumbnail.py` & `skills/legoloop-filmaker-render/SKILL.md`

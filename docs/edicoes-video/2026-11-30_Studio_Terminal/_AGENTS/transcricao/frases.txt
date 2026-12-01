@@ -1,0 +1,21 @@
+[00:00.17 -> 00:07.44] (seg01) Acompanhar juros, inflação, câmbio e múltiplos de mercado costuma exigir dezenas de abas abertas e planilhas quebradas.
+  [pausa 0.38s]
+[00:07.82 -> 00:15.91] (seg02) E se você tivesse o seu próprio terminal financeiro, rápido, limpo e sob o seu controle total, conheça o Estúdio Terminal.
+[00:16.07 -> 00:22.57] (seg03) O estúdio Terminal Conecta você diretamente às séries oficiais do Banco Central pelo sistema BCB-SGS.
+  [pausa 0.42s]
+[00:22.99 -> 00:31.02] (seg04) Em segundos, você acompanha Selic, CDI, IPCA, IGPM, PETAX e Euro em gráficos limpos e histórico completo.
+  [pausa 0.38s]
+[00:31.40 -> 00:35.96] (seg05) Tudo atualizado, sem depender de portais lentos ou cheios de anúncios.
+  [pausa 0.49s]
+[00:36.45 -> 00:44.09] (seg06) Além do cenário macro, você organiza suas watch list de ativos, compara múltiplos e registra notas de pesquisa no mesmo ambiente.
+  [pausa 0.40s]
+[00:44.49 -> 00:53.74] (seg07) O aplicativo roda direto no navegador, no computador com Windows, Massos ou Linux, e também no tablet e no celular, em iOS e Android.
+[00:54.00 -> 01:00.11] (seg08) Por baixo dos panos, o estúdio Terminal roda em Gol com API REST própria e suporte nativo a MCP.
+  [pausa 0.42s]
+[01:00.53 -> 01:07.38] (seg09) Isso permite que seus agentes de inteligência artificial consultem séries macroeconômicas e watch list automaticamente.
+  [pausa 0.40s]
+[01:07.78 -> 01:12.49] (seg10) E a instalação leva um clique no estúdio Launcher ou roda localmente na sua máquina.
+  [pausa 0.80s]
+[01:13.29 -> 01:18.24] (seg11) Menos abas, mais clareza e soberania total sobre seus dados financeiros.
+  [pausa 0.40s]
+[01:18.64 -> 01:23.65] (seg12) Estúdio Terminal da Suite Studio Apps, pronto para sua análise diária.

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "TICK-GC-01",
+    "title": "Contratos, parser deterministico do bastao de handoff e pre-voo dos tres arquivos",
+    "epic_id": "E01",
+    "initiative_id": "GC",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/geminicreator/types.go",
+      "internal/geminicreator/parser.go",
+      "internal/geminicreator/parser_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E01.1",
+      "AC-E01.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/geminicreator/ && go vet ./internal/geminicreator/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-GC-02",
+    "title": "Driver Chrome CDP 9222 com upload dos tres arquivos, envio do prompt e espera de geracao",
+    "epic_id": "E02",
+    "initiative_id": "GC",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-GC-01"
+    ],
+    "target_files": [
+      "internal/geminicreator/chrome_cdp.go",
+      "internal/geminicreator/chrome_driver.go",
+      "internal/geminicreator/chrome_driver_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E02.1",
+      "AC-E02.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/geminicreator/ && go vet ./internal/geminicreator/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-GC-03",
+    "title": "Driver Gemini.exe via Windows UI Automation sem modificacao de binario",
+    "epic_id": "E03",
+    "initiative_id": "GC",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-GC-01"
+    ],
+    "target_files": [
+      "internal/geminicreator/gemini_app.go",
+      "internal/geminicreator/gemini_app_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E03.1",
+      "AC-E03.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/geminicreator/ && go vet ./internal/geminicreator/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-GC-04",
+    "title": "Orquestrador unitario e em lote, recibo CREATOR_RECEIPT.json e subcomando CLI legoloop gemini-creator",
+    "epic_id": "E04",
+    "initiative_id": "GC",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-GC-02",
+      "TICK-GC-03"
+    ],
+    "target_files": [
+      "internal/geminicreator/runner.go",
+      "internal/geminicreator/runner_test.go",
+      "internal/cli/gemini_creator.go",
+      "internal/cli/gemini_creator_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E04.1",
+      "AC-E04.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/geminicreator/ ./internal/cli/ && go build -o bin/legoloop.exe ./cmd/legoloop",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-GC-05",
+    "title": "Canonizacao 5 de 5 (processo, DAG, skill, manual) e validacao de todos os portoes",
+    "epic_id": "E05",
+    "initiative_id": "GC",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-GC-04"
+    ],
+    "target_files": [
+      "processos/legoloop-gemini-creator/manifesto.json",
+      "processos/legoloop-gemini-creator/dag.json",
+      "skills/legoloop-gemini-creator/SKILL.md",
+      "docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md"
+    ],
+    "spec_criteria": [
+      "AC-E05.1"
+    ],
+    "validation_cmd": "go test -count=1 ./... && go vet ./... && go run ./tools/funclen internal && go run ./tools/taxlinter internal cmd loops skills docs/templates",
+    "human_gate_after": true
+  }
+]

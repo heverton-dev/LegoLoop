@@ -1,0 +1,95 @@
+{
+  "schema": "studio-app/1",
+  "slug": "studio-terminal",
+  "name": "Studio Terminal",
+  "version": "1.0.0",
+  "category": "Finanças",
+  "tags": ["mercado", "macro", "bcb", "multiplos"],
+  "api": {
+    "basePath": "/api/v1",
+    "health": "/health"
+  },
+  "scopes": [
+    { "id": "terminal:read", "description": "Ler séries macroeconômicas e watchlists" },
+    { "id": "terminal:write", "description": "Criar e atualizar watchlists e notas de pesquisa" }
+  ],
+  "operations": [
+    {
+      "id": "getMacroSeries",
+      "title": "Consultar série macroeconômica BCB SGS",
+      "description": "Retorna pontos históricos da série macroeconômica solicitada (selic, cdi, ipca, igpm, ptax, eur).",
+      "method": "GET",
+      "path": "/macro/{series}",
+      "scope": "terminal:read",
+      "idempotent": true,
+      "input": { "$ref": "#/schemas/MacroQuery" },
+      "output": { "$ref": "#/schemas/MacroSeries" }
+    },
+    {
+      "id": "listWatchlists",
+      "title": "Listar watchlists do usuário",
+      "description": "Retorna os ativos monitorados na watchlist do usuário.",
+      "method": "GET",
+      "path": "/watchlists",
+      "scope": "terminal:read",
+      "idempotent": true,
+      "input": { "$ref": "#/schemas/Empty" },
+      "output": { "$ref": "#/schemas/WatchlistResponse" }
+    }
+  ],
+  "schemas": {
+    "Empty": {
+      "type": "object",
+      "properties": {}
+    },
+    "MacroQuery": {
+      "type": "object",
+      "required": ["series"],
+      "properties": {
+        "series": { "type": "string", "enum": ["selic", "cdi", "ipca", "igpm", "ptax", "eur"] }
+      }
+    },
+    "MacroSeries": {
+      "type": "object",
+      "required": ["series", "points"],
+      "properties": {
+        "series": { "type": "string" },
+        "source": { "type": "string" },
+        "points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": { "type": "string" },
+              "value": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "WatchlistResponse": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "ticker": { "type": "string" },
+              "name": { "type": "string" },
+              "priceCents": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "expose": ["getMacroSeries", "listWatchlists"]
+  },
+  "codemode": {
+    "namespace": "studioTerminal"
+  }
+}

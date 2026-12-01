@@ -1,0 +1,15 @@
+{
+  "brandName": "Studio Terminal",
+  "handle": "terminal.vpsconexao.org",
+  "tagline": "Suíte Studio Apps · Finanças & Macro BCB · v1.0.0",
+  "badge": "STUDIO APPS · FINANÇAS · v1.0.0",
+  "bg": "#09090B",
+  "panel": "rgba(24, 24, 27, 0.86)",
+  "text": "#FAFAFA",
+  "muted": "#A1A1AA",
+  "accent": "#E2E8F0",
+  "accent2": "#10B981",
+  "statusOk": "#10B981",
+  "font": "Inter, Montserrat, Segoe UI, sans-serif",
+  "logoPath": "Assets/icon-512.png"
+}

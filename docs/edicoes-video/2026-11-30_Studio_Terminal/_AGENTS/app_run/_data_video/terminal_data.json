@@ -1,0 +1,18 @@
+{
+  "sessionSecret": "324760b7cfb8871f35b995739bc689033e758a9857c940f4b38be9b8efc05f74",
+  "users": [
+    {
+      "id": "usr_admin",
+      "email": "admin",
+      "name": "Administrador",
+      "role": "superadmin",
+      "active": true,
+      "salt": "58fcba84f6e27fc9bd9d0126312fb3ff",
+      "passHash": "fd22a088cc6979fbb0faffee7d93f122da376180d5d538e78c94a30fae712dff",
+      "createdAt": "2026-12-01T01:03:05Z"
+    }
+  ],
+  "watchlist": null,
+  "notes": null,
+  "macroCache": {}
+}

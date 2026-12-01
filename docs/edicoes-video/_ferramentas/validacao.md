@@ -1,0 +1,9 @@
+# Validação de Ferramentas — legoloop-filmaker
+
+Registrado na primeira execução real (Fase 6 — `2026-11-30_Studio_Terminal`):
+
+- **Estado (`ver.py`):** validado em 2026-11-30 (escrita atômica em `_AGENTS/projeto.json`).
+- **Narração (`narrar_edgetts.py`):** validado em 2026-11-30 (`pt-BR-ThalitaMultilingualNeural`, 82,66s, WAV 48 kHz `-14 LUFS`).
+- **Transcrição (`transcrever_whisperx.py`):** validado em 2026-11-30 (`CUDA: True`, RTX 3050 6GB, `medium float16`, 191 palavras alinhadas).
+- **Captura de App (`capturar_app.py`):** validado em 2026-11-30 (Playwright 1920x1080 modo Light, 4 telas reais do Studio Terminal).
+- **Remotion (`_ferramentas/remotion/`):** validado em 2026-11-30 (`StudioAppsBlockIntro` 54 frames 1920x1080 H.264 renderizado em ~3s -> `teste_vinheta_v01.mp4`, 103.8 kB).

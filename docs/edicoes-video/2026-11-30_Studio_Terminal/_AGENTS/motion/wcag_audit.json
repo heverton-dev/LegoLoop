@@ -1,0 +1,23 @@
+{
+  "projeto": "2026-11-30_Studio_Terminal",
+  "piso": "WCAG AAA (>= 7.0:1)",
+  "pares": [
+    {"modo": "light", "elemento": "StudioAppsBlockIntro wordmark", "fg": "#09090B", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "dark",  "elemento": "StudioAppsBlockIntro wordmark", "fg": "#FAFAFA", "bg": "#09090B", "min": 7.0},
+    {"modo": "light", "elemento": "Titulo principal Ink", "fg": "#09090B", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "light", "elemento": "Subtitulo Muted", "fg": "#3F3F46", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "light", "elemento": "Acento tecnico Indigo 900", "fg": "#312E81", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "light", "elemento": "Badge texto sobre Pure White", "fg": "#312E81", "bg": "#FFFFFF", "min": 7.0},
+    {"modo": "light", "elemento": "ChaosCard texto sobre Pure White", "fg": "#09090B", "bg": "#FFFFFF", "min": 7.0},
+    {"modo": "light", "elemento": "ChaosCard tag erro (#7F1D1D sobre #FEE2E2)", "fg": "#7F1D1D", "bg": "#FEE2E2", "min": 7.0},
+    {"modo": "light", "elemento": "Card escuro / Selo / Botao texto", "fg": "#FAFAFA", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark",  "elemento": "Modulo 01 Periwinkle sobre #09090B", "fg": "#96A0F8", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark",  "elemento": "Modulo 02 Teal sobre #09090B", "fg": "#5EEAD4", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark",  "elemento": "Modulo 03 Amber sobre #09090B", "fg": "#FCD34D", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark",  "elemento": "Modulo 04 Coral sobre #09090B", "fg": "#FDA4AF", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark",  "elemento": "Titulo e texto principal Dark", "fg": "#FAFAFA", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark",  "elemento": "Texto secundario Dark (#D4D4D8)", "fg": "#D4D4D8", "bg": "#09090B", "min": 7.0},
+    {"modo": "light", "elemento": "Architecture card titulo", "fg": "#09090B", "bg": "#FFFFFF", "min": 7.0},
+    {"modo": "light", "elemento": "Architecture card subtitulo", "fg": "#3F3F46", "bg": "#FFFFFF", "min": 7.0}
+  ]
+}

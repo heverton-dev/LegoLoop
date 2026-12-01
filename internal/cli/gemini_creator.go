@@ -1,0 +1,96 @@
+package cli
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"path/filepath"
+	"strings"
+	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/browser"
+	"github.com/heverton-dev/LegoLoop/internal/geminicreator"
+)
+
+const usoGeminiCreator = `uso: legoloop gemini-creator --spec ARQ --mestre ARQ [--bastao ARQ] [opções]
+
+Opções:
+  --alvo chrome|gemini-app   Alvo de execução (padrão: chrome)
+  --spec ARQ                 Especificação individual do app (.md)
+  --mestre ARQ               Especificação mestre da suíte (.md)
+  --bastao ARQ               Bastão de handoff (.md, opcional na 1ª aplicação; obrigatório da 2ª em diante)
+  --prompt TEXTO             Prompt inicial opcional para a 1ª aplicação sem bastão
+  --projeto DIR              Pasta temática do projeto (cria pacotes, roadmaps, specs, referencias)
+  --origem-referencias DIR   Pasta origem das referências fixas a copiar para o projeto
+  --rodadas N                Rodadas de solicitação + implementação de melhorias (padrão: 2)
+  --nicho TEXTO              Profissão/nicho para o título da conversa (ex.: Analistas)
+  --fixar                    Fixa a conversa ao concluir (padrão: true)
+  --saida DIR                Diretório de saída e recibo (padrão: ./saida-gemini)
+  --dir-specs DIR            Pasta com specs individuais para modo --lote
+  --porta N                  Porta CDP para --alvo chrome (padrão: 9222)
+  --gemini-exe ARQ           Caminho opcional do Gemini.exe para --alvo gemini-app
+  --timeout DUR              Tempo limite por app (padrão: 15m)
+  --lote                     Encadeia o próximo bastão gerado automaticamente
+  --limite N                 Máximo de apps no modo --lote (padrão: 10)
+  --dry-run                  Valida entradas e grava recibo sem acionar o Gemini
+  --json                     Emite o recibo em JSON no stdout
+`
+
+func cmdGeminiCreator(ctx context.Context, args []string, d Deps) int {
+	cfg, comoJSON, ok := parseFlagsGeminiCreator(args, d)
+	if !ok {
+		return 2
+	}
+	rec, err := geminicreator.Executar(ctx, cfg, nil)
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "gemini-creator: %v\n", err)
+		return 1
+	}
+	if comoJSON {
+		enc := json.NewEncoder(d.Stdout)
+		enc.SetIndent("", "  ")
+		_ = enc.Encode(rec)
+		return 0
+	}
+	fmt.Fprintf(d.Stdout, "gemini-creator concluido (%s): %d item(ns), recibo em %s\n",
+		rec.Alvo, len(rec.Itens), filepath.Join(cfg.DirSaida, "CREATOR_RECEIPT.json"))
+	return 0
+}
+
+func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool, bool) {
+	fs := flag.NewFlagSet("gemini-creator", flag.ContinueOnError)
+	fs.SetOutput(d.Stderr)
+	fs.Usage = func() { fmt.Fprint(d.Stderr, usoGeminiCreator) }
+	var alvoStr string
+	var cfg geminicreator.Config
+	var comoJSON bool
+	fs.StringVar(&alvoStr, "alvo", string(geminicreator.AlvoChrome), "alvo: chrome ou gemini-app")
+	fs.StringVar(&cfg.Bastao, "bastao", "", "caminho opcional do bastao de handoff")
+	fs.StringVar(&cfg.Spec, "spec", "", "caminho da spec individual")
+	fs.StringVar(&cfg.Mestre, "mestre", "", "caminho da spec mestre")
+	fs.StringVar(&cfg.PromptInicial, "prompt", "", "prompt inicial opcional para a 1a aplicacao")
+	fs.StringVar(&cfg.Projeto, "projeto", "", "pasta tematica (pacotes, roadmaps, specs, referencias)")
+	fs.StringVar(&cfg.OrigemReferencias, "origem-referencias", "", "origem das referencias fixas")
+	fs.IntVar(&cfg.RodadasAprimoramento, "rodadas", 2, "rodadas de melhoria antes de salvar artefatos")
+	fs.StringVar(&cfg.Nicho, "nicho", "", "profissao ou nicho para nome da conversa")
+	fs.BoolVar(&cfg.FixarConversa, "fixar", true, "fixar conversa no Gemini ao concluir")
+	fs.StringVar(&cfg.DirSaida, "saida", "", "diretorio de saida")
+	fs.StringVar(&cfg.DirSpecs, "dir-specs", "", "diretorio de specs para modo lote")
+	fs.IntVar(&cfg.PortaCDP, "porta", browser.PortaPadrao, "porta CDP do Chrome")
+	fs.StringVar(&cfg.GeminiExe, "gemini-exe", "", "caminho opcional do Gemini.exe")
+	fs.DurationVar(&cfg.Timeout, "timeout", 15*time.Minute, "tempo limite por app")
+	fs.BoolVar(&cfg.Lote, "lote", false, "encadeia proximos bastoes automaticamente")
+	fs.IntVar(&cfg.Limite, "limite", 10, "limite de apps no modo lote")
+	fs.BoolVar(&cfg.DryRun, "dry-run", false, "valida sem executar no Gemini")
+	fs.BoolVar(&comoJSON, "json", false, "saida em JSON")
+	if err := fs.Parse(args); err != nil {
+		return cfg, false, false
+	}
+	cfg.Alvo = geminicreator.Alvo(strings.TrimSpace(alvoStr))
+	if strings.TrimSpace(cfg.Spec) == "" || strings.TrimSpace(cfg.Mestre) == "" {
+		fmt.Fprintln(d.Stderr, "gemini-creator: informe --spec e --mestre (--bastao e opcional na 1a aplicacao)")
+		return cfg, false, false
+	}
+	return cfg, comoJSON, true
+}

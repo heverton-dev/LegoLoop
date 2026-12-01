@@ -1,0 +1,111 @@
+1
+00:00:01,971 --> 00:00:06,236
+Acompanhar juros, inflação, câmbio e múltiplos de mercado costuma
+
+2
+00:00:06,256 --> 00:00:09,240
+exigir dezenas de abas abertas e planilhas quebradas.
+
+3
+00:00:09,620 --> 00:00:12,103
+E se você tivesse o seu próprio terminal financeiro,
+
+4
+00:00:12,364 --> 00:00:15,848
+rápido, limpo e sob o seu controle total, conheça
+
+5
+00:00:15,888 --> 00:00:17,710
+o Estúdio Terminal.
+
+6
+00:00:17,870 --> 00:00:21,271
+O estúdio Terminal Conecta você diretamente às séries oficiais
+
+7
+00:00:21,311 --> 00:00:24,373
+do Banco Central pelo sistema BCB-SGS.
+
+8
+00:00:24,793 --> 00:00:30,455
+Em segundos, você acompanha Selic, CDI, IPCA, IGPM, PETAX
+
+9
+00:00:30,495 --> 00:00:32,816
+e Euro em gráficos limpos e histórico completo.
+
+10
+00:00:33,196 --> 00:00:36,658
+Tudo atualizado, sem depender de portais lentos ou cheios
+
+11
+00:00:36,678 --> 00:00:37,758
+de anúncios.
+
+12
+00:00:38,246 --> 00:00:41,129
+Além do cenário macro, você organiza suas watch list
+
+13
+00:00:41,149 --> 00:00:44,813
+de ativos, compara múltiplos e registra notas de pesquisa
+
+14
+00:00:44,873 --> 00:00:45,894
+no mesmo ambiente.
+
+15
+00:00:46,294 --> 00:00:49,458
+O aplicativo roda direto no navegador, no computador com
+
+16
+00:00:49,538 --> 00:00:52,601
+Windows, Massos ou Linux, e também no tablet e
+
+17
+00:00:52,621 --> 00:00:55,544
+no celular, em iOS e Android.
+
+18
+00:00:55,803 --> 00:00:58,307
+Por baixo dos panos, o estúdio Terminal roda em
+
+19
+00:00:58,387 --> 00:01:01,231
+Gol com API REST própria e suporte nativo a
+
+20
+00:01:01,391 --> 00:01:01,912
+MCP.
+
+21
+00:01:02,333 --> 00:01:05,758
+Isso permite que seus agentes de inteligência artificial consultem
+
+22
+00:01:05,858 --> 00:01:09,183
+séries macroeconômicas e watch list automaticamente.
+
+23
+00:01:09,583 --> 00:01:12,067
+E a instalação leva um clique no estúdio Launcher
+
+24
+00:01:12,368 --> 00:01:14,290
+ou roda localmente na sua máquina.
+
+25
+00:01:15,092 --> 00:01:18,757
+Menos abas, mais clareza e soberania total sobre seus
+
+26
+00:01:18,817 --> 00:01:20,039
+dados financeiros.
+
+27
+00:01:20,440 --> 00:01:24,185
+Estúdio Terminal da Suite Studio Apps, pronto para sua
+
+28
+00:01:24,225 --> 00:01:25,447
+análise diária.

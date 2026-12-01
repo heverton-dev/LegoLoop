@@ -146,6 +146,16 @@
       "id": "AtelierSignatureOutroScene",
       "file": "AtelierSignatureOutroScene.tsx",
       "use_when": "Fechamento autoral pareado à introdução Atelier, com logo oficial em squircle, anel geométrico fino 1px, masked reveal e pílula de domínio."
+    },
+    {
+      "id": "StudioAppsBlockIntro",
+      "file": "StudioAppsBlockIntro.tsx",
+      "use_when": "Vinheta oficial Studio Apps (1,8s / 54f) com encaixe modular dos 4 blocos (#96A0F8, #5EEAD4, #FCD34D, #FDA4AF a 45°) e modos Light/Dark em WCAG AAA."
+    },
+    {
+      "id": "ChaosCardsHook",
+      "file": "ChaosCardsHook.tsx",
+      "use_when": "Gancho com cartões de problema flutuando (borda uniforme nos 4 lados e sombra profunda) em modos Light/Dark validados em WCAG AAA."
     }
   ]
 }

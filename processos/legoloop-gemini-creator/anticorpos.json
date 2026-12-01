@@ -1,0 +1,25 @@
+{
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-gemini-creator",
+  "globais": [],
+  "dominio": [
+    {
+      "assinatura": "sha256:eb1360801f83a001458db547db390f79a9e376dab47a05ee610f415f309e2ec5",
+      "erro": "nome do app extraido com texto entre parenteses do bastao",
+      "antidoto": "remover sufixo a partir do primeiro parentese em preencherIdentidade",
+      "recorrencias": 1,
+      "pacote": "internal/geminicreator",
+      "causa_raiz": "linha Nome visivel no bastao inclui observacao normativa entre parenteses",
+      "timestamp": "2026-11-30T21:33:00Z"
+    },
+    {
+      "assinatura": "sha256:c3954e84afd80edb1d08727176aba644504f69f5d1b9a90a25dbd4acbe487dfe",
+      "erro": "duas aplicacoes criadas na mesma conversa",
+      "antidoto": "sempre navegar para URL de nova conversa limpa antes de ativar modo executor e enviar arquivos",
+      "recorrencias": 1,
+      "pacote": "internal/geminicreator",
+      "causa_raiz": "reuso da aba CDP sem navegar para nova conversa limpa",
+      "timestamp": "2026-12-01T09:50:37Z"
+    }
+  ]
+}

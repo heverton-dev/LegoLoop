@@ -1,0 +1,95 @@
+[
+  {
+    "id": "TICK-SD-01",
+    "title": "Contratos, leitor seguro de .env por perfil e guias passo a passo por provedor",
+    "epic_id": "E01",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/studiodeploy/types.go",
+      "internal/studiodeploy/env_guia.go",
+      "internal/studiodeploy/env_guia_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E01.1",
+      "AC-E01.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/studiodeploy/ && go vet ./internal/studiodeploy/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-02",
+    "title": "Preflight agnostico de zip (Dockerfile e YAML) e cliente Launcher via cookie de sessao",
+    "epic_id": "E02",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-01"
+    ],
+    "target_files": [
+      "internal/studiodeploy/pacote.go",
+      "internal/studiodeploy/launcher_cookie.go",
+      "internal/studiodeploy/launcher_cookie_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E02.1",
+      "AC-E02.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/studiodeploy/ && go vet ./internal/studiodeploy/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-03",
+    "title": "Provisionamento de Launcher novo, Swarm direto via SSH e repositorio satelite GitHub",
+    "epic_id": "E03",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-02"
+    ],
+    "target_files": [
+      "internal/studiodeploy/swarm_ssh.go",
+      "internal/studiodeploy/github_satelite.go",
+      "internal/studiodeploy/infra_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E03.1",
+      "AC-E03.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/studiodeploy/ && go vet ./internal/studiodeploy/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-04",
+    "title": "Orquestrador com esteira para-deploy para em-producao, subcomando studio-deploy e canonizacao 5 de 5",
+    "epic_id": "E04",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-03"
+    ],
+    "target_files": [
+      "internal/studiodeploy/runner.go",
+      "internal/studiodeploy/runner_test.go",
+      "internal/cli/studio_deploy.go",
+      "internal/cli/studio_deploy_test.go",
+      "processos/legoloop-studio-deploy/pipeline.dag.json",
+      "skills/legoloop-studio-deploy/SKILL.md"
+    ],
+    "spec_criteria": [
+      "AC-E04.1",
+      "AC-E04.2"
+    ],
+    "validation_cmd": "go test -count=1 -cover ./internal/studiodeploy/ && go build -o bin/legoloop.exe ./cmd/legoloop",
+    "human_gate_after": true
+  }
+]

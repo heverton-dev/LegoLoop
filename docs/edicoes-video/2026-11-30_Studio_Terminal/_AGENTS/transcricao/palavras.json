@@ -1,0 +1,2466 @@
+{
+  "segments": [
+    {
+      "start": 0.171,
+      "end": 7.44,
+      "text": " Acompanhar juros, inflação, câmbio e múltiplos de mercado costuma exigir dezenas de abas abertas e planilhas quebradas.",
+      "words": [
+        {
+          "word": "Acompanhar",
+          "start": 0.171,
+          "end": 0.732,
+          "score": 0.829
+        },
+        {
+          "word": "juros,",
+          "start": 0.872,
+          "end": 1.293,
+          "score": 0.987
+        },
+        {
+          "word": "inflação,",
+          "start": 1.433,
+          "end": 2.134,
+          "score": 0.893
+        },
+        {
+          "word": "câmbio",
+          "start": 2.294,
+          "end": 2.674,
+          "score": 1.0
+        },
+        {
+          "word": "e",
+          "start": 2.814,
+          "end": 2.894,
+          "score": 0.748
+        },
+        {
+          "word": "múltiplos",
+          "start": 2.995,
+          "end": 3.455,
+          "score": 0.868
+        },
+        {
+          "word": "de",
+          "start": 3.475,
+          "end": 3.535,
+          "score": 0.865
+        },
+        {
+          "word": "mercado",
+          "start": 3.575,
+          "end": 4.056,
+          "score": 0.891
+        },
+        {
+          "word": "costuma",
+          "start": 4.116,
+          "end": 4.436,
+          "score": 0.921
+        },
+        {
+          "word": "exigir",
+          "start": 4.456,
+          "end": 4.837,
+          "score": 0.915
+        },
+        {
+          "word": "dezenas",
+          "start": 4.877,
+          "end": 5.317,
+          "score": 0.935
+        },
+        {
+          "word": "de",
+          "start": 5.357,
+          "end": 5.417,
+          "score": 0.988
+        },
+        {
+          "word": "abas",
+          "start": 5.478,
+          "end": 5.678,
+          "score": 0.798
+        },
+        {
+          "word": "abertas",
+          "start": 5.738,
+          "end": 6.238,
+          "score": 0.929
+        },
+        {
+          "word": "e",
+          "start": 6.258,
+          "end": 6.298,
+          "score": 0.999
+        },
+        {
+          "word": "planilhas",
+          "start": 6.359,
+          "end": 6.799,
+          "score": 0.873
+        },
+        {
+          "word": "quebradas.",
+          "start": 6.839,
+          "end": 7.44,
+          "score": 0.867
+        }
+      ],
+      "avg_logprob": -0.0557812496026357
+    },
+    {
+      "start": 7.82,
+      "end": 15.91,
+      "text": "E se você tivesse o seu próprio terminal financeiro, rápido, limpo e sob o seu controle total, conheça o Estúdio Terminal.",
+      "words": [
+        {
+          "word": "E",
+          "start": 7.82,
+          "end": 7.86,
+          "score": 0.97
+        },
+        {
+          "word": "se",
+          "start": 7.9,
+          "end": 7.96,
+          "score": 0.987
+        },
+        {
+          "word": "você",
+          "start": 7.981,
+          "end": 8.181,
+          "score": 0.979
+        },
+        {
+          "word": "tivesse",
+          "start": 8.221,
+          "end": 8.621,
+          "score": 0.99
+        },
+        {
+          "word": "o",
+          "start": 8.641,
+          "end": 8.661,
+          "score": 0.411
+        },
+        {
+          "word": "seu",
+          "start": 8.701,
+          "end": 8.822,
+          "score": 1.0
+        },
+        {
+          "word": "próprio",
+          "start": 8.942,
+          "end": 9.242,
+          "score": 0.93
+        },
+        {
+          "word": "terminal",
+          "start": 9.282,
+          "end": 9.643,
+          "score": 0.889
+        },
+        {
+          "word": "financeiro,",
+          "start": 9.683,
+          "end": 10.303,
+          "score": 0.982
+        },
+        {
+          "word": "rápido,",
+          "start": 10.564,
+          "end": 11.044,
+          "score": 0.953
+        },
+        {
+          "word": "limpo",
+          "start": 11.304,
+          "end": 11.705,
+          "score": 0.97
+        },
+        {
+          "word": "e",
+          "start": 11.805,
+          "end": 11.845,
+          "score": 1.0
+        },
+        {
+          "word": "sob",
+          "start": 11.945,
+          "end": 12.085,
+          "score": 0.994
+        },
+        {
+          "word": "o",
+          "start": 12.105,
+          "end": 12.125,
+          "score": 0.003
+        },
+        {
+          "word": "seu",
+          "start": 12.166,
+          "end": 12.266,
+          "score": 0.994
+        },
+        {
+          "word": "controle",
+          "start": 12.306,
+          "end": 12.686,
+          "score": 0.877
+        },
+        {
+          "word": "total,",
+          "start": 12.726,
+          "end": 13.147,
+          "score": 0.998
+        },
+        {
+          "word": "conheça",
+          "start": 13.527,
+          "end": 14.048,
+          "score": 0.832
+        },
+        {
+          "word": "o",
+          "start": 14.088,
+          "end": 14.128,
+          "score": 0.912
+        },
+        {
+          "word": "Estúdio",
+          "start": 14.188,
+          "end": 14.689,
+          "score": 0.93
+        },
+        {
+          "word": "Terminal.",
+          "start": 14.789,
+          "end": 15.91,
+          "score": 1.0
+        }
+      ],
+      "avg_logprob": -0.0557812496026357
+    },
+    {
+      "start": 16.07,
+      "end": 22.573,
+      "text": " O estúdio Terminal Conecta você diretamente às séries oficiais do Banco Central pelo sistema BCB-SGS.",
+      "words": [
+        {
+          "word": "O",
+          "start": 16.07,
+          "end": 16.11,
+          "score": 0.973
+        },
+        {
+          "word": "estúdio",
+          "start": 16.15,
+          "end": 16.51,
+          "score": 0.909
+        },
+        {
+          "word": "Terminal",
+          "start": 16.57,
+          "end": 16.91,
+          "score": 0.969
+        },
+        {
+          "word": "Conecta",
+          "start": 16.97,
+          "end": 17.431,
+          "score": 0.959
+        },
+        {
+          "word": "você",
+          "start": 17.471,
+          "end": 17.711,
+          "score": 0.815
+        },
+        {
+          "word": "diretamente",
+          "start": 17.771,
+          "end": 18.431,
+          "score": 0.889
+        },
+        {
+          "word": "às",
+          "start": 18.471,
+          "end": 18.531,
+          "score": 0.254
+        },
+        {
+          "word": "séries",
+          "start": 18.631,
+          "end": 18.911,
+          "score": 0.813
+        },
+        {
+          "word": "oficiais",
+          "start": 18.951,
+          "end": 19.471,
+          "score": 0.972
+        },
+        {
+          "word": "do",
+          "start": 19.511,
+          "end": 19.591,
+          "score": 0.75
+        },
+        {
+          "word": "Banco",
+          "start": 19.692,
+          "end": 19.952,
+          "score": 0.857
+        },
+        {
+          "word": "Central",
+          "start": 20.012,
+          "end": 20.472,
+          "score": 0.862
+        },
+        {
+          "word": "pelo",
+          "start": 20.512,
+          "end": 20.692,
+          "score": 0.914
+        },
+        {
+          "word": "sistema",
+          "start": 20.732,
+          "end": 21.112,
+          "score": 0.891
+        },
+        {
+          "word": "BCB-SGS.",
+          "start": 21.212,
+          "end": 22.573,
+          "score": 0.83
+        }
+      ],
+      "avg_logprob": -0.0958639730425442
+    },
+    {
+      "start": 22.993,
+      "end": 31.016,
+      "text": "Em segundos, você acompanha Selic, CDI, IPCA, IGPM, PETAX e Euro em gráficos limpos e histórico completo.",
+      "words": [
+        {
+          "word": "Em",
+          "start": 22.993,
+          "end": 23.073,
+          "score": 1.0
+        },
+        {
+          "word": "segundos,",
+          "start": 23.133,
+          "end": 23.653,
+          "score": 0.995
+        },
+        {
+          "word": "você",
+          "start": 23.833,
+          "end": 24.013,
+          "score": 0.875
+        },
+        {
+          "word": "acompanha",
+          "start": 24.053,
+          "end": 24.513,
+          "score": 0.849
+        },
+        {
+          "word": "Selic,",
+          "start": 24.593,
+          "end": 25.074,
+          "score": 0.878
+        },
+        {
+          "word": "CDI,",
+          "start": 25.334,
+          "end": 25.874,
+          "score": 0.925
+        },
+        {
+          "word": "IPCA,",
+          "start": 26.074,
+          "end": 26.794,
+          "score": 0.809
+        },
+        {
+          "word": "IGPM,",
+          "start": 27.014,
+          "end": 27.835,
+          "score": 0.763
+        },
+        {
+          "word": "PETAX",
+          "start": 28.015,
+          "end": 28.655,
+          "score": 0.76
+        },
+        {
+          "word": "e",
+          "start": 28.695,
+          "end": 28.755,
+          "score": 0.745
+        },
+        {
+          "word": "Euro",
+          "start": 28.835,
+          "end": 29.015,
+          "score": 0.982
+        },
+        {
+          "word": "em",
+          "start": 29.035,
+          "end": 29.095,
+          "score": 0.997
+        },
+        {
+          "word": "gráficos",
+          "start": 29.135,
+          "end": 29.555,
+          "score": 0.912
+        },
+        {
+          "word": "limpos",
+          "start": 29.615,
+          "end": 29.896,
+          "score": 0.834
+        },
+        {
+          "word": "e",
+          "start": 29.916,
+          "end": 29.936,
+          "score": 0.0
+        },
+        {
+          "word": "histórico",
+          "start": 29.956,
+          "end": 30.436,
+          "score": 0.882
+        },
+        {
+          "word": "completo.",
+          "start": 30.476,
+          "end": 31.016,
+          "score": 0.901
+        }
+      ],
+      "avg_logprob": -0.0958639730425442
+    },
+    {
+      "start": 31.396,
+      "end": 35.958,
+      "text": "Tudo atualizado, sem depender de portais lentos ou cheios de anúncios.",
+      "words": [
+        {
+          "word": "Tudo",
+          "start": 31.396,
+          "end": 31.596,
+          "score": 1.0
+        },
+        {
+          "word": "atualizado,",
+          "start": 31.636,
+          "end": 32.317,
+          "score": 0.908
+        },
+        {
+          "word": "sem",
+          "start": 32.577,
+          "end": 32.717,
+          "score": 0.998
+        },
+        {
+          "word": "depender",
+          "start": 32.757,
+          "end": 33.237,
+          "score": 0.935
+        },
+        {
+          "word": "de",
+          "start": 33.277,
+          "end": 33.337,
+          "score": 0.76
+        },
+        {
+          "word": "portais",
+          "start": 33.397,
+          "end": 33.777,
+          "score": 0.929
+        },
+        {
+          "word": "lentos",
+          "start": 33.877,
+          "end": 34.317,
+          "score": 0.966
+        },
+        {
+          "word": "ou",
+          "start": 34.357,
+          "end": 34.437,
+          "score": 0.834
+        },
+        {
+          "word": "cheios",
+          "start": 34.577,
+          "end": 34.858,
+          "score": 0.806
+        },
+        {
+          "word": "de",
+          "start": 34.878,
+          "end": 34.938,
+          "score": 1.0
+        },
+        {
+          "word": "anúncios.",
+          "start": 34.978,
+          "end": 35.958,
+          "score": 0.998
+        }
+      ],
+      "avg_logprob": -0.0958639730425442
+    },
+    {
+      "start": 36.446,
+      "end": 44.094,
+      "text": " Além do cenário macro, você organiza suas watch list de ativos, compara múltiplos e registra notas de pesquisa no mesmo ambiente.",
+      "words": [
+        {
+          "word": "Além",
+          "start": 36.446,
+          "end": 36.666,
+          "score": 0.936
+        },
+        {
+          "word": "do",
+          "start": 36.686,
+          "end": 36.766,
+          "score": 0.738
+        },
+        {
+          "word": "cenário",
+          "start": 36.826,
+          "end": 37.167,
+          "score": 0.811
+        },
+        {
+          "word": "macro,",
+          "start": 37.207,
+          "end": 37.547,
+          "score": 0.918
+        },
+        {
+          "word": "você",
+          "start": 37.747,
+          "end": 37.908,
+          "score": 1.0
+        },
+        {
+          "word": "organiza",
+          "start": 37.948,
+          "end": 38.368,
+          "score": 0.907
+        },
+        {
+          "word": "suas",
+          "start": 38.448,
+          "end": 38.789,
+          "score": 0.765
+        },
+        {
+          "word": "watch",
+          "start": 38.809,
+          "end": 39.109,
+          "score": 0.603
+        },
+        {
+          "word": "list",
+          "start": 39.189,
+          "end": 39.329,
+          "score": 0.506
+        },
+        {
+          "word": "de",
+          "start": 39.349,
+          "end": 39.409,
+          "score": 0.974
+        },
+        {
+          "word": "ativos,",
+          "start": 39.449,
+          "end": 40.03,
+          "score": 0.978
+        },
+        {
+          "word": "compara",
+          "start": 40.19,
+          "end": 40.55,
+          "score": 0.874
+        },
+        {
+          "word": "múltiplos",
+          "start": 40.67,
+          "end": 41.191,
+          "score": 0.836
+        },
+        {
+          "word": "e",
+          "start": 41.231,
+          "end": 41.271,
+          "score": 0.637
+        },
+        {
+          "word": "registra",
+          "start": 41.331,
+          "end": 41.812,
+          "score": 0.854
+        },
+        {
+          "word": "notas",
+          "start": 41.952,
+          "end": 42.312,
+          "score": 0.999
+        },
+        {
+          "word": "de",
+          "start": 42.352,
+          "end": 42.412,
+          "score": 0.885
+        },
+        {
+          "word": "pesquisa",
+          "start": 42.472,
+          "end": 43.013,
+          "score": 0.875
+        },
+        {
+          "word": "no",
+          "start": 43.073,
+          "end": 43.173,
+          "score": 0.832
+        },
+        {
+          "word": "mesmo",
+          "start": 43.253,
+          "end": 43.513,
+          "score": 0.987
+        },
+        {
+          "word": "ambiente.",
+          "start": 43.553,
+          "end": 44.094,
+          "score": 0.845
+        }
+      ],
+      "avg_logprob": -0.08539496486385663
+    },
+    {
+      "start": 44.494,
+      "end": 53.744,
+      "text": "O aplicativo roda direto no navegador, no computador com Windows, Massos ou Linux, e também no tablet e no celular, em iOS e Android.",
+      "words": [
+        {
+          "word": "O",
+          "start": 44.494,
+          "end": 44.534,
+          "score": 0.764
+        },
+        {
+          "word": "aplicativo",
+          "start": 44.575,
+          "end": 45.275,
+          "score": 0.93
+        },
+        {
+          "word": "roda",
+          "start": 45.355,
+          "end": 45.556,
+          "score": 0.875
+        },
+        {
+          "word": "direto",
+          "start": 45.596,
+          "end": 45.936,
+          "score": 0.914
+        },
+        {
+          "word": "no",
+          "start": 45.956,
+          "end": 46.016,
+          "score": 0.998
+        },
+        {
+          "word": "navegador,",
+          "start": 46.056,
+          "end": 46.717,
+          "score": 0.925
+        },
+        {
+          "word": "no",
+          "start": 46.877,
+          "end": 46.937,
+          "score": 0.994
+        },
+        {
+          "word": "computador",
+          "start": 46.977,
+          "end": 47.457,
+          "score": 0.876
+        },
+        {
+          "word": "com",
+          "start": 47.518,
+          "end": 47.658,
+          "score": 0.83
+        },
+        {
+          "word": "Windows,",
+          "start": 47.738,
+          "end": 48.198,
+          "score": 0.994
+        },
+        {
+          "word": "Massos",
+          "start": 48.398,
+          "end": 48.839,
+          "score": 0.884
+        },
+        {
+          "word": "ou",
+          "start": 48.879,
+          "end": 48.979,
+          "score": 0.748
+        },
+        {
+          "word": "Linux,",
+          "start": 49.039,
+          "end": 49.48,
+          "score": 1.0
+        },
+        {
+          "word": "e",
+          "start": 49.66,
+          "end": 49.7,
+          "score": 0.657
+        },
+        {
+          "word": "também",
+          "start": 49.74,
+          "end": 50.04,
+          "score": 0.997
+        },
+        {
+          "word": "no",
+          "start": 50.06,
+          "end": 50.14,
+          "score": 0.792
+        },
+        {
+          "word": "tablet",
+          "start": 50.22,
+          "end": 50.641,
+          "score": 0.883
+        },
+        {
+          "word": "e",
+          "start": 50.741,
+          "end": 50.801,
+          "score": 0.672
+        },
+        {
+          "word": "no",
+          "start": 50.821,
+          "end": 50.901,
+          "score": 0.984
+        },
+        {
+          "word": "celular,",
+          "start": 50.961,
+          "end": 51.462,
+          "score": 0.924
+        },
+        {
+          "word": "em",
+          "start": 51.682,
+          "end": 51.822,
+          "score": 0.758
+        },
+        {
+          "word": "iOS",
+          "start": 51.842,
+          "end": 52.463,
+          "score": 0.675
+        },
+        {
+          "word": "e",
+          "start": 52.603,
+          "end": 52.683,
+          "score": 0.75
+        },
+        {
+          "word": "Android.",
+          "start": 52.723,
+          "end": 53.744,
+          "score": 0.89
+        }
+      ],
+      "avg_logprob": -0.08539496486385663
+    },
+    {
+      "start": 54.003,
+      "end": 60.112,
+      "text": " Por baixo dos panos, o estúdio Terminal roda em Gol com API REST própria e suporte nativo a MCP.",
+      "words": [
+        {
+          "word": "Por",
+          "start": 54.003,
+          "end": 54.123,
+          "score": 0.849
+        },
+        {
+          "word": "baixo",
+          "start": 54.183,
+          "end": 54.464,
+          "score": 0.998
+        },
+        {
+          "word": "dos",
+          "start": 54.504,
+          "end": 54.624,
+          "score": 0.833
+        },
+        {
+          "word": "panos,",
+          "start": 54.684,
+          "end": 55.065,
+          "score": 0.965
+        },
+        {
+          "word": "o",
+          "start": 55.285,
+          "end": 55.325,
+          "score": 0.504
+        },
+        {
+          "word": "estúdio",
+          "start": 55.365,
+          "end": 55.726,
+          "score": 0.804
+        },
+        {
+          "word": "Terminal",
+          "start": 55.786,
+          "end": 56.166,
+          "score": 0.936
+        },
+        {
+          "word": "roda",
+          "start": 56.246,
+          "end": 56.427,
+          "score": 0.922
+        },
+        {
+          "word": "em",
+          "start": 56.447,
+          "end": 56.507,
+          "score": 0.284
+        },
+        {
+          "word": "Gol",
+          "start": 56.587,
+          "end": 56.787,
+          "score": 0.64
+        },
+        {
+          "word": "com",
+          "start": 56.847,
+          "end": 56.987,
+          "score": 0.766
+        },
+        {
+          "word": "API",
+          "start": 57.088,
+          "end": 57.408,
+          "score": 0.784
+        },
+        {
+          "word": "REST",
+          "start": 57.488,
+          "end": 57.689,
+          "score": 0.709
+        },
+        {
+          "word": "própria",
+          "start": 57.769,
+          "end": 58.149,
+          "score": 0.854
+        },
+        {
+          "word": "e",
+          "start": 58.269,
+          "end": 58.309,
+          "score": 0.994
+        },
+        {
+          "word": "suporte",
+          "start": 58.39,
+          "end": 58.81,
+          "score": 0.921
+        },
+        {
+          "word": "nativo",
+          "start": 58.85,
+          "end": 59.351,
+          "score": 0.922
+        },
+        {
+          "word": "a",
+          "start": 59.391,
+          "end": 59.431,
+          "score": 0.998
+        },
+        {
+          "word": "MCP.",
+          "start": 59.591,
+          "end": 60.112,
+          "score": 0.865
+        }
+      ],
+      "avg_logprob": -0.10762391965193994
+    },
+    {
+      "start": 60.533,
+      "end": 67.383,
+      "text": "Isso permite que seus agentes de inteligência artificial consultem séries macroeconômicas e watch list automaticamente.",
+      "words": [
+        {
+          "word": "Isso",
+          "start": 60.533,
+          "end": 60.733,
+          "score": 0.875
+        },
+        {
+          "word": "permite",
+          "start": 60.793,
+          "end": 61.234,
+          "score": 0.9
+        },
+        {
+          "word": "que",
+          "start": 61.254,
+          "end": 61.334,
+          "score": 0.833
+        },
+        {
+          "word": "seus",
+          "start": 61.394,
+          "end": 61.534,
+          "score": 0.793
+        },
+        {
+          "word": "agentes",
+          "start": 61.594,
+          "end": 62.055,
+          "score": 0.915
+        },
+        {
+          "word": "de",
+          "start": 62.075,
+          "end": 62.135,
+          "score": 1.0
+        },
+        {
+          "word": "inteligência",
+          "start": 62.175,
+          "end": 62.736,
+          "score": 0.889
+        },
+        {
+          "word": "artificial",
+          "start": 62.756,
+          "end": 63.377,
+          "score": 0.867
+        },
+        {
+          "word": "consultem",
+          "start": 63.437,
+          "end": 63.958,
+          "score": 0.911
+        },
+        {
+          "word": "séries",
+          "start": 64.058,
+          "end": 64.378,
+          "score": 0.804
+        },
+        {
+          "word": "macroeconômicas",
+          "start": 64.459,
+          "end": 65.46,
+          "score": 0.951
+        },
+        {
+          "word": "e",
+          "start": 65.52,
+          "end": 65.58,
+          "score": 0.667
+        },
+        {
+          "word": "watch",
+          "start": 65.68,
+          "end": 65.961,
+          "score": 0.509
+        },
+        {
+          "word": "list",
+          "start": 66.041,
+          "end": 66.361,
+          "score": 0.639
+        },
+        {
+          "word": "automaticamente.",
+          "start": 66.421,
+          "end": 67.383,
+          "score": 0.959
+        }
+      ],
+      "avg_logprob": -0.10762391965193994
+    },
+    {
+      "start": 67.783,
+      "end": 72.49,
+      "text": "E a instalação leva um clique no estúdio Launcher ou roda localmente na sua máquina.",
+      "words": [
+        {
+          "word": "E",
+          "start": 67.783,
+          "end": 67.864,
+          "score": 0.73
+        },
+        {
+          "word": "a",
+          "start": 67.884,
+          "end": 67.924,
+          "score": 0.517
+        },
+        {
+          "word": "instalação",
+          "start": 67.964,
+          "end": 68.545,
+          "score": 0.791
+        },
+        {
+          "word": "leva",
+          "start": 68.625,
+          "end": 68.825,
+          "score": 1.0
+        },
+        {
+          "word": "um",
+          "start": 68.865,
+          "end": 68.925,
+          "score": 0.75
+        },
+        {
+          "word": "clique",
+          "start": 68.985,
+          "end": 69.266,
+          "score": 0.779
+        },
+        {
+          "word": "no",
+          "start": 69.306,
+          "end": 69.386,
+          "score": 0.673
+        },
+        {
+          "word": "estúdio",
+          "start": 69.406,
+          "end": 69.766,
+          "score": 0.902
+        },
+        {
+          "word": "Launcher",
+          "start": 69.827,
+          "end": 70.267,
+          "score": 0.556
+        },
+        {
+          "word": "ou",
+          "start": 70.568,
+          "end": 70.668,
+          "score": 0.71
+        },
+        {
+          "word": "roda",
+          "start": 70.768,
+          "end": 71.048,
+          "score": 1.0
+        },
+        {
+          "word": "localmente",
+          "start": 71.128,
+          "end": 71.709,
+          "score": 0.95
+        },
+        {
+          "word": "na",
+          "start": 71.729,
+          "end": 71.829,
+          "score": 0.833
+        },
+        {
+          "word": "sua",
+          "start": 71.89,
+          "end": 72.03,
+          "score": 0.829
+        },
+        {
+          "word": "máquina.",
+          "start": 72.09,
+          "end": 72.49,
+          "score": 0.812
+        }
+      ],
+      "avg_logprob": -0.10762391965193994
+    },
+    {
+      "start": 73.292,
+      "end": 78.239,
+      "text": "Menos abas, mais clareza e soberania total sobre seus dados financeiros.",
+      "words": [
+        {
+          "word": "Menos",
+          "start": 73.292,
+          "end": 73.632,
+          "score": 0.899
+        },
+        {
+          "word": "abas,",
+          "start": 73.732,
+          "end": 74.073,
+          "score": 0.902
+        },
+        {
+          "word": "mais",
+          "start": 74.273,
+          "end": 74.493,
+          "score": 0.992
+        },
+        {
+          "word": "clareza",
+          "start": 74.554,
+          "end": 75.074,
+          "score": 0.948
+        },
+        {
+          "word": "e",
+          "start": 75.215,
+          "end": 75.275,
+          "score": 0.767
+        },
+        {
+          "word": "soberania",
+          "start": 75.355,
+          "end": 75.896,
+          "score": 0.849
+        },
+        {
+          "word": "total",
+          "start": 75.976,
+          "end": 76.456,
+          "score": 0.933
+        },
+        {
+          "word": "sobre",
+          "start": 76.516,
+          "end": 76.717,
+          "score": 0.992
+        },
+        {
+          "word": "seus",
+          "start": 76.777,
+          "end": 76.957,
+          "score": 0.99
+        },
+        {
+          "word": "dados",
+          "start": 77.017,
+          "end": 77.318,
+          "score": 0.927
+        },
+        {
+          "word": "financeiros.",
+          "start": 77.398,
+          "end": 78.239,
+          "score": 0.965
+        }
+      ],
+      "avg_logprob": -0.10762391965193994
+    },
+    {
+      "start": 78.64,
+      "end": 83.647,
+      "text": "Estúdio Terminal da Suite Studio Apps, pronto para sua análise diária.",
+      "words": [
+        {
+          "word": "Estúdio",
+          "start": 78.64,
+          "end": 79.1,
+          "score": 0.888
+        },
+        {
+          "word": "Terminal",
+          "start": 79.2,
+          "end": 79.701,
+          "score": 0.915
+        },
+        {
+          "word": "da",
+          "start": 79.942,
+          "end": 80.042,
+          "score": 0.995
+        },
+        {
+          "word": "Suite",
+          "start": 80.162,
+          "end": 80.542,
+          "score": 0.779
+        },
+        {
+          "word": "Studio",
+          "start": 80.623,
+          "end": 81.083,
+          "score": 0.871
+        },
+        {
+          "word": "Apps,",
+          "start": 81.203,
+          "end": 81.504,
+          "score": 0.812
+        },
+        {
+          "word": "pronto",
+          "start": 81.704,
+          "end": 82.025,
+          "score": 0.815
+        },
+        {
+          "word": "para",
+          "start": 82.065,
+          "end": 82.185,
+          "score": 0.862
+        },
+        {
+          "word": "sua",
+          "start": 82.265,
+          "end": 82.385,
+          "score": 1.0
+        },
+        {
+          "word": "análise",
+          "start": 82.425,
+          "end": 82.926,
+          "score": 0.952
+        },
+        {
+          "word": "diária.",
+          "start": 82.966,
+          "end": 83.647,
+          "score": 1.0
+        }
+      ],
+      "avg_logprob": -0.10762391965193994
+    }
+  ],
+  "word_segments": [
+    {
+      "word": "Acompanhar",
+      "start": 0.171,
+      "end": 0.732,
+      "score": 0.829
+    },
+    {
+      "word": "juros,",
+      "start": 0.872,
+      "end": 1.293,
+      "score": 0.987
+    },
+    {
+      "word": "inflação,",
+      "start": 1.433,
+      "end": 2.134,
+      "score": 0.893
+    },
+    {
+      "word": "câmbio",
+      "start": 2.294,
+      "end": 2.674,
+      "score": 1.0
+    },
+    {
+      "word": "e",
+      "start": 2.814,
+      "end": 2.894,
+      "score": 0.748
+    },
+    {
+      "word": "múltiplos",
+      "start": 2.995,
+      "end": 3.455,
+      "score": 0.868
+    },
+    {
+      "word": "de",
+      "start": 3.475,
+      "end": 3.535,
+      "score": 0.865
+    },
+    {
+      "word": "mercado",
+      "start": 3.575,
+      "end": 4.056,
+      "score": 0.891
+    },
+    {
+      "word": "costuma",
+      "start": 4.116,
+      "end": 4.436,
+      "score": 0.921
+    },
+    {
+      "word": "exigir",
+      "start": 4.456,
+      "end": 4.837,
+      "score": 0.915
+    },
+    {
+      "word": "dezenas",
+      "start": 4.877,
+      "end": 5.317,
+      "score": 0.935
+    },
+    {
+      "word": "de",
+      "start": 5.357,
+      "end": 5.417,
+      "score": 0.988
+    },
+    {
+      "word": "abas",
+      "start": 5.478,
+      "end": 5.678,
+      "score": 0.798
+    },
+    {
+      "word": "abertas",
+      "start": 5.738,
+      "end": 6.238,
+      "score": 0.929
+    },
+    {
+      "word": "e",
+      "start": 6.258,
+      "end": 6.298,
+      "score": 0.999
+    },
+    {
+      "word": "planilhas",
+      "start": 6.359,
+      "end": 6.799,
+      "score": 0.873
+    },
+    {
+      "word": "quebradas.",
+      "start": 6.839,
+      "end": 7.44,
+      "score": 0.867
+    },
+    {
+      "word": "E",
+      "start": 7.82,
+      "end": 7.86,
+      "score": 0.97
+    },
+    {
+      "word": "se",
+      "start": 7.9,
+      "end": 7.96,
+      "score": 0.987
+    },
+    {
+      "word": "você",
+      "start": 7.981,
+      "end": 8.181,
+      "score": 0.979
+    },
+    {
+      "word": "tivesse",
+      "start": 8.221,
+      "end": 8.621,
+      "score": 0.99
+    },
+    {
+      "word": "o",
+      "start": 8.641,
+      "end": 8.661,
+      "score": 0.411
+    },
+    {
+      "word": "seu",
+      "start": 8.701,
+      "end": 8.822,
+      "score": 1.0
+    },
+    {
+      "word": "próprio",
+      "start": 8.942,
+      "end": 9.242,
+      "score": 0.93
+    },
+    {
+      "word": "terminal",
+      "start": 9.282,
+      "end": 9.643,
+      "score": 0.889
+    },
+    {
+      "word": "financeiro,",
+      "start": 9.683,
+      "end": 10.303,
+      "score": 0.982
+    },
+    {
+      "word": "rápido,",
+      "start": 10.564,
+      "end": 11.044,
+      "score": 0.953
+    },
+    {
+      "word": "limpo",
+      "start": 11.304,
+      "end": 11.705,
+      "score": 0.97
+    },
+    {
+      "word": "e",
+      "start": 11.805,
+      "end": 11.845,
+      "score": 1.0
+    },
+    {
+      "word": "sob",
+      "start": 11.945,
+      "end": 12.085,
+      "score": 0.994
+    },
+    {
+      "word": "o",
+      "start": 12.105,
+      "end": 12.125,
+      "score": 0.003
+    },
+    {
+      "word": "seu",
+      "start": 12.166,
+      "end": 12.266,
+      "score": 0.994
+    },
+    {
+      "word": "controle",
+      "start": 12.306,
+      "end": 12.686,
+      "score": 0.877
+    },
+    {
+      "word": "total,",
+      "start": 12.726,
+      "end": 13.147,
+      "score": 0.998
+    },
+    {
+      "word": "conheça",
+      "start": 13.527,
+      "end": 14.048,
+      "score": 0.832
+    },
+    {
+      "word": "o",
+      "start": 14.088,
+      "end": 14.128,
+      "score": 0.912
+    },
+    {
+      "word": "Estúdio",
+      "start": 14.188,
+      "end": 14.689,
+      "score": 0.93
+    },
+    {
+      "word": "Terminal.",
+      "start": 14.789,
+      "end": 15.91,
+      "score": 1.0
+    },
+    {
+      "word": "O",
+      "start": 16.07,
+      "end": 16.11,
+      "score": 0.973
+    },
+    {
+      "word": "estúdio",
+      "start": 16.15,
+      "end": 16.51,
+      "score": 0.909
+    },
+    {
+      "word": "Terminal",
+      "start": 16.57,
+      "end": 16.91,
+      "score": 0.969
+    },
+    {
+      "word": "Conecta",
+      "start": 16.97,
+      "end": 17.431,
+      "score": 0.959
+    },
+    {
+      "word": "você",
+      "start": 17.471,
+      "end": 17.711,
+      "score": 0.815
+    },
+    {
+      "word": "diretamente",
+      "start": 17.771,
+      "end": 18.431,
+      "score": 0.889
+    },
+    {
+      "word": "às",
+      "start": 18.471,
+      "end": 18.531,
+      "score": 0.254
+    },
+    {
+      "word": "séries",
+      "start": 18.631,
+      "end": 18.911,
+      "score": 0.813
+    },
+    {
+      "word": "oficiais",
+      "start": 18.951,
+      "end": 19.471,
+      "score": 0.972
+    },
+    {
+      "word": "do",
+      "start": 19.511,
+      "end": 19.591,
+      "score": 0.75
+    },
+    {
+      "word": "Banco",
+      "start": 19.692,
+      "end": 19.952,
+      "score": 0.857
+    },
+    {
+      "word": "Central",
+      "start": 20.012,
+      "end": 20.472,
+      "score": 0.862
+    },
+    {
+      "word": "pelo",
+      "start": 20.512,
+      "end": 20.692,
+      "score": 0.914
+    },
+    {
+      "word": "sistema",
+      "start": 20.732,
+      "end": 21.112,
+      "score": 0.891
+    },
+    {
+      "word": "BCB-SGS.",
+      "start": 21.212,
+      "end": 22.573,
+      "score": 0.83
+    },
+    {
+      "word": "Em",
+      "start": 22.993,
+      "end": 23.073,
+      "score": 1.0
+    },
+    {
+      "word": "segundos,",
+      "start": 23.133,
+      "end": 23.653,
+      "score": 0.995
+    },
+    {
+      "word": "você",
+      "start": 23.833,
+      "end": 24.013,
+      "score": 0.875
+    },
+    {
+      "word": "acompanha",
+      "start": 24.053,
+      "end": 24.513,
+      "score": 0.849
+    },
+    {
+      "word": "Selic,",
+      "start": 24.593,
+      "end": 25.074,
+      "score": 0.878
+    },
+    {
+      "word": "CDI,",
+      "start": 25.334,
+      "end": 25.874,
+      "score": 0.925
+    },
+    {
+      "word": "IPCA,",
+      "start": 26.074,
+      "end": 26.794,
+      "score": 0.809
+    },
+    {
+      "word": "IGPM,",
+      "start": 27.014,
+      "end": 27.835,
+      "score": 0.763
+    },
+    {
+      "word": "PETAX",
+      "start": 28.015,
+      "end": 28.655,
+      "score": 0.76
+    },
+    {
+      "word": "e",
+      "start": 28.695,
+      "end": 28.755,
+      "score": 0.745
+    },
+    {
+      "word": "Euro",
+      "start": 28.835,
+      "end": 29.015,
+      "score": 0.982
+    },
+    {
+      "word": "em",
+      "start": 29.035,
+      "end": 29.095,
+      "score": 0.997
+    },
+    {
+      "word": "gráficos",
+      "start": 29.135,
+      "end": 29.555,
+      "score": 0.912
+    },
+    {
+      "word": "limpos",
+      "start": 29.615,
+      "end": 29.896,
+      "score": 0.834
+    },
+    {
+      "word": "e",
+      "start": 29.916,
+      "end": 29.936,
+      "score": 0.0
+    },
+    {
+      "word": "histórico",
+      "start": 29.956,
+      "end": 30.436,
+      "score": 0.882
+    },
+    {
+      "word": "completo.",
+      "start": 30.476,
+      "end": 31.016,
+      "score": 0.901
+    },
+    {
+      "word": "Tudo",
+      "start": 31.396,
+      "end": 31.596,
+      "score": 1.0
+    },
+    {
+      "word": "atualizado,",
+      "start": 31.636,
+      "end": 32.317,
+      "score": 0.908
+    },
+    {
+      "word": "sem",
+      "start": 32.577,
+      "end": 32.717,
+      "score": 0.998
+    },
+    {
+      "word": "depender",
+      "start": 32.757,
+      "end": 33.237,
+      "score": 0.935
+    },
+    {
+      "word": "de",
+      "start": 33.277,
+      "end": 33.337,
+      "score": 0.76
+    },
+    {
+      "word": "portais",
+      "start": 33.397,
+      "end": 33.777,
+      "score": 0.929
+    },
+    {
+      "word": "lentos",
+      "start": 33.877,
+      "end": 34.317,
+      "score": 0.966
+    },
+    {
+      "word": "ou",
+      "start": 34.357,
+      "end": 34.437,
+      "score": 0.834
+    },
+    {
+      "word": "cheios",
+      "start": 34.577,
+      "end": 34.858,
+      "score": 0.806
+    },
+    {
+      "word": "de",
+      "start": 34.878,
+      "end": 34.938,
+      "score": 1.0
+    },
+    {
+      "word": "anúncios.",
+      "start": 34.978,
+      "end": 35.958,
+      "score": 0.998
+    },
+    {
+      "word": "Além",
+      "start": 36.446,
+      "end": 36.666,
+      "score": 0.936
+    },
+    {
+      "word": "do",
+      "start": 36.686,
+      "end": 36.766,
+      "score": 0.738
+    },
+    {
+      "word": "cenário",
+      "start": 36.826,
+      "end": 37.167,
+      "score": 0.811
+    },
+    {
+      "word": "macro,",
+      "start": 37.207,
+      "end": 37.547,
+      "score": 0.918
+    },
+    {
+      "word": "você",
+      "start": 37.747,
+      "end": 37.908,
+      "score": 1.0
+    },
+    {
+      "word": "organiza",
+      "start": 37.948,
+      "end": 38.368,
+      "score": 0.907
+    },
+    {
+      "word": "suas",
+      "start": 38.448,
+      "end": 38.789,
+      "score": 0.765
+    },
+    {
+      "word": "watch",
+      "start": 38.809,
+      "end": 39.109,
+      "score": 0.603
+    },
+    {
+      "word": "list",
+      "start": 39.189,
+      "end": 39.329,
+      "score": 0.506
+    },
+    {
+      "word": "de",
+      "start": 39.349,
+      "end": 39.409,
+      "score": 0.974
+    },
+    {
+      "word": "ativos,",
+      "start": 39.449,
+      "end": 40.03,
+      "score": 0.978
+    },
+    {
+      "word": "compara",
+      "start": 40.19,
+      "end": 40.55,
+      "score": 0.874
+    },
+    {
+      "word": "múltiplos",
+      "start": 40.67,
+      "end": 41.191,
+      "score": 0.836
+    },
+    {
+      "word": "e",
+      "start": 41.231,
+      "end": 41.271,
+      "score": 0.637
+    },
+    {
+      "word": "registra",
+      "start": 41.331,
+      "end": 41.812,
+      "score": 0.854
+    },
+    {
+      "word": "notas",
+      "start": 41.952,
+      "end": 42.312,
+      "score": 0.999
+    },
+    {
+      "word": "de",
+      "start": 42.352,
+      "end": 42.412,
+      "score": 0.885
+    },
+    {
+      "word": "pesquisa",
+      "start": 42.472,
+      "end": 43.013,
+      "score": 0.875
+    },
+    {
+      "word": "no",
+      "start": 43.073,
+      "end": 43.173,
+      "score": 0.832
+    },
+    {
+      "word": "mesmo",
+      "start": 43.253,
+      "end": 43.513,
+      "score": 0.987
+    },
+    {
+      "word": "ambiente.",
+      "start": 43.553,
+      "end": 44.094,
+      "score": 0.845
+    },
+    {
+      "word": "O",
+      "start": 44.494,
+      "end": 44.534,
+      "score": 0.764
+    },
+    {
+      "word": "aplicativo",
+      "start": 44.575,
+      "end": 45.275,
+      "score": 0.93
+    },
+    {
+      "word": "roda",
+      "start": 45.355,
+      "end": 45.556,
+      "score": 0.875
+    },
+    {
+      "word": "direto",
+      "start": 45.596,
+      "end": 45.936,
+      "score": 0.914
+    },
+    {
+      "word": "no",
+      "start": 45.956,
+      "end": 46.016,
+      "score": 0.998
+    },
+    {
+      "word": "navegador,",
+      "start": 46.056,
+      "end": 46.717,
+      "score": 0.925
+    },
+    {
+      "word": "no",
+      "start": 46.877,
+      "end": 46.937,
+      "score": 0.994
+    },
+    {
+      "word": "computador",
+      "start": 46.977,
+      "end": 47.457,
+      "score": 0.876
+    },
+    {
+      "word": "com",
+      "start": 47.518,
+      "end": 47.658,
+      "score": 0.83
+    },
+    {
+      "word": "Windows,",
+      "start": 47.738,
+      "end": 48.198,
+      "score": 0.994
+    },
+    {
+      "word": "Massos",
+      "start": 48.398,
+      "end": 48.839,
+      "score": 0.884
+    },
+    {
+      "word": "ou",
+      "start": 48.879,
+      "end": 48.979,
+      "score": 0.748
+    },
+    {
+      "word": "Linux,",
+      "start": 49.039,
+      "end": 49.48,
+      "score": 1.0
+    },
+    {
+      "word": "e",
+      "start": 49.66,
+      "end": 49.7,
+      "score": 0.657
+    },
+    {
+      "word": "também",
+      "start": 49.74,
+      "end": 50.04,
+      "score": 0.997
+    },
+    {
+      "word": "no",
+      "start": 50.06,
+      "end": 50.14,
+      "score": 0.792
+    },
+    {
+      "word": "tablet",
+      "start": 50.22,
+      "end": 50.641,
+      "score": 0.883
+    },
+    {
+      "word": "e",
+      "start": 50.741,
+      "end": 50.801,
+      "score": 0.672
+    },
+    {
+      "word": "no",
+      "start": 50.821,
+      "end": 50.901,
+      "score": 0.984
+    },
+    {
+      "word": "celular,",
+      "start": 50.961,
+      "end": 51.462,
+      "score": 0.924
+    },
+    {
+      "word": "em",
+      "start": 51.682,
+      "end": 51.822,
+      "score": 0.758
+    },
+    {
+      "word": "iOS",
+      "start": 51.842,
+      "end": 52.463,
+      "score": 0.675
+    },
+    {
+      "word": "e",
+      "start": 52.603,
+      "end": 52.683,
+      "score": 0.75
+    },
+    {
+      "word": "Android.",
+      "start": 52.723,
+      "end": 53.744,
+      "score": 0.89
+    },
+    {
+      "word": "Por",
+      "start": 54.003,
+      "end": 54.123,
+      "score": 0.849
+    },
+    {
+      "word": "baixo",
+      "start": 54.183,
+      "end": 54.464,
+      "score": 0.998
+    },
+    {
+      "word": "dos",
+      "start": 54.504,
+      "end": 54.624,
+      "score": 0.833
+    },
+    {
+      "word": "panos,",
+      "start": 54.684,
+      "end": 55.065,
+      "score": 0.965
+    },
+    {
+      "word": "o",
+      "start": 55.285,
+      "end": 55.325,
+      "score": 0.504
+    },
+    {
+      "word": "estúdio",
+      "start": 55.365,
+      "end": 55.726,
+      "score": 0.804
+    },
+    {
+      "word": "Terminal",
+      "start": 55.786,
+      "end": 56.166,
+      "score": 0.936
+    },
+    {
+      "word": "roda",
+      "start": 56.246,
+      "end": 56.427,
+      "score": 0.922
+    },
+    {
+      "word": "em",
+      "start": 56.447,
+      "end": 56.507,
+      "score": 0.284
+    },
+    {
+      "word": "Gol",
+      "start": 56.587,
+      "end": 56.787,
+      "score": 0.64
+    },
+    {
+      "word": "com",
+      "start": 56.847,
+      "end": 56.987,
+      "score": 0.766
+    },
+    {
+      "word": "API",
+      "start": 57.088,
+      "end": 57.408,
+      "score": 0.784
+    },
+    {
+      "word": "REST",
+      "start": 57.488,
+      "end": 57.689,
+      "score": 0.709
+    },
+    {
+      "word": "própria",
+      "start": 57.769,
+      "end": 58.149,
+      "score": 0.854
+    },
+    {
+      "word": "e",
+      "start": 58.269,
+      "end": 58.309,
+      "score": 0.994
+    },
+    {
+      "word": "suporte",
+      "start": 58.39,
+      "end": 58.81,
+      "score": 0.921
+    },
+    {
+      "word": "nativo",
+      "start": 58.85,
+      "end": 59.351,
+      "score": 0.922
+    },
+    {
+      "word": "a",
+      "start": 59.391,
+      "end": 59.431,
+      "score": 0.998
+    },
+    {
+      "word": "MCP.",
+      "start": 59.591,
+      "end": 60.112,
+      "score": 0.865
+    },
+    {
+      "word": "Isso",
+      "start": 60.533,
+      "end": 60.733,
+      "score": 0.875
+    },
+    {
+      "word": "permite",
+      "start": 60.793,
+      "end": 61.234,
+      "score": 0.9
+    },
+    {
+      "word": "que",
+      "start": 61.254,
+      "end": 61.334,
+      "score": 0.833
+    },
+    {
+      "word": "seus",
+      "start": 61.394,
+      "end": 61.534,
+      "score": 0.793
+    },
+    {
+      "word": "agentes",
+      "start": 61.594,
+      "end": 62.055,
+      "score": 0.915
+    },
+    {
+      "word": "de",
+      "start": 62.075,
+      "end": 62.135,
+      "score": 1.0
+    },
+    {
+      "word": "inteligência",
+      "start": 62.175,
+      "end": 62.736,
+      "score": 0.889
+    },
+    {
+      "word": "artificial",
+      "start": 62.756,
+      "end": 63.377,
+      "score": 0.867
+    },
+    {
+      "word": "consultem",
+      "start": 63.437,
+      "end": 63.958,
+      "score": 0.911
+    },
+    {
+      "word": "séries",
+      "start": 64.058,
+      "end": 64.378,
+      "score": 0.804
+    },
+    {
+      "word": "macroeconômicas",
+      "start": 64.459,
+      "end": 65.46,
+      "score": 0.951
+    },
+    {
+      "word": "e",
+      "start": 65.52,
+      "end": 65.58,
+      "score": 0.667
+    },
+    {
+      "word": "watch",
+      "start": 65.68,
+      "end": 65.961,
+      "score": 0.509
+    },
+    {
+      "word": "list",
+      "start": 66.041,
+      "end": 66.361,
+      "score": 0.639
+    },
+    {
+      "word": "automaticamente.",
+      "start": 66.421,
+      "end": 67.383,
+      "score": 0.959
+    },
+    {
+      "word": "E",
+      "start": 67.783,
+      "end": 67.864,
+      "score": 0.73
+    },
+    {
+      "word": "a",
+      "start": 67.884,
+      "end": 67.924,
+      "score": 0.517
+    },
+    {
+      "word": "instalação",
+      "start": 67.964,
+      "end": 68.545,
+      "score": 0.791
+    },
+    {
+      "word": "leva",
+      "start": 68.625,
+      "end": 68.825,
+      "score": 1.0
+    },
+    {
+      "word": "um",
+      "start": 68.865,
+      "end": 68.925,
+      "score": 0.75
+    },
+    {
+      "word": "clique",
+      "start": 68.985,
+      "end": 69.266,
+      "score": 0.779
+    },
+    {
+      "word": "no",
+      "start": 69.306,
+      "end": 69.386,
+      "score": 0.673
+    },
+    {
+      "word": "estúdio",
+      "start": 69.406,
+      "end": 69.766,
+      "score": 0.902
+    },
+    {
+      "word": "Launcher",
+      "start": 69.827,
+      "end": 70.267,
+      "score": 0.556
+    },
+    {
+      "word": "ou",
+      "start": 70.568,
+      "end": 70.668,
+      "score": 0.71
+    },
+    {
+      "word": "roda",
+      "start": 70.768,
+      "end": 71.048,
+      "score": 1.0
+    },
+    {
+      "word": "localmente",
+      "start": 71.128,
+      "end": 71.709,
+      "score": 0.95
+    },
+    {
+      "word": "na",
+      "start": 71.729,
+      "end": 71.829,
+      "score": 0.833
+    },
+    {
+      "word": "sua",
+      "start": 71.89,
+      "end": 72.03,
+      "score": 0.829
+    },
+    {
+      "word": "máquina.",
+      "start": 72.09,
+      "end": 72.49,
+      "score": 0.812
+    },
+    {
+      "word": "Menos",
+      "start": 73.292,
+      "end": 73.632,
+      "score": 0.899
+    },
+    {
+      "word": "abas,",
+      "start": 73.732,
+      "end": 74.073,
+      "score": 0.902
+    },
+    {
+      "word": "mais",
+      "start": 74.273,
+      "end": 74.493,
+      "score": 0.992
+    },
+    {
+      "word": "clareza",
+      "start": 74.554,
+      "end": 75.074,
+      "score": 0.948
+    },
+    {
+      "word": "e",
+      "start": 75.215,
+      "end": 75.275,
+      "score": 0.767
+    },
+    {
+      "word": "soberania",
+      "start": 75.355,
+      "end": 75.896,
+      "score": 0.849
+    },
+    {
+      "word": "total",
+      "start": 75.976,
+      "end": 76.456,
+      "score": 0.933
+    },
+    {
+      "word": "sobre",
+      "start": 76.516,
+      "end": 76.717,
+      "score": 0.992
+    },
+    {
+      "word": "seus",
+      "start": 76.777,
+      "end": 76.957,
+      "score": 0.99
+    },
+    {
+      "word": "dados",
+      "start": 77.017,
+      "end": 77.318,
+      "score": 0.927
+    },
+    {
+      "word": "financeiros.",
+      "start": 77.398,
+      "end": 78.239,
+      "score": 0.965
+    },
+    {
+      "word": "Estúdio",
+      "start": 78.64,
+      "end": 79.1,
+      "score": 0.888
+    },
+    {
+      "word": "Terminal",
+      "start": 79.2,
+      "end": 79.701,
+      "score": 0.915
+    },
+    {
+      "word": "da",
+      "start": 79.942,
+      "end": 80.042,
+      "score": 0.995
+    },
+    {
+      "word": "Suite",
+      "start": 80.162,
+      "end": 80.542,
+      "score": 0.779
+    },
+    {
+      "word": "Studio",
+      "start": 80.623,
+      "end": 81.083,
+      "score": 0.871
+    },
+    {
+      "word": "Apps,",
+      "start": 81.203,
+      "end": 81.504,
+      "score": 0.812
+    },
+    {
+      "word": "pronto",
+      "start": 81.704,
+      "end": 82.025,
+      "score": 0.815
+    },
+    {
+      "word": "para",
+      "start": 82.065,
+      "end": 82.185,
+      "score": 0.862
+    },
+    {
+      "word": "sua",
+      "start": 82.265,
+      "end": 82.385,
+      "score": 1.0
+    },
+    {
+      "word": "análise",
+      "start": 82.425,
+      "end": 82.926,
+      "score": 0.952
+    },
+    {
+      "word": "diária.",
+      "start": 82.966,
+      "end": 83.647,
+      "score": 1.0
+    }
+  ]
+}
