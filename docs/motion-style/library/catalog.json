@@ -161,6 +161,26 @@
       "id": "DeviceMockups",
       "file": "DeviceMockups.tsx",
       "use_when": "OBRIGATORIO sempre que uma captura de tela de app aparecer: mockup de desktop/notebook, tablet (horizontal e vertical) e celular (horizontal e vertical), com tela na proporcao da captura (sem recorte) e FocusRing para destaque no lugar de zoom."
+    },
+    {
+      "id": "EditorialGridBg",
+      "file": "EditorialGridBg.tsx",
+      "use_when": "Fundo editorial Light/Dark com grade arquitetônica em deriva contínua e formas geométricas suaves."
+    },
+    {
+      "id": "SceneMotionWrap",
+      "file": "SceneMotionWrap.tsx",
+      "use_when": "Envelope de transição cinética de entrada (spring right/bottom/zoom) e saída suave entre cenas Remotion."
+    },
+    {
+      "id": "MultiDeviceStackScene",
+      "file": "MultiDeviceStackScene.tsx",
+      "use_when": "Palco multiplataforma com Desktop, Tablet e Celular em camadas escalonadas e faixa de nós de arquitetura abaixo."
+    },
+    {
+      "id": "AppOutroScene",
+      "file": "AppOutroScene.tsx",
+      "use_when": "Fechamento editorial padrão Studio Apps com logo 1px, lockup 900/300, plataformas, pílula de domínio e rodapé."
     }
   ]
 }

@@ -53,3 +53,4 @@ Anotar não é mudar: as skills e o perfil só mudam quando o usuário pedir (`/
 - **Bordas de cartões (regra global):** bordas espessas unilaterais (`borderLeft`, `borderTop`, `borderRight`, `borderBottom` únicas) são totalmente abolidas em qualquer projeto. Use borda uniforme nos quatro lados ou nenhuma borda.
 - **Tipografia Studio Apps:** `Studio` sempre em peso `900` (Black) e o nome do aplicativo (ex.: `Terminal`) em peso `300` (Light).
 - **Logo original da aplicação:** usar sempre o vetor/ícone original da aplicação com borda fina (`1px`), sem caixas pesadas ou lavagem de cor.
+- **Regra dos 3 segundos (ritmo visual):** proibido deixar tela estática por mais de 3s (`90 frames` a `30 fps`); escalonar entradas, callouts e pan/scroll contínuo ao longo de toda a duração da cena.

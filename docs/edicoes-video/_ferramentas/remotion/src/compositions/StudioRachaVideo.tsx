@@ -12,6 +12,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { StudioAppsBlockIntro } from "../../../../../motion-style/library/StudioAppsBlockIntro";
+import { EditorialGridBg } from "../../../../../motion-style/library/EditorialGridBg";
+import { SceneMotionWrap } from "../../../../../motion-style/library/SceneMotionWrap";
 
 /** Tokens WCAG AAA validados por auditar_wcag.py (studio-racha-light.json) */
 const C = {
@@ -61,110 +63,6 @@ const AppLogo: React.FC<{ size: number; radius?: number }> = ({ size, radius }) 
     />
   </div>
 );
-
-/** Fundo editorial Light com grade arquitetônica em deriva contínua */
-const EditorialGridBg: React.FC<{ children: React.ReactNode; padding?: number }> = ({
-  children,
-  padding = 0,
-}) => {
-  const frame = useCurrentFrame();
-  const driftX = (frame * 0.55) % 48;
-  const driftY = (frame * 0.3) % 48;
-
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: C.bg,
-        backgroundImage:
-          "linear-gradient(to right, rgba(228,228,231,0.65) 1px, transparent 1px), linear-gradient(to bottom, rgba(228,228,231,0.65) 1px, transparent 1px)",
-        backgroundSize: "48px 48px",
-        backgroundPosition: `${driftX}px ${driftY}px`,
-        fontFamily: "Inter, 'Segoe UI', sans-serif",
-        color: C.ink,
-        padding,
-        overflow: "hidden",
-      }}
-    >
-      <div
-        style={{
-          position: "absolute",
-          top: -90 + Math.sin(frame * 0.03) * 16,
-          right: -70 + Math.cos(frame * 0.025) * 16,
-          width: 340,
-          height: 340,
-          borderRadius: 64,
-          border: `1.5px solid ${C.border}`,
-          transform: `rotate(${12 + frame * 0.08}deg)`,
-          pointerEvents: "none",
-          opacity: 0.75,
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: -110 + Math.cos(frame * 0.026) * 14,
-          left: -90 + Math.sin(frame * 0.02) * 14,
-          width: 280,
-          height: 280,
-          borderRadius: 54,
-          border: `1.5px solid ${C.border}`,
-          transform: `rotate(${-18 - frame * 0.07}deg)`,
-          pointerEvents: "none",
-          opacity: 0.7,
-        }}
-      />
-      {children}
-    </AbsoluteFill>
-  );
-};
-
-/** Transição cinética de entrada/saída */
-const SceneMotionWrap: React.FC<{
-  children: React.ReactNode;
-  durationInFrames: number;
-  enterFrom?: "right" | "bottom" | "zoom";
-}> = ({ children, durationInFrames, enterFrom = "right" }) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const enter = spring({
-    frame,
-    fps,
-    config: { damping: 18, stiffness: 210, mass: 0.7 },
-  });
-
-  const exitProgress = interpolate(
-    frame,
-    [durationInFrames - 10, durationInFrames],
-    [0, 1],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.in(Easing.cubic) }
-  );
-
-  let tx = 0;
-  let ty = 0;
-  let sc = 1;
-  if (enterFrom === "right") {
-    tx = interpolate(enter, [0, 1], [100, 0]) - exitProgress * 85;
-  } else if (enterFrom === "bottom") {
-    ty = interpolate(enter, [0, 1], [75, 0]) - exitProgress * 55;
-  } else {
-    sc = interpolate(enter, [0, 1], [1.06, 1]) * (1 - exitProgress * 0.04);
-  }
-
-  const opacity =
-    interpolate(frame, [0, 7], [0, 1], { extrapolateRight: "clamp" }) * (1 - exitProgress);
-
-  return (
-    <AbsoluteFill
-      style={{
-        opacity,
-        transform: `translate3d(${tx}px, ${ty}px, 0) scale(${sc})`,
-      }}
-    >
-      {children}
-    </AbsoluteFill>
-  );
-};
 
 const Badge: React.FC<{ text: string; dot?: string; fg?: string }> = ({
   text,

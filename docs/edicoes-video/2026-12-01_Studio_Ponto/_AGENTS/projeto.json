@@ -16,7 +16,7 @@
     "cortes": "concluido",
     "motion_mapa": "concluido",
     "assets": "concluido",
-    "motion_render": "em_andamento",
+    "motion_render": "concluido",
     "camera": "pendente",
     "sfx": "pendente",
     "render": "pendente"
@@ -31,10 +31,10 @@
   ],
   "alertas": [],
   "roteiro": {
-    "arquivo": "Docs/roteiro_v02.md",
-    "versao_audio": 2,
+    "arquivo": "Docs/roteiro_v03.md",
+    "versao_audio": 3,
     "voz": "pt-BR-ThalitaMultilingualNeural",
-    "audio_wav": "_AGENTS/narracao/voz_v02.wav",
+    "audio_wav": "docs/edicoes-video/2026-12-01_Studio_Ponto/_AGENTS/narracao/voz_v03.wav",
     "duracao_s": 89.5,
     "total_cenas": 5
   },
