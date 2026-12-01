@@ -1,0 +1,111 @@
+1
+00:00:01,880 --> 00:00:04,721
+Fim de mês, e você ainda confere horas
+extras,
+
+2
+00:00:04,721 --> 00:00:07,500
+intervalo e adicional noturno na
+calculadora.
+
+3
+00:00:07,700 --> 00:00:11,270
+Uma batida esquecida e o banco de horas
+inteiro sai errado.
+
+4
+00:00:11,490 --> 00:00:13,090
+Conheça o Studio Ponto.
+
+5
+00:00:13,450 --> 00:00:16,700
+No Studio Ponto, você registra a jornada
+com um toque.
+
+6
+00:00:16,910 --> 00:00:20,480
+Entrada, início do intervalo, fim do
+intervalo e saída:
+
+7
+00:00:20,480 --> 00:00:23,790
+o mesmo botão avança sozinho para a
+próxima batida.
+
+8
+00:00:23,980 --> 00:00:25,540
+Trabalha sem intervalo?
+
+9
+00:00:25,730 --> 00:00:27,020
+Saída direta.
+
+10
+00:00:27,210 --> 00:00:31,730
+O banco de horas, o tempo noturno e o
+valor estimado aparecem na hora.
+
+11
+00:00:32,100 --> 00:00:35,760
+As regras de CLT já vêm prontas, em seis
+escalas.
+
+12
+00:00:35,940 --> 00:00:39,328
+O adicional noturno, das vinte e duas às
+cinco, usa a hora
+
+13
+00:00:39,328 --> 00:00:42,540
+reduzida de cinquenta e dois minutos e
+trinta segundos.
+
+14
+00:00:42,740 --> 00:00:46,960
+A tolerância de dez minutos do artigo 58
+entra no cálculo.
+
+15
+00:00:47,130 --> 00:00:51,060
+Hora extra a cinquenta ou cem por cento,
+com valor hora que você define.
+
+16
+00:00:51,400 --> 00:00:54,240
+No fim do mês, o espelho mensal sai
+completo.
+
+17
+00:00:54,460 --> 00:01:00,230
+Você baixa o PDF, uma folha de ponto em
+branco ou a planilha CSV com horas
+decimais.
+
+18
+00:01:00,410 --> 00:01:05,190
+Também gera um link público com carimbo
+SHA-256 e envia no WhatsApp.
+
+19
+00:01:05,540 --> 00:01:10,730
+O Studio Ponto funciona no navegador e
+instala como PWA no Android e no iPhone.
+
+20
+00:01:10,960 --> 00:01:14,432
+Por baixo dos panos, ele roda em um
+binário único em Go, com
+
+21
+00:01:14,432 --> 00:01:17,730
+a interface embarcada e login único da
+Suíte Studio Apps.
+
+22
+00:01:17,950 --> 00:01:21,130
+Menos conta de cabeça, mais jornada
+comprovada.
+
+23
+00:01:21,320 --> 00:01:24,310
+Studio Ponto, um app da Suíte Studio Apps.

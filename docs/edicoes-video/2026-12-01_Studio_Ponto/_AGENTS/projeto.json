@@ -17,9 +17,9 @@
     "motion_mapa": "concluido",
     "assets": "concluido",
     "motion_render": "concluido",
-    "camera": "pendente",
-    "sfx": "pendente",
-    "render": "pendente"
+    "camera": "concluido",
+    "sfx": "concluido",
+    "render": "concluido"
   },
   "pendencias": [
     {
@@ -783,5 +783,28 @@
         "nota": "logo do app + logo horizontal oficial Studio Apps do perfil"
       }
     ]
+  },
+  "camera": {
+    "versao": "v01",
+    "intencoes": "_AGENTS/camera/intencoes_v01.json",
+    "curvas": "_AGENTS/camera/camera_v01.json",
+    "preview": "_AGENTS/renders/camera/Studio_Ponto_camera_preview_v01.mp4",
+    "itens": 12
+  },
+  "sfx": {
+    "versao": "v01",
+    "plano": "_AGENTS/sfx/sfx_v01.json",
+    "mix": "_AGENTS/renders/audio/mix_v01.wav",
+    "preview": "_AGENTS/renders/sfx/Studio_Ponto_sfx_preview_v01.mp4",
+    "itens": 63
+  },
+  "render": {
+    "versao": "v01",
+    "rascunho": "Renders/Studio_Ponto_rascunho_v01.mp4",
+    "srt": "Renders/Studio_Ponto_final_v01.srt",
+    "thumb": "Renders/Studio_Ponto_thumb_v02.png",
+    "publicacao": "Renders/publicacao.md",
+    "lufs": -14.0,
+    "final": "Renders/Studio_Ponto_final_v01.mp4"
   }
 }

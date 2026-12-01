@@ -6,6 +6,7 @@ import {
   delayRender,
   Easing,
   Img,
+  Internals,
   Sequence,
   interpolate,
   spring,
@@ -13,6 +14,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
+import camData from "../../public/studio-ponto/camera_v01.json";
 import { StudioAppsBlockIntro } from "../../../../../motion-style/library/StudioAppsBlockIntro";
 import {
   DeviceMockup,
@@ -59,12 +61,49 @@ const useIn = (start: number, dur = 15) => {
   });
 };
 
-/** Deriva sutil de camera (1.00x a 1.02x). Zoom pontual fica para a etapa camera, nunca aqui. */
+type CamItem = {
+  id: string;
+  de: number;
+  ate: number;
+  entra: number;
+  sai: number;
+  escala: number;
+  tx: number;
+  ty: number;
+  janela: [number, number, number, number];
+};
+const CAMS = (camData as { cams: CamItem[] }).cams;
+const pow2 = (p: number) => (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2);
+
+/** Progresso 0..1 da camera no quadro absoluto: rampa de entrada, segura, rampa de saida (power2.inOut) */
+const camAt = (abs: number): { c: CamItem; p: number } | null => {
+  const c = CAMS.find((x) => abs >= x.de && abs <= x.ate);
+  if (!c) return null;
+  const pin = Math.min(1, (abs - c.de) / Math.max(1, c.entra));
+  const pout = c.sai > 0 ? Math.min(1, (c.ate - abs) / c.sai) : 1;
+  return { c, p: pow2(Math.max(0, Math.min(pin, pout))) };
+};
+
+/**
+ * Deriva sutil (1.00x a 1.02x) mais a camera da etapa camera (aplicar_camera.py).
+ * A camera so mexe nesta camada de conteudo: titulo e selos ficam fixos e nunca sao cortados nem cobertos.
+ * A janela recorta so o excesso da camada, que o script ja garantiu estar dentro dela.
+ */
 const Drift: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const f = useCurrentFrame();
+  const abs = Internals.useTimelinePosition();
   const { durationInFrames: d } = useVideoConfig();
   const s = interpolate(f, [0, d], [1, 1.02], { extrapolateRight: "clamp" });
-  return <AbsoluteFill style={{ transform: `scale(${s})` }}>{children}</AbsoluteFill>;
+  const cam = camAt(abs);
+  const p = cam ? cam.p : 0;
+  const sc = cam ? 1 + (cam.c.escala - 1) * p : 1;
+  const tr = cam ? `translate(${cam.c.tx * p}px, ${cam.c.ty * p}px) scale(${sc})` : "none";
+  const j = cam ? cam.c.janela : [0, 0, 1920, 1080];
+  return (
+    <AbsoluteFill style={{ transform: `scale(${s})`, clipPath: cam && p > 0 ? `inset(${j[1]}px ${1920 - j[2]}px ${1080 - j[3]}px ${j[0]}px)` : undefined }}>
+      <AbsoluteFill style={{ transform: tr, transformOrigin: "0 0" }}>{children}</AbsoluteFill>
+    </AbsoluteFill>
+  );
 };
 
 const Grid: React.FC<{ children: React.ReactNode }> = ({ children }) => {

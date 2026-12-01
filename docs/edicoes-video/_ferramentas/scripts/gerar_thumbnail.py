@@ -12,7 +12,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 
-def montar_html(shot_b64: str) -> str:
+def montar_html(shot_b64: str, cfg: dict) -> str:
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -210,51 +210,37 @@ def montar_html(shot_b64: str) -> str:
           <span style="font-weight:900;letter-spacing:-0.03em">Studio</span>
           <span style="font-weight:300;letter-spacing:-0.02em">Apps</span>
         </div>
-        <span class="badge-cat">FINANÇAS</span>
+        <span class="badge-cat">{cfg['categoria']}</span>
       </div>
 
       <div class="hero-block">
         <div class="app-lockup">
           <div class="app-icon-wrap">
-            <svg viewBox="0 0 64 64" width="112" height="112">
-              <rect width="64" height="64" rx="16" fill="#E2E8F0"/>
-              <g fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="12" y="14" width="40" height="36" rx="5"/>
-                <line x1="12" y1="23" x2="52" y2="23"/>
-                <line x1="23" y1="29" x2="23" y2="44"/>
-                <rect x="20.5" y="32" width="5" height="8" rx="1"/>
-                <line x1="32" y1="27" x2="32" y2="43"/>
-                <rect x="29.5" y="30" width="5" height="9" rx="1"/>
-                <line x1="41" y1="26" x2="41" y2="41"/>
-                <rect x="38.5" y="28" width="5" height="7" rx="1"/>
-              </g>
-            </svg>
+            {cfg['icone']}
           </div>
           <div class="app-titles">
             <span class="t-studio">Studio</span>
-            <span class="t-app">Terminal</span>
+            <span class="t-app">{cfg['app']}</span>
           </div>
         </div>
 
         <div class="subtitle">
-          Juros, Inflação e<br/>
-          <strong>Watchlists em 1 lugar.</strong>
+          {cfg['sub1']}<br/>
+          <strong>{cfg['sub2']}</strong>
         </div>
 
         <div class="pills">
-          <span class="pill" style="background:#96A0F8">BCB SGS</span>
-          <span class="pill" style="background:#5EEAD4">MCP IA</span>
-          <span class="pill" style="background:#FCD34D">MULTIPLATAFORMA</span>
+          {cfg['pilulas']}
         </div>
       </div>
 
-      <div class="url-pill">studio-terminal.hevertonperes.org</div>
+      <div class="url-pill">{cfg['url']}</div>
     </div>
 
     <div class="col-right">
       <div class="monitor">
         <div class="monitor-screen">
-          <img src="data:image/png;base64,{shot_b64}" alt="Studio Terminal"/>
+          <img src="data:image/png;base64,{shot_b64}" alt="Studio {cfg['app']}"/>
         </div>
       </div>
       <div class="stand-neck"></div>
@@ -270,10 +256,47 @@ def main() -> None:
     parser.add_argument("--screenshot", required=True)
     parser.add_argument("--out", required=True)
     parser.add_argument("--preview-html", default="")
+    parser.add_argument("--app", default="Terminal", help="Nome do app sem 'Studio'")
+    parser.add_argument("--categoria", default="FINANÇAS")
+    parser.add_argument("--sub1", default="Juros, Inflação e")
+    parser.add_argument("--sub2", default="Watchlists em 1 lugar.")
+    parser.add_argument("--pilulas", default="BCB SGS,MCP IA,MULTIPLATAFORMA", help="Três rótulos separados por vírgula")
+    parser.add_argument("--url", default="studio-terminal.hevertonperes.org")
+    parser.add_argument("--icone-svg", default="", help="Arquivo SVG do ícone do app (padrão: ícone do Terminal)")
+    parser.add_argument("--recorte", default="", help="x,y,largura,altura da captura; use proporção 16:10 para preencher o monitor")
     args = parser.parse_args()
 
-    shot_b64 = base64.b64encode(Path(args.screenshot).read_bytes()).decode("ascii")
-    html = montar_html(shot_b64)
+    cores = ["#96A0F8", "#5EEAD4", "#FCD34D"]
+    pil = [p.strip() for p in args.pilulas.split(",")]
+    if args.icone_svg:
+        icone = Path(args.icone_svg).read_text(encoding="utf-8-sig").replace('width="64" height="64"', 'width="112" height="112"', 1)
+    else:
+        icone = (
+            '<svg viewBox="0 0 64 64" width="112" height="112"><rect width="64" height="64" rx="16" fill="#E2E8F0"/>'
+            '<g fill="none" stroke="#18181B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">'
+            '<rect x="12" y="14" width="40" height="36" rx="5"/><line x1="12" y1="23" x2="52" y2="23"/>'
+            '<line x1="23" y1="29" x2="23" y2="44"/><rect x="20.5" y="32" width="5" height="8" rx="1"/>'
+            '<line x1="32" y1="27" x2="32" y2="43"/><rect x="29.5" y="30" width="5" height="9" rx="1"/>'
+            '<line x1="41" y1="26" x2="41" y2="41"/><rect x="38.5" y="28" width="5" height="7" rx="1"/></g></svg>'
+        )
+    cfg = {
+        "app": args.app,
+        "categoria": args.categoria,
+        "sub1": args.sub1,
+        "sub2": args.sub2,
+        "pilulas": "".join(f'<span class="pill" style="background:{cores[i % 3]}">{t}</span>' for i, t in enumerate(pil)),
+        "url": args.url,
+        "icone": icone,
+    }
+
+    shot_bytes = Path(args.screenshot).read_bytes()
+    if args.recorte:
+        x, y, w, h = (int(v) for v in args.recorte.split(","))
+        buf_c = io.BytesIO()
+        Image.open(io.BytesIO(shot_bytes)).convert("RGB").crop((x, y, x + w, y + h)).save(buf_c, format="PNG")
+        shot_bytes = buf_c.getvalue()
+    shot_b64 = base64.b64encode(shot_bytes).decode("ascii")
+    html = montar_html(shot_b64, cfg)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

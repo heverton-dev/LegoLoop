@@ -1,0 +1,17 @@
+{
+ "fps": 30,
+ "cams": [
+  {"id": "cam01", "cena": "mo02", "de": 279, "ate": 335, "entra": 18, "sai": 15, "escala": 1.2, "alvo": [1560, 592], "bbox": [230, 482, 1690, 682], "janela": [56, 215, 1864, 890], "nota": "zoom na batida esquecida"},
+  {"id": "cam02", "cena": "mo03", "de": 342, "ate": 401, "entra": 59, "sai": 0, "escala": 1.08, "alvo": [960, 582], "bbox": [380, 470, 1540, 700], "janela": [56, 215, 1864, 890], "nota": "push-in no logo"},
+  {"id": "cam03", "cena": "mo04", "de": 462, "ate": 505, "entra": 18, "sai": 0, "escala": 1.25, "alvo": [1144, 375], "bbox": [340.6, 215, 1579.4, 940], "janela": [0, 210, 1920, 952], "corte": true, "nota": "zoom no botao Registrar"},
+  {"id": "cam04", "cena": "mo05", "de": 507, "ate": 563, "entra": 14, "sai": 18, "escala": 1.2, "alvo": [1144, 375], "bbox": [340.6, 215, 1579.4, 940], "janela": [0, 210, 1920, 952], "corte": true, "nota": "segura no botao nos 4 cliques e volta ao plano geral nos cartoes"},
+  {"id": "cam05", "cena": "mo06", "de": 767, "ate": 814, "entra": 18, "sai": 0, "escala": 1.25, "alvo": [1034, 406], "bbox": [340.6, 215, 1579.4, 940], "janela": [0, 210, 1920, 952], "corte": true, "nota": "zoom no link Saida direta"},
+  {"id": "cam06", "cena": "mo07", "de": 814, "ate": 960, "entra": 146, "sai": 0, "escala": 1.05, "alvo": [960, 582], "bbox": [144, 432, 1776, 732], "janela": [56, 215, 1864, 890], "nota": "push-in lento nos KPIs"},
+  {"id": "cam07", "cena": "mo09", "de": 1118, "ate": 1232, "entra": 20, "sai": 16, "escala": 1.3, "alvo": [960, 582], "bbox": [205, 482, 1715, 682], "janela": [56, 215, 1864, 890], "nota": "zoom na faixa 22h-05h"},
+  {"id": "cam08", "cena": "mo10", "de": 1340, "ate": 1412, "entra": 18, "sai": 0, "escala": 1.25, "alvo": [1315, 562], "bbox": [210, 472, 1710, 692], "janela": [56, 215, 1864, 890], "nota": "zoom no selo dentro da tolerancia"},
+  {"id": "cam09", "cena": "mo11", "de": 1412, "ate": 1540, "entra": 128, "sai": 0, "escala": 1.05, "alvo": [960, 582], "bbox": [170, 432, 1750, 732], "janela": [56, 215, 1864, 890], "nota": "push-in lento nos adicionais"},
+  {"id": "cam10", "cena": "mo16", "de": 2126, "ate": 2336, "entra": 200, "sai": 0, "escala": 1.1, "alvo": [1700, 582], "bbox": [120, 482, 1800, 682], "janela": [56, 215, 1864, 890], "nota": "travelling lateral ate o login"},
+  {"id": "cam11", "cena": "mo01", "de": 54, "ate": 229, "entra": 175, "sai": 0, "escala": 1.06, "alvo": [960, 450], "bbox": [130, 190, 1740, 640], "janela": [56, 150, 1864, 850], "nota": "push-in lento no gancho"},
+  {"id": "cam12", "cena": "mo17", "de": 2336, "ate": 2605, "entra": 269, "sai": 0, "escala": 1.03, "alvo": [960, 540], "bbox": [96, 250, 1824, 830], "janela": [56, 30, 1864, 1050], "nota": "push-in suave no fechamento"}
+ ]
+}

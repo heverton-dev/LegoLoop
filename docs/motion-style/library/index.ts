@@ -68,3 +68,4 @@ export {MultiDeviceStackScene} from "./MultiDeviceStackScene";
 export type {MultiDeviceStackSceneProps, ArchNodeItem} from "./MultiDeviceStackScene";
 export {AppOutroScene} from "./AppOutroScene";
 export type {AppOutroSceneProps} from "./AppOutroScene";
+export * as StudioPontoScenes from "./StudioPontoScenes";

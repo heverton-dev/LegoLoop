@@ -1,0 +1,21 @@
+{"versao":"v01","fonte":"Docs/roteiro_v03.md + tempos de fala_sequencia.py (abertura 1,8 s); s019 termina em 84,31 s (silencedetect)","itens":[
+{"id":"s001","ini":1.88,"fim":7.50,"texto":"Fim de mês, e você ainda confere horas extras, intervalo e adicional noturno na calculadora."},
+{"id":"s002","ini":7.70,"fim":11.27,"texto":"Uma batida esquecida e o banco de horas inteiro sai errado."},
+{"id":"s003","ini":11.49,"fim":13.09,"texto":"Conheça o Studio Ponto."},
+{"id":"s004","ini":13.45,"fim":16.70,"texto":"No Studio Ponto, você registra a jornada com um toque."},
+{"id":"s005","ini":16.91,"fim":23.79,"texto":"Entrada, início do intervalo, fim do intervalo e saída: o mesmo botão avança sozinho para a próxima batida."},
+{"id":"s006","ini":23.98,"fim":25.54,"texto":"Trabalha sem intervalo?"},
+{"id":"s007","ini":25.73,"fim":27.02,"texto":"Saída direta."},
+{"id":"s008","ini":27.21,"fim":31.73,"texto":"O banco de horas, o tempo noturno e o valor estimado aparecem na hora."},
+{"id":"s009","ini":32.10,"fim":35.76,"texto":"As regras de CLT já vêm prontas, em seis escalas."},
+{"id":"s010","ini":35.94,"fim":42.54,"texto":"O adicional noturno, das vinte e duas às cinco, usa a hora reduzida de cinquenta e dois minutos e trinta segundos."},
+{"id":"s011","ini":42.74,"fim":46.96,"texto":"A tolerância de dez minutos do artigo 58 entra no cálculo."},
+{"id":"s012","ini":47.13,"fim":51.06,"texto":"Hora extra a cinquenta ou cem por cento, com valor hora que você define."},
+{"id":"s013","ini":51.40,"fim":54.24,"texto":"No fim do mês, o espelho mensal sai completo."},
+{"id":"s014","ini":54.46,"fim":60.23,"texto":"Você baixa o PDF, uma folha de ponto em branco ou a planilha CSV com horas decimais."},
+{"id":"s015","ini":60.41,"fim":65.19,"texto":"Também gera um link público com carimbo SHA-256 e envia no WhatsApp."},
+{"id":"s016","ini":65.54,"fim":70.73,"texto":"O Studio Ponto funciona no navegador e instala como PWA no Android e no iPhone."},
+{"id":"s017","ini":70.96,"fim":77.73,"texto":"Por baixo dos panos, ele roda em um binário único em Go, com a interface embarcada e login único da Suíte Studio Apps."},
+{"id":"s018","ini":77.95,"fim":81.13,"texto":"Menos conta de cabeça, mais jornada comprovada."},
+{"id":"s019","ini":81.32,"fim":84.31,"texto":"Studio Ponto, um app da Suíte Studio Apps."}
+]}

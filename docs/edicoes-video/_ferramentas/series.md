@@ -22,4 +22,4 @@ Este arquivo compartilhado agrupa os episódios por **aplicação** para manter 
 - **Playlist YouTube:** `Studio Ponto • Trabalho`
 - **Instagram (Guia / Destaque):** `Apps • Studio Ponto`
 - **Episódios publicados:**
-  - *(em produção: `2026-12-01_Studio_Ponto`)*
+  1. `[Explicativo • O que é]` `2026-12-01_Studio_Ponto` — Conheça o Studio Ponto (`16:9` final_v01 + `.srt` + `thumb_v02.png`)

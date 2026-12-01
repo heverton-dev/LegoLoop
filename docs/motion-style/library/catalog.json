@@ -163,6 +163,27 @@
       "use_when": "OBRIGATORIO sempre que uma captura de tela de app aparecer: mockup de desktop/notebook, tablet (horizontal e vertical) e celular (horizontal e vertical), com tela na proporcao da captura (sem recorte) e FocusRing para destaque no lugar de zoom."
     },
     {
+      "id": "StudioPontoScenes",
+      "file": "StudioPontoScenes.tsx",
+      "use_when": "Kit completo do vídeo explicativo Studio Ponto (16:9, Light, WCAG AAA): peças de apoio Wrap, Grid, Title, Chip, Card, Stage, Drift com câmera, Guard (audit) e as 14 cenas abaixo. Antes de usar, chame configureSceneKit({assetBase, dominio, cams}). Textos ficam dentro de cada cena: copie a cena e troque o conteúdo.",
+      "exports": [
+        {"name": "Hook", "use_when": "Gancho: cartão de papel, calculadora e planilha flutuando, com chips do problema."},
+        {"name": "DayLine", "use_when": "Linha do dia com marcas de horário, uma delas faltando, e selo de resultado errado."},
+        {"name": "Reveal", "use_when": "Revelação do logo do app com wordmark Studio 900 e nome 300."},
+        {"name": "ShotScene", "use_when": "Captura real em mockup de desktop com troca de imagens, FocusRing, chips e callout."},
+        {"name": "Kpis", "use_when": "Três cartões de KPI com números fictícios entrando em sequência."},
+        {"name": "Escalas", "use_when": "Seis cartões em escalonado para listar regimes ou planos, com destaque em dois deles."},
+        {"name": "Noturno", "use_when": "Faixa de horário com relógio que converte um valor (60 min vira 52,5 min) e chips de resultado."},
+        {"name": "Tolerancia", "use_when": "Régua de tolerância com selo de conformidade."},
+        {"name": "Extras", "use_when": "Dois cartões de percentual ligados a um campo de valor."},
+        {"name": "Arquivos", "use_when": "Três arquivos de saída (PDF, folha, CSV) com ícones SVG entrando em sequência."},
+        {"name": "LinkPublico", "use_when": "Celular em mockup abrindo um link público, com selos de verificação e envio."},
+        {"name": "Trio", "use_when": "Computador, tablet e celular em mockup alternando tema claro e escuro, com selos de PWA."},
+        {"name": "Fluxo", "use_when": "Diagrama de três nós ligados por linhas (arquitetura em 3 passos)."},
+        {"name": "Outro", "use_when": "Fechamento Studio Apps: frase, logo do app, Studio Apps, badge e pílula do domínio."}
+      ]
+    },
+    {
       "id": "EditorialGridBg",
       "file": "EditorialGridBg.tsx",
       "use_when": "Fundo editorial Light/Dark com grade arquitetônica em deriva contínua e formas geométricas suaves."
