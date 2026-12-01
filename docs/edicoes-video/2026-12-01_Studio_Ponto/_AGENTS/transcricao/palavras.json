@@ -1,0 +1,2674 @@
+{
+  "segments": [
+    {
+      "start": 0.151,
+      "end": 5.756,
+      "text": " fim de mês e você ainda confere horas extras, intervalo e adicional noturno na calculadora.",
+      "words": [
+        {
+          "word": "fim",
+          "start": 0.151,
+          "end": 0.291,
+          "score": 0.833
+        },
+        {
+          "word": "de",
+          "start": 0.311,
+          "end": 0.411,
+          "score": 0.833
+        },
+        {
+          "word": "mês",
+          "start": 0.451,
+          "end": 0.792,
+          "score": 0.828
+        },
+        {
+          "word": "e",
+          "start": 0.992,
+          "end": 1.032,
+          "score": 0.505
+        },
+        {
+          "word": "você",
+          "start": 1.052,
+          "end": 1.252,
+          "score": 1.0
+        },
+        {
+          "word": "ainda",
+          "start": 1.312,
+          "end": 1.512,
+          "score": 0.911
+        },
+        {
+          "word": "confere",
+          "start": 1.572,
+          "end": 1.973,
+          "score": 0.955
+        },
+        {
+          "word": "horas",
+          "start": 1.993,
+          "end": 2.313,
+          "score": 0.577
+        },
+        {
+          "word": "extras,",
+          "start": 2.393,
+          "end": 2.853,
+          "score": 0.855
+        },
+        {
+          "word": "intervalo",
+          "start": 3.054,
+          "end": 3.734,
+          "score": 0.974
+        },
+        {
+          "word": "e",
+          "start": 3.874,
+          "end": 3.934,
+          "score": 0.671
+        },
+        {
+          "word": "adicional",
+          "start": 3.974,
+          "end": 4.455,
+          "score": 0.908
+        },
+        {
+          "word": "noturno",
+          "start": 4.495,
+          "end": 4.935,
+          "score": 0.897
+        },
+        {
+          "word": "na",
+          "start": 4.955,
+          "end": 5.055,
+          "score": 0.666
+        },
+        {
+          "word": "calculadora.",
+          "start": 5.095,
+          "end": 5.756,
+          "score": 0.951
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 6.176,
+      "end": 9.699,
+      "text": "Uma batida esquecida e o banco de horas inteiros sai errado.",
+      "words": [
+        {
+          "word": "Uma",
+          "start": 6.176,
+          "end": 6.296,
+          "score": 0.977
+        },
+        {
+          "word": "batida",
+          "start": 6.336,
+          "end": 6.677,
+          "score": 0.985
+        },
+        {
+          "word": "esquecida",
+          "start": 6.717,
+          "end": 7.397,
+          "score": 0.922
+        },
+        {
+          "word": "e",
+          "start": 7.577,
+          "end": 7.637,
+          "score": 0.963
+        },
+        {
+          "word": "o",
+          "start": 7.657,
+          "end": 7.697,
+          "score": 0.504
+        },
+        {
+          "word": "banco",
+          "start": 7.778,
+          "end": 8.058,
+          "score": 0.9
+        },
+        {
+          "word": "de",
+          "start": 8.098,
+          "end": 8.158,
+          "score": 0.786
+        },
+        {
+          "word": "horas",
+          "start": 8.198,
+          "end": 8.438,
+          "score": 0.782
+        },
+        {
+          "word": "inteiros",
+          "start": 8.478,
+          "end": 8.939,
+          "score": 0.91
+        },
+        {
+          "word": "sai",
+          "start": 9.039,
+          "end": 9.199,
+          "score": 0.558
+        },
+        {
+          "word": "errado.",
+          "start": 9.239,
+          "end": 9.699,
+          "score": 0.934
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 10.099,
+      "end": 11.641,
+      "text": "Conheça o estúdio.",
+      "words": [
+        {
+          "word": "Conheça",
+          "start": 10.099,
+          "end": 10.62,
+          "score": 0.826
+        },
+        {
+          "word": "o",
+          "start": 10.68,
+          "end": 10.72,
+          "score": 0.779
+        },
+        {
+          "word": "estúdio.",
+          "start": 10.76,
+          "end": 11.641,
+          "score": 0.925
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 12.522,
+      "end": 13.522,
+      "text": "No estúdio.",
+      "words": [
+        {
+          "word": "No",
+          "start": 12.522,
+          "end": 12.602,
+          "score": 0.716
+        },
+        {
+          "word": "estúdio.",
+          "start": 12.642,
+          "end": 13.522,
+          "score": 0.794
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 13.783,
+      "end": 15.744,
+      "text": "você registra a jornada com um toque.",
+      "words": [
+        {
+          "word": "você",
+          "start": 13.783,
+          "end": 14.023,
+          "score": 0.901
+        },
+        {
+          "word": "registra",
+          "start": 14.083,
+          "end": 14.563,
+          "score": 0.937
+        },
+        {
+          "word": "a",
+          "start": 14.583,
+          "end": 14.603,
+          "score": 0.571
+        },
+        {
+          "word": "jornada",
+          "start": 14.643,
+          "end": 15.064,
+          "score": 0.926
+        },
+        {
+          "word": "com",
+          "start": 15.124,
+          "end": 15.224,
+          "score": 0.834
+        },
+        {
+          "word": "um",
+          "start": 15.264,
+          "end": 15.304,
+          "score": 0.943
+        },
+        {
+          "word": "toque.",
+          "start": 15.404,
+          "end": 15.744,
+          "score": 0.914
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 16.185,
+      "end": 19.728,
+      "text": "Entrada, início do intervalo, fim do intervalo e saída.",
+      "words": [
+        {
+          "word": "Entrada,",
+          "start": 16.185,
+          "end": 16.745,
+          "score": 0.963
+        },
+        {
+          "word": "início",
+          "start": 16.945,
+          "end": 17.406,
+          "score": 0.905
+        },
+        {
+          "word": "do",
+          "start": 17.426,
+          "end": 17.486,
+          "score": 0.75
+        },
+        {
+          "word": "intervalo,",
+          "start": 17.526,
+          "end": 18.146,
+          "score": 0.967
+        },
+        {
+          "word": "fim",
+          "start": 18.366,
+          "end": 18.547,
+          "score": 0.857
+        },
+        {
+          "word": "do",
+          "start": 18.587,
+          "end": 18.647,
+          "score": 0.986
+        },
+        {
+          "word": "intervalo",
+          "start": 18.687,
+          "end": 19.187,
+          "score": 0.864
+        },
+        {
+          "word": "e",
+          "start": 19.207,
+          "end": 19.247,
+          "score": 0.505
+        },
+        {
+          "word": "saída.",
+          "start": 19.287,
+          "end": 19.728,
+          "score": 1.0
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 20.028,
+      "end": 22.99,
+      "text": "O mesmo botão avança sozinho para a próxima batida.",
+      "words": [
+        {
+          "word": "O",
+          "start": 20.028,
+          "end": 20.068,
+          "score": 0.502
+        },
+        {
+          "word": "mesmo",
+          "start": 20.128,
+          "end": 20.408,
+          "score": 0.862
+        },
+        {
+          "word": "botão",
+          "start": 20.448,
+          "end": 20.768,
+          "score": 0.804
+        },
+        {
+          "word": "avança",
+          "start": 20.849,
+          "end": 21.229,
+          "score": 0.904
+        },
+        {
+          "word": "sozinho",
+          "start": 21.329,
+          "end": 21.869,
+          "score": 0.762
+        },
+        {
+          "word": "para",
+          "start": 21.909,
+          "end": 22.05,
+          "score": 0.915
+        },
+        {
+          "word": "a",
+          "start": 22.07,
+          "end": 22.09,
+          "score": 0.031
+        },
+        {
+          "word": "próxima",
+          "start": 22.13,
+          "end": 22.47,
+          "score": 0.92
+        },
+        {
+          "word": "batida.",
+          "start": 22.51,
+          "end": 22.99,
+          "score": 0.983
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 23.371,
+      "end": 24.932,
+      "text": "Trabalha sem intervalo?",
+      "words": [
+        {
+          "word": "Trabalha",
+          "start": 23.371,
+          "end": 23.951,
+          "score": 0.92
+        },
+        {
+          "word": "sem",
+          "start": 24.111,
+          "end": 24.251,
+          "score": 0.998
+        },
+        {
+          "word": "intervalo?",
+          "start": 24.291,
+          "end": 24.932,
+          "score": 0.946
+        }
+      ],
+      "avg_logprob": -0.06175781261175871
+    },
+    {
+      "start": 25.439,
+      "end": 26.579,
+      "text": " Use a sighted reader.",
+      "words": [
+        {
+          "word": "Use",
+          "start": 25.439,
+          "end": 25.619,
+          "score": 0.601
+        },
+        {
+          "word": "a",
+          "start": 25.639,
+          "end": 25.659,
+          "score": 0.0
+        },
+        {
+          "word": "sighted",
+          "start": 25.779,
+          "end": 26.159,
+          "score": 0.443
+        },
+        {
+          "word": "reader.",
+          "start": 26.219,
+          "end": 26.579,
+          "score": 0.471
+        }
+      ],
+      "avg_logprob": -0.08258928510607505
+    },
+    {
+      "start": 26.96,
+      "end": 31.461,
+      "text": "O banco de horas, o tempo noturno e o valor estimado aparecem na hora.",
+      "words": [
+        {
+          "word": "O",
+          "start": 26.96,
+          "end": 27.0,
+          "score": 0.539
+        },
+        {
+          "word": "banco",
+          "start": 27.08,
+          "end": 27.34,
+          "score": 1.0
+        },
+        {
+          "word": "de",
+          "start": 27.38,
+          "end": 27.48,
+          "score": 0.833
+        },
+        {
+          "word": "horas,",
+          "start": 27.52,
+          "end": 27.88,
+          "score": 0.877
+        },
+        {
+          "word": "o",
+          "start": 28.08,
+          "end": 28.14,
+          "score": 0.665
+        },
+        {
+          "word": "tempo",
+          "start": 28.22,
+          "end": 28.5,
+          "score": 0.805
+        },
+        {
+          "word": "noturno",
+          "start": 28.54,
+          "end": 29.08,
+          "score": 0.886
+        },
+        {
+          "word": "e",
+          "start": 29.24,
+          "end": 29.3,
+          "score": 0.964
+        },
+        {
+          "word": "o",
+          "start": 29.32,
+          "end": 29.36,
+          "score": 0.5
+        },
+        {
+          "word": "valor",
+          "start": 29.4,
+          "end": 29.721,
+          "score": 0.905
+        },
+        {
+          "word": "estimado",
+          "start": 29.761,
+          "end": 30.341,
+          "score": 0.872
+        },
+        {
+          "word": "aparecem",
+          "start": 30.481,
+          "end": 30.981,
+          "score": 0.94
+        },
+        {
+          "word": "na",
+          "start": 31.021,
+          "end": 31.121,
+          "score": 0.843
+        },
+        {
+          "word": "hora.",
+          "start": 31.181,
+          "end": 31.461,
+          "score": 0.67
+        }
+      ],
+      "avg_logprob": -0.08258928510607505
+    },
+    {
+      "start": 32.281,
+      "end": 35.903,
+      "text": "As regras de CLT já vêm prontas em 6 escalas.",
+      "words": [
+        {
+          "word": "As",
+          "start": 32.281,
+          "end": 32.401,
+          "score": 0.753
+        },
+        {
+          "word": "regras",
+          "start": 32.481,
+          "end": 32.842,
+          "score": 0.914
+        },
+        {
+          "word": "de",
+          "start": 32.882,
+          "end": 32.962,
+          "score": 0.799
+        },
+        {
+          "word": "CLT",
+          "start": 33.082,
+          "end": 33.522,
+          "score": 0.778
+        },
+        {
+          "word": "já",
+          "start": 33.662,
+          "end": 33.742,
+          "score": 0.501
+        },
+        {
+          "word": "vêm",
+          "start": 33.842,
+          "end": 33.982,
+          "score": 0.636
+        },
+        {
+          "word": "prontas",
+          "start": 34.062,
+          "end": 34.522,
+          "score": 0.876
+        },
+        {
+          "word": "em",
+          "start": 34.702,
+          "end": 34.822,
+          "score": 0.75
+        },
+        {
+          "word": "6",
+          "start": 35.022,
+          "end": 35.202,
+          "score": 0.751
+        },
+        {
+          "word": "escalas.",
+          "start": 35.242,
+          "end": 35.903,
+          "score": 0.95
+        }
+      ],
+      "avg_logprob": -0.08258928510607505
+    },
+    {
+      "start": 36.283,
+      "end": 42.885,
+      "text": "O adicional noturno das 22 a 5 usa a hora reduzida de 52 minutos e 30 segundos.",
+      "words": [
+        {
+          "word": "O",
+          "start": 36.283,
+          "end": 36.323,
+          "score": 0.5
+        },
+        {
+          "word": "adicional",
+          "start": 36.363,
+          "end": 36.803,
+          "score": 0.934
+        },
+        {
+          "word": "noturno",
+          "start": 36.843,
+          "end": 37.343,
+          "score": 0.999
+        },
+        {
+          "word": "das",
+          "start": 37.543,
+          "end": 37.763,
+          "score": 0.722
+        },
+        {
+          "word": "22",
+          "start": 37.823,
+          "end": 38.103,
+          "score": 0.574
+        },
+        {
+          "word": "a",
+          "start": 38.263,
+          "end": 38.383,
+          "score": 0.622
+        },
+        {
+          "word": "5",
+          "start": 38.664,
+          "end": 38.924,
+          "score": 0.693
+        },
+        {
+          "word": "usa",
+          "start": 39.144,
+          "end": 39.344,
+          "score": 0.833
+        },
+        {
+          "word": "a",
+          "start": 39.384,
+          "end": 39.424,
+          "score": 0.502
+        },
+        {
+          "word": "hora",
+          "start": 39.484,
+          "end": 39.684,
+          "score": 0.628
+        },
+        {
+          "word": "reduzida",
+          "start": 39.744,
+          "end": 40.284,
+          "score": 0.93
+        },
+        {
+          "word": "de",
+          "start": 40.324,
+          "end": 40.964,
+          "score": 0.528
+        },
+        {
+          "word": "52",
+          "start": 41.024,
+          "end": 41.304,
+          "score": 0.834
+        },
+        {
+          "word": "minutos",
+          "start": 41.344,
+          "end": 41.745,
+          "score": 0.94
+        },
+        {
+          "word": "e",
+          "start": 41.785,
+          "end": 41.825,
+          "score": 0.988
+        },
+        {
+          "word": "30",
+          "start": 41.905,
+          "end": 42.205,
+          "score": 0.503
+        },
+        {
+          "word": "segundos.",
+          "start": 42.265,
+          "end": 42.885,
+          "score": 0.926
+        }
+      ],
+      "avg_logprob": -0.08258928510607505
+    },
+    {
+      "start": 43.285,
+      "end": 47.467,
+      "text": "A tolerância de 10 minutos do artigo 58 entra no cálculo.",
+      "words": [
+        {
+          "word": "A",
+          "start": 43.285,
+          "end": 43.325,
+          "score": 0.542
+        },
+        {
+          "word": "tolerância",
+          "start": 43.405,
+          "end": 44.005,
+          "score": 0.908
+        },
+        {
+          "word": "de",
+          "start": 44.045,
+          "end": 44.125,
+          "score": 0.678
+        },
+        {
+          "word": "10",
+          "start": 44.225,
+          "end": 44.465,
+          "score": 0.708
+        },
+        {
+          "word": "minutos",
+          "start": 44.506,
+          "end": 44.966,
+          "score": 0.828
+        },
+        {
+          "word": "do",
+          "start": 45.006,
+          "end": 45.066,
+          "score": 0.96
+        },
+        {
+          "word": "artigo",
+          "start": 45.106,
+          "end": 45.606,
+          "score": 0.942
+        },
+        {
+          "word": "58",
+          "start": 46.006,
+          "end": 46.506,
+          "score": 0.751
+        },
+        {
+          "word": "entra",
+          "start": 46.706,
+          "end": 46.926,
+          "score": 0.926
+        },
+        {
+          "word": "no",
+          "start": 46.946,
+          "end": 47.026,
+          "score": 0.75
+        },
+        {
+          "word": "cálculo.",
+          "start": 47.086,
+          "end": 47.467,
+          "score": 0.945
+        }
+      ],
+      "avg_logprob": -0.08258928510607505
+    },
+    {
+      "start": 47.887,
+      "end": 51.888,
+      "text": "Hora extra 50 ou 100% com o valor hora que você define.",
+      "words": [
+        {
+          "word": "Hora",
+          "start": 47.887,
+          "end": 48.147,
+          "score": 0.661
+        },
+        {
+          "word": "extra",
+          "start": 48.267,
+          "end": 48.567,
+          "score": 0.914
+        },
+        {
+          "word": "50",
+          "start": 48.647,
+          "end": 49.087,
+          "score": 0.806
+        },
+        {
+          "word": "ou",
+          "start": 49.127,
+          "end": 49.187,
+          "score": 0.87
+        },
+        {
+          "word": "100%",
+          "start": 49.487,
+          "end": 49.987,
+          "score": 0.85
+        },
+        {
+          "word": "com",
+          "start": 50.167,
+          "end": 50.287,
+          "score": 0.843
+        },
+        {
+          "word": "o",
+          "start": 50.307,
+          "end": 50.327,
+          "score": 0.723
+        },
+        {
+          "word": "valor",
+          "start": 50.367,
+          "end": 50.668,
+          "score": 0.9
+        },
+        {
+          "word": "hora",
+          "start": 50.708,
+          "end": 50.928,
+          "score": 0.867
+        },
+        {
+          "word": "que",
+          "start": 50.968,
+          "end": 51.048,
+          "score": 0.892
+        },
+        {
+          "word": "você",
+          "start": 51.068,
+          "end": 51.248,
+          "score": 0.942
+        },
+        {
+          "word": "define.",
+          "start": 51.288,
+          "end": 51.888,
+          "score": 0.999
+        }
+      ],
+      "avg_logprob": -0.08258928510607505
+    },
+    {
+      "start": 52.606,
+      "end": 55.428,
+      "text": " No fim do mês, o espelho mensal sai completo.",
+      "words": [
+        {
+          "word": "No",
+          "start": 52.606,
+          "end": 52.686,
+          "score": 0.668
+        },
+        {
+          "word": "fim",
+          "start": 52.766,
+          "end": 52.906,
+          "score": 0.999
+        },
+        {
+          "word": "do",
+          "start": 52.946,
+          "end": 53.006,
+          "score": 0.847
+        },
+        {
+          "word": "mês,",
+          "start": 53.066,
+          "end": 53.407,
+          "score": 0.875
+        },
+        {
+          "word": "o",
+          "start": 53.627,
+          "end": 53.687,
+          "score": 0.663
+        },
+        {
+          "word": "espelho",
+          "start": 53.707,
+          "end": 54.087,
+          "score": 0.86
+        },
+        {
+          "word": "mensal",
+          "start": 54.127,
+          "end": 54.567,
+          "score": 0.863
+        },
+        {
+          "word": "sai",
+          "start": 54.667,
+          "end": 54.827,
+          "score": 0.785
+        },
+        {
+          "word": "completo.",
+          "start": 54.867,
+          "end": 55.428,
+          "score": 0.998
+        }
+      ],
+      "avg_logprob": -0.06310834747846009
+    },
+    {
+      "start": 55.808,
+      "end": 61.551,
+      "text": "Você baixa o PDF, uma folha de ponto em branco ou a planilha CSV com horas decimais.",
+      "words": [
+        {
+          "word": "Você",
+          "start": 55.808,
+          "end": 56.048,
+          "score": 1.0
+        },
+        {
+          "word": "baixa",
+          "start": 56.128,
+          "end": 56.448,
+          "score": 0.894
+        },
+        {
+          "word": "o",
+          "start": 56.488,
+          "end": 56.508,
+          "score": 1.0
+        },
+        {
+          "word": "PDF,",
+          "start": 56.588,
+          "end": 57.229,
+          "score": 0.858
+        },
+        {
+          "word": "uma",
+          "start": 57.449,
+          "end": 57.589,
+          "score": 0.833
+        },
+        {
+          "word": "folha",
+          "start": 57.689,
+          "end": 57.909,
+          "score": 0.953
+        },
+        {
+          "word": "de",
+          "start": 57.929,
+          "end": 58.009,
+          "score": 0.748
+        },
+        {
+          "word": "ponto",
+          "start": 58.069,
+          "end": 58.269,
+          "score": 1.0
+        },
+        {
+          "word": "em",
+          "start": 58.31,
+          "end": 58.37,
+          "score": 0.75
+        },
+        {
+          "word": "branco",
+          "start": 58.41,
+          "end": 58.77,
+          "score": 0.858
+        },
+        {
+          "word": "ou",
+          "start": 58.93,
+          "end": 59.01,
+          "score": 0.756
+        },
+        {
+          "word": "a",
+          "start": 59.05,
+          "end": 59.07,
+          "score": 1.0
+        },
+        {
+          "word": "planilha",
+          "start": 59.13,
+          "end": 59.51,
+          "score": 0.887
+        },
+        {
+          "word": "CSV",
+          "start": 59.61,
+          "end": 60.211,
+          "score": 0.758
+        },
+        {
+          "word": "com",
+          "start": 60.291,
+          "end": 60.431,
+          "score": 0.834
+        },
+        {
+          "word": "horas",
+          "start": 60.451,
+          "end": 60.791,
+          "score": 0.846
+        },
+        {
+          "word": "decimais.",
+          "start": 60.851,
+          "end": 61.551,
+          "score": 0.896
+        }
+      ],
+      "avg_logprob": -0.06310834747846009
+    },
+    {
+      "start": 61.932,
+      "end": 64.854,
+      "text": "Também gera um link público com o Carimbo SH256 e envia no WhatsApp.",
+      "words": [
+        {
+          "word": "Também",
+          "start": 61.932,
+          "end": 62.252,
+          "score": 0.998
+        },
+        {
+          "word": "gera",
+          "start": 62.312,
+          "end": 62.472,
+          "score": 0.857
+        },
+        {
+          "word": "um",
+          "start": 62.512,
+          "end": 62.552,
+          "score": 1.0
+        },
+        {
+          "word": "link",
+          "start": 62.612,
+          "end": 62.852,
+          "score": 0.785
+        },
+        {
+          "word": "público",
+          "start": 62.932,
+          "end": 63.313,
+          "score": 0.857
+        },
+        {
+          "word": "com",
+          "start": 63.353,
+          "end": 63.433,
+          "score": 1.0
+        },
+        {
+          "word": "o",
+          "start": 63.453,
+          "end": 63.473,
+          "score": 0.0
+        },
+        {
+          "word": "Carimbo",
+          "start": 63.493,
+          "end": 63.833,
+          "score": 0.859
+        },
+        {
+          "word": "SH256",
+          "start": 63.853,
+          "end": 64.033,
+          "score": 0.693
+        },
+        {
+          "word": "e",
+          "start": 64.053,
+          "end": 64.093,
+          "score": 0.909
+        },
+        {
+          "word": "envia",
+          "start": 64.113,
+          "end": 64.353,
+          "score": 0.399
+        },
+        {
+          "word": "no",
+          "start": 64.373,
+          "end": 64.433,
+          "score": 0.028
+        },
+        {
+          "word": "WhatsApp.",
+          "start": 64.513,
+          "end": 64.854,
+          "score": 0.523
+        }
+      ],
+      "avg_logprob": -0.06310834747846009
+    },
+    {
+      "start": 67.523,
+      "end": 72.689,
+      "text": " O Studio.funciona no navegador e instala como PWA no Android e no iPhone.",
+      "words": [
+        {
+          "word": "O",
+          "start": 67.523,
+          "end": 67.583,
+          "score": 0.616
+        },
+        {
+          "word": "Studio.funciona",
+          "start": 67.663,
+          "end": 68.885,
+          "score": 0.845
+        },
+        {
+          "word": "no",
+          "start": 68.905,
+          "end": 68.965,
+          "score": 0.778
+        },
+        {
+          "word": "navegador",
+          "start": 69.005,
+          "end": 69.625,
+          "score": 0.999
+        },
+        {
+          "word": "e",
+          "start": 69.645,
+          "end": 69.665,
+          "score": 0.0
+        },
+        {
+          "word": "instala",
+          "start": 69.806,
+          "end": 70.286,
+          "score": 0.896
+        },
+        {
+          "word": "como",
+          "start": 70.346,
+          "end": 70.526,
+          "score": 0.766
+        },
+        {
+          "word": "PWA",
+          "start": 70.586,
+          "end": 71.227,
+          "score": 0.632
+        },
+        {
+          "word": "no",
+          "start": 71.247,
+          "end": 71.327,
+          "score": 0.988
+        },
+        {
+          "word": "Android",
+          "start": 71.367,
+          "end": 71.868,
+          "score": 0.898
+        },
+        {
+          "word": "e",
+          "start": 71.988,
+          "end": 72.048,
+          "score": 0.76
+        },
+        {
+          "word": "no",
+          "start": 72.068,
+          "end": 72.128,
+          "score": 0.784
+        },
+        {
+          "word": "iPhone.",
+          "start": 72.228,
+          "end": 72.689,
+          "score": 0.741
+        }
+      ],
+      "avg_logprob": -0.10057136327473086
+    },
+    {
+      "start": 73.069,
+      "end": 79.877,
+      "text": "Por baixo dos panos, ele roda em um binário único em Go, com a interface embarcada e login único da Suite Studio Apps.",
+      "words": [
+        {
+          "word": "Por",
+          "start": 73.069,
+          "end": 73.189,
+          "score": 0.939
+        },
+        {
+          "word": "baixo",
+          "start": 73.269,
+          "end": 73.57,
+          "score": 0.9
+        },
+        {
+          "word": "dos",
+          "start": 73.59,
+          "end": 73.71,
+          "score": 0.998
+        },
+        {
+          "word": "panos,",
+          "start": 73.79,
+          "end": 74.17,
+          "score": 0.999
+        },
+        {
+          "word": "ele",
+          "start": 74.411,
+          "end": 74.531,
+          "score": 0.832
+        },
+        {
+          "word": "roda",
+          "start": 74.611,
+          "end": 74.811,
+          "score": 0.932
+        },
+        {
+          "word": "em",
+          "start": 74.831,
+          "end": 74.891,
+          "score": 1.0
+        },
+        {
+          "word": "um",
+          "start": 74.931,
+          "end": 74.971,
+          "score": 1.0
+        },
+        {
+          "word": "binário",
+          "start": 75.011,
+          "end": 75.432,
+          "score": 0.82
+        },
+        {
+          "word": "único",
+          "start": 75.532,
+          "end": 75.812,
+          "score": 0.9
+        },
+        {
+          "word": "em",
+          "start": 75.832,
+          "end": 75.912,
+          "score": 0.441
+        },
+        {
+          "word": "Go,",
+          "start": 75.972,
+          "end": 76.233,
+          "score": 0.907
+        },
+        {
+          "word": "com",
+          "start": 76.413,
+          "end": 76.493,
+          "score": 0.823
+        },
+        {
+          "word": "a",
+          "start": 76.513,
+          "end": 76.553,
+          "score": 0.5
+        },
+        {
+          "word": "interface",
+          "start": 76.573,
+          "end": 77.074,
+          "score": 0.94
+        },
+        {
+          "word": "embarcada",
+          "start": 77.114,
+          "end": 77.694,
+          "score": 0.927
+        },
+        {
+          "word": "e",
+          "start": 77.834,
+          "end": 77.874,
+          "score": 0.954
+        },
+        {
+          "word": "login",
+          "start": 77.914,
+          "end": 78.255,
+          "score": 0.512
+        },
+        {
+          "word": "único",
+          "start": 78.355,
+          "end": 78.615,
+          "score": 0.9
+        },
+        {
+          "word": "da",
+          "start": 78.635,
+          "end": 78.715,
+          "score": 0.992
+        },
+        {
+          "word": "Suite",
+          "start": 78.795,
+          "end": 79.096,
+          "score": 0.855
+        },
+        {
+          "word": "Studio",
+          "start": 79.156,
+          "end": 79.456,
+          "score": 0.692
+        },
+        {
+          "word": "Apps.",
+          "start": 79.556,
+          "end": 79.877,
+          "score": 0.919
+        }
+      ],
+      "avg_logprob": -0.10057136327473086
+    },
+    {
+      "start": 80.337,
+      "end": 83.441,
+      "text": "Menos conta de cabeça, mais jornada comprovada.",
+      "words": [
+        {
+          "word": "Menos",
+          "start": 80.337,
+          "end": 80.698,
+          "score": 0.991
+        },
+        {
+          "word": "conta",
+          "start": 80.758,
+          "end": 81.018,
+          "score": 0.978
+        },
+        {
+          "word": "de",
+          "start": 81.058,
+          "end": 81.118,
+          "score": 0.751
+        },
+        {
+          "word": "cabeça,",
+          "start": 81.158,
+          "end": 81.659,
+          "score": 1.0
+        },
+        {
+          "word": "mais",
+          "start": 81.899,
+          "end": 82.139,
+          "score": 0.868
+        },
+        {
+          "word": "jornada",
+          "start": 82.159,
+          "end": 82.62,
+          "score": 0.964
+        },
+        {
+          "word": "comprovada.",
+          "start": 82.72,
+          "end": 83.441,
+          "score": 0.912
+        }
+      ],
+      "avg_logprob": -0.10057136327473086
+    }
+  ],
+  "word_segments": [
+    {
+      "word": "fim",
+      "start": 0.151,
+      "end": 0.291,
+      "score": 0.833
+    },
+    {
+      "word": "de",
+      "start": 0.311,
+      "end": 0.411,
+      "score": 0.833
+    },
+    {
+      "word": "mês",
+      "start": 0.451,
+      "end": 0.792,
+      "score": 0.828
+    },
+    {
+      "word": "e",
+      "start": 0.992,
+      "end": 1.032,
+      "score": 0.505
+    },
+    {
+      "word": "você",
+      "start": 1.052,
+      "end": 1.252,
+      "score": 1.0
+    },
+    {
+      "word": "ainda",
+      "start": 1.312,
+      "end": 1.512,
+      "score": 0.911
+    },
+    {
+      "word": "confere",
+      "start": 1.572,
+      "end": 1.973,
+      "score": 0.955
+    },
+    {
+      "word": "horas",
+      "start": 1.993,
+      "end": 2.313,
+      "score": 0.577
+    },
+    {
+      "word": "extras,",
+      "start": 2.393,
+      "end": 2.853,
+      "score": 0.855
+    },
+    {
+      "word": "intervalo",
+      "start": 3.054,
+      "end": 3.734,
+      "score": 0.974
+    },
+    {
+      "word": "e",
+      "start": 3.874,
+      "end": 3.934,
+      "score": 0.671
+    },
+    {
+      "word": "adicional",
+      "start": 3.974,
+      "end": 4.455,
+      "score": 0.908
+    },
+    {
+      "word": "noturno",
+      "start": 4.495,
+      "end": 4.935,
+      "score": 0.897
+    },
+    {
+      "word": "na",
+      "start": 4.955,
+      "end": 5.055,
+      "score": 0.666
+    },
+    {
+      "word": "calculadora.",
+      "start": 5.095,
+      "end": 5.756,
+      "score": 0.951
+    },
+    {
+      "word": "Uma",
+      "start": 6.176,
+      "end": 6.296,
+      "score": 0.977
+    },
+    {
+      "word": "batida",
+      "start": 6.336,
+      "end": 6.677,
+      "score": 0.985
+    },
+    {
+      "word": "esquecida",
+      "start": 6.717,
+      "end": 7.397,
+      "score": 0.922
+    },
+    {
+      "word": "e",
+      "start": 7.577,
+      "end": 7.637,
+      "score": 0.963
+    },
+    {
+      "word": "o",
+      "start": 7.657,
+      "end": 7.697,
+      "score": 0.504
+    },
+    {
+      "word": "banco",
+      "start": 7.778,
+      "end": 8.058,
+      "score": 0.9
+    },
+    {
+      "word": "de",
+      "start": 8.098,
+      "end": 8.158,
+      "score": 0.786
+    },
+    {
+      "word": "horas",
+      "start": 8.198,
+      "end": 8.438,
+      "score": 0.782
+    },
+    {
+      "word": "inteiros",
+      "start": 8.478,
+      "end": 8.939,
+      "score": 0.91
+    },
+    {
+      "word": "sai",
+      "start": 9.039,
+      "end": 9.199,
+      "score": 0.558
+    },
+    {
+      "word": "errado.",
+      "start": 9.239,
+      "end": 9.699,
+      "score": 0.934
+    },
+    {
+      "word": "Conheça",
+      "start": 10.099,
+      "end": 10.62,
+      "score": 0.826
+    },
+    {
+      "word": "o",
+      "start": 10.68,
+      "end": 10.72,
+      "score": 0.779
+    },
+    {
+      "word": "estúdio.",
+      "start": 10.76,
+      "end": 11.641,
+      "score": 0.925
+    },
+    {
+      "word": "No",
+      "start": 12.522,
+      "end": 12.602,
+      "score": 0.716
+    },
+    {
+      "word": "estúdio.",
+      "start": 12.642,
+      "end": 13.522,
+      "score": 0.794
+    },
+    {
+      "word": "você",
+      "start": 13.783,
+      "end": 14.023,
+      "score": 0.901
+    },
+    {
+      "word": "registra",
+      "start": 14.083,
+      "end": 14.563,
+      "score": 0.937
+    },
+    {
+      "word": "a",
+      "start": 14.583,
+      "end": 14.603,
+      "score": 0.571
+    },
+    {
+      "word": "jornada",
+      "start": 14.643,
+      "end": 15.064,
+      "score": 0.926
+    },
+    {
+      "word": "com",
+      "start": 15.124,
+      "end": 15.224,
+      "score": 0.834
+    },
+    {
+      "word": "um",
+      "start": 15.264,
+      "end": 15.304,
+      "score": 0.943
+    },
+    {
+      "word": "toque.",
+      "start": 15.404,
+      "end": 15.744,
+      "score": 0.914
+    },
+    {
+      "word": "Entrada,",
+      "start": 16.185,
+      "end": 16.745,
+      "score": 0.963
+    },
+    {
+      "word": "início",
+      "start": 16.945,
+      "end": 17.406,
+      "score": 0.905
+    },
+    {
+      "word": "do",
+      "start": 17.426,
+      "end": 17.486,
+      "score": 0.75
+    },
+    {
+      "word": "intervalo,",
+      "start": 17.526,
+      "end": 18.146,
+      "score": 0.967
+    },
+    {
+      "word": "fim",
+      "start": 18.366,
+      "end": 18.547,
+      "score": 0.857
+    },
+    {
+      "word": "do",
+      "start": 18.587,
+      "end": 18.647,
+      "score": 0.986
+    },
+    {
+      "word": "intervalo",
+      "start": 18.687,
+      "end": 19.187,
+      "score": 0.864
+    },
+    {
+      "word": "e",
+      "start": 19.207,
+      "end": 19.247,
+      "score": 0.505
+    },
+    {
+      "word": "saída.",
+      "start": 19.287,
+      "end": 19.728,
+      "score": 1.0
+    },
+    {
+      "word": "O",
+      "start": 20.028,
+      "end": 20.068,
+      "score": 0.502
+    },
+    {
+      "word": "mesmo",
+      "start": 20.128,
+      "end": 20.408,
+      "score": 0.862
+    },
+    {
+      "word": "botão",
+      "start": 20.448,
+      "end": 20.768,
+      "score": 0.804
+    },
+    {
+      "word": "avança",
+      "start": 20.849,
+      "end": 21.229,
+      "score": 0.904
+    },
+    {
+      "word": "sozinho",
+      "start": 21.329,
+      "end": 21.869,
+      "score": 0.762
+    },
+    {
+      "word": "para",
+      "start": 21.909,
+      "end": 22.05,
+      "score": 0.915
+    },
+    {
+      "word": "a",
+      "start": 22.07,
+      "end": 22.09,
+      "score": 0.031
+    },
+    {
+      "word": "próxima",
+      "start": 22.13,
+      "end": 22.47,
+      "score": 0.92
+    },
+    {
+      "word": "batida.",
+      "start": 22.51,
+      "end": 22.99,
+      "score": 0.983
+    },
+    {
+      "word": "Trabalha",
+      "start": 23.371,
+      "end": 23.951,
+      "score": 0.92
+    },
+    {
+      "word": "sem",
+      "start": 24.111,
+      "end": 24.251,
+      "score": 0.998
+    },
+    {
+      "word": "intervalo?",
+      "start": 24.291,
+      "end": 24.932,
+      "score": 0.946
+    },
+    {
+      "word": "Use",
+      "start": 25.439,
+      "end": 25.619,
+      "score": 0.601
+    },
+    {
+      "word": "a",
+      "start": 25.639,
+      "end": 25.659,
+      "score": 0.0
+    },
+    {
+      "word": "sighted",
+      "start": 25.779,
+      "end": 26.159,
+      "score": 0.443
+    },
+    {
+      "word": "reader.",
+      "start": 26.219,
+      "end": 26.579,
+      "score": 0.471
+    },
+    {
+      "word": "O",
+      "start": 26.96,
+      "end": 27.0,
+      "score": 0.539
+    },
+    {
+      "word": "banco",
+      "start": 27.08,
+      "end": 27.34,
+      "score": 1.0
+    },
+    {
+      "word": "de",
+      "start": 27.38,
+      "end": 27.48,
+      "score": 0.833
+    },
+    {
+      "word": "horas,",
+      "start": 27.52,
+      "end": 27.88,
+      "score": 0.877
+    },
+    {
+      "word": "o",
+      "start": 28.08,
+      "end": 28.14,
+      "score": 0.665
+    },
+    {
+      "word": "tempo",
+      "start": 28.22,
+      "end": 28.5,
+      "score": 0.805
+    },
+    {
+      "word": "noturno",
+      "start": 28.54,
+      "end": 29.08,
+      "score": 0.886
+    },
+    {
+      "word": "e",
+      "start": 29.24,
+      "end": 29.3,
+      "score": 0.964
+    },
+    {
+      "word": "o",
+      "start": 29.32,
+      "end": 29.36,
+      "score": 0.5
+    },
+    {
+      "word": "valor",
+      "start": 29.4,
+      "end": 29.721,
+      "score": 0.905
+    },
+    {
+      "word": "estimado",
+      "start": 29.761,
+      "end": 30.341,
+      "score": 0.872
+    },
+    {
+      "word": "aparecem",
+      "start": 30.481,
+      "end": 30.981,
+      "score": 0.94
+    },
+    {
+      "word": "na",
+      "start": 31.021,
+      "end": 31.121,
+      "score": 0.843
+    },
+    {
+      "word": "hora.",
+      "start": 31.181,
+      "end": 31.461,
+      "score": 0.67
+    },
+    {
+      "word": "As",
+      "start": 32.281,
+      "end": 32.401,
+      "score": 0.753
+    },
+    {
+      "word": "regras",
+      "start": 32.481,
+      "end": 32.842,
+      "score": 0.914
+    },
+    {
+      "word": "de",
+      "start": 32.882,
+      "end": 32.962,
+      "score": 0.799
+    },
+    {
+      "word": "CLT",
+      "start": 33.082,
+      "end": 33.522,
+      "score": 0.778
+    },
+    {
+      "word": "já",
+      "start": 33.662,
+      "end": 33.742,
+      "score": 0.501
+    },
+    {
+      "word": "vêm",
+      "start": 33.842,
+      "end": 33.982,
+      "score": 0.636
+    },
+    {
+      "word": "prontas",
+      "start": 34.062,
+      "end": 34.522,
+      "score": 0.876
+    },
+    {
+      "word": "em",
+      "start": 34.702,
+      "end": 34.822,
+      "score": 0.75
+    },
+    {
+      "word": "6",
+      "start": 35.022,
+      "end": 35.202,
+      "score": 0.751
+    },
+    {
+      "word": "escalas.",
+      "start": 35.242,
+      "end": 35.903,
+      "score": 0.95
+    },
+    {
+      "word": "O",
+      "start": 36.283,
+      "end": 36.323,
+      "score": 0.5
+    },
+    {
+      "word": "adicional",
+      "start": 36.363,
+      "end": 36.803,
+      "score": 0.934
+    },
+    {
+      "word": "noturno",
+      "start": 36.843,
+      "end": 37.343,
+      "score": 0.999
+    },
+    {
+      "word": "das",
+      "start": 37.543,
+      "end": 37.763,
+      "score": 0.722
+    },
+    {
+      "word": "22",
+      "start": 37.823,
+      "end": 38.103,
+      "score": 0.574
+    },
+    {
+      "word": "a",
+      "start": 38.263,
+      "end": 38.383,
+      "score": 0.622
+    },
+    {
+      "word": "5",
+      "start": 38.664,
+      "end": 38.924,
+      "score": 0.693
+    },
+    {
+      "word": "usa",
+      "start": 39.144,
+      "end": 39.344,
+      "score": 0.833
+    },
+    {
+      "word": "a",
+      "start": 39.384,
+      "end": 39.424,
+      "score": 0.502
+    },
+    {
+      "word": "hora",
+      "start": 39.484,
+      "end": 39.684,
+      "score": 0.628
+    },
+    {
+      "word": "reduzida",
+      "start": 39.744,
+      "end": 40.284,
+      "score": 0.93
+    },
+    {
+      "word": "de",
+      "start": 40.324,
+      "end": 40.964,
+      "score": 0.528
+    },
+    {
+      "word": "52",
+      "start": 41.024,
+      "end": 41.304,
+      "score": 0.834
+    },
+    {
+      "word": "minutos",
+      "start": 41.344,
+      "end": 41.745,
+      "score": 0.94
+    },
+    {
+      "word": "e",
+      "start": 41.785,
+      "end": 41.825,
+      "score": 0.988
+    },
+    {
+      "word": "30",
+      "start": 41.905,
+      "end": 42.205,
+      "score": 0.503
+    },
+    {
+      "word": "segundos.",
+      "start": 42.265,
+      "end": 42.885,
+      "score": 0.926
+    },
+    {
+      "word": "A",
+      "start": 43.285,
+      "end": 43.325,
+      "score": 0.542
+    },
+    {
+      "word": "tolerância",
+      "start": 43.405,
+      "end": 44.005,
+      "score": 0.908
+    },
+    {
+      "word": "de",
+      "start": 44.045,
+      "end": 44.125,
+      "score": 0.678
+    },
+    {
+      "word": "10",
+      "start": 44.225,
+      "end": 44.465,
+      "score": 0.708
+    },
+    {
+      "word": "minutos",
+      "start": 44.506,
+      "end": 44.966,
+      "score": 0.828
+    },
+    {
+      "word": "do",
+      "start": 45.006,
+      "end": 45.066,
+      "score": 0.96
+    },
+    {
+      "word": "artigo",
+      "start": 45.106,
+      "end": 45.606,
+      "score": 0.942
+    },
+    {
+      "word": "58",
+      "start": 46.006,
+      "end": 46.506,
+      "score": 0.751
+    },
+    {
+      "word": "entra",
+      "start": 46.706,
+      "end": 46.926,
+      "score": 0.926
+    },
+    {
+      "word": "no",
+      "start": 46.946,
+      "end": 47.026,
+      "score": 0.75
+    },
+    {
+      "word": "cálculo.",
+      "start": 47.086,
+      "end": 47.467,
+      "score": 0.945
+    },
+    {
+      "word": "Hora",
+      "start": 47.887,
+      "end": 48.147,
+      "score": 0.661
+    },
+    {
+      "word": "extra",
+      "start": 48.267,
+      "end": 48.567,
+      "score": 0.914
+    },
+    {
+      "word": "50",
+      "start": 48.647,
+      "end": 49.087,
+      "score": 0.806
+    },
+    {
+      "word": "ou",
+      "start": 49.127,
+      "end": 49.187,
+      "score": 0.87
+    },
+    {
+      "word": "100%",
+      "start": 49.487,
+      "end": 49.987,
+      "score": 0.85
+    },
+    {
+      "word": "com",
+      "start": 50.167,
+      "end": 50.287,
+      "score": 0.843
+    },
+    {
+      "word": "o",
+      "start": 50.307,
+      "end": 50.327,
+      "score": 0.723
+    },
+    {
+      "word": "valor",
+      "start": 50.367,
+      "end": 50.668,
+      "score": 0.9
+    },
+    {
+      "word": "hora",
+      "start": 50.708,
+      "end": 50.928,
+      "score": 0.867
+    },
+    {
+      "word": "que",
+      "start": 50.968,
+      "end": 51.048,
+      "score": 0.892
+    },
+    {
+      "word": "você",
+      "start": 51.068,
+      "end": 51.248,
+      "score": 0.942
+    },
+    {
+      "word": "define.",
+      "start": 51.288,
+      "end": 51.888,
+      "score": 0.999
+    },
+    {
+      "word": "No",
+      "start": 52.606,
+      "end": 52.686,
+      "score": 0.668
+    },
+    {
+      "word": "fim",
+      "start": 52.766,
+      "end": 52.906,
+      "score": 0.999
+    },
+    {
+      "word": "do",
+      "start": 52.946,
+      "end": 53.006,
+      "score": 0.847
+    },
+    {
+      "word": "mês,",
+      "start": 53.066,
+      "end": 53.407,
+      "score": 0.875
+    },
+    {
+      "word": "o",
+      "start": 53.627,
+      "end": 53.687,
+      "score": 0.663
+    },
+    {
+      "word": "espelho",
+      "start": 53.707,
+      "end": 54.087,
+      "score": 0.86
+    },
+    {
+      "word": "mensal",
+      "start": 54.127,
+      "end": 54.567,
+      "score": 0.863
+    },
+    {
+      "word": "sai",
+      "start": 54.667,
+      "end": 54.827,
+      "score": 0.785
+    },
+    {
+      "word": "completo.",
+      "start": 54.867,
+      "end": 55.428,
+      "score": 0.998
+    },
+    {
+      "word": "Você",
+      "start": 55.808,
+      "end": 56.048,
+      "score": 1.0
+    },
+    {
+      "word": "baixa",
+      "start": 56.128,
+      "end": 56.448,
+      "score": 0.894
+    },
+    {
+      "word": "o",
+      "start": 56.488,
+      "end": 56.508,
+      "score": 1.0
+    },
+    {
+      "word": "PDF,",
+      "start": 56.588,
+      "end": 57.229,
+      "score": 0.858
+    },
+    {
+      "word": "uma",
+      "start": 57.449,
+      "end": 57.589,
+      "score": 0.833
+    },
+    {
+      "word": "folha",
+      "start": 57.689,
+      "end": 57.909,
+      "score": 0.953
+    },
+    {
+      "word": "de",
+      "start": 57.929,
+      "end": 58.009,
+      "score": 0.748
+    },
+    {
+      "word": "ponto",
+      "start": 58.069,
+      "end": 58.269,
+      "score": 1.0
+    },
+    {
+      "word": "em",
+      "start": 58.31,
+      "end": 58.37,
+      "score": 0.75
+    },
+    {
+      "word": "branco",
+      "start": 58.41,
+      "end": 58.77,
+      "score": 0.858
+    },
+    {
+      "word": "ou",
+      "start": 58.93,
+      "end": 59.01,
+      "score": 0.756
+    },
+    {
+      "word": "a",
+      "start": 59.05,
+      "end": 59.07,
+      "score": 1.0
+    },
+    {
+      "word": "planilha",
+      "start": 59.13,
+      "end": 59.51,
+      "score": 0.887
+    },
+    {
+      "word": "CSV",
+      "start": 59.61,
+      "end": 60.211,
+      "score": 0.758
+    },
+    {
+      "word": "com",
+      "start": 60.291,
+      "end": 60.431,
+      "score": 0.834
+    },
+    {
+      "word": "horas",
+      "start": 60.451,
+      "end": 60.791,
+      "score": 0.846
+    },
+    {
+      "word": "decimais.",
+      "start": 60.851,
+      "end": 61.551,
+      "score": 0.896
+    },
+    {
+      "word": "Também",
+      "start": 61.932,
+      "end": 62.252,
+      "score": 0.998
+    },
+    {
+      "word": "gera",
+      "start": 62.312,
+      "end": 62.472,
+      "score": 0.857
+    },
+    {
+      "word": "um",
+      "start": 62.512,
+      "end": 62.552,
+      "score": 1.0
+    },
+    {
+      "word": "link",
+      "start": 62.612,
+      "end": 62.852,
+      "score": 0.785
+    },
+    {
+      "word": "público",
+      "start": 62.932,
+      "end": 63.313,
+      "score": 0.857
+    },
+    {
+      "word": "com",
+      "start": 63.353,
+      "end": 63.433,
+      "score": 1.0
+    },
+    {
+      "word": "o",
+      "start": 63.453,
+      "end": 63.473,
+      "score": 0.0
+    },
+    {
+      "word": "Carimbo",
+      "start": 63.493,
+      "end": 63.833,
+      "score": 0.859
+    },
+    {
+      "word": "SH256",
+      "start": 63.853,
+      "end": 64.033,
+      "score": 0.693
+    },
+    {
+      "word": "e",
+      "start": 64.053,
+      "end": 64.093,
+      "score": 0.909
+    },
+    {
+      "word": "envia",
+      "start": 64.113,
+      "end": 64.353,
+      "score": 0.399
+    },
+    {
+      "word": "no",
+      "start": 64.373,
+      "end": 64.433,
+      "score": 0.028
+    },
+    {
+      "word": "WhatsApp.",
+      "start": 64.513,
+      "end": 64.854,
+      "score": 0.523
+    },
+    {
+      "word": "O",
+      "start": 67.523,
+      "end": 67.583,
+      "score": 0.616
+    },
+    {
+      "word": "Studio.funciona",
+      "start": 67.663,
+      "end": 68.885,
+      "score": 0.845
+    },
+    {
+      "word": "no",
+      "start": 68.905,
+      "end": 68.965,
+      "score": 0.778
+    },
+    {
+      "word": "navegador",
+      "start": 69.005,
+      "end": 69.625,
+      "score": 0.999
+    },
+    {
+      "word": "e",
+      "start": 69.645,
+      "end": 69.665,
+      "score": 0.0
+    },
+    {
+      "word": "instala",
+      "start": 69.806,
+      "end": 70.286,
+      "score": 0.896
+    },
+    {
+      "word": "como",
+      "start": 70.346,
+      "end": 70.526,
+      "score": 0.766
+    },
+    {
+      "word": "PWA",
+      "start": 70.586,
+      "end": 71.227,
+      "score": 0.632
+    },
+    {
+      "word": "no",
+      "start": 71.247,
+      "end": 71.327,
+      "score": 0.988
+    },
+    {
+      "word": "Android",
+      "start": 71.367,
+      "end": 71.868,
+      "score": 0.898
+    },
+    {
+      "word": "e",
+      "start": 71.988,
+      "end": 72.048,
+      "score": 0.76
+    },
+    {
+      "word": "no",
+      "start": 72.068,
+      "end": 72.128,
+      "score": 0.784
+    },
+    {
+      "word": "iPhone.",
+      "start": 72.228,
+      "end": 72.689,
+      "score": 0.741
+    },
+    {
+      "word": "Por",
+      "start": 73.069,
+      "end": 73.189,
+      "score": 0.939
+    },
+    {
+      "word": "baixo",
+      "start": 73.269,
+      "end": 73.57,
+      "score": 0.9
+    },
+    {
+      "word": "dos",
+      "start": 73.59,
+      "end": 73.71,
+      "score": 0.998
+    },
+    {
+      "word": "panos,",
+      "start": 73.79,
+      "end": 74.17,
+      "score": 0.999
+    },
+    {
+      "word": "ele",
+      "start": 74.411,
+      "end": 74.531,
+      "score": 0.832
+    },
+    {
+      "word": "roda",
+      "start": 74.611,
+      "end": 74.811,
+      "score": 0.932
+    },
+    {
+      "word": "em",
+      "start": 74.831,
+      "end": 74.891,
+      "score": 1.0
+    },
+    {
+      "word": "um",
+      "start": 74.931,
+      "end": 74.971,
+      "score": 1.0
+    },
+    {
+      "word": "binário",
+      "start": 75.011,
+      "end": 75.432,
+      "score": 0.82
+    },
+    {
+      "word": "único",
+      "start": 75.532,
+      "end": 75.812,
+      "score": 0.9
+    },
+    {
+      "word": "em",
+      "start": 75.832,
+      "end": 75.912,
+      "score": 0.441
+    },
+    {
+      "word": "Go,",
+      "start": 75.972,
+      "end": 76.233,
+      "score": 0.907
+    },
+    {
+      "word": "com",
+      "start": 76.413,
+      "end": 76.493,
+      "score": 0.823
+    },
+    {
+      "word": "a",
+      "start": 76.513,
+      "end": 76.553,
+      "score": 0.5
+    },
+    {
+      "word": "interface",
+      "start": 76.573,
+      "end": 77.074,
+      "score": 0.94
+    },
+    {
+      "word": "embarcada",
+      "start": 77.114,
+      "end": 77.694,
+      "score": 0.927
+    },
+    {
+      "word": "e",
+      "start": 77.834,
+      "end": 77.874,
+      "score": 0.954
+    },
+    {
+      "word": "login",
+      "start": 77.914,
+      "end": 78.255,
+      "score": 0.512
+    },
+    {
+      "word": "único",
+      "start": 78.355,
+      "end": 78.615,
+      "score": 0.9
+    },
+    {
+      "word": "da",
+      "start": 78.635,
+      "end": 78.715,
+      "score": 0.992
+    },
+    {
+      "word": "Suite",
+      "start": 78.795,
+      "end": 79.096,
+      "score": 0.855
+    },
+    {
+      "word": "Studio",
+      "start": 79.156,
+      "end": 79.456,
+      "score": 0.692
+    },
+    {
+      "word": "Apps.",
+      "start": 79.556,
+      "end": 79.877,
+      "score": 0.919
+    },
+    {
+      "word": "Menos",
+      "start": 80.337,
+      "end": 80.698,
+      "score": 0.991
+    },
+    {
+      "word": "conta",
+      "start": 80.758,
+      "end": 81.018,
+      "score": 0.978
+    },
+    {
+      "word": "de",
+      "start": 81.058,
+      "end": 81.118,
+      "score": 0.751
+    },
+    {
+      "word": "cabeça,",
+      "start": 81.158,
+      "end": 81.659,
+      "score": 1.0
+    },
+    {
+      "word": "mais",
+      "start": 81.899,
+      "end": 82.139,
+      "score": 0.868
+    },
+    {
+      "word": "jornada",
+      "start": 82.159,
+      "end": 82.62,
+      "score": 0.964
+    },
+    {
+      "word": "comprovada.",
+      "start": 82.72,
+      "end": 83.441,
+      "score": 0.912
+    }
+  ]
+}

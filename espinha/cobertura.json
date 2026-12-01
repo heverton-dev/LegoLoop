@@ -4,5 +4,7 @@
   "./internal/cli": 80,
   "./internal/diorama/ativos": 95,
   "./internal/browser": 95,
-  "./internal/videofeature": 90
+  "./internal/videofeature": 90,
+  "./internal/geminicreator": 95,
+  "./internal/studiodeploy": 95
 }

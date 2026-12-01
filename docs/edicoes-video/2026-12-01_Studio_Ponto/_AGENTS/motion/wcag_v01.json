@@ -1,0 +1,17 @@
+{"pares":[
+{"modo":"light","elemento":"titulo e texto sobre fundo","fg":"#111827","bg":"#F8F9FA"},
+{"modo":"light","elemento":"texto sobre cartao","fg":"#111827","bg":"#FFFFFF"},
+{"modo":"light","elemento":"texto auxiliar sobre fundo","fg":"#4B5563","bg":"#F8F9FA"},
+{"modo":"light","elemento":"texto auxiliar sobre cartao","fg":"#4B5563","bg":"#FFFFFF"},
+{"modo":"light","elemento":"rotulo mono sobre fundo","fg":"#312E81","bg":"#F8F9FA"},
+{"modo":"light","elemento":"selo indigo","fg":"#312E81","bg":"#E0E7FF"},
+{"modo":"light","elemento":"selo acento (texto escuro sobre amarelo)","fg":"#111827","bg":"#FACC15"},
+{"modo":"light","elemento":"selo ok","fg":"#064E3B","bg":"#D1FAE5"},
+{"modo":"light","elemento":"selo erro","fg":"#7F1D1D","bg":"#FEE2E2"},
+{"modo":"light","elemento":"rotulo erro sobre fundo","fg":"#7F1D1D","bg":"#F8F9FA"},
+{"modo":"light","elemento":"KPI verde sobre cartao","fg":"#064E3B","bg":"#FFFFFF"},
+{"modo":"light","elemento":"KPI indigo sobre cartao","fg":"#312E81","bg":"#FFFFFF"},
+{"modo":"light","elemento":"callout claro sobre escuro","fg":"#FAFAFA","bg":"#111827"},
+{"modo":"light","elemento":"rotulo sobre faixa noturna","fg":"#FAFAFA","bg":"#312E81"},
+{"modo":"dark","elemento":"vinheta Studio Apps (biblioteca)","fg":"#FAFAFA","bg":"#09090B"}
+]}

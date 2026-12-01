@@ -66,30 +66,72 @@ func (c *ClienteLauncher) PublicarApp(zipPath string, meta MetadadosPacote, urlP
 	if err := c.Login(); err != nil {
 		return err
 	}
+	endpoint := c.base + "/api/admin/apps/install-zip"
+	if id := c.buscarAppID(meta.Slug); id != "" {
+		endpoint = fmt.Sprintf("%s/api/admin/apps/%s/update-zip", c.base, id)
+	}
 	corpo, ctype, err := montarMultipartPackage(zipPath, meta, urlPublica, criarDNS)
 	if err != nil {
 		return err
 	}
-	req, err := http.NewRequest(http.MethodPost, c.base+"/api/admin/apps/install-zip", corpo)
+	req, err := http.NewRequest(http.MethodPost, endpoint, corpo)
 	if err != nil {
 		return err
 	}
 	req.Header.Set("Content-Type", ctype)
+	return c.enviarEAguardar(req)
+}
+
+func (c *ClienteLauncher) enviarEAguardar(req *http.Request) error {
 	resp, err := c.hc.Do(req)
 	if err != nil {
 		return fmt.Errorf("%w: upload: %v", ErrDeployFalhou, err)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusAccepted {
-		return fmt.Errorf("%w: install-zip status %d", ErrDeployFalhou, resp.StatusCode)
+		return fmt.Errorf("%w: upload status %d", ErrDeployFalhou, resp.StatusCode)
 	}
 	var out struct {
+		ID  string `json:"id"`
 		Job string `json:"job"`
 	}
-	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil || out.Job == "" {
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		return fmt.Errorf("%w: resposta invalida do Launcher", ErrDeployFalhou)
+	}
+	jobID := out.ID
+	if jobID == "" {
+		jobID = out.Job
+	}
+	if jobID == "" {
 		return fmt.Errorf("%w: job ausente na resposta", ErrDeployFalhou)
 	}
-	return c.aguardarJob(out.Job, 45*time.Second)
+	return c.aguardarJob(jobID, 120*time.Second)
+}
+
+func (c *ClienteLauncher) buscarAppID(slug string) string {
+	resp, err := c.hc.Get(c.base + "/api/admin/state")
+	if err != nil {
+		return ""
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return ""
+	}
+	var st struct {
+		Apps []struct {
+			ID   string `json:"id"`
+			Slug string `json:"slug"`
+		} `json:"apps"`
+	}
+	if json.NewDecoder(resp.Body).Decode(&st) != nil {
+		return ""
+	}
+	for _, a := range st.Apps {
+		if strings.EqualFold(a.Slug, slug) {
+			return a.ID
+		}
+	}
+	return ""
 }
 
 func montarMultipartPackage(zipPath string, meta MetadadosPacote, urlPublica string, criarDNS bool) (*bytes.Buffer, string, error) {
@@ -107,7 +149,9 @@ func montarMultipartPackage(zipPath string, meta MetadadosPacote, urlPublica str
 		"color":     meta.Cor,
 		"createDns": fmt.Sprintf("%t", criarDNS),
 	} {
-		_ = w.WriteField(k, v)
+		if wErr := w.WriteField(k, v); wErr != nil {
+			return nil, "", wErr
+		}
 	}
 	fw, err := w.CreateFormFile("package", filepath.Base(zipPath))
 	if err != nil {
@@ -116,7 +160,9 @@ func montarMultipartPackage(zipPath string, meta MetadadosPacote, urlPublica str
 	if _, err := io.Copy(fw, bytes.NewReader(dados)); err != nil {
 		return nil, "", err
 	}
-	_ = w.Close()
+	if cErr := w.Close(); cErr != nil {
+		return nil, "", cErr
+	}
 	return &buf, w.FormDataContentType(), nil
 }
 
@@ -131,9 +177,12 @@ func (c *ClienteLauncher) aguardarJob(jobID string, timeout time.Duration) error
 			Status string `json:"status"`
 			Error  string `json:"error"`
 		}
-		_ = json.NewDecoder(resp.Body).Decode(&st)
-		_ = resp.Body.Close()
-		if st.Status == "done" {
+		dErr := json.NewDecoder(resp.Body).Decode(&st)
+		resp.Body.Close()
+		if dErr != nil {
+			return dErr
+		}
+		if st.Status == "done" || st.Status == "success" {
 			return nil
 		}
 		if st.Status == "error" || st.Status == "failed" {

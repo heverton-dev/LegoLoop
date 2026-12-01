@@ -104,7 +104,10 @@ func executarConferenciaEnv(cfg studiodeploy.Config, emJSON bool, d Deps) int {
 	if emJSON {
 		enc := json.NewEncoder(d.Stdout)
 		enc.SetIndent("", "  ")
-		_ = enc.Encode(p)
+		if err := enc.Encode(p); err != nil {
+			fmt.Fprintf(d.Stderr, "studio-deploy: %v\n", err)
+			return 1
+		}
 		return 0
 	}
 	fmt.Fprintln(d.Stdout, p.ResumoSeguro())
@@ -115,7 +118,10 @@ func emitirSaidaStudioDeploy(rec studiodeploy.ReciboDeploy, emJSON bool, d Deps)
 	if emJSON {
 		enc := json.NewEncoder(d.Stdout)
 		enc.SetIndent("", "  ")
-		_ = enc.Encode(rec)
+		if err := enc.Encode(rec); err != nil {
+			fmt.Fprintf(d.Stderr, "studio-deploy: %v\n", err)
+			return 1
+		}
 		return 0
 	}
 	fmt.Fprintf(d.Stdout, "studio-deploy (%s/%s): %s -> %s [%s]\n", rec.Modo, rec.Perfil, rec.AppSlug, rec.URLPublica, rec.Status)

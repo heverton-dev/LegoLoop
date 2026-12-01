@@ -1,0 +1,125 @@
+{
+  "mes_espelho": "2026-11",
+  "capturas": [
+    {
+      "item": "mo05",
+      "arquivo": "mo05_bater_ponto_1.png",
+      "bytes": 89288,
+      "nota": "Registrar Entrada"
+    },
+    {
+      "item": "mo04",
+      "arquivo": "mo04_bater_ponto.png",
+      "bytes": 89289,
+      "nota": "Registrar Entrada"
+    },
+    {
+      "item": "mo05",
+      "arquivo": "mo05_bater_ponto_2.png",
+      "bytes": 89223,
+      "nota": "Iniciar Intervalo"
+    },
+    {
+      "item": "mo06",
+      "arquivo": "mo06_saida_direta.png",
+      "bytes": 89226,
+      "nota": "botao Saida direta no estado apos a entrada"
+    },
+    {
+      "item": "mo05",
+      "arquivo": "mo05_bater_ponto_3.png",
+      "bytes": 89309,
+      "nota": "Voltar do Intervalo"
+    },
+    {
+      "item": "mo05",
+      "arquivo": "mo05_bater_ponto_4.png",
+      "bytes": 91196,
+      "nota": "Registrar Saída"
+    },
+    {
+      "item": "mo05",
+      "arquivo": "mo05_bater_ponto_5.png",
+      "bytes": 91428,
+      "nota": "Expediente Encerrado"
+    },
+    {
+      "item": "mo07",
+      "arquivo": "mo07_kpis_painel.png",
+      "bytes": 91459,
+      "nota": "KPIs no fim do dia"
+    },
+    {
+      "item": "mo08,mo09,mo10,mo11",
+      "arquivo": "mo08_escala_pdf.png",
+      "bytes": 122612,
+      "nota": "aba Escala & PDF com regime, noturno e valor hora"
+    },
+    {
+      "item": "mo12",
+      "arquivo": "mo12_espelho_mensal.png",
+      "bytes": 159529,
+      "nota": "mes 2026-11"
+    },
+    {
+      "item": "mo12",
+      "arquivo": "mo12_modal_batida.png",
+      "bytes": 222657,
+      "nota": "edicao da batida esquecida"
+    },
+    {
+      "item": "mo13",
+      "arquivo": "mo13_pdf_previa.png",
+      "bytes": 187806,
+      "nota": "modal de previa, filho=DIV"
+    },
+    {
+      "item": "mo14",
+      "arquivo": "mo14_link_criado_desktop.png",
+      "bytes": 163881,
+      "nota": "tela apos Gerar Link"
+    },
+    {
+      "item": "mo14",
+      "arquivo": "mo14_link_publico_mobile.png",
+      "bytes": 156807,
+      "nota": "/p/{token} no celular, sem login"
+    },
+    {
+      "item": "mo15",
+      "arquivo": "mo15_desktop_claro.png",
+      "bytes": 91459,
+      "nota": "desktop light"
+    },
+    {
+      "item": "mo15",
+      "arquivo": "mo15_desktop_escuro.png",
+      "bytes": 89729,
+      "nota": "desktop dark"
+    },
+    {
+      "item": "mo15",
+      "arquivo": "mo15_tablet_claro.png",
+      "bytes": 206886,
+      "nota": "tablet light"
+    },
+    {
+      "item": "mo15",
+      "arquivo": "mo15_tablet_escuro.png",
+      "bytes": 198800,
+      "nota": "tablet dark"
+    },
+    {
+      "item": "mo15",
+      "arquivo": "mo15_mobile_claro.png",
+      "bytes": 142894,
+      "nota": "mobile light"
+    },
+    {
+      "item": "mo15",
+      "arquivo": "mo15_mobile_escuro.png",
+      "bytes": 137125,
+      "nota": "mobile dark"
+    }
+  ]
+}

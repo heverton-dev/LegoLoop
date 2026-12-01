@@ -1,0 +1,18 @@
+[00:00.21 -> 00:07.43] (seg01) Churrasco, viagem ou conta da casa sempre terminam com dezenas de comprovantes perdidos e gente devendo sem saber quanto pagar.
+[00:07.71 -> 00:16.10] (seg02) E se dividir qualquer conta em grupo levasse segundos, sem planilha quebrada nem cobrança constrangedora, conheça o Estúdio Racha.
+[00:16.24 -> 00:21.06] (seg03) No estúdio Racha, você registra quem pagou e quem participou de cada despesa do grupo.
+  [pausa 0.40s]
+[00:21.46 -> 00:27.39] (seg04) O algoritmo calcula automaticamente o menor número possível de transferências para zerar todo o saldo.
+  [pausa 0.40s]
+[00:27.79 -> 00:34.35] (seg05) Em vez de 10 transferências cruzadas, cada pessoa faz apenas o pix exato para quem precisa receber.
+[00:34.49 -> 00:41.22] (seg06) Cada acerto já nasce com QR CodePIX oficial no padrão EMVCO, pronto para pagar direto no aplicativo do banco.
+  [pausa 0.40s]
+[00:41.62 -> 00:47.68] (seg07) Você envia cobrança pronta pelo WhatsApp ou compartilha um link público exclusivo para o grupo Acompanhar Tudo.
+  [pausa 0.48s]
+[00:48.16 -> 00:54.15] (seg08) Seus amigos conferem os valores e pagam na hora, sem precisar criar conta nem baixar nada.
+[00:54.31 -> 01:00.70] (seg09) O Studio Rasha funciona direto no navegador e instala como PWA no computador, tablet ou celular.
+[01:01.00 -> 01:08.35] (seg10) Por baixo dos panos, ele roda em um binário único em Go com toda a interface embarcada, leve e rápido em qualquer servidor.
+  [pausa 0.78s]
+[01:09.13 -> 01:14.04] (seg11) Menos dor de cabeça no fechamento, mais transparência e acerto imediato no PIX.
+  [pausa 0.50s]
+[01:14.54 -> 01:19.14] (seg12) Studio Rasha, da Suite Studio Apps, pronto para dividir sem complicação.

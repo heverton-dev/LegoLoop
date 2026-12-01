@@ -66,7 +66,7 @@ func (g *ClienteGitHub) garantirRepositorio(repo string) error {
 	if err != nil {
 		return err
 	}
-	_ = resp.Body.Close()
+	defer resp.Body.Close()
 	if resp.StatusCode == http.StatusOK {
 		return nil
 	}
@@ -80,7 +80,7 @@ func (g *ClienteGitHub) garantirRepositorio(repo string) error {
 	if err != nil {
 		return err
 	}
-	_ = resp2.Body.Close()
+	defer resp2.Body.Close()
 	if resp2.StatusCode != http.StatusCreated && resp2.StatusCode != http.StatusOK {
 		return fmt.Errorf("github: criar repo %s recusado (%d)", repo, resp2.StatusCode)
 	}
@@ -117,7 +117,7 @@ func (g *ClienteGitHub) gravarArquivo(repo, caminho string, conteudo []byte, msg
 	if err != nil {
 		return err
 	}
-	_ = resp.Body.Close()
+	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusCreated {
 		return fmt.Errorf("github: gravar %s status %d", caminho, resp.StatusCode)
 	}
@@ -138,7 +138,9 @@ func (g *ClienteGitHub) buscarSHA(repo, caminho string) string {
 	var out struct {
 		SHA string `json:"sha"`
 	}
-	_ = json.NewDecoder(resp.Body).Decode(&out)
+	if err := json.NewDecoder(resp.Body).Decode(&out); err != nil {
+		return ""
+	}
 	return out.SHA
 }
 

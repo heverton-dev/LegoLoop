@@ -455,6 +455,9 @@
       "slug": "legoloop-fronteira-ai-driven"
     },
     {
+      "slug": "legoloop-gemini-creator"
+    },
+    {
       "slug": "legoloop-homologacao"
     },
     {
@@ -483,6 +486,9 @@
     },
     {
       "slug": "legoloop-planejamento"
+    },
+    {
+      "slug": "legoloop-studio-deploy"
     },
     {
       "slug": "legoloop-swarm"
@@ -1011,6 +1017,18 @@
       "contrato": "Geracao deterministica audio-first de videos verticais 9:16 (1080x1920, 15 a 30s) em 3 atos com captura mobile 390x844 e ffprobe gate",
       "motor": "internal/videofeature",
       "nome": "video-feature"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Criacao automatizada de aplicacoes no Gemini via Chrome CDP 9222 ou Gemini.exe UIA, com duas rodadas de melhoria, organizacao de pastas e fixacao de conversa",
+      "motor": "internal/geminicreator",
+      "nome": "gemini-creator"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Deploy universal deterministico via Dockerfile e stack YAML com leitura segura de .env, guias manuais, Launcher cookie, Swarm SSH, GitHub satelite e mudanca para em-producao",
+      "motor": "internal/studiodeploy",
+      "nome": "studio-deploy"
     }
   ]
 }

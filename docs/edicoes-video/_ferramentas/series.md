@@ -9,3 +9,17 @@ Este arquivo compartilhado agrupa os episódios por **aplicação** para manter 
 - **Instagram (Guia / Destaque):** `Apps • Studio Terminal`
 - **Episódios publicados:**
   1. `[Explicativo • O que é]` `2026-11-30_Studio_Terminal` — Conheça o Studio Terminal (`16:9` v06 + `.srt` + `thumb_v03.png`)
+
+## Studio Racha (`studio-racha`)
+- **Domínio:** `https://studio-racha.hevertonperes.org`
+- **Playlist YouTube:** `Studio Racha • Divisão de Contas & Pix EMVCo`
+- **Instagram (Guia / Destaque):** `Apps • Studio Racha`
+- **Episódios publicados:**
+  1. `[Explicativo • O que é]` `2026-12-01_Studio_Racha` — Conheça o Studio Racha (`16:9` final_v01 + `.srt` + `thumb_v01.png`)
+
+## Studio Ponto (`studio-ponto`)
+- **Domínio:** `https://studio-ponto.hevertonperes.org`
+- **Playlist YouTube:** `Studio Ponto • Trabalho`
+- **Instagram (Guia / Destaque):** `Apps • Studio Ponto`
+- **Episódios publicados:**
+  - *(em produção: `2026-12-01_Studio_Ponto`)*

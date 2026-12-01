@@ -88,13 +88,13 @@ func buscarAbaExistenteCDP(ctx context.Context, baseCDP, destinoURL string) stri
 		return ""
 	}
 	resp, err := (&http.Client{Timeout: 2 * time.Second}).Do(req)
-	if err != nil || resp.StatusCode != http.StatusOK {
-		if resp != nil {
-			_ = resp.Body.Close()
-		}
+	if err != nil {
 		return ""
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		return ""
+	}
 	var abas []struct {
 		Type string `json:"type"`
 		URL  string `json:"url"`
@@ -122,7 +122,7 @@ func abrirWebSocketCDP(ctx context.Context, wsURL string) (*clienteCDP, error) {
 		return nil, fmt.Errorf("cdp: conectar websocket: %w", err)
 	}
 	if err := handshakeWS(conn, u); err != nil {
-		_ = conn.Close()
+		conn.Close()
 		return nil, err
 	}
 	return &clienteCDP{conn: conn, r: bufio.NewReader(conn)}, nil
@@ -233,7 +233,9 @@ func (c *clienteCDP) Avaliar(ctx context.Context, expressao string) (string, err
 
 func (c *clienteCDP) chamar(ctx context.Context, metodo string, params map[string]any) (json.RawMessage, error) {
 	if dl, ok := ctx.Deadline(); ok {
-		_ = c.conn.SetDeadline(dl)
+		if dErr := c.conn.SetDeadline(dl); dErr != nil {
+			return nil, dErr
+		}
 	}
 	c.seq++
 	id := c.seq
@@ -296,15 +298,13 @@ func escreverQuadroWS(w io.Writer, dados []byte) error {
 }
 
 func lerQuadroWS(r *bufio.Reader) ([]byte, error) {
-	b1, err := r.ReadByte()
-	if err != nil {
+	if _, err := r.ReadByte(); err != nil {
 		return nil, err
 	}
 	b2, err := r.ReadByte()
 	if err != nil {
 		return nil, err
 	}
-	_ = b1
 	tamanho := int64(b2 & 0x7F)
 	switch tamanho {
 	case 126:

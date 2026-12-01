@@ -1,0 +1,219 @@
+{
+  "fps": 30.0,
+  "audio": "docs/edicoes-video/2026-12-01_Studio_Ponto/_AGENTS/narracao/voz_v02.wav",
+  "duracao_origem_s": 89.504,
+  "silencios_longos": 19,
+  "segmentos": [
+    {
+      "id": "s001",
+      "in_s": 0.0667,
+      "out_s": 5.9667,
+      "in_f": 2,
+      "out_f": 179,
+      "fala_ini": 0.151,
+      "fala_fim": 5.769,
+      "pausa_apos": 0.2,
+      "nota": "seg01 gancho"
+    },
+    {
+      "id": "s002",
+      "in_s": 6.0667,
+      "out_s": 9.9,
+      "in_f": 182,
+      "out_f": 297,
+      "fala_ini": 6.134,
+      "fala_fim": 9.704,
+      "pausa_apos": 0.2,
+      "nota": "seg02"
+    },
+    {
+      "id": "s003",
+      "in_s": 10.0,
+      "out_s": 12.0333,
+      "in_f": 300,
+      "out_f": 361,
+      "fala_ini": 10.09,
+      "fala_fim": 11.691,
+      "pausa_apos": 0.35,
+      "nota": "seg03, virada de cena 1 para 2"
+    },
+    {
+      "id": "s004",
+      "in_s": 12.4,
+      "out_s": 15.9333,
+      "in_f": 372,
+      "out_f": 478,
+      "fala_ini": 12.483,
+      "fala_fim": 15.735,
+      "pausa_apos": 0.2,
+      "nota": "seg04+seg05, uma frase: No Studio Ponto, voce registra a jornada com um toque"
+    },
+    {
+      "id": "s005",
+      "in_s": 16.0333,
+      "out_s": 23.1667,
+      "in_f": 481,
+      "out_f": 695,
+      "fala_ini": 16.114,
+      "fala_fim": 22.988,
+      "pausa_apos": 0.2,
+      "nota": "seg06+seg07, uma frase com dois pontos"
+    },
+    {
+      "id": "s006",
+      "in_s": 23.2667,
+      "out_s": 25.1,
+      "in_f": 698,
+      "out_f": 753,
+      "fala_ini": 23.35,
+      "fala_fim": 24.909,
+      "pausa_apos": 0.2,
+      "nota": "seg08"
+    },
+    {
+      "id": "s007",
+      "in_s": 25.2333,
+      "out_s": 26.7667,
+      "in_f": 757,
+      "out_f": 803,
+      "fala_ini": 25.3,
+      "fala_fim": 26.587,
+      "pausa_apos": 0.2,
+      "nota": "seg09 (ASR ouviu sighted reader; texto e saida direta)"
+    },
+    {
+      "id": "s008",
+      "in_s": 26.8667,
+      "out_s": 31.8,
+      "in_f": 806,
+      "out_f": 954,
+      "fala_ini": 26.939,
+      "fala_fim": 31.461,
+      "pausa_apos": 0.35,
+      "nota": "seg10, virada de cena 2 para 3"
+    },
+    {
+      "id": "s009",
+      "in_s": 32.1333,
+      "out_s": 36.0667,
+      "in_f": 964,
+      "out_f": 1082,
+      "fala_ini": 32.229,
+      "fala_fim": 35.891,
+      "pausa_apos": 0.2,
+      "nota": "seg11"
+    },
+    {
+      "id": "s010",
+      "in_s": 36.2,
+      "out_s": 43.0667,
+      "in_f": 1086,
+      "out_f": 1292,
+      "fala_ini": 36.269,
+      "fala_fim": 42.875,
+      "pausa_apos": 0.2,
+      "nota": "seg12"
+    },
+    {
+      "id": "s011",
+      "in_s": 43.1667,
+      "out_s": 47.6333,
+      "in_f": 1295,
+      "out_f": 1429,
+      "fala_ini": 43.244,
+      "fala_fim": 47.462,
+      "pausa_apos": 0.2,
+      "nota": "seg13"
+    },
+    {
+      "id": "s012",
+      "in_s": 47.7667,
+      "out_s": 52.1,
+      "in_f": 1433,
+      "out_f": 1563,
+      "fala_ini": 47.834,
+      "fala_fim": 51.762,
+      "pausa_apos": 0.35,
+      "nota": "seg14, virada de cena 3 para 4"
+    },
+    {
+      "id": "s013",
+      "in_s": 52.5,
+      "out_s": 55.6,
+      "in_f": 1575,
+      "out_f": 1668,
+      "fala_ini": 52.569,
+      "fala_fim": 55.406,
+      "pausa_apos": 0.2,
+      "nota": "seg15"
+    },
+    {
+      "id": "s014",
+      "in_s": 55.7,
+      "out_s": 61.7333,
+      "in_f": 1671,
+      "out_f": 1852,
+      "fala_ini": 55.794,
+      "fala_fim": 61.562,
+      "pausa_apos": 0.2,
+      "nota": "seg16"
+    },
+    {
+      "id": "s015",
+      "in_s": 61.8667,
+      "out_s": 67.0667,
+      "in_f": 1856,
+      "out_f": 2012,
+      "fala_ini": 61.941,
+      "fala_fim": 66.727,
+      "pausa_apos": 0.35,
+      "nota": "seg17, fim real pela energia (ASR parou em 64.854), virada de cena 4 para 5"
+    },
+    {
+      "id": "s016",
+      "in_s": 67.4333,
+      "out_s": 72.9,
+      "in_f": 2023,
+      "out_f": 2187,
+      "fala_ini": 67.506,
+      "fala_fim": 72.698,
+      "pausa_apos": 0.2,
+      "nota": "seg18"
+    },
+    {
+      "id": "s017",
+      "in_s": 73.0,
+      "out_s": 80.0667,
+      "in_f": 2190,
+      "out_f": 2402,
+      "fala_ini": 73.094,
+      "fala_fim": 79.866,
+      "pausa_apos": 0.2,
+      "nota": "seg19"
+    },
+    {
+      "id": "s018",
+      "in_s": 80.1667,
+      "out_s": 83.6,
+      "in_f": 2405,
+      "out_f": 2508,
+      "fala_ini": 80.249,
+      "fala_fim": 83.426,
+      "pausa_apos": 0.2,
+      "nota": "seg20"
+    },
+    {
+      "id": "s019",
+      "in_s": 83.7,
+      "out_s": 89.3,
+      "in_f": 2511,
+      "out_f": 2679,
+      "fala_ini": 83.787,
+      "fala_fim": 89.175,
+      "pausa_apos": 0.15,
+      "nota": "seg21 fala final com dominio, retranscrita sem prompt"
+    }
+  ],
+  "duracao_saida_s": 85.033,
+  "avisos": []
+}

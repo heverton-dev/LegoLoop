@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Studio Ponto • Jornada e Banco de Horas</title>
+  <meta name="theme-color" content="#FACC15">
+  <meta name="description" content="Registro de ponto em 1 toque, banco de horas, escalas CLT/LC 150, adicional noturno 52m30s e espelho mensal com hash SHA-256.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <style>
+    :root {
+      --kf-surface-canvas: #F8F9FA;
+      --kf-surface-subtle: #F3F4F6;
+      --kf-surface-card:   #FFFFFF;
+      --kf-surface-hover:  #E5E7EB;
+      --kf-border-subtle:  #E5E7EB;
+      --kf-border-focus:   #9CA3AF;
+      --kf-border-strong:  #111827;
+      --kf-text-primary:   #111827;
+      --kf-text-secondary: #4B5563;
+      --kf-text-tertiary:  #6B7280;
+      --kf-text-faint:     #9CA3AF;
+      --kf-status-ok:      #10B981;
+      --kf-status-warn:    #F59E0B;
+      --kf-status-crit:    #EF4444;
+      --kf-app-gold:       #FACC15;
+      --kf-app-brand:      var(--kf-app-gold);
+      --kf-brand-ink:      #111827;
+      --kf-overlay:        rgba(9, 9, 11, 0.55);
+      --kf-badge-ok-bg:    rgba(16, 185, 129, 0.09);
+      --kf-badge-ok-fg:    #059669;
+      --kf-badge-ok-bd:    rgba(16, 185, 129, 0.22);
+      --kf-badge-warn-bg:  rgba(245, 158, 11, 0.09);
+      --kf-badge-warn-fg:  #d97706;
+      --kf-badge-warn-bd:  rgba(245, 158, 11, 0.22);
+      --kf-badge-crit-bg:  rgba(239, 68, 68, 0.09);
+      --kf-badge-crit-fg:  #dc2626;
+      --kf-badge-crit-bd:  rgba(239, 68, 68, 0.22);
+      --kf-font-sans:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --kf-font-mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --kf-surface-canvas: #09090b;
+      --kf-surface-subtle: #111114;
+      --kf-surface-card:   #18181b;
+      --kf-surface-hover:  #27272a;
+      --kf-border-subtle:  rgba(255, 255, 255, 0.08);
+      --kf-border-focus:   rgba(255, 255, 255, 0.22);
+      --kf-border-strong:  #fafafa;
+      --kf-text-primary:   #fafafa;
+      --kf-text-secondary: #a1a1aa;
+      --kf-text-tertiary:  #71717a;
+      --kf-text-faint:     #52525b;
+      --kf-badge-ok-fg:    #34d399;
+      --kf-badge-warn-fg:  #fbbf24;
+      --kf-badge-crit-fg:  #f87171;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      scrollbar-width: none;
+    }
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--kf-surface-canvas);
+      color: var(--kf-text-primary);
+      font-family: var(--kf-font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header 56px flex-nowrap */
+    .kf-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 56px;
+      padding: 0 14px;
+      background: var(--kf-surface-card);
+      border-bottom: 0.8px solid var(--kf-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .kf-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: var(--kf-text-primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .kf-squircle {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--kf-app-brand);
+      color: var(--kf-brand-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kf-brand-name {
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .kf-brand-name strong { font-weight: 900; }
+    .kf-brand-name span { font-weight: 300; }
+
+    .kf-nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 56px;
+    }
+
+    .kf-tab {
+      height: 56px;
+      padding: 0 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--kf-text-secondary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .kf-tab:hover {
+      color: var(--kf-text-primary);
+    }
+
+    .kf-tab.active {
+      color: var(--kf-text-primary);
+      font-weight: 600;
+      border-bottom-color: var(--kf-app-brand);
+    }
+
+    .kf-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 0.8px solid var(--kf-border-subtle);
+      background: var(--kf-surface-card);
+      color: var(--kf-text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--kf-app-brand);
+      background: var(--kf-surface-subtle);
+    }
+
+    /* Main Container */
+    .kf-main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Cards & Grids */
+    .kf-card {
+      background: var(--kf-surface-card);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+      transition: border-color 0.18s ease;
+    }
+
+    .kf-card-hover:hover {
+      border-color: var(--kf-app-brand);
+    }
+
+    .kf-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kf-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--kf-text-primary);
+    }
+
+    .kf-card-sub {
+      font-size: 12px;
+      color: var(--kf-text-tertiary);
+      margin: 2px 0 0;
+    }
+
+    .kf-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kf-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kf-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kf-kpi {
+      background: var(--kf-surface-card);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kf-kpi-label {
+      font-size: 11.5px;
+      color: var(--kf-text-tertiary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .kf-kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      font-family: var(--kf-font-mono);
+      letter-spacing: -0.02em;
+      color: var(--kf-text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kf-kpi-hint {
+      font-size: 11.5px;
+      color: var(--kf-text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero Punch Card */
+    .kf-punch-hero {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .kf-clock-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kf-live-time {
+      font-family: var(--kf-font-mono);
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--kf-text-primary);
+    }
+
+    .kf-live-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      color: var(--kf-text-secondary);
+    }
+
+    .kf-tap-zone {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-tap {
+      min-height: 54px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 0.8px solid var(--kf-border-strong);
+      background: var(--kf-border-strong);
+      color: var(--kf-surface-card);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.1s ease;
+    }
+
+    .btn-tap:hover:not(:disabled) {
+      background: var(--kf-app-brand);
+      border-color: var(--kf-app-brand);
+      color: var(--kf-brand-ink);
+    }
+
+    .btn-tap:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-tap:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Stepper 4 batidas */
+    .kf-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 0.8px solid var(--kf-border-subtle);
+    }
+
+    .kf-step {
+      background: var(--kf-surface-subtle);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .kf-step.filled {
+      background: var(--kf-surface-card);
+      border-color: var(--kf-border-focus);
+    }
+
+    .kf-step.current {
+      border-color: var(--kf-app-brand);
+    }
+
+    .kf-step-lbl {
+      font-size: 11px;
+      color: var(--kf-text-tertiary);
+    }
+
+    .kf-step-val {
+      font-family: var(--kf-font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--kf-text-primary);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 0.8px solid var(--kf-border-subtle);
+      background: var(--kf-surface-card);
+      color: var(--kf-text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--kf-app-brand);
+      background: var(--kf-surface-subtle);
+    }
+
+    .btn-primary {
+      background: var(--kf-border-strong);
+      border-color: var(--kf-border-strong);
+      color: var(--kf-surface-card);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--kf-app-brand);
+      border-color: var(--kf-app-brand);
+      color: var(--kf-brand-ink);
+    }
+
+    .btn-danger {
+      color: var(--kf-badge-crit-fg);
+      border-color: var(--kf-badge-crit-bd);
+      background: var(--kf-badge-crit-bg);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      border-color: var(--kf-status-crit);
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 0 9px;
+      font-size: 12px;
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges */
+    .kf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 0.8px solid var(--kf-border-subtle);
+      background: var(--kf-surface-subtle);
+      color: var(--kf-text-secondary);
+      white-space: nowrap;
+    }
+    .kf-badge.ok {
+      background: var(--kf-badge-ok-bg);
+      color: var(--kf-badge-ok-fg);
+      border-color: var(--kf-badge-ok-bd);
+    }
+    .kf-badge.warn {
+      background: var(--kf-badge-warn-bg);
+      color: var(--kf-badge-warn-fg);
+      border-color: var(--kf-badge-warn-bd);
+    }
+    .kf-badge.crit {
+      background: var(--kf-badge-crit-bg);
+      color: var(--kf-badge-crit-fg);
+      border-color: var(--kf-badge-crit-bd);
+    }
+
+    /* Forms */
+    .kf-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .kf-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--kf-text-secondary);
+    }
+
+    .kf-input, .kf-select, .kf-textarea {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 0.8px solid var(--kf-border-subtle);
+      background: var(--kf-surface-subtle);
+      color: var(--kf-text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      text-overflow: ellipsis;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .kf-input:focus, .kf-select:focus, .kf-textarea:focus {
+      border-color: var(--kf-app-brand);
+      background: var(--kf-surface-card);
+    }
+
+    .kf-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--kf-text-primary);
+      cursor: pointer;
+    }
+    .kf-check input {
+      accent-color: var(--kf-app-brand);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Tables */
+    .kf-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px;
+    }
+
+    .kf-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .kf-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: var(--kf-surface-subtle);
+      color: var(--kf-text-secondary);
+      font-weight: 600;
+      border-bottom: 0.8px solid var(--kf-border-subtle);
+      white-space: nowrap;
+    }
+
+    .kf-table td {
+      padding: 8px 10px;
+      border-bottom: 0.8px solid var(--kf-border-subtle);
+      color: var(--kf-text-primary);
+      white-space: nowrap;
+    }
+
+    .kf-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .kf-table td.mono {
+      font-family: var(--kf-font-mono);
+      font-size: 12px;
+    }
+
+    .kf-table td.note-cell {
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--kf-text-secondary);
+    }
+
+    .kf-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--kf-text-tertiary);
+    }
+
+    /* Hash Pill */
+    .kf-hash-box {
+      font-family: var(--kf-font-mono);
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--kf-surface-subtle);
+      border: 0.8px solid var(--kf-border-subtle);
+      color: var(--kf-text-secondary);
+      word-break: break-all;
+    }
+
+    /* Drawer */
+    .kf-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: var(--kf-overlay);
+      backdrop-filter: blur(2px);
+      display: none;
+      justify-content: flex-end;
+    }
+    .kf-drawer-backdrop.open { display: flex; }
+
+    .kf-drawer {
+      width: 440px;
+      max-width: 100vw;
+      height: 100%;
+      background: var(--kf-surface-card);
+      border-left: 0.8px solid var(--kf-border-subtle);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    .kf-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 0.8px solid var(--kf-border-subtle);
+    }
+
+    /* Modals (AC-MODAL-001) */
+    .kf-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--kf-overlay);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .kf-modal-backdrop.open { display: flex; }
+
+    .kf-modal {
+      width: 520px;
+      max-width: 92vw;
+      max-height: 90dvh;
+      background: var(--kf-surface-card);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .kf-modal.wide {
+      width: 780px;
+    }
+
+    .kf-modal-head {
+      padding: 14px 16px;
+      border-bottom: 0.8px solid var(--kf-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kf-modal-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .kf-modal-body {
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kf-modal-foot {
+      padding: 12px 16px;
+      border-top: 0.8px solid var(--kf-border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Preview Sheet inside Modal (A4 Visual) */
+    .kf-paper {
+      background: var(--kf-surface-card);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Toasts (AC-SLOP-001: 4 bordas uniformes 0.8px) */
+    .kf-toasts {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .kf-toast {
+      pointer-events: auto;
+      background: var(--kf-surface-card);
+      color: var(--kf-text-primary);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .kf-toast-icon {
+      flex-shrink: 0;
+      display: inline-flex;
+    }
+    .kf-toast.ok .kf-toast-icon { color: var(--kf-status-ok); }
+    .kf-toast.warn .kf-toast-icon { color: var(--kf-status-warn); }
+    .kf-toast.crit .kf-toast-icon { color: var(--kf-status-crit); }
+
+    /* Footer */
+    .kf-footer {
+      margin-top: auto;
+      flex-shrink: 0;
+      padding: 12px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--kf-text-tertiary);
+      border-top: 0.8px solid var(--kf-border-subtle);
+      background: var(--kf-surface-card);
+    }
+
+    /* Mobile Bottom Bar */
+    .kf-nav-mobile {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 45;
+      background: var(--kf-surface-card);
+      border-top: 0.8px solid var(--kf-border-subtle);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .kf-mob-tab {
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 4px;
+      color: var(--kf-text-secondary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .kf-mob-tab.active {
+      color: var(--kf-app-brand);
+      background: var(--kf-surface-subtle);
+    }
+
+    /* Fallback Suite Popover */
+    .kf-suite-pop {
+      position: fixed;
+      top: 62px;
+      right: 14px;
+      width: 310px;
+      max-width: calc(100vw - 28px);
+      background: var(--kf-surface-card);
+      border: 0.8px solid var(--kf-border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+      z-index: 65;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+    }
+    .kf-suite-pop.open { display: block; }
+    .kf-suite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .kf-suite-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 8px;
+      border: 0.8px solid var(--kf-border-subtle);
+      text-decoration: none;
+      color: var(--kf-text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .kf-suite-item:hover {
+      border-color: var(--kf-app-brand);
+      background: var(--kf-surface-subtle);
+    }
+
+    .kf-hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .kf-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kf-punch-hero { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 767px) {
+      .kf-nav-desktop { display: none; }
+      .kf-nav-mobile { display: grid; }
+      .icon-btn { width: 40px; height: 40px; }
+      .kf-input, .kf-select, .kf-textarea { font-size: 16px; }
+      .kf-grid-2, .kf-grid-3 { grid-template-columns: 1fr; }
+      .kf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kf-footer { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+      .kf-toasts { top: 64px; bottom: auto; right: 12px; left: 12px; max-width: none; }
+      .kf-live-time { font-size: 32px; }
+    }
+
+    @media print {
+      .kf-header, .kf-nav-mobile, .kf-footer, .kf-toasts, .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .kf-main { max-width: none; padding: 0; }
+      .kf-card { border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho Único 56px -->
+  <header class="kf-header">
+    <div class="kf-brand" id="brandHomeBtn" title="Studio Ponto">
+      <div class="kf-squircle" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5"></circle>
+          <path d="M12 7.5v4.5l3.2 2"></path>
+          <path d="M12 2v1.5"></path>
+          <circle cx="18.2" cy="18.2" r="1.4"></circle>
+        </svg>
+      </div>
+      <div class="kf-brand-name"><strong>Studio</strong> <span>Ponto</span></div>
+    </div>
+
+    <nav class="kf-nav-desktop" id="desktopNav" aria-label="Navegação principal">
+      <button type="button" class="kf-tab active" data-tab="tap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+        Bater Ponto
+      </button>
+      <button type="button" class="kf-tab" data-tab="mirror">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        Espelho Mensal
+      </button>
+      <button type="button" class="kf-tab" data-tab="scale">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line></svg>
+        Escala &amp; PDF
+      </button>
+    </nav>
+
+    <div class="kf-header-actions">
+      <button type="button" class="icon-btn" id="btnTheme" title="Alternar tema" aria-label="Alternar tema">
+        <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg id="iconMoon" class="kf-hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+      <button type="button" class="icon-btn" id="btnSuite" title="Aplicativos Suíte Studio" aria-label="Aplicativos Suíte Studio">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="4" height="4" rx="1"></rect><rect x="10" y="3" width="4" height="4" rx="1"></rect><rect x="17" y="3" width="4" height="4" rx="1"></rect><rect x="3" y="10" width="4" height="4" rx="1"></rect><rect x="10" y="10" width="4" height="4" rx="1"></rect><rect x="17" y="10" width="4" height="4" rx="1"></rect><rect x="3" y="17" width="4" height="4" rx="1"></rect><rect x="10" y="17" width="4" height="4" rx="1"></rect><rect x="17" y="17" width="4" height="4" rx="1"></rect></svg>
+      </button>
+      <button type="button" class="icon-btn" id="btnMenu" title="Menu e Conta" aria-label="Abrir menu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Popover Fallback do Roteador 3x3 -->
+  <div class="kf-suite-pop" id="suitePop" role="dialog" aria-label="Suíte Studio">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong style="font-size:13px;">Suíte Studio</strong>
+      <a href="https://laucher.vpsconexao.org/" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--kf-text-secondary);text-decoration:none;">Abrir Launcher</a>
+    </div>
+    <div class="kf-suite-grid">
+      <a class="kf-suite-item" href="https://orca.vpsconexao.org/" target="_blank" rel="noopener">Studio Orca</a>
+      <a class="kf-suite-item" href="https://pdf.vpsconexao.org/" target="_blank" rel="noopener">Studio PDF</a>
+      <a class="kf-suite-item" href="https://racha.vpsconexao.org/" target="_blank" rel="noopener">Studio Racha</a>
+      <a class="kf-suite-item" href="https://tarja.vpsconexao.org/" target="_blank" rel="noopener">Studio Tarja</a>
+      <a class="kf-suite-item" href="https://ponto.vpsconexao.org/" target="_blank" rel="noopener">Studio Ponto</a>
+      <a class="kf-suite-item" href="https://my-cart.vpsconexao.org/" target="_blank" rel="noopener">Studio Cart</a>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main class="kf-main" id="appMain">
+    <!-- Banner de Rota Pública /p/{token} (oculto no modo normal) -->
+    <section id="viewPublic" class="kf-hidden" style="display:flex;flex-direction:column;gap:14px;"></section>
+
+    <!-- ABA 1: BATER PONTO -->
+    <section id="tabTap" style="display:flex;flex-direction:column;gap:14px;">
+      <!-- KPIs do Mês -->
+      <div class="kf-grid-4">
+        <div class="kf-kpi">
+          <div class="kf-kpi-label"><span>Banco de Horas</span><span class="kf-badge" id="kpiBankBadge">Saldo</span></div>
+          <div class="kf-kpi-val" id="kpiBankVal">+00:00</div>
+          <div class="kf-kpi-hint" id="kpiBankHint">Saldo inicial + mês</div>
+        </div>
+        <div class="kf-kpi">
+          <div class="kf-kpi-label"><span>Trabalhado no Mês</span><span class="kf-badge" id="kpiDaysBadge">0 dias</span></div>
+          <div class="kf-kpi-val" id="kpiWorkedVal">00:00</div>
+          <div class="kf-kpi-hint" id="kpiWorkedHint">0,00h decimais</div>
+        </div>
+        <div class="kf-kpi">
+          <div class="kf-kpi-label"><span>Noturno (52m30s)</span><span class="kf-badge">22h–05h</span></div>
+          <div class="kf-kpi-val" id="kpiNightVal">00:00</div>
+          <div class="kf-kpi-hint" id="kpiNightHint">Redução legal ativa</div>
+        </div>
+        <div class="kf-kpi">
+          <div class="kf-kpi-label"><span>Valor Estimado</span><span class="kf-badge" id="kpiRegimeBadge">5x2</span></div>
+          <div class="kf-kpi-val" id="kpiPayVal">R$ 0,00</div>
+          <div class="kf-kpi-hint" id="kpiPayHint">HE 50% / 100% + Noturno</div>
+        </div>
+      </div>
+
+      <!-- Cartão Principal de Batida 1 Toque + Cronômetro ao Vivo -->
+      <div class="kf-card">
+        <div class="kf-punch-hero">
+          <div class="kf-clock-wrap">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="kf-badge" id="liveStatusBadge">Aguardando entrada</span>
+              <span style="font-size:12px;color:var(--kf-text-tertiary);" id="liveTodayDate">--/--/----</span>
+            </div>
+            <div class="kf-live-time" id="liveClock">00:00:00</div>
+            <div class="kf-live-meta">
+              <span>Hoje trabalhado: <strong id="liveWorkedToday" style="font-family:var(--kf-font-mono);color:var(--kf-text-primary);">00:00:00</strong></span>
+              <span>•</span>
+              <span id="liveTargetInfo">Meta: 08:48</span>
+            </div>
+          </div>
+
+          <div class="kf-tap-zone">
+            <button type="button" class="btn-tap" id="btnTapPrimary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+              <span id="btnTapLabel">Registrar Entrada</span>
+            </button>
+            <div class="btn-row" style="justify-content:space-between;">
+              <button type="button" class="btn btn-sm" id="btnTapDirectOut" title="Encerrar expediente sem intervalo">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Saída Direta
+              </button>
+              <button type="button" class="btn btn-sm" id="btnEditToday">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                Ajustar Hoje
+              </button>
+              <button type="button" class="btn btn-sm" id="btnQuickShare">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                Espelho /p/
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Batidas de Hoje -->
+        <div class="kf-steps" id="todaySteps">
+          <div class="kf-step" id="stepIn"><span class="kf-step-lbl">1. Entrada</span><span class="kf-step-val" id="valIn">--:--</span></div>
+          <div class="kf-step" id="stepBs"><span class="kf-step-lbl">2. Início Int.</span><span class="kf-step-val" id="valBs">--:--</span></div>
+          <div class="kf-step" id="stepBe"><span class="kf-step-lbl">3. Fim Int.</span><span class="kf-step-val" id="valBe">--:--</span></div>
+          <div class="kf-step" id="stepOut"><span class="kf-step-lbl">4. Saída</span><span class="kf-step-val" id="valOut">--:--</span></div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <input type="text" class="kf-input" id="todayNoteInput" placeholder="Observação de hoje (ex.: Obra Centro, Plantão Noturno, Cliente ACME)..." style="flex:1;min-width:200px;">
+          <button type="button" class="btn" id="btnSaveTodayNote">Salvar Obs.</button>
+        </div>
+      </div>
+
+      <!-- Últimos Registros do Mês -->
+      <div class="kf-card">
+        <div class="kf-card-head">
+          <div>
+            <h2 class="kf-card-title">Registros Recentes</h2>
+            <p class="kf-card-sub" id="recentSubtitle">Últimas batidas computadas no mês atual</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btnAddPunchFromHome">+ Lançar Dia</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnGoMirror">Ver Espelho Completo</button>
+          </div>
+        </div>
+        <div class="kf-table-wrap">
+          <table class="kf-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Batidas</th>
+                <th>Trabalhado</th>
+                <th>Noturno</th>
+                <th>Banco</th>
+                <th>Observação</th>
+              </tr>
+            </thead>
+            <tbody id="recentTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: ESPELHO MENSAL -->
+    <section id="tabMirror" class="kf-hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="kf-card">
+        <div class="kf-card-head">
+          <div>
+            <h2 class="kf-card-title">Espelho Mensal de Ponto</h2>
+            <p class="kf-card-sub" id="mirrorMetaSub">Edite batidas esquecidas, filtre por obra e gere links públicos /p/{token}</p>
+          </div>
+          <div class="btn-row">
+            <input type="month" class="kf-input" id="mirrorMonthPicker" style="width:160px;min-height:34px;">
+            <input type="search" class="kf-input" id="mirrorSearch" placeholder="Filtrar obra/obs..." style="width:170px;min-height:34px;">
+            <button type="button" class="btn btn-primary" id="btnNewPunch">+ Lançar Dia</button>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-sm" id="btnPreviewFilledPdf">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            Pré-visualizar PDF
+          </button>
+          <button type="button" class="btn btn-sm" id="btnExportCsvMirror">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            CSV Decimal
+          </button>
+          <button type="button" class="btn btn-sm btn-primary" id="btnCreateShare">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            Gerar Link /p/{token} + SHA-256
+          </button>
+        </div>
+
+        <div class="kf-table-wrap">
+          <table class="kf-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Entrada</th>
+                <th>Int. Início</th>
+                <th>Int. Fim</th>
+                <th>Saída</th>
+                <th>Trab.</th>
+                <th>Noturno</th>
+                <th>Saldo</th>
+                <th>Obra / Obs.</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="mirrorTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="kf-pagination">
+          <span id="mirrorPageInfo">Página 1 de 1</span>
+          <div class="btn-row">
+            <button type="button" class="btn btn-sm" id="btnMirrorPrev">Anterior</button>
+            <button type="button" class="btn btn-sm" id="btnMirrorNext">Próxima</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Espelhos Compartilhados (/p/{token} + WhatsApp + SHA-256) -->
+      <div class="kf-card">
+        <div class="kf-card-head">
+          <div>
+            <h2 class="kf-card-title">Espelhos Compartilhados (/p/{token})</h2>
+            <p class="kf-card-sub">Links públicos sem login com hash SHA-256 para envio direto ao RH, empregador ou cliente no WhatsApp</p>
+          </div>
+          <span class="kf-badge" id="sharesCountBadge">0 ativos</span>
+        </div>
+        <div class="kf-table-wrap">
+          <table class="kf-table">
+            <thead>
+              <tr>
+                <th>Referência</th>
+                <th>Hash SHA-256</th>
+                <th>Resumo</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="sharesTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ESCALA & PDF -->
+    <section id="tabScale" class="kf-hidden" style="display:flex;flex-direction:column;gap:14px;">
+      <div class="kf-grid-2">
+        <!-- Configuração de Escala e Regras -->
+        <div class="kf-card">
+          <div class="kf-card-head">
+            <div>
+              <h2 class="kf-card-title">Escala, Jornada &amp; Regras CLT</h2>
+              <p class="kf-card-sub">Todas as regras de cálculo ficam visíveis e editáveis aqui</p>
+            </div>
+            <span class="kf-badge ok" id="cfgSavedBadge">Salvo</span>
+          </div>
+
+          <form id="configForm" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="kf-grid-2">
+              <div class="kf-field">
+                <label class="kf-label" for="cfgWorkerName">Colaborador / Titular</label>
+                <input type="text" class="kf-input" id="cfgWorkerName" placeholder="Ex.: Carlos Eduardo Silva">
+              </div>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgEmployerName">Empresa / Empregador / Cliente</label>
+                <input type="text" class="kf-input" id="cfgEmployerName" placeholder="Ex.: Construtora Horizonte Ltda">
+              </div>
+            </div>
+
+            <div class="kf-grid-2">
+              <div class="kf-field">
+                <label class="kf-label" for="cfgRegime">Escala / Regime</label>
+                <select class="kf-select" id="cfgRegime">
+                  <option value="5x2">5x2 (Seg–Sex • 44h/sem)</option>
+                  <option value="6x1">6x1 (Seg–Sáb • 44h/sem)</option>
+                  <option value="12x36">12x36 (Plantão • 12h/36h)</option>
+                  <option value="24x72">24x72 (Plantão • 24h/72h)</option>
+                  <option value="domestica_lc150">Doméstica (LC 150/2015 • 44h)</option>
+                  <option value="autonomo_hora">Autônomo / Por Hora (Livre)</option>
+                </select>
+              </div>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgDailyMinutes">Meta Diária (minutos)</label>
+                <input type="number" class="kf-input" id="cfgDailyMinutes" min="0" max="1440" step="1">
+              </div>
+            </div>
+
+            <p id="cfgRegimeDesc" style="margin:0;font-size:12px;color:var(--kf-text-secondary);"></p>
+
+            <div class="kf-grid-3">
+              <div class="kf-field">
+                <label class="kf-label" for="cfgHourlyRate">Valor Hora (R$)</label>
+                <input type="number" class="kf-input" id="cfgHourlyRate" min="0" step="0.01">
+              </div>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgMult50">HE Normal (x)</label>
+                <input type="number" class="kf-input" id="cfgMult50" min="1" max="4" step="0.05">
+              </div>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgMult100">HE Dom/Fer (x)</label>
+                <input type="number" class="kf-input" id="cfgMult100" min="1" max="4" step="0.05">
+              </div>
+            </div>
+
+            <div class="kf-grid-3">
+              <div class="kf-field">
+                <label class="kf-label" for="cfgRoundingMode">Arredondamento</label>
+                <select class="kf-select" id="cfgRoundingMode">
+                  <option value="clt_art58">CLT Art. 58 (±10m/dia)</option>
+                  <option value="none">Exato (minuto a minuto)</option>
+                  <option value="nearest">Personalizado</option>
+                </select>
+              </div>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgRoundingMinutes">Passo (min)</label>
+                <input type="number" class="kf-input" id="cfgRoundingMinutes" min="1" max="30" step="1">
+              </div>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgInitialBank">Banco Inicial (min)</label>
+                <input type="number" class="kf-input" id="cfgInitialBank" step="1">
+              </div>
+            </div>
+
+            <div class="kf-grid-2" style="align-items:center;">
+              <label class="kf-check">
+                <input type="checkbox" id="cfgNightReduction">
+                <span>Hora noturna reduzida 52m30s (22h–05h)</span>
+              </label>
+              <div class="kf-field">
+                <label class="kf-label" for="cfgNightPct">Adicional Noturno (%)</label>
+                <input type="number" class="kf-input" id="cfgNightPct" min="0" max="100" step="1">
+              </div>
+            </div>
+
+            <div class="btn-row" style="justify-content:flex-end;margin-top:4px;">
+              <button type="submit" class="btn btn-primary">Salvar Regras da Escala</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Central de Exportação PDF & CSV -->
+        <div class="kf-card" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="kf-card-head" style="margin-bottom:0;">
+            <div>
+              <h2 class="kf-card-title">Central de PDF, Folha em Branco &amp; CSV</h2>
+              <p class="kf-card-sub">Pré-visualize no modal antes de baixar ou imprimir</p>
+            </div>
+          </div>
+
+          <div class="kf-field">
+            <label class="kf-label" for="exportMonthPicker">Mês de Referência</label>
+            <input type="month" class="kf-input" id="exportMonthPicker">
+          </div>
+
+          <div class="kf-hash-box" id="scaleHashPreview">SHA-256 do espelho: calculando...</div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button type="button" class="btn btn-primary" id="btnOpenFilledModal">
+              Visualizar &amp; Baixar Espelho Preenchido (PDF)
+            </button>
+            <button type="button" class="btn" id="btnOpenBlankModal">
+              Visualizar &amp; Baixar Folha de Ponto em Branco (PDF)
+            </button>
+            <button type="button" class="btn" id="btnDownloadCsvScale">
+              Baixar Planilha CSV Decimal (Excel PT-BR)
+            </button>
+            <button type="button" class="btn" id="btnShareFromScale">
+              Criar Link Público /p/{token} e Enviar no WhatsApp
+            </button>
+          </div>
+
+          <div style="font-size:12px;color:var(--kf-text-secondary);padding-top:6px;border-top:0.8px solid var(--kf-border-subtle);">
+            <strong>Resumo das Regras Legais Aplicadas:</strong>
+            <ul style="margin:6px 0 0 16px;padding:0;display:flex;flex-direction:column;gap:4px;">
+              <li>Adicional noturno urbano/doméstico (22h às 05h) com fator de redução 52m30s (60 / 52,5).</li>
+              <li>Tolerância CLT Art. 58 §1º (variações de até 10 min diários totais não descontam nem geram HE).</li>
+              <li>Suporte a virada de meia-noite em escalas 12x36 e 24x72 e sábado de 4h na LC 150/2015.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Ancorado -->
+  <footer class="kf-footer">
+    © 2026 Desenvolvido por Heverton Eduardo Peres • Licença MIT
+  </footer>
+
+  <!-- Barra Inferior Mobile -->
+  <nav class="kf-nav-mobile" id="mobileNav" aria-label="Navegação mobile">
+    <button type="button" class="kf-mob-tab active" data-tab="tap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline></svg>
+      <span>Ponto</span>
+    </button>
+    <button type="button" class="kf-mob-tab" data-tab="mirror">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <span>Espelho</span>
+    </button>
+    <button type="button" class="kf-mob-tab" data-tab="scale">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+      <span>Escala &amp; PDF</span>
+    </button>
+  </nav>
+
+  <!-- Gaveta Lateral Direita (440px) -->
+  <div class="kf-drawer-backdrop" id="drawerBackdrop">
+    <aside class="kf-drawer" role="dialog" aria-label="Menu Studio Ponto">
+      <div class="kf-drawer-head">
+        <strong style="font-size:15px;">Menu • Studio Ponto</strong>
+        <button type="button" class="icon-btn" id="btnCloseDrawer" aria-label="Fechar menu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div class="btn-row" id="drawerTabs">
+        <button type="button" class="btn btn-sm btn-primary" data-dtab="manual">Manual</button>
+        <button type="button" class="btn btn-sm" data-dtab="settings">Configurações</button>
+        <button type="button" class="btn btn-sm" data-dtab="account">Conta &amp; Backup</button>
+        <button type="button" class="btn btn-sm kf-hidden" id="btnDrawerAdminTab" data-dtab="admin">Admin</button>
+      </div>
+
+      <div id="dtabManual" style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--kf-text-secondary);">
+        <p style="margin:0;"><strong>Uso Diário em 1 Toque:</strong> toque no botão principal para registrar Entrada, Início de Intervalo, Fim de Intervalo e Saída. Para turnos sem intervalo, use <em>Saída Direta</em>.</p>
+        <p style="margin:0;"><strong>Adicional Noturno (52m30s):</strong> jornadas entre 22h00 e 05h00 recebem automaticamente o acréscimo de redução legal e virada de meia-noite (12x36 e 24x72).</p>
+        <p style="margin:0;"><strong>Espelho Público /p/{token}:</strong> compartilhe o espelho mensal no WhatsApp com carimbo SHA-256 para conferência sem exigir login de quem recebe.</p>
+        <p style="margin:0;"><strong>Instalar no Celular (PWA):</strong> no Android/Chrome toque em <em>Instalar aplicativo</em>; no iOS/Safari toque em <em>Compartilhar &gt; Tela de Início</em>.</p>
+      </div>
+
+      <div id="dtabSettings" class="kf-hidden" style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+        <div class="kf-card" style="padding:12px;">
+          <div style="font-weight:700;margin-bottom:4px;">Fuso Horário &amp; Motor</div>
+          <div style="color:var(--kf-text-secondary);font-size:12.5px;">Fuso padrão: <code>America/Sao_Paulo</code> • Motor <code>ponto-engine.js v5.0.0</code> (100% determinístico em minutos inteiros).</div>
+        </div>
+        <button type="button" class="btn" id="btnJumpScaleFromDrawer">Abrir Escala &amp; Regras CLT</button>
+      </div>
+
+      <div id="dtabAccount" class="kf-hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="kf-card" style="padding:12px;">
+          <div style="font-size:12px;color:var(--kf-text-tertiary);">Sessão Atual</div>
+          <div id="accountUserLabel" style="font-weight:700;margin-top:2px;">Visitante</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnExportBackup">Exportar Backup JSON</button>
+          <label class="btn" style="cursor:pointer;">
+            Importar JSON
+            <input type="file" id="inputImportBackup" accept="application/json" class="kf-hidden">
+          </label>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="btnOpenAuthModal">Entrar / Criar Conta</button>
+          <button type="button" class="btn btn-danger kf-hidden" id="btnLogout">Sair da Conta</button>
+        </div>
+      </div>
+
+      <div id="dtabAdmin" class="kf-hidden" style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <strong style="font-size:13px;">Usuários Cadastrados</strong>
+          <button type="button" class="btn btn-sm" id="btnRefreshAdmin">Atualizar</button>
+        </div>
+        <div id="adminUsersList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- MODAL: Lançar / Editar Batida -->
+  <div class="kf-modal-backdrop" id="modalPunch">
+    <div class="kf-modal" role="dialog" aria-modal="true" aria-labelledby="modalPunchTitle">
+      <div class="kf-modal-head">
+        <h3 class="kf-modal-title" id="modalPunchTitle">Editar Batida</h3>
+        <button type="button" class="icon-btn" data-close-modal="modalPunch" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="punchForm" class="kf-modal-body">
+        <input type="hidden" id="pfId">
+        <div class="kf-grid-2">
+          <div class="kf-field">
+            <label class="kf-label" for="pfDate">Data</label>
+            <input type="date" class="kf-input" id="pfDate" required>
+          </div>
+          <div class="kf-field">
+            <label class="kf-label" for="pfDayType">Tipo de Dia</label>
+            <select class="kf-select" id="pfDayType">
+              <option value="normal">Dia Normal</option>
+              <option value="sunday_holiday">Domingo / Feriado (HE 100%)</option>
+              <option value="off">Folga / Atestado (Neutro)</option>
+              <option value="absence">Falta (Debita Meta)</option>
+            </select>
+          </div>
+        </div>
+        <div class="kf-grid-2">
+          <div class="kf-field">
+            <label class="kf-label" for="pfIn">Entrada</label>
+            <input type="time" class="kf-input" id="pfIn">
+          </div>
+          <div class="kf-field">
+            <label class="kf-label" for="pfOut">Saída</label>
+            <input type="time" class="kf-input" id="pfOut">
+          </div>
+        </div>
+        <div class="kf-grid-2">
+          <div class="kf-field">
+            <label class="kf-label" for="pfBs">Início Intervalo</label>
+            <input type="time" class="kf-input" id="pfBs">
+          </div>
+          <div class="kf-field">
+            <label class="kf-label" for="pfBe">Fim Intervalo</label>
+            <input type="time" class="kf-input" id="pfBe">
+          </div>
+        </div>
+        <div class="kf-field">
+          <label class="kf-label" for="pfNote">Obra / Cliente / Observação</label>
+          <input type="text" class="kf-input" id="pfNote" placeholder="Ex.: Plantão Noturno, Obra Alphaville...">
+        </div>
+        <div class="kf-hash-box" id="pfLivePreview">Preencha Entrada e Saída para ver o cálculo instantâneo.</div>
+      </form>
+      <div class="kf-modal-foot">
+        <button type="button" class="btn" data-close-modal="modalPunch">Cancelar</button>
+        <button type="submit" form="punchForm" class="btn btn-primary">Salvar Batida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Pré-visualização In-App de PDF / Espelho (AC-UX-001) -->
+  <div class="kf-modal-backdrop" id="modalPdf">
+    <div class="kf-modal wide" role="dialog" aria-modal="true" aria-labelledby="modalPdfTitle">
+      <div class="kf-modal-head">
+        <h3 class="kf-modal-title" id="modalPdfTitle">Pré-visualização do Espelho</h3>
+        <button type="button" class="icon-btn" data-close-modal="modalPdf" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="kf-modal-body" id="modalPdfBody"></div>
+      <div class="kf-modal-foot">
+        <button type="button" class="btn" data-close-modal="modalPdf">Fechar</button>
+        <button type="button" class="btn" id="btnModalPrint">Imprimir</button>
+        <button type="button" class="btn" id="btnModalCsv">Baixar CSV</button>
+        <button type="button" class="btn btn-primary" id="btnModalDownloadPdf">Baixar PDF Oficial</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Confirmação Proprietária (AC-MODAL-001) -->
+  <div class="kf-modal-backdrop" id="modalConfirm">
+    <div class="kf-modal" role="dialog" aria-modal="true" aria-labelledby="modalConfirmTitle">
+      <div class="kf-modal-head">
+        <h3 class="kf-modal-title" id="modalConfirmTitle">Confirmar Ação</h3>
+        <button type="button" class="icon-btn" data-close-modal="modalConfirm" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="kf-modal-body">
+        <p id="modalConfirmMsg" style="margin:0;color:var(--kf-text-secondary);"></p>
+      </div>
+      <div class="kf-modal-foot">
+        <button type="button" class="btn" data-close-modal="modalConfirm">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmOk">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Autenticação (Entrar / Criar Conta) -->
+  <div class="kf-modal-backdrop" id="modalAuth">
+    <div class="kf-modal" role="dialog" aria-modal="true" aria-labelledby="modalAuthTitle">
+      <div class="kf-modal-head">
+        <h3 class="kf-modal-title" id="modalAuthTitle">Acessar Studio Ponto</h3>
+        <button type="button" class="icon-btn" data-close-modal="modalAuth" aria-label="Fechar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="authForm" class="kf-modal-body">
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm btn-primary" id="btnAuthModeLogin">Entrar</button>
+          <button type="button" class="btn btn-sm" id="btnAuthModeRegister">Criar Conta</button>
+        </div>
+        <div class="kf-field kf-hidden" id="authDisplayWrap">
+          <label class="kf-label" for="authDisplayName">Seu Nome</label>
+          <input type="text" class="kf-input" id="authDisplayName" placeholder="Ex.: Ana Paula">
+        </div>
+        <div class="kf-field">
+          <label class="kf-label" for="authUsername">Usuário</label>
+          <input type="text" class="kf-input" id="authUsername" required autocomplete="username">
+        </div>
+        <div class="kf-field">
+          <label class="kf-label" for="authPassword">Senha</label>
+          <input type="password" class="kf-input" id="authPassword" required autocomplete="current-password">
+        </div>
+      </form>
+      <div class="kf-modal-foot">
+        <button type="button" class="btn" data-close-modal="modalAuth">Fechar</button>
+        <button type="submit" form="authForm" class="btn btn-primary" id="btnAuthSubmit">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toasts Container -->
+  <div class="kf-toasts" id="toastContainer" aria-live="polite"></div>
+
+  <script src="/vendor/ponto-engine.js?v=5.0.0"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const E = window.PontoEngine;
+      const state = {
+        user: null,
+        config: Object.assign({}, E.DEFAULT_CONFIG),
+        punches: [],
+        shares: [],
+        activeTab: 'tap',
+        selectedYM: E.currentYM(),
+        searchQuery: '',
+        mirrorPage: 1,
+        itemsPerPage: 8,
+        pdfPreviewMode: 'filled',
+        authMode: 'login',
+        confirmCallback: null,
+        publicShare: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      // ===== AC-CLIP-001: Cópia Segura com Fallback =====
+      function copyTextSafe(text) {
+        const str = String(text == null ? '' : text);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          return navigator.clipboard.writeText(str).then(() => true).catch(() => fallbackCopy(str));
+        }
+        return Promise.resolve(fallbackCopy(str));
+      }
+
+      function fallbackCopy(str) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return !!ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      // ===== Toasts (AC-SLOP-001) =====
+      function showToast(msg, type) {
+        const kind = type || 'ok';
+        const c = $('toastContainer');
+        const el = document.createElement('div');
+        el.className = 'kf-toast ' + kind;
+        const iconSvg = kind === 'crit'
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>'
+          : kind === 'warn'
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="9 12 11.2 14.2 15.5 9.8"></polyline></svg>';
+        el.innerHTML = '<span class="kf-toast-icon">' + iconSvg + '</span><span>' + escapeHtml(msg) + '</span>';
+        c.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s ease';
+          setTimeout(() => el.remove(), 220);
+        }, 3200);
+      }
+
+      function escapeHtml(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // ===== Modais Proprietários (AC-MODAL-001) =====
+      function openModal(id) {
+        const el = $(id);
+        if (el) el.classList.add('open');
+      }
+      function closeModal(id) {
+        const el = $(id);
+        if (el) el.classList.remove('open');
+      }
+      function openConfirm(title, message, onOk) {
+        $('modalConfirmTitle').textContent = title;
+        $('modalConfirmMsg').textContent = message;
+        state.confirmCallback = onOk;
+        openModal('modalConfirm');
+      }
+
+      // ===== API Client (suporta injeção de mock no Canvas via window.__STUDIO_PONTO_API__) =====
+      async function api(method, path, body) {
+        if (typeof window.__STUDIO_PONTO_API__ === 'function') {
+          return window.__STUDIO_PONTO_API__(method, path, body);
+        }
+        const opts = {
+          method,
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' }
+        };
+        if (body !== undefined) opts.body = JSON.stringify(body);
+        const res = await fetch(path, opts);
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || ('Erro HTTP ' + res.status));
+        return data;
+      }
+
+      // ===== Paginação Dinâmica por dvh (Lei 8) =====
+      function recomputePageSize() {
+        const h = window.innerHeight || 760;
+        const isMobile = window.innerWidth < 768;
+        const perPage = isMobile ? Math.max(3, Math.floor((h - 360) / 56)) : Math.max(5, Math.floor((h - 390) / 42));
+        state.itemsPerPage = Math.min(20, Math.max(3, perPage));
+      }
+
+      // ===== Tema Light (Padrão) / Dark =====
+      function initTheme() {
+        let saved = 'light';
+        try { saved = localStorage.getItem('studio_ponto_theme') || 'light'; } catch (e) {}
+        applyTheme(saved);
+      }
+
+      function applyTheme(theme) {
+        if (theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          $('iconSun').classList.add('kf-hidden');
+          $('iconMoon').classList.remove('kf-hidden');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          $('iconSun').classList.remove('kf-hidden');
+          $('iconMoon').classList.add('kf-hidden');
+        }
+        try { localStorage.setItem('studio_ponto_theme', theme); } catch (e) {}
+      }
+
+      // ===== Navegação de Abas =====
+      function switchTab(tab) {
+        state.activeTab = tab;
+        $('viewPublic').classList.add('kf-hidden');
+        ['tap', 'mirror', 'scale'].forEach((t) => {
+          const sec = $('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+          if (sec) sec.classList.toggle('kf-hidden', t !== tab);
+        });
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-tab') === tab);
+        });
+        renderAll();
+      }
+
+      // ===== Renderização Completa =====
+      function getTodayPunch() {
+        const t = E.todayISO();
+        return state.punches.find((p) => p.date === t) || null;
+      }
+
+      function renderLiveClock() {
+        const now = new Date();
+        $('liveClock').textContent = E.pad2(now.getHours()) + ':' + E.pad2(now.getMinutes()) + ':' + E.pad2(now.getSeconds());
+        const iso = E.todayISO(now);
+        $('liveTodayDate').textContent = E.weekdayShortBR(iso) + ', ' + E.formatDateBR(iso);
+
+        const todayP = getTodayPunch();
+        const elapsed = E.computeLiveElapsed(todayP, now);
+        $('liveWorkedToday').textContent = E.secondsToHHMMSS(elapsed.workedSeconds);
+
+        const badge = $('liveStatusBadge');
+        badge.textContent = elapsed.statusLabel;
+        badge.className = 'kf-badge ' + (elapsed.state === 'working' ? 'ok' : elapsed.state === 'on_break' ? 'warn' : '');
+
+        const target = E.getTargetForDay(iso, state.config);
+        $('liveTargetInfo').textContent = target > 0 ? ('Meta hoje: ' + E.minutesToHHMM(target)) : 'Escala livre (por hora)';
+      }
+
+      function renderTapTab() {
+        const ym = E.currentYM();
+        const sum = E.calculateMonthSummary(state.punches, state.config, ym);
+        const reg = E.REGIMES[state.config.regime] || E.REGIMES['5x2'];
+
+        $('kpiBankVal').textContent = E.minutesToHHMM(sum.accumulatedBankMinutes, true);
+        const bankBadge = $('kpiBankBadge');
+        bankBadge.textContent = sum.accumulatedBankMinutes >= 0 ? 'Crédito' : 'Débito';
+        bankBadge.className = 'kf-badge ' + (sum.accumulatedBankMinutes >= 0 ? 'ok' : 'crit');
+        $('kpiBankHint').textContent = 'Mês: ' + E.minutesToHHMM(sum.monthBankDeltaMinutes, true) + ' • Inicial: ' + E.minutesToHHMM(sum.initialBankMinutes, true);
+
+        $('kpiWorkedVal').textContent = E.minutesToHHMM(sum.totalWorkedMinutes);
+        $('kpiDaysBadge').textContent = sum.daysWorked + (sum.daysWorked === 1 ? ' dia' : ' dias');
+        $('kpiWorkedHint').textContent = E.minutesToDecimalBR(sum.totalWorkedMinutes) + 'h decimais no mês';
+
+        $('kpiNightVal').textContent = E.minutesToHHMM(sum.totalNightComputedMinutes);
+        $('kpiNightHint').textContent = sum.totalNightBonusMinutes > 0
+          ? ('Relógio ' + E.minutesToHHMM(sum.totalNightClockMinutes) + ' (+' + sum.totalNightBonusMinutes + 'm red.)')
+          : 'Janela 22h–05h (52m30s)';
+
+        $('kpiPayVal').textContent = E.formatBRL(sum.totalEstimatedPay);
+        $('kpiRegimeBadge').textContent = reg.shortLabel;
+        $('kpiPayHint').textContent = 'HE50 ' + E.minutesToHHMM(sum.totalExtra50Minutes) + ' • HE100 ' + E.minutesToHHMM(sum.totalExtra100Minutes);
+
+        // Botão 1 toque + 4 etapas de hoje
+        const todayP = getTodayPunch();
+        const next = E.getNextTapStep(todayP);
+        $('btnTapLabel').textContent = next.label;
+        $('btnTapPrimary').disabled = next.field === 'done';
+        $('btnTapDirectOut').disabled = !todayP || !todayP.inTime || !!todayP.outTime;
+
+        $('valIn').textContent = (todayP && todayP.inTime) || '--:--';
+        $('valBs').textContent = (todayP && todayP.breakStart) || '--:--';
+        $('valBe').textContent = (todayP && todayP.breakEnd) || '--:--';
+        $('valOut').textContent = (todayP && todayP.outTime) || '--:--';
+
+        $('stepIn').className = 'kf-step' + (todayP && todayP.inTime ? ' filled' : next.field === 'inTime' ? ' current' : '');
+        $('stepBs').className = 'kf-step' + (todayP && todayP.breakStart ? ' filled' : next.field === 'breakStart' ? ' current' : '');
+        $('stepBe').className = 'kf-step' + (todayP && todayP.breakEnd ? ' filled' : next.field === 'breakEnd' ? ' current' : '');
+        $('stepOut').className = 'kf-step' + (todayP && todayP.outTime ? ' filled' : next.field === 'outTime' ? ' current' : '');
+
+        if (document.activeElement !== $('todayNoteInput')) {
+          $('todayNoteInput').value = (todayP && todayP.note) || '';
+        }
+
+        // Recentes (últimos 5 dias)
+        const rec = sum.rows.slice(-5).reverse();
+        const tbody = $('recentTbody');
+        if (!rec.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--kf-text-tertiary);padding:16px;">Nenhuma batida neste mês. Toque em Registrar Entrada para começar.</td></tr>';
+        } else {
+          tbody.innerHTML = rec.map((r) => {
+            const c = r.calc;
+            const seq = [r.inTime, r.breakStart, r.breakEnd, r.outTime].filter(Boolean).join(' • ') || E.dayTypeLabel(r.dayType);
+            const bankClass = c.bankDeltaMinutes > 0 ? 'ok' : c.bankDeltaMinutes < 0 ? 'crit' : '';
+            return '<tr>' +
+              '<td class="mono">' + E.formatDateBR(r.date) + ' <span style="color:var(--kf-text-tertiary);">' + E.weekdayShortBR(r.date) + '</span></td>' +
+              '<td class="mono">' + escapeHtml(seq) + '</td>' +
+              '<td class="mono"><strong>' + E.minutesToHHMM(c.workedMinutes) + '</strong></td>' +
+              '<td class="mono">' + (c.nightComputedMinutes ? E.minutesToHHMM(c.nightComputedMinutes) : '—') + '</td>' +
+              '<td><span class="kf-badge ' + bankClass + '">' + E.minutesToHHMM(c.bankDeltaMinutes, true) + '</span></td>' +
+              '<td class="note-cell" title="' + escapeHtml(r.note || '') + '">' + escapeHtml(r.note || '—') + '</td>' +
+            '</tr>';
+          }).join('');
+        }
+        renderLiveClock();
+      }
+
+      function renderMirrorTab() {
+        $('mirrorMonthPicker').value = state.selectedYM;
+        const sum = E.calculateMonthSummary(state.punches, state.config, state.selectedYM);
+        const q = state.searchQuery.trim().toLowerCase();
+        const rows = q
+          ? sum.rows.filter((r) => (r.note || '').toLowerCase().includes(q) || r.date.includes(q) || E.dayTypeLabel(r.dayType).toLowerCase().includes(q))
+          : sum.rows;
+
+        const totalPages = Math.max(1, Math.ceil(rows.length / state.itemsPerPage));
+        if (state.mirrorPage > totalPages) state.mirrorPage = totalPages;
+        const start = (state.mirrorPage - 1) * state.itemsPerPage;
+        const slice = rows.slice(start, start + state.itemsPerPage);
+
+        $('mirrorMetaSub').textContent = E.formatMonthLabel(state.selectedYM) + ' • ' + sum.daysWorked + ' dias • Total ' + E.minutesToHHMM(sum.totalWorkedMinutes) + ' (' + E.minutesToDecimalBR(sum.totalWorkedMinutes) + 'h) • Banco ' + E.minutesToHHMM(sum.accumulatedBankMinutes, true);
+
+        const tbody = $('mirrorTbody');
+        if (!slice.length) {
+          tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;color:var(--kf-text-tertiary);padding:18px;">Nenhum registro encontrado para ' + E.formatMonthLabel(state.selectedYM) + '.</td></tr>';
+        } else {
+          tbody.innerHTML = slice.map((r) => {
+            const c = r.calc;
+            const bankClass = c.bankDeltaMinutes > 0 ? 'ok' : c.bankDeltaMinutes < 0 ? 'crit' : '';
+            const typeBadge = r.dayType === 'sunday_holiday' ? 'warn' : r.dayType === 'absence' ? 'crit' : '';
+            return '<tr>' +
+              '<td class="mono">' + E.formatDateBR(r.date) + ' ' + E.weekdayShortBR(r.date) + '</td>' +
+              '<td><span class="kf-badge ' + typeBadge + '">' + E.dayTypeLabel(r.dayType) + '</span></td>' +
+              '<td class="mono">' + escapeHtml(r.inTime || '--:--') + '</td>' +
+              '<td class="mono">' + escapeHtml(r.breakStart || '--:--') + '</td>' +
+              '<td class="mono">' + escapeHtml(r.breakEnd || '--:--') + '</td>' +
+              '<td class="mono">' + escapeHtml(r.outTime || '--:--') + '</td>' +
+              '<td class="mono"><strong>' + E.minutesToHHMM(c.workedMinutes) + '</strong></td>' +
+              '<td class="mono">' + (c.nightComputedMinutes ? E.minutesToHHMM(c.nightComputedMinutes) : '—') + '</td>' +
+              '<td><span class="kf-badge ' + bankClass + '">' + E.minutesToHHMM(c.bankDeltaMinutes, true) + '</span></td>' +
+              '<td class="note-cell" title="' + escapeHtml(r.note || '') + '">' + escapeHtml(r.note || '—') + '</td>' +
+              '<td><div class="btn-row">' +
+                '<button type="button" class="btn btn-sm" data-edit-punch="' + escapeHtml(r.id) + '">Editar</button>' +
+                '<button type="button" class="btn btn-sm btn-danger" data-del-punch="' + escapeHtml(r.id) + '">Excluir</button>' +
+              '</div></td>' +
+            '</tr>';
+          }).join('');
+        }
+
+        $('mirrorPageInfo').textContent = 'Página ' + state.mirrorPage + ' de ' + totalPages + ' (' + rows.length + ' registros)';
+        $('btnMirrorPrev').disabled = state.mirrorPage <= 1;
+        $('btnMirrorNext').disabled = state.mirrorPage >= totalPages;
+
+        renderSharesList();
+      }
+
+      function getPublicShareUrl(token) {
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          return window.location.origin + '/p/' + token;
+        }
+        return 'https://ponto.vpsconexao.org/p/' + token;
+      }
+
+      function renderSharesList() {
+        $('sharesCountBadge').textContent = state.shares.length + (state.shares.length === 1 ? ' ativo' : ' ativos');
+        const tbody = $('sharesTbody');
+        if (!state.shares.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;color:var(--kf-text-tertiary);padding:14px;">Nenhum link público gerado ainda. Clique em "Gerar Link /p/{token} + SHA-256".</td></tr>';
+          return;
+        }
+        tbody.innerHTML = state.shares.map((s) => {
+          const url = getPublicShareUrl(s.token);
+          const waText = encodeURIComponent(
+            'Espelho de Ponto • ' + E.formatMonthLabel(s.ym) + '\n' +
+            'Trabalhado: ' + E.minutesToHHMM(s.totalWorkedMinutes) + ' | Banco: ' + E.minutesToHHMM(s.accumulatedBankMinutes, true) + '\n' +
+            'SHA-256: ' + s.mirrorHash.slice(0, 16) + '...\n' +
+            'Visualizar: ' + url
+          );
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(E.formatMonthLabel(s.ym)) + '</strong><div style="font-size:11px;color:var(--kf-text-tertiary);">/p/' + escapeHtml(s.token.slice(0, 10)) + '…</div></td>' +
+            '<td class="mono" title="' + escapeHtml(s.mirrorHash) + '">' + escapeHtml(s.mirrorHash.slice(0, 16)) + '…</td>' +
+            '<td class="mono">' + E.minutesToHHMM(s.totalWorkedMinutes) + ' • ' + E.minutesToHHMM(s.accumulatedBankMinutes, true) + '</td>' +
+            '<td><div class="btn-row">' +
+              '<button type="button" class="btn btn-sm" data-open-share="' + escapeHtml(s.token) + '">Abrir /p/</button>' +
+              '<button type="button" class="btn btn-sm" data-copy-share="' + escapeHtml(url) + '">Copiar</button>' +
+              '<a class="btn btn-sm btn-primary" href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener">WhatsApp</a>' +
+              '<button type="button" class="btn btn-sm btn-danger" data-del-share="' + escapeHtml(s.id) + '">Revogar</button>' +
+            '</div></td>' +
+          '</tr>';
+        }).join('');
+      }
+
+      function renderScaleTab() {
+        const c = state.config;
+        $('cfgWorkerName').value = c.workerName || '';
+        $('cfgEmployerName').value = c.employerName || '';
+        $('cfgRegime').value = c.regime || '5x2';
+        $('cfgDailyMinutes').value = c.dailyMinutesTarget != null ? c.dailyMinutesTarget : 528;
+        $('cfgHourlyRate').value = c.hourlyRate != null ? c.hourlyRate : 35;
+        $('cfgMult50').value = c.overtimeMultiplier50 || 1.5;
+        $('cfgMult100').value = c.overtimeMultiplier100 || 2.0;
+        $('cfgRoundingMode').value = c.roundingMode || 'clt_art58';
+        $('cfgRoundingMinutes').value = c.roundingMinutes || 5;
+        $('cfgInitialBank').value = c.initialBankMinutes || 0;
+        $('cfgNightReduction').checked = c.nightReductionEnabled !== false;
+        $('cfgNightPct').value = c.nightBonusPct != null ? c.nightBonusPct : 20;
+
+        const reg = E.REGIMES[c.regime] || E.REGIMES['5x2'];
+        $('cfgRegimeDesc').textContent = reg.description;
+
+        $('exportMonthPicker').value = state.selectedYM;
+        const sum = E.calculateMonthSummary(state.punches, state.config, state.selectedYM);
+        const hash = E.computeMirrorHash(state.selectedYM, state.config, sum);
+        $('scaleHashPreview').textContent = 'SHA-256 (' + state.selectedYM + '): ' + hash;
+      }
+
+      function renderPublicView(share) {
+        state.publicShare = share;
+        ['tabTap', 'tabMirror', 'tabScale'].forEach((id) => $(id).classList.add('kf-hidden'));
+        const sec = $('viewPublic');
+        sec.classList.remove('kf-hidden');
+
+        const cfg = share.configSnapshot || E.DEFAULT_CONFIG;
+        const sum = E.calculateMonthSummary(share.punchesSnapshot || [], cfg, share.ym);
+        const reg = E.REGIMES[cfg.regime] || E.REGIMES['5x2'];
+        const url = getPublicShareUrl(share.token);
+        const waText = encodeURIComponent(
+          'Espelho de Ponto • ' + E.formatMonthLabel(share.ym) + '\n' +
+          'Titular: ' + (cfg.workerName || 'Não informado') + '\n' +
+          'Trabalhado: ' + E.minutesToHHMM(sum.totalWorkedMinutes) + ' | Banco: ' + E.minutesToHHMM(sum.accumulatedBankMinutes, true) + '\n' +
+          'SHA-256: ' + share.mirrorHash + '\n' + url
+        );
+
+        sec.innerHTML =
+          '<div class="kf-card">' +
+            '<div class="kf-card-head">' +
+              '<div>' +
+                '<div class="btn-row" style="margin-bottom:4px;">' +
+                  '<span class="kf-badge ok">Comprovante Público Verificado</span>' +
+                  '<span class="kf-badge">' + escapeHtml(reg.shortLabel) + '</span>' +
+                '</div>' +
+                '<h2 class="kf-card-title">Espelho de Ponto • ' + escapeHtml(E.formatMonthLabel(share.ym)) + '</h2>' +
+                '<p class="kf-card-sub">Colaborador: <strong>' + escapeHtml(cfg.workerName || 'Não informado') + '</strong> • Empresa/Cliente: <strong>' + escapeHtml(cfg.employerName || 'Não informado') + '</strong></p>' +
+              '</div>' +
+              '<div class="btn-row no-print">' +
+                '<button type="button" class="btn btn-sm" id="btnPublicBack">Voltar ao App</button>' +
+                '<button type="button" class="btn btn-sm" id="btnPublicCopy">Copiar Resumo</button>' +
+                '<button type="button" class="btn btn-sm" id="btnPublicCsv">CSV Decimal</button>' +
+                '<button type="button" class="btn btn-sm btn-primary" id="btnPublicPdf">Baixar PDF</button>' +
+                '<a class="btn btn-sm" href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener">WhatsApp</a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="kf-grid-4" style="margin-bottom:12px;">' +
+              '<div class="kf-kpi"><div class="kf-kpi-label">Trabalhado</div><div class="kf-kpi-val">' + E.minutesToHHMM(sum.totalWorkedMinutes) + '</div><div class="kf-kpi-hint">' + E.minutesToDecimalBR(sum.totalWorkedMinutes) + 'h decimais</div></div>' +
+              '<div class="kf-kpi"><div class="kf-kpi-label">Banco de Horas</div><div class="kf-kpi-val">' + E.minutesToHHMM(sum.accumulatedBankMinutes, true) + '</div><div class="kf-kpi-hint">Mês ' + E.minutesToHHMM(sum.monthBankDeltaMinutes, true) + '</div></div>' +
+              '<div class="kf-kpi"><div class="kf-kpi-label">Noturno (52m30s)</div><div class="kf-kpi-val">' + E.minutesToHHMM(sum.totalNightComputedMinutes) + '</div><div class="kf-kpi-hint">Relógio ' + E.minutesToHHMM(sum.totalNightClockMinutes) + '</div></div>' +
+              '<div class="kf-kpi"><div class="kf-kpi-label">Valor Estimado</div><div class="kf-kpi-val">' + E.formatBRL(sum.totalEstimatedPay) + '</div><div class="kf-kpi-hint">' + sum.daysWorked + ' dias trabalhados</div></div>' +
+            '</div>' +
+            '<div class="kf-table-wrap">' +
+              '<table class="kf-table">' +
+                '<thead><tr><th>Data</th><th>Tipo</th><th>Entrada</th><th>Int. Início</th><th>Int. Fim</th><th>Saída</th><th>Trab.</th><th>Noturno</th><th>Saldo</th><th>Observação</th></tr></thead>' +
+                '<tbody>' +
+                  (sum.rows.length ? sum.rows.map((r) => {
+                    const c = r.calc;
+                    return '<tr><td class="mono">' + E.formatDateBR(r.date) + ' ' + E.weekdayShortBR(r.date) + '</td>' +
+                      '<td>' + E.dayTypeLabel(r.dayType) + '</td>' +
+                      '<td class="mono">' + escapeHtml(r.inTime || '--:--') + '</td>' +
+                      '<td class="mono">' + escapeHtml(r.breakStart || '--:--') + '</td>' +
+                      '<td class="mono">' + escapeHtml(r.breakEnd || '--:--') + '</td>' +
+                      '<td class="mono">' + escapeHtml(r.outTime || '--:--') + '</td>' +
+                      '<td class="mono"><strong>' + E.minutesToHHMM(c.workedMinutes) + '</strong></td>' +
+                      '<td class="mono">' + (c.nightComputedMinutes ? E.minutesToHHMM(c.nightComputedMinutes) : '—') + '</td>' +
+                      '<td class="mono">' + E.minutesToHHMM(c.bankDeltaMinutes, true) + '</td>' +
+                      '<td class="note-cell">' + escapeHtml(r.note || '—') + '</td></tr>';
+                  }).join('') : '<tr><td colspan="10" style="text-align:center;padding:14px;">Sem batidas neste espelho.</td></tr>') +
+                '</tbody>' +
+              '</table>' +
+            '</div>' +
+            '<div class="kf-hash-box" style="margin-top:12px;"><strong>Carimbo SHA-256:</strong> ' + escapeHtml(share.mirrorHash) + '<br><strong>Rota Pública:</strong> ' + escapeHtml(url) + '</div>' +
+          '</div>';
+
+        $('btnPublicBack').addEventListener('click', () => {
+          state.publicShare = null;
+          if (window.history && window.location.pathname.startsWith('/p/')) {
+            try { window.history.pushState({}, '', '/'); } catch (e) {}
+          }
+          switchTab('mirror');
+        });
+        $('btnPublicCopy').addEventListener('click', () => {
+          const txt = 'Espelho Studio Ponto • ' + E.formatMonthLabel(share.ym) + '\nTrabalhado: ' + E.minutesToHHMM(sum.totalWorkedMinutes) + '\nBanco: ' + E.minutesToHHMM(sum.accumulatedBankMinutes, true) + '\nSHA-256: ' + share.mirrorHash + '\nLink: ' + url;
+          copyTextSafe(txt).then((ok) => showToast(ok ? 'Resumo copiado.' : 'Não foi possível copiar.', ok ? 'ok' : 'warn'));
+        });
+        $('btnPublicCsv').addEventListener('click', () => {
+          const csv = E.buildMonthlyCSV(share.ym, cfg, sum);
+          downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'studio-ponto-' + share.ym + '.csv');
+        });
+        $('btnPublicPdf').addEventListener('click', () => {
+          const bytes = E.buildMonthlyPDF({ mode: 'filled', ym: share.ym, config: cfg, summary: sum, mirrorHash: share.mirrorHash, shareUrl: url });
+          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'studio-ponto-espelho-' + share.ym + '.pdf');
+        });
+      }
+
+      function renderAll() {
+        if (state.publicShare) return;
+        renderTapTab();
+        renderMirrorTab();
+        renderScaleTab();
+        renderAccountState();
+      }
+
+      function renderAccountState() {
+        if (state.user) {
+          $('accountUserLabel').textContent = state.user.displayName + ' (@' + state.user.username + ')' + (state.user.role === 'admin' ? ' • Superadmin' : '');
+          $('btnOpenAuthModal').classList.add('kf-hidden');
+          $('btnLogout').classList.remove('kf-hidden');
+          $('btnDrawerAdminTab').classList.toggle('kf-hidden', state.user.role !== 'admin');
+        } else {
+          $('accountUserLabel').textContent = 'Não autenticado';
+          $('btnOpenAuthModal').classList.remove('kf-hidden');
+          $('btnLogout').classList.add('kf-hidden');
+          $('btnDrawerAdminTab').classList.add('kf-hidden');
+        }
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => {
+          URL.revokeObjectURL(url);
+          a.remove();
+        }, 500);
+      }
+
+      // ===== Modal In-App de Pré-visualização de PDF (AC-UX-001) =====
+      function openPdfPreviewModal(mode) {
+        state.pdfPreviewMode = mode || 'filled';
+        const ym = state.selectedYM;
+        const sum = E.calculateMonthSummary(state.punches, state.config, ym);
+        const hash = E.computeMirrorHash(ym, state.config, sum);
+        const reg = E.REGIMES[state.config.regime] || E.REGIMES['5x2'];
+
+        $('modalPdfTitle').textContent = mode === 'blank'
+          ? ('Folha de Ponto em Branco • ' + E.formatMonthLabel(ym))
+          : ('Espelho de Ponto Mensal • ' + E.formatMonthLabel(ym));
+
+        const body = $('modalPdfBody');
+        if (mode === 'blank') {
+          const days = E.getDaysInMonth(ym);
+          let rowsHtml = '';
+          for (let d = 1; d <= Math.min(days, 10); d++) {
+            const iso = ym + '-' + E.pad2(d);
+            rowsHtml += '<tr><td class="mono">' + E.formatDateBR(iso) + '</td><td>' + E.weekdayShortBR(iso) + '</td><td>____:____</td><td>____:____</td><td>____:____</td><td>____:____</td><td>__________</td></tr>';
+          }
+          body.innerHTML =
+            '<div class="kf-paper">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:0.8px solid var(--kf-border-subtle);padding-bottom:8px;">' +
+                '<div><strong>Studio Ponto</strong> • Folha em Branco</div>' +
+                '<span class="kf-badge">' + escapeHtml(E.formatMonthLabel(ym)) + ' (' + days + ' dias)</span>' +
+              '</div>' +
+              '<div style="font-size:12px;color:var(--kf-text-secondary);">Colaborador: ' + escapeHtml(state.config.workerName || '________________') + ' • Escala: ' + escapeHtml(reg.label) + '</div>' +
+              '<div class="kf-table-wrap"><table class="kf-table"><thead><tr><th>Data</th><th>Dia</th><th>Entrada</th><th>Int. Início</th><th>Int. Fim</th><th>Saída</th><th>Rubrica</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' +
+              '<div style="font-size:11.5px;color:var(--kf-text-tertiary);text-align:center;">Prévia dos primeiros 10 dias — o PDF oficial contém todos os ' + days + ' dias + bloco de assinaturas + rodapé MIT.</div>' +
+            '</div>';
+        } else {
+          body.innerHTML =
+            '<div class="kf-paper">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:0.8px solid var(--kf-border-subtle);padding-bottom:8px;flex-wrap:wrap;gap:6px;">' +
+                '<div><strong>Studio Ponto</strong> • Espelho Oficial</div>' +
+                '<span class="kf-badge ok">' + escapeHtml(E.formatMonthLabel(ym)) + '</span>' +
+              '</div>' +
+              '<div class="kf-grid-4">' +
+                '<div class="kf-kpi"><div class="kf-kpi-label">Trabalhado</div><div class="kf-kpi-val" style="font-size:16px;">' + E.minutesToHHMM(sum.totalWorkedMinutes) + '</div></div>' +
+                '<div class="kf-kpi"><div class="kf-kpi-label">Banco</div><div class="kf-kpi-val" style="font-size:16px;">' + E.minutesToHHMM(sum.accumulatedBankMinutes, true) + '</div></div>' +
+                '<div class="kf-kpi"><div class="kf-kpi-label">Noturno</div><div class="kf-kpi-val" style="font-size:16px;">' + E.minutesToHHMM(sum.totalNightComputedMinutes) + '</div></div>' +
+                '<div class="kf-kpi"><div class="kf-kpi-label">Estimado</div><div class="kf-kpi-val" style="font-size:16px;">' + E.formatBRL(sum.totalEstimatedPay) + '</div></div>' +
+              '</div>' +
+              '<div class="kf-table-wrap"><table class="kf-table"><thead><tr><th>Data</th><th>Entrada</th><th>Intervalo</th><th>Saída</th><th>Trab.</th><th>Saldo</th></tr></thead><tbody>' +
+                (sum.rows.length ? sum.rows.map((r) => '<tr><td class="mono">' + E.formatDateBR(r.date) + '</td><td class="mono">' + escapeHtml(r.inTime || '--:--') + '</td><td class="mono">' + escapeHtml((r.breakStart || '--') + '–' + (r.breakEnd || '--')) + '</td><td class="mono">' + escapeHtml(r.outTime || '--:--') + '</td><td class="mono"><strong>' + E.minutesToHHMM(r.calc.workedMinutes) + '</strong></td><td class="mono">' + E.minutesToHHMM(r.calc.bankDeltaMinutes, true) + '</td></tr>').join('') : '<tr><td colspan="6" style="text-align:center;padding:12px;">Sem batidas neste mês.</td></tr>') +
+              '</tbody></table></div>' +
+              '<div class="kf-hash-box"><strong>Carimbo SHA-256:</strong> ' + hash + '</div>' +
+            '</div>';
+        }
+        openModal('modalPdf');
+      }
+
+      // ===== Modal de Edição/Lançamento de Batida =====
+      function openPunchModal(punch) {
+        const p = punch || { id: '', date: E.todayISO(), dayType: 'normal', inTime: '08:00', breakStart: '12:00', breakEnd: '13:00', outTime: '17:48', note: '' };
+        $('modalPunchTitle').textContent = p.id ? ('Editar Ponto • ' + E.formatDateBR(p.date)) : 'Lançar Registro de Ponto';
+        $('pfId').value = p.id || '';
+        $('pfDate').value = p.date || E.todayISO();
+        $('pfDayType').value = p.dayType || 'normal';
+        $('pfIn').value = p.inTime || '';
+        $('pfBs').value = p.breakStart || '';
+        $('pfBe').value = p.breakEnd || '';
+        $('pfOut').value = p.outTime || '';
+        $('pfNote').value = p.note || '';
+        updatePunchFormPreview();
+        openModal('modalPunch');
+      }
+
+      function updatePunchFormPreview() {
+        const draft = {
+          date: $('pfDate').value || E.todayISO(),
+          dayType: $('pfDayType').value,
+          inTime: $('pfIn').value,
+          breakStart: $('pfBs').value,
+          breakEnd: $('pfBe').value,
+          outTime: $('pfOut').value
+        };
+        const c = E.calculatePunch(draft, state.config);
+        $('pfLivePreview').textContent =
+          'Trabalhado: ' + E.minutesToHHMM(c.workedMinutes) +
+          ' • Noturno (52m30s): ' + E.minutesToHHMM(c.nightComputedMinutes) +
+          ' • Banco: ' + E.minutesToHHMM(c.bankDeltaMinutes, true) +
+          ' • Est.: ' + E.formatBRL(c.estimatedPay);
+      }
+
+      // ===== Ações de Domínio =====
+      async function loadData() {
+        try {
+          const me = await api('GET', '/api/auth/me');
+          state.user = me.authenticated ? me.user : null;
+          if (!state.user) {
+            renderAll();
+            openModal('modalAuth');
+            return;
+          }
+          const [cfgRes, punchesRes, sharesRes] = await Promise.all([
+            api('GET', '/api/config'),
+            api('GET', '/api/punches'),
+            api('GET', '/api/shares')
+          ]);
+          state.config = Object.assign({}, E.DEFAULT_CONFIG, cfgRes.config || {});
+          state.punches = punchesRes.punches || [];
+          state.shares = sharesRes.shares || [];
+          renderAll();
+        } catch (err) {
+          showToast(err.message || 'Erro ao carregar dados.', 'crit');
+        }
+      }
+
+      async function doTap(skipBreak) {
+        try {
+          const res = await api('POST', '/api/punches/tap', { skipBreak: !!skipBreak, note: $('todayNoteInput').value.trim() });
+          upsertLocalPunch(res.punch);
+          renderAll();
+          showToast('Ponto registrado às ' + (res.time || E.nowHHMM()) + '.', 'ok');
+        } catch (err) {
+          showToast(err.message || 'Falha ao bater ponto.', 'crit');
+        }
+      }
+
+      function upsertLocalPunch(p) {
+        if (!p) return;
+        const idx = state.punches.findIndex((x) => x.id === p.id || x.date === p.date);
+        if (idx >= 0) state.punches[idx] = p;
+        else state.punches.push(p);
+        state.punches.sort((a, b) => a.date.localeCompare(b.date));
+      }
+
+      async function createShareForMonth(ym) {
+        const sum = E.calculateMonthSummary(state.punches, state.config, ym);
+        const hash = E.computeMirrorHash(ym, state.config, sum);
+        try {
+          const res = await api('POST', '/api/shares', {
+            ym,
+            title: 'Espelho de Ponto ' + E.formatMonthLabel(ym),
+            mirrorHash: hash,
+            configSnapshot: state.config,
+            punchesSnapshot: sum.rows.map((r) => ({
+              id: r.id, date: r.date, inTime: r.inTime, breakStart: r.breakStart,
+              breakEnd: r.breakEnd, outTime: r.outTime, dayType: r.dayType, note: r.note
+            })),
+            totalWorkedMinutes: sum.totalWorkedMinutes,
+            totalNightMinutes: sum.totalNightComputedMinutes,
+            accumulatedBankMinutes: sum.accumulatedBankMinutes,
+            totalEstimatedPay: sum.totalEstimatedPay
+          });
+          state.shares.unshift(res.share);
+          renderAll();
+          const url = getPublicShareUrl(res.share.token);
+          copyTextSafe(url);
+          showToast('Link público /p/' + res.share.token.slice(0, 8) + '… criado e copiado!', 'ok');
+          return res.share;
+        } catch (err) {
+          showToast(err.message || 'Erro ao gerar link público.', 'crit');
+          return null;
+        }
+      }
+
+      async function loadAdminUsers() {
+        try {
+          const res = await api('GET', '/api/admin/users');
+          const list = res.users || [];
+          $('adminUsersList').innerHTML = list.map((u) =>
+            '<div class="kf-card" style="padding:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<div><strong>' + escapeHtml(u.displayName) + '</strong> <span style="font-size:11.5px;color:var(--kf-text-tertiary);">@' + escapeHtml(u.username) + '</span>' +
+              '<div><span class="kf-badge ' + (u.active ? 'ok' : 'crit') + '">' + (u.active ? 'Ativo' : 'Bloqueado') + '</span> <span class="kf-badge">' + escapeHtml(u.role) + '</span></div></div>' +
+              '<div class="btn-row">' +
+                '<button type="button" class="btn btn-sm" data-adm-toggle="' + escapeHtml(u.id) + '" data-adm-active="' + (u.active ? '0' : '1') + '">' + (u.active ? 'Bloquear' : 'Ativar') + '</button>' +
+                (u.role !== 'admin' ? '<button type="button" class="btn btn-sm btn-danger" data-adm-del="' + escapeHtml(u.id) + '">Excluir</button>' : '') +
+              '</div>' +
+            '</div>'
+          ).join('');
+        } catch (err) {
+          showToast(err.message, 'crit');
+        }
+      }
+
+      // ===== Event Listeners =====
+      function bindEvents() {
+        $('brandHomeBtn').addEventListener('click', () => switchTab('tap'));
+
+        document.querySelectorAll('[data-tab]').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        $('btnTheme').addEventListener('click', () => {
+          const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+          applyTheme(dark ? 'light' : 'dark');
+        });
+
+        $('btnSuite').addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          $('suitePop').classList.toggle('open');
+        });
+        document.addEventListener('click', (ev) => {
+          if (!$('suitePop').contains(ev.target) && ev.target !== $('btnSuite')) {
+            $('suitePop').classList.remove('open');
+          }
+        });
+
+        // Drawer
+        $('btnMenu').addEventListener('click', () => $('drawerBackdrop').classList.add('open'));
+        $('btnCloseDrawer').addEventListener('click', () => $('drawerBackdrop').classList.remove('open'));
+        $('drawerBackdrop').addEventListener('click', (ev) => {
+          if (ev.target === $('drawerBackdrop')) $('drawerBackdrop').classList.remove('open');
+        });
+
+        document.querySelectorAll('[data-dtab]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.getAttribute('data-dtab');
+            document.querySelectorAll('[data-dtab]').forEach((b) => b.classList.toggle('btn-primary', b === btn));
+            ['manual', 'settings', 'account', 'admin'].forEach((t) => {
+              const pane = $('dtab' + t.charAt(0).toUpperCase() + t.slice(1));
+              if (pane) pane.classList.toggle('kf-hidden', t !== target);
+            });
+            if (target === 'admin') loadAdminUsers();
+          });
+        });
+
+        $('btnJumpScaleFromDrawer').addEventListener('click', () => {
+          $('drawerBackdrop').classList.remove('open');
+          switchTab('scale');
+        });
+
+        // Modals close & Esc
+        document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+        });
+        document.querySelectorAll('.kf-modal-backdrop').forEach((bd) => {
+          bd.addEventListener('click', (ev) => {
+            if (ev.target === bd) bd.classList.remove('open');
+          });
+        });
+        document.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Escape') {
+            document.querySelectorAll('.kf-modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+            $('drawerBackdrop').classList.remove('open');
+            $('suitePop').classList.remove('open');
+          }
+        });
+
+        // Confirm OK
+        $('btnConfirmOk').addEventListener('click', () => {
+          const cb = state.confirmCallback;
+          closeModal('modalConfirm');
+          if (typeof cb === 'function') cb();
+        });
+
+        // Tap actions
+        $('btnTapPrimary').addEventListener('click', () => doTap(false));
+        $('btnTapDirectOut').addEventListener('click', () => doTap(true));
+        $('btnEditToday').addEventListener('click', () => openPunchModal(getTodayPunch()));
+        $('btnAddPunchFromHome').addEventListener('click', () => openPunchModal(null));
+        $('btnGoMirror').addEventListener('click', () => switchTab('mirror'));
+        $('btnQuickShare').addEventListener('click', async () => {
+          const sh = await createShareForMonth(E.currentYM());
+          if (sh) switchTab('mirror');
+        });
+
+        $('btnSaveTodayNote').addEventListener('click', async () => {
+          const note = $('todayNoteInput').value.trim();
+          const todayP = getTodayPunch() || { date: E.todayISO(), dayType: 'normal', inTime: '', breakStart: '', breakEnd: '', outTime: '' };
+          try {
+            const res = await api('POST', '/api/punches', Object.assign({}, todayP, { note }));
+            upsertLocalPunch(res.punch);
+            renderAll();
+            showToast('Observação salva.', 'ok');
+          } catch (err) {
+            showToast(err.message, 'crit');
+          }
+        });
+
+        // Mirror actions
+        $('mirrorMonthPicker').addEventListener('change', (ev) => {
+          state.selectedYM = ev.target.value || E.currentYM();
+          state.mirrorPage = 1;
+          renderAll();
+        });
+        $('exportMonthPicker').addEventListener('change', (ev) => {
+          state.selectedYM = ev.target.value || E.currentYM();
+          renderAll();
+        });
+        $('mirrorSearch').addEventListener('input', (ev) => {
+          state.searchQuery = ev.target.value;
+          state.mirrorPage = 1;
+          renderMirrorTab();
+        });
+        $('btnMirrorPrev').addEventListener('click', () => {
+          if (state.mirrorPage > 1) { state.mirrorPage--; renderMirrorTab(); }
+        });
+        $('btnMirrorNext').addEventListener('click', () => {
+          state.mirrorPage++;
+          renderMirrorTab();
+        });
+        $('btnNewPunch').addEventListener('click', () => openPunchModal({ date: state.selectedYM + '-01', dayType: 'normal', inTime: '08:00', breakStart: '12:00', breakEnd: '13:00', outTime: '17:48', note: '' }));
+        $('btnPreviewFilledPdf').addEventListener('click', () => openPdfPreviewModal('filled'));
+        $('btnOpenFilledModal').addEventListener('click', () => openPdfPreviewModal('filled'));
+        $('btnOpenBlankModal').addEventListener('click', () => openPdfPreviewModal('blank'));
+        $('btnCreateShare').addEventListener('click', () => createShareForMonth(state.selectedYM));
+        $('btnShareFromScale').addEventListener('click', async () => {
+          const sh = await createShareForMonth(state.selectedYM);
+          if (sh) switchTab('mirror');
+        });
+
+        const doCsvDownload = () => {
+          const sum = E.calculateMonthSummary(state.punches, state.config, state.selectedYM);
+          const csv = E.buildMonthlyCSV(state.selectedYM, state.config, sum);
+          downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'studio-ponto-' + state.selectedYM + '.csv');
+          showToast('CSV decimal exportado.', 'ok');
+        };
+        $('btnExportCsvMirror').addEventListener('click', doCsvDownload);
+        $('btnDownloadCsvScale').addEventListener('click', doCsvDownload);
+        $('btnModalCsv').addEventListener('click', doCsvDownload);
+        $('btnModalPrint').addEventListener('click', () => window.print());
+        $('btnModalDownloadPdf').addEventListener('click', () => {
+          const ym = state.selectedYM;
+          const sum = E.calculateMonthSummary(state.punches, state.config, ym);
+          const hash = E.computeMirrorHash(ym, state.config, sum);
+          const latestShare = state.shares.find((s) => s.ym === ym);
+          const bytes = E.buildMonthlyPDF({
+            mode: state.pdfPreviewMode,
+            ym,
+            config: state.config,
+            summary: sum,
+            mirrorHash: hash,
+            shareUrl: latestShare ? getPublicShareUrl(latestShare.token) : ''
+          });
+          const fname = state.pdfPreviewMode === 'blank' ? ('studio-ponto-folha-' + ym + '.pdf') : ('studio-ponto-espelho-' + ym + '.pdf');
+          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), fname);
+          showToast('PDF oficial gerado e baixado.', 'ok');
+        });
+
+        // Delegação na tabela de espelho e compartilhamentos
+        $('mirrorTbody').addEventListener('click', (ev) => {
+          const editBtn = ev.target.closest('[data-edit-punch]');
+          if (editBtn) {
+            const id = editBtn.getAttribute('data-edit-punch');
+            const p = state.punches.find((x) => x.id === id);
+            if (p) openPunchModal(p);
+            return;
+          }
+          const delBtn = ev.target.closest('[data-del-punch]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-del-punch');
+            const p = state.punches.find((x) => x.id === id);
+            openConfirm('Excluir Registro de Ponto', 'Deseja excluir permanentemente o ponto do dia ' + (p ? E.formatDateBR(p.date) : '') + '?', async () => {
+              try {
+                await api('DELETE', '/api/punches/' + encodeURIComponent(id));
+                state.punches = state.punches.filter((x) => x.id !== id);
+                renderAll();
+                showToast('Registro excluído.', 'ok');
+              } catch (err) {
+                showToast(err.message, 'crit');
+              }
+            });
+          }
+        });
+
+        $('sharesTbody').addEventListener('click', (ev) => {
+          const openBtn = ev.target.closest('[data-open-share]');
+          if (openBtn) {
+            const tok = openBtn.getAttribute('data-open-share');
+            const sh = state.shares.find((x) => x.token === tok);
+            if (sh) renderPublicView(sh);
+            return;
+          }
+          const copyBtn = ev.target.closest('[data-copy-share]');
+          if (copyBtn) {
+            copyTextSafe(copyBtn.getAttribute('data-copy-share')).then((ok) => showToast(ok ? 'Link público copiado.' : 'Falha ao copiar.', ok ? 'ok' : 'warn'));
+            return;
+          }
+          const delBtn = ev.target.closest('[data-del-share]');
+          if (delBtn) {
+            const id = delBtn.getAttribute('data-del-share');
+            openConfirm('Revogar Link Público', 'Este link /p/{token} deixará de abrir imediatamente. Confirmar?', async () => {
+              try {
+                await api('DELETE', '/api/shares/' + encodeURIComponent(id));
+                state.shares = state.shares.filter((x) => x.id !== id);
+                renderAll();
+                showToast('Link revogado.', 'ok');
+              } catch (err) {
+                showToast(err.message, 'crit');
+              }
+            });
+          }
+        });
+
+        // Punch Form
+        ['pfDate', 'pfDayType', 'pfIn', 'pfBs', 'pfBe', 'pfOut'].forEach((id) => {
+          $(id).addEventListener('input', updatePunchFormPreview);
+          $(id).addEventListener('change', updatePunchFormPreview);
+        });
+        $('punchForm').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const id = $('pfId').value;
+          const payload = {
+            date: $('pfDate').value,
+            dayType: $('pfDayType').value,
+            inTime: $('pfIn').value,
+            breakStart: $('pfBs').value,
+            breakEnd: $('pfBe').value,
+            outTime: $('pfOut').value,
+            note: $('pfNote').value.trim()
+          };
+          try {
+            const res = id
+              ? await api('PUT', '/api/punches/' + encodeURIComponent(id), payload)
+              : await api('POST', '/api/punches', payload);
+            upsertLocalPunch(res.punch);
+            closeModal('modalPunch');
+            renderAll();
+            showToast('Batida salva com sucesso.', 'ok');
+          } catch (err) {
+            showToast(err.message, 'crit');
+          }
+        });
+
+        // Config Form
+        $('cfgRegime').addEventListener('change', (ev) => {
+          const reg = E.REGIMES[ev.target.value];
+          if (reg) {
+            $('cfgDailyMinutes').value = reg.defaultDailyMinutes;
+            $('cfgRegimeDesc').textContent = reg.description;
+          }
+        });
+        $('configForm').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const payload = {
+            workerName: $('cfgWorkerName').value.trim(),
+            employerName: $('cfgEmployerName').value.trim(),
+            regime: $('cfgRegime').value,
+            dailyMinutesTarget: parseInt($('cfgDailyMinutes').value, 10) || 0,
+            hourlyRate: parseFloat($('cfgHourlyRate').value) || 0,
+            overtimeMultiplier50: parseFloat($('cfgMult50').value) || 1.5,
+            overtimeMultiplier100: parseFloat($('cfgMult100').value) || 2.0,
+            roundingMode: $('cfgRoundingMode').value,
+            roundingMinutes: parseInt($('cfgRoundingMinutes').value, 10) || 5,
+            initialBankMinutes: parseInt($('cfgInitialBank').value, 10) || 0,
+            nightReductionEnabled: $('cfgNightReduction').checked,
+            nightBonusPct: parseFloat($('cfgNightPct').value) || 20
+          };
+          try {
+            const res = await api('PUT', '/api/config', payload);
+            state.config = Object.assign({}, E.DEFAULT_CONFIG, res.config || payload);
+            renderAll();
+            showToast('Regras de escala e jornada salvas.', 'ok');
+          } catch (err) {
+            showToast(err.message, 'crit');
+          }
+        });
+
+        // Auth & Backup
+        $('btnOpenAuthModal').addEventListener('click', () => {
+          $('drawerBackdrop').classList.remove('open');
+          openModal('modalAuth');
+        });
+        $('btnAuthModeLogin').addEventListener('click', () => {
+          state.authMode = 'login';
+          $('btnAuthModeLogin').classList.add('btn-primary');
+          $('btnAuthModeRegister').classList.remove('btn-primary');
+          $('authDisplayWrap').classList.add('kf-hidden');
+          $('btnAuthSubmit').textContent = 'Entrar';
+        });
+        $('btnAuthModeRegister').addEventListener('click', () => {
+          state.authMode = 'register';
+          $('btnAuthModeRegister').classList.add('btn-primary');
+          $('btnAuthModeLogin').classList.remove('btn-primary');
+          $('authDisplayWrap').classList.remove('kf-hidden');
+          $('btnAuthSubmit').textContent = 'Criar Conta';
+        });
+        $('authForm').addEventListener('submit', async (ev) => {
+          ev.preventDefault();
+          const endpoint = state.authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+          try {
+            await api('POST', endpoint, {
+              username: $('authUsername').value.trim(),
+              password: $('authPassword').value,
+              displayName: $('authDisplayName').value.trim()
+            });
+            closeModal('modalAuth');
+            showToast('Sessão iniciada.', 'ok');
+            await loadData();
+          } catch (err) {
+            showToast(err.message, 'crit');
+          }
+        });
+        $('btnLogout').addEventListener('click', async () => {
+          await api('POST', '/api/auth/logout');
+          state.user = null;
+          state.punches = [];
+          state.shares = [];
+          $('drawerBackdrop').classList.remove('open');
+          renderAll();
+          showToast('Sessão encerrada.', 'ok');
+          openModal('modalAuth');
+        });
+
+        $('btnExportBackup').addEventListener('click', async () => {
+          try {
+            const data = await api('GET', '/api/backup/export');
+            downloadBlob(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }), 'studio-ponto-backup.json');
+            showToast('Backup JSON exportado.', 'ok');
+          } catch (err) {
+            showToast(err.message, 'crit');
+          }
+        });
+        $('inputImportBackup').addEventListener('change', (ev) => {
+          const f = ev.target.files && ev.target.files[0];
+          if (!f) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            try {
+              const parsed = JSON.parse(String(reader.result));
+              await api('POST', '/api/backup/import', parsed);
+              showToast('Backup restaurado com sucesso.', 'ok');
+              await loadData();
+            } catch (err) {
+              showToast('Arquivo de backup inválido.', 'crit');
+            }
+          };
+          reader.readAsText(f);
+          ev.target.value = '';
+        });
+
+        // Admin
+        $('btnRefreshAdmin').addEventListener('click', loadAdminUsers);
+        $('adminUsersList').addEventListener('click', (ev) => {
+          const tgl = ev.target.closest('[data-adm-toggle]');
+          if (tgl) {
+            const id = tgl.getAttribute('data-adm-toggle');
+            const active = tgl.getAttribute('data-adm-active') === '1';
+            api('PUT', '/api/admin/users/' + encodeURIComponent(id), { active }).then(() => {
+              showToast('Status atualizado.', 'ok');
+              loadAdminUsers();
+            }).catch((e) => showToast(e.message, 'crit'));
+            return;
+          }
+          const del = ev.target.closest('[data-adm-del]');
+          if (del) {
+            const id = del.getAttribute('data-adm-del');
+            openConfirm('Excluir Usuário', 'Excluir usuário e todos os seus registros de ponto permanentemente?', () => {
+              api('DELETE', '/api/admin/users/' + encodeURIComponent(id)).then(() => {
+                showToast('Usuário removido.', 'ok');
+                loadAdminUsers();
+              }).catch((e) => showToast(e.message, 'crit'));
+            });
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          recomputePageSize();
+          if (state.activeTab === 'mirror') renderMirrorTab();
+        });
+      }
+
+      // ===== Inicialização =====
+      async function boot() {
+        initTheme();
+        recomputePageSize();
+        bindEvents();
+
+        // Verifica se é rota pública /p/{token}
+        const m = window.location.pathname.match(/^\/p\/([a-zA-Z0-9_-]+)$/);
+        if (m) {
+          try {
+            const res = await api('GET', '/api/public/p/' + encodeURIComponent(m[1]));
+            renderPublicView(res.share);
+            return;
+          } catch (err) {
+            showToast(err.message || 'Espelho público não encontrado.', 'crit');
+          }
+        }
+
+        await loadData();
+        setInterval(renderLiveClock, 1000);
+
+        if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+      }
+
+      boot();
+    })();
+  </script>
+  <script src="https://laucher.vpsconexao.org/widget.js" data-app="studio-ponto"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "pares": [
+    {"modo": "light", "elemento": "Título #09090B sobre #F8F9FA", "fg": "#09090B", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "light", "elemento": "Texto secundário #3F3F46 sobre #F8F9FA", "fg": "#3F3F46", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "light", "elemento": "Acento laranja #7C2D12 sobre #F8F9FA", "fg": "#7C2D12", "bg": "#F8F9FA", "min": 7.0},
+    {"modo": "light", "elemento": "Acento técnico #312E81 sobre #FFFFFF", "fg": "#312E81", "bg": "#FFFFFF", "min": 7.0},
+    {"modo": "light", "elemento": "Status OK #065F46 sobre #FFFFFF", "fg": "#065F46", "bg": "#FFFFFF", "min": 7.0},
+    {"modo": "dark", "elemento": "Título #FAFAFA sobre #09090B", "fg": "#FAFAFA", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark", "elemento": "Texto secundário #D4D4D8 sobre #09090B", "fg": "#D4D4D8", "bg": "#09090B", "min": 7.0},
+    {"modo": "dark", "elemento": "Acento #FDBA74 sobre #09090B", "fg": "#FDBA74", "bg": "#09090B", "min": 7.0}
+  ]
+}

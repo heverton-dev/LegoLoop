@@ -1,0 +1,39 @@
+[00:00.15 -> 00:05.76] (seg01) fim de mês e você ainda confere horas extras, intervalo e adicional noturno na calculadora.
+  [pausa 0.42s]
+[00:06.18 -> 00:09.70] (seg02) Uma batida esquecida e o banco de horas inteiros sai errado.
+  [pausa 0.40s]
+[00:10.10 -> 00:11.64] (seg03) Conheça o estúdio.
+  [pausa 0.88s]
+[00:12.52 -> 00:13.52] (seg04) No estúdio.
+[00:13.78 -> 00:15.74] (seg05) você registra a jornada com um toque.
+  [pausa 0.44s]
+[00:16.18 -> 00:19.73] (seg06) Entrada, início do intervalo, fim do intervalo e saída.
+[00:20.03 -> 00:22.99] (seg07) O mesmo botão avança sozinho para a próxima batida.
+  [pausa 0.38s]
+[00:23.37 -> 00:24.93] (seg08) Trabalha sem intervalo?
+  [pausa 0.51s]
+[00:25.44 -> 00:26.58] (seg09) Use a sighted reader.
+  [pausa 0.38s]
+[00:26.96 -> 00:31.46] (seg10) O banco de horas, o tempo noturno e o valor estimado aparecem na hora.
+  [pausa 0.82s]
+[00:32.28 -> 00:35.90] (seg11) As regras de CLT já vêm prontas em 6 escalas.
+  [pausa 0.38s]
+[00:36.28 -> 00:42.88] (seg12) O adicional noturno das 22 a 5 usa a hora reduzida de 52 minutos e 30 segundos.
+  [pausa 0.40s]
+[00:43.28 -> 00:47.47] (seg13) A tolerância de 10 minutos do artigo 58 entra no cálculo.
+  [pausa 0.42s]
+[00:47.89 -> 00:51.89] (seg14) Hora extra 50 ou 100% com o valor hora que você define.
+  [pausa 0.72s]
+[00:52.61 -> 00:55.43] (seg15) No fim do mês, o espelho mensal sai completo.
+  [pausa 0.38s]
+[00:55.81 -> 01:01.55] (seg16) Você baixa o PDF, uma folha de ponto em branco ou a planilha CSV com horas decimais.
+  [pausa 0.38s]
+[01:01.93 -> 01:04.85] (seg17) Também gera um link público com o Carimbo SH256 e envia no WhatsApp.
+  [pausa 2.67s]
+[01:07.52 -> 01:12.69] (seg18) O Studio.funciona no navegador e instala como PWA no Android e no iPhone.
+  [pausa 0.38s]
+[01:13.07 -> 01:19.88] (seg19) Por baixo dos panos, ele roda em um binário único em Go, com a interface embarcada e login único da Suite Studio Apps.
+  [pausa 0.46s]
+[01:20.34 -> 01:23.44] (seg20) Menos conta de cabeça, mais jornada comprovada.
+  [pausa 0.35s]
+[01:23.63 -> 01:29.37] (seg21, retranscrito sem prompt) Estúdio. da Suite Studio Apps em . .vpsconexão.org.

@@ -844,3 +844,18 @@ func TestAbrirSessaoErroConectarAlvo(t *testing.T) {
 		t.Fatalf("esperava erro quando ConectarAlvo falha")
 	}
 }
+
+func TestCoberturaCDPErroJSON(t *testing.T) {
+	c1, c2 := net.Pipe()
+	defer c1.Close()
+	defer c2.Close()
+	go func() {
+		r := bufio.NewReader(c2)
+		_, _ = lerQuadroClienteMascarado(r)
+		escreverQuadroServidor(c2, []byte(`{"id":1,"result":{"status":"ok"}}`))
+	}()
+	cli := &clienteCDP{conn: c1, r: bufio.NewReader(c1)}
+	if err := cli.DefinirPastaDownload(context.Background(), t.TempDir()); err != nil {
+		t.Fatalf("DefinirPastaDownload ok falhou: %v", err)
+	}
+}

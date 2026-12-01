@@ -156,6 +156,11 @@
       "id": "ChaosCardsHook",
       "file": "ChaosCardsHook.tsx",
       "use_when": "Gancho com cartões de problema flutuando (borda uniforme nos 4 lados e sombra profunda) em modos Light/Dark validados em WCAG AAA."
+    },
+    {
+      "id": "DeviceMockups",
+      "file": "DeviceMockups.tsx",
+      "use_when": "OBRIGATORIO sempre que uma captura de tela de app aparecer: mockup de desktop/notebook, tablet (horizontal e vertical) e celular (horizontal e vertical), com tela na proporcao da captura (sem recorte) e FocusRing para destaque no lugar de zoom."
     }
   ]
 }

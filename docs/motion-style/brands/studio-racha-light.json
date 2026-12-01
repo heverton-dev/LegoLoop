@@ -1,0 +1,20 @@
+{
+  "brandName": "Studio Racha",
+  "suiteName": "Studio Apps",
+  "handle": "studio-racha.hevertonperes.org",
+  "tagline": "Suíte Studio Apps • Divisão de Contas & Pix • v5.0.0",
+  "badge": "STUDIO APPS • FINANÇAS • v5.0.0",
+  "bg": "#F8F9FA",
+  "panel": "#FFFFFF",
+  "panelSubtle": "#F3F4F6",
+  "border": "#E4E4E7",
+  "text": "#09090B",
+  "muted": "#3F3F46",
+  "accent": "#7C2D12",
+  "accent2": "#312E81",
+  "statusOk": "#065F46",
+  "modules": ["#96A0F8", "#5EEAD4", "#FCD34D", "#FDA4AF"],
+  "font": "Inter, DejaVu Sans, Segoe UI, sans-serif",
+  "fontMono": "Noto Sans Mono, JetBrains Mono, monospace",
+  "logoPath": "docs/edicoes-video/2026-12-01_Studio_Racha/Assets/logo_studio_racha.png"
+}

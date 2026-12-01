@@ -1,0 +1,562 @@
+{
+  "projeto": "2026-12-01_Studio_Racha",
+  "perfil": "legoloop-light",
+  "marca": "studio-racha",
+  "serie": "studio-racha",
+  "tipo": "explicativo",
+  "formato": "16:9 (1920x1080) + corte 9:16",
+  "resolucao": "1080p",
+  "fps": 30,
+  "app_origem": "C:\\Users\\trcnologia\\Desktop\\APPS\\Apps Analistas\\pacotes\\em-producao\\studio-racha.zip",
+  "etapas": {
+    "iniciar": "concluido",
+    "roteiro": "concluido",
+    "preparar": "concluido",
+    "cortes": "concluido",
+    "motion_mapa": "concluido",
+    "assets": "concluido",
+    "motion_render": "concluido",
+    "camera": "concluido",
+    "sfx": "concluido",
+    "render": "aguardando_aprovacao"
+  },
+  "pendencias": [],
+  "alertas": [],
+  "roteiro": {
+    "arquivo": "Docs/roteiro_v01.md",
+    "versao_audio": 1,
+    "voz": "pt-BR-ThalitaMultilingualNeural",
+    "audio_wav": "_AGENTS/narracao/voz_v01.wav",
+    "duracao_s": 79.54,
+    "total_cenas": 5
+  },
+  "notas_edicao": [
+    {
+      "id": "n01",
+      "cena": "Cena 1 — Gancho (00:00–00:13)",
+      "texto": "Vinheta modular Studio Apps 1,8s + abertura cinética caos de notas fiscais e planilhas -> logo Studio Racha com borda fina.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n02",
+      "cena": "Cena 2 — Algoritmo de Transferências Mínimas (00:13–00:32)",
+      "texto": "Demonstração real lançando despesas do grupo e exibindo o gráfico de quem deve para quem reduzido ao mínimo de transferências.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n03",
+      "cena": "Cena 3 — Pix Real, WhatsApp e Link Público (00:32–00:52)",
+      "texto": "Close na geração de QR Code Pix EMVCo real, botão de cobrança no WhatsApp e abertura do link público /r/{token} no celular.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n04",
+      "cena": "Cena 4 — PWA Multiplataforma e Binário Único Go (00:52–01:08)",
+      "texto": "Trio de dispositivos (Computador, Tablet e Celular PWA) + diagrama leve Go Binary único com web embarcada.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n05",
+      "cena": "Cena 5 — Fechamento e CTA (01:08–01:18)",
+      "texto": "Fechamento Light com logo oficial Studio Racha (borda fina) + Studio Apps e domínio studio-racha.hevertonperes.org.",
+      "origem": "roteiro"
+    }
+  ],
+  "midia": {
+    "audio_principal": "_AGENTS/narracao/voz_v01.wav",
+    "duracao_s": 79.544,
+    "info": {
+      "arquivo": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\edicoes-video\\2026-12-01_Studio_Racha\\_AGENTS\\narracao\\voz_v01.wav",
+      "duracao_s": 79.544,
+      "streams": [
+        {
+          "tipo": "audio",
+          "codec": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 1,
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    }
+  },
+  "transcricao": {
+    "device": "cuda",
+    "modelo": "medium",
+    "palavras_json": "_AGENTS/transcricao/palavras.json",
+    "frases_txt": "_AGENTS/transcricao/frases.txt",
+    "silencios_json": "_AGENTS/transcricao/silencios.json",
+    "total_segmentos": 12,
+    "total_palavras": 201,
+    "total_silencios": 12
+  },
+  "cortes": {
+    "versao": 1,
+    "origem": "_AGENTS/narracao/voz_v01.wav",
+    "duracao_bruto_s": 79.54,
+    "duracao_corte_s": 79.54,
+    "segmentos": [
+      {
+        "id": "s001",
+        "cena": 1,
+        "titulo": "Gancho",
+        "inicio": 0.0,
+        "fim": 16.17,
+        "segs": [
+          "seg01",
+          "seg02"
+        ]
+      },
+      {
+        "id": "s002",
+        "cena": 2,
+        "titulo": "Algoritmo de Transferências Mínimas",
+        "inicio": 16.17,
+        "fim": 34.42,
+        "segs": [
+          "seg03",
+          "seg04",
+          "seg05"
+        ]
+      },
+      {
+        "id": "s003",
+        "cena": 3,
+        "titulo": "Pix Real, WhatsApp e Link Público",
+        "inicio": 34.42,
+        "fim": 54.23,
+        "segs": [
+          "seg06",
+          "seg07",
+          "seg08"
+        ]
+      },
+      {
+        "id": "s004",
+        "cena": 4,
+        "titulo": "PWA Multiplataforma e Binário Único Go",
+        "inicio": 54.23,
+        "fim": 68.74,
+        "segs": [
+          "seg09",
+          "seg10"
+        ]
+      },
+      {
+        "id": "s005",
+        "cena": 5,
+        "titulo": "Fechamento e CTA",
+        "inicio": 68.74,
+        "fim": 79.54,
+        "segs": [
+          "seg11",
+          "seg12"
+        ]
+      }
+    ]
+  },
+  "motions": {
+    "versao": 1,
+    "mapa": "_AGENTS/motion/mapa_v01.md",
+    "fps": 30,
+    "duracao_total_s": 81.34,
+    "itens": [
+      {
+        "id": "mo00",
+        "inicio": 0.0,
+        "fim": 1.8,
+        "cena": "StudioAppsBlockIntro",
+        "formato": "tela_cheia"
+      },
+      {
+        "id": "mo01",
+        "inicio": 1.8,
+        "fim": 17.97,
+        "cena": "ChaosCardsHook",
+        "formato": "tela_cheia"
+      },
+      {
+        "id": "mo02",
+        "inicio": 17.97,
+        "fim": 36.22,
+        "cena": "AppScreenShowcase+DagFlowScene",
+        "formato": "captura_overlay"
+      },
+      {
+        "id": "mo03",
+        "inicio": 36.22,
+        "fim": 56.03,
+        "cena": "AppScreenShowcase",
+        "formato": "captura_overlay"
+      },
+      {
+        "id": "mo04",
+        "inicio": 56.03,
+        "fim": 70.54,
+        "cena": "Cards3DScene+DagFlowScene",
+        "formato": "captura_diagrama"
+      },
+      {
+        "id": "mo05",
+        "inicio": 70.54,
+        "fim": 81.34,
+        "cena": "OutroLogoScene",
+        "formato": "tela_cheia"
+      }
+    ],
+    "rascunho": "_AGENTS/renders/motion/motion_rascunho_v03.mp4"
+  },
+  "assets": {
+    "wcag_audit": "_AGENTS/motion/wcag_audit.json",
+    "brand_light": "docs/motion-style/brands/studio-racha-light.json",
+    "itens": [
+      {
+        "mo": "mo00",
+        "ativo": "Studio Apps marca SVG",
+        "caminho": "docs/edicoes-video/_ferramentas/perfis/legoloop-light/marca/logo-simbolo-studio-apps.svg",
+        "status": "pronto"
+      },
+      {
+        "mo": "mo01",
+        "ativo": "Logo Studio Racha PNG/SVG",
+        "caminho": "Assets/logo_studio_racha.png",
+        "status": "pronto"
+      },
+      {
+        "mo": "mo02",
+        "ativo": "Tela despesas e transferências mínimas",
+        "caminho": "Assets/mo02_tela_despesas.png",
+        "status": "pronto"
+      },
+      {
+        "mo": "mo03",
+        "ativo": "Modal QR Code Pix EMVCo + Link público mobile",
+        "caminho": "Assets/mo03_tela_pix_whatsapp.png",
+        "status": "pronto"
+      },
+      {
+        "mo": "mo03_pub",
+        "ativo": "Extrato público /r/{token} celular",
+        "caminho": "Assets/mo03_link_publico.png",
+        "status": "pronto"
+      },
+      {
+        "mo": "mo04",
+        "ativo": "Trio de dispositivos Desktop/Tablet/Mobile",
+        "caminho": "Assets/mo04_desktop.png",
+        "status": "pronto"
+      },
+      {
+        "mo": "mo05",
+        "ativo": "Logos fechamento Studio Racha + Studio Apps",
+        "caminho": "Assets/logo_studio_racha.png",
+        "status": "pronto"
+      }
+    ]
+  },
+  "camera": {
+    "versao": 1,
+    "origem": "docs/edicoes-video/_ferramentas/remotion/src/compositions/StudioRachaVideo.tsx",
+    "preview": "_AGENTS/renders/motion/motion_rascunho_v03.mp4",
+    "movimentos": [
+      {
+        "id": "cam01",
+        "mo": "mo01",
+        "tipo": "ken_burns",
+        "escala": "1.00x -> 1.05x",
+        "frames": "54-539",
+        "curva": "linear"
+      },
+      {
+        "id": "cam02",
+        "mo": "mo02",
+        "tipo": "zoom_guiado",
+        "alvo": "painel_acertos (82%, 52%)",
+        "escala": "1.00x -> 1.22x -> 1.00x",
+        "frames": "539-1087",
+        "curva": "cubic.inOut"
+      },
+      {
+        "id": "cam03",
+        "mo": "mo03",
+        "tipo": "zoom_pan",
+        "alvo": "qr_pix + extrato_publico",
+        "escala": "1.00x -> 1.22x / 1.02x -> 1.24x",
+        "frames": "1087-1681",
+        "curva": "cubic.inOut"
+      },
+      {
+        "id": "cam04",
+        "mo": "mo04",
+        "tipo": "ken_burns",
+        "escala": "1.00x -> 1.05x",
+        "frames": "1681-2116",
+        "curva": "linear"
+      },
+      {
+        "id": "cam05",
+        "mo": "mo05",
+        "tipo": "ken_burns",
+        "escala": "1.00x -> 1.05x",
+        "frames": "2116-2440",
+        "curva": "linear"
+      }
+    ]
+  },
+  "sfx": {
+    "versao": 1,
+    "preview": "_AGENTS/renders/sfx/sfx_rascunho_v01.mp4",
+    "itens": [
+      {
+        "id": "sfx01",
+        "frame": 6,
+        "arquivo": "bloco_01.wav",
+        "volume": 0.42,
+        "evento": "vinheta bloco 1"
+      },
+      {
+        "id": "sfx02",
+        "frame": 11,
+        "arquivo": "bloco_02.wav",
+        "volume": 0.44,
+        "evento": "vinheta bloco 2"
+      },
+      {
+        "id": "sfx03",
+        "frame": 16,
+        "arquivo": "bloco_03.wav",
+        "volume": 0.46,
+        "evento": "vinheta bloco 3"
+      },
+      {
+        "id": "sfx04",
+        "frame": 22,
+        "arquivo": "trava_45.wav",
+        "volume": 0.55,
+        "evento": "vinheta trava 45"
+      },
+      {
+        "id": "sfx05",
+        "frame": 46,
+        "arquivo": "whoosh_editorial.wav",
+        "volume": 0.28,
+        "evento": "transicao mo00->mo01"
+      },
+      {
+        "id": "sfx06",
+        "frame": 64,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo01 card dor 1"
+      },
+      {
+        "id": "sfx07",
+        "frame": 109,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo01 card dor 2"
+      },
+      {
+        "id": "sfx08",
+        "frame": 159,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo01 card dor 3"
+      },
+      {
+        "id": "sfx09",
+        "frame": 204,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo01 card dor 4"
+      },
+      {
+        "id": "sfx10",
+        "frame": 265,
+        "arquivo": "whoosh_rapido.wav",
+        "volume": 0.28,
+        "evento": "mo01 wipe reveal"
+      },
+      {
+        "id": "sfx11",
+        "frame": 299,
+        "arquivo": "confirm_suave.wav",
+        "volume": 0.32,
+        "evento": "mo01 hero Studio Racha"
+      },
+      {
+        "id": "sfx12",
+        "frame": 344,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo01 pilar 1"
+      },
+      {
+        "id": "sfx13",
+        "frame": 409,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo01 pilar 2"
+      },
+      {
+        "id": "sfx14",
+        "frame": 474,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo01 pilar 3"
+      },
+      {
+        "id": "sfx15",
+        "frame": 531,
+        "arquivo": "whoosh_editorial.wav",
+        "volume": 0.28,
+        "evento": "transicao mo01->mo02"
+      },
+      {
+        "id": "sfx16",
+        "frame": 555,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo02 passo 1"
+      },
+      {
+        "id": "sfx17",
+        "frame": 694,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo02 passo 2"
+      },
+      {
+        "id": "sfx18",
+        "frame": 869,
+        "arquivo": "confirm_suave.wav",
+        "volume": 0.3,
+        "evento": "mo02 passo 3 + callout"
+      },
+      {
+        "id": "sfx19",
+        "frame": 1079,
+        "arquivo": "whoosh_editorial.wav",
+        "volume": 0.28,
+        "evento": "transicao mo02->mo03"
+      },
+      {
+        "id": "sfx20",
+        "frame": 1101,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo03 pill pix 1"
+      },
+      {
+        "id": "sfx21",
+        "frame": 1167,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo03 pill pix 2"
+      },
+      {
+        "id": "sfx22",
+        "frame": 1242,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo03 pill pix 3"
+      },
+      {
+        "id": "sfx23",
+        "frame": 1367,
+        "arquivo": "whoosh_rapido.wav",
+        "volume": 0.28,
+        "evento": "mo03 troca Link Publico"
+      },
+      {
+        "id": "sfx24",
+        "frame": 1387,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo03 pill link 1"
+      },
+      {
+        "id": "sfx25",
+        "frame": 1467,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo03 pill link 2"
+      },
+      {
+        "id": "sfx26",
+        "frame": 1552,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo03 pill link 3"
+      },
+      {
+        "id": "sfx27",
+        "frame": 1673,
+        "arquivo": "whoosh_editorial.wav",
+        "volume": 0.28,
+        "evento": "transicao mo03->mo04"
+      },
+      {
+        "id": "sfx28",
+        "frame": 1689,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo04 desktop"
+      },
+      {
+        "id": "sfx29",
+        "frame": 1736,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo04 tablet"
+      },
+      {
+        "id": "sfx30",
+        "frame": 1786,
+        "arquivo": "pop_card.wav",
+        "volume": 0.26,
+        "evento": "mo04 mobile"
+      },
+      {
+        "id": "sfx31",
+        "frame": 1861,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo04 dag Go Binary"
+      },
+      {
+        "id": "sfx32",
+        "frame": 1936,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo04 dag PWA"
+      },
+      {
+        "id": "sfx33",
+        "frame": 2011,
+        "arquivo": "pop_tag.wav",
+        "volume": 0.25,
+        "evento": "mo04 dag Servidor"
+      },
+      {
+        "id": "sfx34",
+        "frame": 2108,
+        "arquivo": "whoosh_editorial.wav",
+        "volume": 0.28,
+        "evento": "transicao mo04->mo05"
+      },
+      {
+        "id": "sfx35",
+        "frame": 2116,
+        "arquivo": "confirm_suave.wav",
+        "volume": 0.36,
+        "evento": "mo05 outro CTA"
+      }
+    ]
+  },
+  "render": {
+    "publicacao": "Renders/publicacao.md"
+  }
+}

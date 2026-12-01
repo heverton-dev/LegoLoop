@@ -59,7 +59,7 @@ func processarEntradaZip(f *zip.File, meta *MetadadosPacote) error {
 		return err
 	}
 	dados, err := io.ReadAll(io.LimitReader(rc, 4<<20))
-	_ = rc.Close()
+	rc.Close()
 	if err != nil {
 		return err
 	}

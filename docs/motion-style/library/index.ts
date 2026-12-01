@@ -58,3 +58,5 @@ export {FeatureMobileShowcase} from "./FeatureMobileShowcase";
 export type {FeatureMobileShowcaseProps, FeatureTapStepItem} from "./FeatureMobileShowcase";
 export {FeatureOutroCta} from "./FeatureOutroCta";
 export type {FeatureOutroCtaProps} from "./FeatureOutroCta";
+export {DeviceMockup, DesktopMockup, TabletMockup, PhoneMockup, FocusRing, mockupSize, mockupWidthForHeight} from "./DeviceMockups";
+export type {DeviceMockupProps, MockupKind} from "./DeviceMockups";

@@ -1,0 +1,23 @@
+{
+  "segmentos": [
+    {"id": "s001", "ini": 0.151, "fim": 5.756, "pausa_apos": 0.20, "nota": "seg01 gancho"},
+    {"id": "s002", "ini": 6.176, "fim": 9.699, "pausa_apos": 0.20, "nota": "seg02"},
+    {"id": "s003", "ini": 10.099, "fim": 11.641, "pausa_apos": 0.35, "nota": "seg03, virada de cena 1 para 2"},
+    {"id": "s004", "ini": 12.522, "fim": 15.744, "pausa_apos": 0.20, "nota": "seg04+seg05, uma frase: No Studio Ponto, voce registra a jornada com um toque"},
+    {"id": "s005", "ini": 16.185, "fim": 22.99, "pausa_apos": 0.20, "nota": "seg06+seg07, uma frase com dois pontos"},
+    {"id": "s006", "ini": 23.371, "fim": 24.932, "pausa_apos": 0.20, "nota": "seg08"},
+    {"id": "s007", "ini": 25.439, "fim": 26.579, "pausa_apos": 0.20, "nota": "seg09 (ASR ouviu sighted reader; texto e saida direta)"},
+    {"id": "s008", "ini": 26.96, "fim": 31.461, "pausa_apos": 0.35, "nota": "seg10, virada de cena 2 para 3"},
+    {"id": "s009", "ini": 32.281, "fim": 35.903, "pausa_apos": 0.20, "nota": "seg11"},
+    {"id": "s010", "ini": 36.283, "fim": 42.885, "pausa_apos": 0.20, "nota": "seg12"},
+    {"id": "s011", "ini": 43.285, "fim": 47.467, "pausa_apos": 0.20, "nota": "seg13"},
+    {"id": "s012", "ini": 47.887, "fim": 51.888, "pausa_apos": 0.35, "nota": "seg14, virada de cena 3 para 4"},
+    {"id": "s013", "ini": 52.606, "fim": 55.428, "pausa_apos": 0.20, "nota": "seg15"},
+    {"id": "s014", "ini": 55.808, "fim": 61.551, "pausa_apos": 0.20, "nota": "seg16"},
+    {"id": "s015", "ini": 61.932, "fim": 66.727, "pausa_apos": 0.35, "nota": "seg17, fim real pela energia (ASR parou em 64.854), virada de cena 4 para 5"},
+    {"id": "s016", "ini": 67.523, "fim": 72.689, "pausa_apos": 0.20, "nota": "seg18"},
+    {"id": "s017", "ini": 73.069, "fim": 79.859, "pausa_apos": 0.20, "nota": "seg19"},
+    {"id": "s018", "ini": 80.251, "fim": 83.421, "pausa_apos": 0.20, "nota": "seg20"},
+    {"id": "s019", "ini": 83.788, "fim": 89.162, "pausa_apos": 0.15, "nota": "seg21 fala final com dominio, retranscrita sem prompt"}
+  ]
+}

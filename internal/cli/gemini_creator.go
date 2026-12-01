@@ -50,7 +50,10 @@ func cmdGeminiCreator(ctx context.Context, args []string, d Deps) int {
 	if comoJSON {
 		enc := json.NewEncoder(d.Stdout)
 		enc.SetIndent("", "  ")
-		_ = enc.Encode(rec)
+		if err := enc.Encode(rec); err != nil {
+			fmt.Fprintf(d.Stderr, "gemini-creator: %v\n", err)
+			return 1
+		}
 		return 0
 	}
 	fmt.Fprintf(d.Stdout, "gemini-creator concluido (%s): %d item(ns), recibo em %s\n",

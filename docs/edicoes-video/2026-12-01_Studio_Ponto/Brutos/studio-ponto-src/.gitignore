@@ -1,0 +1,10 @@
+.env
+master.env
+*.key
+*.pem
+*.pfx
+*_data.json
+data/
+dist/
+studio-ponto
+studio-ponto.exe

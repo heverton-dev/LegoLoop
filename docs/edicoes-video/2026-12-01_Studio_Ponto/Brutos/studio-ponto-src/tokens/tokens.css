@@ -1,0 +1,47 @@
+/* Kraften Design System V5 — Studio Ponto (--kf-app-gold #FACC15) */
+:root {
+  --kf-surface-canvas: #F8F9FA;
+  --kf-surface-subtle: #F3F4F6;
+  --kf-surface-card:   #FFFFFF;
+  --kf-surface-hover:  #E5E7EB;
+  --kf-border-subtle:  #E5E7EB;
+  --kf-border-focus:   #9CA3AF;
+  --kf-border-strong:  #111827;
+  --kf-text-primary:   #111827;
+  --kf-text-secondary: #4B5563;
+  --kf-text-tertiary:  #6B7280;
+  --kf-text-faint:     #9CA3AF;
+  --kf-status-ok:      #10B981;
+  --kf-status-warn:    #F59E0B;
+  --kf-status-crit:    #EF4444;
+  --kf-app-gold:       #FACC15;
+  --kf-app-brand:      var(--kf-app-gold);
+  --kf-brand-ink:      #111827;
+  --kf-overlay:        rgba(9, 9, 11, 0.55);
+  --kf-badge-ok-bg:    rgba(16, 185, 129, 0.09);
+  --kf-badge-ok-fg:    #059669;
+  --kf-badge-ok-bd:    rgba(16, 185, 129, 0.22);
+  --kf-badge-warn-bg:  rgba(245, 158, 11, 0.09);
+  --kf-badge-warn-fg:  #d97706;
+  --kf-badge-warn-bd:  rgba(245, 158, 11, 0.22);
+  --kf-badge-crit-bg:  rgba(239, 68, 68, 0.09);
+  --kf-badge-crit-fg:  #dc2626;
+  --kf-badge-crit-bd:  rgba(239, 68, 68, 0.22);
+}
+
+[data-theme="dark"] {
+  --kf-surface-canvas: #09090b;
+  --kf-surface-subtle: #111114;
+  --kf-surface-card:   #18181b;
+  --kf-surface-hover:  #27272a;
+  --kf-border-subtle:  rgba(255, 255, 255, 0.08);
+  --kf-border-focus:   rgba(255, 255, 255, 0.22);
+  --kf-border-strong:  #fafafa;
+  --kf-text-primary:   #fafafa;
+  --kf-text-secondary: #a1a1aa;
+  --kf-text-tertiary:  #71717a;
+  --kf-text-faint:     #52525b;
+  --kf-badge-ok-fg:    #34d399;
+  --kf-badge-warn-fg:  #fbbf24;
+  --kf-badge-crit-fg:  #f87171;
+}

@@ -1,0 +1,4 @@
+file 'parte1_v02.mp4'
+file 'parte2_v02.mp4'
+file 'parte3_v02.mp4'
+file 'parte4_v02.mp4'

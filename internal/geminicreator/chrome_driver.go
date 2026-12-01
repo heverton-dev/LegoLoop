@@ -76,7 +76,7 @@ func (d *DriverChrome) Executar(ctx context.Context, sol Solicitacao) (Resultado
 		res.Status, res.Erro, res.DuracaoMs = "erro", err.Error(), time.Since(inicio).Milliseconds()
 		return res, err
 	}
-	defer func() { _ = sess.Fechar() }()
+	defer sess.Fechar()
 	resposta, err := d.executarDialogo(ctx, sess, sol, &res)
 	if err != nil {
 		res.Status, res.Erro, res.DuracaoMs = classificarStatusErro(err), err.Error(), time.Since(inicio).Milliseconds()
@@ -138,7 +138,7 @@ func (d *DriverChrome) abrirSessao(ctx context.Context) (SessaoCDP, error) {
 		return nil, err
 	}
 	if err := sess.Navegar(ctx, destino); err != nil {
-		_ = sess.Fechar()
+		sess.Fechar()
 		return nil, fmt.Errorf("chrome: abrir nova conversa: %w", err)
 	}
 	return sess, nil
@@ -419,11 +419,11 @@ func (d *DriverChrome) baixarPacoteZIP(ctx context.Context, sess SessaoCDP, sol 
 	if dir == "" {
 		return
 	}
-	_ = os.MkdirAll(dir, 0o755)
+	os.MkdirAll(dir, 0o755)
 	if cfgDL, ok := sess.(interface {
 		DefinirPastaDownload(context.Context, string) error
 	}); ok {
-		_ = cfgDL.DefinirPastaDownload(ctx, dir)
+		cfgDL.DefinirPastaDownload(ctx, dir)
 	}
 	js := fmt.Sprintf(`(() => {
 		const btn = document.querySelector('button[aria-label*="Fazer o download de %s"], button[aria-label*="Download %s"], button[aria-label*="Fazer o download de "]');

@@ -1,0 +1,35 @@
+{
+  "api": {
+    "basePath": "/api/v1",
+    "health": "/health"
+  },
+  "name": "Studio Ponto",
+  "operations": [
+    {
+      "description": "Verifica se o serviço responde ao contrato.",
+      "id": "ping",
+      "method": "GET",
+      "output": {
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "app"
+        ],
+        "type": "object"
+      },
+      "path": "/ping",
+      "title": "Saúde do contrato"
+    }
+  ],
+  "schema": "studio-app/1",
+  "slug": "studio-ponto",
+  "version": "1.0.0",
+  "category": "Trabalho"
+}

@@ -1,0 +1,9 @@
+[0:a]atrim=start=0.0667:end=5.9667,asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.03333[a0];
+[0:a]atrim=start=6.0667:end=9.9,asetpts=PTS-STARTPTS[a1];
+[0:a]atrim=start=10.0:end=12.0333,asetpts=PTS-STARTPTS[a2];
+[0:a]atrim=start=12.4:end=15.9333,asetpts=PTS-STARTPTS,afade=t=out:st=3.49997:d=0.03333[a3];
+[a0][a1]acrossfade=d=0.06667:c1=tri:c2=tri[x1];
+[x1][a2]acrossfade=d=0.06667:c1=tri:c2=tri[x2];
+[x2][a3]acrossfade=d=0.06667:c1=tri:c2=tri[x3];
+[x3]anull[aout];
+color=c=0xF8F9FA:s=1280x720:r=30:d=15.0999[bg0];[bg0]drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':fontcolor=0x4B5563:fontsize=25:text='s001  orig 0.15 s':x=24:y=18:enable='between(t,0.0000,5.8333)',drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':fontcolor=0x4B5563:fontsize=25:text='s002  orig 6.13 s':x=24:y=18:enable='between(t,5.8333,9.6000)',drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':fontcolor=0x4B5563:fontsize=25:text='s003  orig 10.09 s':x=24:y=18:enable='between(t,9.6000,11.5666)',drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':fontcolor=0x4B5563:fontsize=25:text='s004  orig 12.48 s':x=24:y=18:enable='between(t,11.5666,15.0999)',drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':fontcolor=0x4B5563:fontsize=25:text='%{pts\:hms}':x=w-tw-24:y=h-th-18[vout]

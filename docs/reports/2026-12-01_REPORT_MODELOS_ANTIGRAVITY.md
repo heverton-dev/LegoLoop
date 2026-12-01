@@ -161,3 +161,284 @@ Ações que dependem do usuário:
 
 Ações que eu fiz e reverto à vontade:
 - gravar/remover `project_id` no WinCred, com backup.
+
+---
+
+## Teste após logout e login (2026-12-01 08:14)
+
+O usuário saiu e entrou da conta `khenperes2015@gmail.com` no painel do Orca.
+
+Resultado do credencial novo (gravado 08:14:40):
+
+```
+EMAIL        = khenperes2015@gmail.com
+AUTH         = consumer
+PROJECT_ID   = (ausente)
+USER_TIER    = (ausente)
+TIER_DISPLAY = (ausente)
+KEYS         = aicode_scope_sign_out_attempted_at, auth_method, id_token_email, token, writer_id
+```
+
+O login novo **não grava** `project_id` nem `user_tier`. A forma do credencial não mudou.
+
+Resultado do `agy models`:
+
+```
+gemini-4-hydrogen-high
+gemini-4-hydrogen-xhigh
+gemini-4-hydrogen-medium
+gemini-4-hydrogen-low
+```
+
+`applyAuthResult: email=khenperes2015@gmail.com, authMethod=consumer, quotaProject=` (vazio).
+
+`model alias "Claude Sonnet 4.6 (Thinking)" resolved to "Gemini 4 Hydrogen (High)"`.
+
+## Conclusão parcial
+
+O logout e o login não resolveram. A conta `khenperes2015` recebe
+apenas `gemini-4-hydrogen` na rota oficial do Google.
+
+Falta saber se é característica da conta ou da rota oficial.
+O próximo teste é rodar `agy models` com outra conta.
+
+Se todas devolverem só Hydrogen, é a rota oficial e os modelos a mais
+(Carbon, Neon, Opus, Sonnet, GPT-OS) vêm do 9Router.
+
+Se alguma devolver mais, `khenperes2015` está restrita e basta trocar de conta.
+
+---
+
+## Teste com a segunda conta (2026-12-01 08:18)
+
+O usuário trocou para `authenticparfum@gmail.com` no painel do Orca.
+
+WinCred: `authenticparfum@gmail.com`, gravado 08:18:19.
+Chaves do credencial: `aicode_scope_sign_out_attempted_at, auth_method, id_token_email, token, writer_id`.
+`project_id` e `user_tier` continuam ausentes.
+
+Log do agy:
+
+```
+applyAuthResult: email=authenticparfum@gmail.com, authMethod=consumer, quotaProject=
+model alias "Claude Sonnet 4.6 (Thinking)" resolved to "Gemini 4 Hydrogen (High)"
+```
+
+`agy models` devolveu só `gemini-4-hydrogen` (low/medium/high/xhigh).
+
+## Conclusão
+
+As duas contas testadas (`khenperes2015` e `authenticparfum`) têm o mesmo comportamento.
+Não é defeito de uma conta. É a habilitação que o servidor reconhece.
+
+## Achado novo — os modelos existem no catálogo do agy
+
+O binário `agy.exe` contém o catálogo completo:
+
+Gemini 4: `gemini-4-argon`, `gemini-4-carbon`, `gemini-4-hydrogen`, `gemini-4-neon`
+Claude:   `claude-opus-4`, `claude-opus-4-5`, `claude-opus-4-6`, `claude-opus-4-8`,
+          `claude-opus-5-5` (+ low/medium/high/max),
+          `claude-sonnet-4`, `claude-sonnet-4-5`, `claude-sonnet-4-6`,
+          `claude-sonnet-5-5` (+ low/medium/high/max)
+Gemini 3: `gemini-3.1-flash`, `gemini-3.1-pro`, `gemini-3.1-ultra`,
+          `gemini-3.5-flash`, `gemini-3.6-flash`, `gemini-3.7-flash`, `gemini-3.8-flash`
+
+Ou seja: Carbon, Neon, Argon e os modelos da Anthropic **existem** no agy.
+Eles só não são devolvidos pelo `fetchAvailableModels` para essas contas.
+
+O filtro é a assinatura que o servidor reconhece para cada conta.
+
+## Estado atual
+
+- Rota oficial ativa, sem 9Router.
+- Duas contas testadas, ambas só Hydrogen.
+- Credencial sem `project_id` e sem `user_tier`.
+- `quotaProject` vazio.
+- Logout e login não mudam a forma do credencial.
+- Gravar `project_id` dispara 403 de IAM nos projetos testados.
+
+## Caminhos restantes
+
+1. Usar o 9Router para ver os modelos hoje (é a comutação que já funciona).
+2. Descobrir qual habilitação o servidor espera (license/tier) e configurar.
+3. Testar a hipótese `BAICODE_USER_TIER` (variável de ambiente que o agy lê).
+
+---
+
+## Teste no modo terminal (2026-12-01 08:23) — decisivo
+
+O usuário abriu o agy direto no terminal, fez `/logout` e login pelo fluxo nativo.
+Isso isola o agy do Orca.
+
+Cabeçalho do agy no terminal:
+
+```
+Antigravity CLI 1.5.21
+khenperes2015@gmail.com (Google AI Pro)
+Gemini 4 Hydrogen (High)
+```
+
+Seletor de modelo (`/model`):
+
+```
+Gemini 4 Hydrogen (current)
+Gemini 4 Carbon
+Gemini 4 Neon          (selecionado)
+Claude Opus 5.5
+Claude Sonnet 5.5
+
+Paid Pro · Available on paid Google AI Pro and Ultra plans.
+Not included with your current plan.
+```
+
+## O que isso prova
+
+1. **Não é problema de arquitetura do Orca em modo chat.**
+   A mesma limitação aparece no agy puro, fora do Orca.
+
+2. **O motivo está escrito no próprio seletor do agy.**
+   Carbon, Neon, Claude Opus 5.5 e Claude Sonnet 5.5 são "Paid Pro".
+   Eles exigem plano pago Google AI Pro ou Ultra.
+   A mensagem fecha: "Not included with your current plan."
+
+3. **O plano desta conta não inclui os modelos Paid Pro.**
+   O cabeçalho mostra "Google AI Pro" como marca do produto.
+   A assinatura paga é o que libera esses modelos.
+
+## O login do terminal mudou o credencial, mas não o plano
+
+Credencial gravado 08:23:30:
+
+```
+EMAIL      = khenperes2015@gmail.com
+AUTH       = consumer
+PROJECT_ID = (ausente)
+USER_TIER  = (ausente)
+KEYS       = aicode_scope_sign_out_attempted_at, auth_method, id_token_email, token
+```
+
+O `writer_id` sumiu (formato diferente do login pelo Orca).
+`project_id` e `user_tier` continuam ausentes.
+
+Log:
+
+```
+consumerOAuth: authentication completed successfully
+applyAuthResult: email=khenperes2015@gmail.com, authMethod=consumer, quotaProject=
+ShadowCallAICodeFetchLicenses switch changed: false -> true
+Propagating selected model override to backend: label="Gemini 4 Hydrogen (High)"
+```
+
+O `FetchLicenses` rodou e mesmo assim o plano não veio como pago.
+
+## Conclusão final do diagnóstico
+
+O bloqueio vem da assinatura da conta no Google, não do Orca e não do agy.
+Os modelos existem no catálogo. A conta é que não tem o plano que os inclui.
+
+## Próximo passo
+
+Confirmar, no site do Google, se a assinatura paga (Google AI Pro ou Ultra)
+está ativa e vinculada a estes e-mails.
+Sem isso, Carbon, Neon, Opus e Sonnet continuam fora do alcance na rota oficial.
+
+---
+
+## Teste decisivo — conta sem parceria (2026-12-01 08:36)
+
+O usuário fez login, via chat, em uma conta **fora do plano de parceria**.
+
+Conta ativa: `hevertoneduardoperes@gmail.com` (gravado 08:36:27).
+
+`agy models` devolveu a lista completa:
+
+```
+gemini-4-neon-high      gemini-4-neon-xhigh     gemini-4-neon-medium    gemini-4-neon-low
+gemini-4-carbon-medium  gemini-4-carbon-high    gemini-4-carbon-low
+gemini-4-hydrogen-high  gemini-4-hydrogen-xhigh gemini-4-hydrogen-medium gemini-4-hydrogen-low
+gemini-pro-orchestrator-neon
+gemini-pro-orchestrator
+gemini-pro-orchestrator-argon
+claude-opus-5-5-low     claude-opus-5-5-medium  claude-opus-5-5-high
+claude-sonnet-5-5-low   claude-sonnet-5-5-medium claude-sonnet-5-5-high
+```
+
+## Comparação
+
+| Conta | Plano | Modelos |
+|---|---|---|
+| `khenperes2015` | parceria (Google AI Pro) | só Hydrogen |
+| `authenticparfum` | parceria | só Hydrogen |
+| `dudanick741` | parceria | só Hydrogen |
+| `hevertoneduardoperes` | sem parceria | Neon, Carbon, Hydrogen, Orchestrator, Opus 5.5, Sonnet 5.5 |
+
+## O credencial não é o gate
+
+O credencial de `hevertoneduardoperes` tem o mesmo formato das contas limitadas:
+
+```
+KEYS = aicode_scope_sign_out_attempted_at, auth_method, id_token_email, token, writer_id
+PROJECT_ID = (ausente)
+USER_TIER  = (ausente)
+```
+
+Ou seja: `project_id` e `user_tier` ausentes **não** são a causa.
+As contas limitadas e a liberada têm os mesmos campos.
+
+## Conclusão correta
+
+O gate é o **tipo de plano** reconhecido pelo servidor.
+
+- Planos de parceria (no caso, via Jio) devolvem só `gemini-4-hydrogen`.
+- Planos sem parceria devolvem a família completa:
+  Gemini 4 (Neon, Carbon, Hydrogen), Orchestrator (Neon, Carbon, Argon),
+  e Claude Opus 5.5 e Claude Sonnet 5.5.
+
+A hipótese do usuário sobre planos de parceria estava correta.
+
+## Correções do diagnóstico anterior
+
+1. Não é bug do Orca no modo chat.
+2. Não é credencial sem `project_id`/`user_tier`.
+3. Não é "o plano não inclui os modelos" no sentido de falta de assinatura.
+4. É o plano de **parceria** que traz essa restrição.
+
+## Próximo passo
+
+Confirmar no terminal com a mesma conta `hevertoneduardoperes`
+para ver se a lista completa se mantém fora do chat.
+
+---
+
+## Classificação das 16 contas (2026-12-01 08:5x)
+
+Teste mecânico: cada credencial da vault do Orca foi gravado no WinCred,
+`agy models` rodou, e o original foi restaurado no fim.
+
+### COMPLETA — 2 contas, 20 modelos cada
+
+`khenperes2018@gmail.com`
+`hevertoneduardoperes@gmail.com`
+
+Famílias: neon, carbon, hydrogen, orchestrator, opus, sonnet.
+
+### PARCERIA — 14 contas, 4 modelos cada (só Hydrogen)
+
+`authenticparfum` `peresg.claudia` `conexaosistemasdeprotese` `dudanick741`
+`heverton.developer` `kr741963` `khenperes001` `khenperes002` `khenperes003`
+`khenperes005` `khenperes2020` `nickoleperes08012009` `liriosagro` `khenperes2015`
+
+### FALHA — 0
+
+### Estado ao final
+
+WinCred restaurado para `hevertoneduardoperes@gmail.com`.
+Backup do WinCred antes da classificação:
+`_backup_wincred_antes_classificacao.json` na raiz do LegoLoop.
+
+### Conclusão
+
+A hipótese do usuário sobre planos de parceria se confirmou em todas as 16.
+Só 2 contas têm os modelos completos.
+Para programação massiva, essas duas são as que devem ser usadas no agy.
+As outras 14 podem ir para o Gemini Web pelo Chrome 9222.

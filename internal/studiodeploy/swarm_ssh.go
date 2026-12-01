@@ -60,7 +60,7 @@ func ProvisionarLauncher(p PerfilEnv, nicho, cfBase string, hc *http.Client, ssh
 	}
 	slugNicho := strings.ToLower(strings.ReplaceAll(strings.TrimSpace(nicho), " ", "-"))
 	fqdn := strings.TrimPrefix(strings.TrimPrefix(p.LauncherURL, "https://"), "http://")
-	cf := kraften.NovoCloudflareClient(cfBase, p.CFZoneID, p.CFToken, hc)
+	cf := kraften.NovoCloudflareClient(cfBasePadrao(cfBase), p.CFZoneID, p.CFToken, hc)
 	if err := cf.EnsureCNAME(fqdn, p.CFMasterRecord); err != nil {
 		return err
 	}
@@ -69,7 +69,7 @@ func ProvisionarLauncher(p PerfilEnv, nicho, cfBase string, hc *http.Client, ssh
 	if err != nil {
 		return err
 	}
-	defer func() { _ = os.RemoveAll(tmpDir) }()
+	defer os.RemoveAll(tmpDir)
 	arqLocal := filepath.Join(tmpDir, "launcher-stack.yml")
 	if err := os.WriteFile(arqLocal, []byte(yaml), 0o600); err != nil {
 		return err
@@ -144,7 +144,7 @@ func PublicarSwarmDireto(p PerfilEnv, zipPath string, meta MetadadosPacote, cfBa
 		return fmt.Errorf("%w: VPS_HOST ausente no .env", ErrConfigIncompleta)
 	}
 	if p.CFToken != "" && p.CFZoneID != "" && p.DominioBase != "" {
-		cf := kraften.NovoCloudflareClient(cfBase, p.CFZoneID, p.CFToken, hc)
+		cf := kraften.NovoCloudflareClient(cfBasePadrao(cfBase), p.CFZoneID, p.CFToken, hc)
 		if err := cf.EnsureCNAME(meta.Slug+"."+p.DominioBase, p.CFMasterRecord); err != nil {
 			return err
 		}

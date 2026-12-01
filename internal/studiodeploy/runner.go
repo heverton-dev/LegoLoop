@@ -1,13 +1,18 @@
 package studiodeploy
 
 import (
+	"context"
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
+	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
 	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/kraften"
 )
 
 // Config agrupa os parametros do Processo legoloop-studio-deploy.
@@ -86,7 +91,7 @@ func concluirExecucaoReal(cfg Config, deps Deps, perfil PerfilEnv, meta Metadado
 		}
 		rec.RepoSatelite = repoURL
 	}
-	code, err := verificarSaudeHTTP(deps, rec.URLPublica)
+	code, err := verificarSaudeHTTP(deps, rec.URLPublica, perfil.VPSHost)
 	if err != nil {
 		return rec, err
 	}
@@ -108,11 +113,25 @@ func publicarConformeModo(cfg Config, deps Deps, perfil PerfilEnv, meta Metadado
 		}
 		rec.LauncherNovo = true
 	}
+	if cfg.CriarDNS && perfil.CFToken != "" && perfil.CFZoneID != "" {
+		fqdn := strings.TrimPrefix(strings.TrimPrefix(rec.URLPublica, "https://"), "http://")
+		cf := kraften.NovoCloudflareClient(cfBasePadrao(deps.CloudflareBase), perfil.CFZoneID, perfil.CFToken, deps.HTTPClient)
+		if err := cf.EnsureCNAME(fqdn, perfil.CFMasterRecord); err != nil {
+			return err
+		}
+	}
 	cli := NovoClienteLauncher(perfil.LauncherURL, perfil.LauncherUser, perfil.LauncherPass, deps.HTTPClient)
 	if deps.PollInterval > 0 {
 		cli.PollInterval = deps.PollInterval
 	}
 	return cli.PublicarApp(cfg.ZipPath, meta, rec.URLPublica, cfg.CriarDNS)
+}
+
+func cfBasePadrao(base string) string {
+	if strings.TrimSpace(base) == "" {
+		return "https://api.cloudflare.com/client/v4"
+	}
+	return base
 }
 
 func resolverSSH(deps Deps, perfil PerfilEnv) RunnerRemoto {
@@ -122,17 +141,11 @@ func resolverSSH(deps Deps, perfil PerfilEnv) RunnerRemoto {
 	return NovoRunnerSSH(perfil)
 }
 
-func verificarSaudeHTTP(deps Deps, urlPublica string) (int, error) {
+func verificarSaudeHTTP(deps Deps, urlPublica, vpsHost string) (int, error) {
 	chk := deps.CheckHTTP
 	if chk == nil {
 		chk = func(u string) (int, error) {
-			hc := &http.Client{Timeout: 10 * time.Second}
-			resp, err := hc.Get(u)
-			if err != nil {
-				return 0, err
-			}
-			_ = resp.Body.Close()
-			return resp.StatusCode, nil
+			return sondarComSNI(u, vpsHost, deps.PollInterval)
 		}
 	}
 	code, err := chk(urlPublica)
@@ -140,6 +153,49 @@ func verificarSaudeHTTP(deps Deps, urlPublica string) (int, error) {
 		return code, fmt.Errorf("%w: HTTP %d (%v)", ErrDeployFalhou, code, err)
 	}
 	return code, nil
+}
+
+func sondarComSNI(urlPublica, vpsHost string, espera time.Duration) (int, error) {
+	if espera <= 0 {
+		espera = 4 * time.Second
+	}
+	hc := clienteHTTPSComFallbackVPS(vpsHost)
+	var ultimoCode int
+	var ultimoErr error
+	for i := 0; i < 6; i++ {
+		resp, err := hc.Get(urlPublica)
+		if err == nil {
+			ultimoCode = resp.StatusCode
+			resp.Body.Close()
+			if ultimoCode >= 200 && ultimoCode < 400 {
+				return ultimoCode, nil
+			}
+		} else {
+			ultimoErr = err
+		}
+		time.Sleep(espera)
+	}
+	return ultimoCode, ultimoErr
+}
+
+func clienteHTTPSComFallbackVPS(vpsHost string) *http.Client {
+	tr := &http.Transport{
+		TLSClientConfig: &tls.Config{MinVersion: tls.VersionTLS12},
+	}
+	if strings.TrimSpace(vpsHost) != "" {
+		d := &net.Dialer{Timeout: 8 * time.Second}
+		tr.DialContext = func(ctx context.Context, network, addr string) (net.Conn, error) {
+			if conn, err := d.DialContext(ctx, network, addr); err == nil {
+				return conn, nil
+			}
+			_, port, _ := net.SplitHostPort(addr)
+			if port == "" {
+				port = "443"
+			}
+			return d.DialContext(ctx, network, net.JoinHostPort(vpsHost, port))
+		}
+	}
+	return &http.Client{Timeout: 10 * time.Second, Transport: tr}
 }
 
 func moverParaEmProducao(cfg Config, rec *ReciboDeploy) error {

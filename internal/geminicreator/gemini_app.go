@@ -138,12 +138,12 @@ func (d *DriverGeminiApp) rodarScriptUIA(ctx context.Context, exe string, sol So
 	if err != nil {
 		return "", err
 	}
-	defer func() { _ = os.Remove(tmpPrompt.Name()) }()
+	defer os.Remove(tmpPrompt.Name())
 	if _, err := tmpPrompt.WriteString(sol.Bastao.Prompt); err != nil {
-		_ = tmpPrompt.Close()
+		tmpPrompt.Close()
 		return "", err
 	}
-	_ = tmpPrompt.Close()
+	tmpPrompt.Close()
 	timeoutSec := int(sol.Timeout.Seconds())
 	if timeoutSec <= 0 {
 		timeoutSec = 900

@@ -26,3 +26,12 @@ Origem: `BRAND_GUIDE_STUDIO_APPS.md` e direcionamento do usuário em 2026-11-30.
 - Gancho (primeiros 15–25s): ritmo ágil, tipografia `Inter` forte em `#09090B` e destaques nos 4 acentos modulares.
 - Corpo (tutoriais/apps): limpo, foco total na interface clara do aplicativo com sobreposições precisas.
 - Fechamento: tela final clara com logo horizontal Studio Apps + URL `hevertonperes.org` / domínio do app.
+
+## Regras permanentes (aprendizados do Studio Ponto, 2026-12-01)
+- Capturas de tela de app entram sempre em mockup de dispositivo (`docs/motion-style/library/DeviceMockups.tsx`: desktop/notebook, tablet horizontal e vertical, celular horizontal e vertical). Tela com a proporcao da captura, sem recorte.
+- Camera no motion-render: so deriva 1.00x a 1.02x. Zoom pontual fica na etapa camera e nunca corta nem cobre informacao. Destaque de elemento usa `FocusRing`.
+- Selo/badge em uma linha (`white-space: nowrap`); texto nunca transborda a moldura; nada fora da area segura (margem 40 px).
+- Nenhum card em branco: todo card exibe conteudo real e legivel.
+- Fechamento padrao Studio Apps: logo do app + icone Studio Apps, wordmark, linha de plataformas, pilula do dominio e linha `SUITE STUDIO APPS - hevertonperes.org - LICENCA MIT`.
+- Dominio do app: conferir em `STATUS_PUBLICACAO_MULTI_LAUNCHER.md`, nunca no pacote.
+- Antes de renderizar, rodar o Guard (`audit=true`) nos quadros finais de cada cena: zero QUEBRA, TRANSBORDA e FORA_DA_AREA.

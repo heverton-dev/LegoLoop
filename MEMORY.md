@@ -781,3 +781,8 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
   - **Relatório:** `docs/reports/2026-11-30_REPORT_MOTION_STYLE_YOUTUBE_IA.md`.
 
 * **Processo Canonizado `legoloop-video-feature` (2026-11-30):** `skills/legoloop-video-feature/SKILL.md` · `docs/reports/`
+
+
+* **Processos Canonizados `legoloop-gemini-creator` e `legoloop-studio-deploy` (2026-12-01) — ENTREGUES:**
+  - `legoloop-gemini-creator` (`internal/geminicreator`, `skills/legoloop-gemini-creator/SKILL.md`, `processos/legoloop-gemini-creator/`): automação de criação de apps no Gemini via Chrome CDP 9222 e `Gemini.exe` UIA, modo executor obrigatório, nova conversa por app (anticorpo registrado), duas rodadas de melhoria, subpastas `pacotes/para-deploy|em-producao`, `roadmaps`, `specs`, `referencias`, renomeação e fixação de aba. Validado ao vivo gerando `#09 Studio Audit` e `#10 Studio SPED` em `Apps Analistas\pacotes\para-deploy`.
+  - `legoloop-studio-deploy` (`internal/studiodeploy`, `skills/legoloop-studio-deploy/SKILL.md`, `processos/legoloop-studio-deploy/`): sucessor universal de `kraften-deploy` (mantido como alias depreciado), com leitura segura de `.env` sem segredos no chat, guias `--guia`, preflight agnóstico (`Dockerfile` + stack YAML), login por cookie e campo `"package"` no `studio-launcher-go`, deploy direto Swarm SSH, provisionamento de Launcher ausente, sincronização de repositório satélite no GitHub e mudança `para-deploy` -> `em-producao`.

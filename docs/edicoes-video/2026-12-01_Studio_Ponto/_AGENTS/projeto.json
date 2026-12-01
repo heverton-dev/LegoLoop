@@ -1,0 +1,787 @@
+{
+  "projeto": "2026-12-01_Studio_Ponto",
+  "perfil": "legoloop-light",
+  "marca": "studio-ponto",
+  "serie": "studio-ponto",
+  "tipo": "explicativo",
+  "formato": "16:9 (1920x1080)",
+  "resolucao": "1080p",
+  "fps": 30,
+  "app_origem": "C:\\Users\\trcnologia\\Desktop\\APPS\\Apps Analistas\\pacotes\\em-producao\\studio-ponto.zip",
+  "codigo_extraido": "Brutos/studio-ponto-src",
+  "etapas": {
+    "iniciar": "concluido",
+    "roteiro": "concluido",
+    "preparar": "concluido",
+    "cortes": "concluido",
+    "motion_mapa": "concluido",
+    "assets": "concluido",
+    "motion_render": "em_andamento",
+    "camera": "pendente",
+    "sfx": "pendente",
+    "render": "pendente"
+  },
+  "pendencias": [
+    {
+      "id": "p01",
+      "etapa": "cortes",
+      "texto": "Conferir no VLC a fala 'Use a saida direta' (WhisperX ouviu 'sighted reader' em 26s) e se 'Studio Ponto' soa inteiro em 10s, 12s e 83s; seg21 (83,63-89,37s) foi retranscrito sem prompt",
+      "resolvida": true
+    }
+  ],
+  "alertas": [],
+  "roteiro": {
+    "arquivo": "Docs/roteiro_v02.md",
+    "versao_audio": 2,
+    "voz": "pt-BR-ThalitaMultilingualNeural",
+    "audio_wav": "_AGENTS/narracao/voz_v02.wav",
+    "duracao_s": 89.5,
+    "total_cenas": 5
+  },
+  "notas_edicao": [
+    {
+      "id": "n01",
+      "cena": "Cena 1 — Gancho (00:00–00:13)",
+      "texto": "Vinheta modular Studio Apps 1,8s + abertura cinética com cartão de ponto de papel, calculadora e planilha de horas -> logo Studio Ponto com borda fina (1px) e squircle dourado.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n02",
+      "cena": "Cena 2 — Ponto em 1 toque (00:13–00:32)",
+      "texto": "Demonstração real da aba Bater Ponto: relógio ao vivo, botão principal mudando de Registrar Entrada para Iniciar Intervalo, Voltar do Intervalo e Registrar Saída; os 4 cartões de batidas se preenchendo; destaque nos KPIs de Banco de Horas, Trabalhado, Noturno e Valor Estimado.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n03",
+      "cena": "Cena 3 — Regras de CLT sem planilha (00:32–00:46)",
+      "texto": "Aba Escala & PDF: seletor de regime percorrendo 5x2, 6x1, 12x36, 24x72, Doméstica LC 150 e Autônomo (a lista fica só na tela); destaque no adicional noturno 22h–05h com hora reduzida de 52m30s e na tolerância de 10 minutos do artigo 58; demonstrar o cálculo ao vivo no modal de batida com virada de meia-noite.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n04",
+      "cena": "Cena 4 — Espelho mensal, PDF e link com SHA-256 (00:46–01:00)",
+      "texto": "Aba Espelho Mensal: tabela com edição de batida esquecida; pré-visualização do PDF no modal próprio; botão Gerar Link /p/{token} + SHA-256; abrir o link no celular sem login; botão WhatsApp; CSV decimal; folha de ponto em branco; backup em JSON; revogar o link quando quiser. Mostrar o selo Comprovante Público Verificado.",
+      "origem": "roteiro"
+    },
+    {
+      "id": "n05",
+      "cena": "Cena 5 — PWA, binário Go e Fechamento (01:00–01:14)",
+      "texto": "Trio de dispositivos (computador, tablet e celular PWA) alternando tema claro e escuro + diagrama leve de binário único Go com web embarcada + login único Studio Apps. Fechamento Light com logo oficial Studio Ponto (borda fina) + Studio Apps e domínio ponto.vpsconexao.org.",
+      "origem": "roteiro"
+    }
+  ],
+  "midia": {
+    "audio_principal": "_AGENTS/narracao/voz_v02.wav",
+    "duracao_s": 89.504,
+    "info": {
+      "arquivo": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\edicoes-video\\2026-12-01_Studio_Ponto\\_AGENTS\\narracao\\voz_v02.wav",
+      "duracao_s": 89.504,
+      "streams": [
+        {
+          "tipo": "audio",
+          "codec": "pcm_s16le",
+          "sample_rate": "48000",
+          "channels": 1,
+          "width": null,
+          "height": null,
+          "r_frame_rate": "0/0",
+          "avg_frame_rate": "0/0"
+        }
+      ]
+    }
+  },
+  "transcricao": {
+    "device": "cuda",
+    "modelo": "medium",
+    "palavras_json": "_AGENTS/transcricao/palavras.json",
+    "frases_txt": "_AGENTS/transcricao/frases.txt",
+    "silencios_json": "_AGENTS/transcricao/silencios.json",
+    "total_segmentos": 20,
+    "total_palavras": 209,
+    "total_silencios": 19
+  },
+  "cortes": {
+    "fps": 30.0,
+    "audio": "docs/edicoes-video/2026-12-01_Studio_Ponto/_AGENTS/narracao/voz_v02.wav",
+    "duracao_origem_s": 89.504,
+    "silencios_longos": 19,
+    "segmentos": [
+      {
+        "id": "s001",
+        "in_s": 0.0667,
+        "out_s": 5.9667,
+        "in_f": 2,
+        "out_f": 179,
+        "fala_ini": 0.151,
+        "fala_fim": 5.769,
+        "pausa_apos": 0.2,
+        "nota": "seg01 gancho"
+      },
+      {
+        "id": "s002",
+        "in_s": 6.0667,
+        "out_s": 9.9,
+        "in_f": 182,
+        "out_f": 297,
+        "fala_ini": 6.134,
+        "fala_fim": 9.704,
+        "pausa_apos": 0.2,
+        "nota": "seg02"
+      },
+      {
+        "id": "s003",
+        "in_s": 10.0,
+        "out_s": 12.0333,
+        "in_f": 300,
+        "out_f": 361,
+        "fala_ini": 10.09,
+        "fala_fim": 11.691,
+        "pausa_apos": 0.35,
+        "nota": "seg03, virada de cena 1 para 2"
+      },
+      {
+        "id": "s004",
+        "in_s": 12.4,
+        "out_s": 15.9333,
+        "in_f": 372,
+        "out_f": 478,
+        "fala_ini": 12.483,
+        "fala_fim": 15.735,
+        "pausa_apos": 0.2,
+        "nota": "seg04+seg05, uma frase: No Studio Ponto, voce registra a jornada com um toque"
+      },
+      {
+        "id": "s005",
+        "in_s": 16.0333,
+        "out_s": 23.1667,
+        "in_f": 481,
+        "out_f": 695,
+        "fala_ini": 16.114,
+        "fala_fim": 22.988,
+        "pausa_apos": 0.2,
+        "nota": "seg06+seg07, uma frase com dois pontos"
+      },
+      {
+        "id": "s006",
+        "in_s": 23.2667,
+        "out_s": 25.1,
+        "in_f": 698,
+        "out_f": 753,
+        "fala_ini": 23.35,
+        "fala_fim": 24.909,
+        "pausa_apos": 0.2,
+        "nota": "seg08"
+      },
+      {
+        "id": "s007",
+        "in_s": 25.2333,
+        "out_s": 26.7667,
+        "in_f": 757,
+        "out_f": 803,
+        "fala_ini": 25.3,
+        "fala_fim": 26.587,
+        "pausa_apos": 0.2,
+        "nota": "seg09 (ASR ouviu sighted reader; texto e saida direta)"
+      },
+      {
+        "id": "s008",
+        "in_s": 26.8667,
+        "out_s": 31.8,
+        "in_f": 806,
+        "out_f": 954,
+        "fala_ini": 26.939,
+        "fala_fim": 31.461,
+        "pausa_apos": 0.35,
+        "nota": "seg10, virada de cena 2 para 3"
+      },
+      {
+        "id": "s009",
+        "in_s": 32.1333,
+        "out_s": 36.0667,
+        "in_f": 964,
+        "out_f": 1082,
+        "fala_ini": 32.229,
+        "fala_fim": 35.891,
+        "pausa_apos": 0.2,
+        "nota": "seg11"
+      },
+      {
+        "id": "s010",
+        "in_s": 36.2,
+        "out_s": 43.0667,
+        "in_f": 1086,
+        "out_f": 1292,
+        "fala_ini": 36.269,
+        "fala_fim": 42.875,
+        "pausa_apos": 0.2,
+        "nota": "seg12"
+      },
+      {
+        "id": "s011",
+        "in_s": 43.1667,
+        "out_s": 47.6333,
+        "in_f": 1295,
+        "out_f": 1429,
+        "fala_ini": 43.244,
+        "fala_fim": 47.462,
+        "pausa_apos": 0.2,
+        "nota": "seg13"
+      },
+      {
+        "id": "s012",
+        "in_s": 47.7667,
+        "out_s": 52.1,
+        "in_f": 1433,
+        "out_f": 1563,
+        "fala_ini": 47.834,
+        "fala_fim": 51.762,
+        "pausa_apos": 0.35,
+        "nota": "seg14, virada de cena 3 para 4"
+      },
+      {
+        "id": "s013",
+        "in_s": 52.5,
+        "out_s": 55.6,
+        "in_f": 1575,
+        "out_f": 1668,
+        "fala_ini": 52.569,
+        "fala_fim": 55.406,
+        "pausa_apos": 0.2,
+        "nota": "seg15"
+      },
+      {
+        "id": "s014",
+        "in_s": 55.7,
+        "out_s": 61.7333,
+        "in_f": 1671,
+        "out_f": 1852,
+        "fala_ini": 55.794,
+        "fala_fim": 61.562,
+        "pausa_apos": 0.2,
+        "nota": "seg16"
+      },
+      {
+        "id": "s015",
+        "in_s": 61.8667,
+        "out_s": 67.0667,
+        "in_f": 1856,
+        "out_f": 2012,
+        "fala_ini": 61.941,
+        "fala_fim": 66.727,
+        "pausa_apos": 0.35,
+        "nota": "seg17, fim real pela energia (ASR parou em 64.854), virada de cena 4 para 5"
+      },
+      {
+        "id": "s016",
+        "in_s": 67.4333,
+        "out_s": 72.9,
+        "in_f": 2023,
+        "out_f": 2187,
+        "fala_ini": 67.506,
+        "fala_fim": 72.698,
+        "pausa_apos": 0.2,
+        "nota": "seg18"
+      },
+      {
+        "id": "s017",
+        "in_s": 73.0,
+        "out_s": 80.0667,
+        "in_f": 2190,
+        "out_f": 2402,
+        "fala_ini": 73.094,
+        "fala_fim": 79.866,
+        "pausa_apos": 0.2,
+        "nota": "seg19"
+      },
+      {
+        "id": "s018",
+        "in_s": 80.1667,
+        "out_s": 83.6,
+        "in_f": 2405,
+        "out_f": 2508,
+        "fala_ini": 80.249,
+        "fala_fim": 83.426,
+        "pausa_apos": 0.2,
+        "nota": "seg20"
+      },
+      {
+        "id": "s019",
+        "in_s": 83.7,
+        "out_s": 89.3,
+        "in_f": 2511,
+        "out_f": 2679,
+        "fala_ini": 83.787,
+        "fala_fim": 89.175,
+        "pausa_apos": 0.15,
+        "nota": "seg21 fala final com dominio, retranscrita sem prompt"
+      }
+    ],
+    "duracao_saida_s": 85.033,
+    "avisos": [],
+    "render": "_AGENTS/renders/Studio_Ponto_cortes_v01.mp4"
+  },
+  "marcadores": [
+    {
+      "id": "m01",
+      "tipo": "alerta",
+      "tempo_origem_s": 10.76,
+      "texto": "ASR ouviu 'estudio' onde o texto diz 'Studio Ponto' (s003). Mesma divergencia em 12.64 s (s004) e 67.66 s (s016). Texto enviado ao TTS esta certo e o usuario aprovou o audio no VLC. Corte nao mexe."
+    },
+    {
+      "id": "m02",
+      "tipo": "alerta",
+      "tempo_origem_s": 25.78,
+      "texto": "ASR ouviu 'sighted reader' para 'saida direta' (s007). Erro de reconhecimento; audio aprovado. Corte nao mexe."
+    },
+    {
+      "id": "m03",
+      "tipo": "alerta",
+      "tempo_origem_s": 64.85,
+      "texto": "WhisperX encerrou seg17 em 64.854 s, mas a fala segue ate 66.727 s (sem silencio entre os dois pontos). Borda de s015 vem da energia real, nao da transcricao."
+    },
+    {
+      "id": "m04",
+      "tipo": "nota",
+      "tempo_origem_s": 83.79,
+      "texto": "s019 (fala final com dominio) vem da retranscricao sem prompt; o trecho 83.8-89.2 s foi engolido na primeira passada."
+    },
+    {
+      "id": "m05",
+      "tipo": "sugestao",
+      "tempo_origem_s": 0.15,
+      "texto": "Vinheta modular Studio Apps de 1,8 s entra antes da primeira fala na etapa motion-mapa. O corte comeca na fala (sem silencio morto)."
+    },
+    {
+      "id": "m06",
+      "tipo": "sugestao",
+      "tempo_origem_s": 19.73,
+      "texto": "Dois pontos internos de 0,25 s em s005 e 0,22 s em s004 ficaram como respiro natural (corte so entre ideias)."
+    }
+  ],
+  "motions": {
+    "versao": "v01",
+    "mapa": "_AGENTS/motion/mapa_v01.md",
+    "abertura_s": 1.8,
+    "fim_gancho_s": 13.37,
+    "inicio_fechamento_s": 77.87,
+    "total_s": 86.83,
+    "total_f": 2605,
+    "itens": [
+      {
+        "id": "mo00",
+        "ini_f": 0,
+        "fim_f": 54,
+        "segmentos": [],
+        "cena": "StudioAppsBlockIntro",
+        "via": "reutilizar",
+        "formato": "tela cheia",
+        "conceito": "Vinheta modular Studio Apps 1,8 s sobre #F8F9FA",
+        "gatilho": "inicio do video",
+        "camera": "estatica; leve 1.00x a 1.03x"
+      },
+      {
+        "id": "mo01",
+        "ini_f": 54,
+        "fim_f": 229,
+        "segmentos": [
+          "s001"
+        ],
+        "cena": "ChaosCardsHook",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Gancho: cartao de ponto de papel, calculadora e planilha flutuando; chips Horas extras, Intervalo, Adicional noturno",
+        "gatilho": "extras 1.98s; intervalo 3.2s; noturno 4.6s (tempo seq +1.8)",
+        "camera": "1.00x a 1.06x com deriva lenta"
+      },
+      {
+        "id": "mo02",
+        "ini_f": 229,
+        "fim_f": 342,
+        "segmentos": [
+          "s002"
+        ],
+        "cena": "TimelineScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Linha do dia com 4 batidas; uma falta (marcada) e o saldo Banco de horas sai errado",
+        "gatilho": "batida esquecida 7.9s; sai errado 11.0s",
+        "camera": "zoom 1.25x na batida faltando, retorno a 1.0x"
+      },
+      {
+        "id": "mo03",
+        "ini_f": 342,
+        "fim_f": 401,
+        "segmentos": [
+          "s003"
+        ],
+        "cena": "EditorialObjectReveal",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Revelacao do logo Studio Ponto (icon.svg, squircle dourado, borda fina 1px) com Studio 900 e Ponto 300",
+        "gatilho": "Studio Ponto 12.0s",
+        "camera": "push-in 1.00x a 1.08x"
+      },
+      {
+        "id": "mo04",
+        "ini_f": 401,
+        "fim_f": 505,
+        "segmentos": [
+          "s004"
+        ],
+        "cena": "AppScreenShowcase",
+        "via": "reutilizar",
+        "formato": "captura real",
+        "conceito": "Aba Bater Ponto: relogio ao vivo e clique unico em Registrar Entrada",
+        "gatilho": "um toque 16.4s",
+        "camera": "zoom 1.35x no botao principal"
+      },
+      {
+        "id": "mo05",
+        "ini_f": 505,
+        "fim_f": 717,
+        "segmentos": [
+          "s005"
+        ],
+        "cena": "AppScreenShowcase",
+        "via": "reutilizar",
+        "formato": "captura real",
+        "conceito": "4 cliques: o botao muda Entrada, Iniciar Intervalo, Voltar do Intervalo, Registrar Saida; 4 cartoes de batidas preenchem",
+        "gatilho": "Entrada 16.98s; inicio 17.74s; fim 19.16s; saida 20.08s; mesmo botao 20.82s",
+        "camera": "zoom 1.30x no botao e retorno a 1.0x sobre os cartoes"
+      },
+      {
+        "id": "mo06",
+        "ini_f": 717,
+        "fim_f": 814,
+        "segmentos": [
+          "s006",
+          "s007"
+        ],
+        "cena": "AppScreenShowcase",
+        "via": "reutilizar",
+        "formato": "sobreposicao transparente",
+        "conceito": "Callout mono sobre a captura: Sem intervalo -> Saida direta, com cursor e destaque do botao",
+        "gatilho": "saida direta 26.4s",
+        "camera": "zoom 1.40x no botao Saida direta"
+      },
+      {
+        "id": "mo07",
+        "ini_f": 814,
+        "fim_f": 960,
+        "segmentos": [
+          "s008"
+        ],
+        "cena": "TerminalKPIScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "3 KPIs com numeros ficticios: Banco de horas, Noturno, Valor estimado",
+        "gatilho": "banco 27.6s; noturno 29.5s; valor 31.0s",
+        "camera": "1.00x a 1.05x continuo"
+      },
+      {
+        "id": "mo08",
+        "ini_f": 960,
+        "fim_f": 1076,
+        "segmentos": [
+          "s009"
+        ],
+        "cena": "Cards3DScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "6 cartoes entram em escalonado: 5x2, 6x1, 12x36, 24x72, Domestica LC 150, Autonomo (lista so na tela)",
+        "gatilho": "CLT 34.0s; 6 escalas 34.9s",
+        "camera": "orbita leve 1.00x a 1.06x"
+      },
+      {
+        "id": "mo09",
+        "ini_f": 1076,
+        "fim_f": 1280,
+        "segmentos": [
+          "s010"
+        ],
+        "cena": "TimelineScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Faixa 22h a 05h; relogio mostra 60 min virando 52 min 30 s (fator 60/52,5) e adicional de 20%",
+        "gatilho": "22 a 5 37.5s; 52 minutos e 30 segundos 40.7s",
+        "camera": "zoom 1.30x na faixa noturna, retorno a 1.0x"
+      },
+      {
+        "id": "mo10",
+        "ini_f": 1280,
+        "fim_f": 1412,
+        "segmentos": [
+          "s011"
+        ],
+        "cena": "TimelineScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Regua de tolerancia: 10 minutos do artigo 58 absorvem a variacao e o selo mostra dentro da tolerancia",
+        "gatilho": "10 minutos 44.0s; artigo 58 44.9s",
+        "camera": "zoom 1.25x no selo, retorno suave"
+      },
+      {
+        "id": "mo11",
+        "ini_f": 1412,
+        "fim_f": 1540,
+        "segmentos": [
+          "s012"
+        ],
+        "cena": "SplitCompareCardsScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Dois cartoes +50% e +100% ligados ao campo Valor hora com valor ficticio",
+        "gatilho": "50 48.8s; 100% 49.6s; valor hora 50.5s",
+        "camera": "1.00x a 1.05x"
+      },
+      {
+        "id": "mo12",
+        "ini_f": 1540,
+        "fim_f": 1631,
+        "segmentos": [
+          "s013"
+        ],
+        "cena": "AppScreenShowcase",
+        "via": "reutilizar",
+        "formato": "captura real",
+        "conceito": "Aba Espelho Mensal: tabela do mes e edicao de batida esquecida",
+        "gatilho": "espelho mensal 52.5s",
+        "camera": "zoom 1.25x na linha editada"
+      },
+      {
+        "id": "mo13",
+        "ini_f": 1631,
+        "fim_f": 1810,
+        "segmentos": [
+          "s014"
+        ],
+        "cena": "Cards3DScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "3 arquivos saem do espelho: PDF (previa em modal), folha em branco, CSV com horas decimais; icones SVG, sem emoji",
+        "gatilho": "PDF 55.3s; folha 56.8s; CSV 58.3s",
+        "camera": "1.00x a 1.06x com troca de foco por arquivo"
+      },
+      {
+        "id": "mo14",
+        "ini_f": 1810,
+        "fim_f": 1964,
+        "segmentos": [
+          "s015"
+        ],
+        "cena": "FeatureMobileShowcase",
+        "via": "releitura",
+        "formato": "captura real",
+        "conceito": "Celular abre /p/{token} sem login com selo Comprovante Publico Verificado e SHA-256; botao WhatsApp envia. Token ficticio",
+        "gatilho": "link 61.9s; SHA-256 63.0s; WhatsApp 64.2s",
+        "camera": "zoom 1.35x no selo, depois no botao WhatsApp"
+      },
+      {
+        "id": "mo15",
+        "ini_f": 1964,
+        "fim_f": 2126,
+        "segmentos": [
+          "s016"
+        ],
+        "cena": "FeatureMobileShowcase",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Trio computador, tablet e celular PWA alternando tema claro e escuro; selo Instalar app",
+        "gatilho": "navegador 66.7s; PWA 68.6s; Android e iPhone 69.4s",
+        "camera": "1.00x a 1.06x; troca de tema como evento"
+      },
+      {
+        "id": "mo16",
+        "ini_f": 2126,
+        "fim_f": 2336,
+        "segmentos": [
+          "s017"
+        ],
+        "cena": "DagFlowScene",
+        "via": "releitura",
+        "formato": "tela cheia",
+        "conceito": "Diagrama: Binario unico Go -> Interface embarcada -> Login unico Studio Apps",
+        "gatilho": "binario 72.9s; embarcada 74.7s; login unico 75.8s",
+        "camera": "travelling lateral 1.00x a 1.10x"
+      },
+      {
+        "id": "mo17",
+        "ini_f": 2336,
+        "fim_f": 2605,
+        "segmentos": [
+          "s018",
+          "s019"
+        ],
+        "cena": "OutroLogoScene",
+        "via": "reutilizar",
+        "formato": "tela cheia",
+        "conceito": "Fechamento Light: frase Menos conta de cabeca, mais jornada comprovada; logo Studio Ponto (borda 1px), Studio Apps, badge STUDIO APPS TRABALHO v5.0.0 e dominio ponto.vpsconexao.org",
+        "gatilho": "Menos conta 77.95s; Studio Ponto 81.3s; dominio 83.5s",
+        "camera": "push-in 1.00x a 1.05x e trava no dominio"
+      }
+    ]
+  },
+  "assets": {
+    "versao": "v01",
+    "pasta": "Assets",
+    "origem": "studio-ponto.exe v5.0.0 compilado do zip; dados 100% ficticios (Marina Duarte, Estudio Exemplo Ltda); mes do espelho 2026-11",
+    "seguranca": "admin com senha aleatoria; login so por API; cada captura conferida contra admin123 e credenciais; token do link publico e de banco local descartavel",
+    "script": "_AGENTS/app_run/capturar_ponto.py",
+    "itens": [
+      {
+        "mo": "mo00",
+        "status": "nao_precisa",
+        "arquivos": [],
+        "nota": "vinheta vem da library (StudioAppsBlockIntro)"
+      },
+      {
+        "mo": "mo01",
+        "status": "nao_precisa",
+        "arquivos": [],
+        "nota": "cartao de papel, calculadora e planilha sao desenhados na cena"
+      },
+      {
+        "mo": "mo02",
+        "status": "nao_precisa",
+        "arquivos": [],
+        "nota": "linha do dia desenhada na cena"
+      },
+      {
+        "mo": "mo03",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo03_logo_studio_ponto.svg",
+          "Assets/mo03_logo_studio_ponto.png"
+        ],
+        "nota": "icon.svg e icon-512.png do app; logoPath gravado em studio-ponto.json"
+      },
+      {
+        "mo": "mo04",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo04_bater_ponto.png"
+        ],
+        "nota": "1920x1080, estado Registrar Entrada"
+      },
+      {
+        "mo": "mo05",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo05_bater_ponto_1.png",
+          "Assets/mo05_bater_ponto_2.png",
+          "Assets/mo05_bater_ponto_3.png",
+          "Assets/mo05_bater_ponto_4.png",
+          "Assets/mo05_bater_ponto_5.png"
+        ],
+        "nota": "rotulos: Registrar Entrada, Iniciar Intervalo, Voltar do Intervalo, Registrar Saida, Expediente Encerrado"
+      },
+      {
+        "mo": "mo06",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo06_saida_direta.png"
+        ],
+        "nota": "botao Saida direta visivel (conferido por seletor)"
+      },
+      {
+        "mo": "mo07",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo07_kpis_painel.png"
+        ],
+        "nota": "referencia de KPIs com numeros reais do app"
+      },
+      {
+        "mo": "mo08",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo08_escala_pdf.png"
+        ],
+        "nota": "aba Escala e PDF; mesma tela serve de referencia para mo09, mo10 e mo11"
+      },
+      {
+        "mo": "mo09",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo08_escala_pdf.png"
+        ],
+        "nota": "referencia"
+      },
+      {
+        "mo": "mo10",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo08_escala_pdf.png"
+        ],
+        "nota": "referencia"
+      },
+      {
+        "mo": "mo11",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo08_escala_pdf.png"
+        ],
+        "nota": "referencia"
+      },
+      {
+        "mo": "mo12",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo12_espelho_mensal.png",
+          "Assets/mo12_modal_batida.png"
+        ],
+        "nota": "novembro de 2026; modal abre no dia 18, sem saida (batida esquecida)"
+      },
+      {
+        "mo": "mo13",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo13_pdf_previa.png",
+          "Assets/mo13_icone_pdf.svg",
+          "Assets/mo13_icone_folha_branca.svg",
+          "Assets/mo13_icone_csv.svg"
+        ],
+        "nota": "previa em modal HTML (renderiza em headless); icones SVG proprios, sem emoji"
+      },
+      {
+        "mo": "mo14",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo14_link_publico_mobile.png",
+          "Assets/mo14_link_criado_desktop.png",
+          "Assets/mo14_icone_enviar.svg"
+        ],
+        "nota": "celular 390x844 a 2x, sem login; icone generico de envio (nao copia a marca do WhatsApp)"
+      },
+      {
+        "mo": "mo15",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo15_desktop_claro.png",
+          "Assets/mo15_desktop_escuro.png",
+          "Assets/mo15_tablet_claro.png",
+          "Assets/mo15_tablet_escuro.png",
+          "Assets/mo15_mobile_claro.png",
+          "Assets/mo15_mobile_escuro.png"
+        ],
+        "nota": "desktop 1920x1080; tablet 820x1180 a 2x; celular 390x844 a 2x; tema confirmado por data-theme"
+      },
+      {
+        "mo": "mo16",
+        "status": "nao_precisa",
+        "arquivos": [],
+        "nota": "diagrama desenhado na cena"
+      },
+      {
+        "mo": "mo17",
+        "status": "pronto",
+        "arquivos": [
+          "Assets/mo03_logo_studio_ponto.svg",
+          "Assets/mo03_logo_studio_ponto.png",
+          "docs/edicoes-video/_ferramentas/perfis/legoloop-light/marca/logo-horizontal-claro.svg"
+        ],
+        "nota": "logo do app + logo horizontal oficial Studio Apps do perfil"
+      }
+    ]
+  }
+}
