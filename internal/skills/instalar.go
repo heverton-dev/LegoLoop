@@ -136,7 +136,8 @@ func validarNativas(nat map[string][]byte) error {
 
 // validarFrontmatter exige front matter fechado com name e description.
 func validarFrontmatter(caminho string, dados []byte) error {
-	linhas := strings.Split(string(dados), "\n")
+	texto := strings.TrimPrefix(string(dados), "\uFEFF")
+	linhas := strings.Split(texto, "\n")
 	if len(linhas) < 2 || strings.TrimSpace(linhas[0]) != "---" {
 		return fmt.Errorf("skill inválida em %s: front matter ausente", caminho)
 	}
