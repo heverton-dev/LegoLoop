@@ -1,6 +1,6 @@
 ---
 schema: anticorpos.v1
-processo: legoloop-gemini-creator
+processo: legoloop-studio-creator
 total_anticorpos: 2
 globais: 0
 dominio: 2
@@ -11,7 +11,7 @@ regras_inviolaveis:
     antidoto: "sempre navegar para URL de nova conversa limpa antes de ativar modo executor e enviar arquivos"
 ---
 
-# 🛡️ Banco de Anticorpos — legoloop-gemini-creator
+# 🛡️ Banco de Anticorpos — legoloop-studio-creator
 
 > Espelho executivo para leitura de agentes. O banco estruturado vive em `anticorpos.json`.
 

@@ -179,3 +179,37 @@ func TestErrosBrowser(t *testing.T) {
 		IniciarProcesso: func(context.Context, string, []string) error { return nil },
 	})
 }
+
+func TestConstruirArgsEAbrirPersistenteComPerfil(t *testing.T) {
+	args := ConstruirArgs("/tmp/perfil", 9222, "https://gemini.google.com/app", "Profile 4")
+	joined := strings.Join(args, " ")
+	if !strings.Contains(joined, "--profile-directory=Profile 4") {
+		t.Fatalf("esperado --profile-directory=Profile 4 em %q", joined)
+	}
+
+	home := t.TempDir()
+	if err := SalvarEstado(home, EstadoNavegador{
+		PerfilDiretorio: "Profile 7",
+		PerfilNome:      "Conta 7",
+		Porta:           9222,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	var argsCap []string
+	err := AbrirPersistente(context.Background(), OpcoesAbertura{
+		Home:        home,
+		Porta:       9222,
+		URLInicial:  "https://gemini.google.com/app",
+		DetectarExe: func() (string, error) { return "chrome.exe", nil },
+		IniciarProcesso: func(_ context.Context, _ string, a []string) error {
+			argsCap = a
+			return nil
+		},
+	})
+	if err != nil {
+		t.Fatalf("AbrirPersistente com estado salvo falhou: %v", err)
+	}
+	if !strings.Contains(strings.Join(argsCap, " "), "--profile-directory=Profile 7") {
+		t.Fatalf("esperado herdar --profile-directory=Profile 7, obtido: %v", argsCap)
+	}
+}

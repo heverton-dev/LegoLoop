@@ -1,15 +1,8 @@
 package geminicreator
 
 import (
-	"bufio"
-	"bytes"
 	"context"
-	"encoding/binary"
-	"encoding/json"
 	"errors"
-	"net"
-	"net/http"
-	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -60,78 +53,6 @@ func TestParserBordasEIdentidade(t *testing.T) {
 	}
 	if _, err := ResolverSpecPorSlug(filepath.Join(dir, "nao_existe"), "slug"); !errors.Is(err, ErrEntradaInvalida) {
 		t.Fatalf("dir inexistente deveria falhar")
-	}
-}
-
-func TestQuadrosWSExtendedEErrosCDP(t *testing.T) {
-	for _, tam := range []int{10, 300, 70000} {
-		msg := bytes.Repeat([]byte("A"), tam)
-		var buf bytes.Buffer
-		if err := escreverQuadroWS(&buf, msg); err != nil {
-			t.Fatalf("escreverQuadroWS(%d): %v", tam, err)
-		}
-		if buf.Len() <= tam {
-			t.Fatalf("quadro mascarado pequeno demais para %d", tam)
-		}
-	}
-
-	// Testar lerQuadroWS para tamanhos <126, 126 (uint16) e 127 (uint64).
-	for _, tam := range []int{5, 200, 70000} {
-		payload := bytes.Repeat([]byte("B"), tam)
-		var frame bytes.Buffer
-		frame.WriteByte(0x81)
-		switch {
-		case tam < 126:
-			frame.WriteByte(byte(tam))
-		case tam < 65536:
-			frame.WriteByte(126)
-			_ = binary.Write(&frame, binary.BigEndian, uint16(tam))
-		default:
-			frame.WriteByte(127)
-			_ = binary.Write(&frame, binary.BigEndian, uint64(tam))
-		}
-		frame.Write(payload)
-		lido, err := lerQuadroWS(bufio.NewReader(&frame))
-		if err != nil || len(lido) != tam {
-			t.Fatalf("lerQuadroWS(%d): len=%d err=%v", tam, len(lido), err)
-		}
-	}
-
-	if _, err := lerQuadroWS(bufio.NewReader(bytes.NewReader(nil))); err == nil {
-		t.Fatalf("esperava EOF em lerQuadroWS vazio")
-	}
-	cNil := &clienteCDP{}
-	if err := cNil.Fechar(); err != nil {
-		t.Fatalf("Fechar com conn nil deveria retornar nil: %v", err)
-	}
-
-	// Erros HTTP em abrirAbaCDP
-	srv500 := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		w.WriteHeader(http.StatusInternalServerError)
-	}))
-	defer srv500.Close()
-	if _, err := abrirAbaCDP(context.Background(), srv500.URL, "https://gemini.google.com"); err == nil {
-		t.Fatalf("esperava erro HTTP 500")
-	}
-
-	srvBadJSON := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = w.Write([]byte("{invalido"))
-	}))
-	defer srvBadJSON.Close()
-	if _, err := abrirAbaCDP(context.Background(), srvBadJSON.URL, "https://gemini.google.com"); err == nil {
-		t.Fatalf("esperava erro JSON invalido")
-	}
-
-	srvSemWS := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = w.Write([]byte(`{"webSocketDebuggerUrl":""}`))
-	}))
-	defer srvSemWS.Close()
-	if _, err := abrirAbaCDP(context.Background(), srvSemWS.URL, "https://gemini.google.com"); err == nil {
-		t.Fatalf("esperava erro WS ausente")
-	}
-
-	if _, err := abrirWebSocketCDP(context.Background(), "http://127.0.0.1:1"); err == nil {
-		t.Fatalf("esperava erro de dial")
 	}
 }
 
@@ -315,96 +236,6 @@ func TestCDPErrosProtocoloEHandshake(t *testing.T) {
 	if _, err := conectarAlvoCDP(context.Background(), "http://127.0.0.1:1", "https://gemini.google.com"); err == nil {
 		t.Fatalf("esperava erro em conectarAlvoCDP")
 	}
-	// Handshake rejeitado (403)
-	lnRej, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("listen: %v", err)
-	}
-	defer func() { _ = lnRej.Close() }()
-	go func() {
-		c, e := lnRej.Accept()
-		if e != nil {
-			return
-		}
-		defer func() { _ = c.Close() }()
-		_, _ = c.Write([]byte("HTTP/1.1 403 Forbidden\r\n\r\n"))
-	}()
-	if _, err := abrirWebSocketCDP(context.Background(), "ws://"+lnRej.Addr().String()+"/ws"); err == nil {
-		t.Fatalf("esperava erro de handshake 403")
-	}
-
-	// Servidor WS que devolve evento sem ID, erro CDP, nodeId=0 e value=nil
-	ln, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("listen: %v", err)
-	}
-	defer func() { _ = ln.Close() }()
-	go func() {
-		c, e := ln.Accept()
-		if e != nil {
-			return
-		}
-		defer func() { _ = c.Close() }()
-		r := bufio.NewReader(c)
-		for {
-			l, e2 := r.ReadString('\n')
-			if e2 != nil || strings.TrimSpace(l) == "" {
-				break
-			}
-		}
-		_, _ = c.Write([]byte("HTTP/1.1 101 Switching Protocols\r\n\r\n"))
-		for {
-			msg, e2 := lerQuadroClienteMascarado(r)
-			if e2 != nil {
-				return
-			}
-			var req struct {
-				ID     int    `json:"id"`
-				Method string `json:"method"`
-			}
-			_ = json.Unmarshal(msg, &req)
-			escreverQuadroServidor(c, []byte(`{"method":"Page.loadEventFired"}`))
-			switch req.Method {
-			case "DOM.getDocument":
-				raw, _ := json.Marshal(map[string]any{"id": req.ID, "result": map[string]any{"root": map[string]any{"nodeId": 1}}})
-				escreverQuadroServidor(c, raw)
-			case "DOM.querySelector":
-				raw, _ := json.Marshal(map[string]any{"id": req.ID, "result": map[string]any{"nodeId": 0}})
-				escreverQuadroServidor(c, raw)
-			case "Runtime.evaluate":
-				raw, _ := json.Marshal(map[string]any{"id": req.ID, "result": map[string]any{"result": map[string]any{"value": nil}}})
-				escreverQuadroServidor(c, raw)
-			default:
-				raw, _ := json.Marshal(map[string]any{"id": req.ID, "error": map[string]any{"message": "falha cdp"}})
-				escreverQuadroServidor(c, raw)
-			}
-		}
-	}()
-
-	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
-	defer cancel()
-	cli, err := abrirWebSocketCDP(ctx, "ws://"+ln.Addr().String()+"/ws")
-	if err != nil {
-		t.Fatalf("abrirWebSocketCDP: %v", err)
-	}
-	defer func() { _ = cli.Fechar() }()
-
-	if err := cli.AnexarArquivos(ctx, `input`, []string{"a.md"}); err == nil {
-		t.Fatalf("esperava erro quando nodeId==0")
-	}
-	if val, err := cli.Avaliar(ctx, "void 0"); err != nil || val != "" {
-		t.Fatalf("esperava string vazia para nil, obteve %q err=%v", val, err)
-	}
-	if err := cli.Navegar(ctx, "https://x"); err == nil {
-		t.Fatalf("esperava erro CDP em Navegar")
-	}
-
-	// Quadros truncados em lerQuadroWS
-	for _, raw := range [][]byte{{0x81}, {0x81, 126, 0}, {0x81, 127, 0, 1}, {0x81, 5, 'a'}} {
-		if _, err := lerQuadroWS(bufio.NewReader(bytes.NewReader(raw))); err == nil {
-			t.Fatalf("esperava erro para quadro truncado %x", raw)
-		}
-	}
 }
 
 func TestChromeEGeminiAppERunnerErrosSaida(t *testing.T) {
@@ -516,43 +347,6 @@ func (s *sessaoCDPErroPasso) Avaliar(_ context.Context, _ string) (string, error
 }
 
 func TestCoberturaFinalAcima95(t *testing.T) {
-	if _, err := abrirAbaCDP(context.Background(), "http://[::1]:bad", "https://gemini.google.com"); err == nil {
-		t.Fatalf("esperava erro de URL invalida em abrirAbaCDP")
-	}
-	if _, err := abrirWebSocketCDP(context.Background(), "://bad"); err == nil {
-		t.Fatalf("esperava erro de url.Parse em abrirWebSocketCDP")
-	}
-
-	// handshakeWS fecha antes de terminar cabecalhos
-	lnEOF, err := net.Listen("tcp", "127.0.0.1:0")
-	if err != nil {
-		t.Fatalf("listen: %v", err)
-	}
-	defer func() { _ = lnEOF.Close() }()
-	go func() {
-		c, e := lnEOF.Accept()
-		if e != nil {
-			return
-		}
-		_, _ = c.Write([]byte("HTTP/1.1 101 Switching Protocols\r\n"))
-		_ = c.Close()
-	}()
-	if _, err := abrirWebSocketCDP(context.Background(), "ws://"+lnEOF.Addr().String()+"/ws"); err == nil {
-		t.Fatalf("esperava EOF em handshakeWS")
-	}
-
-	// Erros em chamar/AnexarArquivos/Avaliar quando conexao fecha
-	c1, c2 := net.Pipe()
-	_ = c2.Close()
-	cliFechado := &clienteCDP{conn: c1, r: bufio.NewReader(c1)}
-	if err := cliFechado.AnexarArquivos(context.Background(), "input", []string{"a.md"}); err == nil {
-		t.Fatalf("esperava erro em AnexarArquivos com conn fechada")
-	}
-	if _, err := cliFechado.Avaliar(context.Background(), "1"); err == nil {
-		t.Fatalf("esperava erro em Avaliar com conn fechada")
-	}
-	_ = c1.Close()
-
 	sol := Solicitacao{
 		Alvo:     AlvoChrome,
 		Bastao:   Bastao{Slug: "studio-x", Prompt: "Teste"},
@@ -616,25 +410,6 @@ func TestCoberturaFinalAcima95(t *testing.T) {
 }
 
 func TestDataTransferEBuscarAbaEAlinharHost(t *testing.T) {
-	if got := alinharHostWS("http://[::1]:9222", "ws://127.0.0.1:9222/devtools/page/1"); got != "ws://[::1]:9222/devtools/page/1" {
-		t.Fatalf("alinharHostWS falhou: %q", got)
-	}
-	if got := alinharHostWS("://bad", "ws://127.0.0.1:9222/x"); got != "ws://127.0.0.1:9222/x" {
-		t.Fatalf("alinharHostWS bad url falhou: %q", got)
-	}
-
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/json/list" {
-			_, _ = w.Write([]byte(`[{"type":"page","url":"https://gemini.google.com/app","webSocketDebuggerUrl":"ws://127.0.0.1:9222/p/1"}]`))
-			return
-		}
-		http.NotFound(w, r)
-	}))
-	defer srv.Close()
-	if ws := buscarAbaExistenteCDP(context.Background(), srv.URL, "https://gemini.google.com/app"); ws != "ws://127.0.0.1:9222/p/1" {
-		t.Fatalf("buscarAbaExistenteCDP falhou: %q", ws)
-	}
-
 	dir := t.TempDir()
 	f1 := filepath.Join(dir, "a.md")
 	_ = os.WriteFile(f1, []byte("# ok"), 0o600)
@@ -648,20 +423,6 @@ func TestDataTransferEBuscarAbaEAlinharHost(t *testing.T) {
 	}
 	if err := anexarViaDataTransfer(context.Background(), fakeOK, []string{filepath.Join(dir, "nao_existe.md")}); err == nil {
 		t.Fatalf("anexarViaDataTransfer arquivo ausente deveria falhar")
-	}
-	srvVer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/json/version" {
-			_, _ = w.Write([]byte(`{"Browser":"Chrome"}`))
-			return
-		}
-		http.NotFound(w, r)
-	}))
-	defer srvVer.Close()
-	if got := aguardarPortaCDP(context.Background(), []string{srvVer.URL}, 500*time.Millisecond); got != srvVer.URL {
-		t.Fatalf("aguardarPortaCDP ok falhou: %q", got)
-	}
-	if got := aguardarPortaCDP(context.Background(), []string{"http://127.0.0.1:1"}, 10*time.Millisecond); got != "" {
-		t.Fatalf("aguardarPortaCDP timeout deveria retornar vazio, obteve %q", got)
 	}
 }
 
@@ -706,15 +467,6 @@ func TestExecutarComProjetoPadraoECoberturaAprimoramento(t *testing.T) {
 }
 
 func TestCoberturaDefinirDownloadEAprimoramentoErros(t *testing.T) {
-	// DefinirPastaDownload no clienteCDP em conexao fechada
-	c1, c2 := net.Pipe()
-	_ = c2.Close()
-	cli := &clienteCDP{conn: c1, r: bufio.NewReader(c1)}
-	if err := cli.DefinirPastaDownload(context.Background(), t.TempDir()); err == nil {
-		t.Fatalf("esperava erro em DefinirPastaDownload com conn fechada")
-	}
-	_ = c1.Close()
-
 	// Rodadas de aprimoramento com erro no passo 5 (ideias) e passo 7 (implementar)
 	sol := Solicitacao{
 		Alvo:                 AlvoChrome,
@@ -806,13 +558,6 @@ func TestCoberturaFollowUpImplErroEListaCDPInvalida(t *testing.T) {
 			t.Fatalf("esperava erro no passo %d", erroNa)
 		}
 	}
-	srvBadList := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = w.Write([]byte("{bad"))
-	}))
-	defer srvBadList.Close()
-	if got := buscarAbaExistenteCDP(context.Background(), srvBadList.URL, "https://gemini.google.com"); got != "" {
-		t.Fatalf("esperava vazio com JSON invalido, obteve %q", got)
-	}
 }
 
 type sessaoCDPFalhaNavegar struct{ sessaoCDPFalsa }
@@ -842,20 +587,5 @@ func TestAbrirSessaoErroConectarAlvo(t *testing.T) {
 	sol := Solicitacao{Alvo: AlvoChrome, Bastao: Bastao{Slug: "x", Prompt: "y"}, Arquivos: []string{"a", "b", "c"}, DirSaida: t.TempDir()}
 	if _, err := drv.Executar(context.Background(), sol); err == nil {
 		t.Fatalf("esperava erro quando ConectarAlvo falha")
-	}
-}
-
-func TestCoberturaCDPErroJSON(t *testing.T) {
-	c1, c2 := net.Pipe()
-	defer c1.Close()
-	defer c2.Close()
-	go func() {
-		r := bufio.NewReader(c2)
-		_, _ = lerQuadroClienteMascarado(r)
-		escreverQuadroServidor(c2, []byte(`{"id":1,"result":{"status":"ok"}}`))
-	}()
-	cli := &clienteCDP{conn: c1, r: bufio.NewReader(c1)}
-	if err := cli.DefinirPastaDownload(context.Background(), t.TempDir()); err != nil {
-		t.Fatalf("DefinirPastaDownload ok falhou: %v", err)
 	}
 }

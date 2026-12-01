@@ -413,6 +413,9 @@
       "slug": "legoloop-auditoria-atomica"
     },
     {
+      "slug": "legoloop-browser-automation"
+    },
+    {
       "slug": "legoloop-canal-redc"
     },
     {
@@ -455,9 +458,6 @@
       "slug": "legoloop-fronteira-ai-driven"
     },
     {
-      "slug": "legoloop-gemini-creator"
-    },
-    {
       "slug": "legoloop-homologacao"
     },
     {
@@ -488,7 +488,13 @@
       "slug": "legoloop-planejamento"
     },
     {
+      "slug": "legoloop-studio-creator"
+    },
+    {
       "slug": "legoloop-studio-deploy"
+    },
+    {
+      "slug": "legoloop-studio-discovery"
     },
     {
       "slug": "legoloop-swarm"
@@ -1020,15 +1026,33 @@
     },
     {
       "camada": "dominio",
-      "contrato": "Criacao automatizada de aplicacoes no Gemini via Chrome CDP 9222 ou Gemini.exe UIA, com duas rodadas de melhoria, organizacao de pastas e fixacao de conversa",
+      "contrato": "Alias depreciado de studio-creator para criacao automatizada de aplicacoes no Gemini via Chrome CDP 9222 ou Gemini.exe UIA",
       "motor": "internal/geminicreator",
       "nome": "gemini-creator"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Criacao automatizada de aplicacoes da Suite Studio no Gemini via Chrome CDP 9222 ou Gemini.exe UIA, com duas rodadas de melhoria, organizacao de pastas e fixacao de conversa",
+      "motor": "internal/geminicreator",
+      "nome": "studio-creator"
     },
     {
       "camada": "dominio",
       "contrato": "Deploy universal deterministico via Dockerfile e stack YAML com leitura segura de .env, guias manuais, Launcher cookie, Swarm SSH, GitHub satelite e mudanca para em-producao",
       "motor": "internal/studiodeploy",
       "nome": "studio-deploy"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Automacao de navegador Chrome/Edge na porta CDP 9222 em pasta isolada: listar contas do Local State, selecionar e consultar conta ativa, abrir perfil e verificar sessao autenticada",
+      "motor": "internal/browser",
+      "nome": "browser-automation"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Descoberta deterministica de mercado para novas ondas da Suite Studio: ranking 30/30/20/20 (Top 50 para Top 10), taxonomia AC-TAXONOMY-001, contraste sRGB WCAG AAA, wave_manifest.json em sub-lotes seguros e auditoria binaria com DISCOVERY_RECEIPT.json",
+      "motor": "internal/studiodiscovery",
+      "nome": "studio-discovery"
     }
   ]
 }

@@ -1,0 +1,68 @@
+{
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-browser-automation",
+    "etapas": [
+      "n01_listar_contas",
+      "n02_abrir_navegador",
+      "n03_verificar_sessao"
+    ]
+  },
+  "etapas": [
+    {
+      "flag_cli": "listar",
+      "id": "n01_listar_contas",
+      "palavras_chave": [
+        "listar contas",
+        "perfis chrome",
+        "local state",
+        "contas google"
+      ],
+      "slash_command": "/legoloop-browser-automation-listar"
+    },
+    {
+      "flag_cli": "abrir",
+      "id": "n02_abrir_navegador",
+      "palavras_chave": [
+        "abrir chrome",
+        "porta 9222",
+        "cdp",
+        "trocar conta",
+        "selecionar conta"
+      ],
+      "slash_command": "/legoloop-browser-automation-abrir"
+    },
+    {
+      "flag_cli": "verificar",
+      "id": "n03_verificar_sessao",
+      "palavras_chave": [
+        "verificar login",
+        "sessao chrome",
+        "browser_session",
+        "autenticado"
+      ],
+      "slash_command": "/legoloop-browser-automation"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop browser-automation listar",
+    "cli:legoloop browser-automation selecionar",
+    "cli:legoloop browser-automation atual",
+    "cli:legoloop browser-automation abrir",
+    "cli:legoloop browser-automation verificar",
+    "chat:/legoloop-browser-automation",
+    "studio:Browser Automation"
+  ],
+  "processo": "legoloop-browser-automation",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [],
+      "comandos_cli": [
+        "legoloop browser-automation",
+        "/legoloop-browser-automation"
+      ],
+      "padrao_slug": "legoloop-browser-automation",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
+}

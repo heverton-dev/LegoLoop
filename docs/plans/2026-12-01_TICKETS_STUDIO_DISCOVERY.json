@@ -1,0 +1,117 @@
+[
+  {
+    "id": "TICK-SD-01",
+    "title": "Ranking deterministico 30/30/20/20, taxonomia AC-TAXONOMY-001 e contraste sRGB WCAG AAA",
+    "epic_id": "E01",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/studiodiscovery/types.go",
+      "internal/studiodiscovery/ranking.go",
+      "internal/studiodiscovery/cores.go",
+      "internal/studiodiscovery/ranking_cores_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E01.1",
+      "AC-E01.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/studiodiscovery/ && go vet ./internal/studiodiscovery/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-02",
+    "title": "Gerador de wave_manifest.json e fatiamento em sub-lotes seguros AC-BATCH-001",
+    "epic_id": "E02",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-01"
+    ],
+    "target_files": [
+      "internal/studiodiscovery/manifesto.go",
+      "internal/studiodiscovery/manifesto_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E02.1"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/studiodiscovery/ && go vet ./internal/studiodiscovery/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-03",
+    "title": "Auditor binario deterministico de N+1 arquivos, 12 chaves AC-MANIFEST-001 e DISCOVERY_RECEIPT.json",
+    "epic_id": "E03",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-02"
+    ],
+    "target_files": [
+      "internal/studiodiscovery/auditor.go",
+      "internal/studiodiscovery/auditor_test.go",
+      "internal/studiodiscovery/runner.go",
+      "internal/studiodiscovery/runner_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E03.1"
+    ],
+    "validation_cmd": "go test -count=1 -cover ./internal/studiodiscovery/ && go vet ./internal/studiodiscovery/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-04",
+    "title": "Subcomando CLI legoloop studio-discovery com integracao opcional Chrome 9222 via internal/browser",
+    "epic_id": "E04",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-03"
+    ],
+    "target_files": [
+      "internal/cli/cli.go",
+      "internal/cli/studio_discovery.go",
+      "internal/cli/studio_discovery_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E04.1"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/cli -run StudioDiscovery && go vet ./internal/cli/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SD-05",
+    "title": "Canonizacao 5 de 5, Skill, manual em linguagem simples, governanca e portoes verdes",
+    "epic_id": "E05",
+    "initiative_id": "SD",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-SD-04"
+    ],
+    "target_files": [
+      "processos/legoloop-studio-discovery/pipeline.dag.json",
+      "processos/legoloop-studio-discovery/triagem.json",
+      "processos/legoloop-studio-discovery/anticorpos.json",
+      "processos/legoloop-studio-discovery/ANTICORPOS.md",
+      "processos/legoloop-studio-discovery/memoria_execucao.json",
+      "skills/legoloop-studio-discovery/SKILL.md",
+      "docs/manuals/2026-12-01_MANUAL_STUDIO_DISCOVERY.md",
+      "espinha/registro.json"
+    ],
+    "spec_criteria": [
+      "AC-E05.1"
+    ],
+    "validation_cmd": "go build -o bin/legoloop.exe ./cmd/legoloop && ./bin/legoloop.exe espinha verificar",
+    "human_gate_after": true
+  }
+]

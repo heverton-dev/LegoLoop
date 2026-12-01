@@ -10,7 +10,7 @@ import (
 	"time"
 )
 
-// Config agrega os parametros de execucao do Processo legoloop-gemini-creator.
+// Config agrega os parametros de execucao do Processo legoloop-studio-creator.
 type Config struct {
 	Alvo                 Alvo
 	Projeto              string

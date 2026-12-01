@@ -1,6 +1,6 @@
 {
   "schema_version": "memoria_execucao.v1",
-  "processo": "legoloop-gemini-creator",
+  "processo": "legoloop-studio-creator",
   "sessoes": {},
   "atualizado_em": "2026-11-30T21:34:00Z"
 }

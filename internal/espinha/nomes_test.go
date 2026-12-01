@@ -31,8 +31,8 @@ func TestSemReferenciaAoNomeAntigo(t *testing.T) {
 	if err != nil {
 		t.Fatalf("carregar renomeados: %v", err)
 	}
-	if len(renomeados) != 10 {
-		t.Fatalf("esperado 10 nomes antigos, obtido %d", len(renomeados))
+	if len(renomeados) < 11 {
+		t.Fatalf("esperado pelo menos 11 nomes antigos, obtido %d", len(renomeados))
 	}
 
 	t.Run("processo-sem-prefixo", func(t *testing.T) {

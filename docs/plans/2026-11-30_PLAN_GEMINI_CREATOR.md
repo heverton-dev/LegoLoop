@@ -153,11 +153,11 @@ covers: [AC-E01.1, AC-E01.2, AC-E02.1, AC-E02.2, AC-E03.1, AC-E03.2, AC-E04.1, A
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
 * **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
-* **Inputs:** Source Files `processos/legoloop-gemini-creator/manifesto.json, processos/legoloop-gemini-creator/dag.json, skills/legoloop-gemini-creator/SKILL.md, docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md` · Spec Anchor `docs/specs/2026-11-30_SPEC_GEMINI_CREATOR.md#AC-E05.1` · Context Artifacts `[]`
+* **Inputs:** Source Files `processos/legoloop-studio-creator/manifesto.json, processos/legoloop-studio-creator/dag.json, skills/legoloop-studio-creator/SKILL.md, docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md` · Spec Anchor `docs/specs/2026-11-30_SPEC_GEMINI_CREATOR.md#AC-E05.1` · Context Artifacts `[]`
 * **Alvo de Teste TDD:** `nenhum`
-* **Outputs:** Artifacts `processos/legoloop-gemini-creator/manifesto.json, processos/legoloop-gemini-creator/dag.json, skills/legoloop-gemini-creator/SKILL.md, docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md`
+* **Outputs:** Artifacts `processos/legoloop-studio-creator/manifesto.json, processos/legoloop-studio-creator/dag.json, skills/legoloop-studio-creator/SKILL.md, docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md`
 * **Verificação (argv, sem shell):** `go test -count=1 ./...` · `go vet ./...` · `go run ./tools/funclen internal` · `go run ./tools/taxlinter internal cmd loops skills docs/templates`
-* **Gate (DSL):** `exit_code == 0 && file_exists('processos/legoloop-gemini-creator/manifesto.json') && file_exists('processos/legoloop-gemini-creator/dag.json') && file_exists('skills/legoloop-gemini-creator/SKILL.md') && file_exists('docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md')`
+* **Gate (DSL):** `exit_code == 0 && file_exists('processos/legoloop-studio-creator/manifesto.json') && file_exists('processos/legoloop-studio-creator/dag.json') && file_exists('skills/legoloop-studio-creator/SKILL.md') && file_exists('docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md')`
 * **Spec Ref:** `AC-E05.1`
 
 ## 4. Homologação Final & Fechamento da Demanda (`SG-FINAL`)

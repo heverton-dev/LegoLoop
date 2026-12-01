@@ -155,8 +155,8 @@ func PublicarSwarmDireto(p PerfilEnv, zipPath string, meta MetadadosPacote, cfBa
 		return err
 	}
 	remDir := fmt.Sprintf("/tmp/sd-%s", meta.Slug)
-	cmd := fmt.Sprintf("mkdir -p %s && unzip -o %s -d %s && cd %s && docker build -t %s:latest . && docker stack deploy -c %s %s",
-		remDir, remZip, remDir, remDir, meta.Slug, meta.StackPath, meta.Slug)
+	cmd := fmt.Sprintf("mkdir -p %s && (command -v unzip >/dev/null && unzip -o %s -d %s || busybox unzip -o %s -d %s) && cd %s && docker build -t %s:latest . && docker stack deploy -c %s %s",
+		remDir, remZip, remDir, remZip, remDir, remDir, meta.Slug, meta.StackPath, meta.Slug)
 	if out, err := ssh.Executar(destino, cmd); err != nil {
 		return fmt.Errorf("%w: %s", ErrDeployFalhou, strings.TrimSpace(out))
 	}

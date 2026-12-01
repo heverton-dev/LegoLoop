@@ -1,9 +1,9 @@
 ---
-name: legoloop-gemini-creator
+name: legoloop-studio-creator
 description: Automatiza a criação de aplicações da Suíte Studio no Gemini enviando bastão de handoff, especificação individual e especificação mestre via Chrome CDP 9222 ou aplicativo desktop Gemini.exe (Windows UI Automation).
 ---
 
-# Skill `legoloop-gemini-creator`
+# Skill `legoloop-studio-creator`
 
 ## Quando usar
 Use esta Skill quando o usuário quiser automatizar a geração de aplicações no Gemini a partir dos três arquivos de referência (bastão de handoff, especificação individual e especificação mestre), seja em execução unitária ou em modo lote (`--lote`).
@@ -17,22 +17,22 @@ Use esta Skill quando o usuário quiser automatizar a geração de aplicações 
 
 ### Validação pré-voo (dry-run)
 ```powershell
-legoloop gemini-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" --mestre "<mestre.md>" --saida "<dir>" --dry-run --json
+legoloop studio-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" --mestre "<mestre.md>" --saida "<dir>" --dry-run --json
 ```
 
 ### Execução unitária no Chrome 9222 com projeto padronizado e 2 rodadas de melhoria
 ```powershell
-legoloop gemini-creator --alvo chrome --projeto "C:\Users\trcnologia\Desktop\APPS\Apps Analistas" --origem-referencias "C:\Users\trcnologia\Desktop\APPS\Apps Analistas\referencias" --nicho "Analistas" --rodadas 2 --spec "<spec.md>" --mestre "<mestre.md>" --bastao "<bastao.md>"
+legoloop studio-creator --alvo chrome --projeto "C:\Users\trcnologia\Desktop\APPS\Apps Analistas" --origem-referencias "C:\Users\trcnologia\Desktop\APPS\Apps Analistas\referencias" --nicho "Analistas" --rodadas 2 --spec "<spec.md>" --mestre "<mestre.md>" --bastao "<bastao.md>"
 ```
 
 ### Execução unitária no Gemini.exe (Windows UI Automation)
 ```powershell
-legoloop gemini-creator --alvo gemini-app --bastao "<bastao.md>" --spec "<spec.md>" --mestre "<mestre.md>" --saida "<dir>"
+legoloop studio-creator --alvo gemini-app --bastao "<bastao.md>" --spec "<spec.md>" --mestre "<mestre.md>" --saida "<dir>"
 ```
 
 ### Execução em lote (encadeando próximos bastões da onda)
 ```powershell
-legoloop gemini-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" --mestre "<mestre.md>" --dir-specs "<pasta_specs>" --saida "<dir>" --lote --limite 6
+legoloop studio-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" --mestre "<mestre.md>" --dir-specs "<pasta_specs>" --saida "<dir>" --lote --limite 6
 ```
 
 ## Saídas e Gates

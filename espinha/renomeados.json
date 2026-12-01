@@ -48,5 +48,10 @@
     "antigo": "fechar",
     "novo": "legoloop-fechar",
     "data": "2026-11-21"
+  },
+  {
+    "antigo": "legoloop-gemini-creator",
+    "novo": "legoloop-studio-creator",
+    "data": "2026-12-01"
   }
 ]

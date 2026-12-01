@@ -1,0 +1,118 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "BA",
+  "plano": "docs/plans/2026-12-01_PLAN_BROWSER_AUTOMATION.md",
+  "atualizado_em": "2026-12-01T19:02:15Z",
+  "resumo": {
+    "total": 5,
+    "aprovados": 0,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 5
+  },
+  "tickets": [
+    {
+      "id": "TICK-BA-01",
+      "epico": "E01",
+      "titulo": "Leitura deterministica de Local State e persistencia da conta ativa em internal/browser",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/browser/ \u0026\u0026 go vet ./internal/browser/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/browser/perfis.go",
+        "internal/browser/perfis_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-01T19:02:15Z"
+    },
+    {
+      "id": "TICK-BA-02",
+      "epico": "E02",
+      "titulo": "Abertura com --profile-directory, cliente SessaoCDP compartilhado e verificacao de login",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/browser/ \u0026\u0026 go vet ./internal/browser/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/browser/browser.go",
+        "internal/browser/cdp.go",
+        "internal/browser/sessao.go",
+        "internal/browser/sessao_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-01T19:02:15Z"
+    },
+    {
+      "id": "TICK-BA-03",
+      "epico": "E03",
+      "titulo": "Integracao de internal/geminicreator com browser.SessaoCDP e perfil selecionado",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/geminicreator/ \u0026\u0026 go vet ./internal/geminicreator/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/geminicreator/chrome_cdp.go",
+        "internal/geminicreator/chrome_driver.go",
+        "internal/geminicreator/chrome_driver_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-01T19:02:15Z"
+    },
+    {
+      "id": "TICK-BA-04",
+      "epico": "E04",
+      "titulo": "Subcomando CLI legoloop browser-automation com listar, selecionar, atual, abrir e verificar",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/cli -run BrowserAutomation \u0026\u0026 go vet ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/cli/cli.go",
+        "internal/cli/browser_automation.go",
+        "internal/cli/browser_automation_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-01T19:02:15Z"
+    },
+    {
+      "id": "TICK-BA-05",
+      "epico": "E05",
+      "titulo": "Canonizacao 5 de 5, Skill, manual em linguagem simples, governanca e portoes verdes",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe espinha verificar",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-browser-automation/pipeline.dag.json",
+        "processos/legoloop-browser-automation/triagem.json",
+        "processos/legoloop-browser-automation/anticorpos.json",
+        "processos/legoloop-browser-automation/ANTICORPOS.md",
+        "processos/legoloop-browser-automation/memoria_execucao.json",
+        "skills/legoloop-browser-automation/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_BROWSER_AUTOMATION.md",
+        "espinha/registro.json"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-01T19:02:15Z"
+    }
+  ]
+}

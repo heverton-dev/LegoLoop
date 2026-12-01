@@ -1,0 +1,173 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "date": "2026-11-30",
+  "description": "Processo determinístico de criação automatizada de aplicações no Gemini suportando dois alvos (Chrome CDP 9222 e Gemini.exe via Windows UI Automation), leitura do bastão de handoff, envio dos três arquivos de referência, modo lote e recibo CREATOR_RECEIPT.json.",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 0,
+      "mode": "sequential"
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 900,
+    "max_parallel_workers": 1,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "commit_on_node_pass": false,
+      "git_strategy": "none",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "id": "legoloop-studio-creator",
+  "name": "legoloop-studio-creator",
+  "nodes": [
+    {
+      "command": [
+        "legoloop",
+        "studio-creator",
+        "--alvo",
+        "$ALVO",
+        "--bastao",
+        "$BASTAO",
+        "--spec",
+        "$SPEC",
+        "--mestre",
+        "$MESTRE",
+        "--saida",
+        "$SAIDA",
+        "--dry-run",
+        "--json"
+      ],
+      "context_in": [],
+      "context_out": [
+        "prevoo.json"
+      ],
+      "depends_on": [],
+      "execution": {
+        "mode": "isolated"
+      },
+      "id": "n01_prevoo_bastao",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 60
+      },
+      "name": "Pré-voo dos três arquivos e extração do prompt da seção 0.2 do bastão",
+      "nature": "micro",
+      "output": {
+        "artifact": "prevoo.json",
+        "gate": "exit_code == 0"
+      },
+      "ref": "legoloop gemini-creator --dry-run",
+      "rollback_strategy": "abort_and_pause",
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "spec_ref": "AC-E01.1",
+      "status": "pending",
+      "timeout_sec": 60,
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "type": "script",
+      "verification": {
+        "gate": "exit_code == 0"
+      }
+    },
+    {
+      "command": [
+        "legoloop",
+        "studio-creator",
+        "--alvo",
+        "$ALVO",
+        "--bastao",
+        "$BASTAO",
+        "--spec",
+        "$SPEC",
+        "--mestre",
+        "$MESTRE",
+        "--saida",
+        "$SAIDA",
+        "--json"
+      ],
+      "context_in": [
+        "prevoo.json"
+      ],
+      "context_out": [
+        "CREATOR_RECEIPT.json"
+      ],
+      "depends_on": [
+        "n01_prevoo_bastao"
+      ],
+      "execution": {
+        "mode": "isolated"
+      },
+      "id": "n02_executar_gemini",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 900
+      },
+      "name": "Envio dos três arquivos e prompt ao Gemini via Chrome CDP 9222 ou Gemini.exe UIA",
+      "nature": "micro",
+      "output": {
+        "artifact": "CREATOR_RECEIPT.json",
+        "gate": "exit_code == 0"
+      },
+      "ref": "legoloop gemini-creator",
+      "rollback_strategy": "abort_and_pause",
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "spec_ref": "AC-E02.1",
+      "status": "pending",
+      "timeout_sec": 900,
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "type": "script",
+      "verification": {
+        "gate": "exit_code == 0"
+      }
+    }
+  ],
+  "schema_version": 2,
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "docs/intents/2026-11-30_INTENT_GEMINI_CREATOR.md",
+    "plan": "docs/plans/2026-11-30_PLAN_GEMINI_CREATOR.md",
+    "route": "docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json",
+    "spec": "docs/specs/2026-11-30_SPEC_GEMINI_CREATOR.md"
+  },
+  "version": "1.0.0"
+}

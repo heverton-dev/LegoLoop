@@ -1,0 +1,484 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-01",
+  "description": "Espelho executável da ROUTE 2026-12-01_ROUTE_STUDIO_DISCOVERY",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-studio-discovery",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studiodiscovery/"
+      ],
+      "context_in": [
+        "internal/studiodiscovery/types.go",
+        "internal/studiodiscovery/ranking.go",
+        "internal/studiodiscovery/cores.go",
+        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      ],
+      "context_out": [
+        "internal/studiodiscovery/types.go",
+        "internal/studiodiscovery/ranking.go",
+        "internal/studiodiscovery/cores.go",
+        "internal/studiodiscovery/ranking_cores_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-SD-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sd_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SD-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodiscovery/types.go') \u0026\u0026 file_exists('internal/studiodiscovery/ranking.go') \u0026\u0026 file_exists('internal/studiodiscovery/cores.go') \u0026\u0026 file_exists('internal/studiodiscovery/ranking_cores_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studiodiscovery/ranking_cores_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studiodiscovery/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SD-01"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studiodiscovery/"
+      ],
+      "context_in": [
+        "internal/studiodiscovery/manifesto.go",
+        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      ],
+      "context_out": [
+        "internal/studiodiscovery/manifesto.go",
+        "internal/studiodiscovery/manifesto_test.go"
+      ],
+      "depends_on": [
+        "TICK-SD-01",
+        "SG-E01"
+      ],
+      "id": "TICK-SD-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sd_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SD-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodiscovery/manifesto.go') \u0026\u0026 file_exists('internal/studiodiscovery/manifesto_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studiodiscovery/manifesto_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studiodiscovery/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SD-02"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studiodiscovery/"
+      ],
+      "context_in": [
+        "internal/studiodiscovery/auditor.go",
+        "internal/studiodiscovery/runner.go",
+        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      ],
+      "context_out": [
+        "internal/studiodiscovery/auditor.go",
+        "internal/studiodiscovery/auditor_test.go",
+        "internal/studiodiscovery/runner.go",
+        "internal/studiodiscovery/runner_test.go"
+      ],
+      "depends_on": [
+        "TICK-SD-02",
+        "SG-E02"
+      ],
+      "id": "TICK-SD-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sd_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SD-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodiscovery/auditor.go') \u0026\u0026 file_exists('internal/studiodiscovery/auditor_test.go') \u0026\u0026 file_exists('internal/studiodiscovery/runner.go') \u0026\u0026 file_exists('internal/studiodiscovery/runner_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studiodiscovery/auditor_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studiodiscovery/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SD-03"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/cli",
+        "-run",
+        "StudioDiscovery"
+      ],
+      "context_in": [
+        "internal/cli/cli.go",
+        "internal/cli/studio_discovery.go",
+        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      ],
+      "context_out": [
+        "internal/cli/cli.go",
+        "internal/cli/studio_discovery.go",
+        "internal/cli/studio_discovery_test.go"
+      ],
+      "depends_on": [
+        "TICK-SD-03",
+        "SG-E03"
+      ],
+      "id": "TICK-SD-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sd_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SD-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/cli.go') \u0026\u0026 file_exists('internal/cli/studio_discovery.go') \u0026\u0026 file_exists('internal/cli/studio_discovery_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/studio_discovery_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/cli -run StudioDiscovery"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SD-04"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "context_in": [
+        "processos/legoloop-studio-discovery/pipeline.dag.json",
+        "processos/legoloop-studio-discovery/triagem.json",
+        "processos/legoloop-studio-discovery/anticorpos.json",
+        "processos/legoloop-studio-discovery/ANTICORPOS.md",
+        "processos/legoloop-studio-discovery/memoria_execucao.json",
+        "skills/legoloop-studio-discovery/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_STUDIO_DISCOVERY.md",
+        "espinha/registro.json",
+        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      ],
+      "context_out": [
+        "processos/legoloop-studio-discovery/pipeline.dag.json",
+        "processos/legoloop-studio-discovery/triagem.json",
+        "processos/legoloop-studio-discovery/anticorpos.json",
+        "processos/legoloop-studio-discovery/ANTICORPOS.md",
+        "processos/legoloop-studio-discovery/memoria_execucao.json",
+        "skills/legoloop-studio-discovery/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_STUDIO_DISCOVERY.md",
+        "espinha/registro.json"
+      ],
+      "depends_on": [
+        "TICK-SD-04",
+        "SG-E04"
+      ],
+      "id": "TICK-SD-05",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sd_05",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SD-05.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe espinha verificar')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "depends_on": [
+        "TICK-SD-05"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-12-01_plan-studio-discovery/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "b2ebf97f49ba08640f9adc33c832853102ec480e9ffec188babf4e94e442764a",
+    "plan": "244dd0ba6e7263e979a57ee433b9693a3c8f915b15737545b8c5f71fd17a6657",
+    "spec": "04065a70695c023a08bbe214e0f82cdf6f4ad74fa149cec1f72ad6aa392927d6"
+  },
+  "version": "1.0.0"
+}

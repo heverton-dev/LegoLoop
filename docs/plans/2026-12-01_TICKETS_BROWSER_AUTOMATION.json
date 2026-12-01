@@ -1,0 +1,118 @@
+[
+  {
+    "id": "TICK-BA-01",
+    "title": "Leitura deterministica de Local State e persistencia da conta ativa em internal/browser",
+    "epic_id": "E01",
+    "initiative_id": "BA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/browser/perfis.go",
+      "internal/browser/perfis_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E01.1",
+      "AC-E01.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/browser/ && go vet ./internal/browser/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-BA-02",
+    "title": "Abertura com --profile-directory, cliente SessaoCDP compartilhado e verificacao de login",
+    "epic_id": "E02",
+    "initiative_id": "BA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-BA-01"
+    ],
+    "target_files": [
+      "internal/browser/browser.go",
+      "internal/browser/cdp.go",
+      "internal/browser/sessao.go",
+      "internal/browser/sessao_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E02.1",
+      "AC-E02.2"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/browser/ && go vet ./internal/browser/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-BA-03",
+    "title": "Integracao de internal/geminicreator com browser.SessaoCDP e perfil selecionado",
+    "epic_id": "E03",
+    "initiative_id": "BA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-BA-02"
+    ],
+    "target_files": [
+      "internal/geminicreator/chrome_cdp.go",
+      "internal/geminicreator/chrome_driver.go",
+      "internal/geminicreator/chrome_driver_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E03.1"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/geminicreator/ && go vet ./internal/geminicreator/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-BA-04",
+    "title": "Subcomando CLI legoloop browser-automation com listar, selecionar, atual, abrir e verificar",
+    "epic_id": "E04",
+    "initiative_id": "BA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-BA-02"
+    ],
+    "target_files": [
+      "internal/cli/cli.go",
+      "internal/cli/browser_automation.go",
+      "internal/cli/browser_automation_test.go"
+    ],
+    "spec_criteria": [
+      "AC-E04.1"
+    ],
+    "validation_cmd": "go test -count=1 ./internal/cli -run BrowserAutomation && go vet ./internal/cli/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-BA-05",
+    "title": "Canonizacao 5 de 5, Skill, manual em linguagem simples, governanca e portoes verdes",
+    "epic_id": "E05",
+    "initiative_id": "BA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [
+      "TICK-BA-03",
+      "TICK-BA-04"
+    ],
+    "target_files": [
+      "processos/legoloop-browser-automation/pipeline.dag.json",
+      "processos/legoloop-browser-automation/triagem.json",
+      "processos/legoloop-browser-automation/anticorpos.json",
+      "processos/legoloop-browser-automation/ANTICORPOS.md",
+      "processos/legoloop-browser-automation/memoria_execucao.json",
+      "skills/legoloop-browser-automation/SKILL.md",
+      "docs/manuals/2026-12-01_MANUAL_BROWSER_AUTOMATION.md",
+      "espinha/registro.json"
+    ],
+    "spec_criteria": [
+      "AC-E05.1"
+    ],
+    "validation_cmd": "go build -o bin/legoloop.exe ./cmd/legoloop && ./bin/legoloop.exe espinha verificar",
+    "human_gate_after": true
+  }
+]

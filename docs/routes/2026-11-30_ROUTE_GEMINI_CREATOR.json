@@ -662,9 +662,9 @@
       },
       "inputs": {
         "source_files": [
-          "processos/legoloop-gemini-creator/manifesto.json",
-          "processos/legoloop-gemini-creator/dag.json",
-          "skills/legoloop-gemini-creator/SKILL.md",
+          "processos/legoloop-studio-creator/manifesto.json",
+          "processos/legoloop-studio-creator/dag.json",
+          "skills/legoloop-studio-creator/SKILL.md",
           "docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md"
         ],
         "spec_anchor": "docs/specs/2026-11-30_SPEC_GEMINI_CREATOR.md#AC-E05.1",
@@ -676,9 +676,9 @@
       "rollback_strategy": "stash_changes",
       "output": {
         "artifacts": [
-          "processos/legoloop-gemini-creator/manifesto.json",
-          "processos/legoloop-gemini-creator/dag.json",
-          "skills/legoloop-gemini-creator/SKILL.md",
+          "processos/legoloop-studio-creator/manifesto.json",
+          "processos/legoloop-studio-creator/dag.json",
+          "skills/legoloop-studio-creator/SKILL.md",
           "docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md"
         ],
         "verify": [
@@ -710,7 +710,7 @@
             "docs/templates"
           ]
         ],
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('processos/legoloop-gemini-creator/manifesto.json') \u0026\u0026 file_exists('processos/legoloop-gemini-creator/dag.json') \u0026\u0026 file_exists('skills/legoloop-gemini-creator/SKILL.md') \u0026\u0026 file_exists('docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md')"
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('processos/legoloop-studio-creator/manifesto.json') \u0026\u0026 file_exists('processos/legoloop-studio-creator/dag.json') \u0026\u0026 file_exists('skills/legoloop-studio-creator/SKILL.md') \u0026\u0026 file_exists('docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md')"
       },
       "telemetry": null
     },

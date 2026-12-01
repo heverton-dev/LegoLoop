@@ -102,9 +102,9 @@
       "TICK-GC-04"
     ],
     "target_files": [
-      "processos/legoloop-gemini-creator/manifesto.json",
-      "processos/legoloop-gemini-creator/dag.json",
-      "skills/legoloop-gemini-creator/SKILL.md",
+      "processos/legoloop-studio-creator/manifesto.json",
+      "processos/legoloop-studio-creator/dag.json",
+      "skills/legoloop-studio-creator/SKILL.md",
       "docs/manuals/2026-11-30_MANUAL_GEMINI_CREATOR.md"
     ],
     "spec_criteria": [

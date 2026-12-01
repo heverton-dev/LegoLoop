@@ -23,6 +23,7 @@ type OpcoesAbertura struct {
 	Home            string
 	Porta           int
 	URLInicial      string
+	PerfilDiretorio string
 	DetectarExe     func() (string, error)
 	IniciarProcesso func(ctx context.Context, exe string, args []string) error
 }
@@ -89,7 +90,7 @@ func PerfilPadrao(home string) string {
 }
 
 // ConstruirArgs gera os argumentos de linha de comando para sessao persistente via CDP.
-func ConstruirArgs(perfilDir string, porta int, urlInicial string) []string {
+func ConstruirArgs(perfilDir string, porta int, urlInicial string, perfilConta ...string) []string {
 	if porta <= 0 {
 		porta = PortaPadrao
 	}
@@ -97,6 +98,9 @@ func ConstruirArgs(perfilDir string, porta int, urlInicial string) []string {
 		"--user-data-dir=" + perfilDir,
 		fmt.Sprintf("--remote-debugging-port=%d", porta),
 		"--remote-allow-origins=*",
+	}
+	if len(perfilConta) > 0 && strings.TrimSpace(perfilConta[0]) != "" {
+		args = append(args, "--profile-directory="+strings.TrimSpace(perfilConta[0]))
 	}
 	if strings.TrimSpace(urlInicial) != "" {
 		args = append(args, urlInicial)
@@ -153,11 +157,17 @@ func AbrirPersistente(ctx context.Context, opts OpcoesAbertura) error {
 	if err := os.MkdirAll(perfil, 0o755); err != nil {
 		return err
 	}
+	perfilConta := strings.TrimSpace(opts.PerfilDiretorio)
+	if perfilConta == "" {
+		if estado, err := CarregarEstado(opts.Home); err == nil {
+			perfilConta = strings.TrimSpace(estado.PerfilDiretorio)
+		}
+	}
 	iniciar := opts.IniciarProcesso
 	if iniciar == nil {
 		iniciar = func(_ context.Context, bin string, a []string) error {
 			return exec.Command(bin, a...).Start()
 		}
 	}
-	return iniciar(ctx, exe, ConstruirArgs(perfil, opts.Porta, opts.URLInicial))
+	return iniciar(ctx, exe, ConstruirArgs(perfil, opts.Porta, opts.URLInicial, perfilConta))
 }

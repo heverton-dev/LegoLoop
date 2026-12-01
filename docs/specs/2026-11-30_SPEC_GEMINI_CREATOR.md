@@ -14,7 +14,7 @@ covers: [Q1, Q2, Q3]
 > **Versão:** 1.0.0  
 > **Autor:** Antigravity (Google DeepMind)  
 > **Referência da Intenção:** [docs/intents/2026-11-30_INTENT_GEMINI_CREATOR.md](../intents/2026-11-30_INTENT_GEMINI_CREATOR.md)  
-> **Alvo Primário:** `internal/geminicreator`, `internal/browser`, `cmd/legoloop`, `skills/legoloop-gemini-creator`, `processos/legoloop-gemini-creator`  
+> **Alvo Primário:** `internal/geminicreator`, `internal/browser`, `cmd/legoloop`, `skills/legoloop-studio-creator`, `processos/legoloop-studio-creator`  
 > **Consome:** INTENT aprovada · **Produz:** PLAN e ROUTE  
 > **Template:** TEMPLATE_SPEC.md v2.0.0  
 
@@ -199,7 +199,7 @@ type Recibo struct {
 * [ ] `AC-E05.1`: **Processo, Skill, Manual e Portões Verdes**
   * **Dado que:** Implementação concluída em `internal/geminicreator` e `cmd/legoloop`.
   * **Quando:** Rodam `go test -count=1 ./...`, `go vet ./...`, `go run ./tools/funclen internal`, `go run ./tools/taxlinter internal cmd loops skills docs/templates`, `gofmt -l .` e `legoloop espinha verificar`.
-  * **Então:** Todos os portões passam com exit code 0, cobertura em `internal/geminicreator` >= 90%, `processos/legoloop-gemini-creator/` tem manifesto 5 de 5 e `skills/legoloop-gemini-creator/SKILL.md` existe e é válida.
+  * **Então:** Todos os portões passam com exit code 0, cobertura em `internal/geminicreator` >= 90%, `processos/legoloop-studio-creator/` tem manifesto 5 de 5 e `skills/legoloop-studio-creator/SKILL.md` existe e é válida.
 
 ### Rastreabilidade Requisito para Critério
 | R | Requisito | AC |

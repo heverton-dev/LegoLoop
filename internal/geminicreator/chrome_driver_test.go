@@ -8,6 +8,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/browser"
 )
 
 type sessaoCDPFalsa struct {
@@ -199,5 +201,37 @@ func TestDriverChromeRodadasAprimoramento(t *testing.T) {
 	}
 	if res.RodadasExecutadas != 2 || res.Status != "sucesso" {
 		t.Fatalf("resultado inesperado: %+v", res)
+	}
+}
+
+func TestDriverChromeHerdaPerfilAtivoBrowser(t *testing.T) {
+	home := t.TempDir()
+	err := browser.SalvarEstado(home, browser.EstadoNavegador{
+		PerfilDiretorio: "Profile 4",
+		PerfilNome:      "Claudia",
+		Porta:           19999,
+	})
+	if err != nil {
+		t.Fatalf("SalvarEstado: %v", err)
+	}
+	var recebido browser.OpcoesAbertura
+	fake := &sessaoCDPFalsa{}
+	drv := &DriverChrome{
+		Home: home,
+		AbrirNavegador: func(_ context.Context, opts browser.OpcoesAbertura) error {
+			recebido = opts
+			return nil
+		},
+		ConectarAlvo: func(_ context.Context, _, _ string) (SessaoCDP, error) {
+			return fake, nil
+		},
+	}
+	sess, err := drv.abrirSessao(context.Background())
+	if err != nil {
+		t.Fatalf("abrirSessao: %v", err)
+	}
+	_ = sess.Fechar()
+	if recebido.PerfilDiretorio != "Profile 4" || recebido.Porta != 19999 {
+		t.Fatalf("esperava Profile 4 e porta 19999, obteve %+v", recebido)
 	}
 }

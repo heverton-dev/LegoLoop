@@ -1,7 +1,7 @@
-# Manual Operacional — `legoloop-gemini-creator`
+# Manual Operacional — `legoloop-studio-creator`
 
 **Data:** 2026-11-30  
-**Processo:** `legoloop-gemini-creator`  
+**Processo:** `legoloop-studio-creator` (antigo `legoloop-gemini-creator`)  
 **Alvos suportados:** `chrome` (CDP porta 9222) e `gemini-app` (`Gemini.exe` via Windows UI Automation)
 
 ## 1. Propósito

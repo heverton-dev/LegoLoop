@@ -60,10 +60,11 @@ LegoLoop/
 │   ├── diorama/roteiro/     # Processo legoloop-diorama-roteiro: pré-voo, descoberta por nicho e validação epistêmica
 │   ├── diorama/ativos/      # Processo legoloop-diorama-ativos: elenco, sprites, cenários SVG/Flow e storyboard cenas.json
 │   ├── kraften/             # Processo legoloop-kraften-deploy (alias depreciado de studio-deploy)
-│   ├── geminicreator/       # Processo legoloop-gemini-creator: criação automatizada no Gemini (Chrome CDP / Gemini.exe UIA)
+│   ├── geminicreator/       # Processo legoloop-studio-creator: criação automatizada no Gemini (Chrome CDP / Gemini.exe UIA)
 │   ├── studiodeploy/        # Processo legoloop-studio-deploy: deploy agnóstico (Launcher cookie / Swarm SSH) e GitHub satélite
+│   ├── studiodiscovery/     # Processo legoloop-studio-discovery: ranking 30/30/20/20, contraste sRGB AAA, wave_manifest.json e auditoria binária DISCOVERY_RECEIPT.json
 │   ├── videofeature/        # Processo legoloop-video-feature: vídeos verticais 9:16 (15-30s) em 3 atos com captura mobile 390x844
-│   ├── browser/             # Navegador persistente via CDP (9222/9333) com perfil isolado e cadência conservadora
+│   ├── browser/             # Processo legoloop-browser-automation: Chrome CDP 9222 em pasta isolada, perfis Local State, SessaoCDP e BROWSER_SESSION.json
 │   ├── e2e/                 # Testes E2E herméticos dos cenários de referência (tag e2e)
 │   ├── redc/                # MEGA-PIPELINE REDC: engenharia reversa de canais, DNA, ganchos e Brand Swap
 │   ├── mcp/                 # Meta-MCP Router STDIO: bootstrap mínimo (2 tools), busca Lazy e catálogo de skills

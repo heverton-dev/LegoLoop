@@ -1,0 +1,82 @@
+{
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-studio-discovery",
+    "etapas": [
+      "n01_planejar_onda",
+      "n02_ranquear_candidatos",
+      "n03_gerar_manifesto_onda",
+      "n04_auditar_lote"
+    ]
+  },
+  "etapas": [
+    {
+      "flag_cli": "planejar",
+      "id": "n01_planejar_onda",
+      "palavras_chave": [
+        "planejar onda",
+        "nova onda studio",
+        "vertical alvo",
+        "descoberta de mercado"
+      ],
+      "slash_command": "/legoloop-studio-discovery-planejar"
+    },
+    {
+      "flag_cli": "ranquear",
+      "id": "n02_ranquear_candidatos",
+      "palavras_chave": [
+        "ranquear candidatos",
+        "top 50 top 10",
+        "score 30 30 20 20",
+        "filtrar catalogo"
+      ],
+      "slash_command": "/legoloop-studio-discovery-ranquear"
+    },
+    {
+      "flag_cli": "manifesto",
+      "id": "n03_gerar_manifesto_onda",
+      "palavras_chave": [
+        "wave_manifest",
+        "sub-lotes",
+        "contraste aaa",
+        "paleta bloqueada"
+      ],
+      "slash_command": "/legoloop-studio-discovery-manifesto"
+    },
+    {
+      "flag_cli": "auditar",
+      "id": "n04_auditar_lote",
+      "palavras_chave": [
+        "auditar onda",
+        "discovery_receipt",
+        "studio-app.json",
+        "auditoria binaria"
+      ],
+      "slash_command": "/legoloop-studio-discovery"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop studio-discovery planejar",
+    "cli:legoloop studio-discovery ranquear",
+    "cli:legoloop studio-discovery manifesto",
+    "cli:legoloop studio-discovery auditar",
+    "cli:legoloop studio-discovery executar",
+    "chat:/legoloop-studio-discovery",
+    "studio:Studio Discovery"
+  ],
+  "processo": "legoloop-studio-discovery",
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": [
+        "wave_manifest.json",
+        "DISCOVERY_RECEIPT.json"
+      ],
+      "comandos_cli": [
+        "legoloop studio-discovery",
+        "/legoloop-studio-discovery"
+      ],
+      "padrao_slug": "legoloop-studio-discovery",
+      "prioridade": 100
+    }
+  ],
+  "schema_version": "triagem.v1"
+}

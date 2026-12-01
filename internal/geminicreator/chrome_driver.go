@@ -55,12 +55,14 @@ const (
 
 // DriverChrome opera o Gemini Web via Chrome DevTools Protocol (porta 9222).
 type DriverChrome struct {
-	Porta          int
-	URLGemini      string
-	IntervaloPoll  time.Duration
-	ConectarSessao func(ctx context.Context) (SessaoCDP, error)
-	AbrirNavegador func(ctx context.Context, opts browser.OpcoesAbertura) error
-	ConectarAlvo   func(ctx context.Context, baseCDP, destino string) (SessaoCDP, error)
+	Home            string
+	PerfilDiretorio string
+	Porta           int
+	URLGemini       string
+	IntervaloPoll   time.Duration
+	ConectarSessao  func(ctx context.Context) (SessaoCDP, error)
+	AbrirNavegador  func(ctx context.Context, opts browser.OpcoesAbertura) error
+	ConectarAlvo    func(ctx context.Context, baseCDP, destino string) (SessaoCDP, error)
 }
 
 // Executar abre o Gemini no Chrome CDP, anexa os 3 arquivos, envia o prompt e salva a resposta.
@@ -111,27 +113,14 @@ func (d *DriverChrome) abrirSessao(ctx context.Context) (SessaoCDP, error) {
 	if d.ConectarSessao != nil {
 		return d.ConectarSessao(ctx)
 	}
-	porta, destino := d.resolverPortaEDestino()
-	candidatas := []string{fmt.Sprintf("http://127.0.0.1:%d", porta), fmt.Sprintf("http://[::1]:%d", porta)}
-	base, err := browser.ResolverCDPURL(ctx, nil, candidatas)
+	porta, destino, perfil := d.resolverConfigConexao()
+	base, err := d.garantirBaseCDP(ctx, porta, destino, perfil)
 	if err != nil {
-		abrir := d.AbrirNavegador
-		if abrir == nil {
-			abrir = browser.AbrirPersistente
-		}
-		if openErr := abrir(ctx, browser.OpcoesAbertura{Porta: porta, URLInicial: destino}); openErr != nil {
-			return nil, fmt.Errorf("chrome: abrir porta %d: %w", porta, openErr)
-		}
-		base = candidatas[0]
-		if d.ConectarAlvo == nil {
-			if achada := aguardarPortaCDP(ctx, candidatas, 10*time.Second); achada != "" {
-				base = achada
-			}
-		}
+		return nil, err
 	}
 	conectar := d.ConectarAlvo
 	if conectar == nil {
-		conectar = conectarAlvoCDP
+		conectar = browser.ConectarAlvoCDP
 	}
 	sess, err := conectar(ctx, base, destino)
 	if err != nil {
@@ -144,26 +133,48 @@ func (d *DriverChrome) abrirSessao(ctx context.Context) (SessaoCDP, error) {
 	return sess, nil
 }
 
-func (d *DriverChrome) resolverPortaEDestino() (int, string) {
-	porta, destino := d.Porta, d.URLGemini
+func (d *DriverChrome) garantirBaseCDP(ctx context.Context, porta int, destino, perfil string) (string, error) {
+	candidatas := []string{fmt.Sprintf("http://127.0.0.1:%d", porta), fmt.Sprintf("http://[::1]:%d", porta)}
+	if base, err := browser.ResolverCDPURL(ctx, nil, candidatas); err == nil {
+		return base, nil
+	}
+	abrir := d.AbrirNavegador
+	if abrir == nil {
+		abrir = browser.AbrirPersistente
+	}
+	openOpts := browser.OpcoesAbertura{
+		Home:            d.Home,
+		Porta:           porta,
+		URLInicial:      destino,
+		PerfilDiretorio: perfil,
+	}
+	if openErr := abrir(ctx, openOpts); openErr != nil {
+		return "", fmt.Errorf("chrome: abrir porta %d: %w", porta, openErr)
+	}
+	if d.ConectarAlvo == nil {
+		if achada := browser.AguardarPortaCDP(ctx, candidatas, 10*time.Second); achada != "" {
+			return achada, nil
+		}
+	}
+	return candidatas[0], nil
+}
+
+func (d *DriverChrome) resolverConfigConexao() (int, string, string) {
+	estado, _ := browser.CarregarEstado(d.Home)
+	porta, destino, perfil := d.Porta, d.URLGemini, strings.TrimSpace(d.PerfilDiretorio)
 	if porta <= 0 {
-		porta = browser.PortaPadrao
+		porta = estado.Porta
+		if porta <= 0 {
+			porta = browser.PortaPadrao
+		}
 	}
 	if strings.TrimSpace(destino) == "" {
 		destino = urlGeminiPadrao
 	}
-	return porta, destino
-}
-
-func aguardarPortaCDP(ctx context.Context, candidatas []string, espera time.Duration) string {
-	prazo := time.Now().Add(espera)
-	for time.Now().Before(prazo) {
-		if base, err := browser.ResolverCDPURL(ctx, nil, candidatas); err == nil {
-			return base
-		}
-		time.Sleep(300 * time.Millisecond)
+	if perfil == "" {
+		perfil = strings.TrimSpace(estado.PerfilDiretorio)
 	}
-	return ""
+	return porta, destino, perfil
 }
 
 func (d *DriverChrome) enviarEAnexar(ctx context.Context, sess SessaoCDP, sol Solicitacao) error {

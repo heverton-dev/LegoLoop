@@ -1,0 +1,483 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-01",
+  "description": "Espelho executável da ROUTE 2026-12-01_ROUTE_BROWSER_AUTOMATION",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-browser-automation",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/browser/"
+      ],
+      "context_in": [
+        "internal/browser/perfis.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/browser/perfis.go",
+        "internal/browser/perfis_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-BA-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/perfis.go') \u0026\u0026 file_exists('internal/browser/perfis_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/browser/perfis_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/browser/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-01"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/browser/"
+      ],
+      "context_in": [
+        "internal/browser/browser.go",
+        "internal/browser/cdp.go",
+        "internal/browser/sessao.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/browser/browser.go",
+        "internal/browser/cdp.go",
+        "internal/browser/sessao.go",
+        "internal/browser/sessao_test.go"
+      ],
+      "depends_on": [
+        "TICK-BA-01",
+        "SG-E01"
+      ],
+      "id": "TICK-BA-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/browser.go') \u0026\u0026 file_exists('internal/browser/cdp.go') \u0026\u0026 file_exists('internal/browser/sessao.go') \u0026\u0026 file_exists('internal/browser/sessao_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-E02.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/browser/sessao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/browser/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-02"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/geminicreator/"
+      ],
+      "context_in": [
+        "internal/geminicreator/chrome_cdp.go",
+        "internal/geminicreator/chrome_driver.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/geminicreator/chrome_cdp.go",
+        "internal/geminicreator/chrome_driver.go",
+        "internal/geminicreator/chrome_driver_test.go"
+      ],
+      "depends_on": [
+        "TICK-BA-02",
+        "SG-E02"
+      ],
+      "id": "TICK-BA-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/geminicreator/chrome_cdp.go') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver.go') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/geminicreator/chrome_driver_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/geminicreator/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-03"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/cli",
+        "-run",
+        "BrowserAutomation"
+      ],
+      "context_in": [
+        "internal/cli/cli.go",
+        "internal/cli/browser_automation.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/cli/cli.go",
+        "internal/cli/browser_automation.go",
+        "internal/cli/browser_automation_test.go"
+      ],
+      "depends_on": [
+        "TICK-BA-02",
+        "SG-E03"
+      ],
+      "id": "TICK-BA-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/cli.go') \u0026\u0026 file_exists('internal/cli/browser_automation.go') \u0026\u0026 file_exists('internal/cli/browser_automation_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/browser_automation_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/cli -run BrowserAutomation"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-04"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "context_in": [
+        "processos/legoloop-browser-automation/pipeline.dag.json",
+        "processos/legoloop-browser-automation/triagem.json",
+        "processos/legoloop-browser-automation/anticorpos.json",
+        "processos/legoloop-browser-automation/ANTICORPOS.md",
+        "processos/legoloop-browser-automation/memoria_execucao.json",
+        "skills/legoloop-browser-automation/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_BROWSER_AUTOMATION.md",
+        "espinha/registro.json",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "processos/legoloop-browser-automation/pipeline.dag.json",
+        "processos/legoloop-browser-automation/triagem.json",
+        "processos/legoloop-browser-automation/anticorpos.json",
+        "processos/legoloop-browser-automation/ANTICORPOS.md",
+        "processos/legoloop-browser-automation/memoria_execucao.json",
+        "skills/legoloop-browser-automation/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_BROWSER_AUTOMATION.md",
+        "espinha/registro.json"
+      ],
+      "depends_on": [
+        "TICK-BA-03",
+        "TICK-BA-04",
+        "SG-E04"
+      ],
+      "id": "TICK-BA-05",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_05",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-05.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe espinha verificar')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "depends_on": [
+        "TICK-BA-05"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-12-01_plan-browser-automation/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "4c00675325d70d1e79895203b1c1b37c3025d510db0141605233322a7b42bfd5",
+    "plan": "1231ca60986381e078d2381bf4d801588a56621b1b26c05a8c0b9f4adb423370",
+    "spec": "0a2b837e4d3b3e479b4cc5345c72df244ba6f78666fa38e2de330adfa77fda19"
+  },
+  "version": "1.0.0"
+}

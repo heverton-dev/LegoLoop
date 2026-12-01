@@ -56,6 +56,8 @@ type Deps struct {
 	MotionRenderer motion.VideoRenderer
 	// VideoFeatureRunner injeta o executor de mídia do video-feature (nil = sistema real; usado em testes).
 	VideoFeatureRunner videofeature.MediaRunner
+	// BrowserAutomation injeta seams do comando browser-automation (nil = ambiente real; usado em testes).
+	BrowserAutomation *BrowserAutomationDeps
 }
 
 func (d Deps) discover(ctx context.Context) provider.Inventory {
@@ -125,7 +127,10 @@ Comandos:
   studio-deploy  --env ARQ --zip PACOTE.zip [opções]                              deploy universal via Dockerfile + Swarm, .env seguro e GitHub satélite
   motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
   video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
-  gemini-creator --bastao ARQ --spec ARQ --mestre ARQ [--alvo chrome|gemini-app] [--lote] [--dry-run] [--json]  automatiza criação de apps no Gemini via Chrome 9222 ou Gemini.exe UIA
+  studio-creator --spec ARQ --mestre ARQ [--bastao ARQ] [--alvo chrome|gemini-app] [--lote] [--dry-run] [--json]  automatiza criação de apps da Suíte Studio via Chrome 9222 ou Gemini.exe UIA
+  gemini-creator [opções]  alias depreciado de studio-creator (aviso em stderr)
+  browser-automation <listar|selecionar|atual|abrir|verificar> [opções]  gerencia contas do navegador de automação (porta 9222) e verifica login
+  studio-discovery   <planejar|ranquear|manifesto|auditar|executar> [opções]  descoberta determinística de ondas, paleta AAA, manifesto e auditoria da Suíte Studio
   version
 `
 
@@ -141,13 +146,16 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"rota": cmdRota, "homologar": cmdHomologar, "canal": cmdCanal, "cartoon-shorts": cmdCartoonShorts, "legoloop-cartoon-shorts": cmdCartoonShorts,
 		"progresso": cmdProgresso, "swarm": cmdSwarm, "web-qa": cmdWebQA, "sessoes": cmdSessoes, "anticorpos": cmdAnticorpos, "graduacao": cmdGraduacao, "espinha": cmdEspinha,
 		"video-roteiro": cmdDioramaRoteiro, "video-ativos": cmdDioramaAtivos, "video-render": cmdVideoRender, "video-distribuicao": cmdVideoDistribuicao, "video-inventario": cmdVideoInventario, "video-animado": cmdVideoAnimado,
-		"diorama-roteiro": aliasDepreciado("diorama-roteiro", "video-roteiro", cmdDioramaRoteiro),
-		"diorama-ativos":  aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),
-		"kraften-deploy":  aliasDepreciado("kraften-deploy", "studio-deploy", cmdKraftenDeploy),
-		"studio-deploy":   cmdStudioDeploy,
-		"motion-style":    cmdMotionStyle,
-		"video-feature":   cmdVideoFeature,
-		"gemini-creator":  cmdGeminiCreator,
+		"diorama-roteiro":    aliasDepreciado("diorama-roteiro", "video-roteiro", cmdDioramaRoteiro),
+		"diorama-ativos":     aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),
+		"kraften-deploy":     aliasDepreciado("kraften-deploy", "studio-deploy", cmdKraftenDeploy),
+		"studio-deploy":      cmdStudioDeploy,
+		"motion-style":       cmdMotionStyle,
+		"video-feature":      cmdVideoFeature,
+		"studio-creator":     cmdGeminiCreator,
+		"gemini-creator":     aliasDepreciado("gemini-creator", "studio-creator", cmdGeminiCreator),
+		"browser-automation": cmdBrowserAutomation,
+		"studio-discovery":   cmdStudioDiscovery,
 	}
 }
 

@@ -13,7 +13,7 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/geminicreator"
 )
 
-const usoGeminiCreator = `uso: legoloop gemini-creator --spec ARQ --mestre ARQ [--bastao ARQ] [opções]
+const usoGeminiCreator = `uso: legoloop studio-creator --spec ARQ --mestre ARQ [--bastao ARQ] [opções]
 
 Opções:
   --alvo chrome|gemini-app   Alvo de execução (padrão: chrome)
@@ -44,25 +44,25 @@ func cmdGeminiCreator(ctx context.Context, args []string, d Deps) int {
 	}
 	rec, err := geminicreator.Executar(ctx, cfg, nil)
 	if err != nil {
-		fmt.Fprintf(d.Stderr, "gemini-creator: %v\n", err)
+		fmt.Fprintf(d.Stderr, "studio-creator: %v\n", err)
 		return 1
 	}
 	if comoJSON {
 		enc := json.NewEncoder(d.Stdout)
 		enc.SetIndent("", "  ")
 		if err := enc.Encode(rec); err != nil {
-			fmt.Fprintf(d.Stderr, "gemini-creator: %v\n", err)
+			fmt.Fprintf(d.Stderr, "studio-creator: %v\n", err)
 			return 1
 		}
 		return 0
 	}
-	fmt.Fprintf(d.Stdout, "gemini-creator concluido (%s): %d item(ns), recibo em %s\n",
+	fmt.Fprintf(d.Stdout, "studio-creator concluido (%s): %d item(ns), recibo em %s\n",
 		rec.Alvo, len(rec.Itens), filepath.Join(cfg.DirSaida, "CREATOR_RECEIPT.json"))
 	return 0
 }
 
 func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool, bool) {
-	fs := flag.NewFlagSet("gemini-creator", flag.ContinueOnError)
+	fs := flag.NewFlagSet("studio-creator", flag.ContinueOnError)
 	fs.SetOutput(d.Stderr)
 	fs.Usage = func() { fmt.Fprint(d.Stderr, usoGeminiCreator) }
 	var alvoStr string
@@ -92,7 +92,7 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	}
 	cfg.Alvo = geminicreator.Alvo(strings.TrimSpace(alvoStr))
 	if strings.TrimSpace(cfg.Spec) == "" || strings.TrimSpace(cfg.Mestre) == "" {
-		fmt.Fprintln(d.Stderr, "gemini-creator: informe --spec e --mestre (--bastao e opcional na 1a aplicacao)")
+		fmt.Fprintln(d.Stderr, "studio-creator: informe --spec e --mestre (--bastao e opcional na 1a aplicacao)")
 		return cfg, false, false
 	}
 	return cfg, comoJSON, true

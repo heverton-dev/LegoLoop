@@ -1,0 +1,118 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "SD",
+  "plano": "docs/plans/2026-12-01_PLAN_STUDIO_DISCOVERY.md",
+  "atualizado_em": "2026-12-01T19:38:05Z",
+  "resumo": {
+    "total": 5,
+    "aprovados": 0,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 5
+  },
+  "tickets": [
+    {
+      "id": "TICK-SD-01",
+      "epico": "E01",
+      "titulo": "Ranking deterministico 30/30/20/20, taxonomia AC-TAXONOMY-001 e contraste sRGB WCAG AAA",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studiodiscovery/ \u0026\u0026 go vet ./internal/studiodiscovery/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studiodiscovery/types.go",
+        "internal/studiodiscovery/ranking.go",
+        "internal/studiodiscovery/cores.go",
+        "internal/studiodiscovery/ranking_cores_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-01T19:38:05Z"
+    },
+    {
+      "id": "TICK-SD-02",
+      "epico": "E02",
+      "titulo": "Gerador de wave_manifest.json e fatiamento em sub-lotes seguros AC-BATCH-001",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studiodiscovery/ \u0026\u0026 go vet ./internal/studiodiscovery/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studiodiscovery/manifesto.go",
+        "internal/studiodiscovery/manifesto_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-01T19:38:05Z"
+    },
+    {
+      "id": "TICK-SD-03",
+      "epico": "E03",
+      "titulo": "Auditor binario deterministico de N+1 arquivos, 12 chaves AC-MANIFEST-001 e DISCOVERY_RECEIPT.json",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studiodiscovery/ \u0026\u0026 go vet ./internal/studiodiscovery/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studiodiscovery/auditor.go",
+        "internal/studiodiscovery/auditor_test.go",
+        "internal/studiodiscovery/runner.go",
+        "internal/studiodiscovery/runner_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-01T19:38:05Z"
+    },
+    {
+      "id": "TICK-SD-04",
+      "epico": "E04",
+      "titulo": "Subcomando CLI legoloop studio-discovery com integracao opcional Chrome 9222 via internal/browser",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/cli -run StudioDiscovery \u0026\u0026 go vet ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/cli/cli.go",
+        "internal/cli/studio_discovery.go",
+        "internal/cli/studio_discovery_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-01T19:38:05Z"
+    },
+    {
+      "id": "TICK-SD-05",
+      "epico": "E05",
+      "titulo": "Canonizacao 5 de 5, Skill, manual em linguagem simples, governanca e portoes verdes",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe espinha verificar",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-studio-discovery/pipeline.dag.json",
+        "processos/legoloop-studio-discovery/triagem.json",
+        "processos/legoloop-studio-discovery/anticorpos.json",
+        "processos/legoloop-studio-discovery/ANTICORPOS.md",
+        "processos/legoloop-studio-discovery/memoria_execucao.json",
+        "skills/legoloop-studio-discovery/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_STUDIO_DISCOVERY.md",
+        "espinha/registro.json"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-01T19:38:05Z"
+    }
+  ]
+}

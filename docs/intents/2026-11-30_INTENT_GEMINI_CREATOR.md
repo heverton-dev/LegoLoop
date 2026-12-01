@@ -13,7 +13,7 @@ covers: [Q1, Q2, Q3]
 > **Data:** 2026-11-30  
 > **Autor:** Antigravity (Google DeepMind)  
 > **Iniciativa:** Automação de Fábrica de Aplicações via Gemini (`legoloop-gemini-creator`)  
-> **Alvo:** `internal/geminicreator`, `internal/browser`, `cmd/legoloop`, `skills/legoloop-gemini-creator`, `processos/legoloop-gemini-creator`  
+> **Alvo:** `internal/geminicreator`, `internal/browser`, `cmd/legoloop`, `skills/legoloop-studio-creator`, `processos/legoloop-studio-creator`  
 > **Sessão:** f7a2daf8-b229-450e-bb8f-58d8a0e2c749  
 > **Confiança da Entrevista:** 96%  
 > **Template:** TEMPLATE_INTENT.md v2.0.0  
@@ -36,7 +36,7 @@ covers: [Q1, Q2, Q3]
 * [ ] Objetivo 1: Criar o motor `internal/geminicreator` com parser determinístico do bastão de handoff (extração do prompt da seção `0.2`, slug, nome, próxima aplicação e fila pendente) e validação pré-voo dos 3 arquivos de entrada.
 * [ ] Objetivo 2: Implementar dois drivers de execução sob uma interface única (`ExecutorGemini`): driver `chrome` (CDP na porta 9222 reaproveitando `internal/browser`, com criação de chat, upload dos 3 arquivos, envio do prompt, detecção de fim de geração e coleta de resposta/downloads) e driver `gemini-app` (lançamento e controle do `Gemini.exe` via Windows UI Automation sem modificar binários nem burlar proteções).
 * [ ] Objetivo 3: Expor o subcomando CLI `legoloop gemini-creator` com seleção explícita de `--alvo chrome|gemini-app` (padrão `chrome`), modo `--dry-run`, modo unitário e modo `--lote`, gravando recibo auditável `CREATOR_RECEIPT.json`.
-* [ ] Objetivo 4: Canonizar o Processo 5 de 5 em `processos/legoloop-gemini-creator/`, criar a Skill em `skills/legoloop-gemini-creator/SKILL.md`, manual, livro e fechar com todos os portões verdes (`go test`, `go vet`, `funclen`, `taxlinter`, `espinha verificar`, `gofmt`).
+* [ ] Objetivo 4: Canonizar o Processo 5 de 5 em `processos/legoloop-studio-creator/`, criar a Skill em `skills/legoloop-studio-creator/SKILL.md`, manual, livro e fechar com todos os portões verdes (`go test`, `go vet`, `funclen`, `taxlinter`, `espinha verificar`, `gofmt`).
 
 ### O que NÃO ESTÁ no Escopo (Não-Objetivos / Out-of-Scope):
 * ⛔ Não faremos refatorações oportunistas fora das Peças declaradas em `Alvo`.
@@ -50,7 +50,7 @@ covers: [Q1, Q2, Q3]
 
 | Identificador | Tipo da Peça | Especialidade / Skill | Papel no Processo |
 | :--- | :--- | :--- | :--- |
-| `PECA-01` | `skill` | `skills/legoloop-gemini-creator` | Interface de orquestração e contrato de execução do Processo. |
+| `PECA-01` | `skill` | `skills/legoloop-studio-creator` | Interface de orquestração e contrato de execução do Processo. |
 | `PECA-02` | `unit_no` | `internal/geminicreator` | Motor Go de parser do bastão, fila, drivers `chrome` (CDP 9222) e `gemini-app` (UIA) e recibo. |
 | `PECA-03` | `unit_no` | `cmd/legoloop` | Subcomando CLI `legoloop gemini-creator` com flags `--alvo`, `--bastao`, `--spec`, `--mestre`, `--lote` e `--dry-run`. |
 | `PECA-04` | `script` | `go test -count=1 ./...` | Regressão mecânica, cobertura e integridade hermética. |
@@ -59,7 +59,7 @@ covers: [Q1, Q2, Q3]
 ---
 
 ## 4. Governança Operacional e Restrições Inegociáveis
-* **Gatilho Operacional de Disparo (Trigger):** `manual` via CLI (`legoloop gemini-creator`) ou via DAG (`legoloop run processos/legoloop-gemini-creator/dag.json`).
+* **Gatilho Operacional de Disparo (Trigger):** `manual` via CLI (`legoloop gemini-creator`) ou via DAG (`legoloop run processos/legoloop-studio-creator/dag.json`).
 * **Nível de Risco & Blast Radius:** `Baixo (workspace local e sessão local do navegador/app)`.
 * **Política de Privacidade & Orçamento Cognitivo:** Motor 100% determinístico em Go (zero chamadas LLM locais extras); o envio ocorre exclusivamente na sessão Gemini já autenticada pelo usuário. Nenhum segredo ou credencial é armazenado pelo Processo.
 * **Contrato de Evidência Factual (Definition of Done Visual/Real):** Execução real validada com os arquivos de referência (`roadmap_suite_studio_financas_handoff_05_terminal.md`, `spec_05_studio_terminal.md`, `spec_suite_studio_apps-v2.md`), testes unitários herméticos com cobertura >= 90%, `CREATOR_RECEIPT.json` gerado e portões do LegoLoop verdes.
