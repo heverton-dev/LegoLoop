@@ -68,6 +68,8 @@ type Solicitacao struct {
 	DirPacotes           string        `json:"dir_pacotes,omitempty"`
 	DirRoadmaps          string        `json:"dir_roadmaps,omitempty"`
 	RodadasAprimoramento int           `json:"rodadas_aprimoramento,omitempty"`
+	PromptsPorRodada     []string      `json:"prompts_por_rodada,omitempty"`
+	PromptsFinais        []string      `json:"prompts_finais,omitempty"`
 	Timeout              time.Duration `json:"timeout"`
 	DryRun               bool          `json:"dry_run"`
 	TituloConversa       string        `json:"titulo_conversa,omitempty"`

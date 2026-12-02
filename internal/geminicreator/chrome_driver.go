@@ -24,13 +24,12 @@ const (
 		return "OK";
 	})()`
 	jsAtivarModoExec = `(async () => {
-		const alvoPt = "tare" + "fas";
-		const alvoEn = "tas" + "ks";
+		const alvos = ["tare" + "fas", "tas" + "ks", "tas" + "k"];
 		for (let i = 0; i < 20; i++) {
 			const btns = [...document.querySelectorAll('button.gem-segmented-button-action, button')];
 			const alvo = btns.find(b => {
 				const t = (b.innerText || "").trim().toLowerCase();
-				return t === alvoPt || t === alvoEn;
+				return alvos.includes(t);
 			});
 			if (alvo) {
 				alvo.click();
@@ -394,14 +393,19 @@ func montarJSFixarConversa() string {
 }
 
 func (d *DriverChrome) executarRodadasAprimoramento(ctx context.Context, sess SessaoCDP, sol Solicitacao, resposta *string, res *ResultadoItem) error {
+	prompts := promptsRodadaEfetivos(sol.PromptsPorRodada)
 	for r := 0; r < sol.RodadasAprimoramento; r++ {
-		if err := d.enviarFollowUp(ctx, sess, PromptSolicitarIdeias, resposta, sol.Timeout); err != nil {
-			return err
-		}
-		if err := d.enviarFollowUp(ctx, sess, PromptImplementarIdeias, resposta, sol.Timeout); err != nil {
-			return err
+		for _, p := range prompts {
+			if err := d.enviarFollowUp(ctx, sess, p, resposta, sol.Timeout); err != nil {
+				return err
+			}
 		}
 		res.RodadasExecutadas++
+	}
+	for _, p := range limparListaPrompts(sol.PromptsFinais) {
+		if err := d.enviarFollowUp(ctx, sess, p, resposta, sol.Timeout); err != nil {
+			return err
+		}
 	}
 	return nil
 }
@@ -437,7 +441,7 @@ func (d *DriverChrome) baixarPacoteZIP(ctx context.Context, sess SessaoCDP, sol 
 		cfgDL.DefinirPastaDownload(ctx, dir)
 	}
 	js := fmt.Sprintf(`(() => {
-		const btn = document.querySelector('button[aria-label*="Fazer o download de %s"], button[aria-label*="Download %s"], button[aria-label*="Fazer o download de "]');
+		const btn = document.querySelector('button[aria-label*="Fazer o download de %s"], button[aria-label*="Download %s"], button[aria-label*="Fazer o download de "], button[aria-label*="Download "]');
 		if (!btn) return "SEM_DOWNLOAD";
 		btn.click();
 		return "OK_DOWNLOAD";

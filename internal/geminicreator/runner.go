@@ -22,6 +22,9 @@ type Config struct {
 	Nicho                string
 	FixarConversa        bool
 	RodadasAprimoramento int
+	PromptsAfunilamento  string
+	PromptsPorRodada     []string
+	PromptsFinais        []string
 	DirSpecs             string
 	DirSaida             string
 	DirPacotes           string
@@ -51,6 +54,9 @@ func Executar(ctx context.Context, cfg Config, drv Driver) (Recibo, error) {
 		return Recibo{}, err
 	}
 	if err := aplicarProjetoPadrao(&cfg); err != nil {
+		return Recibo{}, err
+	}
+	if err := aplicarPromptsAfunilamento(&cfg); err != nil {
 		return Recibo{}, err
 	}
 	if drv == nil && !cfg.DryRun {
@@ -150,6 +156,8 @@ func executarItem(ctx context.Context, cfg Config, drv Driver, bastaoArq, specAr
 		DirPacotes:           cfg.DirPacotes,
 		DirRoadmaps:          cfg.DirRoadmaps,
 		RodadasAprimoramento: cfg.RodadasAprimoramento,
+		PromptsPorRodada:     cfg.PromptsPorRodada,
+		PromptsFinais:        cfg.PromptsFinais,
 		Timeout:              cfg.Timeout,
 		TituloConversa:       titulo,
 		FixarConversa:        cfg.FixarConversa,

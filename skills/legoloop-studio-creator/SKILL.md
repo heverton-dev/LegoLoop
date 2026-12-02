@@ -39,3 +39,4 @@ legoloop studio-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" 
 - Recibo auditável gravado atomicamente em `<dir>/CREATOR_RECEIPT.json`.
 - Resposta capturada salva em `<dir>/<slug>-resposta.md`.
 - Se houver tela de login ou verificação humana, o Processo interrompe com `ErrSessaoBloqueada` sem tentar contornar.
+- Para personalizar as rodadas e os prompts de afunilamento de melhorias sem alterar código, edite `docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json` (ou passe `--prompts-afunilamento <arquivo.json>`).

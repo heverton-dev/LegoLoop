@@ -23,7 +23,8 @@ Opções:
   --prompt TEXTO             Prompt inicial opcional para a 1ª aplicação sem bastão
   --projeto DIR              Pasta temática do projeto (cria pacotes, roadmaps, specs, referencias)
   --origem-referencias DIR   Pasta origem das referências fixas a copiar para o projeto
-  --rodadas N                Rodadas de solicitação + implementação de melhorias (padrão: 2)
+  --rodadas N                Rodadas de solicitação + implementação de melhorias (padrão: JSON ou 2)
+  --prompts-afunilamento ARQ JSON opcional com rodadas_padrao, prompts_por_rodada e prompts_finais
   --nicho TEXTO              Profissão/nicho para o título da conversa (ex.: Analistas)
   --fixar                    Fixa a conversa ao concluir (padrão: true)
   --saida DIR                Diretório de saída e recibo (padrão: ./saida-gemini)
@@ -75,7 +76,8 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	fs.StringVar(&cfg.PromptInicial, "prompt", "", "prompt inicial opcional para a 1a aplicacao")
 	fs.StringVar(&cfg.Projeto, "projeto", "", "pasta tematica (pacotes, roadmaps, specs, referencias)")
 	fs.StringVar(&cfg.OrigemReferencias, "origem-referencias", "", "origem das referencias fixas")
-	fs.IntVar(&cfg.RodadasAprimoramento, "rodadas", 2, "rodadas de melhoria antes de salvar artefatos")
+	fs.IntVar(&cfg.RodadasAprimoramento, "rodadas", -1, "rodadas de melhoria antes de salvar artefatos")
+	fs.StringVar(&cfg.PromptsAfunilamento, "prompts-afunilamento", "", "JSON com prompts de afunilamento")
 	fs.StringVar(&cfg.Nicho, "nicho", "", "profissao ou nicho para nome da conversa")
 	fs.BoolVar(&cfg.FixarConversa, "fixar", true, "fixar conversa no Gemini ao concluir")
 	fs.StringVar(&cfg.DirSaida, "saida", "", "diretorio de saida")
@@ -89,6 +91,9 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	fs.BoolVar(&comoJSON, "json", false, "saida em JSON")
 	if err := fs.Parse(args); err != nil {
 		return cfg, false, false
+	}
+	if cfg.RodadasAprimoramento < 0 && strings.TrimSpace(cfg.PromptsAfunilamento) == "" && geminicreator.ResolverCaminhoPromptsPadrao(".") == "" {
+		cfg.RodadasAprimoramento = 2
 	}
 	cfg.Alvo = geminicreator.Alvo(strings.TrimSpace(alvoStr))
 	if strings.TrimSpace(cfg.Spec) == "" || strings.TrimSpace(cfg.Mestre) == "" {
