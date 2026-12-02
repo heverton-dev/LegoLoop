@@ -71,7 +71,7 @@
         "artifact": "prevoo.json",
         "gate": "exit_code == 0"
       },
-      "ref": "legoloop gemini-creator --dry-run",
+      "ref": "legoloop studio-creator --dry-run",
       "rollback_strategy": "abort_and_pause",
       "routing": {
         "effort": "low",

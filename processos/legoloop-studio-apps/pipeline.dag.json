@@ -7,6 +7,7 @@
   "date": "2026-12-01",
   "description": "Macroprocesso composto da Suíte Studio: encadeia preparação da sessão Chrome 9222 (legoloop-browser-automation), descoberta e auditoria de especificações (legoloop-studio-discovery), fabricação automatizada dos pacotes (legoloop-studio-creator) e publicação em produção (legoloop-studio-deploy).",
   "upstream_signatures": {
+    "referencias_padrao": "docs/references/ref-legoloop-studio-apps",
     "browser_automation": "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md",
     "studio_discovery": "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md",
     "studio_creator": "docs/specs/2026-11-30_SPEC_GEMINI_CREATOR.md",

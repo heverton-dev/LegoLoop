@@ -19,5 +19,6 @@ Use esta Skill quando quiser executar o Processo composto completo de uma onda d
 4. `legoloop-studio-deploy` (`DEPLOY_RECEIPT.json`): publica cada pacote com `.env` seguro, Docker/Swarm e GitHub satélite, movendo para `pacotes/em-producao/`.
 
 ## Invariantes
+- Pasta oficial de referências normativas: `C:\Users\trcnologia\Desktop\LegoLoop\docs\references\ref-legoloop-studio-apps` (`spec_suite_studio_apps.md`, `PROMPT_MESTRE_NOVO_APP.md`, `INCLUIR_TODO_PROMPT_NOVO.md`).
 - Nunca pule a auditoria do `legoloop-studio-discovery` (`DISCOVERY_RECEIPT.json`) antes de fabricar pacotes.
 - Nunca exponha senhas ou tokens do `.env` no chat; o acesso Google usa apenas cookies persistidos pelo `legoloop-browser-automation`.

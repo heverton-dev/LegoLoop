@@ -20,7 +20,7 @@ Ele junta em uma única linha de produção os quatro Processos responsáveis po
    - **Entrega:** pasta da onda com `wave_manifest.json`, `DISCOVERY_RECEIPT.json`, `spec_01_*.md` até `spec_10_*.md` e o bastão inicial `roadmap_*_handoff_01_*.md`.
 
 3. **Etapa 3 — Fabricar os aplicativos (`legoloop-studio-creator`)**
-   - Pega cada especificação auditada, a especificação mestre e o bastão de handoff da etapa anterior, envia para o Gemini (Chrome 9222 ou `Gemini.exe`), faz as rodadas de melhoria e salva os `.zip` prontos.
+   - Pega cada especificação auditada, a especificação mestre e as referências oficiais (`docs/references/ref-legoloop-studio-apps`) junto ao bastão de handoff da etapa anterior, envia para o Gemini (Chrome 9222 ou `Gemini.exe`), faz as rodadas de melhoria e salva os `.zip` prontos.
    - **Entrega:** pacotes em `pacotes/para-deploy/` e `CREATOR_RECEIPT.json`.
 
 4. **Etapa 4 — Publicar em produção (`legoloop-studio-deploy`)**

@@ -30,6 +30,11 @@
       "slash_command": "/legoloop-studio-creator"
     }
   ],
+  "pontos_entrada": [
+    "cli:legoloop studio-creator",
+    "chat:/legoloop-studio-creator",
+    "studio:Studio Creator"
+  ],
   "processo": "legoloop-studio-creator",
   "regras_deterministicas": [
     {

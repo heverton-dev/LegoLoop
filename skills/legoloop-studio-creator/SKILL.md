@@ -22,7 +22,7 @@ legoloop studio-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" 
 
 ### Execução unitária no Chrome 9222 com projeto padronizado e 2 rodadas de melhoria
 ```powershell
-legoloop studio-creator --alvo chrome --projeto "C:\Users\trcnologia\Desktop\APPS\Apps Analistas" --origem-referencias "C:\Users\trcnologia\Desktop\APPS\Apps Analistas\referencias" --nicho "Analistas" --rodadas 2 --spec "<spec.md>" --mestre "<mestre.md>" --bastao "<bastao.md>"
+legoloop studio-creator --alvo chrome --projeto "C:\Users\trcnologia\Desktop\APPS\Apps Analistas" --origem-referencias "C:\Users\trcnologia\Desktop\LegoLoop\docs\references\ref-legoloop-studio-apps" --nicho "Analistas" --rodadas 2 --spec "<spec.md>" --mestre "C:\Users\trcnologia\Desktop\LegoLoop\docs\references\ref-legoloop-studio-apps\spec_suite_studio_apps.md" --bastao "<bastao.md>"
 ```
 
 ### Execução unitária no Gemini.exe (Windows UI Automation)

@@ -9,7 +9,7 @@ description: Executa descoberta determinística de oportunidades para novas onda
 Use esta Skill quando o usuário ou o Processo composto `legoloop-studio-apps` precisar abrir uma nova onda de aplicativos da Suíte Studio (como Finanças, Jurídico, Saúde, Logística ou Marketing): planejar o vertical, ranquear 50 candidatos para Top 10, gerar `wave_manifest.json` com cores WCAG AAA exclusivas e sub-lotes seguros ou auditar os `N+1` arquivos Markdown antes de enviá-los ao `legoloop-studio-creator`.
 
 ## Pré-requisitos
-1. Arquivos locais em Markdown para contratos normativos (`AC-INGEST-001`); nunca depender de URLs privadas de conversas compartilhadas.
+1. Arquivos locais em Markdown para contratos normativos (`AC-INGEST-001`, pasta oficial `C:\Users\trcnologia\Desktop\LegoLoop\docs\references\ref-legoloop-studio-apps`); nunca depender de URLs privadas de conversas compartilhadas.
 2. Para o modo `--alvo chrome` (padrão opcional em `executar`), sessão autenticada preparada via `legoloop-browser-automation` na porta CDP `9222`.
 3. Para operação offline ou determinística pura, usar `--alvo local` (não exige navegador aberto).
 
