@@ -69,10 +69,11 @@ func (i *Instalacao) Executar(ctx context.Context, stdout io.Writer) error {
 		fmt.Fprintf(stdout, "O PATH aponta para %s: nada a copiar.\n", saida)
 		return nil
 	}
-	if err := trocarBinario(destino, saida); err != nil {
+	anterior, err := trocarBinario(destino, saida)
+	if err != nil {
 		return fmt.Errorf("instalar em %s: %w", destino, err)
 	}
-	fmt.Fprintf(stdout, "Binário do PATH atualizado: %s (anterior em %s.old). Agora reinicie o Studio e o servidor MCP, que seguem com o binário velho na memória.\n", destino, filepath.Base(destino))
+	fmt.Fprintf(stdout, "Binário do PATH atualizado: %s (anterior em %s). Agora reinicie o Studio e o servidor MCP, que seguem com o binário velho na memória.\n", destino, filepath.Base(anterior))
 	return nil
 }
 
@@ -83,23 +84,24 @@ func mesmoArquivo(a, b string) bool {
 }
 
 // trocarBinario copia novo para um temporário ao lado do destino, renomeia o destino para .old
-// (o Windows aceita renomear executável em uso) e promove o temporário.
-func trocarBinario(destino, novo string) error {
+// (o Windows aceita renomear executável em uso) e promove o temporário. Se o .old anterior não puder
+// ser apagado (executável ainda em uso), o antigo vai para <nome>.old.<nanossegundos>. Devolve onde ficou.
+func trocarBinario(destino, novo string) (string, error) {
 	tmp := destino + ".novo"
 	if err := copiarArquivo(novo, tmp); err != nil {
-		return errors.Join(err, removerSeExiste(tmp))
+		return "", errors.Join(err, removerSeExiste(tmp))
 	}
 	old := destino + ".old"
 	if err := removerSeExiste(old); err != nil {
-		return errors.Join(err, removerSeExiste(tmp))
+		old = fmt.Sprintf("%s.old.%d", destino, time.Now().UnixNano())
 	}
 	if err := os.Rename(destino, old); err != nil && !errors.Is(err, os.ErrNotExist) {
-		return errors.Join(err, removerSeExiste(tmp))
+		return "", errors.Join(err, removerSeExiste(tmp))
 	}
 	if err := os.Rename(tmp, destino); err != nil {
-		return errors.Join(err, os.Rename(old, destino))
+		return "", errors.Join(err, os.Rename(old, destino))
 	}
-	return nil
+	return old, nil
 }
 
 func removerSeExiste(cam string) error {

@@ -188,18 +188,31 @@ func TestInstalarSemBinarioAnteriorNoDestinoCriaOAtual(t *testing.T) {
 }
 
 func TestInstalarFalhasDeCopiaEDeLimpeza(t *testing.T) {
-	inst, _, destino, _ := cenario(t)
+	inst, _, _, _ := cenario(t)
 	inst.Construir = func(context.Context, string, string) error { return nil } // não grava o binário novo
 	if err := inst.Executar(context.Background(), &bytes.Buffer{}); err == nil {
 		t.Fatal("sem binário novo a cópia deve falhar")
 	}
-	inst, _, destino, _ = cenario(t)
+}
+
+// Achado: o .old anterior pode ser um executável em uso (o Windows não deixa apagar). O antigo vai
+// para um nome único e a instalação segue.
+func TestInstalarComOldTravadoUsaNomeUnico(t *testing.T) {
+	inst, _, destino, _ := cenario(t)
 	if err := os.Remove(destino + ".old"); err != nil {
 		t.Fatal(err)
 	}
 	gravar(t, filepath.Join(destino+".old", "dentro.txt"), "x") // .old vira pasta cheia: remover falha
-	if err := inst.Executar(context.Background(), &bytes.Buffer{}); err == nil || ler(t, destino) != "velho" {
-		t.Fatalf("limpeza do .old falha e o binário fica: %v", err)
+	var out bytes.Buffer
+	if err := inst.Executar(context.Background(), &out); err != nil || ler(t, destino) != "novo" {
+		t.Fatalf("deve instalar mesmo assim: %v", err)
+	}
+	achados, err := filepath.Glob(destino + ".old.*")
+	if err != nil || len(achados) != 1 || ler(t, achados[0]) != "velho" {
+		t.Fatalf("o antigo vai para nome único: %v %v", achados, err)
+	}
+	if !strings.Contains(out.String(), filepath.Base(achados[0])) {
+		t.Fatalf("deve dizer onde ficou o antigo: %q", out.String())
 	}
 }
 
