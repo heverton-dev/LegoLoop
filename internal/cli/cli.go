@@ -18,6 +18,7 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/motion"
 	"github.com/heverton-dev/LegoLoop/internal/provider"
+	"github.com/heverton-dev/LegoLoop/internal/studioarchitect"
 	"github.com/heverton-dev/LegoLoop/internal/videofeature"
 	"github.com/heverton-dev/LegoLoop/internal/videorea"
 )
@@ -38,6 +39,8 @@ type Deps struct {
 	Fabricar *FabricarDeps
 	// Matriz injeta varredura, cérebro e relógio do comando matriz (nil = ambiente real; usado em testes).
 	Matriz *MatrizDeps
+	// Architect injeta executor, relógio e servidor do comando studio-architect (nil = ambiente real; usado em testes).
+	Architect *studioarchitect.Deps
 	// VideoRunner injeta o executor do yt-dlp do video-rea ingest (nil = yt-dlp real; usado em testes).
 	VideoRunner videorea.Runner
 	// Rota injeta inventário e perfis do comando rota (nil = ambiente real; usado em testes).
@@ -125,6 +128,7 @@ Comandos:
   video-inventario <validar|verificar> --estilo ID [opções]                 validação humana de estilo e conferência por hash do inventário
   kraften-deploy --zip PACOTE.zip --app ID --subdominio SUB --alvo HOST [opções]  alias depreciado de studio-deploy
   studio-deploy  --env ARQ --zip PACOTE.zip [opções]                              deploy universal via Dockerfile + Swarm, .env seguro e GitHub satélite
+  studio-architect <classificar|especificacao|fundacao|fatia|gate|empacotar> [opções]  nós determinísticos do Processo de engenharia de apps Go da Suíte Studio
   motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
   video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
   studio-creator --spec ARQ --mestre ARQ [--bastao ARQ] [--alvo chrome|gemini-app] [--lote] [--dry-run] [--json]  automatiza criação de apps da Suíte Studio via Chrome 9222 ou Gemini.exe UIA
@@ -150,6 +154,7 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"diorama-ativos":     aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),
 		"kraften-deploy":     aliasDepreciado("kraften-deploy", "studio-deploy", cmdKraftenDeploy),
 		"studio-deploy":      cmdStudioDeploy,
+		"studio-architect":   cmdStudioArchitect,
 		"motion-style":       cmdMotionStyle,
 		"video-feature":      cmdVideoFeature,
 		"studio-creator":     cmdGeminiCreator,

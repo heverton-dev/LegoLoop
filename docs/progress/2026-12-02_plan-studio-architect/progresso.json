@@ -1,0 +1,182 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "SA",
+  "plano": "docs/plans/2026-12-02_PLAN_STUDIO_ARCHITECT.md",
+  "atualizado_em": "2026-12-02T11:05:05Z",
+  "resumo": {
+    "total": 8,
+    "aprovados": 8,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-SA-01",
+      "epico": "E01",
+      "titulo": "Contratos e n01 classificar o porte com motor por tier, slug taxonomico e carga lazy por no",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t0.028s |",
+      "alvos": [
+        "internal/studioarchitect/types.go",
+        "internal/studioarchitect/classificar.go",
+        "internal/studioarchitect/classificar_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.2",
+        "AC-E01.3"
+      ],
+      "atualizado_em": "2026-12-02T09:59:30Z"
+    },
+    {
+      "id": "TICK-SA-02",
+      "epico": "E02",
+      "titulo": "Gate determinístico do n02: 4 secoes da especificacao, aprovacao humana registrada e matriz de rastreabilidade em refatoracao legada",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t0.055s |",
+      "alvos": [
+        "internal/studioarchitect/especificacao.go",
+        "internal/studioarchitect/especificacao_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.2",
+        "AC-E02.3"
+      ],
+      "atualizado_em": "2026-12-02T10:03:30Z"
+    },
+    {
+      "id": "TICK-SA-03",
+      "epico": "E03",
+      "titulo": "n03 fundacao: embutir os 5 templates, parametrizar por slug, recusar sobrescrita e respeitar a jaula de escrita",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t0.097s |",
+      "alvos": [
+        "internal/studioarchitect/fundar.go",
+        "internal/studioarchitect/fundar_test.go",
+        "internal/studioarchitect/templates/AGENTS.md",
+        "internal/studioarchitect/templates/arch_test.go",
+        "internal/studioarchitect/templates/docker-stack.yml",
+        "internal/studioarchitect/templates/studio-app.json",
+        "internal/studioarchitect/templates/tokens.css"
+      ],
+      "criterios": [
+        "AC-E03.1",
+        "AC-E03.2",
+        "AC-E03.3"
+      ],
+      "atualizado_em": "2026-12-02T10:20:28Z"
+    },
+    {
+      "id": "TICK-SA-04",
+      "epico": "E04",
+      "titulo": "Gate determinístico do n04: go vet, go test -race e arch_test verdes por fatia, com executor injetavel e timeout",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t10.687s |",
+      "alvos": [
+        "internal/studioarchitect/executor.go",
+        "internal/studioarchitect/fatia.go",
+        "internal/studioarchitect/fatia_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-02T10:24:40Z"
+    },
+    {
+      "id": "TICK-SA-05",
+      "epico": "E05",
+      "titulo": "n05 Quality Gate: checks binarios do AC-GATE-001, govulncheck falha fechado e check visual declarado",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t15.096s |",
+      "alvos": [
+        "internal/studioarchitect/gate.go",
+        "internal/studioarchitect/gate_web.go",
+        "internal/studioarchitect/gate_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1",
+        "AC-E05.2",
+        "AC-E05.3"
+      ],
+      "atualizado_em": "2026-12-02T10:37:55Z"
+    },
+    {
+      "id": "TICK-SA-06",
+      "epico": "E05",
+      "titulo": "n05 empacotar studio-slug.zip sem pasta wrapper, sem arquivo proibido e com gate.json aprovado",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -cover ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t17.560s\tcoverage: 97.7% of statements |",
+      "alvos": [
+        "internal/studioarchitect/empacotar.go",
+        "internal/studioarchitect/empacotar_test.go"
+      ],
+      "criterios": [
+        "AC-E05.4"
+      ],
+      "atualizado_em": "2026-12-02T10:41:14Z"
+    },
+    {
+      "id": "TICK-SA-07",
+      "epico": "E06",
+      "titulo": "Subcomando legoloop studio-architect, DAG de 5 nos, skill com referencias e templates e anticorpos iniciais",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -cover ./internal/studioarchitect/ ./internal/cli/ \u0026\u0026 go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 legoloop validate processos/legoloop-studio-architect/pipeline.dag.json",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioarchitect\t21.336s\tcoverage: 97.9% of statements | ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t54.469s\tcoverage: 78.8% of statements | ✓ legoloop-studio-archi...",
+      "alvos": [
+        "internal/cli/studio_architect.go",
+        "internal/cli/studio_architect_test.go",
+        "processos/legoloop-studio-architect/pipeline.dag.json",
+        "processos/legoloop-studio-architect/anticorpos.json",
+        "skills/legoloop-studio-architect/SKILL.md",
+        "skills/legoloop-studio-architect/references/antibodies-and-gates.md"
+      ],
+      "criterios": [
+        "AC-E06.1",
+        "AC-E06.2",
+        "AC-E06.3"
+      ],
+      "atualizado_em": "2026-12-02T11:00:47Z"
+    },
+    {
+      "id": "TICK-SA-08",
+      "epico": "E06",
+      "titulo": "Fechamento canonico em 9 etapas com legoloop fechar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "legoloop fechar legoloop-studio-architect --dry-run --json",
+      "exit_code": 0,
+      "prova": "{ |   \"slug\": \"studio-architect\", |   \"canonical_name\": \"legoloop-studio-architect\", |   \"sucesso\": true, |   \"etapas\": [ |     { |       \"etapa\": 1, |       \"nome\": \"Manual Operacional\", |       \"status\": \"ok\", |    ...",
+      "alvos": [
+        "docs/PROCESSOS_CANONIZADOS.md",
+        "docs/manuals/2026-12-02_MANUAL_STUDIO_ARCHITECT.md"
+      ],
+      "criterios": [
+        "AC-E06.4"
+      ],
+      "atualizado_em": "2026-12-02T11:05:05Z"
+    }
+  ]
+}

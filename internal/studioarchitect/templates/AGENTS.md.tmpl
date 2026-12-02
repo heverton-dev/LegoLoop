@@ -1,0 +1,29 @@
+# AGENTS.md - Adaptador Multi-Harness (Studio Apps Go v8.0)
+
+Este repositorio segue a Especificacao Mestre Studio Apps v8.0 Gold Master.
+Fonte completa: skill `studio-apps-go-architect` (ou `docs/spec_suite_studio_apps_v8_0_gold_master.md`).
+
+## Invariantes Inegociaveis
+
+1. **Arquitetura Go VSA:** Organize negocios em `internal/<dominio>/` (`handler.go`, `service.go`, `repository.go`, `model.go`, `service_test.go`) e infraestrutura em `internal/platform/`. Proibidas importacoes diretas entre dominios e pastas globais `controllers/` ou `models/`.
+2. **Stdlib & Go Moderno:** Use Go 1.22+ `net/http`, `//go:embed web`, `CGO_ENABLED=0`, `os.Root` para `DATA_DIR`, `log/slog` JSON (sem PII), `import _ "time/tzdata"` e graceful shutdown via `signal.NotifyContext`. Consulte `go doc` antes de usar APIs incomuns e justifique qualquer `go get`.
+3. **Dados & Anti-IDOR:** Dinheiro em `int64` centavos, datas UTC RFC 3339, chaves `UUIDv7`. Todo metodo de repositorio de entidade privada recebe `actor auth.Actor` apos `ctx`; consultas globais usam sufixo `AsAdmin`.
+4. **Erros & HTTP:** Retorne erros sentinela (`internal/platform/errs`) mapeados apenas em `httpkit.WriteError`. Proibido `http.DefaultClient` (usar cliente anti-SSRF com timeouts). Sirva `index.html` com `fs.ReadFile` (sem loop 301).
+5. **Design System 85/15 AAA:** Tokens `--kf-*`, modo claro padrao, zero emojis, SVG fino (`<= 2px`), zero `alert/confirm/prompt`, zero `border-left >= 2px` colorido, layout `100dvh`, olho em senhas, `widget.js` com `data-app`, rodape MIT fixo.
+6. **Contratos & Swarm:** Taxonomia `Studio <Palavra>` / `studio-<palavra>.zip`; categoria em 1 palavra; `/api/auth/login` aceita `email`/`username`/`identifier` e `password`/`senha`; `studio-app.json` sem campos extras; `docker-stack.yml` com labels Traefik dentro de `deploy.labels` e container non-root (`USER 65532:65532`).
+7. **Shell Seguro:** Todo comando usa `timeout` e `< /dev/null`; proibido subir servidor em background pelo shell; testes apenas via Go.
+
+## Comandos de Validacao Obrigatorios
+
+```bash
+timeout 60s go vet ./... < /dev/null
+timeout 120s go test -race ./... < /dev/null
+timeout 60s env CGO_ENABLED=0 go build -trimpath -o /dev/null ./cmd/server < /dev/null
+```
+
+## Protocolo de Sessao
+
+- Antes de alterar codigo em Macro Apps, leia `MAPA_MODULOS.md` (se existir).
+- Antes de refatorar legado, leia 100% dos arquivos originais e gere a Matriz de Rastreabilidade.
+- Peca confirmacao (`[1] seguir | [2] personalizar | [0] cancelar`) antes de deploys ou acoes destrutivas.
+- Encerre toda entrega com resumo objetivo em PT-BR, provas (`arquivo:linha`) e sugestoes de melhoria.

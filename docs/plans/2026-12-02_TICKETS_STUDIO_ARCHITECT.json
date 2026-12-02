@@ -1,0 +1,150 @@
+[
+  {
+    "id": "TICK-SA-01",
+    "title": "Contratos e n01 classificar o porte com motor por tier, slug taxonomico e carga lazy por no",
+    "epic_id": "E01",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/studioarchitect/types.go",
+      "internal/studioarchitect/classificar.go",
+      "internal/studioarchitect/classificar_test.go"
+    ],
+    "spec_criteria": ["AC-E01.1", "AC-E01.2", "AC-E01.3"],
+    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SA-02",
+    "title": "Gate determinístico do n02: 4 secoes da especificacao, aprovacao humana registrada e matriz de rastreabilidade em refatoracao legada",
+    "epic_id": "E02",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-01"],
+    "target_files": [
+      "internal/studioarchitect/especificacao.go",
+      "internal/studioarchitect/especificacao_test.go"
+    ],
+    "spec_criteria": ["AC-E02.1", "AC-E02.2", "AC-E02.3"],
+    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SA-03",
+    "title": "n03 fundacao: embutir os 5 templates, parametrizar por slug, recusar sobrescrita e respeitar a jaula de escrita",
+    "epic_id": "E03",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-02"],
+    "target_files": [
+      "internal/studioarchitect/fundar.go",
+      "internal/studioarchitect/fundar_test.go",
+      "internal/studioarchitect/templates/AGENTS.md",
+      "internal/studioarchitect/templates/arch_test.go",
+      "internal/studioarchitect/templates/docker-stack.yml",
+      "internal/studioarchitect/templates/studio-app.json",
+      "internal/studioarchitect/templates/tokens.css"
+    ],
+    "spec_criteria": ["AC-E03.1", "AC-E03.2", "AC-E03.3"],
+    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SA-04",
+    "title": "Gate determinístico do n04: go vet, go test -race e arch_test verdes por fatia, com executor injetavel e timeout",
+    "epic_id": "E04",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-03"],
+    "target_files": [
+      "internal/studioarchitect/executor.go",
+      "internal/studioarchitect/fatia.go",
+      "internal/studioarchitect/fatia_test.go"
+    ],
+    "spec_criteria": ["AC-E04.1"],
+    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SA-05",
+    "title": "n05 Quality Gate: checks binarios do AC-GATE-001, govulncheck falha fechado e check visual declarado",
+    "epic_id": "E05",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-04"],
+    "target_files": [
+      "internal/studioarchitect/gate.go",
+      "internal/studioarchitect/gate_web.go",
+      "internal/studioarchitect/gate_test.go"
+    ],
+    "spec_criteria": ["AC-E05.1", "AC-E05.2", "AC-E05.3"],
+    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SA-06",
+    "title": "n05 empacotar studio-slug.zip sem pasta wrapper, sem arquivo proibido e com gate.json aprovado",
+    "epic_id": "E05",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-05"],
+    "target_files": [
+      "internal/studioarchitect/empacotar.go",
+      "internal/studioarchitect/empacotar_test.go"
+    ],
+    "spec_criteria": ["AC-E05.4"],
+    "validation_cmd": "go test -count=1 -cover ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SA-07",
+    "title": "Subcomando legoloop studio-architect, DAG de 5 nos, skill com referencias e templates e anticorpos iniciais",
+    "epic_id": "E06",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-06"],
+    "target_files": [
+      "internal/cli/studio_architect.go",
+      "internal/cli/studio_architect_test.go",
+      "processos/legoloop-studio-architect/pipeline.dag.json",
+      "processos/legoloop-studio-architect/anticorpos.json",
+      "skills/legoloop-studio-architect/SKILL.md",
+      "skills/legoloop-studio-architect/references/antibodies-and-gates.md"
+    ],
+    "spec_criteria": ["AC-E06.1", "AC-E06.2", "AC-E06.3"],
+    "validation_cmd": "go test -count=1 -cover ./internal/studioarchitect/ ./internal/cli/ && go build -o bin/legoloop.exe ./cmd/legoloop && legoloop validate processos/legoloop-studio-architect/pipeline.dag.json",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-SA-08",
+    "title": "Fechamento canonico em 9 etapas com legoloop fechar",
+    "epic_id": "E06",
+    "initiative_id": "SA",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SA-07"],
+    "target_files": [
+      "docs/PROCESSOS_CANONIZADOS.md",
+      "docs/manuals/2026-12-02_MANUAL_STUDIO_ARCHITECT.md"
+    ],
+    "spec_criteria": ["AC-E06.4"],
+    "validation_cmd": "legoloop fechar legoloop-studio-architect --dry-run --json",
+    "human_gate_after": true
+  }
+]

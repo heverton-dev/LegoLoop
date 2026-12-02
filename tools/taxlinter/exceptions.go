@@ -14,6 +14,48 @@ var allowedExceptions = map[string]map[string]bool{
 	"internal/roteamento/classe.go": {
 		"macro": true,
 	},
+	// Porte "macro" do Studio Apps (Macro App): valor de entrada do contrato externo.
+	"internal/studioarchitect/types.go": {
+		"macro": true,
+	},
+	"internal/studioarchitect/classificar.go": {
+		"macro": true,
+	},
+	"internal/studioarchitect/classificar_test.go": {
+		"macro": true,
+	},
+	"internal/cli/studio_architect.go": {
+		"macro": true,
+	},
+	"internal/cli/studio_architect_extra_test.go": {
+		"macro": true,
+	},
+	// Skill studio-architect: o porte "macro" é valor de entrada. As referências são cópia fiel
+	// da skill externa studio-apps-go-architect e mantêm o vocabulário original.
+	"skills/legoloop-studio-architect/SKILL.md": {
+		"macro": true,
+	},
+	"processos/legoloop-studio-architect/ANTICORPOS.md": {
+		"macro": true,
+	},
+	"processos/legoloop-studio-architect/anticorpos.json": {
+		"macro": true,
+	},
+	"skills/legoloop-studio-architect/references/antibodies-and-gates.md": {
+		"componente": true, "macro": true, "loop": true, "storage": true, "tarefa": true,
+	},
+	"skills/legoloop-studio-architect/references/design-system-pwa.md": {
+		"componente": true, "card": true, "capacidade": true, "loop": true, "macro": true, "storage": true,
+	},
+	"skills/legoloop-studio-architect/references/go-vsa-architecture.md": {
+		"macro": true, "loop": true,
+	},
+	"skills/legoloop-studio-architect/references/legacy-refactoring-rea.md": {
+		"componente": true, "macro": true,
+	},
+	"skills/legoloop-studio-architect/references/platform-sso-deploy.md": {
+		"macro": true, "pipeline": true,
+	},
 	"internal/orchestrix/unit_claude.go": {
 		"task": true,
 	},

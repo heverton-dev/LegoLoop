@@ -1,0 +1,100 @@
+package main
+
+import (
+	"go/parser"
+	"go/token"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+// TestVSAArchitecture enforces AC-ARCH-001 and AC-VSA-001:
+// 1. Forbids horizontal layer folders directly under internal/ (controllers, models, services, repositories).
+// 2. Forbids direct imports between sibling domain slices under internal/<domain>.
+// 3. Forbids internal/platform from importing any domain slice.
+func TestVSAArchitecture(t *testing.T) {
+	forbiddenDirs := map[string]bool{
+		"controllers":  true,
+		"models":       true,
+		"services":     true,
+		"repositories": true,
+		"handlers":     true,
+	}
+
+	internalRoot := "internal"
+	if _, err := os.Stat(internalRoot); os.IsNotExist(err) {
+		t.Skip("internal/ directory not present yet")
+	}
+
+	modPath := readModulePath(t)
+	internalPrefix := modPath + "/internal/"
+
+	fset := token.NewFileSet()
+	err := filepath.WalkDir(internalRoot, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+
+		rel, err := filepath.Rel(internalRoot, path)
+		if err != nil || rel == "." {
+			return err
+		}
+		parts := strings.Split(filepath.ToSlash(rel), "/")
+		topSlice := parts[0]
+
+		if d.IsDir() && len(parts) == 1 && forbiddenDirs[topSlice] {
+			t.Errorf("AC-VSA-001 violation: forbidden horizontal package internal/%s", topSlice)
+			return nil
+		}
+
+		if d.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") {
+			return nil
+		}
+
+		file, err := parser.ParseFile(fset, path, nil, parser.ImportsOnly)
+		if err != nil {
+			t.Errorf("failed to parse %s: %v", path, err)
+			return nil
+		}
+
+		for _, imp := range file.Imports {
+			impPath := strings.Trim(imp.Path.Value, `"`)
+			if !strings.HasPrefix(impPath, internalPrefix) {
+				continue
+			}
+
+			targetRel := strings.TrimPrefix(impPath, internalPrefix)
+			targetSlice := strings.Split(targetRel, "/")[0]
+
+			if topSlice == "platform" && targetSlice != "platform" {
+				t.Errorf("AC-ARCH-001 violation: %s (platform) must not import domain slice internal/%s", path, targetSlice)
+			}
+
+			if topSlice != "platform" && targetSlice != "platform" && targetSlice != topSlice {
+				t.Errorf("AC-VSA-001 violation: %s (slice %s) must not import sibling slice internal/%s directly; inject an interface in main.go or use eventbus", path, topSlice, targetSlice)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatalf("failed to walk internal/: %v", err)
+	}
+}
+
+func readModulePath(t *testing.T) string {
+	t.Helper()
+	data, err := os.ReadFile("go.mod")
+	if err != nil {
+		t.Fatalf("go.mod not found: %v", err)
+	}
+	for _, line := range strings.Split(string(data), "\n") {
+		line = strings.TrimSpace(line)
+		if strings.HasPrefix(line, "module ") {
+			return strings.TrimSpace(strings.TrimPrefix(line, "module "))
+		}
+	}
+	t.Fatal("module directive not found in go.mod")
+	return ""
+}

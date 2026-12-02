@@ -10,6 +10,8 @@ suggested_model: none
 
 # 🚀 legoloop-kraften-deploy — Deploy Determinístico do Studio Launcher
 
+> **DEPRECIADO (2026-12-02):** o sucessor universal é `legoloop-studio-deploy` (`skills/legoloop-studio-deploy/SKILL.md`, `processos/legoloop-studio-deploy/`). Use o sucessor em todo trabalho novo. Este Processo e o alias de CLI `kraften-deploy` ficam só por compatibilidade.
+
 > **Versão:** 1.0.0
 > **Motor oficial:** `legoloop kraften-deploy` (implementação em `internal/kraften` e `internal/cli/kraften_deploy.go`, `internal/cli/kraften_etapas.go`).
 > **Regra de ouro:** Processo 100% determinístico — zero LLM, zero agentes intermediários. Go nativo + Docker/Cloudflare REST v4.

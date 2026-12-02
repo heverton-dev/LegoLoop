@@ -795,3 +795,5 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
 
 * **Macroprocesso Composto `legoloop-studio-apps` (2026-12-01) — ENTREGUE:**
   - `processos/legoloop-studio-apps/` (manifesto 5 de 5 com 4 nós `subprocesso`), `skills/legoloop-studio-apps/SKILL.md` e `docs/manuals/2026-12-01_MANUAL_STUDIO_APPS.md`: encadeia `legoloop-browser-automation` (`BROWSER_SESSION.json`) → `legoloop-studio-discovery` (`wave_manifest.json` + `DISCOVERY_RECEIPT.json`) → `legoloop-studio-creator` (`CREATOR_RECEIPT.json`) → `legoloop-studio-deploy` (`DEPLOY_RECEIPT.json`). Validado com `legoloop validate`, `taxlinter` e `espinha verificar`.
+
+* **Processo Canonizado `legoloop-studio-architect` (2026-12-02):** `skills/legoloop-studio-architect/SKILL.md` · `docs/reports/`

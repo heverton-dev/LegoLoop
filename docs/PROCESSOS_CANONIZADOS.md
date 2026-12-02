@@ -24,7 +24,7 @@ Registro gravado pelo `legoloop fechar` (etapa 6). Cada Processo tem `skills/<no
 
 * **Processo Canonizado `legoloop-diorama-ativos` (2026-11-24), renomeado para `legoloop-video-ativos` (2026-11-26):** `skills/legoloop-video-ativos/SKILL.md` · `docs/reports/` · redirecionamento em `skills/legoloop-diorama-ativos/SKILL.md` e alias de CLI `diorama-ativos`
 
-* **Processo Canonizado `legoloop-kraften-deploy` (2026-11-26):** `skills/legoloop-kraften-deploy/SKILL.md` · `docs/reports/`
+* **Processo Canonizado `legoloop-kraften-deploy` (2026-11-26), depreciado em 2026-12-02 e substituído por `legoloop-studio-deploy` (2026-12-01):** `skills/legoloop-kraften-deploy/SKILL.md` · `docs/reports/` · alias de CLI `kraften-deploy` mantido por compatibilidade; sucessor em `skills/legoloop-studio-deploy/SKILL.md`
 
 * **Processo Canonizado `legoloop-video-animado` (2026-11-26):** `skills/legoloop-video-animado/SKILL.md` · `docs/reports/`
 * **Processo Canonizado `legoloop-video-render` (2026-11-27), P3 do processo composto `legoloop-video-animado`:** `skills/legoloop-video-render/SKILL.md` · `processos/legoloop-video-render/pipeline.dag.json` · `docs/manuals/2026-11-27_MANUAL_VIDEO_RENDER.md` · `docs/books/legoloop-video-render/`
@@ -33,3 +33,5 @@ Registro gravado pelo `legoloop fechar` (etapa 6). Cada Processo tem `skills/<no
 * **Processo Canonizado `legoloop-motion-style` (2026-11-30):** `skills/legoloop-motion-style/SKILL.md` · `docs/reports/`
 
 * **Processo Canonizado `legoloop-video-feature` (2026-11-30):** `skills/legoloop-video-feature/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-studio-architect` (2026-12-02):** `skills/legoloop-studio-architect/SKILL.md` · `docs/reports/`

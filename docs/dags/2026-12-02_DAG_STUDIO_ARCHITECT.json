@@ -1,0 +1,170 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-studio-architect",
+  "name": "legoloop-studio-architect",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-02",
+  "description": "Processo de engenharia de apps Go da Suíte Studio: classifica o porte, especifica com pausa de aprovação humana, cria a fundação com guardrails, implementa por fatia vertical e executa o Quality Gate com empacotamento de studio-<palavra>.zip. Os nós n01, n03 e n05 são determinísticos (zero LLM). Os nós n02 e n04 usam LLM.",
+  "upstream_signatures": {
+    "intent": "docs/intents/2026-12-02_INTENT_STUDIO_ARCHITECT.md",
+    "spec": "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md",
+    "plan": "docs/plans/2026-12-02_PLAN_STUDIO_ARCHITECT.md",
+    "route": "docs/routes/2026-12-02_ROUTE_STUDIO_ARCHITECT.json"
+  },
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 0,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "write_boundary": "strict"
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 300,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_classificar",
+      "name": "Classificação do porte: o porte declarado decide o motor de persistência e a carga lazy das referências",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-architect", "classificar", "--slug", "$SLUG", "--porte", "$PORTE", "--legado=$LEGADO", "--dest", ".", "--json"],
+      "ref": "legoloop studio-architect classificar",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 30,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": [],
+      "context_out": ["porte.json"],
+      "output": {"artifact": "porte.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E01.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 30},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": []
+    },
+    {
+      "id": "n02_especificar",
+      "name": "Especificação antes do código, com pausa de aprovação humana [1] seguir, [2] personalizar ou [0] cancelar",
+      "type": "unit_no",
+      "nature": "micro",
+      "role": "engenheiro-backend",
+      "papel": "engenheiro-backend",
+      "cognitive_complexity": "complexa",
+      "ref": "skills/legoloop-studio-architect",
+      "depends_on": ["n01_classificar"],
+      "timeout_sec": 900,
+      "routing": {"mode": "suggested", "harness": "claude", "via": "oficial", "model": "sonnet", "effort": "high", "fallback": "opus"},
+      "execution": {"mode": "isolated"},
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "limits": {"max_output_tokens": 6000},
+      "token_budget": {"max_completion_tokens": 6000, "max_prompt_tokens": 32000},
+      "rollback_strategy": "stash_changes",
+      "tooling": {"runtime": "legoloop"},
+      "verification": {
+        "gate": "file_exists('especificacao.md') && file_exists('especificacao.json') && has_pattern('especificacao.json', '\"aprovado\"\\s*:\\s*true')"
+      },
+      "spec_ref": "AC-E02.1",
+      "status": "PENDING",
+      "context_in": ["porte.json"],
+      "context_out": ["especificacao.md", "especificacao.json"],
+      "output": {
+        "artifact": "especificacao.json",
+        "gate": "file_exists('especificacao.md') && file_exists('especificacao.json') && has_pattern('especificacao.json', '\"aprovado\"\\s*:\\s*true')"
+      }
+    },
+    {
+      "id": "n03_fundacao",
+      "name": "Fundação: valida a especificação aprovada e cria os 5 templates e internal/platform/ sem sobrescrever",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-architect", "fundacao", "--slug", "$SLUG", "--legado=$LEGADO", "--dominio-base", "$DOMINIO_BASE", "--dest", ".", "--json"],
+      "ref": "legoloop studio-architect fundacao",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 60,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["especificacao.md", "especificacao.json"],
+      "context_out": ["fundacao.json"],
+      "output": {"artifact": "fundacao.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E03.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 60},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n02_especificar"]
+    },
+    {
+      "id": "n04_fatias",
+      "name": "Implementação por fatia vertical internal/<dominio>/, uma por vez, com go vet, go test -race e arch_test verdes",
+      "type": "unit_no",
+      "nature": "micro",
+      "role": "engenheiro-backend",
+      "papel": "engenheiro-backend",
+      "cognitive_complexity": "complexa",
+      "ref": "skills/legoloop-studio-architect",
+      "depends_on": ["n03_fundacao"],
+      "timeout_sec": 1800,
+      "routing": {"mode": "suggested", "harness": "9router", "via": "9router", "combo": "t-codigo-128k", "model": "t-codigo-128k", "effort": "high", "fallback": "t-agente-128k"},
+      "execution": {"mode": "isolated"},
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "limits": {"max_output_tokens": 12000},
+      "token_budget": {"max_completion_tokens": 12000, "max_prompt_tokens": 64000},
+      "rollback_strategy": "stash_changes",
+      "tooling": {"runtime": "legoloop"},
+      "verification": {
+        "gate": "file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"')"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "context_in": ["fundacao.json"],
+      "context_out": ["fatias.json"],
+      "output": {
+        "artifact": "fatias.json",
+        "gate": "file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"')"
+      }
+    },
+    {
+      "id": "n05_gate_e_pacote",
+      "name": "Quality Gate de 13 checks e empacotamento de studio-<palavra>.zip sem pasta wrapper",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-architect", "gate", "--slug", "$SLUG", "--dest", ".", "--sem-vuln", "$SEM_VULN", "--sem-visual", "$SEM_VISUAL", "--empacotar", "--json"],
+      "ref": "legoloop studio-architect gate",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 600,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["fatias.json"],
+      "context_out": ["gate.json"],
+      "output": {"artifact": "gate.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E05.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 600},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n04_fatias"]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  studio-exemplo:
+    image: studio-exemplo:latest
+    environment:
+      - PORT=8080
+      - DATA_DIR=/data
+      - TZ=America/Sao_Paulo
+      - GOMEMLIMIT=48MiB
+      - ADMIN_USER=${ADMIN_USER:-admin}
+      - ADMIN_PASS=${ADMIN_PASS:-troque-no-env}
+      - KF_LAUNCHER_URL=${KF_LAUNCHER_URL:-}
+      - KF_SSO_SECRET=${KF_SSO_SECRET:-}
+    volumes:
+      - studio_exemplo_data:/data
+    networks:
+      - network_conexao
+    deploy:
+      mode: replicated
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: on-failure
+      labels:
+        - "traefik.enable=true"
+        - "traefik.http.routers.studio-exemplo.rule=Host(`exemplo.vpsconexao.org`)"
+        - "traefik.http.routers.studio-exemplo.entrypoints=websecure"
+        - "traefik.http.routers.studio-exemplo.tls=true"
+        - "traefik.http.routers.studio-exemplo.tls.certresolver=letsencryptresolver"
+        - "traefik.http.services.studio-exemplo.loadbalancer.server.port=8080"
+        - "traefik.docker.network=network_conexao"
+
+volumes:
+  studio_exemplo_data:
+
+networks:
+  network_conexao:
+    external: true

@@ -1,0 +1,92 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-studio-architect",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-studio-architect",
+      "comandos_cli": [
+        "legoloop studio-architect",
+        "/legoloop-studio-architect"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-studio-architect",
+    "etapas": [
+      "n01_classificar",
+      "n02_especificar",
+      "n03_fundacao",
+      "n04_fatias",
+      "n05_gate_e_pacote"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_classificar",
+      "palavras_chave": [
+        "porte",
+        "classificar",
+        "tier",
+        "motor",
+        "legado"
+      ],
+      "slash_command": "/legoloop-studio-architect-classificar",
+      "flag_cli": "classificar"
+    },
+    {
+      "id": "n02_especificar",
+      "palavras_chave": [
+        "especificacao",
+        "especificar",
+        "aprovacao",
+        "arvore",
+        "matriz"
+      ],
+      "slash_command": "/legoloop-studio-architect-especificar",
+      "flag_cli": "especificacao"
+    },
+    {
+      "id": "n03_fundacao",
+      "palavras_chave": [
+        "fundacao",
+        "template",
+        "guardrail",
+        "arch_test",
+        "manifesto"
+      ],
+      "slash_command": "/legoloop-studio-architect-fundacao",
+      "flag_cli": "fundacao"
+    },
+    {
+      "id": "n04_fatias",
+      "palavras_chave": [
+        "fatia",
+        "vertical",
+        "dominio",
+        "vsa",
+        "servico"
+      ],
+      "slash_command": "/legoloop-studio-architect-fatia",
+      "flag_cli": "fatia"
+    },
+    {
+      "id": "n05_gate_e_pacote",
+      "palavras_chave": [
+        "gate",
+        "pacote",
+        "zip",
+        "empacotar",
+        "vulnerabilidade"
+      ],
+      "slash_command": "/legoloop-studio-architect-gate",
+      "flag_cli": "gate"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

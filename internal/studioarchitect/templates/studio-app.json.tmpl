@@ -1,0 +1,82 @@
+{
+  "schema": "studio-app/1",
+  "slug": "studio-exemplo",
+  "name": "Studio Exemplo",
+  "version": "1.0.0",
+  "category": "Produtividade",
+  "tags": ["utilitario", "gestao"],
+  "api": {
+    "basePath": "/api/v1",
+    "health": "/health"
+  },
+  "scopes": [
+    {
+      "id": "items:read",
+      "description": "Ler registros do usuario"
+    },
+    {
+      "id": "items:write",
+      "description": "Criar e atualizar registros de forma idempotente"
+    }
+  ],
+  "operations": [
+    {
+      "id": "createItem",
+      "title": "Criar registro",
+      "description": "Cria um novo registro idempotente vinculado ao usuario autenticado.",
+      "method": "POST",
+      "path": "/items",
+      "scope": "items:write",
+      "idempotent": true,
+      "input": {
+        "$ref": "#/schemas/ItemInput"
+      },
+      "output": {
+        "$ref": "#/schemas/ItemCreated"
+      }
+    }
+  ],
+  "schemas": {
+    "ItemInput": {
+      "type": "object",
+      "required": ["idempotencyKey", "title", "amountCents", "currency", "date"],
+      "properties": {
+        "idempotencyKey": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "amountCents": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "ItemCreated": {
+      "type": "object",
+      "required": ["id"],
+      "properties": {
+        "id": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "mcp": {
+    "expose": ["createItem"]
+  },
+  "codemode": {
+    "namespace": "studioExemplo"
+  }
+}

@@ -117,6 +117,7 @@
     "internal/runner": 16,
     "internal/skills": 2,
     "internal/studio": 30,
+    "internal/studioarchitect": 3,
     "internal/studiodoc": 1,
     "internal/triagem": 4,
     "internal/videomotion": 1,
@@ -489,6 +490,9 @@
     },
     {
       "slug": "legoloop-studio-apps"
+    },
+    {
+      "slug": "legoloop-studio-architect"
     },
     {
       "slug": "legoloop-studio-creator"
@@ -1044,6 +1048,12 @@
       "contrato": "Deploy universal deterministico via Dockerfile e stack YAML com leitura segura de .env, guias manuais, Launcher cookie, Swarm SSH, GitHub satelite e mudanca para em-producao",
       "motor": "internal/studiodeploy",
       "nome": "studio-deploy"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Nos deterministicos do Processo de engenharia de apps Go da Suite Studio: classificar o porte, validar a especificacao aprovada, criar a fundacao com guardrails, validar fatias verticais, executar o Quality Gate e empacotar studio-palavra.zip",
+      "motor": "internal/studioarchitect",
+      "nome": "studio-architect"
     },
     {
       "camada": "espinha",

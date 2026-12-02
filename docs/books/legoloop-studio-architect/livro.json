@@ -1,0 +1,44 @@
+{
+  "capitulos": [
+    {
+      "id": "e01",
+      "peca": "legoloop-studio-architect",
+      "titulo": "Classificar o porte: o porte decide o motor de persistência"
+    },
+    {
+      "id": "e02",
+      "peca": "legoloop-studio-architect",
+      "titulo": "Especificar antes de codificar, com pausa de aprovação humana"
+    },
+    {
+      "id": "e03",
+      "peca": "legoloop-studio-architect",
+      "titulo": "Fundação com guardrails: templates, arch_test e internal/platform"
+    },
+    {
+      "id": "e04",
+      "peca": "legoloop-studio-architect",
+      "titulo": "Fatias verticais verdes: go vet, go test -race e arch_test"
+    },
+    {
+      "id": "e05",
+      "peca": "legoloop-studio-architect",
+      "titulo": "Quality Gate de 13 checks e pacote studio-palavra.zip"
+    }
+  ],
+  "descricao": "Livro didático do Processo legoloop-studio-architect: engenharia de apps Go da Suíte Studio em 5 nós, com 3 nós determinísticos, 2 nós com LLM, Stop-Gate humano na especificação e Quality Gate binário com empacotamento.",
+  "slug": "legoloop-studio-architect",
+  "titulo": "Manual Didático: legoloop-studio-architect",
+  "versao_manifesto": "1.0",
+  "nome_base": "2026-12-02_PROCESSO_LEGOLOOP_STUDIO_ARCHITECT",
+  "pasta_partes": "partes",
+  "template": "ativos/livro.typst",
+  "partes": [
+    "00-frontmatter.md",
+    "01-macro-fundacao.md",
+    "02-meso-arquitetura.md",
+    "03-micro-passo-a-passo.md"
+  ],
+  "hash_fonte": "legoloop-studio-architect-v1",
+  "ultima_compilacao": "2026-12-02"
+}

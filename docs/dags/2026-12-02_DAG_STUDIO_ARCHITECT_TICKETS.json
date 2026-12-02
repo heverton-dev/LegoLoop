@@ -1,0 +1,711 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-02",
+  "description": "Espelho executável da ROUTE 2026-12-02_ROUTE_STUDIO_ARCHITECT",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-studio-architect",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/types.go",
+        "internal/studioarchitect/classificar.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/types.go",
+        "internal/studioarchitect/classificar.go",
+        "internal/studioarchitect/classificar_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-SA-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/types.go') \u0026\u0026 file_exists('internal/studioarchitect/classificar.go') \u0026\u0026 file_exists('internal/studioarchitect/classificar_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2, AC-E01.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/classificar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SA-01"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/especificacao.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/especificacao.go",
+        "internal/studioarchitect/especificacao_test.go"
+      ],
+      "depends_on": [
+        "TICK-SA-01",
+        "SG-E01"
+      ],
+      "id": "TICK-SA-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/especificacao.go') \u0026\u0026 file_exists('internal/studioarchitect/especificacao_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-E02.2, AC-E02.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/especificacao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SA-02"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/fundar.go",
+        "internal/studioarchitect/templates/AGENTS.md",
+        "internal/studioarchitect/templates/docker-stack.yml",
+        "internal/studioarchitect/templates/studio-app.json",
+        "internal/studioarchitect/templates/tokens.css",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/fundar.go",
+        "internal/studioarchitect/fundar_test.go",
+        "internal/studioarchitect/templates/AGENTS.md",
+        "internal/studioarchitect/templates/arch_test.go",
+        "internal/studioarchitect/templates/docker-stack.yml",
+        "internal/studioarchitect/templates/studio-app.json",
+        "internal/studioarchitect/templates/tokens.css"
+      ],
+      "depends_on": [
+        "TICK-SA-02",
+        "SG-E02"
+      ],
+      "id": "TICK-SA-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/fundar.go') \u0026\u0026 file_exists('internal/studioarchitect/fundar_test.go') \u0026\u0026 file_exists('internal/studioarchitect/templates/AGENTS.md') \u0026\u0026 file_exists('internal/studioarchitect/templates/arch_test.go') \u0026\u0026 file_exists('internal/studioarchitect/templates/docker-stack.yml') \u0026\u0026 file_exists('internal/studioarchitect/templates/studio-app.json') \u0026\u0026 file_exists('internal/studioarchitect/templates/tokens.css')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.1, AC-E03.2, AC-E03.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/fundar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SA-03"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/executor.go",
+        "internal/studioarchitect/fatia.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/executor.go",
+        "internal/studioarchitect/fatia.go",
+        "internal/studioarchitect/fatia_test.go"
+      ],
+      "depends_on": [
+        "TICK-SA-03",
+        "SG-E03"
+      ],
+      "id": "TICK-SA-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/executor.go') \u0026\u0026 file_exists('internal/studioarchitect/fatia.go') \u0026\u0026 file_exists('internal/studioarchitect/fatia_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/fatia_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SA-04"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/gate.go",
+        "internal/studioarchitect/gate_web.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/gate.go",
+        "internal/studioarchitect/gate_web.go",
+        "internal/studioarchitect/gate_test.go"
+      ],
+      "depends_on": [
+        "TICK-SA-04",
+        "SG-E04"
+      ],
+      "id": "TICK-SA-05",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_05",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-05.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/gate.go') \u0026\u0026 file_exists('internal/studioarchitect/gate_web.go') \u0026\u0026 file_exists('internal/studioarchitect/gate_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.1, AC-E05.2, AC-E05.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/gate_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/empacotar.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/empacotar.go",
+        "internal/studioarchitect/empacotar_test.go"
+      ],
+      "depends_on": [
+        "TICK-SA-05",
+        "SG-E04"
+      ],
+      "id": "TICK-SA-06",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_06",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-06.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/empacotar.go') \u0026\u0026 file_exists('internal/studioarchitect/empacotar_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.4",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/empacotar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioarchitect/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SA-05",
+        "TICK-SA-06"
+      ],
+      "id": "SG-E05",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e05",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E05.json",
+        "gate": "prompt('Evidências do Épico 05 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioarchitect/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/cli/studio_architect.go",
+        "processos/legoloop-studio-architect/pipeline.dag.json",
+        "processos/legoloop-studio-architect/anticorpos.json",
+        "skills/legoloop-studio-architect/SKILL.md",
+        "skills/legoloop-studio-architect/references/antibodies-and-gates.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "internal/cli/studio_architect.go",
+        "internal/cli/studio_architect_test.go",
+        "processos/legoloop-studio-architect/pipeline.dag.json",
+        "processos/legoloop-studio-architect/anticorpos.json",
+        "skills/legoloop-studio-architect/SKILL.md",
+        "skills/legoloop-studio-architect/references/antibodies-and-gates.md"
+      ],
+      "depends_on": [
+        "TICK-SA-06",
+        "SG-E05"
+      ],
+      "id": "TICK-SA-07",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_07",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-07.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/studio_architect.go') \u0026\u0026 file_exists('internal/cli/studio_architect_test.go') \u0026\u0026 file_exists('processos/legoloop-studio-architect/pipeline.dag.json') \u0026\u0026 file_exists('processos/legoloop-studio-architect/anticorpos.json') \u0026\u0026 file_exists('skills/legoloop-studio-architect/SKILL.md') \u0026\u0026 file_exists('skills/legoloop-studio-architect/references/antibodies-and-gates.md')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.1, AC-E06.2, AC-E06.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/studio_architect_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioarchitect/ ./internal/cli/"
+      }
+    },
+    {
+      "command": [
+        "legoloop",
+        "fechar",
+        "legoloop-studio-architect",
+        "--dry-run",
+        "--json"
+      ],
+      "context_in": [
+        "docs/PROCESSOS_CANONIZADOS.md",
+        "docs/manuals/2026-12-02_MANUAL_STUDIO_ARCHITECT.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md"
+      ],
+      "context_out": [
+        "docs/PROCESSOS_CANONIZADOS.md",
+        "docs/manuals/2026-12-02_MANUAL_STUDIO_ARCHITECT.md"
+      ],
+      "depends_on": [
+        "TICK-SA-07",
+        "SG-E05"
+      ],
+      "id": "TICK-SA-08",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sa_08",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SA-08.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/PROCESSOS_CANONIZADOS.md') \u0026\u0026 file_exists('docs/manuals/2026-12-02_MANUAL_STUDIO_ARCHITECT.md')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.4",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "legoloop fechar legoloop-studio-architect --dry-run --json"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SA-08"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-12-02_plan-studio-architect/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "eccada37a4fe935aa69ffa619a56648475a6d5256408c6471e392cd44d3017ed",
+    "plan": "fe0850f5645a876f07a6bfc456593f60642bf2932d41d16ba2fd9d2f305f6c94",
+    "spec": "624533e0075012e9ed12849a0a47900c29d73c70b130c8338e35c14a6b255657"
+  },
+  "version": "1.0.0"
+}
