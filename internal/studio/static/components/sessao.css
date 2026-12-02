@@ -918,6 +918,11 @@ button[type="submit"]:active {
   background: rgba(239, 68, 68, 0.04);
 }
 
+.lego-status--warn {
+  border-color: var(--kf-status-warn);
+  background: rgba(245, 158, 11, 0.08);
+}
+
 .lego-status--idle {
   border-color: var(--kf-border-subtle);
   background: var(--kf-surface-card);
@@ -947,6 +952,51 @@ button[type="submit"]:active {
 .lego-logs__toolbar {
   display: flex;
   gap: 8px;
+}
+
+.lego-logs--expanded .lego-logs__output,
+.lego-logs--waiting .lego-logs__output,
+.lego-logs__output--expanded {
+  min-height: 280px;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.a2ui-live-logs {
+  margin-top: 10px;
+}
+
+.a2ui-live-step--warn {
+  color: var(--kf-status-warn);
+  font-weight: 600;
+}
+
+.a2ui-attention-fallback {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--kf-status-warn);
+  background: rgba(245, 158, 11, 0.14);
+  color: var(--kf-text-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.a2ui-btn--pending,
+.btn:disabled,
+.a2ui-btn:disabled,
+.a2ui-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.a2ui-btn--pending::after {
+  content: " (enviando...)";
+  font-weight: 500;
+  opacity: 0.85;
 }
 
 /* ==========================================================================

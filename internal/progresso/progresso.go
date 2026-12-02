@@ -220,3 +220,43 @@ func CaminhoEspelhoMD(caminhoJSON string) string {
 	}
 	return caminhoJSON + ".md"
 }
+
+// ErrTicketNaoEncontrado indica que o nó consultado não possui Ticket correspondente no progresso.
+var ErrTicketNaoEncontrado = errors.New("ticket nao encontrado no progresso")
+
+// NoEstado representa a visão consolidada do estado de execução de um nó ou Ticket.
+type NoEstado struct {
+	ID     string `json:"id"`
+	Status string `json:"status"`
+}
+
+// EstadoNo consulta progresso.json como fonte autoritativa única e devolve o estado canônico do nó.
+func EstadoNo(p Progresso, noID string) (string, error) {
+	id, ok := ResolverTicket(p, noID)
+	if !ok {
+		return "", fmt.Errorf("%w: %s", ErrTicketNaoEncontrado, noID)
+	}
+	for _, it := range p.Tickets {
+		if it.ID != id {
+			continue
+		}
+		if !estadoValido(it.Estado) {
+			return "", fmt.Errorf("estado invalido em %s: %q", it.ID, it.Estado)
+		}
+		return it.Estado, nil
+	}
+	return "", fmt.Errorf("%w: %s", ErrTicketNaoEncontrado, noID)
+}
+
+// ReconciliarEstados substitui o status estático dos nós pelo estado autoritativo em Progresso.
+func ReconciliarEstados(p Progresso, nos []NoEstado) ([]NoEstado, error) {
+	out := make([]NoEstado, len(nos))
+	for i, n := range nos {
+		st, err := EstadoNo(p, n.ID)
+		if err != nil {
+			return nil, err
+		}
+		out[i] = NoEstado{ID: n.ID, Status: st}
+	}
+	return out, nil
+}

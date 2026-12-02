@@ -341,19 +341,101 @@ function hideLoading() {
   }
 }
 
-async function sendAction(action) {
-  if (!sessionId) {
+let lastAttentionKey = "";
+let pendingActionLock = false;
+
+function showAttentionFallbackBadge(msg) {
+  let badge = document.getElementById("a2ui-attention-fallback");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.id = "a2ui-attention-fallback";
+    badge.className = "a2ui-attention-fallback";
+    badge.setAttribute("role", "status");
+    if (rootEl && rootEl.parentElement) {
+      rootEl.parentElement.insertBefore(badge, rootEl);
+    }
+  }
+  badge.textContent = msg || "Atencao necessaria (audio bloqueado pelo navegador)";
+  badge.hidden = false;
+}
+
+function clearAttentionFallbackBadge() {
+  const badge = document.getElementById("a2ui-attention-fallback");
+  if (badge) {
+    badge.hidden = true;
+  }
+}
+
+function playAttentionChime(attentionKey) {
+  if (!attentionKey || attentionKey === lastAttentionKey) {
     return;
   }
+  lastAttentionKey = attentionKey;
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) {
+    showAttentionFallbackBadge("Stop-Gate / Atencao pendente (Web Audio indisponivel)");
+    return;
+  }
+  try {
+    const ctx = new AudioCtx();
+    if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+      ctx.resume().catch(() => {
+        showAttentionFallbackBadge("Stop-Gate / Atencao pendente (clique para liberar audio)");
+      });
+    }
+    const now = ctx.currentTime;
+    const freqs = [587.33, 880];
+    freqs.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+      gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.12 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.12);
+      osc.stop(now + idx * 0.12 + 0.17);
+    });
+    if (ctx.state === "running") {
+      clearAttentionFallbackBadge();
+    } else {
+      showAttentionFallbackBadge("Stop-Gate / Atencao pendente (audio bloqueado)");
+    }
+  } catch (_err) {
+    showAttentionFallbackBadge("Stop-Gate / Atencao pendente (audio bloqueado)");
+  }
+}
+
+function setActionButtonsLocked(locked) {
+  if (!rootEl) return;
+  const selector = ".a2ui-btn, .a2ui-submit, .lego-btn--approve, .lego-btn--customize, .lego-btn--cancel, .lego-swarm__send, button[type='submit']";
+  rootEl.querySelectorAll(selector).forEach((b) => {
+    b.disabled = Boolean(locked);
+    if (locked) {
+      b.setAttribute("aria-busy", "true");
+      b.classList.add("a2ui-btn--pending");
+    } else {
+      b.removeAttribute("aria-busy");
+      b.classList.remove("a2ui-btn--pending");
+    }
+  });
+}
+
+async function sendAction(action) {
+  if (!sessionId || pendingActionLock) {
+    return;
+  }
+  pendingActionLock = true;
   const url = "/api/sessao/" + encodeURIComponent(sessionId) + "/action";
-  const btns = rootEl.querySelectorAll("button");
-  btns.forEach((b) => { b.disabled = true; });
+  setActionButtonsLocked(true);
   statusEl.textContent = "Processando...";
   const msgLoading = action && action.name === "stop_gate_decision"
     ? "Aplicando decisão do Stop-Gate e estruturando o processo..."
     : "O motor de IA está analisando sua resposta e calibrando a confiança...";
   showLoading(msgLoading);
-  showFeedback("Enviando resposta e aguardando o motor...", "info");
+  showFeedback("Enviando resposta e aguardando o próximo evento SSE...", "info");
   try {
     const res = await fetch(url, {
       method: "POST",
@@ -362,19 +444,20 @@ async function sendAction(action) {
     });
     if (!res.ok) {
       const errText = await res.text();
+      pendingActionLock = false;
+      setActionButtonsLocked(false);
       showFeedback("Erro (" + res.status + "): " + errText, "error");
       statusEl.textContent = "Erro";
       hideLoading();
     } else {
-      showFeedback("", "info");
-      statusEl.textContent = "Conectado";
+      statusEl.textContent = "Aguardando SSE...";
     }
   } catch (_err) {
+    pendingActionLock = false;
+    setActionButtonsLocked(false);
     showFeedback("Sem conexao com o servidor da sessao.", "error");
     statusEl.textContent = "Desconectado";
     hideLoading();
-  } finally {
-    btns.forEach((b) => { b.disabled = false; });
   }
 }
 
@@ -430,8 +513,9 @@ function renderAll() {
   renderNavigation();
   const currentSurface = activeSurfaceId ? processor.getSurface(activeSurfaceId) : null;
   renderer.render(currentSurface);
-  if (awaitingResponse) {
-    setSurfaceDisabled(true);
+  if (awaitingResponse || pendingActionLock) {
+    setSurfaceDisabled(awaitingResponse);
+    setActionButtonsLocked(true);
   }
 
   if (currentSurface && currentSurface.requiresAttention) {
@@ -479,10 +563,17 @@ window.addEventListener("keydown", (ev) => {
 
 processor.subscribe(({ surfaceId }) => {
   hideLoading();
+  pendingActionLock = false;
+  awaitingResponse = false;
+  showFeedback("", "info");
   if (surfaceId && !surfaceId.startsWith("andon:")) {
     const target = processor.getSurface(surfaceId);
     if (target && target.requiresAttention) {
       activeSurfaceId = surfaceId;
+      playAttentionChime("surface:" + surfaceId + ":" + String(target.updatedAt || ""));
+    } else if (target && !target.requiresAttention) {
+      lastAttentionKey = "";
+      clearAttentionFallbackBadge();
     }
   }
   renderAll();
@@ -629,18 +720,81 @@ function setSurfaceDisabled(disabled) {
   });
 }
 
+function semanticStatusClass(status) {
+  const s = String(status || "pending").toLowerCase();
+  if (s === "done" || s === "ok" || s === "completed" || s === "passed") return "lego-status--ok";
+  if (s === "running" || s === "active" || s === "in_progress" || s === "working") return "lego-status--running";
+  if (s === "warn" || s === "warning" || s === "attention" || s === "stop_gate") return "lego-status--warn";
+  if (s === "failed" || s === "error" || s === "blocked" || s === "killed") return "lego-status--fail";
+  return "lego-status--idle";
+}
+
+function liveStepModifier(status) {
+  const s = String(status || "pending").toLowerCase();
+  if (s === "done" || s === "ok" || s === "completed" || s === "passed") return "done";
+  if (s === "running" || s === "active" || s === "in_progress" || s === "working") return "running";
+  if (s === "warn" || s === "warning" || s === "attention" || s === "stop_gate") return "warn";
+  if (s === "failed" || s === "error" || s === "blocked" || s === "killed") return "error";
+  return "pending";
+}
+
+function buildLiveLogStream(logs) {
+  const painel = document.createElement("article");
+  painel.className = "a2ui-painel lego-logs lego-logs--expanded lego-logs--waiting a2ui-live-logs";
+  painel.setAttribute("data-kind", "LegoLogStream");
+
+  const header = document.createElement("header");
+  header.className = "lego-painel__header";
+  const title = document.createElement("h4");
+  title.className = "a2ui-painel__title";
+  title.textContent = "Fluxo de Logs ao Vivo";
+  const counter = document.createElement("span");
+  counter.className = "pill";
+  counter.textContent = logs.length + " linhas";
+  header.append(title, counter);
+  painel.appendChild(header);
+
+  const filterBar = document.createElement("div");
+  filterBar.className = "lego-logs__toolbar";
+  const filterInput = document.createElement("input");
+  filterInput.type = "search";
+  filterInput.className = "a2ui-input lego-logs__filter";
+  filterInput.setAttribute("placeholder", "Filtrar linhas de log...");
+  filterBar.appendChild(filterInput);
+  painel.appendChild(filterBar);
+
+  const pre = document.createElement("pre");
+  pre.className = "lego-code lego-logs__output lego-logs__output--expanded";
+  pre.textContent = logs.map((l) => String(l)).join("\n");
+  filterInput.addEventListener("input", () => {
+    const term = filterInput.value.trim().toLowerCase();
+    const filtered = term ? logs.filter((l) => String(l).toLowerCase().includes(term)) : logs;
+    pre.textContent = filtered.map((l) => String(l)).join("\n");
+    counter.textContent = filtered.length + " linhas";
+  });
+  painel.appendChild(pre);
+  return painel;
+}
+
 function renderLiveProgress(st) {
   if (!liveProgressEl || !st) return;
   const etapas = Array.isArray(st.etapas) ? st.etapas : [];
+  const logs = Array.isArray(st.logs) ? st.logs : [];
   awaitingResponse = Boolean(st.aguardando_resposta);
+  if (st.requires_attention) {
+    playAttentionChime("status:" + String(st.etapa || "stop_gate") + ":" + String(st.atualizado_em || st.mensagem || ""));
+  }
   if (awaitingResponse) {
     setSurfaceDisabled(true);
+    setActionButtonsLocked(true);
     if (typeof showLoading === "function") {
       showLoading(st.mensagem || "Resposta já enviada. Processo em execução...");
     }
   } else {
+    pendingActionLock = false;
     setSurfaceDisabled(false);
-    if (st.etapa === "interacao" && !st.mensagem && etapas.length === 0 && typeof hideLoading === "function") {
+    setActionButtonsLocked(false);
+    if (typeof hideLoading === "function") {
       hideLoading();
     }
   }
@@ -651,7 +805,7 @@ function renderLiveProgress(st) {
       t.textContent = st.mensagem;
     }
   }
-  if (etapas.length === 0 && !st.mensagem) {
+  if (etapas.length === 0 && logs.length === 0 && !st.mensagem) {
     liveProgressEl.hidden = true;
     return;
   }
@@ -662,14 +816,14 @@ function renderLiveProgress(st) {
   header.className = "a2ui-live-progress__header";
   const title = document.createElement("h3");
   title.className = "a2ui-live-progress__title";
-  const concluidas = etapas.filter((e) => e.status === "done").length;
+  const concluidas = etapas.filter((e) => e.status === "done" || e.status === "passed").length;
   title.textContent = etapas.length > 0
     ? "Execucao ao vivo (" + concluidas + "/" + etapas.length + " etapas)"
     : "Atividade em andamento";
   header.appendChild(title);
   if (st.etapa) {
     const pill = document.createElement("span");
-    pill.className = "pill";
+    pill.className = "pill " + semanticStatusClass(st.etapa);
     pill.textContent = st.etapa;
     header.appendChild(pill);
   }
@@ -694,9 +848,12 @@ function renderLiveProgress(st) {
     }
     etapas.forEach((et) => {
       const li = document.createElement("li");
-      const kind = et.status || "pending";
-      li.className = "a2ui-live-step a2ui-live-step--" + kind;
-      const icon = kind === "done" ? "[OK]" : (kind === "running" ? "[...]" : (kind === "error" ? "[ERRO]" : "[ ]"));
+      const kind = liveStepModifier(et.status);
+      const safeStatusClass = et.status_class && /^[a-z0-9_-]+$/i.test(et.status_class)
+        ? et.status_class
+        : semanticStatusClass(et.status);
+      li.className = "a2ui-live-step a2ui-live-step--" + kind + " " + safeStatusClass;
+      const icon = kind === "done" ? "[OK]" : (kind === "running" ? "[...]" : (kind === "warn" ? "[!]" : (kind === "error" ? "[ERRO]" : "[ ]")));
       li.textContent = icon + " " + (et.titulo || et.id || "") + (et.detalhe ? " — " + et.detalhe : "");
       ul.appendChild(li);
       if (loadingStepsEl) {
@@ -709,6 +866,14 @@ function renderLiveProgress(st) {
     if (loadingStepsEl) {
       loadingStepsEl.replaceChildren();
       loadingStepsEl.hidden = true;
+    }
+  }
+  if (logs.length > 0) {
+    const logStreamEl = buildLiveLogStream(logs);
+    liveProgressEl.appendChild(logStreamEl);
+    const out = logStreamEl.querySelector(".lego-logs__output");
+    if (out) {
+      out.scrollTop = out.scrollHeight;
     }
   }
 }

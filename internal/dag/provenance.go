@@ -79,3 +79,37 @@ func nodeProduces(n *Node, targetNorm string) bool {
 	}
 	return false
 }
+
+// NodeIDs retorna os IDs dos nós do DAG na ordem declarada.
+func (d *DAG) NodeIDs() []string {
+	ids := make([]string, len(d.Nodes))
+	for i, n := range d.Nodes {
+		ids[i] = n.ID
+	}
+	return ids
+}
+
+// AplicarEstados reconcilia o Status dos nós do DAG a partir de uma fonte autoritativa externa,
+// validando todos os estados antes de mutar o DAG para evitar estado parcial.
+func (d *DAG) AplicarEstados(estados map[string]string) error {
+	for id, st := range estados {
+		if !estadoNoValido(st) {
+			return fmt.Errorf("dag: estado inválido %q para nó %q", st, id)
+		}
+	}
+	for i := range d.Nodes {
+		if st, ok := estados[d.Nodes[i].ID]; ok {
+			d.Nodes[i].Status = st
+		}
+	}
+	return nil
+}
+
+func estadoNoValido(st string) bool {
+	switch st {
+	case "PENDING", "IN_PROGRESS", "PASSED", "FAILED", "BLOCKED":
+		return true
+	default:
+		return false
+	}
+}

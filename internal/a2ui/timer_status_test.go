@@ -163,3 +163,70 @@ func TestSubmitActionMarcaAguardandoRespostaParaReloadF5(t *testing.T) {
 		t.Fatalf("novo Publish deve limpar AguardandoResposta, obtido: %+v", ev2)
 	}
 }
+
+func TestSemanticStatusClassESanidadeHostil(t *testing.T) {
+	casos := []struct {
+		status string
+		want   string
+	}{
+		{"done", "lego-status--ok"},
+		{"PASSED", "lego-status--ok"},
+		{"running", "lego-status--running"},
+		{"IN_PROGRESS", "lego-status--running"},
+		{"warn", "lego-status--warn"},
+		{"stop_gate", "lego-status--warn"},
+		{"failed", "lego-status--fail"},
+		{"BLOCKED", "lego-status--fail"},
+		{"pending", "lego-status--idle"},
+	}
+	for _, tc := range casos {
+		if got := SemanticStatusClass(tc.status); got != tc.want {
+			t.Errorf("SemanticStatusClass(%q) = %q, esperado %q", tc.status, got, tc.want)
+		}
+	}
+
+	hub := NewHub(DefaultCatalog())
+	sess := hub.CreateSession("legoloop-concepcao")
+	errHostil := hub.PublishStatus(sess.ID, SessionStatus{
+		Etapa:    "execucao",
+		Mensagem: "<script>alert(1)</script>",
+	})
+	if errHostil != ErrPayloadHostil {
+		t.Fatalf("PublishStatus hostil = %v, esperado ErrPayloadHostil", errHostil)
+	}
+
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	ctrlCh, err := hub.SubscribeControl(ctx, sess.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := hub.PublishStatus(sess.ID, SessionStatus{
+		Etapa:             "stop_gate",
+		Mensagem:          "Aguardando decisao humana",
+		RequiresAttention: true,
+		Logs:              []string{"[14:00] Etapa 1 concluida", "[14:01] Aguardando Stop-Gate"},
+		Etapas: []EtapaStatus{
+			{ID: "e1", Titulo: "Etapa 1", Status: "done"},
+			{ID: "e2", Titulo: "Stop-Gate", Status: "stop_gate"},
+		},
+	}); err != nil {
+		t.Fatalf("PublishStatus valido falhou: %v", err)
+	}
+
+	var st *SessionStatus
+	prazo := time.After(time.Second)
+	for st == nil {
+		select {
+		case ev := <-ctrlCh:
+			if ev.Kind == "status" && ev.Status != nil && ev.Status.RequiresAttention {
+				st = ev.Status
+			}
+		case <-prazo:
+			t.Fatal("timeout aguardando SessionStatus com RequiresAttention e Logs")
+		}
+	}
+	if len(st.Logs) != 2 || st.Etapas[0].StatusClass != "lego-status--ok" || st.Etapas[1].StatusClass != "lego-status--warn" {
+		t.Fatalf("status enriquecido inesperado: %+v", st)
+	}
+}

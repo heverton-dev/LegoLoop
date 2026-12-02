@@ -47,3 +47,40 @@ func TestParseDoisDialetos(t *testing.T) {
 		}
 	}
 }
+
+func TestAplicarEstadosReconciliaSemPendingEnganoso(t *testing.T) {
+	src := v2(`{"type":"manual"}`,
+		`{"id":"TICK-01.1","type":"script","status":"PENDING","command":["go"],"routing":{"mode":"manual","model":"m"},"output":{"artifact":"a.json","gate":"file_exists('a.json')"}}`,
+		`{"id":"TICK-01.2","type":"script","status":"PENDING","depends_on":["TICK-01.1"],"command":["go"],"routing":{"mode":"manual","model":"m"},"output":{"artifact":"b.json","gate":"file_exists('b.json')"}}`,
+	)
+	d := parseOuFalha(t, src)
+	if ids := d.NodeIDs(); len(ids) != 2 || ids[0] != "TICK-01.1" || ids[1] != "TICK-01.2" {
+		t.Fatalf("NodeIDs inesperado: %v", ids)
+	}
+	err := d.AplicarEstados(map[string]string{
+		"TICK-01.1": "IN_PROGRESS",
+		"TICK-01.2": "PASSED",
+	})
+	if err != nil {
+		t.Fatalf("AplicarEstados falhou: %v", err)
+	}
+	if d.Node("TICK-01.1").Status != "IN_PROGRESS" || d.Node("TICK-01.2").Status != "PASSED" {
+		t.Fatalf("status nao reconciliado: n1=%q n2=%q", d.Node("TICK-01.1").Status, d.Node("TICK-01.2").Status)
+	}
+	if err := d.AplicarEstados(map[string]string{"TICK-01.1": "INVALIDO"}); err == nil {
+		t.Fatal("esperado erro para estado invalido")
+	}
+	if d.Node("TICK-01.1").Status != "IN_PROGRESS" {
+		t.Fatalf("estado anterior corrompido apos erro: %q", d.Node("TICK-01.1").Status)
+	}
+}
+
+func TestParseRejeitaIDDuplicadoComErroExplicito(t *testing.T) {
+	src := v2(`{"type":"manual"}`,
+		`{"id":"TICK-01.1","type":"script","command":["go"],"routing":{"mode":"manual","model":"m"},"output":{"artifact":"a.json","gate":"file_exists('a.json')"}}`,
+		`{"id":"TICK-01.1","type":"script","command":["go"],"routing":{"mode":"manual","model":"m"},"output":{"artifact":"b.json","gate":"file_exists('b.json')"}}`,
+	)
+	if _, err := Parse([]byte(src)); !errors.Is(err, ErrIDDuplicado) {
+		t.Fatalf("esperado ErrIDDuplicado, obtido %v", err)
+	}
+}

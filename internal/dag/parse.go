@@ -50,6 +50,9 @@ func (e *CycleError) Error() string {
 // ErrInvalidProcess é retornado quando id ou name do DAG forem vazios ou o processo for inválido.
 var ErrInvalidProcess = errors.New("ErrInvalidProcess")
 
+// ErrIDDuplicado é retornado quando o DAG possui nós com IDs repetidos.
+var ErrIDDuplicado = errors.New("dag: id duplicado")
+
 func checkProcessID(data []byte) error {
 	var rawMap map[string]json.RawMessage
 	if err := json.Unmarshal(data, &rawMap); err == nil {
@@ -157,7 +160,7 @@ func (d *DAG) indexNode(i int) error {
 		return fmt.Errorf("dag: id inválido %q", n.ID)
 	}
 	if _, dup := d.byID[n.ID]; dup {
-		return fmt.Errorf("dag: id duplicado %q", n.ID)
+		return fmt.Errorf("%w %q", ErrIDDuplicado, n.ID)
 	}
 	d.byID[n.ID] = i
 	if err := validateNode(n); err != nil {

@@ -15,41 +15,109 @@ import (
 
 const estadoHomologado = "homologado"
 
-func (o *Orchestrix) callHarnessInDir(ctx context.Context, src provider.Source, estado, model, prompt, dir string, effort dag.EffortLevel) (string, runner.TokenUsage, error) {
-	if dir == "" {
-		return "", runner.TokenUsage{}, errors.New("callHarnessInDir: pasta de trabalho vazia")
-	}
-	if estado != estadoHomologado {
-		return "", runner.TokenUsage{}, fmt.Errorf("harness %q recusado: estado %q, exige %q", src, estado, estadoHomologado)
-	}
-	spec, ok := harnessSpecs()[src]
-	if !ok {
-		return "", runner.TokenUsage{}, fmt.Errorf("executor desconhecido %q", src)
-	}
-	args, withFile, err := spec.args(harnessModel(model), prompt, effort)
+// GatewayRequest descreve uma chamada unificada ao adaptador de gateway para executores externos.
+type GatewayRequest struct {
+	Source provider.Source
+	Estado string
+	Via    string
+	Model  string
+	Prompt string
+	Dir    string
+	Effort dag.EffortLevel
+	Notes  []string
+}
+
+// DespacharViaGateway roteia executores homologados pelo adaptador único de gateway,
+// preenchendo Harness, Via e Notes em runner.Result.
+func (o *Orchestrix) DespacharViaGateway(ctx context.Context, req GatewayRequest) (string, runner.Result, error) {
+	spec, err := validarGatewayRequest(req)
 	if err != nil {
-		return "", runner.TokenUsage{}, err
+		return "", runner.Result{Harness: string(req.Source), Via: req.Via, Notes: req.Notes}, err
+	}
+	via := o.viaEfetivaGateway(req.Via, req.Model)
+	res := runner.Result{
+		Model:   harnessModel(req.Model),
+		Harness: string(req.Source),
+		Via:     via,
+		Notes:   append([]string(nil), req.Notes...),
+	}
+	text, usage, code, err := o.executarGatewaySpawn(ctx, req, spec, via)
+	res.ExitCode = code
+	res.Tokens = usage
+	res.Notes = append(res.Notes, fmt.Sprintf("gateway: harness=%s via=%s model=%s", req.Source, via, res.Model))
+	if err != nil {
+		return "", res, err
+	}
+	return text, res, nil
+}
+
+func validarGatewayRequest(req GatewayRequest) (harnessSpec, error) {
+	if req.Dir == "" {
+		return harnessSpec{}, errors.New("callHarnessInDir: pasta de trabalho vazia")
+	}
+	if req.Estado != estadoHomologado {
+		return harnessSpec{}, fmt.Errorf("harness %q recusado: estado %q, exige %q", req.Source, req.Estado, estadoHomologado)
+	}
+	spec, ok := harnessSpecs()[req.Source]
+	if !ok {
+		return harnessSpec{}, fmt.Errorf("executor desconhecido %q", req.Source)
+	}
+	return spec, nil
+}
+
+func (o *Orchestrix) executarGatewaySpawn(ctx context.Context, req GatewayRequest, spec harnessSpec, via string) (string, runner.TokenUsage, int, error) {
+	args, withFile, err := spec.args(harnessModel(req.Model), req.Prompt, req.Effort)
+	if err != nil {
+		return "", runner.TokenUsage{}, 1, err
 	}
 	if withFile {
-		path := filepath.Join(dir, promptFile)
-		if err := os.WriteFile(path, []byte(prompt), 0o600); err != nil {
-			return "", runner.TokenUsage{}, err
+		path := filepath.Join(req.Dir, promptFile)
+		if err := os.WriteFile(path, []byte(req.Prompt), 0o600); err != nil {
+			return "", runner.TokenUsage{}, 1, err
 		}
 		defer os.Remove(path)
 	}
-	extra, gwErr := o.harnessGatewayEnv(src, model)
+	extra, gwErr := o.gatewayEnvParaVia(req.Source, via, req.Model)
 	if gwErr != nil {
-		return "", runner.TokenUsage{}, o.semChave(gwErr)
+		return "", runner.TokenUsage{}, 1, o.semChave(gwErr)
 	}
-	out, stderrOut, code, err := o.spawnEnvCaptured(ctx, o.Inventory.CLIPath(string(src)), args, dir, nil, extra)
+	out, stderrOut, code, err := o.spawnEnvCaptured(ctx, o.Inventory.CLIPath(string(req.Source)), args, req.Dir, nil, extra)
 	if err != nil {
-		return "", runner.TokenUsage{}, o.semChave(appendStderr(err, stderrOut))
+		return "", runner.TokenUsage{}, code, o.semChave(appendStderr(err, stderrOut))
 	}
-	return parseHarnessExecResult(string(src), spec, out, stderrOut, code)
+	text, usage, perr := parseHarnessExecResult(string(req.Source), spec, out, stderrOut, code)
+	return text, usage, code, perr
+}
+
+func (o *Orchestrix) callHarnessInDir(ctx context.Context, src provider.Source, estado, model, prompt, dir string, effort dag.EffortLevel) (string, runner.TokenUsage, error) {
+	text, res, err := o.DespacharViaGateway(ctx, GatewayRequest{
+		Source: src,
+		Estado: estado,
+		Model:  model,
+		Prompt: prompt,
+		Dir:    dir,
+		Effort: effort,
+	})
+	return text, res.Tokens, err
+}
+
+func (o *Orchestrix) viaEfetivaGateway(via, model string) string {
+	if via != "" {
+		return via
+	}
+	if strings.HasPrefix(model, "9router/") || o.RouterKey != "" || o.Inventory.RouterURL != "" {
+		return viaRouter
+	}
+	return "oficial"
 }
 
 func (o *Orchestrix) harnessGatewayEnv(src provider.Source, model string) ([]string, error) {
-	wantsRouter := strings.HasPrefix(model, "9router/") || o.RouterKey != "" || o.Inventory.RouterURL != ""
+	via := o.viaEfetivaGateway("", model)
+	return o.gatewayEnvParaVia(src, via, model)
+}
+
+func (o *Orchestrix) gatewayEnvParaVia(src provider.Source, via, model string) ([]string, error) {
+	wantsRouter := via == viaRouter || strings.HasPrefix(model, "9router/") || o.RouterKey != "" || o.Inventory.RouterURL != ""
 	if !wantsRouter {
 		return nil, nil
 	}

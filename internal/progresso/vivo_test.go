@@ -2,6 +2,7 @@ package progresso
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -272,5 +273,69 @@ func TestProgressoDoRepositorioEstaCoerente(t *testing.T) {
 		for _, a := range Verificar(p, OpcoesVerificar{Espelho: &texto}) {
 			t.Errorf(`%s: %s %s %s`, arq, a.Regra, a.Ticket, a.Motivo)
 		}
+	}
+}
+
+func TestValidarConsistenciaDAGRejeitaDuplicadosEOrfaosSemCorromper(t *testing.T) {
+	arq := arquivoDeTeste(t, entradasDeTeste(2, `true`))
+	antesJSON, err := os.ReadFile(arq)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Carregar(arq)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if err := ValidarConsistenciaDAG(p, []string{`TICK-01.1`, `TICK-01.2`}); err != nil {
+		t.Fatalf(`consistencia valida falhou: %v`, err)
+	}
+	if err := ValidarConsistenciaDAG(p, []string{`TICK-01.1`, `TICK-I99-01.1`}); !errors.Is(err, ErrIDDuplicado) {
+		t.Fatalf(`esperado ErrIDDuplicado para colisao no DAG, obtido: %v`, err)
+	}
+	if err := ValidarConsistenciaDAG(p, []string{`TICK-01.1`, `TICK-01.2`, `TICK-01.3`}); !errors.Is(err, ErrNoOrfao) {
+		t.Fatalf(`esperado ErrNoOrfao, obtido: %v`, err)
+	}
+	if err := ValidarConsistenciaDAG(p, []string{`TICK-01.1`}); !errors.Is(err, ErrTicketOrfao) {
+		t.Fatalf(`esperado ErrTicketOrfao, obtido: %v`, err)
+	}
+
+	pDup := p
+	pDup.Tickets = append(append([]ItemTicket(nil), p.Tickets...), ItemTicket{ID: `TICK-01.1`, Estado: EstadoPendente})
+	if err := ValidarConsistenciaDAG(pDup, []string{`TICK-01.1`, `TICK-01.2`}); !errors.Is(err, ErrIDDuplicado) {
+		t.Fatalf(`esperado ErrIDDuplicado no progresso, obtido: %v`, err)
+	}
+
+	errUpd := AtualizarComValidacaoDAG(arq, []string{`TICK-01.1`, `TICK-01.2`, `TICK-01.3`}, func(pr *Progresso) error {
+		return Iniciar(pr, `TICK-I99-01.1`, `worker`, `nota`, agoraTeste)
+	})
+	if !errors.Is(errUpd, ErrNoOrfao) {
+		t.Fatalf(`esperado ErrNoOrfao em AtualizarComValidacaoDAG, obtido: %v`, errUpd)
+	}
+	depoisJSON, _ := os.ReadFile(arq)
+	if string(antesJSON) != string(depoisJSON) {
+		t.Fatal(`arquivo progresso.json foi corrompido apesar do erro de consistencia`)
+	}
+
+	// Caso valido e caso de erro dentro de fn
+	if err := AtualizarComValidacaoDAG(arq, []string{`TICK-01.1`, `TICK-01.2`}, func(pr *Progresso) error {
+		return Iniciar(pr, `TICK-I99-01.1`, `worker`, `nota`, agoraTeste)
+	}); err != nil {
+		t.Fatalf(`AtualizarComValidacaoDAG valido falhou: %v`, err)
+	}
+	errFn := errors.New(`erro interno`)
+	if err := AtualizarComValidacaoDAG(arq, []string{`TICK-01.1`, `TICK-01.2`}, func(*Progresso) error {
+		return errFn
+	}); !errors.Is(err, errFn) {
+		t.Fatalf(`esperado errFn, obtido %v`, err)
+	}
+
+	// Observador com arquivo ausente em Estado e Reconciliar
+	obsAusente := NovoObservador(context.Background(), filepath.Join(t.TempDir(), `ausente.json`), `.`, `runner`)
+	if _, err := obsAusente.Estado(`TICK-01.1`); err == nil {
+		t.Fatal(`esperado erro em Estado com arquivo ausente`)
+	}
+	if _, err := obsAusente.Reconciliar([]NoEstado{{ID: `TICK-01.1`}}); err == nil {
+		t.Fatal(`esperado erro em Reconciliar com arquivo ausente`)
 	}
 }

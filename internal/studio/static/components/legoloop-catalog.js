@@ -151,6 +151,14 @@ function renderStopGatepainel({ component, props, emitAction }) {
     const btn = el("button", ch.cls, ch.label);
     btn.type = "button";
     btn.addEventListener("click", () => {
+      if (btn.disabled) {
+        return;
+      }
+      actions.querySelectorAll("button").forEach((b) => {
+        b.disabled = true;
+        b.setAttribute("aria-busy", "true");
+      });
+      btn.classList.add("a2ui-btn--pending");
       emitAction(props.action || "stop_gate_decision", {
         gate_id: component.id,
         choice: ch.id,
@@ -206,7 +214,9 @@ function renderArtifactViewer({ surface, props }) {
 }
 
 function renderLogStream({ props }) {
-  const painel = el("article", "a2ui-painel lego-logs");
+  const isExpanded = Boolean(props.expanded || props.variant === "waiting");
+  const painelCls = "a2ui-painel lego-logs" + (isExpanded ? " lego-logs--expanded lego-logs--waiting" : "");
+  const painel = el("article", painelCls);
   painel.setAttribute("data-kind", "LegoLogStream");
 
   const lines = Array.isArray(props.lines) ? props.lines.map((l) => String(l)) : [];
@@ -223,7 +233,8 @@ function renderLogStream({ props }) {
   filterBar.appendChild(filterInput);
   painel.appendChild(filterBar);
 
-  const pre = el("pre", "lego-code lego-logs__output", lines.join("\n"));
+  const preCls = "lego-code lego-logs__output" + (isExpanded ? " lego-logs__output--expanded" : "");
+  const pre = el("pre", preCls, lines.join("\n"));
   filterInput.addEventListener("input", () => {
     const term = filterInput.value.trim().toLowerCase();
     const filtered = term ? lines.filter((l) => l.toLowerCase().includes(term)) : lines;

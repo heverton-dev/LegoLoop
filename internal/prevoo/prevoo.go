@@ -2,6 +2,7 @@ package prevoo
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -12,8 +13,75 @@ import (
 	"strings"
 	"time"
 
+	"github.com/heverton-dev/LegoLoop/internal/artefato"
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/jail"
 )
+
+// ErrPreVooEnxuto sinaliza falha na validação determinística estrutural antes do LLM.
+var ErrPreVooEnxuto = errors.New("pré-voo: validação estrutural reprovada")
+
+// PedidoEnxuto reúne os pré-requisitos estruturais avaliados antes de acionar um LLM.
+type PedidoEnxuto struct {
+	Raiz            string
+	Caminhos        []string
+	ArtefatosData   []string
+	TermosProibidos []string
+	Texto           string
+}
+
+// ValidarEnxuto valida jaula, datas de artefatos e guardrails antes da chamada ao LLM.
+func ValidarEnxuto(p PedidoEnxuto) error {
+	if err := validarJaulaEnxuta(p.Raiz, p.Caminhos); err != nil {
+		return err
+	}
+	if err := validarDatasEnxutas(p.ArtefatosData); err != nil {
+		return err
+	}
+	return validarGuardrailsEnxutos(p.Texto, p.TermosProibidos)
+}
+
+func validarJaulaEnxuta(raiz string, caminhos []string) error {
+	if strings.TrimSpace(raiz) == "" {
+		raiz = "."
+	}
+	for _, cam := range caminhos {
+		if _, err := jail.DentroDaRaiz(raiz, cam); err != nil {
+			return fmt.Errorf("%w: caminho fora da jaula %q: %v", ErrPreVooEnxuto, cam, err)
+		}
+	}
+	return nil
+}
+
+func validarDatasEnxutas(artefatos []string) error {
+	for _, art := range artefatos {
+		base := filepath.Base(strings.TrimSpace(art))
+		if !artefato.Datado(base) {
+			return fmt.Errorf("%w: artefato sem prefixo de data %q", ErrPreVooEnxuto, art)
+		}
+		if _, err := time.Parse("2006-01-02", base[:10]); err != nil {
+			return fmt.Errorf("%w: data inválida em %q", ErrPreVooEnxuto, art)
+		}
+	}
+	return nil
+}
+
+func validarGuardrailsEnxutos(texto string, termosProibidos []string) error {
+	upper := strings.ToUpper(texto)
+	for _, marcador := range []string{"TODO:", "LACUNA:", "FIXME:"} {
+		if strings.Contains(upper, marcador) {
+			return fmt.Errorf("%w: marcador proibido %s", ErrPreVooEnxuto, marcador)
+		}
+	}
+	lower := strings.ToLower(texto)
+	for _, termo := range termosProibidos {
+		t := strings.ToLower(strings.TrimSpace(termo))
+		if t != "" && strings.Contains(lower, t) {
+			return fmt.Errorf("%w: termo proibido %q", ErrPreVooEnxuto, termo)
+		}
+	}
+	return nil
+}
 
 // Config reúne as dependências injetadas para execução do pré-voo hermético.
 type Config struct {

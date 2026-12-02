@@ -133,3 +133,31 @@ func TestA2UISecurityBloqueiaHostEOrigin(t *testing.T) {
 		t.Fatalf("esperava 403 para Origin cruzado, obteve %d", recOrigin.Code)
 	}
 }
+
+func TestA2UIPecasStaticE04(t *testing.T) {
+	s, _ := newServer(t)
+	h := s.Handler()
+
+	checks := []struct {
+		path   string
+		needle string
+	}{
+		{"/components/sessao.css", ".lego-logs--expanded"},
+		{"/components/sessao.css", ".a2ui-attention-fallback"},
+		{"/components/sessao.css", ".a2ui-btn--pending"},
+		{"/components/sessao-app.js", "pendingActionLock"},
+		{"/components/sessao-app.js", "playAttentionChime"},
+		{"/components/sessao-app.js", "buildLiveLogStream"},
+		{"/components/a2ui-bundle.js", "_lockActionButtons"},
+		{"/components/legoloop-catalog.js", "lego-logs--expanded"},
+	}
+	for _, c := range checks {
+		rec := do(t, h, http.MethodGet, c.path, "")
+		if rec.Code != http.StatusOK {
+			t.Fatalf("GET %s code=%d", c.path, rec.Code)
+		}
+		if !strings.Contains(rec.Body.String(), c.needle) {
+			t.Errorf("GET %s não contém %q", c.path, c.needle)
+		}
+	}
+}

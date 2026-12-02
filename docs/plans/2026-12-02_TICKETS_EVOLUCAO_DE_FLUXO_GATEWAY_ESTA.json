@@ -1,0 +1,185 @@
+[
+  {
+    "id": "TICK-EV-01",
+    "title": "Via expressa oficial: regra deterministica micro e nano com limite de 3 arquivos via jail e gates obrigatorios",
+    "epic_id": "E01",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "internal/triagem/expressa.go",
+      "internal/triagem/expressa_test.go",
+      "internal/upstream/upstream.go",
+      "internal/upstream/upstream_test.go"
+    ],
+    "spec_criteria": ["AC-E01.1", "AC-E01.2"],
+    "validation_cmd": "go test -count=1 -cover ./internal/triagem/... ./internal/upstream/... && go vet ./internal/triagem/... ./internal/upstream/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-EV-02",
+    "title": "Pre-voo enxuto: validacoes deterministicas de jaula, datas e guardrails antes da chamada ao LLM",
+    "epic_id": "E01",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-01"],
+    "target_files": [
+      "internal/prevoo/prevoo.go",
+      "internal/prevoo/prevoo_test.go"
+    ],
+    "spec_criteria": ["AC-E01.3"],
+    "validation_cmd": "go test -count=1 -cover ./internal/prevoo/... && go vet ./internal/prevoo/...",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-EV-03",
+    "title": "Gateway unico padronizado: unificar despacho de executores externos em unit_harness.go com telemetria Harness, Via e Notes",
+    "epic_id": "E02",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-02"],
+    "target_files": [
+      "internal/orchestrix/unit_harness.go",
+      "internal/orchestrix/unit_harness_test.go"
+    ],
+    "spec_criteria": ["AC-E02.1"],
+    "validation_cmd": "go test -count=1 -cover ./internal/orchestrix/... && go vet ./internal/orchestrix/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-EV-04",
+    "title": "Calibracao de roteamento e fallback pelos 4 gatilhos reais (executor_error, http_429, timeout e gate_repeated)",
+    "epic_id": "E02",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-03"],
+    "target_files": [
+      "internal/runner/telemetry.go",
+      "internal/runner/telemetria_test.go",
+      "internal/roteamento/resolver.go",
+      "internal/roteamento/resolver_test.go"
+    ],
+    "spec_criteria": ["AC-E02.2"],
+    "validation_cmd": "go test -count=1 -cover ./internal/runner/... ./internal/roteamento/... && go vet ./internal/runner/... ./internal/roteamento/...",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-EV-05",
+    "title": "Estado unico DAG e Progresso vivo: consolidar progresso.json como fonte autoritativa sem status PENDING enganoso",
+    "epic_id": "E03",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-04"],
+    "target_files": [
+      "internal/progresso/progresso.go",
+      "internal/progresso/observador.go",
+      "internal/progresso/progresso_test.go",
+      "internal/dag/provenance.go"
+    ],
+    "spec_criteria": ["AC-E03.1"],
+    "validation_cmd": "go test -count=1 -cover ./internal/progresso/... ./internal/dag/... && go vet ./internal/progresso/... ./internal/dag/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-EV-06",
+    "title": "Consistencia DAG e Progresso: rejeitar IDs duplicados ou orfaos sem corromper o estado salvo",
+    "epic_id": "E03",
+    "initiative_id": "EV",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-05"],
+    "target_files": [
+      "internal/progresso/verificar.go",
+      "internal/progresso/vivo_test.go",
+      "internal/dag/parse.go",
+      "internal/dag/parse_dual_test.go"
+    ],
+    "spec_criteria": ["AC-E03.2"],
+    "validation_cmd": "go test -count=1 -cover ./internal/progresso/... ./internal/dag/... && go vet ./internal/progresso/... ./internal/dag/...",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-EV-07",
+    "title": "Painel ao vivo agnostico: cores semanticas seguras (sem HTML bruto) e alerta sonoro Web Audio em RequiresAttention e Stop-Gates",
+    "epic_id": "E04",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-06"],
+    "target_files": [
+      "internal/a2ui/timer_status.go",
+      "internal/a2ui/timer_status_test.go",
+      "internal/studio/static/components/sessao.css",
+      "internal/studio/static/components/sessao-app.js"
+    ],
+    "spec_criteria": ["AC-E04.1"],
+    "validation_cmd": "go test -count=1 -cover ./internal/a2ui/... ./internal/studio/... && go vet ./internal/a2ui/... ./internal/studio/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-EV-08",
+    "title": "Emenda A2UI: publicar LegoLogStream estilizado na espera com altura vertical ampliada via sessao_status e SSE",
+    "epic_id": "E04",
+    "initiative_id": "EV",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-07"],
+    "target_files": [
+      "internal/a2ui/concepcao.go",
+      "internal/a2ui/concepcao_test.go",
+      "internal/studio/static/components/legoloop-catalog.js",
+      "internal/studio/static/components/lego-item-modal.js"
+    ],
+    "spec_criteria": ["AC-E04.2"],
+    "validation_cmd": "go test -count=1 -cover ./internal/a2ui/... ./internal/studio/... && go vet ./internal/a2ui/... ./internal/studio/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-EV-09",
+    "title": "Emenda A2UI: trava imediata anti-duplo-clique nos botoes de envio e Stop-Gate ate o proximo evento SSE",
+    "epic_id": "E04",
+    "initiative_id": "EV",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-08"],
+    "target_files": [
+      "internal/studio/static/components/a2ui-bundle.js",
+      "internal/studio/a2ui_concepcao.go",
+      "internal/studio/a2ui_concepcao_test.go",
+      "internal/studio/a2ui_api_test.go"
+    ],
+    "spec_criteria": ["AC-E04.3"],
+    "validation_cmd": "go test -count=1 -cover ./internal/studio/... && go vet ./internal/studio/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-EV-10",
+    "title": "Homologacao global EV: suite completa, funclen, gofmt, go vet, cobertura >= 95%, build fresco e isolamento total de SX",
+    "epic_id": "E04",
+    "initiative_id": "EV",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-EV-09"],
+    "target_files": [
+      "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+    ],
+    "spec_criteria": ["AC-NF.1"],
+    "validation_cmd": "go test -count=1 ./... && go vet ./... && go run ./tools/funclen internal && go build -o bin/legoloop.exe ./cmd/legoloop",
+    "human_gate_after": true
+  }
+]

@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/heverton-dev/LegoLoop/internal/jail"
 )
 
 var (
@@ -18,12 +20,17 @@ var (
 	ErrIntencaoAusente = errors.New("upstream: a INTENT referenciada não existe")
 	// ErrIntencaoNaoAprovada: a INTENT existe, mas o Stop-Gate 01 não a aprovou (status diferente de APPROVED).
 	ErrIntencaoNaoAprovada = errors.New("upstream: a INTENT não está aprovada (status APPROVED no cabeçalho)")
+	// ErrViaExpressaNegada: pedido não atende aos critérios da via expressa e segue sujeito à trava upstream_ok.
+	ErrViaExpressaNegada = errors.New("upstream: via expressa negada")
 )
 
 // Recusa diz se o erro é uma recusa da trava (e não uma falha de infraestrutura).
 // Quem expõe a trava por HTTP devolve 422 nesse caso, e não 500.
 func Recusa(err error) bool {
-	return errors.Is(err, ErrSemIntencao) || errors.Is(err, ErrIntencaoAusente) || errors.Is(err, ErrIntencaoNaoAprovada)
+	return errors.Is(err, ErrSemIntencao) ||
+		errors.Is(err, ErrIntencaoAusente) ||
+		errors.Is(err, ErrIntencaoNaoAprovada) ||
+		errors.Is(err, ErrViaExpressaNegada)
 }
 
 var (
@@ -88,4 +95,39 @@ func VerificarSpec(baseDir, specPath string) error {
 		}
 	}
 	return fmt.Errorf("%w: %s", ErrIntencaoAusente, ref)
+}
+
+// ValidarViaExpressa confere se natureza (micro/nano) e 1..3 alvos na jaula liberam a via expressa.
+func ValidarViaExpressa(raiz, natureza string, alvos []string) error {
+	nat := strings.ToLower(strings.TrimSpace(natureza))
+	if nat != "micro" && nat != "nano" {
+		return fmt.Errorf("%w: natureza %q exige micro ou nano", ErrViaExpressaNegada, natureza)
+	}
+	if len(alvos) < 1 || len(alvos) > 3 {
+		return fmt.Errorf("%w: exige entre 1 e 3 alvos (recebido %d)", ErrViaExpressaNegada, len(alvos))
+	}
+	if strings.TrimSpace(raiz) == "" {
+		raiz = "."
+	}
+	for _, alvo := range alvos {
+		if _, err := jail.DentroDaRaiz(raiz, alvo); err != nil {
+			return fmt.Errorf("%w: alvo inválido %q: %v", ErrViaExpressaNegada, alvo, err)
+		}
+	}
+	return nil
+}
+
+// VerificarSpecOuExpressa libera a via expressa quando elegível; caso contrário mantém a trava upstream_ok.
+func VerificarSpecOuExpressa(baseDir, specPath, natureza string, alvos []string) error {
+	errExp := ValidarViaExpressa(baseDir, natureza, alvos)
+	if errExp == nil {
+		return nil
+	}
+	if strings.TrimSpace(specPath) == "" {
+		return fmt.Errorf("%w: %w", errExp, ErrSemIntencao)
+	}
+	if errSpec := VerificarSpec(baseDir, specPath); errSpec != nil {
+		return fmt.Errorf("%w: %w", errExp, errSpec)
+	}
+	return nil
 }

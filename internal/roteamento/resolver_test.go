@@ -158,3 +158,57 @@ func TestInventarioVazioRetornaErro(t *testing.T) {
 		t.Fatalf("erro inesperado: %v", err)
 	}
 }
+
+func TestRanquearCandidatosPorTaxaSucesso(t *testing.T) {
+	c1 := CandidatoVia{Harness: "claude", Via: ViaOficial, Modelo: "sonnet"}
+	c2 := CandidatoVia{Harness: "omp", Via: Via9Router, Modelo: "code-pro"}
+	c3 := CandidatoVia{Harness: "codex", Via: ViaOficial, Modelo: "gpt"}
+	eventos := []EventoFalha{
+		{Harness: "claude", Via: ViaOficial, Modelo: "sonnet", Gatilho: "http_429", Sucesso: false},
+		{Harness: "claude", Via: ViaOficial, Modelo: "sonnet", Gatilho: "timeout", Sucesso: false},
+		{Harness: "claude", Via: ViaOficial, Modelo: "sonnet", Sucesso: true},
+		{Harness: "omp", Via: Via9Router, Modelo: "code-pro", Sucesso: true},
+		{Harness: "omp", Via: Via9Router, Modelo: "code-pro", Sucesso: true},
+		{Harness: "omp", Via: Via9Router, Modelo: "code-pro", Gatilho: "executor_error", Sucesso: false},
+	}
+	hist := AgregarHistorico(eventos)
+	ord := RanquearCandidatos([]CandidatoVia{c1, c2, c3}, hist)
+	if len(ord) != 3 {
+		t.Fatalf("esperava 3 candidatos, veio %d", len(ord))
+	}
+	if ord[0] != c3 || ord[1] != c2 || ord[2] != c1 {
+		t.Fatalf("ordem inesperada: %+v (c3=1.0, c2=0.66, c1=0.33)", ord)
+	}
+}
+
+func TestResolverComCalibracao4Gatilhos(t *testing.T) {
+	inv := []ItemInv{
+		{Par: Par{Harness: "claude", Via: ViaOficial}, Modelos: []string{"sonnet"}, Estado: EstadoHomologado},
+		{Par: Par{Harness: "omp", Via: Via9Router}, Modelos: []string{"code-pro"}, Estado: EstadoHomologado},
+	}
+	elegiveis := map[string][]CandidatoVia{
+		ClasseMicro: {
+			{Harness: "claude", Via: ViaOficial, Modelo: "sonnet"},
+			{Harness: "omp", Via: Via9Router, Modelo: "code-pro"},
+		},
+	}
+	eventos := []EventoFalha{
+		{Harness: "claude", Via: ViaOficial, Modelo: "sonnet", Gatilho: "http_429", Sucesso: false},
+		{Harness: "omp", Via: Via9Router, Modelo: "code-pro", Sucesso: true},
+	}
+	for _, gatilho := range []string{"executor_error", "http_429", "timeout", "gate_repeated"} {
+		res, err := ResolverComCalibracao("N1", ClasseMicro, elegiveis, inv, eventos, gatilho)
+		if err != nil {
+			t.Fatalf("gatilho %q erro: %v", gatilho, err)
+		}
+		if res.Usado.Harness != "omp" || res.Usado.Via != Via9Router {
+			t.Fatalf("gatilho %q deveria priorizar omp/9router, obteve %+v", gatilho, res.Usado)
+		}
+		if len(res.Substituicoes) != 1 {
+			t.Fatalf("gatilho %q esperava substituicao registrada, veio %+v", gatilho, res.Substituicoes)
+		}
+	}
+	if _, err := ResolverComCalibracao("N1", ClasseMicro, elegiveis, inv, eventos, "invalido"); !errors.Is(err, ErrGatilhoInvalido) {
+		t.Fatalf("esperava ErrGatilhoInvalido, veio %v", err)
+	}
+}

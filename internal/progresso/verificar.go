@@ -2,6 +2,7 @@ package progresso
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -134,4 +135,77 @@ func reabrir(p *Progresso, id, agora string) {
 	it.AtualizadoEm = agora
 	p.AtualizadoEm = agora
 	p.RecalcularResumo()
+}
+
+var (
+	// ErrIDDuplicado indica colisão de IDs (exatos ou canônicos) no DAG ou em progresso.json.
+	ErrIDDuplicado = errors.New(`id duplicado`)
+	// ErrNoOrfao indica um nó do DAG sem Ticket correspondente em progresso.json.
+	ErrNoOrfao = errors.New(`no do DAG sem ticket no progresso`)
+	// ErrTicketOrfao indica um Ticket em progresso.json sem nó correspondente no DAG.
+	ErrTicketOrfao = errors.New(`ticket do progresso sem no no DAG`)
+)
+
+// ValidarConsistenciaDAG garante bijeção entre os nós do DAG e os Tickets de progresso.json,
+// rejeitando IDs duplicados ou órfãos sem alterar o estado salvo.
+func ValidarConsistenciaDAG(p Progresso, dagIDs []string) error {
+	dagMap, err := indexarIDsDAG(dagIDs)
+	if err != nil {
+		return err
+	}
+	progMap, err := indexarTicketsProgresso(p.Tickets)
+	if err != nil {
+		return err
+	}
+	for canon, orig := range dagMap {
+		if _, ok := progMap[canon]; !ok {
+			return fmt.Errorf("%w: %s", ErrNoOrfao, orig)
+		}
+	}
+	for canon, orig := range progMap {
+		if _, ok := dagMap[canon]; !ok {
+			return fmt.Errorf("%w: %s", ErrTicketOrfao, orig)
+		}
+	}
+	return nil
+}
+
+func indexarIDsDAG(dagIDs []string) (map[string]string, error) {
+	mapa := make(map[string]string, len(dagIDs))
+	for _, id := range dagIDs {
+		canon := IDCanonico(id)
+		if prev, dup := mapa[canon]; dup {
+			return nil, fmt.Errorf("%w no DAG: %s e %s", ErrIDDuplicado, prev, id)
+		}
+		mapa[canon] = id
+	}
+	return mapa, nil
+}
+
+func indexarTicketsProgresso(tickets []ItemTicket) (map[string]string, error) {
+	mapa := make(map[string]string, len(tickets))
+	for _, it := range tickets {
+		canon := IDCanonico(it.ID)
+		if prev, dup := mapa[canon]; dup {
+			return nil, fmt.Errorf("%w no progresso: %s e %s", ErrIDDuplicado, prev, it.ID)
+		}
+		mapa[canon] = it.ID
+	}
+	return mapa, nil
+}
+
+// AtualizarComValidacaoDAG aplica fn apenas se DAG e progresso.json forem consistentes,
+// garantindo que erros de consistência não corrompam o arquivo salvo.
+func AtualizarComValidacaoDAG(caminhoJSON string, dagIDs []string, fn func(*Progresso) error) error {
+	return Atualizar(caminhoJSON, func(p *Progresso) error {
+		if err := ValidarConsistenciaDAG(*p, dagIDs); err != nil {
+			return err
+		}
+		if fn != nil {
+			if err := fn(p); err != nil {
+				return err
+			}
+		}
+		return ValidarConsistenciaDAG(*p, dagIDs)
+	})
 }

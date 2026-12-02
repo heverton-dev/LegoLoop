@@ -2,6 +2,7 @@ package studio
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"path/filepath"
 	"strings"
@@ -56,6 +57,14 @@ func (s *Server) stepConcepcaoA2UI(ctx context.Context, act a2ui.Action) error {
 	texto := extrairTextoResposta(act.Payload)
 	if texto == "" {
 		return nil
+	}
+	if err := s.A2UIHub().PublishStatus(act.SessionID, a2ui.SessionStatus{
+		Etapa:              "concepcao",
+		Mensagem:           "Analisando resposta da concepção...",
+		Logs:               []string{"[concepcao] Resposta recebida; avaliando confiança e lacunas..."},
+		AguardandoResposta: true,
+	}); err != nil {
+		return err
 	}
 	engine := s.getInterviewEngine(ctx)
 	intvID := s.getConcepcaoInterviewID(act.SessionID)
@@ -147,6 +156,7 @@ func (s *Server) aprovarConcepcaoA2UI(ctx context.Context, act a2ui.Action) erro
 		SurfaceID:          a2ui.DefaultConcepcaoSurfaceID,
 		Confianca:          100,
 		Meta:               95,
+		Logs:               []string{"[concepcao] INTENT aprovada e materializada: " + rel},
 		IntentPath:         rel,
 		AguardandoStopGate: false,
 	}
@@ -170,6 +180,7 @@ func turnToConcepcaoState(sessID string, turn *interview.TurnResult, intentPath 
 		Meta:               95,
 		Pergunta:           turn.Question,
 		Palpite:            turn.Guess,
+		Logs:               []string{fmt.Sprintf("[concepcao] Confiança %d%% • status=%s", turn.Confidence, turn.Status)},
 		IntentPath:         intentPath,
 		AguardandoStopGate: turn.Status == interview.StatusCompleted,
 	}

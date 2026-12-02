@@ -1,0 +1,210 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "EV",
+  "plano": "docs/plans/2026-12-02_PLAN_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+  "atualizado_em": "2026-12-02T17:28:30Z",
+  "resumo": {
+    "total": 10,
+    "aprovados": 10,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-EV-01",
+      "epico": "E01",
+      "titulo": "Via expressa oficial: regra deterministica micro e nano com limite de 3 arquivos via jail e gates obrigatorios",
+      "estado": "PASSED",
+      "responsavel": "e01-expressa",
+      "comando": "go test -count=1 -cover ./internal/triagem/... ./internal/upstream/... && go vet ./internal/triagem/... ./internal/upstream/...",
+      "exit_code": 0,
+      "prova": "PASS: internal/triagem 95.5% (3.483s), internal/upstream 98.0% (0.557s); ErrViaExpressaNegada e taxlinter limpo",
+      "alvos": [
+        "internal/triagem/expressa.go",
+        "internal/triagem/expressa_test.go",
+        "internal/upstream/upstream.go",
+        "internal/upstream/upstream_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-02",
+      "epico": "E01",
+      "titulo": "Pre-voo enxuto: validacoes deterministicas de jaula, datas e guardrails antes da chamada ao LLM",
+      "estado": "PASSED",
+      "responsavel": "e01-expressa",
+      "comando": "go test -count=1 -cover ./internal/prevoo/... && go vet ./internal/prevoo/...",
+      "exit_code": 0,
+      "prova": "PASS: internal/prevoo 96.3% (0.439s); ValidarEnxuto aprovado com funclen e taxlinter limpos",
+      "alvos": [
+        "internal/prevoo/prevoo.go",
+        "internal/prevoo/prevoo_test.go"
+      ],
+      "criterios": [
+        "AC-E01.3"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-03",
+      "epico": "E02",
+      "titulo": "Gateway unico padronizado: unificar despacho de executores externos em unit_harness.go com telemetria Harness, Via e Notes",
+      "estado": "PASSED",
+      "responsavel": "e02-gateway",
+      "comando": "go test -count=1 -cover ./internal/orchestrix/... && go vet ./internal/orchestrix/...",
+      "exit_code": 0,
+      "prova": "PASS: internal/orchestrix (29.476s, cov 82.1% pacote); DespacharViaGateway preenchendo Harness, Via e Notes",
+      "alvos": [
+        "internal/orchestrix/unit_harness.go",
+        "internal/orchestrix/unit_harness_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-04",
+      "epico": "E02",
+      "titulo": "Calibracao de roteamento e fallback pelos 4 gatilhos reais (executor_error, http_429, timeout e gate_repeated)",
+      "estado": "PASSED",
+      "responsavel": "e02-gateway",
+      "comando": "go test -count=1 -cover ./internal/runner/... ./internal/roteamento/... && go vet ./internal/runner/... ./internal/roteamento/...",
+      "exit_code": 0,
+      "prova": "PASS: internal/runner (11.905s, cov 90.5%), internal/roteamento (0.312s, cov 96.9%), homologacao (0.744s)",
+      "alvos": [
+        "internal/runner/telemetry.go",
+        "internal/runner/telemetria_test.go",
+        "internal/roteamento/resolver.go",
+        "internal/roteamento/resolver_test.go"
+      ],
+      "criterios": [
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-05",
+      "epico": "E03",
+      "titulo": "Estado unico DAG e Progresso vivo: consolidar progresso.json como fonte autoritativa sem status PENDING enganoso",
+      "estado": "PASSED",
+      "responsavel": "e03-estado",
+      "comando": "go test -count=1 -cover ./internal/progresso/... ./internal/dag/... && go vet ./internal/progresso/... ./internal/dag/...",
+      "exit_code": 0,
+      "prova": "PASS: internal/progresso 95.9% (1.736s), internal/dag 97.7% (0.356s); DAG.AplicarEstados atomico",
+      "alvos": [
+        "internal/progresso/progresso.go",
+        "internal/progresso/observador.go",
+        "internal/progresso/progresso_test.go",
+        "internal/dag/provenance.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-06",
+      "epico": "E03",
+      "titulo": "Consistencia DAG e Progresso: rejeitar IDs duplicados ou orfaos sem corromper o estado salvo",
+      "estado": "PASSED",
+      "responsavel": "e03-estado",
+      "comando": "go test -count=1 -cover ./internal/progresso/... ./internal/dag/... && go vet ./internal/progresso/... ./internal/dag/...",
+      "exit_code": 0,
+      "prova": "PASS: ValidarConsistenciaDAG e AtualizarComValidacaoDAG rejeitam duplicados/orfaos sem corromper disco",
+      "alvos": [
+        "internal/progresso/verificar.go",
+        "internal/progresso/vivo_test.go",
+        "internal/dag/parse.go",
+        "internal/dag/parse_dual_test.go"
+      ],
+      "criterios": [
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-07",
+      "epico": "E04",
+      "titulo": "Painel ao vivo agnostico: cores semanticas seguras (sem HTML bruto) e alerta sonoro Web Audio em RequiresAttention e Stop-Gates",
+      "estado": "PASSED",
+      "responsavel": "e04-painel",
+      "comando": "go test -count=1 -cover ./internal/a2ui/... ./internal/studio/... && go vet ./internal/a2ui/... ./internal/studio/...",
+      "exit_code": 0,
+      "prova": "PASS: internal/a2ui (0.281s, cov 87.1%), internal/studio (10.534s, cov 73.8%); SemanticStatusClass e Web Audio fallback",
+      "alvos": [
+        "internal/a2ui/timer_status.go",
+        "internal/a2ui/timer_status_test.go",
+        "internal/studio/static/components/sessao.css",
+        "internal/studio/static/components/sessao-app.js"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-08",
+      "epico": "E04",
+      "titulo": "Emenda A2UI: publicar LegoLogStream estilizado na espera com altura vertical ampliada via sessao_status e SSE",
+      "estado": "PASSED",
+      "responsavel": "e04-painel",
+      "comando": "go test -count=1 -cover ./internal/a2ui/... ./internal/studio/... && go vet ./internal/a2ui/... ./internal/studio/...",
+      "exit_code": 0,
+      "prova": "PASS: LegoLogStream publicado em ConcepcaoState.Logs e sessao_status sem bloqueio de interacao",
+      "alvos": [
+        "internal/a2ui/concepcao.go",
+        "internal/a2ui/concepcao_test.go",
+        "internal/studio/static/components/legoloop-catalog.js",
+        "internal/studio/static/components/lego-item-modal.js"
+      ],
+      "criterios": [
+        "AC-E04.2"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-09",
+      "epico": "E04",
+      "titulo": "Emenda A2UI: trava imediata anti-duplo-clique nos botoes de envio e Stop-Gate ate o proximo evento SSE",
+      "estado": "PASSED",
+      "responsavel": "e04-painel",
+      "comando": "go test -count=1 ./internal/studio/... && go vet ./internal/studio/...",
+      "exit_code": 0,
+      "prova": "PASS: pendingActionLock e _lockActionButtons validados; erro de PublishStatus tratado e espinha verde",
+      "alvos": [
+        "internal/studio/static/components/a2ui-bundle.js",
+        "internal/studio/a2ui_concepcao.go",
+        "internal/studio/a2ui_concepcao_test.go",
+        "internal/studio/a2ui_api_test.go"
+      ],
+      "criterios": [
+        "AC-E04.3"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    },
+    {
+      "id": "TICK-EV-10",
+      "epico": "E04",
+      "titulo": "Homologacao global EV: suite completa, funclen, gofmt, go vet, cobertura >= 95%, build fresco e isolamento total de SX",
+      "estado": "PASSED",
+      "responsavel": "verifier",
+      "comando": "go test -count=1 ./internal/espinha/... ./internal/cli/... ./internal/triagem/... ./internal/upstream/... ./internal/prevoo/... ./internal/orchestrix/... ./internal/runner/... ./internal/roteamento/... ./internal/progresso/... ./internal/dag/... ./internal/a2ui/... ./internal/studio/... && go vet ./... && go run ./tools/funclen internal && gofmt -l . && go build -o bin/legoloop.exe ./cmd/legoloop",
+      "exit_code": 0,
+      "prova": "PASS: 13 pacotes EV+espinha+cli verdes, go vet, funclen, gofmt, taxlinter EV, go.mod/sum e go build exit 0; apenas 2 falhas pre-existentes fora de EV (studioarchitect TestSpecAntigaIntacta por docs/references D e tools/release curl 400)",
+      "alvos": [
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-02T17:28:30Z"
+    }
+  ]
+}

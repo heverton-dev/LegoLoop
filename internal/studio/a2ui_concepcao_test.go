@@ -72,3 +72,37 @@ func TestA2UIConcepcaoAoVivoNoStudio(t *testing.T) {
 		t.Fatalf("esperava intent_path materializado na superfície após Stop-Gate 01, obteve dm=%+v", surf3.DataModel)
 	}
 }
+
+func TestA2UIConcepcaoPublicaLegoLogStreamNoTurno(t *testing.T) {
+	s, _ := newServer(t)
+	s.Interview = interview.NewEngine(&stubInterviewLLM{
+		resps: []string{
+			"HIPÓTESE: Painel.\nCONFIANÇA: 80%\nPERGUNTA: Qual o prazo?\nPALPITE: 2 semanas",
+		},
+	})
+	h := s.Handler()
+	rec := do(t, h, http.MethodGet, "/concepcao", "")
+	sessID := strings.TrimPrefix(rec.Header().Get("Location"), "/sessao/")
+
+	act := do(t, h, http.MethodPost, "/api/sessao/"+sessID+"/action", `{"surface_id":"proc:concepcao","origin":"ui","name":"submit_answer","payload":{"answer":"Painel local"}}`)
+	if act.Code != http.StatusAccepted {
+		t.Fatalf("action code=%d body=%s", act.Code, act.Body.String())
+	}
+	surf, ok := s.A2UIHub().Surface(sessID, a2ui.DefaultConcepcaoSurfaceID)
+	if !ok {
+		t.Fatal("superfície não encontrada")
+	}
+	var temLogStream bool
+	for _, c := range surf.Components {
+		if c.Kind == "LegoLogStream" {
+			temLogStream = true
+		}
+	}
+	if !temLogStream {
+		t.Fatalf("esperava Peça LegoLogStream na superfície de concepção, obteve %+v", surf.Components)
+	}
+	logs, _ := surf.DataModel["logs"].([]string)
+	if len(logs) == 0 {
+		t.Fatalf("esperava logs no DataModel da concepção, obteve %+v", surf.DataModel)
+	}
+}

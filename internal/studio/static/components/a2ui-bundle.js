@@ -281,10 +281,27 @@ export class A2UISurfaceRenderer {
     }
   }
 
+  _lockActionButtons(clickedBtn) {
+    if (!this.container) return;
+    this.container.querySelectorAll(".a2ui-btn, .a2ui-submit, .lego-btn--approve, .lego-btn--customize, .lego-btn--cancel").forEach((b) => {
+      b.disabled = true;
+      b.setAttribute("aria-busy", "true");
+    });
+    if (clickedBtn) {
+      clickedBtn.disabled = true;
+      clickedBtn.setAttribute("aria-busy", "true");
+      clickedBtn.classList.add("a2ui-btn--pending");
+    }
+  }
+
   _renderButton(surface, comp, props) {
     const btn = el("button", "btn btn--primary a2ui-btn", props.label || props.text || comp.id);
     btn.type = "button";
     btn.addEventListener("click", () => {
+      if (btn.disabled) {
+        return;
+      }
+      this._lockActionButtons(btn);
       const actionName = props.action || comp.id || "click";
       const payload = Object.assign({}, props.payload || { id: comp.id });
       const fields = this.container.querySelectorAll(".a2ui-textarea, .a2ui-input, .a2ui-select");
@@ -324,6 +341,11 @@ export class A2UISurfaceRenderer {
     }
     form.addEventListener("submit", (ev) => {
       ev.preventDefault();
+      const submitBtn = form.querySelector(".a2ui-submit");
+      if (submitBtn && submitBtn.disabled) {
+        return;
+      }
+      this._lockActionButtons(submitBtn);
       this._emit(surface, props.action || "submit_answer", { [fieldName]: field.value, answer: field.value });
     });
     return form;
@@ -377,6 +399,10 @@ export class A2UISurfaceRenderer {
       const btn = el("button", "btn a2ui-btn", ch.label);
       btn.type = "button";
       btn.addEventListener("click", () => {
+        if (btn.disabled) {
+          return;
+        }
+        this._lockActionButtons(btn);
         this._emit(surface, props.action || "stop_gate_decision", {
           gate_id: comp.id,
           choice: ch.id,
@@ -410,9 +436,11 @@ export class A2UISurfaceRenderer {
   }
 
   _renderLogStream(props) {
-    const box = el("div", "a2ui-painel a2ui-logs");
+    const isExpanded = Boolean(props.expanded || props.variant === "waiting");
+    const box = el("div", "a2ui-painel a2ui-logs lego-logs" + (isExpanded ? " lego-logs--expanded lego-logs--waiting" : ""));
     const lines = Array.isArray(props.lines) ? props.lines : [];
-    box.appendChild(el("pre", "a2ui-code", lines.join("\n")));
+    const pre = el("pre", "a2ui-code lego-logs__output" + (isExpanded ? " lego-logs__output--expanded" : ""), lines.join("\n"));
+    box.appendChild(pre);
     return box;
   }
 

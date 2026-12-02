@@ -2,6 +2,7 @@ package a2ui
 
 import (
 	"context"
+	"strings"
 	"sync"
 	"time"
 )
@@ -19,10 +20,11 @@ type TimerSnapshot struct {
 
 // EtapaStatus representa uma etapa da arvore viva de execucao exibida na A2UI.
 type EtapaStatus struct {
-	ID      string `json:"id"`
-	Titulo  string `json:"titulo"`
-	Status  string `json:"status"`
-	Detalhe string `json:"detalhe,omitempty"`
+	ID          string `json:"id"`
+	Titulo      string `json:"titulo"`
+	Status      string `json:"status"`
+	StatusClass string `json:"status_class,omitempty"`
+	Detalhe     string `json:"detalhe,omitempty"`
 }
 
 // SessionStatus descreve a atividade atual do motor e as etapas de execucao.
@@ -30,8 +32,26 @@ type SessionStatus struct {
 	Etapa              string        `json:"etapa,omitempty"`
 	Mensagem           string        `json:"mensagem,omitempty"`
 	Etapas             []EtapaStatus `json:"etapas,omitempty"`
+	Logs               []string      `json:"logs,omitempty"`
+	RequiresAttention  bool          `json:"requires_attention,omitempty"`
 	AguardandoResposta bool          `json:"aguardando_resposta,omitempty"`
 	AtualizadoEm       string        `json:"atualizado_em,omitempty"`
+}
+
+// SemanticStatusClass devolve a classe CSS segura correspondente ao status informado.
+func SemanticStatusClass(status string) string {
+	switch strings.ToLower(strings.TrimSpace(status)) {
+	case "done", "ok", "completed", "passed":
+		return "lego-status--ok"
+	case "running", "active", "in_progress", "working":
+		return "lego-status--running"
+	case "warn", "warning", "attention", "stop_gate":
+		return "lego-status--warn"
+	case "failed", "error", "blocked", "killed":
+		return "lego-status--fail"
+	default:
+		return "lego-status--idle"
+	}
 }
 
 // ControlEvent transporta atualizacoes de timer e status via SSE.
@@ -270,19 +290,49 @@ func (s *Session) WaitAction(ctx context.Context, override time.Duration) (Actio
 	}
 }
 
+func sanitizarSessionStatus(st SessionStatus) (SessionStatus, error) {
+	if contemHostil(st.Etapa) || contemHostil(st.Mensagem) {
+		return SessionStatus{}, ErrPayloadHostil
+	}
+	logs := make([]string, 0, len(st.Logs))
+	for _, l := range st.Logs {
+		if contemHostil(l) {
+			return SessionStatus{}, ErrPayloadHostil
+		}
+		logs = append(logs, l)
+	}
+	etapas := make([]EtapaStatus, 0, len(st.Etapas))
+	for _, et := range st.Etapas {
+		if contemHostil(et.ID) || contemHostil(et.Titulo) || contemHostil(et.Detalhe) || contemHostil(et.StatusClass) {
+			return SessionStatus{}, ErrPayloadHostil
+		}
+		if strings.TrimSpace(et.StatusClass) == "" {
+			et.StatusClass = SemanticStatusClass(et.Status)
+		}
+		etapas = append(etapas, et)
+	}
+	st.Logs = logs
+	st.Etapas = etapas
+	return st, nil
+}
+
 // PublishStatus atualiza o status vivo e a arvore de etapas da sessao.
 func (h *Hub) PublishStatus(sessionID string, st SessionStatus) error {
+	clean, err := sanitizarSessionStatus(st)
+	if err != nil {
+		return err
+	}
 	s, err := h.GetSession(sessionID)
 	if err != nil {
 		return err
 	}
-	if st.AtualizadoEm == "" {
-		st.AtualizadoEm = time.Now().UTC().Format(time.RFC3339)
+	if clean.AtualizadoEm == "" {
+		clean.AtualizadoEm = time.Now().UTC().Format(time.RFC3339)
 	}
 	s.mu.Lock()
-	s.status = st
+	s.status = clean
 	s.mu.Unlock()
-	cp := st
+	cp := clean
 	s.broadcastControl(ControlEvent{Kind: "status", Status: &cp})
 	return nil
 }
@@ -316,7 +366,7 @@ func (s *Session) attachControl(ch chan ControlEvent) {
 	case ch <- ControlEvent{Kind: "timer", Timer: &snap}:
 	default:
 	}
-	if st.Mensagem != "" || len(st.Etapas) > 0 {
+	if st.Mensagem != "" || len(st.Etapas) > 0 || len(st.Logs) > 0 || st.RequiresAttention {
 		select {
 		case ch <- ControlEvent{Kind: "status", Status: &st}:
 		default:

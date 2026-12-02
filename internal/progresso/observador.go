@@ -11,7 +11,7 @@ import (
 
 var errSemTicket = errors.New(`nó sem Ticket no progresso`)
 
-var reIniciativaNoID = regexp.MustCompile(`^([A-Za-z]+)-[A-Za-z]+\d+-(.+)$`)
+var reIniciativaNoID = regexp.MustCompile(`^([A-Za-z]+)-[A-Za-z0-9]+-(.+)$`)
 
 // IDCanonico iguala o ID do nó do DAG ao ID do Ticket: TICK-I4-01.1 e TICK-01.1 viram TICK-01.1.
 func IDCanonico(id string) string {
@@ -145,4 +145,22 @@ func (o *Observador) aplicar(noID string, fn func(*Progresso, string) error) {
 
 func (o *Observador) agoraStr() string {
 	return o.agora().UTC().Format(time.RFC3339)
+}
+
+// Estado devolve o estado autoritativo atual de um nó a partir do arquivo de progresso vivo.
+func (o *Observador) Estado(noID string) (string, error) {
+	p, err := Carregar(o.arquivo)
+	if err != nil {
+		return "", err
+	}
+	return EstadoNo(p, noID)
+}
+
+// Reconciliar devolve os nós com o status único reconciliado a partir do arquivo de progresso vivo.
+func (o *Observador) Reconciliar(nos []NoEstado) ([]NoEstado, error) {
+	p, err := Carregar(o.arquivo)
+	if err != nil {
+		return nil, err
+	}
+	return ReconciliarEstados(p, nos)
 }

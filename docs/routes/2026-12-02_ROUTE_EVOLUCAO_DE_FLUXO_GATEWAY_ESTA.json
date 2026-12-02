@@ -1,0 +1,1167 @@
+{
+  "$schema": "https://legoloop.dev/schemas/route.v2.json",
+  "schema_version": 2,
+  "template_version": "2.2.0",
+  "name": "2026-12-02_ROUTE_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA",
+  "version": "1.0.0",
+  "date": "2026-12-02",
+  "session_id": null,
+  "intent_ref": "docs/intents/2026-12-02_INTENT_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+  "spec_ref": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+  "plan_ref": "docs/plans/2026-12-02_PLAN_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+  "initiative_ref": null,
+  "upstream_signatures": {
+    "intent": {
+      "path": "docs/intents/2026-12-02_INTENT_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+      "sha256": "85227c2444eb8bfcb38b0681cd097b1d70775ec475e8ebdd049b94e463798ce8"
+    },
+    "spec": {
+      "path": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+      "sha256": "37032bc93da621c94cdf7f05acf9657ee72d71e82eb65086cfea4a6810304ef5"
+    },
+    "plan": {
+      "path": "docs/plans/2026-12-02_PLAN_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+      "sha256": "5982666e46865a447e55827bbaf3d4d2b1f8dd3b4a976ecfc9c9fab96095484e"
+    }
+  },
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {
+      "mode": "hybrid",
+      "max_parallel_subagents": 2,
+      "harness_capability": "subagent_cli_isolated",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "write_boundary": "strict"
+    },
+    "max_parallel_workers": 2,
+    "tdd_enforced": true,
+    "default_timeout_sec": 180,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    }
+  },
+  "nodes": [
+    {
+      "id": "TICK-EV-01",
+      "initiative_id": "EV",
+      "epic_id": "E01",
+      "label": "Via expressa oficial: regra deterministica micro e nano com limite de 3 arquivos via jail e gates obrigatorios",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/triagem/expressa.go",
+          "internal/upstream/upstream.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "test_target": "internal/triagem/expressa_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/triagem/expressa.go",
+          "internal/triagem/expressa_test.go",
+          "internal/upstream/upstream.go",
+          "internal/upstream/upstream_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/triagem/...",
+            "./internal/upstream/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/triagem/...",
+            "./internal/upstream/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/triagem/expressa.go') \u0026\u0026 file_exists('internal/triagem/expressa_test.go') \u0026\u0026 file_exists('internal/upstream/upstream.go') \u0026\u0026 file_exists('internal/upstream/upstream_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-02",
+      "initiative_id": "EV",
+      "epic_id": "E01",
+      "label": "Pre-voo enxuto: validacoes deterministicas de jaula, datas e guardrails antes da chamada ao LLM",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-EV-01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/prevoo/prevoo.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E01.3",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.3",
+      "test_target": "internal/prevoo/prevoo_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/prevoo/prevoo.go",
+          "internal/prevoo/prevoo_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/prevoo/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/prevoo/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/prevoo/prevoo.go') \u0026\u0026 file_exists('internal/prevoo/prevoo_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E01",
+      "initiative_id": null,
+      "epic_id": "E01",
+      "label": "Stop-Gate Humano: SG-E01",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-EV-01",
+        "TICK-EV-02"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-03",
+      "initiative_id": "EV",
+      "epic_id": "E02",
+      "label": "Gateway unico padronizado: unificar despacho de executores externos em unit_harness.go com telemetria Harness, Via e Notes",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-EV-02",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/orchestrix/unit_harness.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E02.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.1",
+      "test_target": "internal/orchestrix/unit_harness_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/orchestrix/unit_harness.go",
+          "internal/orchestrix/unit_harness_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/orchestrix/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/orchestrix/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/orchestrix/unit_harness.go') \u0026\u0026 file_exists('internal/orchestrix/unit_harness_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-04",
+      "initiative_id": "EV",
+      "epic_id": "E02",
+      "label": "Calibracao de roteamento e fallback pelos 4 gatilhos reais (executor_error, http_429, timeout e gate_repeated)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-EV-03",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/runner/telemetry.go",
+          "internal/roteamento/resolver.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E02.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.2",
+      "test_target": "internal/runner/telemetria_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/runner/telemetry.go",
+          "internal/runner/telemetria_test.go",
+          "internal/roteamento/resolver.go",
+          "internal/roteamento/resolver_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/runner/...",
+            "./internal/roteamento/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/runner/...",
+            "./internal/roteamento/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/runner/telemetry.go') \u0026\u0026 file_exists('internal/runner/telemetria_test.go') \u0026\u0026 file_exists('internal/roteamento/resolver.go') \u0026\u0026 file_exists('internal/roteamento/resolver_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E02",
+      "initiative_id": null,
+      "epic_id": "E02",
+      "label": "Stop-Gate Humano: SG-E02",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-EV-03",
+        "TICK-EV-04"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-05",
+      "initiative_id": "EV",
+      "epic_id": "E03",
+      "label": "Estado unico DAG e Progresso vivo: consolidar progresso.json como fonte autoritativa sem status PENDING enganoso",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-EV-04",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/progresso/progresso.go",
+          "internal/progresso/observador.go",
+          "internal/dag/provenance.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E03.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E03.1",
+      "test_target": "internal/progresso/progresso_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/progresso/progresso.go",
+          "internal/progresso/observador.go",
+          "internal/progresso/progresso_test.go",
+          "internal/dag/provenance.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/progresso/...",
+            "./internal/dag/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/progresso/...",
+            "./internal/dag/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/progresso/progresso.go') \u0026\u0026 file_exists('internal/progresso/observador.go') \u0026\u0026 file_exists('internal/progresso/progresso_test.go') \u0026\u0026 file_exists('internal/dag/provenance.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-06",
+      "initiative_id": "EV",
+      "epic_id": "E03",
+      "label": "Consistencia DAG e Progresso: rejeitar IDs duplicados ou orfaos sem corromper o estado salvo",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "nature=nano",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 8000,
+        "max_output_tokens": 300
+      },
+      "depends_on": [
+        "TICK-EV-05",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-fast",
+        "effort": "low",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/progresso/verificar.go",
+          "internal/dag/parse.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E03.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E03.2",
+      "test_target": "internal/progresso/vivo_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/progresso/verificar.go",
+          "internal/progresso/vivo_test.go",
+          "internal/dag/parse.go",
+          "internal/dag/parse_dual_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/progresso/...",
+            "./internal/dag/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/progresso/...",
+            "./internal/dag/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/progresso/verificar.go') \u0026\u0026 file_exists('internal/progresso/vivo_test.go') \u0026\u0026 file_exists('internal/dag/parse.go') \u0026\u0026 file_exists('internal/dag/parse_dual_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E03",
+      "initiative_id": null,
+      "epic_id": "E03",
+      "label": "Stop-Gate Humano: SG-E03",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-EV-05",
+        "TICK-EV-06"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-07",
+      "initiative_id": "EV",
+      "epic_id": "E04",
+      "label": "Painel ao vivo agnostico: cores semanticas seguras (sem HTML bruto) e alerta sonoro Web Audio em RequiresAttention e Stop-Gates",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-EV-06",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/a2ui/timer_status.go",
+          "internal/studio/static/components/sessao.css",
+          "internal/studio/static/components/sessao-app.js"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E04.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.1",
+      "test_target": "internal/a2ui/timer_status_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/a2ui/timer_status.go",
+          "internal/a2ui/timer_status_test.go",
+          "internal/studio/static/components/sessao.css",
+          "internal/studio/static/components/sessao-app.js"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/a2ui/...",
+            "./internal/studio/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/a2ui/...",
+            "./internal/studio/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/a2ui/timer_status.go') \u0026\u0026 file_exists('internal/a2ui/timer_status_test.go') \u0026\u0026 file_exists('internal/studio/static/components/sessao.css') \u0026\u0026 file_exists('internal/studio/static/components/sessao-app.js')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-08",
+      "initiative_id": "EV",
+      "epic_id": "E04",
+      "label": "Emenda A2UI: publicar LegoLogStream estilizado na espera com altura vertical ampliada via sessao_status e SSE",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-EV-07",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/a2ui/concepcao.go",
+          "internal/studio/static/components/legoloop-catalog.js",
+          "internal/studio/static/components/lego-item-modal.js"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E04.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.2",
+      "test_target": "internal/a2ui/concepcao_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/a2ui/concepcao.go",
+          "internal/a2ui/concepcao_test.go",
+          "internal/studio/static/components/legoloop-catalog.js",
+          "internal/studio/static/components/lego-item-modal.js"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/a2ui/...",
+            "./internal/studio/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/a2ui/...",
+            "./internal/studio/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/a2ui/concepcao.go') \u0026\u0026 file_exists('internal/a2ui/concepcao_test.go') \u0026\u0026 file_exists('internal/studio/static/components/legoloop-catalog.js') \u0026\u0026 file_exists('internal/studio/static/components/lego-item-modal.js')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-09",
+      "initiative_id": "EV",
+      "epic_id": "E04",
+      "label": "Emenda A2UI: trava imediata anti-duplo-clique nos botoes de envio e Stop-Gate ate o proximo evento SSE",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "nature=nano",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 8000,
+        "max_output_tokens": 300
+      },
+      "depends_on": [
+        "TICK-EV-08",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-fast",
+        "effort": "low",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/studio/static/components/a2ui-bundle.js",
+          "internal/studio/a2ui_concepcao.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-E04.3",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.3",
+      "test_target": "internal/studio/a2ui_concepcao_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/studio/static/components/a2ui-bundle.js",
+          "internal/studio/a2ui_concepcao.go",
+          "internal/studio/a2ui_concepcao_test.go",
+          "internal/studio/a2ui_api_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/studio/..."
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/studio/..."
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studio/static/components/a2ui-bundle.js') \u0026\u0026 file_exists('internal/studio/a2ui_concepcao.go') \u0026\u0026 file_exists('internal/studio/a2ui_concepcao_test.go') \u0026\u0026 file_exists('internal/studio/a2ui_api_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-EV-10",
+      "initiative_id": "EV",
+      "epic_id": "E04",
+      "label": "Homologacao global EV: suite completa, funclen, gofmt, go vet, cobertura \u003e= 95%, build fresco e isolamento total de SX",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "nature=nano",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 8000,
+        "max_output_tokens": 300
+      },
+      "depends_on": [
+        "TICK-EV-09",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-fast",
+        "effort": "low",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md#AC-NF.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-NF.1",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./..."
+          ],
+          [
+            "go",
+            "vet",
+            "./..."
+          ],
+          [
+            "go",
+            "run",
+            "./tools/funclen",
+            "internal"
+          ],
+          [
+            "go",
+            "build",
+            "-o",
+            "bin/legoloop.exe",
+            "./cmd/legoloop"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-FINAL",
+      "initiative_id": null,
+      "epic_id": null,
+      "label": "Homologação Final (Regressão Global \u0026 Recompilação Fresca)",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-EV-10"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "script/local",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "cmd/legoloop/main.go"
+        ],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [
+          "bin/legoloop.exe"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "./..."
+          ],
+          [
+            "go",
+            "vet",
+            "./..."
+          ],
+          [
+            "go",
+            "build",
+            "-o",
+            "bin/legoloop.exe",
+            "./cmd/legoloop"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "telemetry": null
+    }
+  ]
+}

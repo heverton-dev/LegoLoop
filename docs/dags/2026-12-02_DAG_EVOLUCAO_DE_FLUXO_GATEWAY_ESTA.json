@@ -1,0 +1,800 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-02",
+  "description": "Espelho executável da ROUTE 2026-12-02_ROUTE_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-evolucao-de-fluxo-gateway-esta",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/triagem/...",
+        "./internal/upstream/..."
+      ],
+      "context_in": [
+        "internal/triagem/expressa.go",
+        "internal/upstream/upstream.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/triagem/expressa.go",
+        "internal/triagem/expressa_test.go",
+        "internal/upstream/upstream.go",
+        "internal/upstream/upstream_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-EV-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/triagem/expressa.go') \u0026\u0026 file_exists('internal/triagem/expressa_test.go') \u0026\u0026 file_exists('internal/upstream/upstream.go') \u0026\u0026 file_exists('internal/upstream/upstream_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/triagem/expressa_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/triagem/... ./internal/upstream/..."
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/prevoo/..."
+      ],
+      "context_in": [
+        "internal/prevoo/prevoo.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/prevoo/prevoo.go",
+        "internal/prevoo/prevoo_test.go"
+      ],
+      "depends_on": [
+        "TICK-EV-01"
+      ],
+      "id": "TICK-EV-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/prevoo/prevoo.go') \u0026\u0026 file_exists('internal/prevoo/prevoo_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/prevoo/prevoo_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/prevoo/..."
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-EV-01",
+        "TICK-EV-02"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/orchestrix/..."
+      ],
+      "context_in": [
+        "internal/orchestrix/unit_harness.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/orchestrix/unit_harness.go",
+        "internal/orchestrix/unit_harness_test.go"
+      ],
+      "depends_on": [
+        "TICK-EV-02",
+        "SG-E01"
+      ],
+      "id": "TICK-EV-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/orchestrix/unit_harness.go') \u0026\u0026 file_exists('internal/orchestrix/unit_harness_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/orchestrix/unit_harness_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/orchestrix/..."
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/runner/...",
+        "./internal/roteamento/..."
+      ],
+      "context_in": [
+        "internal/runner/telemetry.go",
+        "internal/roteamento/resolver.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/runner/telemetry.go",
+        "internal/runner/telemetria_test.go",
+        "internal/roteamento/resolver.go",
+        "internal/roteamento/resolver_test.go"
+      ],
+      "depends_on": [
+        "TICK-EV-03",
+        "SG-E01"
+      ],
+      "id": "TICK-EV-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/runner/telemetry.go') \u0026\u0026 file_exists('internal/runner/telemetria_test.go') \u0026\u0026 file_exists('internal/roteamento/resolver.go') \u0026\u0026 file_exists('internal/roteamento/resolver_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/runner/telemetria_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/runner/... ./internal/roteamento/..."
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-EV-03",
+        "TICK-EV-04"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/progresso/...",
+        "./internal/dag/..."
+      ],
+      "context_in": [
+        "internal/progresso/progresso.go",
+        "internal/progresso/observador.go",
+        "internal/dag/provenance.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/progresso/progresso.go",
+        "internal/progresso/observador.go",
+        "internal/progresso/progresso_test.go",
+        "internal/dag/provenance.go"
+      ],
+      "depends_on": [
+        "TICK-EV-04",
+        "SG-E02"
+      ],
+      "id": "TICK-EV-05",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_05",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-05.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/progresso/progresso.go') \u0026\u0026 file_exists('internal/progresso/observador.go') \u0026\u0026 file_exists('internal/progresso/progresso_test.go') \u0026\u0026 file_exists('internal/dag/provenance.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/progresso/progresso_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/progresso/... ./internal/dag/..."
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/progresso/...",
+        "./internal/dag/..."
+      ],
+      "context_in": [
+        "internal/progresso/verificar.go",
+        "internal/dag/parse.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/progresso/verificar.go",
+        "internal/progresso/vivo_test.go",
+        "internal/dag/parse.go",
+        "internal/dag/parse_dual_test.go"
+      ],
+      "depends_on": [
+        "TICK-EV-05",
+        "SG-E02"
+      ],
+      "id": "TICK-EV-06",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_ev_06",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-06.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/progresso/verificar.go') \u0026\u0026 file_exists('internal/progresso/vivo_test.go') \u0026\u0026 file_exists('internal/dag/parse.go') \u0026\u0026 file_exists('internal/dag/parse_dual_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E03.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/progresso/vivo_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/progresso/... ./internal/dag/..."
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-EV-05",
+        "TICK-EV-06"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/a2ui/...",
+        "./internal/studio/..."
+      ],
+      "context_in": [
+        "internal/a2ui/timer_status.go",
+        "internal/studio/static/components/sessao.css",
+        "internal/studio/static/components/sessao-app.js",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/a2ui/timer_status.go",
+        "internal/a2ui/timer_status_test.go",
+        "internal/studio/static/components/sessao.css",
+        "internal/studio/static/components/sessao-app.js"
+      ],
+      "depends_on": [
+        "TICK-EV-06",
+        "SG-E03"
+      ],
+      "id": "TICK-EV-07",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_07",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-07.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/a2ui/timer_status.go') \u0026\u0026 file_exists('internal/a2ui/timer_status_test.go') \u0026\u0026 file_exists('internal/studio/static/components/sessao.css') \u0026\u0026 file_exists('internal/studio/static/components/sessao-app.js')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/a2ui/timer_status_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/a2ui/... ./internal/studio/..."
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/a2ui/...",
+        "./internal/studio/..."
+      ],
+      "context_in": [
+        "internal/a2ui/concepcao.go",
+        "internal/studio/static/components/legoloop-catalog.js",
+        "internal/studio/static/components/lego-item-modal.js",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/a2ui/concepcao.go",
+        "internal/a2ui/concepcao_test.go",
+        "internal/studio/static/components/legoloop-catalog.js",
+        "internal/studio/static/components/lego-item-modal.js"
+      ],
+      "depends_on": [
+        "TICK-EV-07",
+        "SG-E03"
+      ],
+      "id": "TICK-EV-08",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ev_08",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-08.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/a2ui/concepcao.go') \u0026\u0026 file_exists('internal/a2ui/concepcao_test.go') \u0026\u0026 file_exists('internal/studio/static/components/legoloop-catalog.js') \u0026\u0026 file_exists('internal/studio/static/components/lego-item-modal.js')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/a2ui/concepcao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/a2ui/... ./internal/studio/..."
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studio/..."
+      ],
+      "context_in": [
+        "internal/studio/static/components/a2ui-bundle.js",
+        "internal/studio/a2ui_concepcao.go",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "internal/studio/static/components/a2ui-bundle.js",
+        "internal/studio/a2ui_concepcao.go",
+        "internal/studio/a2ui_concepcao_test.go",
+        "internal/studio/a2ui_api_test.go"
+      ],
+      "depends_on": [
+        "TICK-EV-08",
+        "SG-E03"
+      ],
+      "id": "TICK-EV-09",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_ev_09",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-09.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studio/static/components/a2ui-bundle.js') \u0026\u0026 file_exists('internal/studio/a2ui_concepcao.go') \u0026\u0026 file_exists('internal/studio/a2ui_concepcao_test.go') \u0026\u0026 file_exists('internal/studio/a2ui_api_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E04.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studio/a2ui_concepcao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studio/..."
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "context_in": [
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md",
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "context_out": [
+        "docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md"
+      ],
+      "depends_on": [
+        "TICK-EV-09",
+        "SG-E03"
+      ],
+      "id": "TICK-EV-10",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_ev_10",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-EV-10.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/specs/2026-12-02_SPEC_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.md')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-NF.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./..."
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-EV-10"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-12-02_plan-evolucao-de-fluxo-gateway-esta/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "85227c2444eb8bfcb38b0681cd097b1d70775ec475e8ebdd049b94e463798ce8",
+    "plan": "5982666e46865a447e55827bbaf3d4d2b1f8dd3b4a976ecfc9c9fab96095484e",
+    "spec": "37032bc93da621c94cdf7f05acf9657ee72d71e82eb65086cfea4a6810304ef5"
+  },
+  "version": "1.0.0"
+}

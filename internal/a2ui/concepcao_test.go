@@ -187,3 +187,34 @@ func TestPublishConcepcaoRejeitaPayloadHostilENilHub(t *testing.T) {
 		t.Errorf("PublishConcepcao hostil = %v, esperado ErrPayloadHostil", err)
 	}
 }
+
+func TestConcepcaoIncluiLegoLogStreamNaEspera(t *testing.T) {
+	st := ConcepcaoState{
+		SessionID: "sess_logs",
+		SurfaceID: "proc:concepcao",
+		Confianca: 70,
+		Meta:      95,
+		Turno:     2,
+		Pergunta:  "Qual o prazo?",
+		Logs:      []string{"[turno 1] Confianca 45%", "[turno 2] Confianca 70%"},
+	}
+	envs := BuildConcepcaoEnvelopes(st)
+	var logComp *ComponentRef
+	for i := range envs {
+		for j := range envs[i].Components {
+			if envs[i].Components[j].Kind == "LegoLogStream" {
+				logComp = &envs[i].Components[j]
+			}
+		}
+	}
+	if logComp == nil {
+		t.Fatal("LegoLogStream nao encontrado nos envelopes de concepcao")
+	}
+	if expanded, _ := logComp.Props["expanded"].(bool); !expanded {
+		t.Errorf("esperava LegoLogStream com expanded=true, obteve %+v", logComp.Props)
+	}
+	lines, ok := logComp.Props["lines"].([]string)
+	if !ok || len(lines) != 2 {
+		t.Fatalf("linhas de log inesperadas: %#v", logComp.Props["lines"])
+	}
+}

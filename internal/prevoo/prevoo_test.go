@@ -7,6 +7,7 @@ import (
 	"go/parser"
 	"go/token"
 	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -471,5 +472,175 @@ func TestAgregarRequisitos_SemRepeticaoEOrdenado(t *testing.T) {
 		if r.Nome != nomesEsperados[i] {
 			t.Errorf("posição %d esperava %q, obteve %q", i, nomesEsperados[i], r.Nome)
 		}
+	}
+}
+
+func TestValidarEnxuto_AprovacaoERejeicaoDeterministica(t *testing.T) {
+	raiz := t.TempDir()
+	okPedido := prevoo.PedidoEnxuto{
+		Raiz:            raiz,
+		Caminhos:        []string{"internal/prevoo/prevoo.go"},
+		ArtefatosData:   []string{"docs/specs/2026-12-02_SPEC_TESTE.md"},
+		TermosProibidos: []string{"workflow_legado"},
+		Texto:           "Especificação limpa e determinística.",
+	}
+	if err := prevoo.ValidarEnxuto(okPedido); err != nil {
+		t.Fatalf("pedido enxuto válido deveria passar: %v", err)
+	}
+	if err := prevoo.ValidarEnxuto(prevoo.PedidoEnxuto{Caminhos: []string{"internal/prevoo/prevoo.go"}}); err != nil {
+		t.Fatalf("raiz vazia deveria usar diretório atual: %v", err)
+	}
+
+	casosErro := []struct {
+		nome   string
+		pedido prevoo.PedidoEnxuto
+	}{
+		{
+			nome: "escape de jaula",
+			pedido: prevoo.PedidoEnxuto{
+				Raiz:     raiz,
+				Caminhos: []string{"../fora.go"},
+			},
+		},
+		{
+			nome: "artefato sem data",
+			pedido: prevoo.PedidoEnxuto{
+				Raiz:          raiz,
+				ArtefatosData: []string{"docs/specs/SPEC_SEM_DATA.md"},
+			},
+		},
+		{
+			nome: "artefato com data invalida",
+			pedido: prevoo.PedidoEnxuto{
+				Raiz:          raiz,
+				ArtefatosData: []string{"docs/specs/2026-99-99_SPEC_RUIM.md"},
+			},
+		},
+		{
+			nome: "guardrail stub TODO",
+			pedido: prevoo.PedidoEnxuto{
+				Raiz:  raiz,
+				Texto: "func x() { // TODO: implementar }",
+			},
+		},
+		{
+			nome: "termo proibido de taxonomia",
+			pedido: prevoo.PedidoEnxuto{
+				Raiz:            raiz,
+				TermosProibidos: []string{"workflow_legado"},
+				Texto:           "Usar workflow_legado aqui",
+			},
+		},
+	}
+
+	for _, tc := range casosErro {
+		t.Run(tc.nome, func(t *testing.T) {
+			err := prevoo.ValidarEnxuto(tc.pedido)
+			if !errors.Is(err, prevoo.ErrPreVooEnxuto) {
+				t.Fatalf("esperava ErrPreVooEnxuto, obteve %v", err)
+			}
+		})
+	}
+}
+
+func TestPreVoo_TiposDeteccaoEDetectorPadrao(t *testing.T) {
+	base := t.TempDir()
+	arq := filepath.Join(base, "existe.txt")
+	if err := os.WriteFile(arq, []byte("ok"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("LEGOLOOP_TEST_VAR", "1")
+
+	det := prevoo.DetectorPadrao{BaseDir: base}
+	if !det.ExisteArquivo("existe.txt") || det.ExisteArquivo("nao_existe.txt") {
+		t.Fatal("DetectorPadrao.ExisteArquivo falhou")
+	}
+	if det.PortaAberta(9222) {
+		t.Fatal("DetectorPadrao.PortaAberta deveria retornar false por padrão")
+	}
+	if !det.VariavelDefinida("LEGOLOOP_TEST_VAR") || det.VariavelDefinida("LEGOLOOP_INEXISTENTE_XYZ") {
+		t.Fatal("DetectorPadrao.VariavelDefinida falhou")
+	}
+	_ = det.ExisteBinario("go")
+	if prevoo.DetectarSO() == "" {
+		t.Fatal("DetectarSO não pode ser vazio")
+	}
+
+	okItem := prevoo.ChecarOpcional("go", func(string) bool { return true })
+	avisoItem := prevoo.ChecarOpcional("opt", nil, "faltando")
+	if okItem.Nivel != "OK" || avisoItem.Nivel != "AVISO" || avisoItem.Detalhe != "faltando" {
+		t.Fatalf("ChecarOpcional inesperado: %+v / %+v", okItem, avisoItem)
+	}
+
+	mDet := &mockDetector{
+		arquivos:  map[string]bool{"a.txt": true},
+		portas:    map[int]bool{9222: true},
+		variaveis: map[string]bool{"ENV_OK": true},
+	}
+	res, err := prevoo.Executar(context.Background(), prevoo.Config{
+		Detector: mDet,
+		Entradas: []dag.EntradaProcesso{{Artefato: "a.txt"}},
+		ValidadorEntrada: func(artefato string) error {
+			return nil
+		},
+		Requisitos: []dag.Requisito{
+			{Nome: "arq", Obrigatorio: true, Deteccao: dag.Deteccao{Tipo: "arquivo_existe", Alvo: "a.txt"}},
+			{Nome: "porta", Obrigatorio: true, Deteccao: dag.Deteccao{Tipo: "porta_local_aberta", Alvo: "9222"}},
+			{Nome: "porta-invalida", Obrigatorio: false, Deteccao: dag.Deteccao{Tipo: "porta_local_aberta", Alvo: "abc"}},
+			{Nome: "var", Obrigatorio: true, Deteccao: dag.Deteccao{Tipo: "variavel_definida", Alvo: "ENV_OK"}},
+			{Nome: "desconhecido", Obrigatorio: false, Deteccao: dag.Deteccao{Tipo: "outro", Alvo: "x"}},
+		},
+	})
+	if err != nil || len(res.Itens) != 5 {
+		t.Fatalf("esperava sucesso com 5 itens, obteve err=%v itens=%+v", err, res.Itens)
+	}
+
+	if _, err := prevoo.Executar(context.Background(), prevoo.Config{
+		Entradas:         []dag.EntradaProcesso{{Artefato: "a.txt"}},
+		ValidadorEntrada: func(string) error { return errors.New("inválido") },
+	}); !errors.Is(err, prevoo.ErrEntradaAusente) {
+		t.Fatalf("esperava ErrEntradaAusente no ValidadorEntrada, obteve %v", err)
+	}
+
+	if _, err := prevoo.Executar(context.Background(), prevoo.Config{
+		Requisitos: []dag.Requisito{{Nome: "bin", Obrigatorio: true, Deteccao: dag.Deteccao{Tipo: "binario_no_path", Alvo: "go"}}},
+	}); !errors.Is(err, prevoo.ErrSemInteracaoHumana) {
+		t.Fatalf("esperava ErrSemInteracaoHumana quando Detector=nil e Perguntador=nil, obteve %v", err)
+	}
+}
+
+func TestCarregarRequisitosDeDAGsEVideoAnimado(t *testing.T) {
+	base := t.TempDir()
+	dagOK := filepath.Join(base, "ok.json")
+	if err := os.WriteFile(dagOK, []byte(`{"requisitos":[{"nome":"ffmpeg","obrigatorio":true}]}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	reqs, err := prevoo.CarregarRequisitosDeDAGs(dagOK)
+	if err != nil || len(reqs) != 1 || reqs[0].Nome != "ffmpeg" {
+		t.Fatalf("CarregarRequisitosDeDAGs falhou: reqs=%+v err=%v", reqs, err)
+	}
+
+	dagRuim := filepath.Join(base, "ruim.json")
+	if err := os.WriteFile(dagRuim, []byte(`{invalido`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := prevoo.CarregarRequisitosDeDAGs(dagRuim); err == nil {
+		t.Fatal("esperava erro de parse em DAG inválido")
+	}
+
+	slugs := prevoo.SlugsProcessosVideoAnimado()
+	if len(slugs) != 14 {
+		t.Fatalf("esperava 14 slugs, obteve %d", len(slugs))
+	}
+	if _, err := prevoo.CarregarRequisitosVideoAnimado(base); err == nil {
+		t.Fatal("esperava erro quando DAGs de vídeo não existem na raiz temporária")
+	}
+}
+
+func TestInstaladorShell_ExecutaComandoSimples(t *testing.T) {
+	var out, errOut bytes.Buffer
+	ins := prevoo.InstaladorShell{Stdout: &out, Stderr: &errOut}
+	if err := ins.Instalar(context.Background(), "echo ok"); err != nil {
+		t.Fatalf("InstaladorShell falhou: %v", err)
 	}
 }

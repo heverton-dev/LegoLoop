@@ -25,6 +25,7 @@ type ConcepcaoState struct {
 	Palpite            string            `json:"palpite,omitempty"`
 	Lacunas            []string          `json:"lacunas,omitempty"`
 	Espelho            map[string]string `json:"espelho,omitempty"`
+	Logs               []string          `json:"logs,omitempty"`
 	IntentPath         string            `json:"intent_path,omitempty"`
 	AguardandoStopGate bool              `json:"aguardando_stop_gate,omitempty"`
 }
@@ -99,11 +100,29 @@ func buildConcepcaoComponents(st ConcepcaoState, meta int) []ComponentRef {
 	}
 	comps = append(comps, buildPerguntaComponents(st)...)
 	comps = append(comps, buildEspelhopainels(st.Espelho)...)
+	comps = append(comps, buildConcepcaoExtras(st)...)
+	return comps
+}
+
+func buildConcepcaoExtras(st ConcepcaoState) []ComponentRef {
+	var extras []ComponentRef
 	if st.AguardandoStopGate {
-		comps = append(comps, buildStopGateComponent())
+		extras = append(extras, buildStopGateComponent())
+	}
+	if len(st.Logs) > 0 {
+		extras = append(extras, ComponentRef{
+			ID:   "concepcao-logs",
+			Kind: "LegoLogStream",
+			Props: map[string]any{
+				"title":    "Logs de Execução",
+				"lines":    append([]string(nil), st.Logs...),
+				"expanded": true,
+				"variant":  "waiting",
+			},
+		})
 	}
 	if strings.TrimSpace(st.IntentPath) != "" {
-		comps = append(comps, ComponentRef{
+		extras = append(extras, ComponentRef{
 			ID:   "concepcao-intent",
 			Kind: "LegoArtifactViewer",
 			Props: map[string]any{
@@ -112,7 +131,7 @@ func buildConcepcaoComponents(st ConcepcaoState, meta int) []ComponentRef {
 			},
 		})
 	}
-	return comps
+	return extras
 }
 
 func buildPerguntaComponents(st ConcepcaoState) []ComponentRef {
@@ -204,6 +223,7 @@ func buildConcepcaoDataModel(st ConcepcaoState, meta int) map[string]any {
 		"palpite":              st.Palpite,
 		"lacunas":              append([]string(nil), st.Lacunas...),
 		"espelho":              espelho,
+		"logs":                 append([]string(nil), st.Logs...),
 		"intent_path":          st.IntentPath,
 		"aguardando_stop_gate": st.AguardandoStopGate,
 	}
