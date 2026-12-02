@@ -70,7 +70,7 @@ func TestSondarRaizURLInvalida(t *testing.T) {
 
 func TestIniciarServidorFalhaQuandoOBinarioNaoExiste(t *testing.T) {
 	tmp := t.TempDir()
-	_, _, err := iniciarServidor(context.Background(), tmp, tmp, filepath.Join(tmp, "nao-existe"))
+	_, _, err := iniciarServidor(context.Background(), tmp, tmp, filepath.Join(tmp, "nao-existe"), "")
 	if err == nil {
 		t.Fatal("binário inexistente deve falhar ao iniciar")
 	}

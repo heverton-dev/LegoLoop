@@ -16,7 +16,7 @@ func projetoReal(t *testing.T, codigo string) string {
 		t.Fatal(err)
 	}
 	arqs := map[string]string{
-		"go.mod":                          "module example.com/agenda\n\ngo 1.22\n",
+		"go.mod":                          "module example.com/agenda\n\ngo 1.24\n",
 		"internal/agenda/service.go":      codigo,
 		"internal/agenda/service_test.go": "package agenda\n\nimport \"testing\"\n\nfunc TestSoma(t *testing.T) {\n\tif Soma(1, 2) != 3 {\n\t\tt.Fatal(\"soma\")\n\t}\n}\n",
 	}

@@ -17,11 +17,11 @@
     },
     "spec": {
       "path": "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md",
-      "sha256": "768c167c22f46d3de797b5695470a7d48337d41875887ee32c680519654bd07c"
+      "sha256": "c0a435368c952e237e3116560f9bd7dd7665e5df5f571a1707e41a5a17ea00d6"
     },
     "plan": {
       "path": "docs/plans/2026-12-02_PLAN_STUDIO_APPS_EXPANSAO.md",
-      "sha256": "dbe3de1847098b8f53b4f499cc7d2108468ba04803ff2a5f3b5bdc579e5463e3"
+      "sha256": "7709063d335e9123eb4cdd75b0ce9a68aa3640dda89d760fd2eb01a61bda4698"
     }
   },
   "execution_strategy": {
@@ -50,6 +50,87 @@
   },
   "nodes": [
     {
+      "id": "TICK-SX-00",
+      "initiative_id": "SX",
+      "epic_id": "E01",
+      "label": "Sanear a suite global: termo proibido no SKILL do architect, excecao justificada do teste de caminhos e schemas de anticorpos e triagem",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-studio-architect/SKILL.md",
+          "docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json",
+          "processos/legoloop-studio-apps/anticorpos.json",
+          "processos/legoloop-studio-deploy/triagem.json"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md#AC-E00.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E00.1",
+      "test_target": "internal/caminhos/caminhos_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-studio-architect/SKILL.md",
+          "internal/caminhos/caminhos_test.go",
+          "docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json",
+          "processos/legoloop-studio-apps/anticorpos.json",
+          "processos/legoloop-studio-deploy/triagem.json"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/assets/",
+            "./internal/caminhos/",
+            "./internal/processo/",
+            "./tools/release/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-studio-architect/SKILL.md') \u0026\u0026 file_exists('internal/caminhos/caminhos_test.go') \u0026\u0026 file_exists('docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json') \u0026\u0026 file_exists('processos/legoloop-studio-apps/anticorpos.json') \u0026\u0026 file_exists('processos/legoloop-studio-deploy/triagem.json')"
+      },
+      "telemetry": null
+    },
+    {
       "id": "TICK-SX-01",
       "initiative_id": "SX",
       "epic_id": "E01",
@@ -77,7 +158,9 @@
         "max_input_tokens": 16000,
         "max_output_tokens": 600
       },
-      "depends_on": [],
+      "depends_on": [
+        "TICK-SX-00"
+      ],
       "routing": {
         "mode": "suggested",
         "harness": "9router",
@@ -361,7 +444,8 @@
             "go",
             "test",
             "-count=1",
-            "./internal/studioarchitect/"
+            "./internal/studioarchitect/",
+            "./internal/assets/"
           ],
           [
             "go",
@@ -489,6 +573,7 @@
         "max_output_tokens": 0
       },
       "depends_on": [
+        "TICK-SX-00",
         "TICK-SX-01",
         "TICK-SX-02",
         "TICK-SX-03",
@@ -527,7 +612,7 @@
       "id": "TICK-SX-06",
       "initiative_id": "SX",
       "epic_id": "E04",
-      "label": "Pacote chatperfil: contrato Perfil, Validar (url https, seletores obrigatorios por recurso, campo desconhecido) e armazem atomico em ~/.legoloop/chats",
+      "label": "Extrair o motor de rodadas e grupos do DriverChrome para a interface Dialogo, sem mudar nenhuma expectativa dos testes de prompts_afunilamento",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -553,6 +638,90 @@
       },
       "depends_on": [
         "TICK-SX-05",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/geminicreator/rodadas.go",
+          "internal/geminicreator/chrome_driver.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md#AC-E04.13",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.13",
+      "test_target": "internal/geminicreator/rodadas_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/geminicreator/rodadas.go",
+          "internal/geminicreator/rodadas_test.go",
+          "internal/geminicreator/chrome_driver.go",
+          "internal/geminicreator/prompts_afunilamento_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/geminicreator/"
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/geminicreator/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/geminicreator/rodadas.go') \u0026\u0026 file_exists('internal/geminicreator/rodadas_test.go') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver.go') \u0026\u0026 file_exists('internal/geminicreator/prompts_afunilamento_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SX-07",
+      "initiative_id": "SX",
+      "epic_id": "E04",
+      "label": "Pacote chatperfil: contrato Perfil com preparo e hosts_login, Validar (url https, seletores obrigatorios por recurso, campo desconhecido) e armazem atomico em ~/.legoloop/chats",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SX-06",
         "SG-E01"
       ],
       "routing": {
@@ -608,7 +777,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-07",
+      "id": "TICK-SX-08",
       "initiative_id": "SX",
       "epic_id": "E04",
       "label": "Mapear chat por heuristica deterministica com ambiguidade virando pergunta e teste de fumaca",
@@ -636,7 +805,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-06",
+        "TICK-SX-07",
         "SG-E01"
       ],
       "routing": {
@@ -692,10 +861,10 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-08",
+      "id": "TICK-SX-09",
       "initiative_id": "SX",
       "epic_id": "E04",
-      "label": "DriverPerfil: anexar, enviar, esperar e salvar com argumentos JSON, fallback sem anexo, fallback sem zip, modelo oculto e seletor ausente",
+      "label": "DriverPerfil: hosts de login, preparo, anexar, enviar, esperar, rodadas pelo motor, salvar com argumentos JSON, fallback sem anexo, fallback sem zip, modelo oculto e seletor ausente",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -720,7 +889,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-07",
+        "TICK-SX-08",
         "SG-E01"
       ],
       "routing": {
@@ -773,10 +942,10 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-09",
+      "id": "TICK-SX-10",
       "initiative_id": "SX",
       "epic_id": "E04",
-      "label": "Gemini vira perfil embutido (go:embed) sem regressao: testes atuais verdes e studio-creator sem --perfil usa o perfil gemini",
+      "label": "Gemini vira perfil embutido (go:embed) com preparo do modo executor e hosts de login, sem regressao: testes atuais verdes e studio-creator sem --perfil usa o perfil gemini",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -801,7 +970,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-08",
+        "TICK-SX-09",
         "SG-E01"
       ],
       "routing": {
@@ -860,6 +1029,94 @@
       "telemetry": null
     },
     {
+      "id": "TICK-SX-11",
+      "initiative_id": "SX",
+      "epic_id": "E04",
+      "label": "Aviso no recibo e no stderr quando o alvo gemini-app ignora rodadas efetivas maiores que zero",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SX-10",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/geminicreator/types.go",
+          "internal/geminicreator/runner.go",
+          "internal/cli/gemini_creator.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md#AC-E04.14",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.14",
+      "test_target": "internal/geminicreator/runner_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/geminicreator/types.go",
+          "internal/geminicreator/runner.go",
+          "internal/geminicreator/runner_test.go",
+          "internal/cli/gemini_creator.go",
+          "internal/cli/gemini_creator_test.go"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "-count=1",
+            "-cover",
+            "./internal/geminicreator/",
+            "./internal/cli/"
+          ],
+          [
+            "go",
+            "vet",
+            "./internal/geminicreator/",
+            "./internal/cli/"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/geminicreator/types.go') \u0026\u0026 file_exists('internal/geminicreator/runner.go') \u0026\u0026 file_exists('internal/geminicreator/runner_test.go') \u0026\u0026 file_exists('internal/cli/gemini_creator.go') \u0026\u0026 file_exists('internal/cli/gemini_creator_test.go')"
+      },
+      "telemetry": null
+    },
+    {
       "id": "SG-E04",
       "initiative_id": null,
       "epic_id": "E04",
@@ -891,7 +1148,9 @@
         "TICK-SX-06",
         "TICK-SX-07",
         "TICK-SX-08",
-        "TICK-SX-09"
+        "TICK-SX-09",
+        "TICK-SX-10",
+        "TICK-SX-11"
       ],
       "routing": {
         "mode": "manual",
@@ -922,7 +1181,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-10",
+      "id": "TICK-SX-12",
       "initiative_id": "SX",
       "epic_id": "E05",
       "label": "Cardapio de pares conta e chat em studio_cardapio.json: gravacao atomica, conta da pasta de automacao, arquivo corrompido e desempenho com 500 pares",
@@ -950,7 +1209,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-09",
+        "TICK-SX-11",
         "SG-E04"
       ],
       "routing": {
@@ -1008,7 +1267,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-11",
+      "id": "TICK-SX-13",
       "initiative_id": "SX",
       "epic_id": "E05",
       "label": "Subcomando chat-perfil (listar, mapear, testar, remover), login confirmado por teste aprovado e verificacao ao vivo antes de usar",
@@ -1036,7 +1295,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-10",
+        "TICK-SX-12",
         "SG-E04"
       ],
       "routing": {
@@ -1126,8 +1385,8 @@
         "max_output_tokens": 0
       },
       "depends_on": [
-        "TICK-SX-10",
-        "TICK-SX-11"
+        "TICK-SX-12",
+        "TICK-SX-13"
       ],
       "routing": {
         "mode": "manual",
@@ -1158,7 +1417,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-12",
+      "id": "TICK-SX-14",
       "initiative_id": "SX",
       "epic_id": "E02",
       "label": "Pacote studioapps: Iniciar com modo por flag, pergunta de terminal, saida JSON com pergunta pendente, cardapio filtrado por login e entradas invalidas",
@@ -1186,7 +1445,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-11",
+        "TICK-SX-13",
         "SG-E05"
       ],
       "routing": {
@@ -1248,7 +1507,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-13",
+      "id": "TICK-SX-15",
       "initiative_id": "SX",
       "epic_id": "E02",
       "label": "Perguntador A2UI para o Studio LegoLoop, igualdade das tres vias e chat novo entrando pelo mapa",
@@ -1276,7 +1535,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-12",
+        "TICK-SX-14",
         "SG-E05"
       ],
       "routing": {
@@ -1333,7 +1592,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-14",
+      "id": "TICK-SX-16",
       "initiative_id": "SX",
       "epic_id": "E02",
       "label": "No n00_confirmar_modo que confere MODO.json e registro de ultimo_uso_em no fechamento",
@@ -1361,7 +1620,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-13",
+        "TICK-SX-15",
         "SG-E05"
       ],
       "routing": {
@@ -1446,9 +1705,9 @@
         "max_output_tokens": 0
       },
       "depends_on": [
-        "TICK-SX-12",
-        "TICK-SX-13",
-        "TICK-SX-14"
+        "TICK-SX-14",
+        "TICK-SX-15",
+        "TICK-SX-16"
       ],
       "routing": {
         "mode": "manual",
@@ -1479,7 +1738,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-15",
+      "id": "TICK-SX-17",
       "initiative_id": "SX",
       "epic_id": "E03",
       "label": "Processo legoloop-studio-apps-harness: DAG valido sem Chrome, com n00, discovery em alvo local e architect por app",
@@ -1507,7 +1766,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-14",
+        "TICK-SX-16",
         "SG-E02"
       ],
       "routing": {
@@ -1549,7 +1808,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-16",
+      "id": "TICK-SX-18",
       "initiative_id": "SX",
       "epic_id": "E03",
       "label": "Entradas do agente em porte.json (spec do app, bastao e spec v8 com SHA-256), uma execucao por app com HARNESS_RECEIPT.json e falta de insumo",
@@ -1577,7 +1836,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-15",
+        "TICK-SX-17",
         "SG-E02"
       ],
       "routing": {
@@ -1663,8 +1922,8 @@
         "max_output_tokens": 0
       },
       "depends_on": [
-        "TICK-SX-15",
-        "TICK-SX-16"
+        "TICK-SX-17",
+        "TICK-SX-18"
       ],
       "routing": {
         "mode": "manual",
@@ -1695,7 +1954,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-17",
+      "id": "TICK-SX-19",
       "initiative_id": "SX",
       "epic_id": "E06",
       "label": "Pacote studioaudit: contrato Recibo, ExigirRecibos com SHA-256 do pacote e trava no deploy",
@@ -1723,7 +1982,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-16",
+        "TICK-SX-18",
         "SG-E03"
       ],
       "routing": {
@@ -1783,7 +2042,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-18",
+      "id": "TICK-SX-20",
       "initiative_id": "SX",
       "epic_id": "E06",
       "label": "Auditoria de UI/UX: visual 1280 e 390, contraste AAA, regras de design, a11y, sem rolagem, PDF cinza medido por pixels e parecer informativo",
@@ -1811,7 +2070,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-17",
+        "TICK-SX-19",
         "SG-E03"
       ],
       "routing": {
@@ -1867,7 +2126,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-19",
+      "id": "TICK-SX-21",
       "initiative_id": "SX",
       "epic_id": "E06",
       "label": "Auditoria de ciberseguranca: govulncheck, segredos sem vazar valor, cabecalhos, CSRF, cookie, SSRF, rate limit, container, SBOM e licencas",
@@ -1895,7 +2154,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-18",
+        "TICK-SX-20",
         "SG-E03"
       ],
       "routing": {
@@ -1951,7 +2210,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-20",
+      "id": "TICK-SX-22",
       "initiative_id": "SX",
       "epic_id": "E06",
       "label": "Auditoria de estresse: sobe o app por exec com timeout, carga com p95, reinicio, backup e restauracao Tier 1 e 2, sem processo preso",
@@ -1979,7 +2238,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-19",
+        "TICK-SX-21",
         "SG-E03"
       ],
       "routing": {
@@ -2035,10 +2294,10 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-21",
+      "id": "TICK-SX-23",
       "initiative_id": "SX",
       "epic_id": "E06",
-      "label": "CORRECOES por slug quando uma auditoria reprova e flag --correcoes no studio-creator como quarto anexo",
+      "label": "CORRECOES por slug quando uma auditoria reprova e flag --correcoes no studio-creator como quarto anexo, com zero rodadas e prompt inicial de correcao",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -2063,7 +2322,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-20",
+        "TICK-SX-22",
         "SG-E03"
       ],
       "routing": {
@@ -2125,7 +2384,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-22",
+      "id": "TICK-SX-24",
       "initiative_id": "SX",
       "epic_id": "E06",
       "label": "studio-deploy smoke (HTTPS 200, TLS, rota Traefik) e reverter com docker service rollback, ssh com BatchMode e timeout",
@@ -2153,7 +2412,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-21",
+        "TICK-SX-23",
         "SG-E03"
       ],
       "routing": {
@@ -2213,7 +2472,7 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-23",
+      "id": "TICK-SX-25",
       "initiative_id": "SX",
       "epic_id": "E06",
       "label": "Catalogo local CATALOGO_SUITE.json sem duplicar slug, com os 5 recibos e comando studio-catalogo registrar",
@@ -2241,7 +2500,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-22",
+        "TICK-SX-24",
         "SG-E03"
       ],
       "routing": {
@@ -2299,10 +2558,10 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-24",
+      "id": "TICK-SX-26",
       "initiative_id": "SX",
       "epic_id": "E06",
-      "label": "Comando studio-audit, DAG de automacao com 11 nos e DAG harness completos, skill legoloop-studio-apps e manual atualizados",
+      "label": "Comando studio-audit, DAG de automacao com 11 nos (n03 com --prompts-afunilamento explicito) e DAG harness completos, skill legoloop-studio-apps e manual atualizados",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -2327,7 +2586,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-23",
+        "TICK-SX-25",
         "SG-E03"
       ],
       "routing": {
@@ -2375,10 +2634,10 @@
       "telemetry": null
     },
     {
-      "id": "TICK-SX-25",
+      "id": "TICK-SX-27",
       "initiative_id": "SX",
       "epic_id": "E06",
-      "label": "Homologacao: varredura sem credencial em disco, jaula de caminho, zero alert confirm prompt e recibo do teste real com ChatGPT Web",
+      "label": "Homologacao: varredura sem credencial em disco, jaula de caminho, zero alert confirm prompt, suite global verde e recibo do teste real com ChatGPT Web",
       "nature": "micro",
       "extreme": false,
       "class_rule": "nature=micro",
@@ -2403,7 +2662,7 @@
         "max_output_tokens": 600
       },
       "depends_on": [
-        "TICK-SX-24",
+        "TICK-SX-26",
         "SG-E03"
       ],
       "routing": {
@@ -2491,7 +2750,7 @@
         "max_output_tokens": 0
       },
       "depends_on": [
-        "TICK-SX-25"
+        "TICK-SX-27"
       ],
       "routing": {
         "mode": "manual",

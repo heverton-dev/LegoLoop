@@ -18,7 +18,7 @@ func projetoEmpacotavel(t *testing.T) string {
 	t.Helper()
 	dest := projetoGate(t)
 	extras := map[string]string{
-		"go.mod":              "module example.com/agenda\n\ngo 1.22\n",
+		"go.mod":              "module example.com/agenda\n\ngo 1.24\n",
 		"cmd/server/main.go":  "package main\n\nfunc main() {}\n",
 		".env.example":        "PORT=8080\n",
 		"build.bat":           "@echo off\n",
@@ -159,7 +159,13 @@ func reescreverGate(t *testing.T, dest string, mudar func(*ResultadoGate)) {
 
 func TestEmpacotarRecusaGateAdulterado(t *testing.T) {
 	casos := map[string]func(*ResultadoGate){
-		"dispensa sem motivo":   func(g *ResultadoGate) { g.Checks[len(g.Checks)-1].Detalhe = "" },
+		"dispensa sem motivo": func(g *ResultadoGate) {
+			for i := range g.Checks {
+				if g.Checks[i].Status == statusDispensado {
+					g.Checks[i].Detalhe = ""
+				}
+			}
+		},
 		"check reprovado":       func(g *ResultadoGate) { g.Checks[0].Status = statusReprovado },
 		"status reprovado":      func(g *ResultadoGate) { g.Status = statusReprovado },
 		"sem checks":            func(g *ResultadoGate) { g.Checks = nil },

@@ -152,3 +152,62 @@ func TestExecutarApp1Com2ArquivosEEncadeiaApp2Com3Arquivos(t *testing.T) {
 		t.Fatalf("transicao 2->3 arquivos incorreta: %+v", rec.Itens)
 	}
 }
+
+func entradasDryRun(t *testing.T) Config {
+	t.Helper()
+	dir := t.TempDir()
+	spec, mestre := filepath.Join(dir, "spec_05_studio_terminal.md"), filepath.Join(dir, "mestre.md")
+	if err := os.WriteFile(spec, []byte("# spec"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(mestre, []byte("# mestre"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	return Config{Spec: spec, Mestre: mestre, DirSaida: filepath.Join(dir, "out"), DryRun: true, Timeout: time.Minute}
+}
+
+// AC-E04.14: rodadas efetivas no alvo gemini-app viram aviso no recibo; sem rodadas, nenhum aviso.
+func TestExecutarAvisaQueRodadasSaoIgnoradasNoGeminiApp(t *testing.T) {
+	um, zero := 1, 0
+	casos := []struct {
+		nome   string
+		alvo   Alvo
+		rodada int
+		grupos []GrupoPrompt
+		avisa  bool
+	}{
+		{"gemini-app com 2 rodadas", AlvoGeminiApp, 2, nil, true},
+		{"gemini-app com 0 rodadas", AlvoGeminiApp, 0, nil, false},
+		{"gemini-app com rodadas negativas", AlvoGeminiApp, -1, nil, false},
+		{"gemini-app com grupo de 1 rodada", AlvoGeminiApp, 0, []GrupoPrompt{{Prompt: "x", Rodadas: &um}}, true},
+		{"gemini-app com grupo de 0 rodadas", AlvoGeminiApp, 0, []GrupoPrompt{{Prompt: "x", Rodadas: &zero}}, false},
+		{"chrome com 2 rodadas", AlvoChrome, 2, nil, false},
+	}
+	for _, c := range casos {
+		cfg := entradasDryRun(t)
+		cfg.Alvo, cfg.RodadasAprimoramento, cfg.GruposPrompts = c.alvo, c.rodada, c.grupos
+		rec, err := Executar(context.Background(), cfg, nil)
+		if err != nil {
+			t.Fatalf("%s: %v", c.nome, err)
+		}
+		if temAviso := len(rec.Avisos) == 1 && rec.Avisos[0] == AvisoRodadasIgnoradas; temAviso != c.avisa || (!c.avisa && len(rec.Avisos) != 0) {
+			t.Fatalf("%s: avisos=%v, avisa=%v", c.nome, rec.Avisos, c.avisa)
+		}
+	}
+}
+
+func TestReciboGravaOsAvisosNoJSON(t *testing.T) {
+	cfg := entradasDryRun(t)
+	cfg.Alvo, cfg.RodadasAprimoramento = AlvoGeminiApp, 2
+	if _, err := Executar(context.Background(), cfg, nil); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(filepath.Join(cfg.DirSaida, "CREATOR_RECEIPT.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rec Recibo
+	if err := json.Unmarshal(raw, &rec); err != nil || len(rec.Avisos) != 1 || rec.Avisos[0] != "rodadas ignoradas no alvo gemini-app" {
+		t.Fatalf("o recibo em disco deve trazer o aviso: %+v %v", rec, err)
+	}
+}

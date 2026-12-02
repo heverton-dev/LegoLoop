@@ -9,7 +9,7 @@ covers: [Q1, Q2, Q3, Q4]
 
 # SPEC: Processo Canonizado legoloop-studio-architect
 
-> **Status:** DRAFT (aguarda Stop-Gate 02)
+> **Status:** APPROVED (Stop-Gate 02 aprovado em 2026-12-02; Emenda 1 abaixo, na seção 7)
 > **Data:** 2026-12-02 · **Versão:** 1.0.0
 > **Referência da Intenção:** [docs/intents/2026-12-02_INTENT_STUDIO_ARCHITECT.md](../intents/2026-12-02_INTENT_STUDIO_ARCHITECT.md)
 > **Alvo Primário:** `internal/studioarchitect`, `internal/cli`, `skills/legoloop-studio-architect`, `processos/legoloop-studio-architect`
@@ -219,3 +219,15 @@ Mapa porte para motor (`references/go-vsa-architecture.md:108-112`): `micro` = T
 **STOP-GATE 02 DE AUDITORIA HUMANA:**
 *A especificação técnica atende à sua expectativa para gerarmos o PLAN, o ROUTE e o DAG?*
 *Decisões embutidas para você confirmar: `govulncheck` falha fechado (AC-E05.2); a validação visual 1280/390 fica como check reprovado até o `web-qa` (AC-E05.3); o porte é declarado, e `--legado` exige porte (premissa 3).*
+
+---
+
+## 7. Emenda 1 (2026-12-02): alinhamento com a spec v8
+
+A expansão do macroprocesso `legoloop-studio-apps` adota a spec v8 como fonte. Esta emenda atualiza a SPEC sem trocar os critérios já aprovados.
+
+* **Fonte:** `docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md` (cópia com as Leis 10 a 14 e SHA-256 em `REFERENCIAS.json`). A reconciliação de IDs está em `docs/analises/2026-12-02_RECONCILIACAO_SPEC_V8.md`.
+* **Premissa 2 (templates):** a fundação cria 6 templates e, nos Tiers 2 e 3 e nas refatorações, o sétimo: `MAPA_MODULOS.md`. O novo `gate_test.go` roda com `go test -tags=gate ./...` (AC-GATE-001). O hash de cada arquivo entra em `fundacao.json`.
+* **Premissa 4 (carga lazy):** n02 e n04 carregam `[TIER-DB]` nos portes `medio` e de maior porte. O n04 carrega `[EDGE-OFFLINE]` com a flag `--edge`.
+* **Gate do n05:** passa de 13 para 23 checks. O check `go-versao` exige Go 1.24 ou maior. Entram os checks `web-cabecalho-sem-badge`, `web-rodape-sem-botao`, `web-botnav-svg-palavra`, `web-scrollbar`, `web-border-left`, `web-aria-live`, `rotas-manifesto`, `saude-pronto` e `pdf-cinza-estatico`.
+* **Comando `classificar`:** aceita `--spec-app ARQ` e `--bastao ARQ`. O n01 grava o caminho e o SHA-256 de cada arquivo em `porte.json` (campos `spec_app` e `bastao`). Arquivo ausente retorna `ErrInsumoAusente`, sai com 2 e não grava `porte.json`.

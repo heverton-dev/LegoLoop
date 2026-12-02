@@ -132,12 +132,24 @@ func classeValida(c string) bool {
 	return false
 }
 
-// Varrer classifica todos os arquivos de docs/ sem exceção.
+// DirTerceiros informa se o nome é de pasta de dependência local (.venv ou node_modules).
+// O git ignora essas pastas, então elas não são documentação.
+func DirTerceiros(nome string) bool {
+	return nome == ".venv" || nome == "node_modules"
+}
+
+// Varrer classifica todos os arquivos de docs/, exceto as pastas de DirTerceiros.
 func Varrer(raizDocs string) ([]Entrada, error) {
 	var entradas []Entrada
 	err := filepath.WalkDir(raizDocs, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() {
+		if err != nil {
 			return err
+		}
+		if d.IsDir() {
+			if DirTerceiros(d.Name()) {
+				return fs.SkipDir
+			}
+			return nil
 		}
 		rel, errRel := filepath.Rel(raizDocs, p)
 		if errRel != nil {

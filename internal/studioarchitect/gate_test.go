@@ -99,6 +99,8 @@ func projetoGate(t *testing.T) string {
 	dest := fundado(t, "agenda")
 	escreverArq(t, dest, "Dockerfile", "FROM scratch\nEXPOSE 8080\nUSER 65532:65532\n")
 	escreverArq(t, dest, "web/index.html", "<p>ok</p>\n")
+	escreverArq(t, dest, "go.mod", "module example.com/agenda\n\ngo 1.24\n")
+	escreverArq(t, dest, "internal/app/rotas.go", "package app\n\nimport \"net/http\"\n\n// Rotas registra a operação createItem do manifesto.\nfunc Rotas(mux *http.ServeMux, h http.HandlerFunc) {\n\tmux.HandleFunc(\"POST /api/v1/items\", h)\n}\n")
 	return dest
 }
 
@@ -132,7 +134,9 @@ func TestRodarGateAprovaComDispensasDeclaradas(t *testing.T) {
 	if err != nil {
 		t.Fatalf("gate deveria aprovar: %v\n%+v", err, res)
 	}
-	quer := []string{"go-vet", "go-test-race", "arch-vsa", "web-modais", "web-emoji", "web-hex", "manifesto", "stack", "dockerfile", "arquivos-proibidos", "http-raiz", "govulncheck", "visual-1280-390"}
+	quer := []string{"go-vet", "go-test-race", "arch-vsa", "web-modais", "web-emoji", "web-hex", "manifesto", "stack", "dockerfile", "arquivos-proibidos", "http-raiz", "govulncheck", "visual-1280-390",
+		"go-versao", "web-cabecalho-sem-badge", "web-rodape-sem-botao", "web-botnav-svg-palavra", "web-scrollbar", "web-border-left", "web-aria-live",
+		"rotas-manifesto", "saude-pronto", "pdf-cinza-estatico"}
 	if len(res.Checks) != len(quer) {
 		t.Fatalf("esperava %d checks, obteve %+v", len(quer), res.Checks)
 	}
@@ -176,8 +180,8 @@ func TestRodarGateReprovaEGravaOResultado(t *testing.T) {
 			falhas[c.ID] = true
 		}
 	}
-	if !falhas["http-raiz"] || !falhas["visual-1280-390"] || len(falhas) != 2 {
-		t.Fatalf("esperava só http-raiz e visual reprovados, obteve %v", falhas)
+	if !falhas["http-raiz"] || !falhas["saude-pronto"] || !falhas["visual-1280-390"] || len(falhas) != 3 {
+		t.Fatalf("esperava só http-raiz, saude-pronto e visual reprovados, obteve %v", falhas)
 	}
 	var got ResultadoGate
 	if e := json.Unmarshal([]byte(lerArq(t, dest, "gate.json")), &got); e != nil || got.Status != statusReprovado {

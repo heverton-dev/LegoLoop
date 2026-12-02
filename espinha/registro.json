@@ -492,6 +492,9 @@
       "slug": "legoloop-studio-apps"
     },
     {
+      "slug": "legoloop-studio-apps-harness"
+    },
+    {
       "slug": "legoloop-studio-architect"
     },
     {
@@ -1051,6 +1054,18 @@
     },
     {
       "camada": "dominio",
+      "contrato": "Catalogo local pacotes/CATALOGO_SUITE.json: registra o app depois do smoke test aprovado, com slug, nome, categoria, versao, cor, subdominio, SHA-256 do zip, manual, COMO_INSTALAR.md e os 5 recibos; repetir o slug atualiza sem duplicar",
+      "motor": "internal/studiocatalogo",
+      "nome": "studio-catalogo"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Tres auditorias deterministicas do pacote da Suite Studio (UI/UX, ciberseguranca e estresse): grava AUDITORIA_<TIPO>.json com o SHA-256 do zip; auditoria reprovada grava CORRECOES_<slug>.md e sugere registrar o anticorpo",
+      "motor": "internal/studioaudit",
+      "nome": "studio-audit"
+    },
+    {
+      "camada": "dominio",
       "contrato": "Nos deterministicos do Processo de engenharia de apps Go da Suite Studio: classificar o porte, validar a especificacao aprovada, criar a fundacao com guardrails, validar fatias verticais, executar o Quality Gate e empacotar studio-palavra.zip",
       "motor": "internal/studioarchitect",
       "nome": "studio-architect"
@@ -1060,6 +1075,18 @@
       "contrato": "Automacao de navegador Chrome/Edge na porta CDP 9222 em pasta isolada: listar contas do Local State, selecionar e consultar conta ativa, abrir perfil e verificar sessao autenticada",
       "motor": "internal/browser",
       "nome": "browser-automation"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Porta de entrada do macroprocesso legoloop-studio-apps: cardapio de pares conta e chat em ~/.legoloop/studio_cardapio.json (listar, registrar, remover); iniciar escolhe modo, chat e conta pelas tres vias e grava MODO.json",
+      "motor": "internal/studioapps",
+      "nome": "studio-apps"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Perfis de chat web (ChatGPT, Claude e outros): mapear seletores por heuristica deterministica, teste de fumaca que confirma o login da conta no cardapio, listar e remover; perfis em ~/.legoloop/chats",
+      "motor": "internal/chatperfil",
+      "nome": "chat-perfil"
     },
     {
       "camada": "dominio",

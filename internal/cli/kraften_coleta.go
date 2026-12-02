@@ -9,7 +9,7 @@ import (
 )
 
 // perguntar pede um parâmetro ao usuário (fronteira injetável em testes).
-// As 3 vias de entrada (terminal, agente/chat, Studio) alimentam este fluxo.
+// As 3 vias de entrada (terminal, agente/chat, Studio) alimentam este Processo.
 var perguntar = perguntarStdin
 
 // perguntarStdin lê uma linha do stdin com rótulo no stderr.

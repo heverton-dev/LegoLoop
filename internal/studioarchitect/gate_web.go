@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -65,7 +67,23 @@ type regraWeb struct {
 	exts   []string
 	rotulo string
 	casa   func(linha string) bool
+	// linhas varre o arquivo inteiro e devolve as linhas (base 1) com achado; tem prioridade sobre casa.
+	linhas func(texto string) []int
 	ignora func(caminho string) bool // nulo não ignora nada
+}
+
+// achar devolve as linhas com achado no texto do arquivo.
+func (r regraWeb) achar(texto string) []int {
+	if r.linhas != nil {
+		return r.linhas(texto)
+	}
+	var out []int
+	for i, l := range strings.Split(texto, "\n") {
+		if r.casa(l) {
+			out = append(out, i+1)
+		}
+	}
+	return out
 }
 
 // varrerWeb aplica a regra e cita até limiteAchados ocorrências como arquivo:linha.
@@ -84,10 +102,8 @@ func varrerWeb(dest string, r regraWeb) Check {
 			return checkErro(r.id, err.Error())
 		}
 		rel, _ := filepath.Rel(dest, p)
-		for i, l := range strings.Split(string(raw), "\n") {
-			if r.casa(l) {
-				achados = append(achados, fmt.Sprintf("%s:%d", filepath.ToSlash(rel), i+1))
-			}
+		for _, n := range r.achar(string(raw)) {
+			achados = append(achados, fmt.Sprintf("%s:%d", filepath.ToSlash(rel), n))
 		}
 	}
 	if len(achados) == 0 {
@@ -138,4 +154,212 @@ func checarHex(dest string) Check {
 		casa:   re.MatchString,
 		ignora: func(p string) bool { return filepath.Base(p) == "tokens.css" },
 	})
+}
+
+// linhaDe devolve a linha (base 1) do deslocamento off no texto.
+func linhaDe(texto string, off int) int { return strings.Count(texto[:off], "\n") + 1 }
+
+// dentroDe acha cada região casada por reRegiao e devolve a linha de cada trecho de
+// reItem dentro dele.
+func dentroDe(reRegiao, reItem *regexp.Regexp) func(string) []int {
+	return func(texto string) []int {
+		var out []int
+		for _, b := range reRegiao.FindAllStringIndex(texto, -1) {
+			for _, m := range reItem.FindAllStringIndex(texto[b[0]:b[1]], -1) {
+				out = append(out, linhaDe(texto, b[0]+m[0]))
+			}
+		}
+		return out
+	}
+}
+
+func extsHTML() []string { return []string{".html", ".htm"} }
+
+// checarCabecalho reprova badge, chip, pill e tag dentro de <header> (AC-HEADER-001, Lei 10).
+func checarCabecalho(dest string) Check {
+	item := regexp.MustCompile(`(?i)class\s*=\s*"[^"]*\b(?:badge|chip|pill|tag)\b[^"]*"`)
+	return varrerWeb(dest, regraWeb{
+		id:     "web-cabecalho-sem-badge",
+		exts:   extsHTML(),
+		rotulo: "badge, chip, pill ou tag no cabeçalho",
+		linhas: dentroDe(regexp.MustCompile(`(?is)<header\b.*?</header>`), item),
+	})
+}
+
+// checarRodape reprova botão, papel de botão e badge dentro de <footer> (AC-FOOTER-001, Lei 11).
+func checarRodape(dest string) Check {
+	item := regexp.MustCompile(`(?i)<button\b|role\s*=\s*"button"|class\s*=\s*"[^"]*\b(?:btn|button|badge|chip|pill)\b[^"]*"`)
+	return varrerWeb(dest, regraWeb{
+		id:     "web-rodape-sem-botao",
+		exts:   extsHTML(),
+		rotulo: "botão ou badge no rodapé de créditos",
+		linhas: dentroDe(regexp.MustCompile(`(?is)<footer\b.*?</footer>`), item),
+	})
+}
+
+// checarBotnav exige SVG e palavra em cada botão de .app-botnav (AC-BOTNAV-001, Lei 12).
+func checarBotnav(dest string) Check {
+	return varrerWeb(dest, regraWeb{
+		id:     "web-botnav-svg-palavra",
+		exts:   extsHTML(),
+		rotulo: "botão da barra inferior sem SVG ou sem palavra",
+		linhas: botnavInvalidos,
+	})
+}
+
+// botnavInvalidos devolve a linha de cada botão de app-botnav sem SVG ou sem palavra.
+func botnavInvalidos(texto string) []int {
+	nav := regexp.MustCompile(`(?is)<nav\b[^>]*app-botnav[^>]*>.*?</nav>`)
+	item := regexp.MustCompile(`(?is)<(?:button|a)\b[^>]*>(.*?)</(?:button|a)>`)
+	var out []int
+	for _, n := range nav.FindAllStringIndex(texto, -1) {
+		regiao := texto[n[0]:n[1]]
+		for _, m := range item.FindAllStringSubmatchIndex(regiao, -1) {
+			if !temSvgEPalavra(regiao[m[2]:m[3]]) {
+				out = append(out, linhaDe(texto, n[0]+m[0]))
+			}
+		}
+	}
+	return out
+}
+
+// temSvgEPalavra confere um <svg> e texto visível fora do SVG.
+func temSvgEPalavra(inner string) bool {
+	if !strings.Contains(strings.ToLower(inner), "<svg") {
+		return false
+	}
+	semSvg := regexp.MustCompile(`(?is)<svg\b.*?</svg>`).ReplaceAllString(inner, "")
+	palavra := regexp.MustCompile(`(?s)<[^>]*>`).ReplaceAllString(semSvg, "")
+	return strings.TrimSpace(palavra) != ""
+}
+
+// checarBorderLeft reprova border-left colorida de 2 px ou mais (AC-SLOP-001).
+func checarBorderLeft(dest string) Check {
+	re := regexp.MustCompile(`(?i)border-left\s*:\s*(\d+(?:\.\d+)?)px([^;}"]*)`)
+	return varrerWeb(dest, regraWeb{
+		id:     "web-border-left",
+		exts:   []string{".css", ".html", ".htm"},
+		rotulo: "border-left colorida de 2 px ou mais",
+		casa: func(l string) bool {
+			for _, m := range re.FindAllStringSubmatch(l, -1) {
+				n, _ := strconv.ParseFloat(m[1], 64)
+				if n >= 2 && !semCor(m[2]) {
+					return true
+				}
+			}
+			return false
+		},
+	})
+}
+
+// semCor diz se o resto da declaração de borda não pinta nada.
+func semCor(resto string) bool {
+	r := strings.ToLower(resto)
+	return strings.Contains(r, "transparent") || strings.Contains(r, "none") || strings.Contains(r, "hidden")
+}
+
+// checarAriaLive reprova toast sem aria-live (AC-A11Y).
+func checarAriaLive(dest string) Check {
+	return varrerWeb(dest, regraWeb{
+		id:     "web-aria-live",
+		exts:   extsHTML(),
+		rotulo: "toast sem aria-live",
+		linhas: toastsSemLive,
+	})
+}
+
+func toastsSemLive(texto string) []int {
+	tag := regexp.MustCompile(`(?is)<[a-z][^>]*\bclass\s*=\s*"(?:[^"]*\s)?(?:kf-)?toasts?(?:\s[^"]*)?"[^>]*>`)
+	var out []int
+	for _, m := range tag.FindAllStringIndex(texto, -1) {
+		if !strings.Contains(strings.ToLower(texto[m[0]:m[1]]), "aria-live") {
+			out = append(out, linhaDe(texto, m[0]))
+		}
+	}
+	return out
+}
+
+// linhasDeGrupo devolve a linha de cada trecho de re cujo grupo 1 reprova em ruim.
+func linhasDeGrupo(texto string, re *regexp.Regexp, ruim func(string) bool) []int {
+	var out []int
+	for _, m := range re.FindAllStringSubmatchIndex(texto, -1) {
+		if ruim(texto[m[2]:m[3]]) {
+			out = append(out, linhaDe(texto, m[0]))
+		}
+	}
+	return out
+}
+
+const tokenScroll = "var(--kf-scroll-thumb)"
+
+// scrollbarFora devolve as linhas que violam a Lei 13 no CSS.
+func scrollbarFora(texto string) []int {
+	dim := regexp.MustCompile(`(?i)\b(?:width|height)\s*:\s*(\d+(?:\.\d+)?)px`)
+	largaGrossa := func(corpo string) bool {
+		for _, m := range dim.FindAllStringSubmatch(corpo, -1) {
+			if n, _ := strconv.ParseFloat(m[1], 64); n > 3 {
+				return true
+			}
+		}
+		return false
+	}
+	semToken := func(v string) bool { return !strings.Contains(v, tokenScroll) && !strings.Contains(v, "transparent") }
+	var out []int
+	out = append(out, linhasDeGrupo(texto, regexp.MustCompile(`(?is)::-webkit-scrollbar\s*\{([^}]*)\}`), largaGrossa)...)
+	out = append(out, linhasDeGrupo(texto, regexp.MustCompile(`(?i)scrollbar-width\s*:\s*([^;}]*)`), func(v string) bool {
+		v = strings.ToLower(v)
+		return strings.Contains(v, "auto") || strings.Contains(v, "thick")
+	})...)
+	out = append(out, linhasDeGrupo(texto, regexp.MustCompile(`(?i)scrollbar-color\s*:\s*([^;}]*)`), semToken)...)
+	out = append(out, linhasDeGrupo(texto, regexp.MustCompile(`(?is)::-webkit-scrollbar-thumb\s*\{([^}]*)\}`), func(c string) bool {
+		return strings.Contains(c, "background") && semToken(c)
+	})...)
+	sort.Ints(out)
+	return out
+}
+
+// checarScrollbar confere a Lei 13 no CSS e o token --kf-scroll-thumb com alfa 0,3 (AC-SCROLL-001).
+func checarScrollbar(dest string) Check {
+	c := varrerWeb(dest, regraWeb{
+		id:     "web-scrollbar",
+		exts:   []string{".css"},
+		rotulo: "scrollbar fora da Lei 13",
+		linhas: scrollbarFora,
+	})
+	if c.Status == statusReprovado {
+		return c
+	}
+	if det := problemaTokenScroll(dest); det != "" {
+		return checkErro(c.ID, det)
+	}
+	return c
+}
+
+// problemaTokenScroll confere cada definição de --kf-scroll-thumb em tokens.css. Sem o arquivo, não há o que conferir.
+func problemaTokenScroll(dest string) string {
+	raw, err := lerDentro(dest, "web/tokens/tokens.css")
+	if err != nil {
+		return ""
+	}
+	defs := regexp.MustCompile(`--kf-scroll-thumb\s*:[^;]*;`).FindAllString(string(raw), -1)
+	if len(defs) == 0 {
+		return "tokens.css sem --kf-scroll-thumb"
+	}
+	alfa := regexp.MustCompile(`rgba\([^)]*,\s*0?\.30?\s*\)`)
+	for _, d := range defs {
+		if !alfa.MatchString(d) {
+			return "--kf-scroll-thumb com alfa diferente de 0,3: " + strings.TrimSpace(d)
+		}
+	}
+	return ""
+}
+
+// ChecagensDeDesign roda as checagens estáticas de design do gate (Leis 10 a 14, modais, emoji, hex, borda
+// lateral, aria-live e PDF em cinza) e devolve os resultados. A auditoria de UI/UX reaproveita as mesmas regras.
+func ChecagensDeDesign(dest string) []Check {
+	return []Check{
+		checarModais(dest), checarEmojis(dest), checarHex(dest),
+		checarCabecalho(dest), checarRodape(dest), checarBotnav(dest),
+		checarScrollbar(dest), checarBorderLeft(dest), checarAriaLive(dest), checarPdfCinza(dest),
+	}
 }

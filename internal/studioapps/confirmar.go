@@ -1,0 +1,78 @@
+package studioapps
+
+import (
+	"bytes"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/browser"
+)
+
+// ConfirmarModo é o nó n00 de cada Processo: lê MODO.json em dest e confere schema, modo, coerência dos
+// campos e SHA-256 da spec mestre. Com esperado vazio aceita qualquer modo válido. Qualquer defeito
+// devolve ErrModoAusente. Caminho relativo da spec resolve pela raiz (vazio usa o diretório atual).
+func ConfirmarModo(dest string, esperado Modo, raiz string) (Escolha, error) {
+	raw, err := os.ReadFile(filepath.Join(dest, ArquivoModo))
+	if err != nil {
+		return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	var e Escolha
+	if err := dec.Decode(&e); err != nil {
+		return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+	}
+	if err := e.validar(esperado); err != nil {
+		return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+	}
+	if err := conferirMestre(e.Mestre, raiz); err != nil {
+		return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+	}
+	return e, nil
+}
+
+func (e Escolha) validar(esperado Modo) error {
+	if e.SchemaVersion != SchemaModo {
+		return fmt.Errorf("schema_version deve ser %s", SchemaModo)
+	}
+	if e.Modo != ModoAutomacao && e.Modo != ModoHarness {
+		return fmt.Errorf("modo %q desconhecido", e.Modo)
+	}
+	if esperado != "" && e.Modo != esperado {
+		return fmt.Errorf("modo %s não serve a este Processo, que aceita só %s", e.Modo, esperado)
+	}
+	temConta := e.ChatID != "" || e.ContaDir != "" || e.ContaNome != ""
+	switch {
+	case e.Modo == ModoHarness && temConta:
+		return fmt.Errorf("modo harness não traz chat nem conta")
+	case e.Modo == ModoAutomacao && (e.ChatID == "" || e.ContaDir == ""):
+		return fmt.Errorf("modo automacao exige chat_id e conta_diretorio")
+	}
+	return nil
+}
+
+func conferirMestre(r Ref, raiz string) error {
+	caminho := filepath.FromSlash(r.Caminho)
+	if !filepath.IsAbs(caminho) && raiz != "" {
+		caminho = filepath.Join(raiz, caminho)
+	}
+	atual, err := refDoArquivo(caminho)
+	if err != nil {
+		return err
+	}
+	if atual.SHA256 != r.SHA256 {
+		return fmt.Errorf("sha256 da spec mestre não confere com o registrado em MODO.json")
+	}
+	return nil
+}
+
+// RegistrarUso marca ultimo_uso_em no par da escolha, no fechamento do macroprocesso. O modo harness não usa conta.
+func RegistrarUso(c *browser.Cardapio, e Escolha, agora time.Time) error {
+	if e.Modo != ModoAutomacao {
+		return nil
+	}
+	return c.RegistrarUso(e.ContaDir+"@"+e.ChatID, agora)
+}

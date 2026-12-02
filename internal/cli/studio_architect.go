@@ -19,7 +19,7 @@ func usoStudioArchitect() string {
 	return fmt.Sprintf(`uso: legoloop studio-architect <subcomando> [opções]
 
 Subcomandos (um por nó do Processo legoloop-studio-architect):
-  classificar    n01: grava porte.json           --slug PALAVRA --porte %s [--legado]
+  classificar    n01: grava porte.json           --slug PALAVRA --porte %s [--legado] [--edge] [--spec-app ARQ] [--bastao ARQ]
   especificacao  gate do n02: confere especificacao.md e a aprovação em especificacao.json  [--legado]
   fundacao       n03: cria os templates e internal/platform/  --slug PALAVRA [--dominio-base DOMINIO] [--force] [--legado]
   fatia          gate do n04: go vet, go test -race e arch_test de uma fatia  --fatia NOME
@@ -97,7 +97,7 @@ func saEmitir(d Deps, emJSON bool, v any, texto string) int {
 // saErro escreve o erro e devolve 2 para entrada inválida ou 1 para o resto.
 func saErro(d Deps, err error) int {
 	fmt.Fprintf(d.Stderr, "studio-architect: %v\n", err)
-	for _, alvo := range []error{studioarchitect.ErrPorteInvalido, studioarchitect.ErrSlugInvalido, studioarchitect.ErrDominioInvalido, studioarchitect.ErrFatiaInvalida} {
+	for _, alvo := range []error{studioarchitect.ErrPorteInvalido, studioarchitect.ErrSlugInvalido, studioarchitect.ErrDominioInvalido, studioarchitect.ErrFatiaInvalida, studioarchitect.ErrInsumoAusente} {
 		if errors.Is(err, alvo) {
 			return 2
 		}
@@ -124,6 +124,10 @@ func saClassificar(args []string, d Deps) int {
 	fs.StringVar(&e.cfg.Slug, "slug", "", "palavra do app, em minúscula")
 	fs.StringVar(&porte, "porte", "", "porte do app")
 	fs.BoolVar(&e.cfg.Legado, "legado", false, "refatoração de sistema legado")
+	fs.BoolVar(&e.cfg.Edge, "edge", false, "app PWA de mobilidade, hardware local ou offline")
+	fs.StringVar(&e.cfg.SpecApp, "spec-app", "", "spec do app (spec_NN_*.md); grava caminho e SHA-256 em porte.json")
+	fs.StringVar(&e.cfg.Bastao, "bastao", "", "bastão do app; grava caminho e SHA-256 em porte.json")
+	fs.StringVar(&e.cfg.SpecMestre, "spec-mestre", "", "spec mestre (v8); grava caminho e SHA-256 em porte.json")
 	if fs.Parse(args) != nil {
 		return 2
 	}
@@ -139,8 +143,14 @@ func saEspecificacao(args []string, d Deps) int {
 	var e saEntrada
 	fs := saNovoFlagSet("especificacao", d, &e)
 	fs.BoolVar(&e.cfg.Legado, "legado", false, "exige a Matriz de Rastreabilidade")
+	harness := fs.Bool("harness", false, "modo harness: exige spec_app, bastao e spec_mestre em porte.json, com SHA-256 que confere")
 	if fs.Parse(args) != nil {
 		return 2
+	}
+	if *harness {
+		if err := studioarchitect.ValidarEntradasHarness(e.cfg.Dest); err != nil {
+			return saErro(d, err)
+		}
 	}
 	if err := studioarchitect.ValidarEspecificacao(e.cfg.Dest, e.cfg.Legado); err != nil {
 		return saErro(d, err)

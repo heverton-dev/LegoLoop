@@ -6,6 +6,8 @@ import (
 	"errors"
 	"fmt"
 	"os/exec"
+	"regexp"
+	"strconv"
 	"time"
 )
 
@@ -60,7 +62,30 @@ func coletarChecks(ctx context.Context, cfg Config, op OpcoesGate, deps Deps) []
 		checarRaiz(ctx, deps, d),
 		checarVuln(ctx, deps, d, op.SemVuln),
 		checarVisual(d, op.SemVisual),
+		checarGoVersao(d),
+		checarCabecalho(d), checarRodape(d), checarBotnav(d),
+		checarScrollbar(d), checarBorderLeft(d), checarAriaLive(d),
+		checarRotasManifesto(d), checarSaudePronto(ctx, deps, d), checarPdfCinza(d),
 	)
+}
+
+// checarGoVersao exige go 1.24 ou maior em go.mod por causa do os.Root (AC-E01.3).
+func checarGoVersao(dest string) Check {
+	const id = "go-versao"
+	raw, err := lerDentro(dest, "go.mod")
+	if err != nil {
+		return checkErro(id, "go.mod ausente")
+	}
+	m := regexp.MustCompile(`(?m)^go\s+(\d+)\.(\d+)`).FindStringSubmatch(string(raw))
+	if m == nil {
+		return checkErro(id, "go.mod sem a diretiva go")
+	}
+	maior, _ := strconv.Atoi(m[1])
+	menor, _ := strconv.Atoi(m[2])
+	if maior > 1 || menor >= 24 {
+		return checkOK(id)
+	}
+	return checkErro(id, fmt.Sprintf("go %d.%d abaixo do mínimo 1.24 (os.Root)", maior, menor))
 }
 
 // checarVuln roda govulncheck ./... (AC-SUPPLY-001). Ferramenta ausente falha fechado:

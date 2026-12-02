@@ -34,6 +34,10 @@ var dirsIgnorados = map[string]bool{
 	"node_modules": true, ".codebase-memory": true, ".freebuff": true,
 	".renderlint": true, ".legoloop-swarm": true, ".claude": true,
 	".mimocode": true,
+	// Artefatos locais ignorados pelo git: .backups guarda a cópia que o comando
+	// renomear grava, e .venv guarda pacotes de terceiros. Nenhum dos dois é código
+	// do repositório, e ambos citam o caminho legado por conta própria.
+	".backups": true, ".venv": true,
 }
 
 func ehArquivoDeTexto(path string) bool {

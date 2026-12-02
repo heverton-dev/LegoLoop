@@ -4,7 +4,7 @@ status: APPROVED
 date: 2026-12-02
 schema_version: 2
 upstream: [INTENT-STUDIO-APPS-EXPANSAO]
-covers: [R1, R2, R3, R4, R5, R6, R7, R8, R9]
+covers: [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10]
 ---
 
 # SPEC: Expansão do Macroprocesso legoloop-studio-apps (modo, chat, conta, design v8 e auditorias)
@@ -15,6 +15,7 @@ covers: [R1, R2, R3, R4, R5, R6, R7, R8, R9]
 > **Alvo Primário:** `internal/studioapps` (novo), `internal/chatperfil` (novo), `internal/studioaudit` (novo), `internal/browser`, `internal/geminicreator`, `internal/studioarchitect`, `internal/studiodeploy`, `internal/cli`, `processos/legoloop-studio-apps`, `processos/legoloop-studio-apps-harness` (novo), `docs/references/ref-legoloop-studio-apps`
 > **Consome:** INTENT aprovada · **Produz:** PLAN e ROUTE
 > **Template:** TEMPLATE_SPEC.md v2.0.0
+> **Emenda 1 (2026-12-02):** o commit `4ea35dc` atualizou o `legoloop-studio-creator` (contrato `prompts_afunilamento.v2`). A emenda muda as premissas 6 e 12 a 15, o contrato `Perfil`, os critérios `AC-E04.6`, `AC-E04.10`, `AC-E06.9` e `AC-E06.13`, e cria `AC-E00.1`, `AC-E04.13` e `AC-E04.14` (58 para 61 critérios). O operador confirma a emenda no Stop-Gate 03.
 
 ---
 
@@ -27,12 +28,16 @@ Cada premissa traz a prova no código. O Stop-Gate 02 confirma ou corrige cada u
 3. **Porta de entrada em Go.** O modo precisa ser conhecido antes de escolher o DAG. Por isso a pergunta roda no comando `legoloop studio-apps iniciar` (Go), que grava `MODO.json` e só então dispara o Processo escolhido. Cada DAG abre com um nó `n00_confirmar_modo` (`script`) que recusa rodar sem `MODO.json` válido e coerente com o próprio modo. Esta SPEC refina a frase do INTENT ("n00 pergunta"): o n00 do DAG confere a resposta, e a porta de entrada coleta a resposta.
 4. **Discovery já tem alvo local.** `internal/studiodiscovery/runner.go:44` documenta a sessão do Chrome 9222 como opcional, e `resolverAlvo` aceita `AlvoChrome` ou `AlvoLocal`. O modo harness usa `--alvo local` e dispensa `BROWSER_SESSION.json`.
 5. **O gate do architect roda sobre qualquer pasta de projeto.** `internal/studioarchitect/gate.go` não menciona `porte.json` nem `especificacao.json` (grep: só `classificar.go`, `especificacao.go` e a lista de exclusão do zip em `empacotar.go`). O gate pode validar um pacote que o Gemini gerou, depois de extraído.
-6. **O creator usa uma interface de driver.** `Driver` tem um método, `Executar(ctx, Solicitacao) (ResultadoItem, error)` (`internal/geminicreator/types.go:104-106`). O driver por perfil de chat implementa essa interface, e os dois drivers atuais continuam válidos.
+6. **O creator usa uma interface de driver.** `Driver` tem um método, `Executar(ctx, Solicitacao) (ResultadoItem, error)` (`internal/geminicreator/types.go:120-122`). A `Solicitacao` carrega `GruposPrompts`, `PromptsPorRodada`, `PromptsFinais` e `RodadasAprimoramento`. O driver por perfil de chat implementa essa interface, e os dois drivers atuais continuam válidos.
 7. **Estado do navegador.** `~/.legoloop/browser_state.json` guarda uma conta e a porta, no schema `browser_state.v1` (`internal/browser/perfis.go:19-33`). O schema não muda (regra Perguntar Antes). O cardápio vive em arquivo novo, `~/.legoloop/studio_cardapio.json`.
 8. **Studio LegoLoop.** O Studio expõe sessões A2UI (`POST /api/sessao`, `POST /api/sessao/{id}/action`, `internal/studio/a2ui_api.go:41-43`). A porta de entrada renderiza a mesma `Pergunta` por essa interface.
 9. **Os 3 botões de ícone do cabeçalho continuam.** As imagens 1 a 3 do operador mostram Tema, Roteador e Menu ao lado do botão de ação. A regra nova troca só o conteúdo restante do cabeçalho.
 10. **Pontos de quebra (sugestão, o operador pode trocar).** Mobile até 480 px, tablet de 481 a 1023 px, desktop a partir de 1024 px. As imagens mostram 390 px e 768 px como alvos de teste.
 11. **Segredos.** Nenhum arquivo, log ou recibo guarda senha, cookie ou token. O cardápio guarda nome da conta, identificador do chat e plano declarado.
+12. **O motor de rodadas hoje está preso ao Gemini.** O commit `4ea35dc` criou o contrato `prompts_afunilamento.v2` (`rodadas_padrao`, grupos, `prompts_por_rodada`, `prompts_finais` e itens com `iteracoes`, `internal/geminicreator/prompts_afunilamento.go`). Os métodos `executarRodadasAprimoramento`, `executarGrupoPrompt`, `enviarItensPrompt` e `enviarFollowUp` pertencem ao `DriverChrome` e chamam `aguardarResposta` e `montarJSEnvioPrompt`, que usam seletores do Gemini (`chrome_driver.go`). Sem extração, o driver por perfil não executaria as rodadas em outros chats. O JSON oficial (`docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json`) não cita chat nenhum e serve a qualquer um. A SPEC extrai o motor para uma interface `Dialogo` (`AC-E04.13`).
+13. **Passos próprios do Gemini.** `enviarEAnexar` ativa o modo executor (`jsAtivarModoExec`) antes de anexar, e `jsCheckSessao` bloqueia por host (`accounts.google.com`) ou pelo texto de login. O perfil ganha os campos `preparo` e `hosts_login`. O texto do botão do modo executor continua montado por concatenação em Go, como hoje, para o `taxlinter` não acusar o termo.
+14. **O alvo Gemini.exe não executa rodadas.** `gemini_app.go` roda um script UIA único e não cita rodadas nem grupos (grep por `GruposPrompts`, `executarRodadas` e `RodadasAprimoramento` em `gemini_app.go`: vazio). O creator avisa o operador em vez de ignorar em silêncio (`AC-E04.14`).
+15. **A suíte global falha hoje.** `go test -count=1` em `internal/assets`, `internal/caminhos`, `internal/processo` e `tools/release` reprovou 3 pacotes na minha execução. O pacote `tools/release` passou em 23 s. As causas: `skills/legoloop-studio-architect/SKILL.md` com um termo proibido pela taxonomia nas linhas 31 e 34 (o teste `TestSkillsSemTermoProibido` lista o termo); 28 referências ao caminho legado, em `.venv`, em `.backups` e em `docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json:708`; `processos/legoloop-studio-apps/anticorpos.json` e `processos/legoloop-studio-deploy/triagem.json` que não validam contra os schemas. A regra de lacuna zero manda corrigir na origem. O PLAN sanea esses pontos primeiro (Épico E00), porque este plano edita o `SKILL.md` do architect e os Processos `legoloop-studio-apps` e `legoloop-studio-deploy`.
 
 ### Respostas às 7 perguntas do INTENT
 
@@ -51,7 +56,7 @@ Cada premissa traz a prova no código. O Stop-Gate 02 confirma ou corrige cada u
 ## 2. Fronteiras de Ação & Regras de Governança
 
 ### Sempre Fazer
-* TDD estrito nos pacotes novos e nos pacotes tocados, cobertura >= 95%, funções com no máximo 35 linhas, zero stubs e zero `TODO`.
+* TDD estrito nos pacotes novos e nos pacotes tocados, cobertura >= 95% (em `internal/cli`, que mede 78,9% hoje, a regra vale para os arquivos novos `studio_apps*.go`, `chat_perfil*.go`, `studio_audit*.go` e `studio_catalogo*.go`, e a cobertura do pacote não pode cair), funções com no máximo 35 linhas, zero stubs e zero `TODO`.
 * Escrever somente dentro de `--dest` ou da raiz do projeto, via `internal/jail`.
 * Validar todo JSON com `DisallowUnknownFields`, UTF-8 sem BOM.
 * Passar todo seletor e todo texto ao navegador como argumento JSON (`json.Marshal`), nunca por concatenação de texto em JavaScript.
@@ -196,6 +201,8 @@ type Perfil struct {
 	Recursos      Recursos     `json:"recursos"`
 	Seletores     Seletores    `json:"seletores"`
 	Organizacao   *Organizacao `json:"organizacao,omitempty"` // renomear e fixar conversa
+	Preparo       []Acao       `json:"preparo,omitempty"`     // passos antes de anexar (ex.: ativar o modo executor)
+	HostsLogin    []string     `json:"hosts_login,omitempty"` // host de login indica sessao bloqueada
 	LimiteChars   int          `json:"limite_caracteres,omitempty"`
 	EsperaRespSeg int          `json:"espera_resposta_seg"` // 30 a 1800
 	Fumaca        *TesteFumaca `json:"teste_fumaca,omitempty"`
@@ -221,6 +228,12 @@ type Seletores struct {
 
 type Organizacao struct {
 	Menu, Renomear, Confirmar, Fixar string
+}
+
+// Acao clica no primeiro botao cujo texto, em minusculas, esta na lista.
+type Acao struct {
+	ClicarTexto   []string `json:"clicar_texto"`
+	TentativasMax int      `json:"tentativas_max"` // 1 a 40
 }
 
 type TesteFumaca struct {
@@ -301,12 +314,19 @@ type Recibo struct {
 
 ## 5. Critérios Binários de Aceite por Épico
 
+### Épico E00: Saneamento da suíte global
+
+* [ ] `AC-E00.1`: **Suíte global verde**
+  * **Dado que:** `go test -count=1 ./internal/assets/ ./internal/caminhos/ ./internal/processo/ ./tools/release/` reprova 3 pacotes (premissa 15).
+  * **Quando:** o ticket corrige cada causa na origem: remove o termo proibido de `skills/legoloop-studio-architect/SKILL.md`; trata as 28 referências ao caminho legado (exceção documentada e justificada em `caminhos_test.go` para `.venv` e `.backups`, e correção de `docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json:708`); ajusta `processos/legoloop-studio-apps/anticorpos.json` e `processos/legoloop-studio-deploy/triagem.json` para validarem contra os schemas.
+  * **Então:** os 4 pacotes saem com 0 e `go test -count=1 ./...` sai com 0. Nenhum teste é pulado, e nenhuma asserção é removida nos `_test.go` desses pacotes (`git diff` sem linha `-` de asserção).
+
 ### Épico E01: Spec v8, regras de design e alinhamento do architect
 
 * [ ] `AC-E01.1`: **Spec v8 registrada**
   * **Dado que:** `C:\Users\trcnologia\Downloads\spec-v8-go-architect.md` (37.752 bytes).
-  * **Quando:** o ticket copia o arquivo para `docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md` e grava `REFERENCIAS.json` com `origem`, `sha256` e `data`.
-  * **Então:** o SHA-256 do destino é igual ao da origem. O arquivo `spec_suite_studio_apps.md` fica byte a byte intacto (`git diff --exit-code` nesse caminho).
+  * **Quando:** o ticket copia o arquivo para `docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md` e grava `REFERENCIAS.json` com `origem`, `origem_sha256`, `sha256` e `data`.
+  * **Então:** na cópia inicial, `sha256` é igual a `origem_sha256`. Depois do `AC-E01.2`, `sha256` passa a ser o hash do arquivo com as Leis de design, e `origem_sha256` guarda o hash do original (Emenda 2 de 2026-12-02: a versão anterior pedia igualdade com a origem, o que o `AC-E01.2` desfaz). O arquivo `spec_suite_studio_apps.md` fica byte a byte intacto: `REFERENCIAS.json` registra o hash dele, e o teste `TestSpecAntigaIntacta` confere.
 * [ ] `AC-E01.2`: **Regras de design na spec v8**
   * **Dado que:** a spec v8 copiada.
   * **Quando:** o ticket acrescenta as Leis 10 a 14 e ajusta as seções 2.3, 7.1 (Lei 8) e 7.2.
@@ -405,7 +425,7 @@ type Recibo struct {
 * [ ] `AC-E04.1`: **Validação do perfil**
   * **Dado que:** tabela de perfis.
   * **Quando:** `Validar` roda.
-  * **Então:** reprova `url` com `http:`, `file:`, `javascript:`, `data:` ou host privado (`ErrURLInsegura`); `id` fora de `a-z0-9-`; `espera_resposta_seg` fora de 30 a 1800; `recursos.anexar_arquivo` sem `seletores.anexo`; `recursos.baixar_zip` sem `seletores.download`. Campo desconhecido no JSON reprova. Perfil válido aprova.
+  * **Então:** reprova `url` com `http:`, `file:`, `javascript:`, `data:` ou host privado (`ErrURLInsegura`); `id` fora de `a-z0-9-`; `espera_resposta_seg` fora de 30 a 1800; `recursos.anexar_arquivo` sem `seletores.anexo`; `recursos.baixar_zip` sem `seletores.download`; `preparo` com `clicar_texto` vazio ou `tentativas_max` fora de 1 a 40. Campo desconhecido no JSON reprova. Perfil válido aprova.
 * [ ] `AC-E04.2`: **Armazenamento**
   * **Dado que:** `chat-perfil mapear` conclui.
   * **Quando:** o perfil é salvo.
@@ -425,7 +445,7 @@ type Recibo struct {
 * [ ] `AC-E04.6`: **Driver por perfil**
   * **Dado que:** `DriverPerfil` com perfil de teste e sessão dublê.
   * **Quando:** `Executar` roda com 3 arquivos.
-  * **Então:** anexa os 3 arquivos (se `anexar_arquivo`), envia o prompt, espera a resposta estável, salva `resposta.md` e devolve `ResultadoItem`. Todo seletor e todo texto chega ao navegador como argumento JSON (teste com aspas, quebras de linha e `</script>` no prompt: zero erro de sintaxe).
+  * **Então:** confere `hosts_login`, executa o `preparo`, anexa os 3 arquivos (se `anexar_arquivo`), envia o prompt, espera a resposta estável, executa os grupos de prompts da `Solicitacao` pelo motor do `AC-E04.13` (rodadas, prompts por rodada e prompts finais, com a herança de `rodadas_padrao`), salva `resposta.md` e devolve `ResultadoItem` com `RodadasExecutadas`. Todo seletor e todo texto chega ao navegador como argumento JSON (teste com aspas, quebras de linha e `</script>` no prompt: zero erro de sintaxe).
 * [ ] `AC-E04.7`: **Fallback sem anexo**
   * **Dado que:** perfil com `anexar_arquivo: false` e `limite_caracteres: 8000`, e 3 arquivos que somam 20.000 caracteres.
   * **Quando:** `Executar` roda.
@@ -439,9 +459,9 @@ type Recibo struct {
   * **Quando:** `Executar` conclui.
   * **Então:** o recibo traz `modelo: "oculto"`.
 * [ ] `AC-E04.10`: **Gemini vira perfil sem regressão**
-  * **Dado que:** perfil embutido `gemini` (go:embed) com os seletores hoje fixos em `chrome_driver.go`, mais `organizacao` para renomear e fixar a conversa.
+  * **Dado que:** perfil embutido `gemini` (go:embed) com os seletores hoje fixos em `chrome_driver.go`, mais `organizacao` para renomear e fixar a conversa, `preparo` (ativar o modo executor) e `hosts_login` (`accounts.google.com`).
   * **Quando:** `go test -count=1 -cover ./internal/geminicreator/...` roda.
-  * **Então:** todos os testes atuais continuam verdes e a cobertura fica >= 95%. O comando `studio-creator` sem `--perfil` usa o perfil `gemini` e produz os mesmos arquivos enviados e os mesmos nomes de saída.
+  * **Então:** todos os testes atuais continuam verdes, inclusive `prompts_afunilamento_test.go`, sem alteração de expectativa, e a cobertura fica >= 95% (hoje 96,3% em `internal/geminicreator`; `internal/cli` mede 78,9%, ver `§ 6`). O comando `studio-creator` sem `--perfil` usa o perfil `gemini` e produz os mesmos arquivos enviados e os mesmos nomes de saída.
 * [ ] `AC-E04.11`: **ChatGPT Web como prova da camada**
   * **Dado que:** o operador logado no ChatGPT Web na conta escolhida.
   * **Quando:** roda `chat-perfil mapear --url <url> --id chatgpt` e depois `chat-perfil testar --id chatgpt --conta <nome>`.
@@ -450,6 +470,15 @@ type Recibo struct {
   * **Dado que:** perfil gravado cujo seletor `enviar` não existe mais no DOM.
   * **Quando:** `Executar` ou `testar` roda.
   * **Então:** o erro nomeia o seletor ausente, o driver não envia nada e o perfil sai do cardápio até novo `mapear`.
+
+* [ ] `AC-E04.13`: **Motor de rodadas independente de chat**
+  * **Dado que:** a interface `Dialogo` com os métodos `Enviar(ctx, texto string) error` e `Aguardar(ctx, anterior string) (string, error)`, e um `Dialogo` dublê que registra a ordem das chamadas.
+  * **Quando:** `ExecutarGrupos(ctx, dialogo, sol, &resposta, &res)` roda com o arquivo oficial `prompts_afunilamento.json` (v2, `rodadas_padrao: 2` e um grupo sem `rodadas`).
+  * **Então:** o dublê recebe os 2 prompts da rodada, duas vezes, na ordem; o grupo herda `rodadas_padrao`; `RodadasExecutadas` vale 2. Um item com `iteracoes: 3` envia 3 vezes. `prompts_finais` roda uma vez, depois das rodadas. Um grupo com `prompt` direto e `rodadas: 0` não envia nada. O `DriverChrome` passa a chamar o motor, e os testes de `prompts_afunilamento_test.go` continuam verdes sem mudar nenhuma expectativa.
+* [ ] `AC-E04.14` (falha): **Rodadas no alvo Gemini.exe não somem em silêncio**
+  * **Dado que:** `--alvo gemini-app` com rodadas efetivas maiores que 0 (flag `--rodadas 2` ou `rodadas_padrao` do arquivo).
+  * **Quando:** `studio-creator` roda, inclusive com `--dry-run`.
+  * **Então:** o `Recibo` traz em `avisos` o texto `rodadas ignoradas no alvo gemini-app`, e o CLI o imprime em stderr. A execução segue com exit 0. Com rodadas efetivas 0, não há aviso.
 
 ### Épico E05: Cardápio de conta e chat
 
@@ -521,7 +550,7 @@ type Recibo struct {
 * [ ] `AC-E06.9`: **Defeito volta ao creator**
   * **Dado que:** uma auditoria reprovada.
   * **Quando:** o nó falha.
-  * **Então:** grava `CORRECOES_<slug>.md` com um item por check reprovado (ID, arquivo, linha e correção esperada), para e imprime a sugestão `legoloop anticorpos registrar`. `studio-creator --correcoes ARQ` inclui esse arquivo como quarto anexo (teste: `Arquivos` com 4 itens e o arquivo de correções por último).
+  * **Então:** grava `CORRECOES_<slug>.md` com um item por check reprovado (ID, arquivo, linha e correção esperada), para e imprime a sugestão `legoloop anticorpos registrar`. `studio-creator --correcoes ARQ` inclui esse arquivo como quarto anexo (teste: `Arquivos` com 4 itens e o arquivo de correções por último). Sem `--rodadas` explícito, a execução de correção usa 0 rodadas, para não repetir o afunilamento de `prompts_afunilamento.json`. O prompt inicial dessa execução manda aplicar o arquivo anexo e entregar o zip completo.
 * [ ] `AC-E06.10`: **Smoke test pós-deploy**
   * **Dado que:** deploy concluído com `Host(...)` literal.
   * **Quando:** `studio-deploy smoke` roda.
@@ -537,7 +566,7 @@ type Recibo struct {
 * [ ] `AC-E06.13`: **DAGs válidos**
   * **Dado que:** o DAG em `processos/legoloop-studio-apps/*.dag.json` (automação, 11 nós) e o DAG em `processos/legoloop-studio-apps-harness/*.dag.json`.
   * **Quando:** `legoloop validate` roda em cada um.
-  * **Então:** exit 0 nos dois. Nos dois, `n08_studio_deploy` depende de `n05`, `n06` e `n07`. Os nós de auditoria, `n00`, `n04`, `n09` e `n10` são `script` com `routing.model: none`.
+  * **Então:** exit 0 nos dois. Nos dois, `n08_studio_deploy` depende de `n05`, `n06` e `n07`. Os nós de auditoria, `n00`, `n04`, `n09` e `n10` são `script` com `routing.model: none`. O comando do `n03_studio_creator` passa `--prompts-afunilamento` com o caminho explícito de `docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json`, porque o padrão só resolve a partir do diretório atual (`ResolverCaminhoPromptsPadrao(".")`) e falha em silêncio fora da raiz do repositório.
 
 ### Critérios não funcionais
 
@@ -570,11 +599,12 @@ type Recibo struct {
 | `R2` | Alinhar spec v8, zip, SPEC e DAG do architect | `AC-E01.1`, `AC-E01.3`, `AC-E01.5`, `AC-E01.6`, `AC-E01.7` |
 | `R3` | Pergunta de modo nas três vias, com MODO.json | `AC-E02.1` a `AC-E02.8` |
 | `R4` | Execução dentro do harness, sem Chrome | `AC-E03.1` a `AC-E03.5` |
-| `R5` | Perfis de chat e driver genérico | `AC-E04.1` a `AC-E04.12` |
+| `R5` | Perfis de chat, driver genérico e motor de rodadas | `AC-E04.1` a `AC-E04.14` |
 | `R6` | Cardápio de conta e chat | `AC-E05.1` a `AC-E05.7`, `AC-E02.5`, `AC-E02.6` |
 | `R7` | Três auditorias antes do deploy | `AC-E06.1` a `AC-E06.9`, `AC-E06.13` |
 | `R8` | Smoke test, rollback, backup e catálogo | `AC-E06.7`, `AC-E06.10` a `AC-E06.12` |
 | `R9` | Segurança e robustez | `AC-NF.1` a `AC-NF.5`, `AC-E06.5` |
+| `R10` | Suíte global verde | `AC-E00.1` |
 
 > Cada `R` tem ao menos um `AC`. O `covers` do front matter lista todos os `R`.
 
@@ -593,8 +623,8 @@ type Recibo struct {
 
 ### Critério de Done Global
 A especificação é considerada **100% CONCLUÍDA** quando:
-- [ ] 100% dos critérios `AC-E01.*` a `AC-E06.*` e `AC-NF.*` estiverem atendidos (`[x]`). O `AC-E04.11` exige o recibo do teste real com o ChatGPT Web.
-- [ ] O comando de **Test** passar com exit code 0 e a cobertura >= 95% nos pacotes novos e tocados.
+- [ ] 100% dos critérios `AC-E00.*` a `AC-E06.*` e `AC-NF.*` estiverem atendidos (`[x]`). O `AC-E04.11` exige o recibo do teste real com o ChatGPT Web.
+- [ ] O comando de **Test** passar com exit code 0 e a cobertura >= 95% nos pacotes novos e tocados. Em `internal/cli`, vale a regra de arquivos novos da seção 2, e a cobertura do pacote não cai abaixo de 78,9%.
 - [ ] `go vet ./...`, `gofmt -l .`, `funclen` e `taxlinter` não reportarem nada.
 - [ ] `bin/legoloop.exe` recompilado e os dois DAGs validados.
 - [ ] `legoloop anticorpos status legoloop-studio-apps` e `legoloop anticorpos status legoloop-studio-architect` com exit 0.
@@ -606,3 +636,12 @@ A especificação é considerada **100% CONCLUÍDA** quando:
 *As premissas, as fronteiras, os contratos e os critérios binários acima atendem à sua expectativa?*
 *Decisões embutidas para você confirmar: a porta de entrada em Go coleta o modo e o n00 de cada DAG só confere a resposta (premissa 3); a spec antiga fica intacta e a v8 entra como cópia nova (Q2); pontos de quebra de 480 e 1024 px (premissa 10); o gate do architect passa de 13 para 23 checks (AC-E01.3 e AC-E01.4); o deploy exige os 3 recibos com o mesmo SHA-256 do zip (AC-E06.8).*
 *Somente após a aprovação explícita, o PLAN e a ROUTE serão gerados.*
+
+---
+
+## Emenda 3 (2026-12-02): desempate entre AC-E02.7 e AC-E05.5
+
+Os dois critérios tratam o mesmo caso: `--chat` com id fora do cardápio. A regra é esta:
+* Com terminal real ou com `--json`, `Iniciar` leva o chat pelo mapa (AC-E05.5): pergunta a URL (ou usa `--url`), mapeia, testa e registra o par. Com `--json` sem URL, devolve a pergunta `url` e sai com 3.
+* Sem terminal e sem `--json`, e na chamada direta de `studioapps.Iniciar` sem `NovoChat`, vale o AC-E02.7: `ErrChatDesconhecido`, exit 2 e a instrução `chat-perfil mapear`.
+* O terminal real é um dispositivo de caractere que não é o dispositivo nulo (`stdinInterativo`).

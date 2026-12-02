@@ -20,5 +20,6 @@
     }
   ],
   "globais": [],
+  "processo": "legoloop-studio-apps",
   "schema_version": "anticorpos.v1"
 }

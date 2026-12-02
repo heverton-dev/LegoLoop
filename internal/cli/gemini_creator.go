@@ -17,12 +17,14 @@ const usoGeminiCreator = `uso: legoloop studio-creator --spec ARQ --mestre ARQ [
 
 Opções:
   --alvo chrome|gemini-app   Alvo de execução (padrão: chrome)
+  --perfil ID                Perfil do chat no alvo chrome (padrão: gemini; outros via chat-perfil mapear)
   --spec ARQ                 Especificação individual do app (.md)
   --mestre ARQ               Especificação mestre da suíte (.md)
   --bastao ARQ               Bastão de handoff (.md, opcional na 1ª aplicação; obrigatório da 2ª em diante)
   --prompt TEXTO             Prompt inicial opcional para a 1ª aplicação sem bastão
   --projeto DIR              Pasta temática do projeto (cria pacotes, roadmaps, specs, referencias)
   --origem-referencias DIR   Pasta origem das referências fixas a copiar para o projeto
+  --correcoes ARQ            CORRECOES_<slug>.md como último anexo; sem --rodadas, roda com 0 rodadas
   --rodadas N                Rodadas de solicitação + implementação de melhorias (padrão: JSON ou 2)
   --prompts-afunilamento ARQ JSON opcional com rodadas_padrao, prompts (grupos), prompts_por_rodada e prompts_finais
   --nicho TEXTO              Profissão/nicho para o título da conversa (ex.: Analistas)
@@ -47,6 +49,9 @@ func cmdGeminiCreator(ctx context.Context, args []string, d Deps) int {
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-creator: %v\n", err)
 		return 1
+	}
+	for _, aviso := range rec.Avisos {
+		fmt.Fprintf(d.Stderr, "studio-creator: aviso: %s\n", aviso)
 	}
 	if comoJSON {
 		enc := json.NewEncoder(d.Stdout)
@@ -73,7 +78,7 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	if err := fs.Parse(args); err != nil {
 		return cfg, false, false
 	}
-	if cfg.RodadasAprimoramento < 0 && strings.TrimSpace(cfg.PromptsAfunilamento) == "" && geminicreator.ResolverCaminhoPromptsPadrao(".") == "" {
+	if cfg.RodadasAprimoramento < 0 && strings.TrimSpace(cfg.Correcoes) == "" && strings.TrimSpace(cfg.PromptsAfunilamento) == "" && geminicreator.ResolverCaminhoPromptsPadrao(".") == "" {
 		cfg.RodadasAprimoramento = 2
 	}
 	cfg.Alvo = geminicreator.Alvo(strings.TrimSpace(alvoStr))
@@ -86,10 +91,12 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 
 func registrarFlagsGeminiCreator(fs *flag.FlagSet, cfg *geminicreator.Config, alvoStr *string, comoJSON *bool) {
 	fs.StringVar(alvoStr, "alvo", string(geminicreator.AlvoChrome), "alvo: chrome ou gemini-app")
+	fs.StringVar(&cfg.Perfil, "perfil", geminicreator.IDPerfilGemini, "perfil do chat (padrão gemini; outros vindos de chat-perfil mapear)")
 	fs.StringVar(&cfg.Bastao, "bastao", "", "caminho opcional do bastao de handoff")
 	fs.StringVar(&cfg.Spec, "spec", "", "caminho da spec individual")
 	fs.StringVar(&cfg.Mestre, "mestre", "", "caminho da spec mestre")
 	fs.StringVar(&cfg.PromptInicial, "prompt", "", "prompt inicial opcional para a 1a aplicacao")
+	fs.StringVar(&cfg.Correcoes, "correcoes", "", "CORRECOES_<slug>.md como quarto anexo (0 rodadas sem --rodadas)")
 	fs.StringVar(&cfg.Projeto, "projeto", "", "pasta tematica (pacotes, roadmaps, specs, referencias)")
 	fs.StringVar(&cfg.OrigemReferencias, "origem-referencias", "", "origem das referencias fixas")
 	fs.IntVar(&cfg.RodadasAprimoramento, "rodadas", -1, "rodadas de melhoria antes de salvar artefatos")

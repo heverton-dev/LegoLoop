@@ -795,5 +795,10 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
 
 * **Macroprocesso Composto `legoloop-studio-apps` (2026-12-01) — ENTREGUE:**
   - `processos/legoloop-studio-apps/` (manifesto 5 de 5 com 4 nós `subprocesso`), `skills/legoloop-studio-apps/SKILL.md` e `docs/manuals/2026-12-01_MANUAL_STUDIO_APPS.md`: encadeia `legoloop-browser-automation` (`BROWSER_SESSION.json`) → `legoloop-studio-discovery` (`wave_manifest.json` + `DISCOVERY_RECEIPT.json`) → `legoloop-studio-creator` (`CREATOR_RECEIPT.json`) → `legoloop-studio-deploy` (`DEPLOY_RECEIPT.json`). Validado com `legoloop validate`, `taxlinter` e `espinha verificar`.
+* **Expansão do `legoloop-studio-apps` (2026-12-02) — ENTREGUE (28 de 28 tickets PASSED):**
+  - Novos pacotes: `internal/chatperfil`, `internal/studioapps`, `internal/studioaudit`, `internal/studiocatalogo`. Novos verbos: `studio-apps`, `chat-perfil`, `studio-audit`, `studio-catalogo`, `studio-deploy smoke|reverter`, `studio-creator --correcoes`.
+  - Achados corrigidos: estresse gravava fora da pasta com slug `../x` e caía com `Servir` nulo; recibo do smoke e perfil de chat guardavam token da URL; `ssh` sem os 4 parâmetros e sem prazo.
+  - Regra de jaula: `--dest`, `--recibos`, `--saida`, `--catalogo`, `--em-producao` e `--para-deploy` só valem no diretório atual ou na pasta temporária (`internal/cli/jaula.go`).
+  - Relatório: `docs/reports/2026-12-02_REPORT_STUDIO_APPS_EXPANSAO.md`. O AC-E04.11 (ChatGPT Web) exige o recibo manual do operador.
 
 * **Processo Canonizado `legoloop-studio-architect` (2026-12-02):** `skills/legoloop-studio-architect/SKILL.md` · `docs/reports/`

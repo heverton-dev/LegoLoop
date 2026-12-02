@@ -18,7 +18,9 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/motion"
 	"github.com/heverton-dev/LegoLoop/internal/provider"
+	"github.com/heverton-dev/LegoLoop/internal/studioapps"
 	"github.com/heverton-dev/LegoLoop/internal/studioarchitect"
+	"github.com/heverton-dev/LegoLoop/internal/studiodeploy"
 	"github.com/heverton-dev/LegoLoop/internal/videofeature"
 	"github.com/heverton-dev/LegoLoop/internal/videorea"
 )
@@ -61,6 +63,14 @@ type Deps struct {
 	VideoFeatureRunner videofeature.MediaRunner
 	// BrowserAutomation injeta seams do comando browser-automation (nil = ambiente real; usado em testes).
 	BrowserAutomation *BrowserAutomationDeps
+	// ChatPerfil injeta a conexão com o Chrome, os prazos e o relógio do chat-perfil (nil = ambiente real; usado em testes).
+	ChatPerfil *ChatPerfilDeps
+	// Harness injeta o executor do architect e o Classificar do comando studio-apps harness (nil = real; usado em testes).
+	Harness *studioapps.DepsHarness
+	// DeploySmoke injeta HTTP e SSH do studio-deploy smoke e reverter (nil = real; usado em testes).
+	DeploySmoke *studiodeploy.DepsSmoke
+	// Audit troca a execução das auditorias do studio-audit (nil = real; usado em testes).
+	Audit *StudioAuditDeps
 }
 
 func (d Deps) discover(ctx context.Context) provider.Inventory {
@@ -128,6 +138,8 @@ Comandos:
   video-inventario <validar|verificar> --estilo ID [opções]                 validação humana de estilo e conferência por hash do inventário
   kraften-deploy --zip PACOTE.zip --app ID --subdominio SUB --alvo HOST [opções]  alias depreciado de studio-deploy
   studio-deploy  --env ARQ --zip PACOTE.zip [opções]                              deploy universal via Dockerfile + Swarm, .env seguro e GitHub satélite
+  studio-audit <uiux|ciber|estresse> --dest DIR --slug SLUG [--zip ARQ]           três auditorias do pacote; reprovada grava CORRECOES_<slug>.md
+  studio-catalogo registrar --slug SLUG --dest DIR [--catalogo ARQ]               registra o app aprovado em pacotes/CATALOGO_SUITE.json (sem tocar o Launcher)
   studio-architect <classificar|especificacao|fundacao|fatia|gate|empacotar> [opções]  nós determinísticos do Processo de engenharia de apps Go da Suíte Studio
   motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
   video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
@@ -154,12 +166,16 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"diorama-ativos":     aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),
 		"kraften-deploy":     aliasDepreciado("kraften-deploy", "studio-deploy", cmdKraftenDeploy),
 		"studio-deploy":      cmdStudioDeploy,
+		"studio-catalogo":    cmdStudioCatalogo,
+		"studio-audit":       cmdStudioAudit,
 		"studio-architect":   cmdStudioArchitect,
 		"motion-style":       cmdMotionStyle,
 		"video-feature":      cmdVideoFeature,
 		"studio-creator":     cmdGeminiCreator,
 		"gemini-creator":     aliasDepreciado("gemini-creator", "studio-creator", cmdGeminiCreator),
 		"browser-automation": cmdBrowserAutomation,
+		"studio-apps":        cmdStudioApps,
+		"chat-perfil":        cmdChatPerfil,
 		"studio-discovery":   cmdStudioDiscovery,
 	}
 }

@@ -1,6 +1,7 @@
 package browser
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -104,7 +105,7 @@ func CarregarEstado(home string) (EstadoNavegador, error) {
 		return EstadoNavegador{}, fmt.Errorf("browser: ler estado: %w", err)
 	}
 	var estado EstadoNavegador
-	if err := json.Unmarshal(dados, &estado); err != nil {
+	if err := json.Unmarshal(bytes.TrimPrefix(dados, []byte("\xef\xbb\xbf")), &estado); err != nil {
 		return EstadoNavegador{}, fmt.Errorf("browser: decodificar estado: %w", err)
 	}
 	if estado.SchemaVersion == "" {

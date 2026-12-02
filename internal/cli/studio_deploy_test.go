@@ -60,3 +60,39 @@ func TestCmdStudioDeploySemZip(t *testing.T) {
 		t.Fatalf("esperava exit 2 sem --zip, obteve %d", code)
 	}
 }
+
+func pacoteParaTrava(t *testing.T) (envArq, zipArq string) {
+	t.Helper()
+	dir := t.TempDir()
+	envArq = filepath.Join(dir, ".env")
+	_ = os.WriteFile(envArq, []byte("CLOUDFLARE_PESSOAL_API_TOKEN=TOK\nCLOUDFLARE_PESSOAL_MASTER_RECORD=vps.hevertonperes.org\nVPS_PESSOAL_HOST=81.17.103.186\n"), 0o600)
+	var buf bytes.Buffer
+	zw := zip.NewWriter(&buf)
+	for k, v := range map[string]string{"Dockerfile": "FROM scratch", "docker-stack.yml": "version: '3.8'"} {
+		w, _ := zw.Create(k)
+		_, _ = w.Write([]byte(v))
+	}
+	_ = zw.Close()
+	zipArq = filepath.Join(dir, "studio-sped.zip")
+	_ = os.WriteFile(zipArq, buf.Bytes(), 0o600)
+	return envArq, zipArq
+}
+
+// AC-E06.8: o studio-deploy exige os 3 recibos por padrão e sai com 1 sem eles.
+func TestCmdStudioDeployExigeAuditoriaPorPadrao(t *testing.T) {
+	envArq, zipArq := pacoteParaTrava(t)
+	var out, errBuf bytes.Buffer
+	code := cmdStudioDeploy(context.Background(), []string{"--env", envArq, "--nicho", "analistas", "--zip", zipArq}, Deps{Stdout: &out, Stderr: &errBuf})
+	if code != 1 || !strings.Contains(errBuf.String(), "recibo de auditoria ausente") {
+		t.Fatalf("sem recibos: code=%d err=%s", code, errBuf.String())
+	}
+}
+
+func TestCmdStudioDeployDispensaDeclaradaFicaRegistrada(t *testing.T) {
+	envArq, zipArq := pacoteParaTrava(t)
+	var out, errBuf bytes.Buffer
+	code := cmdStudioDeploy(context.Background(), []string{"--env", envArq, "--nicho", "analistas", "--zip", zipArq, "--dry-run", "--sem-auditoria", "teste hermetico", "--auditoria", t.TempDir()}, Deps{Stdout: &out, Stderr: &errBuf})
+	if code != 0 || !strings.Contains(errBuf.String(), "trava de auditoria dispensada: teste hermetico") {
+		t.Fatalf("dispensa: code=%d err=%s", code, errBuf.String())
+	}
+}

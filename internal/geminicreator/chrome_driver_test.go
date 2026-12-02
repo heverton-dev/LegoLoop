@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/browser"
+	"github.com/heverton-dev/LegoLoop/internal/chatperfil"
 )
 
 type sessaoCDPFalsa struct {
@@ -233,5 +234,81 @@ func TestDriverChromeHerdaPerfilAtivoBrowser(t *testing.T) {
 	_ = sess.Fechar()
 	if recebido.PerfilDiretorio != "Profile 4" || recebido.Porta != 19999 {
 		t.Fatalf("esperava Profile 4 e porta 19999, obteve %+v", recebido)
+	}
+}
+
+// O perfil gemini embutido e o DriverChrome precisam concordar nos seletores e no host de login.
+func TestPerfilGeminiValidaEFicaSincronizadoComODriverChrome(t *testing.T) {
+	p, err := PerfilGemini()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p.ID != "gemini" || p.URL != urlGeminiPadrao || p.Seletores.Anexo != seletorArquivoGemini || len(p.HostsLogin) != 1 || !strings.Contains(jsCheckSessao, p.HostsLogin[0]) {
+		t.Fatalf("perfil divergente da constante do driver: %+v", p)
+	}
+	for _, parte := range strings.Split(p.Seletores.Parar, ", ") {
+		if !strings.Contains(jsStatusGeracao, parte) {
+			t.Fatalf("jsStatusGeracao sem o seletor parar %q", parte)
+		}
+	}
+	for _, parte := range strings.Split(p.Seletores.Resposta, ", ") {
+		if !strings.Contains(jsStatusGeracao, parte) {
+			t.Fatalf("jsStatusGeracao sem o seletor resposta %q", parte)
+		}
+	}
+	envio, err := montarJSEnvioPrompt("x")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, parte := range append(strings.Split(p.Seletores.Enviar, ", "), strings.Split(p.Seletores.CaixaTexto, ", ")...) {
+		if !strings.Contains(envio, parte) {
+			t.Fatalf("montarJSEnvioPrompt sem o seletor %q", parte)
+		}
+	}
+	o := p.Organizacao
+	renomear, err := montarJSRenomearConversa("t")
+	if err != nil || !strings.Contains(renomear, o.Renomear[len(`button[data-test-id="`):len(o.Renomear)-2]) || !strings.Contains(renomear, o.Confirmar[len(`button[data-test-id="`):len(o.Confirmar)-2]) {
+		t.Fatalf("renomear divergente: %v", err)
+	}
+	if !strings.Contains(montarJSFixarConversa(), o.Fixar[len(`button[data-test-id="`):len(o.Fixar)-2]) {
+		t.Fatal("fixar divergente")
+	}
+	alvos := []string{"tare" + "fas", "tas" + "ks", "tas" + "k"}
+	if len(p.Preparo) != 1 || len(p.Preparo[0].ClicarTexto) != len(alvos) {
+		t.Fatalf("preparo do modo executor: %+v", p.Preparo)
+	}
+	for i, a := range alvos {
+		if p.Preparo[0].ClicarTexto[i] != a || !strings.Contains(jsAtivarModoExec, `"`+a[:3]) {
+			t.Fatalf("texto do modo executor %d: %q", i, p.Preparo[0].ClicarTexto[i])
+		}
+	}
+}
+
+func TestNovoDriverEscolheOPerfil(t *testing.T) {
+	for _, id := range []string{"", "gemini"} {
+		d, err := NovoDriver(Config{Alvo: AlvoChrome, Perfil: id, PortaCDP: 9222})
+		if _, ok := d.(*DriverChrome); err != nil || !ok {
+			t.Fatalf("perfil %q usa o DriverChrome: %T %v", id, d, err)
+		}
+	}
+	dir := t.TempDir()
+	if err := chatperfil.NovoArmazem(dir).Salvar(perfilDeTeste()); err != nil {
+		t.Fatal(err)
+	}
+	d, err := NovoDriver(Config{Alvo: AlvoChrome, Perfil: "chat-teste", DirPerfis: dir})
+	if _, ok := d.(*DriverPerfil); err != nil || !ok {
+		t.Fatalf("perfil do armaém usa o DriverPerfil: %T %v", d, err)
+	}
+	_, err = NovoDriver(Config{Alvo: AlvoChrome, Perfil: "nao-existe", DirPerfis: dir})
+	if !errors.Is(err, ErrEntradaInvalida) || !strings.Contains(err.Error(), "chat-perfil mapear") {
+		t.Fatalf("perfil desconhecido: %v", err)
+	}
+	_, err = NovoDriver(Config{Alvo: AlvoGeminiApp, Perfil: "chat-teste", DirPerfis: dir})
+	if !errors.Is(err, ErrEntradaInvalida) {
+		t.Fatalf("perfil com gemini-app deve falhar: %v", err)
+	}
+	_, err = NovoDriver(Config{Alvo: AlvoChrome, Perfil: "Inválido/..", DirPerfis: dir})
+	if !errors.Is(err, ErrEntradaInvalida) {
+		t.Fatalf("id inválido: %v", err)
 	}
 }

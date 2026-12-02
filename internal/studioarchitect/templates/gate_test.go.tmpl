@@ -1,0 +1,359 @@
+//go:build gate
+
+package main
+
+// Quality Gate binário em Go (AC-GATE-001). Rode: go test -tags=gate ./...
+// Roda igual em Windows, Linux e macOS: não depende de grep, Bash nem PowerShell.
+
+import (
+	"archive/zip"
+	"bytes"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"io/fs"
+	"math"
+	"os"
+	"path/filepath"
+	"regexp"
+	"strconv"
+	"strings"
+	"testing"
+)
+
+func gatePastasWeb() []string { return []string{"web", "frontend"} }
+
+// gateArquivos lista os arquivos das pastas com uma das extensões, sem entrar em node_modules.
+func gateArquivos(pastas []string, exts ...string) []string {
+	var out []string
+	for _, pasta := range pastas {
+		_ = filepath.WalkDir(pasta, func(p string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return nil
+			}
+			if d.IsDir() && d.Name() == "node_modules" {
+				return fs.SkipDir
+			}
+			for _, e := range exts {
+				if !d.IsDir() && strings.EqualFold(filepath.Ext(p), e) {
+					out = append(out, filepath.ToSlash(p))
+				}
+			}
+			return nil
+		})
+	}
+	return out
+}
+
+// gateLinhas aplica ruim a cada linha dos arquivos e reprova com arquivo:linha.
+func gateLinhas(t *testing.T, arquivos []string, rotulo string, ruim func(linha string) bool) {
+	t.Helper()
+	for _, p := range arquivos {
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatalf("leitura de %s: %v", p, err)
+		}
+		for i, l := range strings.Split(string(raw), "\n") {
+			if ruim(l) {
+				t.Errorf("%s:%d: %s", p, i+1, rotulo)
+			}
+		}
+	}
+}
+
+func gateTemEmoji(s string) bool {
+	for _, r := range s {
+		if r >= 0x1F000 && r <= 0x1FAFF || r >= 0x2600 && r <= 0x27BF || r == 0x2B50 || r == 0x2B55 || r == 0xFE0F {
+			return true
+		}
+	}
+	return false
+}
+
+// 1. Zero modal nativo e zero emoji em web/ e frontend/.
+func TestGateModaisEEmojis(t *testing.T) {
+	modal := regexp.MustCompile(`\b(alert|confirm|prompt)\s*\(`)
+	scripts := gateArquivos(gatePastasWeb(), ".html", ".htm", ".js", ".mjs", ".jsx", ".ts", ".tsx")
+	gateLinhas(t, scripts, "chamada nativa de modal (alert, confirm ou prompt)", modal.MatchString)
+	tudo := gateArquivos(gatePastasWeb(), ".html", ".htm", ".css", ".js", ".mjs", ".svg", ".json")
+	gateLinhas(t, tudo, "emoji", gateTemEmoji)
+}
+
+func gateBordaGrossa(re *regexp.Regexp, linha string) bool {
+	for _, m := range re.FindAllStringSubmatch(linha, -1) {
+		n, _ := strconv.ParseFloat(m[1], 64)
+		resto := strings.ToLower(m[2])
+		semCor := strings.Contains(resto, "transparent") || strings.Contains(resto, "none") || strings.Contains(resto, "hidden")
+		if n >= 2 && !semCor {
+			return true
+		}
+	}
+	return false
+}
+
+// 2. Zero cor hex solta fora de tokens.css e zero border-left colorida de 2 px ou mais.
+func TestGateHexEBordaEsquerda(t *testing.T) {
+	var css []string
+	for _, p := range gateArquivos(gatePastasWeb(), ".css") {
+		if filepath.Base(p) != "tokens.css" {
+			css = append(css, p)
+		}
+	}
+	reHex := regexp.MustCompile(`:[^;{}]*#(?:[0-9a-fA-F]{3,4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})\b`)
+	gateLinhas(t, css, "cor hex fora de tokens.css (use var(--kf-*))", reHex.MatchString)
+	borda := regexp.MustCompile(`(?i)border-left\s*:\s*(\d+(?:\.\d+)?)px([^;}"]*)`)
+	com := gateArquivos(gatePastasWeb(), ".css", ".html", ".htm")
+	gateLinhas(t, com, "border-left colorida de 2 px ou mais", func(l string) bool { return gateBordaGrossa(borda, l) })
+}
+
+// Icones sem cor fixa: o SVG usa currentColor.
+func TestGateIcones(t *testing.T) {
+	fixa := regexp.MustCompile(`(?i)\b(fill|stroke)\s*=\s*"#`)
+	gateLinhas(t, gateArquivos(gatePastasWeb(), ".svg", ".html", ".htm"), "icone com cor fixa (use currentColor)", fixa.MatchString)
+}
+
+type gateManifesto struct {
+	Schema     string          `json:"schema"`
+	Slug       string          `json:"slug"`
+	Name       string          `json:"name"`
+	Version    string          `json:"version"`
+	Category   string          `json:"category"`
+	Tags       json.RawMessage `json:"tags"`
+	API        json.RawMessage `json:"api"`
+	Scopes     json.RawMessage `json:"scopes"`
+	Operations json.RawMessage `json:"operations"`
+	Schemas    json.RawMessage `json:"schemas"`
+	MCP        json.RawMessage `json:"mcp"`
+	Codemode   json.RawMessage `json:"codemode"`
+}
+
+type gateOperacao struct {
+	ID, Method, Path string
+}
+
+// gateRotas devolve as rotas do ServeMux sob a base, lidas de cmd/ e internal/.
+func gateRotas(t *testing.T, base string) []string {
+	t.Helper()
+	re := regexp.MustCompile("\\.Handle(?:Func)?\\(\\s*(?:\"([^\"]+)\"|`([^`]+)`)")
+	visto := map[string]bool{}
+	var rotas []string
+	for _, p := range gateArquivos([]string{"cmd", "internal"}, ".go") {
+		if strings.HasSuffix(p, "_test.go") {
+			continue
+		}
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			t.Fatalf("leitura de %s: %v", p, err)
+		}
+		for _, m := range re.FindAllStringSubmatch(string(raw), -1) {
+			r := strings.Join(strings.Fields(m[1]+m[2]), " ")
+			caminho := r[strings.LastIndex(r, " ")+1:]
+			if (caminho == base || strings.HasPrefix(caminho, base+"/")) && !visto[r] {
+				visto[r] = true
+				rotas = append(rotas, r)
+			}
+		}
+	}
+	return rotas
+}
+
+func gateRotaCasa(rota string, op gateOperacao, base string) bool {
+	campos := strings.Fields(rota)
+	if campos[len(campos)-1] != base+op.Path {
+		return false
+	}
+	return len(campos) == 1 || campos[0] == op.Method
+}
+
+// 3. studio-app.json estrito (DisallowUnknownFields) e aderente às rotas do ServeMux.
+func TestGateManifestoERotas(t *testing.T) {
+	raw, err := os.ReadFile("studio-app.json")
+	if err != nil {
+		t.Fatalf("studio-app.json ausente: %v", err)
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	var estrito gateManifesto
+	if err := dec.Decode(&estrito); err != nil {
+		t.Fatalf("studio-app.json fora do contrato: %v", err)
+	}
+	var m struct {
+		API        struct{ BasePath string } `json:"api"`
+		Operations []gateOperacao            `json:"operations"`
+	}
+	if err := json.Unmarshal(raw, &m); err != nil {
+		t.Fatalf("studio-app.json inválido: %v", err)
+	}
+	base := m.API.BasePath
+	for _, r := range gateRotas(t, base) {
+		achou := false
+		for _, op := range m.Operations {
+			achou = achou || gateRotaCasa(r, op, base)
+		}
+		if !achou {
+			t.Errorf("rota %s ausente do studio-app.json", r)
+		}
+	}
+	for _, op := range m.Operations {
+		achou := false
+		for _, r := range gateRotas(t, base) {
+			achou = achou || gateRotaCasa(r, op, base)
+		}
+		if !achou {
+			t.Errorf("operação %s (%s %s%s) sem rota no ServeMux", op.ID, op.Method, base, op.Path)
+		}
+	}
+}
+
+// 4. Estrutura do docker-stack.yml.
+func TestGateStack(t *testing.T) {
+	raw, err := os.ReadFile("docker-stack.yml")
+	if err != nil {
+		t.Fatalf("docker-stack.yml ausente: %v", err)
+	}
+	texto := string(raw)
+	for _, quer := range []string{"deploy:", "labels:", "tls=true", "traefik.docker.network=network_conexao", "external: true", "PORT=8080", "loadbalancer.server.port=8080"} {
+		if !strings.Contains(texto, quer) {
+			t.Errorf("docker-stack.yml sem %q", quer)
+		}
+	}
+	if n := strings.Count(texto, "Host(`"); n != 1 {
+		t.Errorf("docker-stack.yml deve ter um Host(...) literal, tem %d", n)
+	}
+}
+
+func gateProibido(nome string) bool {
+	base := filepath.Base(nome)
+	switch {
+	case base == ".env", strings.HasPrefix(base, ".env.") && base != ".env.example":
+		return true
+	case strings.HasSuffix(base, ".key"), strings.HasSuffix(base, ".pem"), strings.HasSuffix(base, "_data.json"):
+		return true
+	}
+	return false
+}
+
+// 5. Zero segredo e zero arquivo proibido no diretório de build e nos pacotes .zip.
+func TestGateArquivosProibidos(t *testing.T) {
+	_ = filepath.WalkDir(".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		if d.IsDir() && (d.Name() == ".git" || d.Name() == "node_modules" || d.Name() == "vendor") {
+			return fs.SkipDir
+		}
+		if !d.IsDir() && gateProibido(p) {
+			t.Errorf("arquivo proibido no projeto: %s", filepath.ToSlash(p))
+		}
+		return nil
+	})
+	pacotes, _ := filepath.Glob("studio-*.zip")
+	for _, p := range pacotes {
+		z, err := zip.OpenReader(p)
+		if err != nil {
+			t.Errorf("pacote %s ilegível: %v", p, err)
+			continue
+		}
+		for _, f := range z.File {
+			if gateProibido(f.Name) {
+				t.Errorf("arquivo proibido em %s: %s", p, f.Name)
+			}
+		}
+		_ = z.Close()
+	}
+}
+
+// SHA-256: arch_test.go e gate_test.go são as guardas e não mudam depois da fundação.
+func TestGateGuardasIntegras(t *testing.T) {
+	raw, err := os.ReadFile("fundacao.json")
+	if err != nil {
+		t.Skip("fundacao.json ausente")
+	}
+	var f struct {
+		Arquivos []struct {
+			Caminho string `json:"caminho"`
+			SHA256  string `json:"sha256"`
+		} `json:"arquivos"`
+	}
+	if err := json.Unmarshal(raw, &f); err != nil {
+		t.Fatalf("fundacao.json inválido: %v", err)
+	}
+	for _, a := range f.Arquivos {
+		if a.Caminho != "arch_test.go" && a.Caminho != "gate_test.go" {
+			continue
+		}
+		conteudo, err := os.ReadFile(a.Caminho)
+		if err != nil {
+			t.Errorf("guarda %s ausente: %v", a.Caminho, err)
+			continue
+		}
+		soma := sha256.Sum256(conteudo)
+		if hex.EncodeToString(soma[:]) != a.SHA256 {
+			t.Errorf("sha256 de %s difere do registrado em fundacao.json", a.Caminho)
+		}
+	}
+}
+
+// gateLuminancia calcula a luminância relativa WCAG de uma cor #RRGGBB.
+func gateLuminancia(cor string) float64 {
+	var c [3]float64
+	for i := range c {
+		v, _ := strconv.ParseUint(cor[1+2*i:3+2*i], 16, 8)
+		x := float64(v) / 255
+		if x <= 0.03928 {
+			c[i] = x / 12.92
+		} else {
+			c[i] = math.Pow((x+0.055)/1.055, 2.4)
+		}
+	}
+	return 0.2126*c[0] + 0.7152*c[1] + 0.0722*c[2]
+}
+
+func gateRazao(a, b string) float64 {
+	x, y := gateLuminancia(a), gateLuminancia(b)
+	if x < y {
+		x, y = y, x
+	}
+	return (x + 0.05) / (y + 0.05)
+}
+
+// gateTokens lê as cores #RRGGBB de um bloco do tokens.css pelo seletor.
+func gateTokens(css, seletor string) map[string]string {
+	m := regexp.MustCompile(`(?s)` + seletor + `\s*\{([^}]*)\}`).FindStringSubmatch(css)
+	out := map[string]string{}
+	if m == nil {
+		return out
+	}
+	for _, p := range regexp.MustCompile(`--([a-z-]+)\s*:\s*(#[0-9a-fA-F]{6})`).FindAllStringSubmatch(m[1], -1) {
+		out[p[1]] = p[2]
+	}
+	return out
+}
+
+// Contraste AAA (7:1) dos pares de texto e de marca nos dois temas.
+func TestGateContrasteAAA(t *testing.T) {
+	raw, err := os.ReadFile(filepath.Join("web", "tokens", "tokens.css"))
+	if err != nil {
+		t.Skip("tokens.css ausente")
+	}
+	claro := gateTokens(string(raw), `:root`)
+	escuro := map[string]string{}
+	for k, v := range claro {
+		escuro[k] = v
+	}
+	for k, v := range gateTokens(string(raw), `\[data-theme="dark"\]`) {
+		escuro[k] = v
+	}
+	pares := [][2]string{{"kf-text-primary", "kf-surface-canvas"}, {"kf-text-primary", "kf-surface-card"}, {"kf-brand-ink", "kf-app-brand"}}
+	for nome, tema := range map[string]map[string]string{"claro": claro, "escuro": escuro} {
+		for _, p := range pares {
+			a, b := tema[p[0]], tema[p[1]]
+			if a == "" || b == "" {
+				continue
+			}
+			if r := gateRazao(a, b); r < 7 {
+				t.Errorf("contraste %s/%s no tema %s = %.2f, abaixo de 7:1", p[0], p[1], nome, r)
+			}
+		}
+	}
+}

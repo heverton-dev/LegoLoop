@@ -25,6 +25,9 @@ func main() {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = w.Write(b)
 	})
+	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) })
+	mux.HandleFunc("GET /ready", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) })
+	mux.HandleFunc("POST /api/v1/items", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusCreated) })
 	_ = http.ListenAndServe("127.0.0.1:"+os.Getenv("PORT"), mux)
 }
 `
@@ -56,7 +59,7 @@ func pularEmShort(t *testing.T) {
 func appReal(t *testing.T, main string) string {
 	t.Helper()
 	dest := projetoGate(t)
-	escreverArq(t, dest, "go.mod", "module example.com/agenda\n\ngo 1.22\n")
+	escreverArq(t, dest, "go.mod", "module example.com/agenda\n\ngo 1.24\n")
 	escreverArq(t, dest, "cmd/server/main.go", main)
 	return dest
 }
@@ -133,7 +136,22 @@ func TestRodarGateReal(t *testing.T) {
 	if err != nil {
 		t.Fatalf("gate real deveria aprovar: %v\n%+v", err, res)
 	}
-	if res.Status != statusAprovado || len(res.Checks) != 13 {
+	if res.Status != statusAprovado || len(res.Checks) != 23 {
 		t.Fatalf("resultado inesperado: %+v", res)
+	}
+}
+
+func TestServirRealExportadoSobeOAppEEncerra(t *testing.T) {
+	pularEmShort(t)
+	dest := appReal(t, mainServidor)
+	ctx, cancel := context.WithTimeout(context.Background(), 120*time.Second)
+	defer cancel()
+	url, parar, err := ServirReal(ExecutorGo)(ctx, dest)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer parar()
+	if codigo, err := sondarRaiz(ctx, url, tentativasSonda, intervaloSonda); err != nil || codigo != 200 {
+		t.Fatalf("esperava 200, obteve %d e %v", codigo, err)
 	}
 }

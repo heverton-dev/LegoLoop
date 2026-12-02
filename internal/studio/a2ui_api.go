@@ -36,6 +36,7 @@ func (s *Server) A2UIHub() *a2ui.Hub {
 func (s *Server) registerA2UIRoutes(mux *http.ServeMux) {
 	s.garantirSessaoLaboratorio("sess_1")
 	s.garantirSessaoLaboratorio("sess_2")
+	s.registerStudioAppsRoutes(mux)
 	mux.HandleFunc("GET /concepcao", s.handleA2UIConcepcaoPage)
 	mux.HandleFunc("GET /fabricar", s.handleA2UIFabricarPage)
 	mux.HandleFunc("POST /api/sessao", s.handleA2UISessaoCriar)

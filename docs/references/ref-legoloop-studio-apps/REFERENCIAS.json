@@ -1,0 +1,19 @@
+{
+  "schema_version": "referencias.v1",
+  "entradas": [
+    {
+      "id": "spec_suite_studio_apps",
+      "arquivo": "spec_suite_studio_apps.md",
+      "sha256": "468d33b15b16870a0d30df02d796845a7d9d6f853d86a0a190da4e8d505584a6",
+      "data": "2026-12-02"
+    },
+    {
+      "id": "spec_suite_studio_apps_v8",
+      "arquivo": "spec_suite_studio_apps_v8.md",
+      "origem": "C:\\Users\\trcnologia\\Downloads\\spec-v8-go-architect.md",
+      "origem_sha256": "2b45b94f549016664858a7a6e20bbc48f9e05d0f582e12c8a0a774c507a21ba8",
+      "sha256": "4746801622e4282b3827e09ddb1783073aeca5dada0e56c038bdb6e4efab0b63",
+      "data": "2026-12-02"
+    }
+  ]
+}

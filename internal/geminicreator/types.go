@@ -17,6 +17,9 @@ var (
 	ErrTimeoutGeracao = errors.New("geminicreator: tempo limite excedido aguardando geracao")
 )
 
+// AvisoRodadasIgnoradas vai ao recibo quando o alvo gemini-app recebe rodadas efetivas maiores que zero.
+const AvisoRodadasIgnoradas = "rodadas ignoradas no alvo gemini-app"
+
 // Alvo identifica o cliente utilizado para operar o Gemini.
 type Alvo string
 
@@ -102,6 +105,7 @@ type ResultadoItem struct {
 	RodadasExecutadas int      `json:"rodadas_executadas,omitempty"`
 	TituloConversa    string   `json:"titulo_conversa,omitempty"`
 	ConversaFixada    bool     `json:"conversa_fixada,omitempty"`
+	Modelo            string   `json:"modelo,omitempty"`
 	Erro              string   `json:"erro,omitempty"`
 	DuracaoMs         int64    `json:"duracao_ms"`
 }
@@ -112,6 +116,7 @@ type Recibo struct {
 	ModoLote   bool            `json:"modo_lote"`
 	DryRun     bool            `json:"dry_run"`
 	Itens      []ResultadoItem `json:"itens"`
+	Avisos     []string        `json:"avisos,omitempty"`
 	IniciadoEm string          `json:"iniciado_em"`
 	Concluido  string          `json:"concluido_em"`
 }

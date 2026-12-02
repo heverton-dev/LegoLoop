@@ -62,6 +62,10 @@ LegoLoop/
 │   ├── kraften/             # Processo legoloop-kraften-deploy (alias depreciado de studio-deploy)
 │   ├── geminicreator/       # Processo legoloop-studio-creator: criação automatizada no Gemini (Chrome CDP / Gemini.exe UIA) e prompts_afunilamento.v2 (grupos e iterações variáveis)
 │   ├── studiodeploy/        # Processo legoloop-studio-deploy: deploy agnóstico (Launcher cookie / Swarm SSH) e GitHub satélite
+│   ├── studioaudit/         # Três auditorias do pacote (UI/UX, ciber, estresse) com recibo AUDITORIA_*.json e CORRECOES_<slug>.md
+│   ├── studiocatalogo/      # Catálogo local pacotes/CATALOGO_SUITE.json (studio-catalogo registrar)
+│   ├── studioapps/          # Modos automação e harness, MODO.json e HARNESS_RECEIPT.json
+│   ├── chatperfil/          # Perfis de chat por conta e teste de fumaça
 │   ├── studiodiscovery/     # Processo legoloop-studio-discovery: ranking 30/30/20/20, contraste sRGB AAA, wave_manifest.json e auditoria binária DISCOVERY_RECEIPT.json
 │   ├── videofeature/        # Processo legoloop-video-feature: vídeos verticais 9:16 (15-30s) em 3 atos com captura mobile 390x844
 │   ├── browser/             # Processo legoloop-browser-automation: Chrome CDP 9222 em pasta isolada, perfis Local State, SessaoCDP e BROWSER_SESSION.json

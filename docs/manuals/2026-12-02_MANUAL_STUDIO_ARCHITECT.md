@@ -6,7 +6,7 @@
 **Natureza:** híbrida. Os nós n01, n03 e n05 são determinísticos (zero LLM). Os nós n02 e n04 usam LLM.
 
 ## 1. Quando usar
-- Criar um app novo da Suíte Studio em Go 1.22 ou mais novo, com Monolito Modular e Vertical Slice Architecture.
+- Criar um app novo da Suíte Studio em Go 1.24 ou mais novo, com Monolito Modular e Vertical Slice Architecture.
 - Evoluir ou auditar um app Go da Suíte.
 - Refatorar um sistema legado para Go (use `--legado`).
 - Para deploy, use `legoloop-studio-deploy`. Para criar apps no Gemini, use `legoloop-studio-creator`.
@@ -54,7 +54,7 @@ Antes do n05, o projeto precisa de `go.mod`, `cmd/server/main.go`, `Dockerfile`,
 ```bash
 legoloop studio-architect gate --slug agenda --dest . --empacotar
 ```
-O gate roda 13 checks e grava `gate.json`. Com o gate aprovado, `--empacotar` grava `studio-agenda.zip`.
+O gate roda 23 checks e grava `gate.json`. Com o gate aprovado, `--empacotar` grava `studio-agenda.zip`.
 
 | Check | O que prova |
 | :--- | :--- |

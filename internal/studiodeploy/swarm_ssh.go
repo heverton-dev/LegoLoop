@@ -1,12 +1,14 @@
 package studiodeploy
 
 import (
+	"context"
 	"fmt"
 	"net/http"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/kraften"
 )
@@ -23,13 +25,17 @@ func NovoRunnerSSH(p PerfilEnv) RunnerRemoto {
 		Executar: func(destino, comando string) (string, error) {
 			args := argsBaseSSH(p, false)
 			args = append(args, destino, comando)
-			out, err := exec.Command("ssh", args...).CombinedOutput()
+			ctx, cancel := context.WithTimeout(context.Background(), prazoComandoRemoto())
+			defer cancel()
+			out, err := exec.CommandContext(ctx, "ssh", args...).CombinedOutput()
 			return string(out), err
 		},
 		EnviarArquivo: func(destino, local, remoto string) error {
 			args := argsBaseSSH(p, true)
 			args = append(args, local, destino+":"+remoto)
-			out, err := exec.Command("scp", args...).CombinedOutput()
+			ctx, cancel := context.WithTimeout(context.Background(), prazoComandoRemoto())
+			defer cancel()
+			out, err := exec.CommandContext(ctx, "scp", args...).CombinedOutput()
 			if err != nil {
 				return fmt.Errorf("%w: %s", err, strings.TrimSpace(string(out)))
 			}
@@ -50,8 +56,11 @@ func argsBaseSSH(p PerfilEnv, ehSCP bool) []string {
 		}
 		args = append(args, flagPorta, p.VPSPort)
 	}
-	return append(args, "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=accept-new")
+	return append(args, "-o", "BatchMode=yes", "-o", "ConnectTimeout=8", "-o", "ServerAliveInterval=5", "-o", "ServerAliveCountMax=2", "-o", "StrictHostKeyChecking=accept-new")
 }
+
+// prazoComandoRemoto limita cada chamada ssh ou scp: nenhuma chamada fica esperando sem fim.
+func prazoComandoRemoto() time.Duration { return 5 * time.Minute }
 
 // ProvisionarLauncher garante o CNAME e sobe um servico Launcher novo na VPS Swarm.
 func ProvisionarLauncher(p PerfilEnv, nicho, cfBase string, hc *http.Client, ssh RunnerRemoto) error {

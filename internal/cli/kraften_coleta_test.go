@@ -10,7 +10,7 @@ import (
 )
 
 // TestKraftenColetaInterativa prova que parâmetros ausentes são perguntados um a
-// um via stdin (3 vias: terminal, agente/chat e Studio alimentam o mesmo fluxo).
+// um via stdin (3 vias: terminal, agente/chat e Studio alimentam o mesmo Processo).
 func TestKraftenColetaInterativa(t *testing.T) {
 	zipPath := zipSaudavelKraften(t)
 	entradas := strings.Join([]string{

@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"embed"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -25,16 +26,40 @@ type alvoFundacao struct {
 	destino string
 }
 
-// alvosFundacao lista os 5 templates e a pasta internal/platform/ da fundação.
-func alvosFundacao() []alvoFundacao {
-	return []alvoFundacao{
+// alvosFundacao lista os 6 templates e a pasta internal/platform/ da fundação.
+// Com comMapa, inclui MAPA_MODULOS.md (Tiers 2 e 3 e refatorações).
+func alvosFundacao(comMapa bool) []alvoFundacao {
+	alvos := []alvoFundacao{
 		{"templates/AGENTS.md.tmpl", "AGENTS.md"},
 		{"templates/arch_test.go.tmpl", "arch_test.go"},
+		{"templates/gate_test.go.tmpl", "gate_test.go"},
 		{"templates/docker-stack.yml.tmpl", "docker-stack.yml"},
 		{"templates/studio-app.json.tmpl", "studio-app.json"},
 		{"templates/tokens.css.tmpl", "web/tokens/tokens.css"},
-		{"", "internal/platform/.gitkeep"},
 	}
+	if comMapa {
+		alvos = append(alvos, alvoFundacao{"templates/MAPA_MODULOS.md.tmpl", "MAPA_MODULOS.md"})
+	}
+	return append(alvos, alvoFundacao{"", "internal/platform/.gitkeep"})
+}
+
+// precisaMapa decide se a fundação cria MAPA_MODULOS.md. O porte vem de cfg.Porte; sem ele,
+// de porte.json (n01). Sem porte nenhum, vale o Tier 1.
+func precisaMapa(cfg Config) (bool, error) {
+	tier, legado := 0, cfg.Legado
+	if cfg.Porte != "" {
+		t, _, err := motorDoPorte(cfg.Porte)
+		if err != nil {
+			return false, err
+		}
+		tier = t
+	} else if raw, err := lerDentro(cfg.Dest, arquivoPorte); err == nil {
+		var c Classificacao
+		if json.Unmarshal(raw, &c) == nil {
+			tier, legado = c.Tier, legado || c.Legado
+		}
+	}
+	return tier >= 2 || legado, nil
 }
 
 // dominioValido aceita vazio ou um domínio em minúsculas com ponto.
@@ -87,10 +112,10 @@ func existe(dest, rel string) bool {
 }
 
 // recusarExistentes devolve ErrDestExistente se algum arquivo da fundação já existe.
-func recusarExistentes(dest string) error {
+func recusarExistentes(dest string, comMapa bool) error {
 	var achados []string
 	nomes := []string{arquivoFundacao}
-	for _, a := range alvosFundacao() {
+	for _, a := range alvosFundacao(comMapa) {
 		nomes = append(nomes, a.destino)
 	}
 	for _, n := range nomes {
@@ -116,11 +141,11 @@ func conteudoDoAlvo(a alvoFundacao, cfg Config) ([]byte, error) {
 	return parametrizar(raw, cfg.Slug, cfg.Dominio), nil
 }
 
-// escreverAlvos grava os 6 alvos e devolve a fundação e os caminhos gravados.
-func escreverAlvos(cfg Config, escrever escritor) (Fundacao, []string, error) {
+// escreverAlvos grava os alvos e devolve a fundação e os caminhos gravados.
+func escreverAlvos(cfg Config, comMapa bool, escrever escritor) (Fundacao, []string, error) {
 	f := Fundacao{Slug: cfg.Slug}
 	var feitos []string
-	for _, a := range alvosFundacao() {
+	for _, a := range alvosFundacao(comMapa) {
 		raw, err := conteudoDoAlvo(a, cfg)
 		if err != nil {
 			return f, feitos, err
@@ -155,8 +180,8 @@ func validarFundacao(cfg Config) error {
 	return VerificarAprovacao(cfg.Dest)
 }
 
-// Fundar executa o nó n03: cria os 5 templates parametrizados e internal/platform/
-// em cfg.Dest e grava fundacao.json com o hash de cada arquivo. Sem Force, recusa
+// Fundar executa o nó n03: cria os 6 templates parametrizados (7 nos Tiers 2 e 3, com
+// MAPA_MODULOS.md) e internal/platform/ em cfg.Dest e grava fundacao.json com o hash de cada arquivo. Sem Force, recusa
 // sobrescrever e desfaz os arquivos criados se a execução falhar.
 func Fundar(cfg Config) (Fundacao, error) {
 	return fundarCom(cfg, gravarBytes)
@@ -166,12 +191,16 @@ func fundarCom(cfg Config, escrever escritor) (Fundacao, error) {
 	if err := validarFundacao(cfg); err != nil {
 		return Fundacao{}, err
 	}
+	comMapa, err := precisaMapa(cfg)
+	if err != nil {
+		return Fundacao{}, err
+	}
 	if !cfg.Force {
-		if err := recusarExistentes(cfg.Dest); err != nil {
+		if err := recusarExistentes(cfg.Dest, comMapa); err != nil {
 			return Fundacao{}, err
 		}
 	}
-	f, feitos, err := escreverAlvos(cfg, escrever)
+	f, feitos, err := escreverAlvos(cfg, comMapa, escrever)
 	if err == nil {
 		err = gravarJSON(cfg.Dest, arquivoFundacao, f)
 	}

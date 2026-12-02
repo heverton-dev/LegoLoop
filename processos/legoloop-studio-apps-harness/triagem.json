@@ -1,0 +1,32 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-studio-apps-harness",
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao do Processo do modo harness do macroprocesso legoloop-studio-apps",
+    "etapas": ["n00_confirmar_modo", "n01_studio_discovery", "n02_studio_architect", "n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n08_studio_deploy", "n09_smoke_producao", "n10_catalogo"]
+  },
+  "etapas": [
+    {"id": "n00_confirmar_modo", "flag_cli": "studio-apps confirmar", "palavras_chave": ["confirmar modo", "modo harness", "modo.json"], "slash_command": "/legoloop-studio-apps-harness"},
+    {"id": "n01_studio_discovery", "flag_cli": "studio-discovery", "palavras_chave": ["descoberta local", "onda harness", "wave_manifest"], "slash_command": "/legoloop-studio-discovery"},
+    {"id": "n02_studio_architect", "flag_cli": "studio-architect", "palavras_chave": ["fabricar app harness", "architect por app", "harness_receipt"], "slash_command": "/legoloop-studio-architect"},
+    {"id": "n05_auditoria_uiux", "flag_cli": "studio-audit uiux", "palavras_chave": ["auditoria uiux", "contraste aaa", "auditoria_uiux"], "slash_command": "/legoloop-studio-apps-harness"},
+    {"id": "n06_auditoria_ciber", "flag_cli": "studio-audit ciber", "palavras_chave": ["auditoria ciber", "seguranca do pacote", "auditoria_ciber"], "slash_command": "/legoloop-studio-apps-harness"},
+    {"id": "n07_auditoria_estresse", "flag_cli": "studio-audit estresse", "palavras_chave": ["auditoria estresse", "carga e reinicio", "auditoria_estresse"], "slash_command": "/legoloop-studio-apps-harness"},
+    {"id": "n08_studio_deploy", "flag_cli": "studio-deploy", "palavras_chave": ["deploy studio", "publicar producao", "em-producao"], "slash_command": "/legoloop-studio-deploy"},
+    {"id": "n09_smoke_producao", "flag_cli": "studio-deploy smoke", "palavras_chave": ["smoke test", "smoke producao", "smoke_receipt"], "slash_command": "/legoloop-studio-apps-harness"},
+    {"id": "n10_catalogo", "flag_cli": "studio-catalogo registrar", "palavras_chave": ["catalogo local", "registrar catalogo", "catalogo_suite"], "slash_command": "/legoloop-studio-apps-harness"}
+  ],
+  "pontos_entrada": [
+    "cli:legoloop validate processos/legoloop-studio-apps-harness",
+    "chat:/legoloop-studio-apps-harness",
+    "studio:Studio Apps Harness"
+  ],
+  "regras_deterministicas": [
+    {
+      "artefatos_ativos": ["MODO.json", "wave_manifest.json", "DISCOVERY_RECEIPT.json", "HARNESS_RECEIPT.json", "AUDITORIA_UIUX.json", "AUDITORIA_CIBER.json", "AUDITORIA_ESTRESSE.json", "DEPLOY_RECEIPT.json", "SMOKE_RECEIPT.json", "CATALOGO_SUITE.json"],
+      "comandos_cli": ["/legoloop-studio-apps-harness"],
+      "padrao_slug": "legoloop-studio-apps-harness",
+      "prioridade": 100
+    }
+  ]
+}

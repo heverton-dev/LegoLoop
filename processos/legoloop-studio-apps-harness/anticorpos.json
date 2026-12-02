@@ -1,0 +1,25 @@
+{
+  "dominio": [
+    {
+      "antidoto": "rodar studio-apps confirmar --modo harness no n00 antes de qualquer outro no; MODO.json de automacao nunca segue neste Processo",
+      "assinatura": "sha256:6a3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b03",
+      "causa_raiz": "Processo do modo harness iniciado com a resposta do modo automacao",
+      "erro": "modo incoerente com o Processo escolhido",
+      "pacote": "processos/legoloop-studio-apps-harness",
+      "recorrencias": 1,
+      "timestamp": "2026-12-02T12:00:00Z"
+    },
+    {
+      "antidoto": "manter o discovery em --alvo local e nunca exigir BROWSER_SESSION.json neste Processo",
+      "assinatura": "sha256:7b4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c04",
+      "causa_raiz": "discovery em alvo de navegador dentro do harness, sem sessao aberta",
+      "erro": "discovery tentou abrir sessao de navegador no modo harness",
+      "pacote": "processos/legoloop-studio-apps-harness",
+      "recorrencias": 1,
+      "timestamp": "2026-12-02T12:00:00Z"
+    }
+  ],
+  "globais": [],
+  "processo": "legoloop-studio-apps-harness",
+  "schema_version": "anticorpos.v1"
+}

@@ -46,5 +46,10 @@
       "slash_command": "/legoloop-studio-deploy",
       "flag_cli": "--zip"
     }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
   ]
 }

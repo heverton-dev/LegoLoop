@@ -1,5 +1,25 @@
 [
   {
+    "id": "TICK-SX-00",
+    "title": "Sanear a suite global: termo proibido no SKILL do architect, excecao justificada do teste de caminhos e schemas de anticorpos e triagem",
+    "epic_id": "E00",
+    "initiative_id": "SX",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "skills/legoloop-studio-architect/SKILL.md",
+      "internal/caminhos/caminhos_test.go",
+      "docs/routes/2026-11-30_ROUTE_GEMINI_CREATOR.json",
+      "processos/legoloop-studio-apps/anticorpos.json",
+      "processos/legoloop-studio-deploy/triagem.json"
+    ],
+    "spec_criteria": ["AC-E00.1"],
+    "validation_cmd": "go test -count=1 ./internal/assets/ ./internal/caminhos/ ./internal/processo/ ./tools/release/",
+    "human_gate_after": false
+  },
+  {
     "id": "TICK-SX-01",
     "title": "Registrar a spec v8 como referencia (copia com SHA-256 em REFERENCIAS.json, spec antiga intacta) e acrescentar as Leis 10 a 14 de design",
     "epic_id": "E01",
@@ -7,7 +27,7 @@
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": [],
+    "depends_on": ["TICK-SX-00"],
     "target_files": [
       "docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md",
       "docs/references/ref-legoloop-studio-apps/REFERENCIAS.json",
@@ -69,7 +89,7 @@
       "skills/legoloop-studio-architect/SKILL.md"
     ],
     "spec_criteria": ["AC-E01.5"],
-    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ && go vet ./internal/studioarchitect/",
+    "validation_cmd": "go test -count=1 ./internal/studioarchitect/ ./internal/assets/ && go vet ./internal/studioarchitect/",
     "human_gate_after": false
   },
   {
@@ -94,13 +114,32 @@
   },
   {
     "id": "TICK-SX-06",
-    "title": "Pacote chatperfil: contrato Perfil, Validar (url https, seletores obrigatorios por recurso, campo desconhecido) e armazem atomico em ~/.legoloop/chats",
+    "title": "Extrair o motor de rodadas e grupos do DriverChrome para a interface Dialogo, sem mudar nenhuma expectativa dos testes de prompts_afunilamento",
     "epic_id": "E04",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
     "depends_on": ["TICK-SX-05"],
+    "target_files": [
+      "internal/geminicreator/rodadas.go",
+      "internal/geminicreator/rodadas_test.go",
+      "internal/geminicreator/chrome_driver.go",
+      "internal/geminicreator/prompts_afunilamento_test.go"
+    ],
+    "spec_criteria": ["AC-E04.13"],
+    "validation_cmd": "go test -count=1 -cover ./internal/geminicreator/ && go vet ./internal/geminicreator/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SX-07",
+    "title": "Pacote chatperfil: contrato Perfil com preparo e hosts_login, Validar (url https, seletores obrigatorios por recurso, campo desconhecido) e armazem atomico em ~/.legoloop/chats",
+    "epic_id": "E04",
+    "initiative_id": "SX",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SX-06"],
     "target_files": [
       "internal/chatperfil/perfil.go",
       "internal/chatperfil/perfil_test.go",
@@ -112,14 +151,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-07",
+    "id": "TICK-SX-08",
     "title": "Mapear chat por heuristica deterministica com ambiguidade virando pergunta e teste de fumaca",
     "epic_id": "E04",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-06"],
+    "depends_on": ["TICK-SX-07"],
     "target_files": [
       "internal/chatperfil/mapear.go",
       "internal/chatperfil/mapear_test.go",
@@ -131,14 +170,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-08",
-    "title": "DriverPerfil: anexar, enviar, esperar e salvar com argumentos JSON, fallback sem anexo, fallback sem zip, modelo oculto e seletor ausente",
+    "id": "TICK-SX-09",
+    "title": "DriverPerfil: hosts de login, preparo, anexar, enviar, esperar, rodadas pelo motor, salvar com argumentos JSON, fallback sem anexo, fallback sem zip, modelo oculto e seletor ausente",
     "epic_id": "E04",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-07"],
+    "depends_on": ["TICK-SX-08"],
     "target_files": [
       "internal/geminicreator/driver_perfil.go",
       "internal/geminicreator/driver_perfil_test.go"
@@ -148,14 +187,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-09",
-    "title": "Gemini vira perfil embutido (go:embed) sem regressao: testes atuais verdes e studio-creator sem --perfil usa o perfil gemini",
+    "id": "TICK-SX-10",
+    "title": "Gemini vira perfil embutido (go:embed) com preparo do modo executor e hosts de login, sem regressao: testes atuais verdes e studio-creator sem --perfil usa o perfil gemini",
     "epic_id": "E04",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-08"],
+    "depends_on": ["TICK-SX-09"],
     "target_files": [
       "internal/geminicreator/perfil_gemini.json",
       "internal/geminicreator/chrome_driver.go",
@@ -164,17 +203,37 @@
     ],
     "spec_criteria": ["AC-E04.10"],
     "validation_cmd": "go test -count=1 -cover ./internal/geminicreator/ ./internal/cli/ && go vet ./internal/geminicreator/ ./internal/cli/",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SX-11",
+    "title": "Aviso no recibo e no stderr quando o alvo gemini-app ignora rodadas efetivas maiores que zero",
+    "epic_id": "E04",
+    "initiative_id": "SX",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SX-10"],
+    "target_files": [
+      "internal/geminicreator/types.go",
+      "internal/geminicreator/runner.go",
+      "internal/geminicreator/runner_test.go",
+      "internal/cli/gemini_creator.go",
+      "internal/cli/gemini_creator_test.go"
+    ],
+    "spec_criteria": ["AC-E04.14"],
+    "validation_cmd": "go test -count=1 -cover ./internal/geminicreator/ ./internal/cli/ && go vet ./internal/geminicreator/ ./internal/cli/",
     "human_gate_after": true
   },
   {
-    "id": "TICK-SX-10",
+    "id": "TICK-SX-12",
     "title": "Cardapio de pares conta e chat em studio_cardapio.json: gravacao atomica, conta da pasta de automacao, arquivo corrompido e desempenho com 500 pares",
     "epic_id": "E05",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-09"],
+    "depends_on": ["TICK-SX-11"],
     "target_files": [
       "internal/browser/cardapio.go",
       "internal/browser/cardapio_test.go",
@@ -186,14 +245,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-11",
+    "id": "TICK-SX-13",
     "title": "Subcomando chat-perfil (listar, mapear, testar, remover), login confirmado por teste aprovado e verificacao ao vivo antes de usar",
     "epic_id": "E05",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-10"],
+    "depends_on": ["TICK-SX-12"],
     "target_files": [
       "internal/cli/chat_perfil.go",
       "internal/cli/chat_perfil_test.go",
@@ -206,14 +265,14 @@
     "human_gate_after": true
   },
   {
-    "id": "TICK-SX-12",
+    "id": "TICK-SX-14",
     "title": "Pacote studioapps: Iniciar com modo por flag, pergunta de terminal, saida JSON com pergunta pendente, cardapio filtrado por login e entradas invalidas",
     "epic_id": "E02",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-11"],
+    "depends_on": ["TICK-SX-13"],
     "target_files": [
       "internal/studioapps/types.go",
       "internal/studioapps/iniciar.go",
@@ -227,14 +286,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-13",
+    "id": "TICK-SX-15",
     "title": "Perguntador A2UI para o Studio LegoLoop, igualdade das tres vias e chat novo entrando pelo mapa",
     "epic_id": "E02",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-12"],
+    "depends_on": ["TICK-SX-14"],
     "target_files": [
       "internal/studioapps/perguntador_a2ui.go",
       "internal/studioapps/perguntador_a2ui_test.go",
@@ -245,14 +304,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-14",
+    "id": "TICK-SX-16",
     "title": "No n00_confirmar_modo que confere MODO.json e registro de ultimo_uso_em no fechamento",
     "epic_id": "E02",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-13"],
+    "depends_on": ["TICK-SX-15"],
     "target_files": [
       "internal/studioapps/confirmar.go",
       "internal/studioapps/confirmar_test.go",
@@ -263,14 +322,14 @@
     "human_gate_after": true
   },
   {
-    "id": "TICK-SX-15",
+    "id": "TICK-SX-17",
     "title": "Processo legoloop-studio-apps-harness: DAG valido sem Chrome, com n00, discovery em alvo local e architect por app",
     "epic_id": "E03",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-14"],
+    "depends_on": ["TICK-SX-16"],
     "target_files": [
       "processos/legoloop-studio-apps-harness/pipeline.dag.json",
       "processos/legoloop-studio-apps-harness/anticorpos.json",
@@ -281,14 +340,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-16",
+    "id": "TICK-SX-18",
     "title": "Entradas do agente em porte.json (spec do app, bastao e spec v8 com SHA-256), uma execucao por app com HARNESS_RECEIPT.json e falta de insumo",
     "epic_id": "E03",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-15"],
+    "depends_on": ["TICK-SX-17"],
     "target_files": [
       "internal/studioapps/harness.go",
       "internal/studioapps/harness_test.go",
@@ -300,14 +359,14 @@
     "human_gate_after": true
   },
   {
-    "id": "TICK-SX-17",
+    "id": "TICK-SX-19",
     "title": "Pacote studioaudit: contrato Recibo, ExigirRecibos com SHA-256 do pacote e trava no deploy",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-16"],
+    "depends_on": ["TICK-SX-18"],
     "target_files": [
       "internal/studioaudit/types.go",
       "internal/studioaudit/recibo.go",
@@ -320,14 +379,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-18",
+    "id": "TICK-SX-20",
     "title": "Auditoria de UI/UX: visual 1280 e 390, contraste AAA, regras de design, a11y, sem rolagem, PDF cinza medido por pixels e parecer informativo",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-17"],
+    "depends_on": ["TICK-SX-19"],
     "target_files": [
       "internal/studioaudit/uiux.go",
       "internal/studioaudit/uiux_test.go",
@@ -339,14 +398,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-19",
+    "id": "TICK-SX-21",
     "title": "Auditoria de ciberseguranca: govulncheck, segredos sem vazar valor, cabecalhos, CSRF, cookie, SSRF, rate limit, container, SBOM e licencas",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-18"],
+    "depends_on": ["TICK-SX-20"],
     "target_files": [
       "internal/studioaudit/ciber.go",
       "internal/studioaudit/ciber_test.go",
@@ -358,14 +417,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-20",
+    "id": "TICK-SX-22",
     "title": "Auditoria de estresse: sobe o app por exec com timeout, carga com p95, reinicio, backup e restauracao Tier 1 e 2, sem processo preso",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-19"],
+    "depends_on": ["TICK-SX-21"],
     "target_files": [
       "internal/studioaudit/estresse.go",
       "internal/studioaudit/estresse_test.go",
@@ -377,14 +436,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-21",
-    "title": "CORRECOES por slug quando uma auditoria reprova e flag --correcoes no studio-creator como quarto anexo",
+    "id": "TICK-SX-23",
+    "title": "CORRECOES por slug quando uma auditoria reprova e flag --correcoes no studio-creator como quarto anexo, com zero rodadas e prompt inicial de correcao",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-20"],
+    "depends_on": ["TICK-SX-22"],
     "target_files": [
       "internal/studioaudit/correcoes.go",
       "internal/studioaudit/correcoes_test.go",
@@ -397,14 +456,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-22",
+    "id": "TICK-SX-24",
     "title": "studio-deploy smoke (HTTPS 200, TLS, rota Traefik) e reverter com docker service rollback, ssh com BatchMode e timeout",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-21"],
+    "depends_on": ["TICK-SX-23"],
     "target_files": [
       "internal/studiodeploy/smoke.go",
       "internal/studiodeploy/smoke_test.go",
@@ -417,14 +476,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-23",
+    "id": "TICK-SX-25",
     "title": "Catalogo local CATALOGO_SUITE.json sem duplicar slug, com os 5 recibos e comando studio-catalogo registrar",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-22"],
+    "depends_on": ["TICK-SX-24"],
     "target_files": [
       "internal/studiocatalogo/catalogo.go",
       "internal/studiocatalogo/catalogo_test.go",
@@ -436,14 +495,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-24",
-    "title": "Comando studio-audit, DAG de automacao com 11 nos e DAG harness completos, skill legoloop-studio-apps e manual atualizados",
+    "id": "TICK-SX-26",
+    "title": "Comando studio-audit, DAG de automacao com 11 nos (n03 com --prompts-afunilamento explicito) e DAG harness completos, skill legoloop-studio-apps e manual atualizados",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-23"],
+    "depends_on": ["TICK-SX-25"],
     "target_files": [
       "internal/cli/studio_audit.go",
       "internal/cli/studio_audit_test.go",
@@ -457,14 +516,14 @@
     "human_gate_after": false
   },
   {
-    "id": "TICK-SX-25",
-    "title": "Homologacao: varredura sem credencial em disco, jaula de caminho, zero alert confirm prompt e recibo do teste real com ChatGPT Web",
+    "id": "TICK-SX-27",
+    "title": "Homologacao: varredura sem credencial em disco, jaula de caminho, zero alert confirm prompt, suite global verde e recibo do teste real com ChatGPT Web",
     "epic_id": "E06",
     "initiative_id": "SX",
     "nature": "micro",
     "execution_mode": "tdd_red_green",
     "executor": "orchestrix_hermetic",
-    "depends_on": ["TICK-SX-24"],
+    "depends_on": ["TICK-SX-26"],
     "target_files": [
       "internal/studioapps/varredura_test.go",
       "internal/studioaudit/jaula_test.go",

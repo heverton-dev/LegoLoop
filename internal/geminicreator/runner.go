@@ -12,13 +12,20 @@ import (
 
 // Config agrega os parametros de execucao do Processo legoloop-studio-creator.
 type Config struct {
-	Alvo                 Alvo
-	Projeto              string
-	OrigemReferencias    string
-	Bastao               string
-	Spec                 string
-	Mestre               string
-	PromptInicial        string
+	Alvo Alvo
+	// Perfil escolhe o chat do alvo chrome: vazio ou "gemini" usa o Gemini embutido.
+	Perfil string
+	// DirPerfis troca o diretório de perfis (padrão ~/.legoloop/chats); existe para testes herméticos.
+	DirPerfis         string
+	Projeto           string
+	OrigemReferencias string
+	Bastao            string
+	Spec              string
+	Mestre            string
+	PromptInicial     string
+	// Correcoes é o arquivo CORRECOES_<slug>.md enviado como último anexo (AC-E06.9).
+	Correcoes            string
+	semAfunilamento      bool
 	Nicho                string
 	FixarConversa        bool
 	RodadasAprimoramento int
@@ -44,9 +51,12 @@ func NovoDriver(cfg Config) (Driver, error) {
 		return nil, err
 	}
 	if cfg.Alvo == AlvoGeminiApp {
+		if id := strings.TrimSpace(cfg.Perfil); id != "" && id != IDPerfilGemini {
+			return nil, fmt.Errorf("%w: --perfil %q só vale com o alvo chrome", ErrEntradaInvalida, id)
+		}
 		return &DriverGeminiApp{CaminhoExe: cfg.GeminiExe}, nil
 	}
-	return &DriverChrome{Porta: cfg.PortaCDP}, nil
+	return driverDoPerfil(cfg)
 }
 
 // Executar valida entradas, executa o Processo unitario ou em lote e grava CREATOR_RECEIPT.json.
@@ -54,10 +64,7 @@ func Executar(ctx context.Context, cfg Config, drv Driver) (Recibo, error) {
 	if err := ValidarAlvo(cfg.Alvo); err != nil {
 		return Recibo{}, err
 	}
-	if err := aplicarProjetoPadrao(&cfg); err != nil {
-		return Recibo{}, err
-	}
-	if err := aplicarPromptsAfunilamento(&cfg); err != nil {
+	if err := prepararConfig(&cfg); err != nil {
 		return Recibo{}, err
 	}
 	if drv == nil && !cfg.DryRun {
@@ -71,6 +78,7 @@ func Executar(ctx context.Context, cfg Config, drv Driver) (Recibo, error) {
 		Alvo:       cfg.Alvo,
 		ModoLote:   cfg.Lote,
 		DryRun:     cfg.DryRun,
+		Avisos:     avisosDoAlvo(cfg),
 		IniciadoEm: time.Now().UTC().Format(time.RFC3339),
 	}
 	errExec := executarCiclo(ctx, cfg, drv, &rec)
@@ -81,6 +89,25 @@ func Executar(ctx context.Context, cfg Config, drv Driver) (Recibo, error) {
 		}
 	}
 	return rec, errExec
+}
+
+// avisosDoAlvo lista o que o alvo não cumpre. O gemini-app roda um script único e não executa rodadas.
+func avisosDoAlvo(cfg Config) []string {
+	if cfg.Alvo == AlvoGeminiApp && rodadasEfetivas(cfg) > 0 {
+		return []string{AvisoRodadasIgnoradas}
+	}
+	return nil
+}
+
+// rodadasEfetivas devolve as rodadas que o alvo chrome executaria: as do Processo ou as de algum grupo.
+func rodadasEfetivas(cfg Config) int {
+	total := max(cfg.RodadasAprimoramento, 0)
+	for _, g := range cfg.GruposPrompts {
+		if g.Rodadas != nil {
+			total += max(*g.Rodadas, 0)
+		}
+	}
+	return total
 }
 
 func aplicarProjetoPadrao(cfg *Config) error {
@@ -145,11 +172,20 @@ func executarItem(ctx context.Context, cfg Config, drv Driver, bastaoArq, specAr
 	if err != nil {
 		return ResultadoItem{Status: "erro", Arquivos: arquivos, Erro: err.Error()}, Bastao{}, err
 	}
+	if strings.TrimSpace(cfg.Correcoes) != "" {
+		arquivos = append(arquivos, cfg.Correcoes)
+		bastao.Prompt = PromptCorrecoes(cfg.Correcoes)
+	}
 	titulo := FormatarTituloConversa(bastao.Nome, bastao.Slug, specArq, cfg.Nicho)
 	if cfg.DryRun {
 		return ResultadoItem{Slug: bastao.Slug, Nome: bastao.Nome, Status: "dry-run", Arquivos: arquivos, TituloConversa: titulo}, bastao, nil
 	}
-	sol := Solicitacao{
+	res, err := drv.Executar(ctx, montarSolicitacao(cfg, bastao, arquivos, titulo))
+	return res, bastao, err
+}
+
+func montarSolicitacao(cfg Config, bastao Bastao, arquivos []string, titulo string) Solicitacao {
+	return Solicitacao{
 		Alvo:                 cfg.Alvo,
 		Bastao:               bastao,
 		Arquivos:             arquivos,
@@ -164,8 +200,6 @@ func executarItem(ctx context.Context, cfg Config, drv Driver, bastaoArq, specAr
 		TituloConversa:       titulo,
 		FixarConversa:        cfg.FixarConversa,
 	}
-	res, err := drv.Executar(ctx, sol)
-	return res, bastao, err
 }
 
 func carregarContextoItem(cfg Config, bastaoArq, specArq string) (Bastao, error) {

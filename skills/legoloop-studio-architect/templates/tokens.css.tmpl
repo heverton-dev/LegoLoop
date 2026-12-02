@@ -16,6 +16,8 @@
   --kf-app-brand:      #CBD5E1; /* Substituir pelo hex exclusivo livre em PALETA_CORES_SUITE.md */
   --kf-brand-ink:      #111827; /* Calculado por luminosidade para contraste AAA >= 7:1 */
   --kf-app-brand-text: #111827; /* Tint seguro para texto sobre superficie neutra */
+  --kf-scroll-thumb: rgba(17, 24, 39, 0.30); /* Lei 13: alfa 0,3 */
+  --kf-pdf-ink: #000000; --kf-pdf-ink-soft: #4D4D4D; --kf-pdf-rule: #BFBFBF; --kf-pdf-paper: #FFFFFF; /* Lei 14: so cinza */
 }
 
 [data-theme="dark"] {
@@ -27,19 +29,21 @@
   --kf-border-focus:   rgba(255, 255, 255, 0.22);
   --kf-border-strong:  #fafafa;
   --kf-text-primary:   #fafafa;
-  --kf-text-secondary: #a1a1aa;
+  --kf-text-secondary: #b0b0b8; /* AAA (>= 7:1) sobre canvas e card escuros */
   --kf-text-tertiary:  #71717a;
+  --kf-app-brand-text: #CBD5E1; /* marca clareada para texto sobre superficie escura (>= 7:1) */
+  --kf-scroll-thumb: rgba(250, 250, 250, 0.30);
 }
 
 @media print {
   :root,
   [data-theme="dark"] {
     --kf-surface-canvas: #FFFFFF;
-    --kf-surface-subtle: #F3F4F6;
+    --kf-surface-subtle: #F2F2F2;
     --kf-surface-card:   #FFFFFF;
-    --kf-border-subtle:  #D1D5DB;
+    --kf-border-subtle:  #D0D0D0;
     --kf-text-primary:   #000000;
-    --kf-text-secondary: #1F2937;
+    --kf-text-secondary: #1F1F1F;
   }
 
   header,

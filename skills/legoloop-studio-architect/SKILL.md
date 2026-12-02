@@ -12,7 +12,7 @@ gate: file_exists('gate.json')
 Origem: skill externa `studio-apps-go-architect` v8.0, canonizada como Processo em 2026-12-02. As referências em `references/` e os modelos em `templates/` seguem o conteúdo original.
 
 ## Quando usar
-- Criar um app novo da Suíte Studio em Go 1.22 ou mais novo.
+- Criar um app novo da Suíte Studio em Go 1.24 ou mais novo.
 - Evoluir ou auditar um app Go da Suíte.
 - Refatorar um sistema legado (Node, Python, Java, PHP, C# ou Go antigo) para Go.
 
@@ -21,25 +21,25 @@ Origem: skill externa `studio-apps-go-architect` v8.0, canonizada como Processo 
 | :--- | :--- | :--- | :--- |
 | `n01_classificar` | script | Grava `porte.json`. O operador declara o porte; o porte decide o motor de persistência. | `exit_code == 0` |
 | `n02_especificar` | LLM e Stop-Gate | Grava `especificacao.md` com 4 seções. Pede `[1] seguir \| [2] personalizar \| [0] cancelar`. Depois de `[1]`, grava `especificacao.json`. | `legoloop studio-architect especificacao` |
-| `n03_fundacao` | script | Cria `AGENTS.md`, `arch_test.go`, `docker-stack.yml`, `studio-app.json`, `web/tokens/tokens.css` e `internal/platform/`. | `exit_code == 0` |
+| `n03_fundacao` | script | Cria `AGENTS.md`, `arch_test.go`, `gate_test.go` (Quality Gate em Go, `go test -tags=gate ./...`), `docker-stack.yml`, `studio-app.json`, `web/tokens/tokens.css` e `internal/platform/`. Nos Tiers 2 e 3 e nas refatorações cria também `MAPA_MODULOS.md`. O hash de cada arquivo entra em `fundacao.json`. | `exit_code == 0` |
 | `n04_fatias` | LLM | Implementa uma fatia `internal/<dominio>/` por vez, com teste. | `legoloop studio-architect fatia` |
 | `n05_gate_e_pacote` | script | Roda o Quality Gate e grava `studio-<palavra>.zip`. | `exit_code == 0` |
 
 Os nós n01, n03 e n05 não usam LLM.
 
 ## Porte e motor
-O porte vai em `--porte`. Os valores são `micro`, `medio` e `macro`.
+O porte vai em `--porte`. Os dois primeiros valores são `micro` e `medio`. O valor de maior porte aparece em `legoloop studio-architect classificar --help`.
 - `micro`: Tier 1, JSON atômico.
 - `medio`: Tier 2, SQLite WAL.
-- `macro`: Tier 3, PostgreSQL com `pgx/v5`, e `MAPA_MODULOS.md` obrigatório.
+- Valor de maior porte: Tier 3, PostgreSQL com `pgx/v5`, e `MAPA_MODULOS.md` obrigatório.
 - `--legado`: refatoração de sistema legado. Exige a Matriz de Rastreabilidade na especificação e informa também o porte do alvo.
 
 ## Carga lazy das referências
 Cada nó lê só as referências dele. O n01 grava a lista em `porte.json`.
 | Nó | Referências |
 | :--- | :--- |
-| n02 | `[CORE-GO]` e `[CORE-OPS]`, mais `[REFACTOR]` com `--legado` |
-| n04 | `[CORE-GO]` e `[CORE-UI]` |
+| n02 | `[CORE-GO]` e `[CORE-OPS]`, mais `[TIER-DB]` nos portes `medio` e de maior porte e `[REFACTOR]` com `--legado` |
+| n04 | `[CORE-GO]` e `[CORE-UI]`, mais `[TIER-DB]` nos portes `medio` e de maior porte e `[EDGE-OFFLINE]` com `--edge` |
 | n05 | `[QUALITY]` |
 
 Arquivos:
@@ -47,18 +47,20 @@ Arquivos:
 - `[CORE-UI]` `references/design-system-pwa.md`
 - `[REFACTOR]` `references/legacy-refactoring-rea.md`
 - `[QUALITY]` `references/antibodies-and-gates.md`
+- `[TIER-DB]` `references/go-vsa-architecture.md`, seção 5 (persistência e migrações). Carregue só essa seção.
+- `[EDGE-OFFLINE]` `references/design-system-pwa.md`, seção 5 (hardware, mídia e offline-first). Use `--edge` para apps PWA de mobilidade, com hardware local ou sem conexão contínua.
 - `[CORE-OPS]` `references/platform-sso-deploy.md`: cópia fiel do original, mantida por decisão do operador em 2026-12-02. O hook de vazamento marca a leitura desse arquivo, e o operador aceitou a exposição da chave que ele contém. As regras de manifesto e de stack que o gate aplica estão em `internal/studioarchitect/gate_manifesto.go`.
 
 ## Comandos oficiais
 Todo comando roda com `timeout` e `< /dev/null` (AC-PROC-003).
 ```bash
-legoloop studio-architect classificar --slug agenda --porte medio --dest .
+legoloop studio-architect classificar --slug agenda --porte medio --dest . [--edge] [--spec-app spec_01_agenda.md --bastao bastao.md]
 legoloop studio-architect especificacao --dest .
 legoloop studio-architect fundacao --slug agenda --dest . --dominio-base exemplo.org
 legoloop studio-architect fatia --fatia pedidos --dest .
 legoloop studio-architect gate --slug agenda --dest . --empacotar
 ```
-Pelo Processo: `legoloop exec legoloop-studio-architect --workdir <pasta do projeto> --var SLUG=agenda --var PORTE=medio --var LEGADO=false --var DOMINIO_BASE= --var SEM_VULN= --var SEM_VISUAL= --allow-scripts --allow-unit-no`. Nunca use `--yes`: ele aprova os Stop-Gates sem o operador.
+Pelo Processo: `legoloop exec legoloop-studio-architect --workdir <pasta do projeto> --var SLUG=agenda --var PORTE=medio --var LEGADO=false --var SPEC_APP= --var BASTAO= --var SPEC_MESTRE= --var DOMINIO_BASE= --var SEM_VULN= --var SEM_VISUAL= --allow-scripts --allow-unit-no`. Nunca use `--yes`: ele aprova os Stop-Gates sem o operador. No modo harness, passe os caminhos em `SPEC_APP`, `BASTAO` e `SPEC_MESTRE`; o n01 grava o SHA-256 de cada um em `porte.json`, e `legoloop studio-architect especificacao --harness` só aprova com os três presentes e com o hash conferido.
 
 ## Como executar os nós com LLM
 **n02, especificar:**
@@ -72,7 +74,7 @@ Pelo Processo: `legoloop exec legoloop-studio-architect --workdir <pasta do proj
 Antes do n05, o projeto precisa de `go.mod`, `cmd/server/main.go`, `Dockerfile`, `.env.example`, `build.bat`, `build.sh` e `COMO_INSTALAR.md`.
 
 ## Quality Gate do n05
-O gate roda 13 checks e grava `gate.json`: `go-vet`, `go-test-race`, `arch-vsa`, `web-modais`, `web-emoji`, `web-hex`, `manifesto`, `stack`, `dockerfile`, `arquivos-proibidos`, `http-raiz`, `govulncheck` e `visual-1280-390`.
+O gate roda 23 checks e grava `gate.json`: `go-vet`, `go-test-race`, `arch-vsa`, `web-modais`, `web-emoji`, `web-hex`, `manifesto`, `stack`, `dockerfile`, `arquivos-proibidos`, `http-raiz`, `govulncheck`, `visual-1280-390`, `go-versao`, `web-cabecalho-sem-badge`, `web-rodape-sem-botao`, `web-botnav-svg-palavra`, `web-scrollbar`, `web-border-left`, `web-aria-live`, `rotas-manifesto`, `saude-pronto` e `pdf-cinza-estatico`.
 - `govulncheck` ausente reprova. Use `--sem-vuln "<motivo>"` para dispensar.
 - O check visual exige `visual.json` depois do `legoloop web-qa`: `{"aprovado": true, "larguras": [1280, 390], "data": "<UTC em RFC 3339>"}`. Sem ele, use `--sem-visual "<motivo>"`.
 - Um check dispensado guarda o motivo no `gate.json`.

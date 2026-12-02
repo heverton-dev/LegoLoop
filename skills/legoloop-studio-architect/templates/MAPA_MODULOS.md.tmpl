@@ -1,0 +1,22 @@
+# MAPA_MODULOS: Studio Exemplo
+
+> Índice vivo das fatias e dos contratos do app. Atualize este arquivo em toda fatia nova ou alterada.
+> Obrigatório nos Tiers 2 e 3 e nas refatorações (spec v8, seção 1).
+
+## Fatias
+
+| Fatia | Pasta | Responsabilidade | Rotas | Eventos | Estado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| platform | `internal/platform/` | Infraestrutura compartilhada: HTTP, log, sessão e dados. | `/health`, `/ready` | n/a | Base |
+
+## Contratos entre fatias
+
+| Interface | Declarada em | Implementada em | Injetada em |
+| :--- | :--- | :--- | :--- |
+| (nenhum contrato ainda) | n/a | n/a | `cmd/server/main.go` |
+
+## Regras
+
+- Nenhuma fatia importa outra fatia. Use uma interface injetada em `cmd/server/main.go` ou o `eventbus`.
+- Toda rota do `ServeMux` sob `api.basePath` consta em `studio-app.json`, e o inverso vale também.
+- Estado volátil (progresso e itens em aberto) fica em `HANDOFF.md`, nunca neste arquivo.

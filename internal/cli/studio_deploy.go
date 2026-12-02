@@ -12,6 +12,8 @@ import (
 
 const usoStudioDeploy = `uso: legoloop studio-deploy --env ARQ --zip PACOTE.zip [opções]
        legoloop studio-deploy --guia cloudflare|github|vps|launcher|tudo [--env ARQ]
+       legoloop studio-deploy smoke --slug SLUG --url https://HOST/ [--servico SVC] [--saida DIR] [--dry-run] [--json]
+       legoloop studio-deploy reverter --slug SLUG --zip NOME.zip --em-producao DIR --para-deploy DIR [--saida DIR] [--dry-run]
 
 Opções:
   --env ARQ              Caminho do arquivo .env local
@@ -29,10 +31,15 @@ Opções:
   --guia PROVEDOR        Imprime passo a passo para editar o .env manualmente sem colar segredos no chat
   --conferir             Mostra o resumo seguro do .env sem expor segredos
   --dry-run              Valida .env e .zip sem alterar VPS, DNS ou GitHub
+  --auditoria DIR        Pasta dos recibos AUDITORIA_UIUX, _CIBER e _ESTRESSE (padrão: <pasta do zip>/auditoria/<slug>)
+  --sem-auditoria MOTIVO Dispensa a trava dos 3 recibos aprovados com o SHA-256 do zip; o motivo vai ao stderr
   --json                 Emite saída estruturada em JSON
 `
 
-func cmdStudioDeploy(_ context.Context, args []string, d Deps) int {
+func cmdStudioDeploy(ctx context.Context, args []string, d Deps) int {
+	if subcomandoDeploy(args) {
+		return cmdStudioDeploySub(ctx, args, d)
+	}
 	cfg, guia, conferir, emJSON, ok := parseFlagsStudioDeploy(args, d)
 	if !ok {
 		return 2
@@ -77,11 +84,17 @@ func parseFlagsStudioDeploy(args []string, d Deps) (studiodeploy.Config, string,
 	fs.StringVar(&guia, "guia", "", "guia passo a passo: cloudflare, github, vps, launcher ou tudo")
 	fs.BoolVar(&conferir, "conferir", false, "mostra resumo seguro do .env")
 	fs.BoolVar(&cfg.DryRun, "dry-run", false, "valida sem publicar")
+	fs.StringVar(&cfg.DirAuditoria, "auditoria", "", "pasta dos 3 recibos de auditoria (padrão: <pasta do zip>/auditoria/<slug>)")
+	semAuditoria := fs.String("sem-auditoria", "", "MOTIVO que dispensa a trava dos 3 recibos de auditoria (fica registrado no stderr)")
 	fs.BoolVar(&emJSON, "json", false, "saida JSON")
 	if err := fs.Parse(args); err != nil {
 		return cfg, "", false, false, false
 	}
 	cfg.Modo = studiodeploy.ModoDeploy(strings.TrimSpace(modoStr))
+	cfg.ExigirAuditoria = strings.TrimSpace(*semAuditoria) == ""
+	if !cfg.ExigirAuditoria {
+		fmt.Fprintf(d.Stderr, "studio-deploy: aviso: trava de auditoria dispensada: %s\n", strings.TrimSpace(*semAuditoria))
+	}
 	return cfg, strings.TrimSpace(guia), conferir, emJSON, true
 }
 

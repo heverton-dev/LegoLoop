@@ -1,0 +1,32 @@
+{
+  "schema_version": "chat_perfil.v1",
+  "id": "gemini",
+  "nome": "Gemini Web",
+  "url": "https://gemini.google.com/app",
+  "recursos": {
+    "anexar_arquivo": true,
+    "baixar_zip": true,
+    "renomear_conversa": true,
+    "modelo_visivel": true
+  },
+  "seletores": {
+    "caixa_texto": "rich-textarea [role=\"textbox\"][contenteditable=\"true\"], [role=\"textbox\"][contenteditable=\"true\"]",
+    "enviar": "button[aria-label*=\"Enviar\"], button[aria-label*=\"Send\"], button.send-button",
+    "parar": "button[aria-label*=\"Stop\"], button[aria-label*=\"Parar\"]",
+    "resposta": "model-response, .model-response-text, message-content",
+    "logado": "rich-textarea [role=\"textbox\"][contenteditable=\"true\"]",
+    "anexo": "input[type=\"file\"]",
+    "download": "button[aria-label*=\"Fazer o download de \"], button[aria-label*=\"Download \"]"
+  },
+  "organizacao": {
+    "menu": "gem-nav-list-item:has(a.is-active) button, gem-nav-list-item:has(a[aria-current=\"page\"]) button",
+    "renomear": "button[data-test-id=\"rename-button\"]",
+    "confirmar": "button[data-test-id=\"confirm-button\"]",
+    "fixar": "button[data-test-id=\"pin-button\"]"
+  },
+  "preparo": [
+    {"clicar_texto": ["tarefas", "tasks", "task"], "tentativas_max": 20}
+  ],
+  "hosts_login": ["accounts.google.com"],
+  "espera_resposta_seg": 900
+}

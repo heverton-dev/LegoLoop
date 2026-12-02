@@ -34,7 +34,18 @@ func (d Deps) servir() Servidor {
 // servirReal compila ./cmd/server de dest numa pasta temporária, roda o binário em
 // porta livre de 127.0.0.1 e o mata em parar. Não usa shell (AC-PROC-002).
 func servirReal(ex Executor) Servidor {
-	return func(ctx context.Context, dest string) (string, func(), error) {
+	com := servirRealComDados(ex)
+	return func(ctx context.Context, dest string) (string, func(), error) { return com(ctx, dest, "") }
+}
+
+// ServirRealComDados é o servirReal com DATA_DIR escolhido pelo chamador. A pasta de dados sobrevive ao parar,
+// o que permite reiniciar o app e conferir que os dados continuam íntegros.
+func ServirRealComDados(ex Executor) func(ctx context.Context, dest, dados string) (string, func(), error) {
+	return servirRealComDados(ex)
+}
+
+func servirRealComDados(ex Executor) func(ctx context.Context, dest, dados string) (string, func(), error) {
+	return func(ctx context.Context, dest, dados string) (string, func(), error) {
 		tmp, err := os.MkdirTemp("", "studioarchitect-")
 		if err != nil {
 			return "", nil, err
@@ -43,7 +54,7 @@ func servirReal(ex Executor) Servidor {
 		if err := compilarServidor(ctx, ex, dest, bin); err != nil {
 			return "", nil, errors.Join(err, os.RemoveAll(tmp))
 		}
-		url, parar, err := iniciarServidor(ctx, dest, tmp, bin)
+		url, parar, err := iniciarServidor(ctx, dest, tmp, bin, dados)
 		if err != nil {
 			return "", nil, errors.Join(err, os.RemoveAll(tmp))
 		}
@@ -82,8 +93,11 @@ func portaLivre() (string, error) {
 }
 
 // iniciarServidor roda bin em dest com PORT e DATA_DIR de teste. A função parar
-// mata o processo, espera o fim e apaga tmp.
-func iniciarServidor(ctx context.Context, dest, tmp, bin string) (string, func(), error) {
+// mata o processo, espera o fim e apaga tmp. Com dados, DATA_DIR aponta para a pasta persistente do chamador.
+func iniciarServidor(ctx context.Context, dest, tmp, bin, dados string) (string, func(), error) {
+	if dados == "" {
+		dados = tmp
+	}
 	porta, err := portaLivre()
 	if err != nil {
 		return "", nil, err
@@ -91,7 +105,7 @@ func iniciarServidor(ctx context.Context, dest, tmp, bin string) (string, func()
 	ctxP, cancel := context.WithCancel(ctx)
 	cmd := exec.CommandContext(ctxP, bin)
 	cmd.Dir = dest
-	cmd.Env = append(os.Environ(), "PORT="+porta, "DATA_DIR="+tmp, "ADMIN_USER=gate", "ADMIN_PASS=gate-"+porta)
+	cmd.Env = append(os.Environ(), "PORT="+porta, "DATA_DIR="+dados, "ADMIN_USER=gate", "ADMIN_PASS=gate-"+porta)
 	cmd.Stdout, cmd.Stderr = io.Discard, io.Discard
 	if err := cmd.Start(); err != nil {
 		cancel()
@@ -108,13 +122,19 @@ func iniciarServidor(ctx context.Context, dest, tmp, bin string) (string, func()
 // sondarRaiz faz GET base/ sem seguir redirecionamento e devolve o status.
 // Tenta de novo enquanto o servidor não aceita conexão.
 func sondarRaiz(ctx context.Context, base string, tentativas int, intervalo time.Duration) (int, error) {
+	return sondarCaminho(ctx, base, "/", tentativas, intervalo)
+}
+
+// sondarCaminho faz GET base+caminho sem seguir redirecionamento e devolve o status.
+// Tenta de novo enquanto o servidor não aceita conexão.
+func sondarCaminho(ctx context.Context, base, caminho string, tentativas int, intervalo time.Duration) (int, error) {
 	cli := &http.Client{
 		Timeout:       3 * time.Second,
 		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 	}
 	var ultimo error
 	for i := 0; i < tentativas; i++ {
-		req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/", nil)
+		req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+caminho, nil)
 		if err != nil {
 			return 0, err
 		}
@@ -152,3 +172,7 @@ func checarRaiz(ctx context.Context, deps Deps, dest string) Check {
 	}
 	return checkOK(id)
 }
+
+// ServirReal devolve o Servidor que compila ./cmd/server, roda o binário em porta livre e o encerra em
+// parar. As auditorias de cibersegurança e de estresse o reutilizam. Não usa shell (AC-PROC-002).
+func ServirReal(ex Executor) Servidor { return servirReal(ex) }

@@ -124,7 +124,7 @@ func TestStudioArchitectFundacao(t *testing.T) {
 		t.Fatalf("code=%d err=%s", code, errOut)
 	}
 	var f studioarchitect.Fundacao
-	if err := json.Unmarshal([]byte(out), &f); err != nil || len(f.Arquivos) != 6 {
+	if err := json.Unmarshal([]byte(out), &f); err != nil || len(f.Arquivos) != 7 {
 		t.Fatalf("fundação inesperada: %+v %v", f, err)
 	}
 	stack, _ := os.ReadFile(filepath.Join(dest, "docker-stack.yml"))
@@ -227,7 +227,7 @@ func projetoCompletoSA(t *testing.T) string {
 	}
 	extras := map[string]string{
 		"Dockerfile": "FROM scratch\nEXPOSE 8080\nUSER 65532:65532\n", "web/index.html": "<p>ok</p>\n",
-		"go.mod": "module example.com/agenda\n", ".env.example": "PORT=8080\n", "build.bat": "x", "build.sh": "x", "COMO_INSTALAR.md": "x",
+		"go.mod": "module example.com/agenda\n\ngo 1.24\n", "internal/app/rotas.go": "package app\n\nimport \"net/http\"\n\n// Rotas registra a operação createItem do manifesto.\nfunc Rotas(mux *http.ServeMux, h http.HandlerFunc) {\n\tmux.HandleFunc(\"POST /api/v1/items\", h)\n}\n", ".env.example": "PORT=8080\n", "build.bat": "x", "build.sh": "x", "COMO_INSTALAR.md": "x",
 	}
 	for rel, c := range extras {
 		escreverSA(t, dest, rel, c)
@@ -295,5 +295,72 @@ func TestStudioArchitectEmpacotarJSON(t *testing.T) {
 	var m map[string]string
 	if err := json.Unmarshal([]byte(out), &m); code != 0 || err != nil || m["pacote"] != "studio-agenda.zip" {
 		t.Fatalf("empacotar --json: code=%d out=%s err=%v", code, out, err)
+	}
+}
+
+func TestStudioArchitectClassificarEdgeCarregaReferencias(t *testing.T) {
+	dest := t.TempDir()
+	code, out, errOut := rodarSA(t, nil, "classificar", "--slug", "agenda", "--porte", "medio", "--edge", "--dest", dest, "--json")
+	if code != 0 {
+		t.Fatalf("classificar --edge: code=%d err=%s", code, errOut)
+	}
+	var c studioarchitect.Classificacao
+	if err := json.Unmarshal([]byte(out), &c); err != nil || !c.Edge {
+		t.Fatalf("edge deve constar na classificação: %+v %v", c, err)
+	}
+	if !strings.Contains(strings.Join(c.Modulos["n04"], ","), "EDGE-OFFLINE") || !strings.Contains(strings.Join(c.Modulos["n04"], ","), "TIER-DB") {
+		t.Fatalf("n04 deve carregar TIER-DB e EDGE-OFFLINE: %v", c.Modulos)
+	}
+}
+
+func TestStudioArchitectClassificarGravaSpecAppEBastao(t *testing.T) {
+	dest, ins := t.TempDir(), t.TempDir()
+	escreverSA(t, ins, "spec_01_agenda.md", "# spec do app\n")
+	escreverSA(t, ins, "bastao.md", "# bastao\n")
+	code, out, errOut := rodarSA(t, nil, "classificar", "--slug", "agenda", "--porte", "micro", "--dest", dest,
+		"--spec-app", filepath.Join(ins, "spec_01_agenda.md"), "--bastao", filepath.Join(ins, "bastao.md"), "--json")
+	if code != 0 {
+		t.Fatalf("classificar: code=%d err=%s", code, errOut)
+	}
+	var c studioarchitect.Classificacao
+	if err := json.Unmarshal([]byte(out), &c); err != nil || c.SpecApp == nil || len(c.SpecApp.SHA256) != 64 || c.Bastao == nil || len(c.Bastao.SHA256) != 64 {
+		t.Fatalf("spec_app e bastao devem constar com SHA-256: %+v %v", c, err)
+	}
+	if _, err := os.Stat(filepath.Join(dest, "porte.json")); err != nil {
+		t.Fatalf("porte.json deve existir: %v", err)
+	}
+}
+
+func TestStudioArchitectClassificarInsumoAusenteSaiCom2(t *testing.T) {
+	dest := t.TempDir()
+	code, _, errOut := rodarSA(t, nil, "classificar", "--slug", "agenda", "--porte", "micro", "--dest", dest, "--spec-app", filepath.Join(dest, "nao-existe.md"))
+	if code != 2 || !strings.Contains(errOut, "arquivo de entrada ausente") {
+		t.Fatalf("insumo ausente deve sair com 2: code=%d err=%s", code, errOut)
+	}
+	if _, err := os.Stat(filepath.Join(dest, "porte.json")); !os.IsNotExist(err) {
+		t.Fatalf("porte.json não deve existir: %v", err)
+	}
+}
+
+func TestStudioArchitectEspecificacaoHarnessExigeAsTresEntradas(t *testing.T) {
+	dest := destComEspec(t)
+	ins := t.TempDir()
+	for _, n := range []string{"spec.md", "bastao.md", "mestre.md"} {
+		escreverSA(t, ins, n, "# "+n+"\n")
+	}
+	if code, _, errOut := rodarSA(t, nil, "especificacao", "--dest", dest, "--harness"); code != 2 || !strings.Contains(errOut, "arquivo de entrada ausente") {
+		t.Fatalf("sem porte.json: code=%d err=%s", code, errOut)
+	}
+	if code, _, errOut := rodarSA(t, nil, "classificar", "--slug", "agenda", "--porte", "micro", "--dest", dest, "--spec-app", filepath.Join(ins, "spec.md"), "--bastao", filepath.Join(ins, "bastao.md"), "--spec-mestre", filepath.Join(ins, "mestre.md")); code != 0 {
+		t.Fatalf("classificar: %d %s", code, errOut)
+	}
+	if code, _, errOut := rodarSA(t, nil, "especificacao", "--dest", dest, "--harness"); code != 0 {
+		t.Fatalf("com as três entradas: %d %s", code, errOut)
+	}
+	if err := os.Remove(filepath.Join(ins, "mestre.md")); err != nil {
+		t.Fatal(err)
+	}
+	if code, _, _ := rodarSA(t, nil, "especificacao", "--dest", dest, "--harness"); code != 2 {
+		t.Fatalf("spec mestre sumiu: %d", code)
 	}
 }

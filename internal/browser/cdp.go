@@ -28,6 +28,8 @@ type clienteCDP struct {
 	conn net.Conn
 	r    *bufio.Reader
 	seq  int
+	// prazoPadrao vale quando o contexto não traz prazo (zero usa 45 segundos).
+	prazoPadrao time.Duration
 }
 
 // ConectarAlvoCDP localiza ou cria uma aba na porta CDP e abre a sessao WebSocket.
@@ -260,10 +262,16 @@ func (c *clienteCDP) Avaliar(ctx context.Context, expressao string) (string, err
 }
 
 func (c *clienteCDP) chamar(ctx context.Context, metodo string, params map[string]any) (json.RawMessage, error) {
-	if dl, ok := ctx.Deadline(); ok {
-		if dErr := c.conn.SetDeadline(dl); dErr != nil {
-			return nil, dErr
+	dl, ok := ctx.Deadline()
+	if !ok {
+		prazo := c.prazoPadrao
+		if prazo <= 0 {
+			prazo = 45 * time.Second
 		}
+		dl = time.Now().Add(prazo)
+	}
+	if dErr := c.conn.SetDeadline(dl); dErr != nil {
+		return nil, dErr
 	}
 	c.seq++
 	id := c.seq

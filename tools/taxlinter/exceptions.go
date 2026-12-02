@@ -24,6 +24,28 @@ var allowedExceptions = map[string]map[string]bool{
 	"internal/studioarchitect/classificar_test.go": {
 		"macro": true,
 	},
+	// API depreciada do pacote internal/kraften (ExecutePipeline, PipelineDeps): contrato interno que o alias consome.
+	"internal/cli/kraften_deploy.go": {
+		"pipeline": true,
+	},
+	// Perfil gemini: rótulos do botão do modo executor na interface do Gemini (contrato externo).
+	"internal/geminicreator/perfil_gemini.json": {
+		"task":   true,
+		"tarefa": true,
+	},
+	// Nome do token --kf-surface-card (contrato do design system da Suíte).
+	"internal/studioaudit/uiux.go": {
+		"card": true,
+	},
+	"internal/studioaudit/uiux_extra_test.go": {
+		"card": true,
+	},
+	"internal/studioaudit/uiux_test.go": {
+		"card": true,
+	},
+	"internal/studioarchitect/fundar_test.go": {
+		"macro": true,
+	},
 	"internal/cli/studio_architect.go": {
 		"macro": true,
 	},

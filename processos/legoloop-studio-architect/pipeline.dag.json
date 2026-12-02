@@ -45,7 +45,7 @@
       "name": "Classificação do porte: o porte declarado decide o motor de persistência e a carga lazy das referências",
       "nature": "micro",
       "type": "script",
-      "command": ["legoloop", "studio-architect", "classificar", "--slug", "$SLUG", "--porte", "$PORTE", "--legado=$LEGADO", "--dest", ".", "--json"],
+      "command": ["legoloop", "studio-architect", "classificar", "--slug", "$SLUG", "--porte", "$PORTE", "--legado=$LEGADO", "--spec-app", "$SPEC_APP", "--bastao", "$BASTAO", "--spec-mestre", "$SPEC_MESTRE", "--dest", ".", "--json"],
       "ref": "legoloop studio-architect classificar",
       "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
       "timeout_sec": 30,

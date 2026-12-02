@@ -32,6 +32,9 @@ func contarArquivos(t *testing.T, dir string) int {
 		if err != nil {
 			return err
 		}
+		if d.IsDir() && DirTerceiros(d.Name()) {
+			return filepath.SkipDir
+		}
 		if !d.IsDir() {
 			total++
 		}
@@ -41,6 +44,32 @@ func contarArquivos(t *testing.T, dir string) int {
 		t.Fatalf("WalkDir: %v", err)
 	}
 	return total
+}
+
+// TestVarrerIgnoraDependenciasDeTerceiros prova que as pastas de dependência local
+// (.venv e node_modules), ignoradas pelo git, não entram no inventário.
+func TestVarrerIgnoraDependenciasDeTerceiros(t *testing.T) {
+	docs := filepath.Join(t.TempDir(), "docs")
+	for _, rel := range []string{
+		"intents/2026-12-02_INTENT_TESTE.md",
+		"edicoes/_ferramentas/.venv/Lib/site-packages/x/RECORD",
+		"edicoes/_ferramentas/remotion/node_modules/y/index.js",
+	} {
+		arq := filepath.Join(docs, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(arq), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(arq, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	entradas, err := Varrer(docs)
+	if err != nil {
+		t.Fatalf("Varrer: %v", err)
+	}
+	if len(entradas) != 1 || entradas[0].Caminho != "intents/2026-12-02_INTENT_TESTE.md" {
+		t.Fatalf("esperava só o INTENT, veio %+v", entradas)
+	}
 }
 
 // TestClassificaTodosArquivos prova a cobertura total do inventário de docs/.

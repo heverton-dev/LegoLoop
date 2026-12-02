@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/heverton-dev/LegoLoop/internal/geminicreator"
@@ -100,5 +101,48 @@ func TestCmdGeminiCreatorComPromptsAfunilamentoV2(t *testing.T) {
 	}, Deps{Stdout: &outErr, Stderr: &errErr})
 	if codeErr != 1 {
 		t.Fatalf("esperava exit 1 para JSON invalido, obteve %d", codeErr)
+	}
+}
+
+func TestCmdGeminiCreatorPerfilDesconhecidoFalhaAntesDoNavegador(t *testing.T) {
+	casa := t.TempDir()
+	t.Setenv("HOME", casa)
+	t.Setenv("USERPROFILE", casa)
+	dir := t.TempDir()
+	spec := filepath.Join(dir, "spec_01_app.md")
+	mestre := filepath.Join(dir, "mestre.md")
+	_ = os.WriteFile(spec, []byte("# spec"), 0o600)
+	_ = os.WriteFile(mestre, []byte("# mestre"), 0o600)
+	var out, errBuf bytes.Buffer
+	code := cmdGeminiCreator(context.Background(), []string{"--spec", spec, "--mestre", mestre, "--saida", filepath.Join(dir, "out"), "--perfil", "nao-existe"}, Deps{Stdout: &out, Stderr: &errBuf})
+	if code != 1 || !strings.Contains(errBuf.String(), "chat-perfil mapear") {
+		t.Fatalf("perfil desconhecido deve sair com 1 citando chat-perfil mapear: code=%d err=%s", code, errBuf.String())
+	}
+}
+
+func TestUsoGeminiCreatorCitaOPerfil(t *testing.T) {
+	if !strings.Contains(usoGeminiCreator, "--perfil ID") {
+		t.Fatal("o uso deve documentar --perfil")
+	}
+}
+
+func TestCmdGeminiCreatorImprimeAvisoDeRodadasNoGeminiApp(t *testing.T) {
+	dir := t.TempDir()
+	spec, mestre := filepath.Join(dir, "spec_01_app.md"), filepath.Join(dir, "mestre.md")
+	_ = os.WriteFile(spec, []byte("# spec"), 0o600)
+	_ = os.WriteFile(mestre, []byte("# mestre"), 0o600)
+	casos := []struct {
+		rodadas string
+		avisa   bool
+	}{{"2", true}, {"0", false}}
+	for _, c := range casos {
+		var out, errBuf bytes.Buffer
+		code := cmdGeminiCreator(context.Background(), []string{"--alvo", "gemini-app", "--spec", spec, "--mestre", mestre, "--saida", filepath.Join(dir, "out"+c.rodadas), "--rodadas", c.rodadas, "--dry-run"}, Deps{Stdout: &out, Stderr: &errBuf})
+		if code != 0 {
+			t.Fatalf("rodadas %s: o aviso não muda o exit: %d %s", c.rodadas, code, errBuf.String())
+		}
+		if tem := strings.Contains(errBuf.String(), "rodadas ignoradas no alvo gemini-app"); tem != c.avisa {
+			t.Fatalf("rodadas %s: aviso=%v, stderr=%q", c.rodadas, tem, errBuf.String())
+		}
 	}
 }

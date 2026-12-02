@@ -30,6 +30,9 @@ type Config struct {
 	CriarLauncher bool
 	CriarDNS      bool
 	DryRun        bool
+	// ExigirAuditoria liga a trava dos três recibos de auditoria. DirAuditoria troca a pasta dos recibos.
+	ExigirAuditoria bool
+	DirAuditoria    string
 }
 
 // Deps permite injetar transporte HTTP, SSH e sonda HTTP em testes hermeticos.
@@ -74,6 +77,9 @@ func Executar(cfg Config, deps Deps) (ReciboDeploy, error) {
 	if cfg.DryRun {
 		rec.Status = "dry-run"
 		return rec, gravarReciboSeguro(cfg.DirSaida, rec)
+	}
+	if err := exigirAuditorias(cfg, meta.Slug); err != nil {
+		return rec, err
 	}
 	return concluirExecucaoReal(cfg, deps, perfil, meta, rec)
 }

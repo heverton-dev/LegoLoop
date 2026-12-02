@@ -21,6 +21,9 @@ var ErrMatrizInvalida = errors.New("studioarchitect: matriz de rastreabilidade i
 // ErrEspecSemAprovo sinaliza especificação sem aprovação humana registrada.
 var ErrEspecSemAprovo = errors.New("studioarchitect: especificação sem aprovação")
 
+// ErrInsumoAusente sinaliza arquivo de entrada (spec do app ou bastão) ausente ou ilegível.
+var ErrInsumoAusente = errors.New("studioarchitect: arquivo de entrada ausente")
+
 // ErrDestExistente sinaliza arquivo que a fundação recusa sobrescrever.
 var ErrDestExistente = errors.New("studioarchitect: arquivo existente em dest")
 
@@ -105,6 +108,12 @@ type Config struct {
 	Slug   string
 	Porte  Porte
 	Legado bool
+	// Edge marca o app PWA de mobilidade, mídia ou hardware local, ou sem conexão contínua ([EDGE-OFFLINE]).
+	Edge bool
+	// SpecApp e Bastao são caminhos de entrada do agente; o n01 registra o SHA-256 de cada um.
+	SpecApp    string
+	Bastao     string
+	SpecMestre string
 	// Dest é a pasta do projeto. O Processo escreve só dentro dela.
 	Dest string
 	// Dominio substitui o domínio de exemplo do template de stack. Vazio mantém o do template.
@@ -125,6 +134,12 @@ type Fundacao struct {
 	Arquivos []ArquivoFundado `json:"arquivos"`
 }
 
+// Ref guarda o caminho e o SHA-256 de um arquivo de entrada.
+type Ref struct {
+	Caminho string `json:"caminho"`
+	SHA256  string `json:"sha256"`
+}
+
 // Classificacao é o artefato porte.json emitido pelo nó n01.
 type Classificacao struct {
 	Slug   string `json:"slug"`
@@ -132,6 +147,11 @@ type Classificacao struct {
 	Tier   int    `json:"tier"`  // 1, 2 ou 3
 	Motor  string `json:"motor"` // json_atomico, sqlite_wal ou postgres_pgx
 	Legado bool   `json:"legado"`
+	Edge   bool   `json:"edge,omitempty"`
+	// SpecApp e Bastao guardam o caminho e o SHA-256 das entradas do agente (AC-E01.7).
+	SpecApp    *Ref `json:"spec_app,omitempty"`
+	Bastao     *Ref `json:"bastao,omitempty"`
+	SpecMestre *Ref `json:"spec_mestre,omitempty"`
 	// Modulos lista as referências que cada nó carrega (carga lazy).
 	Modulos map[string][]string `json:"modulos"`
 }

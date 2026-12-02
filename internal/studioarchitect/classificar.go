@@ -1,6 +1,8 @@
 package studioarchitect
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -40,16 +42,21 @@ func slugValido(s string) bool {
 }
 
 // modulosPorNo devolve a carga lazy: cada nó carrega só as referências dele.
-func modulosPorNo(legado bool) map[string][]string {
+// O porte ativa TIER-DB (Tier 2 e 3). A flag edge ativa EDGE-OFFLINE (AC-CTX-001).
+func modulosPorNo(tier int, legado, edge bool) map[string][]string {
 	n02 := []string{"CORE-GO", "CORE-OPS"}
+	n04 := []string{"CORE-GO", "CORE-UI"}
+	if tier >= 2 {
+		n02 = append(n02, "TIER-DB")
+		n04 = append(n04, "TIER-DB")
+	}
 	if legado {
 		n02 = append(n02, "REFACTOR")
 	}
-	return map[string][]string{
-		"n02": n02,
-		"n04": {"CORE-GO", "CORE-UI"},
-		"n05": {"QUALITY"},
+	if edge {
+		n04 = append(n04, "EDGE-OFFLINE")
 	}
+	return map[string][]string{"n02": n02, "n04": n04, "n05": {"QUALITY"}}
 }
 
 // calcular valida a entrada e monta a classificação sem tocar o disco.
@@ -67,8 +74,22 @@ func calcular(cfg Config) (Classificacao, error) {
 		Tier:    tier,
 		Motor:   motor,
 		Legado:  cfg.Legado,
-		Modulos: modulosPorNo(cfg.Legado),
+		Edge:    cfg.Edge,
+		Modulos: modulosPorNo(tier, cfg.Legado, cfg.Edge),
 	}, nil
+}
+
+// refDoArquivo lê o arquivo de entrada e devolve o caminho e o SHA-256. Caminho vazio não gera referência.
+func refDoArquivo(caminho string) (*Ref, error) {
+	if caminho == "" {
+		return nil, nil
+	}
+	raw, err := os.ReadFile(caminho)
+	if err != nil {
+		return nil, fmt.Errorf("%w: %s", ErrInsumoAusente, caminho)
+	}
+	soma := sha256.Sum256(raw)
+	return &Ref{Caminho: filepath.ToSlash(caminho), SHA256: hex.EncodeToString(soma[:])}, nil
 }
 
 // Classificar executa o nó n01: valida o porte e o slug, grava porte.json em
@@ -76,6 +97,15 @@ func calcular(cfg Config) (Classificacao, error) {
 func Classificar(cfg Config) (Classificacao, error) {
 	c, err := calcular(cfg)
 	if err != nil {
+		return Classificacao{}, err
+	}
+	if c.SpecApp, err = refDoArquivo(cfg.SpecApp); err != nil {
+		return Classificacao{}, err
+	}
+	if c.Bastao, err = refDoArquivo(cfg.Bastao); err != nil {
+		return Classificacao{}, err
+	}
+	if c.SpecMestre, err = refDoArquivo(cfg.SpecMestre); err != nil {
 		return Classificacao{}, err
 	}
 	if err := gravarJSON(cfg.Dest, arquivoPorte, c); err != nil {
@@ -114,6 +144,35 @@ func gravarBytes(dest, nome string, raw []byte) error {
 	}
 	if err := os.Rename(tmp, alvo); err != nil {
 		return errors.Join(err, os.Remove(tmp))
+	}
+	return nil
+}
+
+// ValidarEntradasHarness é o gate do n02 no modo harness: porte.json precisa trazer spec_app, bastao e
+// spec_mestre, e cada arquivo precisa existir com o SHA-256 registrado. Qualquer falha dá ErrInsumoAusente.
+func ValidarEntradasHarness(dest string) error {
+	raw, err := lerDentro(dest, arquivoPorte)
+	if err != nil {
+		return fmt.Errorf("%w: %s: %v", ErrInsumoAusente, arquivoPorte, err)
+	}
+	var c Classificacao
+	if err := json.Unmarshal(raw, &c); err != nil {
+		return fmt.Errorf("%w: %s inválido: %v", ErrInsumoAusente, arquivoPorte, err)
+	}
+	for _, e := range []struct {
+		nome string
+		ref  *Ref
+	}{{"spec_app", c.SpecApp}, {"bastao", c.Bastao}, {"spec_mestre", c.SpecMestre}} {
+		if e.ref == nil {
+			return fmt.Errorf("%w: %s ausente em %s", ErrInsumoAusente, e.nome, arquivoPorte)
+		}
+		atual, err := refDoArquivo(e.ref.Caminho)
+		if err != nil {
+			return err
+		}
+		if atual.SHA256 != e.ref.SHA256 {
+			return fmt.Errorf("%w: sha256 de %s não confere com %s", ErrInsumoAusente, e.nome, arquivoPorte)
+		}
 	}
 	return nil
 }

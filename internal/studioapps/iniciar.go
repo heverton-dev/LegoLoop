@@ -1,0 +1,250 @@
+package studioapps
+
+import (
+	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"errors"
+	"fmt"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/browser"
+)
+
+// Iniciar escolhe o modo e, na automação, o chat e a conta; depois grava MODO.json em cfg.Dest.
+// Flag completa pula a pergunta. Via agente devolve a próxima pergunta em Resultado.Pendente e não grava.
+// [0] cancelar devolve Resultado.Cancelado, sem erro e sem arquivo.
+func Iniciar(ctx context.Context, cfg Config, d Deps) (Resultado, error) {
+	if d.Perguntador == nil {
+		d.Perguntador = PerguntadorPendente{}
+	}
+	if d.Agora == nil {
+		d.Agora = time.Now
+	}
+	e := Escolha{SchemaVersion: SchemaModo, Via: cfg.Via}
+	modo, fim, err := obterModo(ctx, cfg, d)
+	if err != nil || fim != nil {
+		return resultadoDe(fim), err
+	}
+	e.Modo = modo
+	if modo == ModoAutomacao {
+		if fim, err = obterChatEConta(ctx, cfg, d, &e); err != nil || fim != nil {
+			return resultadoDe(fim), err
+		}
+	}
+	if e.Mestre, err = refDoArquivo(cfg.Mestre); err != nil {
+		return Resultado{}, err
+	}
+	e.CriadoEm = d.Agora().UTC().Format(time.RFC3339)
+	if err := gravarModo(cfg.Dest, e); err != nil {
+		return Resultado{}, err
+	}
+	return Resultado{Escolha: &e}, nil
+}
+
+func resultadoDe(fim *Resultado) Resultado {
+	if fim == nil {
+		return Resultado{}
+	}
+	return *fim
+}
+
+// perguntar faz a pergunta e confere a resposta contra as opções. O Resultado devolvido encerra Iniciar.
+func perguntar(ctx context.Context, d Deps, p Pergunta) (string, *Resultado, error) {
+	valor, err := d.Perguntador.Perguntar(ctx, p)
+	switch {
+	case errors.Is(err, ErrPerguntaPendente):
+		return "", &Resultado{Pendente: &p}, nil
+	case errors.Is(err, ErrCancelado):
+		return "", &Resultado{Cancelado: true}, nil
+	case err != nil:
+		return "", nil, fmt.Errorf("studioapps: pergunta %s: %w", p.ID, err)
+	}
+	if len(p.Opcoes) == 0 && strings.TrimSpace(valor) != "" {
+		return strings.TrimSpace(valor), nil, nil
+	}
+	for _, o := range p.Opcoes {
+		if o.Valor == valor {
+			return valor, nil, nil
+		}
+	}
+	return "", nil, fmt.Errorf("%w: %q em %s", ErrRespostaInvalida, valor, p.ID)
+}
+
+func obterModo(ctx context.Context, cfg Config, d Deps) (Modo, *Resultado, error) {
+	if cfg.Modo != "" {
+		if m := Modo(cfg.Modo); m == ModoAutomacao || m == ModoHarness {
+			return m, nil, nil
+		}
+		return "", nil, fmt.Errorf("%w: %q", ErrModoInvalido, cfg.Modo)
+	}
+	valor, fim, err := perguntar(ctx, d, Pergunta{
+		ID:    "modo",
+		Texto: "Como executar o macroprocesso legoloop-studio-apps?",
+		Opcoes: []Opcao{
+			{Valor: string(ModoAutomacao), Rotulo: "automação externa (Chrome 9222)"},
+			{Valor: string(ModoHarness), Rotulo: "dentro do harness"},
+		},
+		Sugestao: string(ModoAutomacao),
+	})
+	return Modo(valor), fim, err
+}
+
+func carregarCardapio(d Deps) (browser.Cardapio, error) {
+	if d.Cardapio == nil {
+		return browser.Cardapio{}, nil
+	}
+	return d.Cardapio()
+}
+
+func obterChatEConta(ctx context.Context, cfg Config, d Deps, e *Escolha) (*Resultado, error) {
+	c, err := carregarCardapio(d)
+	if err != nil {
+		return nil, err
+	}
+	if cfg.Chat != "" && !slices.Contains(c.Chats(), cfg.Chat) && d.NovoChat != nil {
+		if fim, err := registrarChatNovo(ctx, &cfg, d); err != nil || fim != nil {
+			return fim, err
+		}
+		if c, err = carregarCardapio(d); err != nil {
+			return nil, err
+		}
+	}
+	chat, fim, err := obterChat(ctx, cfg, d, c)
+	if err != nil || fim != nil {
+		return fim, err
+	}
+	e.ChatID = chat
+	par, fim, err := obterConta(ctx, cfg, d, c.ParesComLogin(chat), chat)
+	if err != nil || fim != nil {
+		return fim, err
+	}
+	e.ContaDir, e.ContaNome = par.ContaDir, par.ContaNome
+	return nil, nil
+}
+
+// registrarChatNovo leva um chat sem perfil pelo mapa: pergunta a URL e a conta, depois mapeia, testa
+// e registra o par (NovoChat). Via agente devolve a pergunta pendente.
+func registrarChatNovo(ctx context.Context, cfg *Config, d Deps) (*Resultado, error) {
+	url := strings.TrimSpace(cfg.URL)
+	if url == "" {
+		v, fim, err := perguntar(ctx, d, Pergunta{ID: "url", Texto: "Qual a URL https do chat " + cfg.Chat + "? Ele ainda não tem perfil."})
+		if err != nil || fim != nil {
+			return fim, err
+		}
+		url = v
+	}
+	if d.Contas == nil {
+		return nil, errors.New("studioapps: sem fonte de contas para mapear o chat novo")
+	}
+	contas, err := d.Contas()
+	if err != nil {
+		return nil, err
+	}
+	conta, fim, err := escolherContaDaPasta(ctx, *cfg, d, contas)
+	if err != nil || fim != nil {
+		return fim, err
+	}
+	if err := d.NovoChat(ctx, cfg.Chat, url, conta); err != nil {
+		return nil, fmt.Errorf("studioapps: novo chat %s: %w", cfg.Chat, err)
+	}
+	cfg.Conta = conta.Diretorio
+	return nil, nil
+}
+
+func escolherContaDaPasta(ctx context.Context, cfg Config, d Deps, contas []browser.PerfilConta) (browser.PerfilConta, *Resultado, error) {
+	if q := strings.ToLower(strings.TrimSpace(cfg.Conta)); q != "" {
+		for _, c := range contas {
+			if strings.ToLower(c.Nome) == q || strings.ToLower(c.Diretorio) == q || strings.ToLower(c.Email) == q {
+				return c, nil, nil
+			}
+		}
+		return browser.PerfilConta{}, nil, fmt.Errorf("%w: %q", browser.ErrPerfilNaoEncontrado, cfg.Conta)
+	}
+	opcoes := make([]Opcao, len(contas))
+	for i, c := range contas {
+		opcoes[i] = Opcao{Valor: c.Diretorio, Rotulo: c.Nome}
+	}
+	valor, fim, err := perguntar(ctx, d, Pergunta{ID: "conta", Texto: "Com qual conta mapear e testar o chat?", Opcoes: opcoes})
+	if err != nil || fim != nil {
+		return browser.PerfilConta{}, fim, err
+	}
+	for _, c := range contas {
+		if c.Diretorio == valor {
+			return c, nil, nil
+		}
+	}
+	return browser.PerfilConta{}, nil, fmt.Errorf("%w: %q em conta", ErrRespostaInvalida, valor)
+}
+
+func obterChat(ctx context.Context, cfg Config, d Deps, c browser.Cardapio) (string, *Resultado, error) {
+	chats := c.Chats()
+	if len(chats) == 0 {
+		return "", nil, fmt.Errorf("%w (cardapio sem chat)", ErrChatDesconhecido)
+	}
+	if cfg.Chat != "" {
+		for _, ch := range chats {
+			if ch == cfg.Chat {
+				return ch, nil, nil
+			}
+		}
+		return "", nil, fmt.Errorf("%w: %q", ErrChatDesconhecido, cfg.Chat)
+	}
+	opcoes := make([]Opcao, len(chats))
+	for i, ch := range chats {
+		opcoes[i] = Opcao{Valor: ch, Rotulo: ch}
+	}
+	return perguntar(ctx, d, Pergunta{ID: "chat", Texto: "Em qual chat executar?", Opcoes: opcoes, Sugestao: chats[0]})
+}
+
+func obterConta(ctx context.Context, cfg Config, d Deps, pares []browser.Par, chat string) (browser.Par, *Resultado, error) {
+	if len(pares) == 0 {
+		return browser.Par{}, nil, fmt.Errorf("%w: nenhuma conta no chat %s; rode chat-perfil testar", ErrContaSemLogin, chat)
+	}
+	if cfg.Conta != "" {
+		for _, p := range pares {
+			if q := strings.ToLower(strings.TrimSpace(cfg.Conta)); strings.ToLower(p.ContaNome) == q || strings.ToLower(p.ContaDir) == q {
+				return p, nil, nil
+			}
+		}
+		return browser.Par{}, nil, fmt.Errorf("%w: %q no chat %s", ErrContaSemLogin, cfg.Conta, chat)
+	}
+	opcoes := make([]Opcao, len(pares))
+	for i, p := range pares {
+		opcoes[i] = Opcao{Valor: p.ContaDir, Rotulo: rotuloDaConta(p)}
+	}
+	valor, fim, err := perguntar(ctx, d, Pergunta{ID: "conta", Texto: "Com qual conta executar?", Opcoes: opcoes, Sugestao: pares[0].ContaDir})
+	if err != nil || fim != nil {
+		return browser.Par{}, fim, err
+	}
+	for _, p := range pares {
+		if p.ContaDir == valor {
+			return p, nil, nil
+		}
+	}
+	return browser.Par{}, nil, fmt.Errorf("%w: %q em conta", ErrRespostaInvalida, valor)
+}
+
+func rotuloDaConta(p browser.Par) string {
+	if p.Plano == "" {
+		return p.ContaNome
+	}
+	return p.ContaNome + " (" + p.Plano + ")"
+}
+
+// refDoArquivo lê o arquivo e devolve o caminho e o SHA-256.
+func refDoArquivo(caminho string) (Ref, error) {
+	raw, err := os.ReadFile(caminho)
+	if err != nil {
+		return Ref{}, fmt.Errorf("studioapps: spec mestre ilegivel (%s): %w", caminho, err)
+	}
+	soma := sha256.Sum256(raw)
+	return Ref{Caminho: filepath.ToSlash(caminho), SHA256: hex.EncodeToString(soma[:])}, nil
+}
+
+// gravarModo grava MODO.json de forma atômica em dest.
+func gravarModo(dest string, e Escolha) error { return gravarJSON(dest, ArquivoModo, e) }

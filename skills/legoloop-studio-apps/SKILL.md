@@ -1,6 +1,6 @@
 ---
 name: legoloop-studio-apps
-description: Macroprocesso composto da Suíte Studio que encadeia preparação da sessão Chrome 9222 (legoloop-browser-automation), descoberta e auditoria de especificações (legoloop-studio-discovery), fabricação automatizada (legoloop-studio-creator) e publicação em produção (legoloop-studio-deploy).
+description: Macroprocesso composto da Suíte Studio que encadeia preparação da sessão Chrome 9222 (legoloop-browser-automation), descoberta e auditoria de especificações (legoloop-studio-discovery), fabricação automatizada (legoloop-studio-creator) e publicação em produção (legoloop-studio-deploy), agora com gate do architect, três auditorias, smoke test e catálogo local.
 consumes: Artifact:Home
 produces: Artifact:DeployReceipt
 artifact: DEPLOY_RECEIPT.json
@@ -10,15 +10,33 @@ gate: file_exists('DEPLOY_RECEIPT.json')
 # Skill `legoloop-studio-apps`
 
 ## Quando usar
-Use esta Skill quando quiser executar o Processo composto completo de uma onda da Suíte Studio do início ao fim: escolher a conta do navegador, descobrir e auditar as especificações da onda, fabricar os pacotes `.zip` e publicar em produção.
+Use esta Skill para executar uma onda da Suíte Studio do início ao fim: escolher o modo, descobrir e auditar as especificações, fabricar o pacote `.zip`, auditar, publicar, conferir em produção e registrar no catálogo local.
 
-## Cadeia oficial de subprocessos
-1. `legoloop-browser-automation` (`BROWSER_SESSION.json`): lista/seleciona a conta Google e valida a sessão na porta 9222.
-2. `legoloop-studio-discovery` (`wave_manifest.json` + `DISCOVERY_RECEIPT.json`): ranqueia Top 50 para Top 10, valida contraste AAA/paleta e audita as `N+1` entregas.
-3. `legoloop-studio-creator` (`CREATOR_RECEIPT.json`): consome `--spec`, `--mestre`, `--bastao` e `--dir-specs` em modo `--lote`, salvando os pacotes em `pacotes/para-deploy/`.
-4. `legoloop-studio-deploy` (`DEPLOY_RECEIPT.json`): publica cada pacote com `.env` seguro, Docker/Swarm e GitHub satélite, movendo para `pacotes/em-producao/`.
+## Dois modos (MODO.json)
+- `legoloop studio-apps iniciar [--modo automacao|harness] [--chat ID] [--conta NOME] [--json] [--dest DIR]` grava `MODO.json`. Sem `--modo`, o comando pergunta.
+- `automacao`: o DAG em `processos/legoloop-studio-apps/` fabrica o app no chat do navegador (Chrome 9222).
+- `harness`: o DAG em `processos/legoloop-studio-apps-harness/` fabrica o app com o `legoloop-studio-architect`, sem navegador.
+- `legoloop studio-apps harness --bastao ARQ [--manifesto ARQ] [--specs DIR]` roda o modo harness, um app por vez, e grava `HARNESS_RECEIPT.json`.
+- `legoloop studio-apps confirmar --modo MODO --dest DIR` é o nó `n00`: reprova se `MODO.json` indicar o outro modo.
+
+## Os 11 nós da automação (o harness segue a mesma ordem a partir de n05)
+1. `n00_confirmar_modo`: `studio-apps confirmar`.
+2. `n01_browser_automation`: sessão Chrome 9222 e conta Google (`BROWSER_SESSION.json`).
+3. `n02_studio_discovery`: onda e `DISCOVERY_RECEIPT.json`.
+4. `n03_studio_creator`: `studio-creator` com `--prompts-afunilamento docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json` (caminho explícito, pois o padrão só resolve a partir da raiz).
+5. `n04_gate_architect`: `studio-architect gate` sobre o zip extraído.
+6. `n05_auditoria_uiux`, `n06_auditoria_ciber`, `n07_auditoria_estresse`: `studio-audit <uiux|ciber|estresse> --dest DIR --slug SLUG --zip ZIP`. Cada um grava `AUDITORIA_<TIPO>.json` com o SHA-256 do zip.
+7. `n08_studio_deploy`: depende dos três recibos. Sem recibo aprovado ou com o zip alterado, o deploy para (`--sem-auditoria MOTIVO` dispensa, com o motivo no stderr).
+8. `n09_smoke_producao`: `studio-deploy smoke --slug SLUG --url https://HOST/` confere HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais e a rota Traefik. Grava `SMOKE_RECEIPT.json`.
+9. `n10_catalogo`: `studio-catalogo registrar --slug SLUG --dest DIR` acrescenta ou atualiza o item em `pacotes/CATALOGO_SUITE.json`.
+
+## Quando algo reprova
+- Auditoria reprovada: o comando grava `CORRECOES_<slug>.md`, sai com 1 e sugere `legoloop anticorpos registrar`. Reenvie com `legoloop studio-creator --perfil ID --conta NOME --correcoes ARQ` (0 rodadas, salvo `--rodadas` explícito).
+- Smoke reprovado: `legoloop studio-deploy reverter --slug SLUG --zip NOME.zip --em-producao DIR --para-deploy DIR` roda `docker service rollback`, devolve o zip a `pacotes/para-deploy/` e grava `SMOKE_RECEIPT.json` com `status: revertido`. Os dois comandos aceitam `--dry-run`.
 
 ## Invariantes
-- Pasta oficial de referências normativas: `C:\Users\trcnologia\Desktop\LegoLoop\docs\references\ref-legoloop-studio-apps` (`spec_suite_studio_apps.md`, `PROMPT_MESTRE_NOVO_APP.md`, `INCLUIR_TODO_PROMPT_NOVO.md`).
-- Nunca pule a auditoria do `legoloop-studio-discovery` (`DISCOVERY_RECEIPT.json`) antes de fabricar pacotes.
-- Nunca exponha senhas ou tokens do `.env` no chat; o acesso Google usa apenas cookies persistidos pelo `legoloop-browser-automation`.
+- Pasta oficial de referências normativas: `docs/references/ref-legoloop-studio-apps` (`spec_suite_studio_apps_v8.md`, `PROMPT_MESTRE_NOVO_APP.md`, `INCLUIR_TODO_PROMPT_NOVO.md`).
+- Nunca pule a auditoria do `legoloop-studio-discovery` antes de fabricar pacotes.
+- Nunca exponha senhas ou tokens no chat. `MODO.json`, perfis, cardápio e recibos não guardam credencial.
+- Toda chamada `ssh` usa `BatchMode=yes`, `ConnectTimeout=8`, `ServerAliveInterval=5`, `ServerAliveCountMax=2` e prazo de execução.
+- O catálogo de produção do Launcher nunca é tocado: `studio-catalogo` escreve só no arquivo local.

@@ -1,0 +1,197 @@
+package cli
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/browser"
+	"github.com/heverton-dev/LegoLoop/internal/chatperfil"
+	"github.com/heverton-dev/LegoLoop/internal/studioapps"
+)
+
+const usoStudioApps = `uso: legoloop studio-apps <subcomando> [opções]
+
+Subcomandos:
+  iniciar [--modo automacao|harness] [--chat ID] [--conta NOME] [--url URL] [--dest DIR] [--mestre ARQ] [--json]
+                                        escolhe o modo, o chat e a conta e grava MODO.json
+  harness --bastao ARQ [--manifesto ARQ] [--dest DIR] [--mestre ARQ] [--specs DIR] [--porte P]
+                                        modo harness: um app por vez no architect; grava HARNESS_RECEIPT.json
+  confirmar --modo automacao|harness [--dest DIR] [--raiz DIR]
+                                        n00 de cada Processo: confere MODO.json; sai com 1 se não serve
+  fechar [--dest DIR] [--raiz DIR]      fechamento: marca ultimo_uso_em no par da escolha
+  cardapio <listar|registrar|remover>   pares conta e chat  [--conta NOME --chat ID --plano TEXTO] [--json]
+
+Saída 0 = ok, 1 = reprovado ou falha, 2 = uso incorreto, 3 = pergunta pendente (só com --json).
+`
+
+// mestrePadrao é a spec v8 registrada como referência da suíte.
+const mestrePadrao = "docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md"
+
+// cmdStudioApps é a porta de entrada do macroprocesso legoloop-studio-apps.
+func cmdStudioApps(ctx context.Context, args []string, d Deps) int {
+	if len(args) == 0 {
+		fmt.Fprint(d.Stderr, usoStudioApps)
+		return 2
+	}
+	switch args[0] {
+	case "iniciar":
+		return studioAppsIniciar(ctx, args[1:], d)
+	case "harness":
+		return studioAppsHarness(ctx, args[1:], d)
+	case "confirmar":
+		return studioAppsConfirmar(args[1:], d)
+	case "fechar":
+		return studioAppsFechar(args[1:], d)
+	case "cardapio":
+		return cmdStudioAppsCardapio(args[1:], d)
+	}
+	fmt.Fprintf(d.Stderr, "studio-apps: subcomando desconhecido %q\n\n%s", args[0], usoStudioApps)
+	return 2
+}
+
+func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
+	fs := newFlags("studio-apps iniciar", d)
+	modo := fs.String("modo", "", "automacao ou harness (vazio pergunta)")
+	chat := fs.String("chat", "", "id do chat do cardápio (vazio pergunta)")
+	conta := fs.String("conta", "", "conta com login no chat (vazio pergunta)")
+	dest := fs.String("dest", ".", "pasta que recebe MODO.json")
+	mestre := fs.String("mestre", mestrePadrao, "spec mestre (v8)")
+	url := fs.String("url", "", "url https de um chat sem perfil (vazio pergunta)")
+	comoJSON := fs.Bool("json", false, "via agente: saída em JSON e pergunta pendente com exit 3")
+	if fs.Parse(args) != nil || !jaulaFlags("studio-apps iniciar", d, map[string]string{"dest": *dest}) {
+		return 2
+	}
+	cfg := studioapps.Config{Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: *dest, Mestre: *mestre, URL: *url}
+	deps := studioapps.Deps{
+		Perguntador: studioapps.NovoPerguntadorTTY(d.Stdin, d.Stdout),
+		Cardapio:    func() (browser.Cardapio, error) { return browser.CarregarCardapio(d.Home) },
+	}
+	if *comoJSON {
+		cfg.Via, deps.Perguntador = studioapps.ViaAgente, studioapps.PerguntadorPendente{}
+	}
+	if *comoJSON || stdinInterativo(d.Stdin) {
+		deps.Contas = func() ([]browser.PerfilConta, error) { return browser.ListarPerfis(browser.PerfilPadrao(d.Home)) }
+		deps.NovoChat = novoChatPeloMapa(d)
+	}
+	res, err := studioapps.Iniciar(ctx, cfg, deps)
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "studio-apps iniciar: %v\n", err)
+		if errors.Is(err, studioapps.ErrModoInvalido) || errors.Is(err, studioapps.ErrChatDesconhecido) || errors.Is(err, studioapps.ErrContaSemLogin) {
+			return 2
+		}
+		return 1
+	}
+	return emitirResultadoIniciar(d, res, *comoJSON, *dest)
+}
+
+func emitirResultadoIniciar(d Deps, res studioapps.Resultado, comoJSON bool, dest string) int {
+	codigo := 0
+	if res.Pendente != nil {
+		codigo = 3
+	}
+	if comoJSON {
+		if escreverJSONBrowser(d, res) != 0 {
+			return 1
+		}
+		return codigo
+	}
+	switch {
+	case res.Cancelado:
+		fmt.Fprintln(d.Stdout, "cancelado: nada foi gravado")
+	case res.Escolha != nil:
+		e := res.Escolha
+		fmt.Fprintf(d.Stdout, "%s gravado em %s: modo=%s chat=%s conta=%s\n", studioapps.ArquivoModo, dest, e.Modo, e.ChatID, e.ContaNome)
+	}
+	return codigo
+}
+
+// stdinInterativo diz se a entrada é um terminal (dispositivo de caractere que não é o dispositivo nulo).
+func stdinInterativo(r io.Reader) bool {
+	f, ok := r.(*os.File)
+	if !ok || f == nil {
+		return false
+	}
+	fi, err := f.Stat()
+	if err != nil || fi.Mode()&os.ModeCharDevice == 0 {
+		return false
+	}
+	nulo, err := os.Stat(os.DevNull)
+	return err != nil || !os.SameFile(fi, nulo)
+}
+
+// novoChatPeloMapa leva um chat sem perfil pelo mapa: mapear, testar (que confirma o login e registra o par).
+func novoChatPeloMapa(d Deps) func(context.Context, string, string, browser.PerfilConta) error {
+	return func(ctx context.Context, chat, url string, conta browser.PerfilConta) error {
+		if !chatperfil.IDValido(chat) {
+			return fmt.Errorf("id de chat %q fora de a-z, 0-9 e hífen", chat)
+		}
+		if code := mapearEGravar(ctx, d, chatperfil.OpcoesMapa{ID: chat, Nome: chat, URL: url}, conta.Diretorio); code != 0 {
+			return fmt.Errorf("mapear falhou (exit %d)", code)
+		}
+		p, err := armazemDoHome(d).Carregar(chat)
+		if err != nil {
+			return err
+		}
+		if code := testarComSessao(ctx, d, p, conta); code != 0 {
+			return fmt.Errorf("teste de fumaça falhou (exit %d)", code)
+		}
+		return nil
+	}
+}
+
+// studioAppsConfirmar é o n00_confirmar_modo de cada DAG: sai com 0 só se MODO.json é íntegro e do modo esperado.
+func studioAppsConfirmar(args []string, d Deps) int {
+	fs := newFlags("studio-apps confirmar", d)
+	modo := fs.String("modo", "", "modo que o Processo aceita: automacao ou harness")
+	dest := fs.String("dest", ".", "pasta com MODO.json")
+	raiz := fs.String("raiz", "", "raiz dos caminhos relativos da spec (padrão: diretório atual)")
+	if fs.Parse(args) != nil || !jaulaFlags("studio-apps confirmar", d, map[string]string{"dest": *dest}) {
+		return 2
+	}
+	if m := studioapps.Modo(*modo); m != studioapps.ModoAutomacao && m != studioapps.ModoHarness {
+		fmt.Fprintln(d.Stderr, "studio-apps confirmar: informe --modo automacao ou harness")
+		return 2
+	}
+	e, err := studioapps.ConfirmarModo(*dest, studioapps.Modo(*modo), *raiz)
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "studio-apps confirmar: %v\n", err)
+		return 1
+	}
+	fmt.Fprintf(d.Stdout, "%s confere: modo=%s via=%s\n", studioapps.ArquivoModo, e.Modo, e.Via)
+	return 0
+}
+
+// studioAppsFechar marca o uso do par no cardápio depois que o macroprocesso conclui.
+func studioAppsFechar(args []string, d Deps) int {
+	fs := newFlags("studio-apps fechar", d)
+	dest := fs.String("dest", ".", "pasta com MODO.json")
+	raiz := fs.String("raiz", "", "raiz dos caminhos relativos da spec (padrão: diretório atual)")
+	if fs.Parse(args) != nil || !jaulaFlags("studio-apps fechar", d, map[string]string{"dest": *dest}) {
+		return 2
+	}
+	e, err := studioapps.ConfirmarModo(*dest, "", *raiz)
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "studio-apps fechar: %v\n", err)
+		return 1
+	}
+	if e.Modo == studioapps.ModoHarness {
+		fmt.Fprintln(d.Stdout, "fechado no modo harness: nenhum par usado")
+		return 0
+	}
+	c, err := browser.CarregarCardapio(d.Home)
+	if err == nil {
+		if err = studioapps.RegistrarUso(&c, e, time.Now()); err == nil {
+			err = c.Salvar(d.Home)
+		}
+	}
+	if err != nil {
+		fmt.Fprintf(d.Stderr, "studio-apps fechar: %v\n", err)
+		return 1
+	}
+	fmt.Fprintf(d.Stdout, "uso registrado: %s@%s\n", e.ContaDir, e.ChatID)
+	return 0
+}
