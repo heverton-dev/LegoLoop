@@ -17,6 +17,10 @@ type Opcoes struct {
 	Verbose  bool
 	// NoInstalar pula o rebuild e a troca do binário do PATH.
 	NoInstalar bool
+	// NoCofre pula a sincronização das skills do repositório com o Cofre (~/.aidd/canonical).
+	NoCofre bool
+	// Cofre troca a pasta do Cofre (vazio = ~/.aidd/canonical; usado em testes).
+	Cofre string
 	// Instalacao troca o rebuild e a instalação reais (nil = real; usado em testes).
 	Instalacao *Instalacao
 }
@@ -37,26 +41,28 @@ func Executar(ctx context.Context, stdout, stderr io.Writer, opt Opcoes) error {
 	if errCommit != nil && !errors.As(errCommit, &falhaPush) {
 		return errCommit
 	}
+	errs := []error{errCommit}
 	if opt.DryRun {
 		if !opt.NoInstalar {
 			fmt.Fprintln(stdout, "[dry-run] rebuild e instalação do binário previstos")
 		}
-		return errCommit
+	} else if !opt.NoInstalar {
+		errs = append(errs, instalarBinario(ctx, stdout, opt))
 	}
-	if opt.NoInstalar {
-		return errCommit
+	if !opt.NoCofre {
+		errs = append(errs, sincronizarCofreDoRepo(ctx, stdout, opt))
 	}
-	return errors.Join(errCommit, instalarBinario(ctx, stdout, opt))
+	return errors.Join(errs...)
 }
 
 func instalarBinario(ctx context.Context, stdout io.Writer, opt Opcoes) error {
 	inst := opt.Instalacao
 	if inst == nil {
-		out, err := exec.CommandContext(ctx, "git", "rev-parse", "--show-toplevel").CombinedOutput()
+		raiz, err := raizDoRepo(ctx)
 		if err != nil {
-			return fmt.Errorf("raiz do repositório: %s", strings.TrimSpace(string(out)))
+			return err
 		}
-		inst = &Instalacao{Raiz: strings.TrimSpace(string(out))}
+		inst = &Instalacao{Raiz: raiz}
 	}
 	return inst.Executar(ctx, stdout)
 }

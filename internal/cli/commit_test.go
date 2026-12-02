@@ -53,3 +53,11 @@ func TestCommitForaDeRepositorioSaiComUm(t *testing.T) {
 		t.Fatalf("code=%d", code)
 	}
 }
+
+func TestCommitAceitaNoCofreEMostraNoDryRun(t *testing.T) {
+	repoTemporarioComMudanca(t)
+	var out, errBuf bytes.Buffer
+	if code := cmdCommit(context.Background(), []string{"--dry-run", "--no-instalar", "--no-cofre"}, Deps{Stdout: &out, Stderr: &errBuf}); code != 0 {
+		t.Fatalf("code=%d err=%q", code, errBuf.String())
+	}
+}
