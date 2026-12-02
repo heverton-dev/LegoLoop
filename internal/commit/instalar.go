@@ -56,7 +56,7 @@ func (i *Instalacao) Executar(ctx context.Context, stdout io.Writer) error {
 		procurar = exec.LookPath
 	}
 	saida := filepath.Join(i.Raiz, "bin", nomeBinario())
-	if err := construir(ctx, i.Raiz, saida); err != nil {
+	if err := construirETrocar(ctx, construir, i.Raiz, saida); err != nil {
 		return fmt.Errorf("rebuild falhou: %w", err)
 	}
 	fmt.Fprintf(stdout, "Binário reconstruído: %s\n", saida)
@@ -75,6 +75,21 @@ func (i *Instalacao) Executar(ctx context.Context, stdout io.Writer) error {
 	}
 	fmt.Fprintf(stdout, "Binário do PATH atualizado: %s (anterior em %s). Agora reinicie o Studio e o servidor MCP, que seguem com o binário velho na memória.\n", destino, filepath.Base(anterior))
 	return nil
+}
+
+// construirETrocar compila para <saida>.build e troca saida por renomeação: o bin/legoloop.exe pode estar em
+// uso por outro processo, e o go build não sobrescreve executável em uso. O temporário nunca fica.
+func construirETrocar(ctx context.Context, construir func(context.Context, string, string) error, raiz, saida string) (err error) {
+	if err := os.MkdirAll(filepath.Dir(saida), 0o755); err != nil {
+		return err
+	}
+	tmp := saida + ".build"
+	defer func() { err = errors.Join(err, removerSeExiste(tmp)) }()
+	if err := construir(ctx, raiz, tmp); err != nil {
+		return err
+	}
+	_, err = trocarBinario(saida, tmp)
+	return err
 }
 
 func mesmoArquivo(a, b string) bool {

@@ -109,8 +109,13 @@ func TestInstalarQuandoOPathApontaParaOProprioBinDoRepoNaoCopia(t *testing.T) {
 	if err := inst.Executar(context.Background(), &bytes.Buffer{}); err != nil || ler(t, proprio) != "novo" {
 		t.Fatalf("err=%v conteúdo=%q", err, ler(t, proprio))
 	}
-	if _, err := os.Stat(proprio + ".old"); err == nil {
-		t.Fatal("sem cópia, sem .old")
+	// o PATH já aponta para o bin/: não há segunda cópia, só o antigo do bin/ guardado em .old
+	if ler(t, proprio+".old") != "antigo" {
+		t.Fatal("o bin/ antigo deve ficar em .old")
+	}
+	achados, err := filepath.Glob(proprio + ".old.*")
+	if err != nil || len(achados) != 0 {
+		t.Fatalf("sem segunda troca: %v %v", achados, err)
 	}
 }
 

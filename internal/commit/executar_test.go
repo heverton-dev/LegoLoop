@@ -44,9 +44,12 @@ func repoComRemoto(t *testing.T) (repo, remoto string) {
 
 func instalacaoFalsa(raiz string, chamadas *int) *commit.Instalacao {
 	return &commit.Instalacao{
-		Raiz:      raiz,
-		Construir: func(context.Context, string, string) error { *chamadas++; return nil },
-		Procurar:  func(string) (string, error) { return "", os.ErrNotExist },
+		Raiz: raiz,
+		Construir: func(_ context.Context, _, saida string) error {
+			*chamadas++
+			return os.WriteFile(saida, []byte("binario-falso"), 0o755)
+		},
+		Procurar: func(string) (string, error) { return "", os.ErrNotExist },
 	}
 }
 
@@ -254,5 +257,63 @@ func TestExecutarEmBranchSemUpstreamEnviaMesmoAssim(t *testing.T) {
 func TestNomeBinarioPorSistema(t *testing.T) {
 	if commit.NomeBinarioDe("windows") != "legoloop.exe" || commit.NomeBinarioDe("linux") != "legoloop" {
 		t.Fatal("nome do binário por sistema")
+	}
+}
+
+// Achado: o bin/legoloop.exe pode estar em uso por outro processo e o go build não sobrescreve. O build vai
+// para um arquivo temporário e o bin/ é trocado por renomeação, com o antigo guardado em .old.
+func TestInstalarConstroiEmTemporarioETrocaOBinDoRepo(t *testing.T) {
+	inst, raiz, _, _ := cenario(t)
+	bin := filepath.Join(raiz, "bin", "legoloop.exe")
+	gravar(t, bin, "bin-velho")
+	var recebido string
+	construir := inst.Construir
+	inst.Construir = func(ctx context.Context, r, saida string) error {
+		recebido = saida
+		return construir(ctx, r, saida)
+	}
+	if err := inst.Executar(context.Background(), &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if recebido == bin || !strings.HasSuffix(recebido, ".build") {
+		t.Fatalf("o build não pode escrever direto no bin/: %q", recebido)
+	}
+	if ler(t, bin) != "novo" || ler(t, bin+".old") != "bin-velho" {
+		t.Fatalf("bin=%q old=%q", ler(t, bin), ler(t, bin+".old"))
+	}
+	if _, err := os.Stat(recebido); err == nil {
+		t.Fatal("o arquivo temporário do build não fica")
+	}
+}
+
+func TestInstalarCriaABinSeNaoExiste(t *testing.T) {
+	inst, raiz, _, _ := cenario(t)
+	if err := inst.Executar(context.Background(), &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if ler(t, filepath.Join(raiz, "bin", "legoloop.exe")) != "novo" {
+		t.Fatal("bin/ novo deve receber o binário")
+	}
+}
+
+func TestInstalarComBinImpossivelDevolveErroDeRebuild(t *testing.T) {
+	inst, raiz, destino, _ := cenario(t)
+	gravar(t, filepath.Join(raiz, "bin"), "arquivo no lugar da pasta")
+	err := inst.Executar(context.Background(), &bytes.Buffer{})
+	if err == nil || !strings.Contains(err.Error(), "rebuild falhou") || ler(t, destino) != "velho" {
+		t.Fatalf("err=%v", err)
+	}
+}
+
+func TestInstalarComTrocaDoBinImpossivelNaoDeixaTemporario(t *testing.T) {
+	inst, raiz, _, _ := cenario(t)
+	bin := filepath.Join(raiz, "bin", "legoloop.exe")
+	gravar(t, filepath.Join(bin, "dentro.txt"), "x") // o bin vira pasta cheia: a cópia para .novo funciona, o rename falha
+	err := inst.Executar(context.Background(), &bytes.Buffer{})
+	if err == nil {
+		t.Skip("este sistema permite renomear pasta cheia")
+	}
+	if _, errStat := os.Stat(bin + ".build"); errStat == nil {
+		t.Fatal("o temporário do build não fica")
 	}
 }
