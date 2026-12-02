@@ -124,3 +124,21 @@ Como usar: passe `--onda NOME` em cada comando (`studio-apps`, `studio-discovery
 Guarda: `--dest`, `--dir`, `--saida`, `--recibos`, `--catalogo`, `--em-producao` e `--para-deploy` só valem dentro de `projetos/studio-apps` (ou da pasta temporária, com caminho absoluto). `.`, `..` e qualquer outra pasta saem com exit 2. Sem `--onda` e sem pasta, o comando recusa em vez de gravar na raiz.
 
 Esta regra substitui `pacotes/para-deploy`, `pacotes/em-producao` e `pacotes/CATALOGO_SUITE.json` citados na SPEC.
+
+## 12. Memória da onda e retomada
+
+Cada onda (projeto) tem uma memória volátil em `projetos/studio-apps/<onda>/MEMORIA.json`. O primeiro comando com `--onda` cria o arquivo. A partir daí, todo comando do macroprocesso (`studio-apps`, `studio-discovery`, `studio-creator`, `studio-architect`, `studio-audit`, `studio-deploy`, `studio-catalogo`, `browser-automation`) registra o passo: `iniciado`, depois `concluido` ou `falhou` (com o código de saída e o número de tentativas). Pergunta pendente (exit 3) fica como `iniciado`, aguardando o operador.
+
+Por que uma memória por onda: vários agentes podem rodar o mesmo Processo ao mesmo tempo, cada um no seu projeto, sem se misturar. No mesmo projeto, a gravação usa trava de arquivo e não perde passos.
+
+```powershell
+legoloop studio-apps estado --onda onda-despesas          # onde parou e o próximo comando
+legoloop studio-apps estado --onda onda-despesas --json
+legoloop studio-apps harness --onda onda-despesas --bastao ARQ            # retoma
+legoloop studio-apps harness --onda onda-despesas --bastao ARQ --refazer  # recomeça tudo
+legoloop studio-apps encerrar --onda onda-despesas --confirmar            # só quando o operador disser "encerramos"
+```
+
+- `estado` só lê. Ele cruza a memória com os artefatos em disco (modo, descoberta, fabricação e, por app, as três auditorias, o deploy, o smoke e o catálogo) e imprime `Próximo:`.
+- O harness reaproveita o app aprovado cujo zip continua com o mesmo SHA-256 (`retomado: true` no `HARNESS_RECEIPT.json`). Zip ausente ou alterado refaz o app. Assim a retomada não gasta modelo à toa.
+- `encerrar` apaga só `MEMORIA.json`. Os artefatos da onda ficam. Sem `--confirmar`, o comando recusa com exit 2.

@@ -226,7 +226,7 @@ func executarSubcomando(ctx context.Context, cmd func(context.Context, []string,
 	if hasHelpArg(args[1:]) {
 		return runSubcommandHelp(ctx, cmd, args[1:], d)
 	}
-	return cmd(ctx, args[1:], d)
+	return comMemoria(ctx, cmd, args, d)
 }
 
 func hasHelpArg(args []string) bool {

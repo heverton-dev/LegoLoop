@@ -31,6 +31,13 @@ Tudo que o macroprocesso gera fica em **uma pasta só**: `projetos/studio-apps/<
 - `--dest`, `--dir`, `--saida` e afins só valem dentro de `projetos/studio-apps` (ou da pasta temporária, com caminho absoluto). `.`, `..` e qualquer outra pasta saem com exit 2.
 - Scripts e anotações do agente vão em `projetos/studio-apps/<onda>/_scripts_do_agente/`.
 
+## Memória da onda e retomada (não gaste token de novo)
+Cada onda (projeto) tem a sua memória volátil: `projetos/studio-apps/<onda>/MEMORIA.json`. Ela nasce no primeiro comando com `--onda` e registra cada passo (`iniciado`, `concluido` ou `falhou`, com tentativas). Cada projeto tem a sua, então vários agentes rodam o mesmo Processo em ondas diferentes sem se misturar.
+1. **Antes de qualquer passo, leia o estado:** `legoloop studio-apps estado --onda NOME [--json]`. Ele mostra o que já está pronto e a linha `Próximo:` com o comando exato. Retome dali. Nunca recomece do nó inicial.
+2. O harness retoma sozinho: app aprovado com o zip intacto (mesmo SHA-256) não volta ao architect. `studio-apps harness --refazer` força tudo de novo.
+3. Se o agente cair, outro lê `estado` e continua no mesmo ponto.
+4. **Encerrar:** só quando o operador disser que a demanda terminou ("encerramos"), rode `legoloop studio-apps encerrar --onda NOME --confirmar`. Isso apaga só a memória; os artefatos ficam. Nunca encerre por conta própria.
+
 ## Os 11 nós da automação (o harness segue a mesma ordem a partir de n05)
 1. `n00_confirmar_modo`: `studio-apps confirmar`.
 2. `n01_browser_automation`: sessão Chrome 9222 e conta Google (`BROWSER_SESSION.json`).

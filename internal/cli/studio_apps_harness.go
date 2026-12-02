@@ -47,6 +47,7 @@ func flagsDoHarness(args []string, d Deps) (studioapps.ConfigHarness, time.Durat
 	specs := fs.String("specs", "", "pasta das specs dos apps com caminho relativo (padrão: pasta do manifesto)")
 	porte := fs.String("porte", "micro", "porte do architect para todos os apps da onda")
 	timeout := fs.Duration("timeout", time.Hour, "tempo limite por app")
+	refazer := fs.Bool("refazer", false, "roda todos os apps de novo (padrão: app aprovado com o zip intacto é retomado, sem novo gasto)")
 	if fs.Parse(args) != nil {
 		return studioapps.ConfigHarness{}, 0, false
 	}
@@ -65,7 +66,7 @@ func flagsDoHarness(args []string, d Deps) (studioapps.ConfigHarness, time.Durat
 	if base == "" {
 		base = filepath.Dir(*manifesto)
 	}
-	return studioapps.ConfigHarness{Manifesto: *manifesto, Dest: destino, Bastao: abs(*bastao), SpecMestre: abs(*mestre), DirSpecs: abs(base), Porte: *porte}, *timeout, true
+	return studioapps.ConfigHarness{Manifesto: *manifesto, Dest: destino, Bastao: abs(*bastao), SpecMestre: abs(*mestre), DirSpecs: abs(base), Porte: *porte, Refazer: *refazer}, *timeout, true
 }
 
 // exeAtual devolve o executável do legoloop em uso, com o nome de chamada como alternativa.

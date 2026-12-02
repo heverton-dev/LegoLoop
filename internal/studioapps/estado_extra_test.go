@@ -1,0 +1,67 @@
+package studioapps
+
+import (
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+func TestComandosSugeridosParaCadaEtapaEPassoDoApp(t *testing.T) {
+	casos := map[string]string{
+		comandoDaEtapa("o", "modo", ""):                 "studio-apps iniciar --onda o",
+		comandoDaEtapa("o", "sessao-navegador", ""):     "browser-automation verificar --onda o",
+		comandoDaEtapa("o", "discovery", ""):            "studio-discovery executar --onda o",
+		comandoDaEtapa("o", "fabricacao", "harness"):    "studio-apps harness --onda o",
+		comandoDaEtapa("o", "fabricacao", "automacao"):  "studio-creator --onda o",
+		comandoDoApp("o", "agenda", "faltam: uiux"):     "studio-audit uiux --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: estresse"): "studio-audit estresse --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: deploy"):   "studio-deploy --onda o --zip studio-agenda.zip",
+		comandoDoApp("o", "agenda", "faltam: smoke"):    "studio-deploy smoke --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: catalogo"): "studio-catalogo registrar --onda o --slug agenda",
+	}
+	for got, quer := range casos {
+		if !strings.Contains(got, quer) {
+			t.Fatalf("%q deve conter %q", got, quer)
+		}
+	}
+}
+
+// Arquivos ilegíveis ou pastas de nome estranho não quebram o estado.
+func TestEstadoIgnoraModoECatalogoIlegiveisEPastasEstranhas(t *testing.T) {
+	raiz := t.TempDir()
+	dir := filepath.Join(raiz, "onda-x")
+	gravarEm(t, dir, "n00_confirmar_modo", "MODO.json", "{ilegível")
+	gravarEm(t, raiz, "CATALOGO_SUITE.json", "{ilegível")
+	gravarEm(t, dir, "recibos", "Maiuscula", "x.json", "{}")
+	gravarEm(t, dir, "recibos", "studio-", "x.json", "{}")
+	gravarEm(t, dir, "recibos", "agenda", "DEPLOY_RECEIPT.json", "{}")
+	e, err := EstadoDaOnda(dir, "onda-x")
+	if err != nil || e.Modo != "" {
+		t.Fatalf("e=%+v err=%v", e, err)
+	}
+	var apps []string
+	for _, et := range e.Etapas {
+		if strings.HasPrefix(et.ID, "app:") {
+			apps = append(apps, et.ID)
+		}
+	}
+	if len(apps) != 1 || apps[0] != "app:agenda" {
+		t.Fatalf("só a pasta válida vira app: %v", apps)
+	}
+	if noCatalogo(dir, "agenda") {
+		t.Fatal("catálogo ilegível não tem app")
+	}
+}
+
+func TestLerMemoriaSemMapaDePassosEGravacaoImpossivel(t *testing.T) {
+	dir := t.TempDir()
+	gravarEm(t, dir, ArquivoMemoria, `{"schema_version":"studio_memoria.v1","onda":"o"}`)
+	m, err := LerMemoria(dir)
+	if err != nil || m.Passos == nil {
+		t.Fatalf("mapa de passos nulo vira vazio: %+v %v", m, err)
+	}
+	gravarEm(t, dir, ArquivoMemoria+".tmp", "x")
+	if err := gravarMemoria(filepath.Join(dir, ArquivoMemoria), m); err == nil {
+		t.Fatal("dirOnda que é arquivo deve falhar")
+	}
+}

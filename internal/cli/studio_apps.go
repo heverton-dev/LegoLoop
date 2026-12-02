@@ -23,6 +23,8 @@ Subcomandos:
   confirmar --modo automacao|harness [--dest DIR] [--raiz DIR]
                                         n00 de cada Processo: confere MODO.json; sai com 1 se não serve
   fechar [--dest DIR] [--raiz DIR]      fechamento: marca ultimo_uso_em no par da escolha
+  estado --onda NOME [--json]           onde a onda parou: memória, etapas prontas e o próximo comando (só lê)
+  encerrar --onda NOME --confirmar      apaga a memória da onda; só depois que o operador disser que a demanda terminou
   cardapio <listar|registrar|remover>   pares conta e chat  [--conta NOME --chat ID --plano TEXTO] [--json]
 
 Saída 0 = ok, 1 = reprovado ou falha, 2 = uso incorreto, 3 = pergunta pendente (só com --json).
@@ -48,6 +50,10 @@ func cmdStudioApps(ctx context.Context, args []string, d Deps) int {
 		return studioAppsFechar(args[1:], d)
 	case "cardapio":
 		return cmdStudioAppsCardapio(args[1:], d)
+	case "estado":
+		return studioAppsEstado(args[1:], d)
+	case "encerrar":
+		return studioAppsEncerrar(args[1:], d)
 	}
 	fmt.Fprintf(d.Stderr, "studio-apps: subcomando desconhecido %q\n\n%s", args[0], usoStudioApps)
 	return 2

@@ -32,6 +32,10 @@ type ItemHarness struct {
 	Status string `json:"status"`
 	Zip    string `json:"zip,omitempty"`
 	Motivo string `json:"motivo,omitempty"`
+	// SHA256 é o hash do zip aprovado: a retomada só reaproveita o app se o zip continuar igual.
+	SHA256 string `json:"sha256,omitempty"`
+	// Retomado marca o app reaproveitado de uma rodada anterior, sem nova chamada ao architect.
+	Retomado bool `json:"retomado,omitempty"`
 }
 
 // ReciboHarness agrega um item por app da onda.
@@ -50,6 +54,8 @@ type ConfigHarness struct {
 	SpecMestre string // spec v8
 	DirSpecs   string // base das specs dos apps com caminho relativo
 	Porte      string // porte do architect; vazio usa micro
+	// Refazer ignora a retomada e roda todos os apps de novo. Por padrão, app aprovado com o zip intacto é reaproveitado.
+	Refazer bool
 }
 
 // AppHarness descreve a execução de um app no architect.
@@ -84,7 +90,7 @@ func ExecutarOnda(ctx context.Context, cfg ConfigHarness, d DepsHarness) (Recibo
 		return ReciboHarness{}, err
 	}
 	rec := ReciboHarness{SchemaVersion: SchemaHarness, Status: "aprovado", CriadoEm: d.Agora().UTC().Format(time.RFC3339)}
-	parou, causa := percorrerOnda(ctx, cfg, d, apps, &rec)
+	parou, causa := percorrerOnda(ctx, cfg, d, apps, aprovadosAnteriores(cfg), &rec)
 	if err := gravarJSON(cfg.Dest, ArquivoHarnessReceipt, rec); err != nil {
 		return rec, err
 	}
@@ -110,12 +116,17 @@ func appsDaOnda(manifesto string) ([]studiodiscovery.AppOnda, error) {
 
 // percorrerOnda roda um app por vez. No primeiro que reprova, devolve o slug e a causa; os demais
 // entram como nao_executado.
-func percorrerOnda(ctx context.Context, cfg ConfigHarness, d DepsHarness, apps []studiodiscovery.AppOnda, rec *ReciboHarness) (string, error) {
+func percorrerOnda(ctx context.Context, cfg ConfigHarness, d DepsHarness, apps []studiodiscovery.AppOnda, anteriores map[string]ItemHarness, rec *ReciboHarness) (string, error) {
 	var parou string
 	var causa error
 	for _, a := range apps {
 		if parou != "" {
 			rec.Itens = append(rec.Itens, ItemHarness{Slug: a.Slug, Status: "nao_executado", Motivo: "onda pausada: " + parou + " reprovou"})
+			continue
+		}
+		if prev, ok := anteriores[a.Slug]; ok {
+			prev.Retomado = true
+			rec.Itens = append(rec.Itens, prev)
 			continue
 		}
 		item, err := fabricarApp(ctx, cfg, d, a)
@@ -141,8 +152,10 @@ func fabricarApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 		if zip, err = d.Fabricar(ctx, app); err == nil {
 			if _, errZip := os.Stat(zip); errZip != nil {
 				err = fmt.Errorf("zip do app ausente: %s", zip)
+			} else if hash, errHash := hashDoArquivo(zip); errHash != nil {
+				err = errHash
 			} else {
-				item.Status, item.Zip = "aprovado", filepath.ToSlash(zip)
+				item.Status, item.Zip, item.SHA256 = "aprovado", filepath.ToSlash(zip), hash
 			}
 		}
 	}
