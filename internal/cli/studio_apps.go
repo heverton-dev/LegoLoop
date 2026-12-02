@@ -92,6 +92,7 @@ func emitirResultadoIniciar(d Deps, res studioapps.Resultado, comoJSON bool, des
 	codigo := 0
 	if res.Pendente != nil {
 		codigo = 3
+		fmt.Fprintf(d.Stderr, "studio-apps iniciar: pergunta pendente (%s). Mostre a pergunta do JSON e pergunte ao operador; não escolha por ele. Depois rode de novo com --%s VALOR.\n", res.Pendente.ID, res.Pendente.ID)
 	}
 	if comoJSON {
 		if escreverJSONBrowser(d, res) != 0 {

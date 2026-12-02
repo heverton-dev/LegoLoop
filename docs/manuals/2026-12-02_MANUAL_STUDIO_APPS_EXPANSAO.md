@@ -1,4 +1,4 @@
-# Manual Operacional — Expansão do `legoloop-studio-apps`
+# Manual Operacional • Expansão do `legoloop-studio-apps`
 
 **Data:** 2026-12-02  
 **Escopo:** modos automação e harness, chats por perfil, auditorias, deploy com smoke e rollback, catálogo local.  
@@ -77,3 +77,26 @@ O primeiro tem 11 nós (`n00` a `n10`). O segundo segue a mesma ordem a partir d
 
 ## 9. Códigos de saída
 `0` ok, `1` reprovado ou falha, `2` uso incorreto, `3` pergunta pendente (só com `--json`).
+
+## 10. Cada nó do Macroprocesso: recebe, processa, entrega
+
+O DAG de automação tem 11 nós. O DAG harness usa n00, n01, n02 (architect no lugar de browser, discovery e creator) e depois n05 a n10. Cada nó só roda se o anterior saír com exit 0 (`abort_and_pause`).
+
+| Nó | Recebe | Processa | Entrega |
+|---|---|---|---|
+| n00_confirmar_modo | `MODO.json` (escolha de modo, chat e conta, gravada por `studio-apps iniciar`) | `studio-apps confirmar --modo`: reprova se o modo gravado não for o do Processo; confere o SHA-256 da spec mestre v8 | `MODO.json` conferido (exit 0 ou 1) |
+| n01_browser_automation | `MODO.json` | Abre o Chrome 9222 com a conta escolhida e confere a sessão Google (`legoloop-browser-automation`) | `BROWSER_SESSION.json` |
+| n02_studio_discovery | `BROWSER_SESSION.json` | Ranqueia 50 ideias até as 10 melhores, escolhe cores com contraste AAA, fecha a onda e audita as N+1 entregas | `wave_manifest.json` e `DISCOVERY_RECEIPT.json` |
+| n03_studio_creator | sessão, `wave_manifest.json`, spec do app, spec mestre, bastão e `prompts_afunilamento.json` (caminho explícito) | `studio-creator`: envia ao chat do perfil (ChatGPT, Gemini ou outro mapeado), roda as rodadas de melhoria e baixa o zip | zip em `pacotes/para-deploy/` e `CREATOR_RECEIPT.json` |
+| n04_gate_architect | `CREATOR_RECEIPT.json` e o zip extraído | `studio-architect gate`: 23 checks (design, a11y, rotas, saúde, `go.mod`, tokens, modais próprios) | `gate.json` |
+| n05_auditoria_uiux | `gate.json` | `studio-audit uiux`: visual 1280 e 390 px, contraste AAA, regras de design, a11y, sem rolagem, PDF em cinza | `AUDITORIA_UIUX.json` (SHA-256 do zip) |
+| n06_auditoria_ciber | `AUDITORIA_UIUX.json` | `studio-audit ciber`: govulncheck, arquivos proibidos, segredos, cabeçalhos, CSRF, cookies, SBOM | `AUDITORIA_CIBER.json` e `SBOM.json` |
+| n07_auditoria_estresse | `AUDITORIA_CIBER.json` | `studio-audit estresse`: sobe o app, rotas do manifesto, carga, 3 reinícios com dados intactos, backup e restauração | `AUDITORIA_ESTRESSE.json` |
+| n08_studio_deploy | os 3 recibos | Trava: recibos aprovados com o mesmo SHA-256 do zip. Depois publica (Launcher ou Swarm via SSH), cria DNS e o repositório satélite, move o zip para `em-producao` | `DEPLOY_RECEIPT.json` |
+| n09_smoke_producao | `DEPLOY_RECEIPT.json` e a URL pública | `studio-deploy smoke`: HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais, rota Traefik com `Host(...)` literal | `SMOKE_RECEIPT.json` (aprovado, reprovado ou revertido) |
+| n10_catalogo | `SMOKE_RECEIPT.json` aprovado e os outros 4 recibos | `studio-catalogo registrar`: junta nome, categoria, versão, cor, subdomínio, SHA-256, manual e `COMO_INSTALAR.md`; repetir o slug atualiza | `pacotes/CATALOGO_SUITE.json` |
+
+### Desvios
+- Auditoria reprovada: grava `CORRECOES_<slug>.md`, sai com 1 e sugere `anticorpos registrar`. O `studio-creator --correcoes` reenvia com 0 rodadas.
+- Smoke reprovado: `studio-deploy reverter` faz `docker service rollback` e devolve o zip a `para-deploy`.
+- Modo harness: n02 chama o `legoloop-studio-architect` (classificar, especificação, fundação, fatias, gate, empacotar) e entrega `HARNESS_RECEIPT.json`. O gate dele faz o papel do n04.

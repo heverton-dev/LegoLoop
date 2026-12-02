@@ -19,6 +19,12 @@ Use esta Skill para executar uma onda da Suíte Studio do início ao fim: escolh
 - `legoloop studio-apps harness --bastao ARQ [--manifesto ARQ] [--specs DIR]` roda o modo harness, um app por vez, e grava `HARNESS_RECEIPT.json`.
 - `legoloop studio-apps confirmar --modo MODO --dest DIR` é o nó `n00`: reprova se `MODO.json` indicar o outro modo.
 
+## Regra para agentes: pergunta pendente (exit 3)
+Agente roda `legoloop studio-apps iniciar --json`. Sem `--modo`, `--chat` ou `--conta`, o comando devolve `{"pendente": {...}}` e sai com **3**. Isso não é erro.
+1. Mostre ao operador o `texto` e as `opcoes` do JSON, com a `sugestao`.
+2. Espere a resposta do operador. Nunca escolha por ele.
+3. Rode de novo com a resposta: `--modo automacao|harness`, depois `--chat ID`, depois `--conta NOME`. Repita até sair com 0.
+
 ## Os 11 nós da automação (o harness segue a mesma ordem a partir de n05)
 1. `n00_confirmar_modo`: `studio-apps confirmar`.
 2. `n01_browser_automation`: sessão Chrome 9222 e conta Google (`BROWSER_SESSION.json`).

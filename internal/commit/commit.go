@@ -15,17 +15,54 @@ type Opcoes struct {
 	DryRun   bool
 	NoPush   bool
 	Verbose  bool
+	// NoInstalar pula o rebuild e a troca do binário do PATH.
+	NoInstalar bool
+	// Instalacao troca o rebuild e a instalação reais (nil = real; usado em testes).
+	Instalacao *Instalacao
 }
 
-// Executar roda o ciclo de commit determinístico.
+// errPush marca falha de push: o commit existe, então o rebuild ainda roda.
+type errPush struct{ err error }
+
+func (e errPush) Error() string { return e.err.Error() }
+
+// Executar roda o ciclo determinístico: commit, push, rebuild e troca do binário do PATH.
+// Sem alterações, o rebuild roda do mesmo jeito: o binário velho é o problema que ele resolve.
 func Executar(ctx context.Context, stdout, stderr io.Writer, opt Opcoes) error {
 	if err := checarRepoGit(ctx); err != nil {
 		return err
 	}
-	if err := prepararStage(ctx); err != nil {
-		return err
+	errCommit := commitarEEnviar(ctx, stdout, opt)
+	var falhaPush errPush
+	if errCommit != nil && !errors.As(errCommit, &falhaPush) {
+		return errCommit
 	}
-	staged, err := obterArquivosStaged(ctx)
+	if opt.DryRun {
+		if !opt.NoInstalar {
+			fmt.Fprintln(stdout, "[dry-run] rebuild e instalação do binário previstos")
+		}
+		return errCommit
+	}
+	if opt.NoInstalar {
+		return errCommit
+	}
+	return errors.Join(errCommit, instalarBinario(ctx, stdout, opt))
+}
+
+func instalarBinario(ctx context.Context, stdout io.Writer, opt Opcoes) error {
+	inst := opt.Instalacao
+	if inst == nil {
+		out, err := exec.CommandContext(ctx, "git", "rev-parse", "--show-toplevel").CombinedOutput()
+		if err != nil {
+			return fmt.Errorf("raiz do repositório: %s", strings.TrimSpace(string(out)))
+		}
+		inst = &Instalacao{Raiz: strings.TrimSpace(string(out))}
+	}
+	return inst.Executar(ctx, stdout)
+}
+
+func commitarEEnviar(ctx context.Context, stdout io.Writer, opt Opcoes) error {
+	staged, err := listarMudancas(ctx, opt.DryRun)
 	if err != nil {
 		return err
 	}
@@ -48,7 +85,31 @@ func Executar(ctx context.Context, stdout, stderr io.Writer, opt Opcoes) error {
 	if opt.NoPush {
 		return nil
 	}
-	return rodarPush(ctx, stdout)
+	if err := rodarPush(ctx, stdout); err != nil {
+		return errPush{err: err}
+	}
+	return nil
+}
+
+// listarMudancas devolve o que entraria no commit. No dry-run, só lê o status e não toca no índice.
+func listarMudancas(ctx context.Context, dryRun bool) ([]string, error) {
+	if !dryRun {
+		if err := prepararStage(ctx); err != nil {
+			return nil, err
+		}
+		return obterArquivosStaged(ctx)
+	}
+	out, err := exec.CommandContext(ctx, "git", "status", "--porcelain").CombinedOutput()
+	if err != nil {
+		return nil, fmt.Errorf("falha ao ler o status: %s", strings.TrimSpace(string(out)))
+	}
+	var arquivos []string
+	for _, l := range strings.Split(string(out), "\n") {
+		if strings.TrimSpace(l) != "" {
+			arquivos = append(arquivos, l)
+		}
+	}
+	return arquivos, nil
 }
 
 func checarRepoGit(ctx context.Context) error {
