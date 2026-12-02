@@ -165,7 +165,7 @@ func fabricarApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 	return item, err
 }
 
-// prepararApp valida o slug, cria a pasta e roda o n01 (Classificar) com spec_app, bastao e spec_mestre.
+// prepararApp valida o slug, cria a pasta, assegura repo git e roda o n01 (Classificar) com spec_app, bastao e spec_mestre.
 func prepararApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studiodiscovery.AppOnda) (AppHarness, error) {
 	if err := ctx.Err(); err != nil {
 		return AppHarness{}, err
@@ -178,6 +178,9 @@ func prepararApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return AppHarness{}, err
 	}
+	if err := garantirRepoGit(ctx, dir); err != nil {
+		return AppHarness{}, err
+	}
 	spec := a.ArquivoSpec
 	if !filepath.IsAbs(spec) && cfg.DirSpecs != "" {
 		spec = filepath.Join(cfg.DirSpecs, spec)
@@ -187,9 +190,6 @@ func prepararApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 		porte = studioarchitect.PorteMicro
 	}
 	if _, err := d.Classificar(studioarchitect.Config{Slug: slug, Porte: porte, SpecApp: spec, Bastao: cfg.Bastao, SpecMestre: cfg.SpecMestre, Dest: dir}); err != nil {
-		return AppHarness{}, err
-	}
-	if err := garantirRepoGit(ctx, dir); err != nil {
 		return AppHarness{}, err
 	}
 	return AppHarness{Slug: slug, Nome: a.Nome, Dir: dir, SpecApp: spec, Bastao: cfg.Bastao, Mestre: cfg.SpecMestre, Porte: string(porte)}, nil

@@ -7,6 +7,8 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/heverton-dev/LegoLoop/internal/studioarchitect"
 )
 
 func itemDe(t *testing.T, r ReciboHarness, slug string) ItemHarness {
@@ -101,5 +103,25 @@ func TestExecutarOndaRetomadaMantemOReciboCompletoSemTokenGasto(t *testing.T) {
 		if !it.Retomado || !strings.HasSuffix(it.Zip, ".zip") {
 			t.Fatalf("todos retomados: %+v", rec.Itens)
 		}
+	}
+}
+
+// O architect (Classificar) exige repositório git: o repo precisa existir na pasta do app antes dele rodar.
+func TestExecutarOndaCriaORepoGitAntesDoClassificar(t *testing.T) {
+	cfg := ondaDeTeste(t, "alfa")
+	var r registroOnda
+	deps := depsOnda(&r, "")
+	classificar := deps.Classificar
+	temRepo := false
+	deps.Classificar = func(c studioarchitect.Config) (studioarchitect.Classificacao, error) {
+		_, err := os.Stat(filepath.Join(c.Dest, ".git"))
+		temRepo = err == nil
+		return classificar(c)
+	}
+	if _, err := ExecutarOnda(context.Background(), cfg, deps); err != nil {
+		t.Fatal(err)
+	}
+	if !temRepo {
+		t.Fatal("o repositório git deve existir antes do Classificar")
 	}
 }
