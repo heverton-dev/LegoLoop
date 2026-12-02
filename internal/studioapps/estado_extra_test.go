@@ -65,3 +65,30 @@ func TestLerMemoriaSemMapaDePassosEGravacaoImpossivel(t *testing.T) {
 		t.Fatal("dirOnda que é arquivo deve falhar")
 	}
 }
+
+// Achado na onda real: recibo do harness que reprovou não conclui a fabricação.
+func TestEstadoFabricacaoDoHarnessSoConcluiComTodosOsAppsAprovados(t *testing.T) {
+	dir := filepath.Join(t.TempDir(), "onda-x")
+	gravarEm(t, dir, "n00_confirmar_modo", "MODO.json", `{"schema_version":"studio_modo.v1","modo":"harness"}`)
+	gravarEm(t, dir, "n01_studio_discovery", "DISCOVERY_RECEIPT.json", `{}`)
+	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{"status":"reprovado","itens":[{"slug":"studio-alfa","status":"aprovado"},{"slug":"studio-beta","status":"reprovado"},{"slug":"studio-gama","status":"nao_executado"}]}`)
+	e, err := EstadoDaOnda(dir, "onda-x")
+	if err != nil {
+		t.Fatal(err)
+	}
+	f := etapa(e, "fabricacao")
+	if f.Status != EtapaParcial || !strings.Contains(f.Detalhe, "1 de 3") || !strings.Contains(f.Detalhe, "beta") {
+		t.Fatalf("fabricação: %+v", f)
+	}
+	if !strings.Contains(e.Proximo, "studio-apps harness --onda onda-x") {
+		t.Fatalf("o próximo é retomar o harness: %q", e.Proximo)
+	}
+	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{"status":"reprovado","itens":[{"slug":"studio-alfa","status":"reprovado"}]}`)
+	if e, _ = EstadoDaOnda(dir, "onda-x"); etapa(e, "fabricacao").Status != EtapaPendente {
+		t.Fatalf("nenhum aprovado: pendente: %+v", etapa(e, "fabricacao"))
+	}
+	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", "{ilegível")
+	if e, _ = EstadoDaOnda(dir, "onda-x"); etapa(e, "fabricacao").Status != EtapaPendente {
+		t.Fatalf("recibo ilegível: pendente: %+v", etapa(e, "fabricacao"))
+	}
+}

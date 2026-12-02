@@ -90,9 +90,41 @@ func etapasGerais(dirOnda, modo string) []EtapaEstado {
 	}
 	etapas = append(etapas, etapaPorArquivo("discovery", dirOnda, "n01_studio_discovery", "DISCOVERY_RECEIPT.json"))
 	if modo == string(ModoHarness) {
-		return append(etapas, etapaPorArquivo("fabricacao", dirOnda, "n02_studio_architect", ArquivoHarnessReceipt))
+		return append(etapas, etapaDoHarness(dirOnda))
 	}
 	return append(etapas, etapaPorArquivo("fabricacao", dirOnda, "n03_studio_creator", "CREATOR_RECEIPT.json"))
+}
+
+// etapaDoHarness lê o HARNESS_RECEIPT.json: a fabricação só está concluída com todos os apps aprovados.
+// Recibo ausente, ilegível ou sem nenhum aprovado deixa a etapa pendente; com alguns aprovados, parcial.
+func etapaDoHarness(dirOnda string) EtapaEstado {
+	et := EtapaEstado{ID: "fabricacao", Status: EtapaPendente}
+	raw, err := os.ReadFile(filepath.Join(dirOnda, "n02_studio_architect", ArquivoHarnessReceipt))
+	if err != nil {
+		return et
+	}
+	var rec ReciboHarness
+	if json.Unmarshal(raw, &rec) != nil || len(rec.Itens) == 0 {
+		return et
+	}
+	aprovados, outros := 0, []string{}
+	for _, it := range rec.Itens {
+		if it.Status == "aprovado" {
+			aprovados++
+		} else {
+			outros = append(outros, strings.TrimPrefix(it.Slug, "studio-")+" ("+it.Status+")")
+		}
+	}
+	switch {
+	case aprovados == len(rec.Itens):
+		et.Status = EtapaConcluida
+	case aprovados > 0:
+		et.Status = EtapaParcial
+	}
+	if aprovados != len(rec.Itens) {
+		et.Detalhe = fmt.Sprintf("%d de %d apps aprovados; faltam: %s", aprovados, len(rec.Itens), strings.Join(outros, ", "))
+	}
+	return et
 }
 
 // slugsDaOnda une os apps do architect (n02/studio-<slug>) com as pastas de recibos.

@@ -45,7 +45,7 @@ func TestEstadoDoHarnessApontaOProximoPassoDoAppIncompleto(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "onda-x")
 	gravarEm(t, dir, "n00_confirmar_modo", "MODO.json", `{"schema_version":"studio_modo.v1","modo":"harness","via":"agente"}`)
 	gravarEm(t, dir, "n01_studio_discovery", "DISCOVERY_RECEIPT.json", `{}`)
-	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{}`)
+	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{"status":"aprovado","itens":[{"slug":"studio-agenda","status":"aprovado"}]}`)
 	gravarEm(t, dir, "n02_studio_architect", "studio-agenda", "porte.json", `{}`)
 	gravarEm(t, dir, "recibos", "agenda", "AUDITORIA_UIUX.json", `{}`)
 	if _, _, err := IniciarMemoria(dir, "onda-x", relogio()); err != nil {
@@ -93,7 +93,7 @@ func TestEstadoComTudoProntoIncluiOCatalogo(t *testing.T) {
 	dir := filepath.Join(raiz, "onda-z")
 	gravarEm(t, dir, "n00_confirmar_modo", "MODO.json", `{"schema_version":"studio_modo.v1","modo":"harness"}`)
 	gravarEm(t, dir, "n01_studio_discovery", "DISCOVERY_RECEIPT.json", `{}`)
-	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{}`)
+	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{"status":"aprovado","itens":[{"slug":"studio-agenda","status":"aprovado"}]}`)
 	for _, r := range []string{"AUDITORIA_UIUX", "AUDITORIA_CIBER", "AUDITORIA_ESTRESSE", "DEPLOY_RECEIPT", "SMOKE_RECEIPT"} {
 		gravarEm(t, dir, "recibos", "agenda", r+".json", `{}`)
 	}
