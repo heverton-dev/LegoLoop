@@ -190,7 +190,7 @@ func TestStudioDiscoveryExecutarChromeELocal(t *testing.T) {
 	}
 
 	code := Run(context.Background(), []string{
-		"studio-discovery", "executar",
+		"studio-discovery", "executar", "--dir", t.TempDir(),
 		"--vertical", "Juridico",
 		"--ancora", "Studio Jus",
 		"--categoria", "Juridico",
@@ -216,7 +216,7 @@ func TestStudioDiscoveryExecutarChromeELocal(t *testing.T) {
 		return browser.ReciboSessao{Porta: opts.Porta, Autenticado: false, Status: "login_necessario"}, browser.ErrSessaoBloqueada
 	}
 	code = Run(context.Background(), []string{
-		"studio-discovery", "executar",
+		"studio-discovery", "executar", "--dir", t.TempDir(),
 		"--categoria", "Juridico",
 		"--alvo", "chrome",
 		"--json",
@@ -229,7 +229,7 @@ func TestStudioDiscoveryExecutarChromeELocal(t *testing.T) {
 	out.Reset()
 	errBuf.Reset()
 	code = Run(context.Background(), []string{
-		"studio-discovery", "executar",
+		"studio-discovery", "executar", "--dir", t.TempDir(),
 		"--categoria", "Saude",
 		"--alvo", "local",
 		"--json",

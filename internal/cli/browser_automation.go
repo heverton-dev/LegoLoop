@@ -218,11 +218,16 @@ func parseFlagsBrowserVerificar(args []string, d Deps) (browser.OpcoesVerificaca
 	fs.IntVar(&opts.Porta, "porta", 0, "porta CDP (padrão: estado salvo ou 9222)")
 	fs.StringVar(&opts.URLAlvo, "url", browser.URLVerificacaoPadrao, "URL para verificar autenticação")
 	fs.StringVar(&opts.DirSaida, "saida", "", "diretório opcional para gravar BROWSER_SESSION.json")
+	var onda string
+	fs.StringVar(&onda, "onda", "", "nome da onda: BROWSER_SESSION.json vai para projetos/studio-apps/<onda>/n01_browser_automation")
 	fs.BoolVar(&comoJSON, "json", false, "saída em JSON")
 	if err := fs.Parse(args); err != nil {
 		return opts, false, false
 	}
-	return opts, comoJSON, true
+	if strings.TrimSpace(opts.DirSaida) == "" && ondaValida(onda) {
+		opts.DirSaida = dirDaOnda(onda, "n01_browser_automation")
+	}
+	return opts, comoJSON, jaulaFlags("browser-automation verificar", d, map[string]string{"saida": opts.DirSaida})
 }
 
 func reportarVerificacaoBrowser(d Deps, recibo browser.ReciboSessao, err error, comoJSON bool) int {

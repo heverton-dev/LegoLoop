@@ -151,7 +151,7 @@ func TestStudioAppsIniciarFalhasEUso(t *testing.T) {
 	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--modo", "harness", "--mestre", filepath.Join(t.TempDir(), "nao-existe.md"), "--dest", t.TempDir()}, d); code != 1 {
 		t.Fatalf("mestre ausente: %d", code)
 	}
-	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--modo", "automacao"}, Deps{Home: homeComCardapio(t), Stdin: strings.NewReader("x\n"), Stdout: &out, Stderr: &errBuf}); code != 1 {
+	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--modo", "automacao", "--dest", t.TempDir()}, Deps{Home: homeComCardapio(t), Stdin: strings.NewReader("x\n"), Stdout: &out, Stderr: &errBuf}); code != 1 {
 		t.Fatalf("resposta inválida do terminal: %d", code)
 	}
 }

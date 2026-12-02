@@ -1,25 +1,34 @@
 {
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-studio-apps-harness",
+  "globais": [],
   "dominio": [
     {
-      "antidoto": "rodar studio-apps confirmar --modo harness no n00 antes de qualquer outro no; MODO.json de automacao nunca segue neste Processo",
-      "assinatura": "sha256:6a3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b03",
-      "causa_raiz": "Processo do modo harness iniciado com a resposta do modo automacao",
+      "assinatura": "sha256:e3aba8d9956da981b7b991285f1558cf8e6e46a9f84352d720a19cba467be7fc",
       "erro": "modo incoerente com o Processo escolhido",
-      "pacote": "processos/legoloop-studio-apps-harness",
+      "antidoto": "rodar studio-apps confirmar --modo harness no n00 antes de qualquer outro no; MODO.json de automacao nunca segue neste Processo",
       "recorrencias": 1,
+      "pacote": "processos/legoloop-studio-apps-harness",
+      "causa_raiz": "Processo do modo harness iniciado com a resposta do modo automacao",
       "timestamp": "2026-12-02T12:00:00Z"
     },
     {
-      "antidoto": "manter o discovery em --alvo local e nunca exigir BROWSER_SESSION.json neste Processo",
-      "assinatura": "sha256:7b4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c04",
-      "causa_raiz": "discovery em alvo de navegador dentro do harness, sem sessao aberta",
+      "assinatura": "sha256:b8233a01fde094baf7e652939f1d83557da83ec77a4a1a2e33d223e7623ff025",
       "erro": "discovery tentou abrir sessao de navegador no modo harness",
-      "pacote": "processos/legoloop-studio-apps-harness",
+      "antidoto": "manter o discovery em --alvo local e nunca exigir BROWSER_SESSION.json neste Processo",
       "recorrencias": 1,
+      "pacote": "processos/legoloop-studio-apps-harness",
+      "causa_raiz": "discovery em alvo de navegador dentro do harness, sem sessao aberta",
       "timestamp": "2026-12-02T12:00:00Z"
+    },
+    {
+      "assinatura": "sha256:1b2684b0935ac5c5309d5e9d846632512a361060d93527062dd1e6140dd8e9f8",
+      "erro": "workdir nao e repositorio git no n02_studio_architect",
+      "antidoto": "garantirRepoGit inicializa git init e commit vazio HEAD na pasta de cada app em prepararApp antes de chamar o architect",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-studio-apps-harness",
+      "causa_raiz": "studio-apps harness criava a pasta do app sem inicializar repositorio git nem commit HEAD",
+      "timestamp": "2026-12-02T21:13:37Z"
     }
-  ],
-  "globais": [],
-  "processo": "legoloop-studio-apps-harness",
-  "schema_version": "anticorpos.v1"
+  ]
 }

@@ -75,7 +75,12 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	var cfg geminicreator.Config
 	var comoJSON bool
 	registrarFlagsGeminiCreator(fs, &cfg, &alvoStr, &comoJSON)
+	var onda string
+	fs.StringVar(&onda, "onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/n03_studio_creator")
 	if err := fs.Parse(args); err != nil {
+		return cfg, false, false
+	}
+	if !pastasDoCreator(d, onda, &cfg) {
 		return cfg, false, false
 	}
 	if cfg.RodadasAprimoramento < 0 && strings.TrimSpace(cfg.Correcoes) == "" && strings.TrimSpace(cfg.PromptsAfunilamento) == "" && geminicreator.ResolverCaminhoPromptsPadrao(".") == "" {
@@ -112,4 +117,17 @@ func registrarFlagsGeminiCreator(fs *flag.FlagSet, cfg *geminicreator.Config, al
 	fs.IntVar(&cfg.Limite, "limite", 10, "limite de apps no modo lote")
 	fs.BoolVar(&cfg.DryRun, "dry-run", false, "valida sem executar no Gemini")
 	fs.BoolVar(comoJSON, "json", false, "saida em JSON")
+}
+
+// pastasDoCreator fecha as pastas de saída do creator dentro da pasta única de artefatos. Sem --saida e sem
+// --projeto, --onda escolhe n03_studio_creator; sem nenhum dos três, o comando recusa (nada vai à raiz).
+func pastasDoCreator(d Deps, onda string, cfg *geminicreator.Config) bool {
+	if strings.TrimSpace(cfg.Projeto) == "" {
+		saida, ok := resolverDestino(d, "studio-creator", "saida", cfg.DirSaida, onda, "n03_studio_creator")
+		if !ok {
+			return false
+		}
+		cfg.DirSaida = saida
+	}
+	return jaulaFlags("studio-creator", d, map[string]string{"saida": cfg.DirSaida, "projeto": cfg.Projeto})
 }

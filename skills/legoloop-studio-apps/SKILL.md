@@ -25,6 +25,12 @@ Agente roda `legoloop studio-apps iniciar --json`. Sem `--modo`, `--chat` ou `--
 2. Espere a resposta do operador. Nunca escolha por ele.
 3. Rode de novo com a resposta: `--modo automacao|harness`, depois `--chat ID`, depois `--conta NOME`. Repita até sair com 0.
 
+## Pasta única de artefatos (regra inegociável)
+Tudo que o macroprocesso gera fica em **uma pasta só**: `projetos/studio-apps/<onda>/<nó>/` (ignorada pelo git). Nunca grave na raiz do repositório, nem em `harness_out`, `onda_*`, `research`, `pacotes` ou `saida-gemini`.
+- Passe `--onda NOME` (minúsculas, números e hífen) em todo comando. Ele escolhe a subpasta do nó: `n00_confirmar_modo`, `n01_studio_discovery`, `n02_studio_architect/studio-<slug>`, `n03_studio_creator`, `n08_studio_deploy/em-producao` e `recibos/<slug>`. O catálogo é `projetos/studio-apps/CATALOGO_SUITE.json`.
+- `--dest`, `--dir`, `--saida` e afins só valem dentro de `projetos/studio-apps` (ou da pasta temporária, com caminho absoluto). `.`, `..` e qualquer outra pasta saem com exit 2.
+- Scripts e anotações do agente vão em `projetos/studio-apps/<onda>/_scripts_do_agente/`.
+
 ## Os 11 nós da automação (o harness segue a mesma ordem a partir de n05)
 1. `n00_confirmar_modo`: `studio-apps confirmar`.
 2. `n01_browser_automation`: sessão Chrome 9222 e conta Google (`BROWSER_SESSION.json`).

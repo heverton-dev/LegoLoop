@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -213,5 +214,80 @@ func TestExecutarOndaRespeitaContextoCancelado(t *testing.T) {
 	var r registroOnda
 	if _, err := ExecutarOnda(ctx, cfg, depsOnda(&r, "")); !errors.Is(err, ErrOndaPausada) || len(r.fabricados) != 0 {
 		t.Fatalf("contexto cancelado pausa a onda: %v %v", err, r.fabricados)
+	}
+}
+
+func gitTeste(t *testing.T, dir string, args ...string) string {
+	t.Helper()
+	cmd := exec.Command("git", args...)
+	cmd.Dir = dir
+	cmd.Env = append(os.Environ(), "GIT_CONFIG_GLOBAL="+os.DevNull, "GIT_CONFIG_NOSYSTEM=1")
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		t.Fatalf("git %v em %s: %v\n%s", args, dir, err, out)
+	}
+	return strings.TrimSpace(string(out))
+}
+
+func validarRepoGitWorktree(t *testing.T, dir string) {
+	t.Helper()
+	top := gitTeste(t, dir, "rev-parse", "--show-toplevel")
+	a, errA := os.Stat(filepath.FromSlash(top))
+	b, errB := os.Stat(dir)
+	if errA != nil || errB != nil || !os.SameFile(a, b) {
+		t.Fatalf("workdir %q não é a raiz git (%q)", dir, top)
+	}
+	_ = gitTeste(t, dir, "rev-parse", "--verify", "HEAD")
+	wt := filepath.Join(t.TempDir(), "wt")
+	_ = gitTeste(t, dir, "worktree", "add", "--detach", wt, "HEAD")
+	_ = gitTeste(t, dir, "worktree", "remove", "--force", wt)
+}
+
+func TestExecutarOndaInicializaRepoGitComHEADNaPastaDoApp(t *testing.T) {
+	t.Run("fora de repo pai", func(t *testing.T) {
+		cfg := ondaDeTeste(t, "agenda")
+		var r registroOnda
+		d := depsOnda(&r, "")
+		baseFab := d.Fabricar
+		d.Fabricar = func(ctx context.Context, app AppHarness) (string, error) {
+			validarRepoGitWorktree(t, app.Dir)
+			return baseFab(ctx, app)
+		}
+		if _, err := ExecutarOnda(context.Background(), cfg, d); err != nil {
+			t.Fatal(err)
+		}
+	})
+	t.Run("dentro de repo pai", func(t *testing.T) {
+		pai := t.TempDir()
+		_ = gitTeste(t, pai, "init", "-q")
+		cfg := ondaDeTeste(t, "agenda")
+		cfg.Dest = filepath.Join(pai, "harness_out")
+		var r registroOnda
+		d := depsOnda(&r, "")
+		baseFab := d.Fabricar
+		d.Fabricar = func(ctx context.Context, app AppHarness) (string, error) {
+			validarRepoGitWorktree(t, app.Dir)
+			return baseFab(ctx, app)
+		}
+		if _, err := ExecutarOnda(context.Background(), cfg, d); err != nil {
+			t.Fatal(err)
+		}
+	})
+}
+
+func TestExecutarOndaIdempotenteQuandoPastaJaERepoGit(t *testing.T) {
+	cfg := ondaDeTeste(t, "agenda")
+	var r registroOnda
+	if _, err := ExecutarOnda(context.Background(), cfg, depsOnda(&r, "")); err != nil {
+		t.Fatal(err)
+	}
+	dirApp := filepath.Join(cfg.Dest, "agenda")
+	head1 := gitTeste(t, dirApp, "rev-parse", "--verify", "HEAD")
+	if _, err := ExecutarOnda(context.Background(), cfg, depsOnda(&r, "")); err != nil {
+		t.Fatal(err)
+	}
+	head2 := gitTeste(t, dirApp, "rev-parse", "--verify", "HEAD")
+	if head1 != head2 {
+		t.Fatalf("HEAD mudou na reexecução: %s != %s", head1, head2)
 	}
 }

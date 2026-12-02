@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/studiocatalogo"
@@ -35,16 +36,17 @@ func cmdStudioCatalogo(_ context.Context, args []string, d Deps) int {
 	var cfg studiocatalogo.Config
 	var emJSON bool
 	fs.StringVar(&cfg.Slug, "slug", "", "slug do app")
-	fs.StringVar(&cfg.Dest, "dest", "", "pasta do app")
+	fs.StringVar(&cfg.Dest, "dest", "", "pasta do app (padrão: --onda e --slug)")
+	var onda string
+	fs.StringVar(&onda, "onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	fs.StringVar(&cfg.DirRecibos, "recibos", "", "pasta dos recibos")
-	fs.StringVar(&cfg.Catalogo, "catalogo", "pacotes/CATALOGO_SUITE.json", "catálogo local")
+	fs.StringVar(&cfg.Catalogo, "catalogo", raizArtefatos+"/CATALOGO_SUITE.json", "catálogo local (dentro da pasta única de artefatos)")
 	fs.StringVar(&cfg.Manual, "manual", "", "manual do app")
 	fs.BoolVar(&emJSON, "json", false, "saída JSON")
-	if err := fs.Parse(args[1:]); err != nil || !jaulaFlags("studio-catalogo registrar", d, map[string]string{"dest": cfg.Dest, "recibos": cfg.DirRecibos, "catalogo": cfg.Catalogo}) {
+	if err := fs.Parse(args[1:]); err != nil {
 		return 2
 	}
-	if strings.TrimSpace(cfg.Slug) == "" || strings.TrimSpace(cfg.Dest) == "" {
-		fmt.Fprintln(d.Stderr, "studio-catalogo registrar: informe --slug e --dest")
+	if !destinosDoCatalogo(d, onda, &cfg) {
 		return 2
 	}
 	item, atualizado, err := studiocatalogo.Registrar(cfg)
@@ -75,4 +77,25 @@ func emitirCatalogo(item studiocatalogo.Item, atualizado bool, caminho string, e
 	}
 	fmt.Fprintf(d.Stdout, "studio-catalogo: %s %s em %s\n", item.Slug, estado, caminho)
 	return 0
+}
+
+// destinosDoCatalogo fecha app, recibos e catálogo dentro da pasta única de artefatos.
+func destinosDoCatalogo(d Deps, onda string, cfg *studiocatalogo.Config) bool {
+	rotulo := "studio-catalogo registrar"
+	if strings.TrimSpace(cfg.Slug) == "" {
+		fmt.Fprintln(d.Stderr, rotulo+": informe --slug")
+		return false
+	}
+	if strings.TrimSpace(cfg.Dest) == "" && ondaValida(onda) {
+		cfg.Dest = filepath.Join(dirDaOnda(onda, "n02_studio_architect"), "studio-"+cfg.Slug)
+	}
+	dest, ok := destinoSeguro(d, rotulo, cfg.Dest, onda, "n02_studio_architect")
+	if !ok {
+		return false
+	}
+	cfg.Dest = dest
+	if strings.TrimSpace(cfg.DirRecibos) == "" && ondaValida(onda) {
+		cfg.DirRecibos = recibosDaOnda(onda, cfg.Slug)
+	}
+	return jaulaFlags(rotulo, d, map[string]string{"recibos": cfg.DirRecibos, "catalogo": cfg.Catalogo})
 }

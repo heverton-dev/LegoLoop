@@ -39,15 +39,23 @@ func studioAppsHarness(ctx context.Context, args []string, d Deps) int {
 // flagsDoHarness lê as flags do comando. Sem --bastao ou com flag desconhecida, devolve ok falso (exit 2).
 func flagsDoHarness(args []string, d Deps) (studioapps.ConfigHarness, time.Duration, bool) {
 	fs := newFlags("studio-apps harness", d)
-	manifesto := fs.String("manifesto", "wave_manifest.json", "wave_manifest.json da onda")
-	dest := fs.String("dest", ".", "pasta do recibo e dos apps")
+	manifesto := fs.String("manifesto", "", "wave_manifest.json da onda (padrão: n01_studio_discovery da --onda)")
+	dest := fs.String("dest", "", "pasta do recibo e dos apps (padrão: n02_studio_architect da --onda)")
+	onda := fs.String("onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	bastao := fs.String("bastao", "", "bastão do agente (obrigatório)")
 	mestre := fs.String("mestre", mestrePadrao, "spec mestre (v8)")
 	specs := fs.String("specs", "", "pasta das specs dos apps com caminho relativo (padrão: pasta do manifesto)")
 	porte := fs.String("porte", "micro", "porte do architect para todos os apps da onda")
 	timeout := fs.Duration("timeout", time.Hour, "tempo limite por app")
-	if fs.Parse(args) != nil || !jaulaFlags("studio-apps harness", d, map[string]string{"dest": *dest}) {
+	if fs.Parse(args) != nil {
 		return studioapps.ConfigHarness{}, 0, false
+	}
+	destino, ok := destinoSeguro(d, "studio-apps harness", *dest, *onda, "n02_studio_architect")
+	if !ok {
+		return studioapps.ConfigHarness{}, 0, false
+	}
+	if strings.TrimSpace(*manifesto) == "" {
+		*manifesto = filepath.Join(dirDaOnda(*onda, "n01_studio_discovery"), "wave_manifest.json")
 	}
 	if strings.TrimSpace(*bastao) == "" {
 		fmt.Fprintln(d.Stderr, "studio-apps harness: informe --bastao")
@@ -57,7 +65,7 @@ func flagsDoHarness(args []string, d Deps) (studioapps.ConfigHarness, time.Durat
 	if base == "" {
 		base = filepath.Dir(*manifesto)
 	}
-	return studioapps.ConfigHarness{Manifesto: *manifesto, Dest: *dest, Bastao: abs(*bastao), SpecMestre: abs(*mestre), DirSpecs: abs(base), Porte: *porte}, *timeout, true
+	return studioapps.ConfigHarness{Manifesto: *manifesto, Dest: destino, Bastao: abs(*bastao), SpecMestre: abs(*mestre), DirSpecs: abs(base), Porte: *porte}, *timeout, true
 }
 
 // exeAtual devolve o executável do legoloop em uso, com o nome de chamada como alternativa.

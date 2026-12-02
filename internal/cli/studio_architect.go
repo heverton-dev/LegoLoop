@@ -6,6 +6,8 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/studioarchitect"
@@ -26,13 +28,14 @@ Subcomandos (um por nó do Processo legoloop-studio-architect):
   gate           n05: Quality Gate  --slug PALAVRA [--sem-vuln MOTIVO] [--sem-visual MOTIVO] [--empacotar]
   empacotar      n05: grava studio-<slug>.zip  --slug PALAVRA
 
-Todos aceitam --dest DIR (padrão .) e --json.
+Todos aceitam --dest DIR ou --onda NOME (com --slug), dentro de projetos/studio-apps, e --json.
 Saída 0 = ok, 1 = reprovado ou falha, 2 = uso incorreto.
 `, portes)
 }
 
 // saEntrada reúne o que os subcomandos leem das flags.
 type saEntrada struct {
+	onda   string
 	cfg    studioarchitect.Config
 	emJSON bool
 }
@@ -66,7 +69,8 @@ func saNovoFlagSet(nome string, d Deps, e *saEntrada) *flag.FlagSet {
 	fs := flag.NewFlagSet("studio-architect "+nome, flag.ContinueOnError)
 	fs.SetOutput(d.Stderr)
 	fs.Usage = func() { fmt.Fprint(d.Stderr, usoStudioArchitect()) }
-	fs.StringVar(&e.cfg.Dest, "dest", ".", "pasta do projeto")
+	fs.StringVar(&e.cfg.Dest, "dest", "", "pasta do projeto (padrão: --onda e --slug)")
+	fs.StringVar(&e.onda, "onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	fs.BoolVar(&e.emJSON, "json", false, "saída em JSON")
 	return fs
 }
@@ -128,7 +132,7 @@ func saClassificar(args []string, d Deps) int {
 	fs.StringVar(&e.cfg.SpecApp, "spec-app", "", "spec do app (spec_NN_*.md); grava caminho e SHA-256 em porte.json")
 	fs.StringVar(&e.cfg.Bastao, "bastao", "", "bastão do app; grava caminho e SHA-256 em porte.json")
 	fs.StringVar(&e.cfg.SpecMestre, "spec-mestre", "", "spec mestre (v8); grava caminho e SHA-256 em porte.json")
-	if fs.Parse(args) != nil {
+	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	e.cfg.Porte = studioarchitect.Porte(porte)
@@ -144,7 +148,7 @@ func saEspecificacao(args []string, d Deps) int {
 	fs := saNovoFlagSet("especificacao", d, &e)
 	fs.BoolVar(&e.cfg.Legado, "legado", false, "exige a Matriz de Rastreabilidade")
 	harness := fs.Bool("harness", false, "modo harness: exige spec_app, bastao e spec_mestre em porte.json, com SHA-256 que confere")
-	if fs.Parse(args) != nil {
+	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	if *harness {
@@ -168,7 +172,7 @@ func saFundacao(args []string, d Deps) int {
 	fs.StringVar(&e.cfg.Dominio, "dominio-base", "", "domínio base que substitui o do template")
 	fs.BoolVar(&e.cfg.Force, "force", false, "sobrescreve arquivos existentes")
 	fs.BoolVar(&e.cfg.Legado, "legado", false, "exige a Matriz de Rastreabilidade")
-	if fs.Parse(args) != nil {
+	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	if err := studioarchitect.ValidarEspecificacao(e.cfg.Dest, e.cfg.Legado); err != nil {
@@ -186,7 +190,7 @@ func saFatia(ctx context.Context, args []string, d Deps) int {
 	var fatia string
 	fs := saNovoFlagSet("fatia", d, &e)
 	fs.StringVar(&fatia, "fatia", "", "nome da fatia em internal/<nome>")
-	if fs.Parse(args) != nil {
+	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	reg, err := studioarchitect.ValidarFatia(ctx, e.cfg.Dest, fatia, saDeps(d))
@@ -210,7 +214,7 @@ func saGate(ctx context.Context, args []string, d Deps) int {
 	fs.StringVar(&op.SemVuln, "sem-vuln", "", "motivo para dispensar o govulncheck ausente")
 	fs.StringVar(&op.SemVisual, "sem-visual", "", "motivo para dispensar a validação visual")
 	fs.BoolVar(&empacotar, "empacotar", false, "grava studio-<slug>.zip se o gate aprovar")
-	if fs.Parse(args) != nil {
+	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	res, err := studioarchitect.RodarGate(ctx, e.cfg, op, saDeps(d))
@@ -236,7 +240,7 @@ func saEmpacotar(args []string, d Deps) int {
 	var e saEntrada
 	fs := saNovoFlagSet("empacotar", d, &e)
 	fs.StringVar(&e.cfg.Slug, "slug", "", "palavra do app, em minúscula")
-	if fs.Parse(args) != nil {
+	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	nome, err := studioarchitect.Empacotar(e.cfg)
@@ -244,4 +248,26 @@ func saEmpacotar(args []string, d Deps) int {
 		return saErro(d, err)
 	}
 	return saEmitir(d, e.emJSON, map[string]string{"pacote": nome}, "studio-architect empacotar: "+nome)
+}
+
+// analisar lê as flags e fecha a pasta do projeto: --dest explícito, ou --onda com --slug
+// (projetos/studio-apps/<onda>/n02_studio_architect/studio-<slug>). Nada grava na raiz do repositório.
+func (e *saEntrada) analisar(fs *flag.FlagSet, args []string, d Deps) bool {
+	if fs.Parse(args) != nil {
+		return false
+	}
+	no := "n02_studio_architect"
+	derivado := strings.TrimSpace(e.cfg.Dest) == "" && ondaValida(e.onda) && e.cfg.Slug != ""
+	if derivado {
+		e.cfg.Dest = filepath.Join(dirDaOnda(e.onda, no), "studio-"+e.cfg.Slug)
+	}
+	dest, ok := destinoSeguro(d, "studio-architect", e.cfg.Dest, e.onda, no)
+	e.cfg.Dest = dest
+	if ok && derivado {
+		if err := os.MkdirAll(dest, 0o755); err != nil {
+			fmt.Fprintf(d.Stderr, "studio-architect: não criou %s: %v\n", dest, err)
+			return false
+		}
+	}
+	return ok
 }

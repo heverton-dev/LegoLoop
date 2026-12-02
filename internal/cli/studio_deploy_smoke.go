@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/studiodeploy"
@@ -68,20 +69,30 @@ func parseFlagsSmoke(sub string, args []string, d Deps) (flagsSmoke, bool) {
 	fs.IntVar(&f.Smoke.MinDiasCert, "min-dias", 7, "dias mínimos de validade do certificado (smoke)")
 	fs.BoolVar(&dry, "dry-run", false, "lista as ações sem executar")
 	fs.BoolVar(&f.EmJSON, "json", false, "saída JSON")
-	if err := fs.Parse(args); err != nil || !jaulaFlags("studio-deploy "+sub, d, map[string]string{"saida": saida, "em-producao": em, "para-deploy": para}) {
+	var onda string
+	fs.StringVar(&onda, "onda", "", "nome da onda: recibo em <onda>/recibos/<slug>, pacotes em <onda>/n03 e n08")
+	if err := fs.Parse(args); err != nil {
 		return f, false
 	}
 	if strings.TrimSpace(slug) == "" || (sub == "smoke" && strings.TrimSpace(url) == "") {
 		fmt.Fprintf(d.Stderr, "studio-deploy %s: informe --slug%s\n", sub, map[bool]string{true: " e --url"}[sub == "smoke"])
 		return f, false
 	}
+	if !pastasDoSmoke(d, sub, onda, slug, &saida, &em, &para) {
+		return f, false
+	}
+	montarConfigsSmoke(&f, slug, url, saida, zip, em, para, dry)
+	return f, true
+}
+
+// montarConfigsSmoke preenche as configs do smoke e do reverter. Serviço vazio vira <slug>_<slug>.
+func montarConfigsSmoke(f *flagsSmoke, slug, url, saida, zip, em, para string, dry bool) {
 	servico := strings.TrimSpace(f.Servico)
 	if servico == "" {
 		servico = slug + "_" + slug
 	}
 	f.Smoke = studiodeploy.ConfigSmoke{Slug: slug, URL: url, Servico: servico, DirSaida: saida, MinDiasCert: f.Smoke.MinDiasCert, DryRun: dry}
 	f.Reverter = studiodeploy.ConfigReverter{Slug: slug, Servico: servico, Zip: zip, EmProducao: em, ParaDeploy: para, DirSaida: saida, DryRun: dry}
-	return f, true
 }
 
 func emitirSmoke(rec studiodeploy.ReciboSmoke, err error, sub string, emJSON bool, d Deps) int {
@@ -109,4 +120,20 @@ func emitirSmoke(rec studiodeploy.ReciboSmoke, err error, sub string, emJSON boo
 		fmt.Fprintf(d.Stdout, "  %s: %s %s\n", c.ID, c.Status, c.Detalhe)
 	}
 	return 0
+}
+
+// pastasDoSmoke completa as pastas pela --onda e as confere na jaula. Sem --onda, valor vazio segue vazio.
+func pastasDoSmoke(d Deps, sub, onda, slug string, saida, em, para *string) bool {
+	if ondaValida(onda) {
+		if strings.TrimSpace(*saida) == "" {
+			*saida = recibosDaOnda(onda, slug)
+		}
+		if strings.TrimSpace(*em) == "" {
+			*em = filepath.Join(dirDaOnda(onda, "n08_studio_deploy"), "em-producao")
+		}
+		if strings.TrimSpace(*para) == "" {
+			*para = dirDaOnda(onda, "n03_studio_creator")
+		}
+	}
+	return jaulaFlags("studio-deploy "+sub, d, map[string]string{"saida": *saida, "em-producao": *em, "para-deploy": *para})
 }

@@ -75,7 +75,9 @@ func parseFlagsAudit(sub string, args []string, d Deps) (flagsAudit, bool) {
 	fs.SetOutput(d.Stderr)
 	fs.Usage = func() { fmt.Fprint(d.Stderr, usoStudioAudit) }
 	var f flagsAudit
-	fs.StringVar(&f.Dest, "dest", ".", "projeto extraído")
+	fs.StringVar(&f.Dest, "dest", "", "projeto extraído (padrão: --onda e --slug)")
+	var onda string
+	fs.StringVar(&onda, "onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	fs.StringVar(&f.Slug, "slug", "", "palavra do app")
 	fs.StringVar(&f.Zip, "zip", "", "pacote .zip")
 	fs.StringVar(&f.Recibos, "recibos", "", "pasta dos recibos")
@@ -84,11 +86,14 @@ func parseFlagsAudit(sub string, args []string, d Deps) (flagsAudit, bool) {
 	fs.StringVar(&f.SemSQLite, "sem-sqlite", "", "motivo que dispensa o sqlite3")
 	fs.IntVar(&f.Tier, "tier", 0, "tier do app, de 1 a 3")
 	fs.BoolVar(&f.EmJSON, "json", false, "saída JSON")
-	if err := fs.Parse(args); err != nil || !jaulaFlags("studio-audit "+sub, d, map[string]string{"dest": f.Dest, "recibos": f.Recibos, "zip": f.Zip}) {
+	if err := fs.Parse(args); err != nil {
 		return f, false
 	}
 	if !regexp.MustCompile(`^[a-z]+$`).MatchString(f.Slug) {
 		fmt.Fprintln(d.Stderr, "studio-audit "+sub+": informe --slug com letras de a a z")
+		return f, false
+	}
+	if !destinosDaAuditoria(d, sub, onda, &f) {
 		return f, false
 	}
 	if f.Tier < 0 || f.Tier > 3 {
@@ -168,4 +173,22 @@ func reportarReprovacao(rec studioaudit.Recibo, sub string, f flagsAudit, d Deps
 	fmt.Fprintf(d.Stderr, "correções em %s; use studio-creator --correcoes %s\n", cam, cam)
 	fmt.Fprintln(d.Stderr, studioaudit.SugestaoAnticorpo(f.Slug))
 	return 1
+}
+
+// destinosDaAuditoria fecha projeto e recibos dentro da pasta única de artefatos. Com --onda, o projeto é o do
+// architect (n02) e os recibos do app ficam juntos em <onda>/recibos/<slug>.
+func destinosDaAuditoria(d Deps, sub, onda string, f *flagsAudit) bool {
+	rotulo := "studio-audit " + sub
+	if strings.TrimSpace(f.Dest) == "" && ondaValida(onda) {
+		f.Dest = filepath.Join(dirDaOnda(onda, "n02_studio_architect"), "studio-"+f.Slug)
+	}
+	dest, ok := destinoSeguro(d, rotulo, f.Dest, onda, "n02_studio_architect")
+	if !ok {
+		return false
+	}
+	f.Dest = dest
+	if strings.TrimSpace(f.Recibos) == "" && ondaValida(onda) {
+		f.Recibos = recibosDaOnda(onda, f.Slug)
+	}
+	return jaulaFlags(rotulo, d, map[string]string{"recibos": f.Recibos, "zip": f.Zip})
 }

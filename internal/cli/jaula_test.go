@@ -76,12 +76,12 @@ func TestJaulaIDESlugHostisSaemComErro(t *testing.T) {
 }
 
 func TestJaulaAceitaPastaNaRaizENaTemporaria(t *testing.T) {
-	for _, alvo := range []string{".", "saida/sub", t.TempDir()} {
+	for _, alvo := range []string{"projetos/studio-apps/x/n00_confirmar_modo", t.TempDir()} {
 		if _, err := destinoNaJaula(alvo); err != nil {
 			t.Fatalf("%q deve valer: %v", alvo, err)
 		}
 	}
-	for _, alvo := range []string{"", "..", "../x", "a/../../x", foraDaRaiz(t)} {
+	for _, alvo := range []string{"", ".", "saida/sub", "..", "../x", "a/../../x", foraDaRaiz(t)} {
 		if _, err := destinoNaJaula(alvo); err == nil {
 			t.Fatalf("%q deve ser recusado", alvo)
 		}

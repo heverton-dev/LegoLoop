@@ -58,25 +58,20 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 	modo := fs.String("modo", "", "automacao ou harness (vazio pergunta)")
 	chat := fs.String("chat", "", "id do chat do cardápio (vazio pergunta)")
 	conta := fs.String("conta", "", "conta com login no chat (vazio pergunta)")
-	dest := fs.String("dest", ".", "pasta que recebe MODO.json")
+	dest := fs.String("dest", "", "pasta que recebe MODO.json (padrão: --onda)")
+	onda := fs.String("onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	mestre := fs.String("mestre", mestrePadrao, "spec mestre (v8)")
 	url := fs.String("url", "", "url https de um chat sem perfil (vazio pergunta)")
 	comoJSON := fs.Bool("json", false, "via agente: saída em JSON e pergunta pendente com exit 3")
-	if fs.Parse(args) != nil || !jaulaFlags("studio-apps iniciar", d, map[string]string{"dest": *dest}) {
+	if fs.Parse(args) != nil {
 		return 2
 	}
-	cfg := studioapps.Config{Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: *dest, Mestre: *mestre, URL: *url}
-	deps := studioapps.Deps{
-		Perguntador: studioapps.NovoPerguntadorTTY(d.Stdin, d.Stdout),
-		Cardapio:    func() (browser.Cardapio, error) { return browser.CarregarCardapio(d.Home) },
+	destino, ok := destinoSeguro(d, "studio-apps iniciar", *dest, *onda, "n00_confirmar_modo")
+	if !ok {
+		return 2
 	}
-	if *comoJSON {
-		cfg.Via, deps.Perguntador = studioapps.ViaAgente, studioapps.PerguntadorPendente{}
-	}
-	if *comoJSON || stdinInterativo(d.Stdin) {
-		deps.Contas = func() ([]browser.PerfilConta, error) { return browser.ListarPerfis(browser.PerfilPadrao(d.Home)) }
-		deps.NovoChat = novoChatPeloMapa(d)
-	}
+	cfg := studioapps.Config{Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: destino, Mestre: *mestre, URL: *url}
+	deps := depsDoIniciar(d, &cfg, *comoJSON)
 	res, err := studioapps.Iniciar(ctx, cfg, deps)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-apps iniciar: %v\n", err)
@@ -85,7 +80,23 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 		}
 		return 1
 	}
-	return emitirResultadoIniciar(d, res, *comoJSON, *dest)
+	return emitirResultadoIniciar(d, res, *comoJSON, destino)
+}
+
+// depsDoIniciar monta as bordas do iniciar: terminal, ou agente (pergunta pendente com --json).
+func depsDoIniciar(d Deps, cfg *studioapps.Config, comoJSON bool) studioapps.Deps {
+	deps := studioapps.Deps{
+		Perguntador: studioapps.NovoPerguntadorTTY(d.Stdin, d.Stdout),
+		Cardapio:    func() (browser.Cardapio, error) { return browser.CarregarCardapio(d.Home) },
+	}
+	if comoJSON {
+		cfg.Via, deps.Perguntador = studioapps.ViaAgente, studioapps.PerguntadorPendente{}
+	}
+	if comoJSON || stdinInterativo(d.Stdin) {
+		deps.Contas = func() ([]browser.PerfilConta, error) { return browser.ListarPerfis(browser.PerfilPadrao(d.Home)) }
+		deps.NovoChat = novoChatPeloMapa(d)
+	}
+	return deps
 }
 
 func emitirResultadoIniciar(d Deps, res studioapps.Resultado, comoJSON bool, dest string) int {
@@ -148,16 +159,21 @@ func novoChatPeloMapa(d Deps) func(context.Context, string, string, browser.Perf
 func studioAppsConfirmar(args []string, d Deps) int {
 	fs := newFlags("studio-apps confirmar", d)
 	modo := fs.String("modo", "", "modo que o Processo aceita: automacao ou harness")
-	dest := fs.String("dest", ".", "pasta com MODO.json")
+	dest := fs.String("dest", "", "pasta com MODO.json (padrão: --onda)")
+	onda := fs.String("onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	raiz := fs.String("raiz", "", "raiz dos caminhos relativos da spec (padrão: diretório atual)")
-	if fs.Parse(args) != nil || !jaulaFlags("studio-apps confirmar", d, map[string]string{"dest": *dest}) {
+	if fs.Parse(args) != nil {
+		return 2
+	}
+	destino, ok := destinoSeguro(d, "studio-apps confirmar", *dest, *onda, "n00_confirmar_modo")
+	if !ok {
 		return 2
 	}
 	if m := studioapps.Modo(*modo); m != studioapps.ModoAutomacao && m != studioapps.ModoHarness {
 		fmt.Fprintln(d.Stderr, "studio-apps confirmar: informe --modo automacao ou harness")
 		return 2
 	}
-	e, err := studioapps.ConfirmarModo(*dest, studioapps.Modo(*modo), *raiz)
+	e, err := studioapps.ConfirmarModo(destino, studioapps.Modo(*modo), *raiz)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-apps confirmar: %v\n", err)
 		return 1
@@ -169,12 +185,17 @@ func studioAppsConfirmar(args []string, d Deps) int {
 // studioAppsFechar marca o uso do par no cardápio depois que o macroprocesso conclui.
 func studioAppsFechar(args []string, d Deps) int {
 	fs := newFlags("studio-apps fechar", d)
-	dest := fs.String("dest", ".", "pasta com MODO.json")
+	dest := fs.String("dest", "", "pasta com MODO.json (padrão: --onda)")
+	onda := fs.String("onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/<nó>")
 	raiz := fs.String("raiz", "", "raiz dos caminhos relativos da spec (padrão: diretório atual)")
-	if fs.Parse(args) != nil || !jaulaFlags("studio-apps fechar", d, map[string]string{"dest": *dest}) {
+	if fs.Parse(args) != nil {
 		return 2
 	}
-	e, err := studioapps.ConfirmarModo(*dest, "", *raiz)
+	destino, ok := destinoSeguro(d, "studio-apps fechar", *dest, *onda, "n00_confirmar_modo")
+	if !ok {
+		return 2
+	}
+	e, err := studioapps.ConfirmarModo(destino, "", *raiz)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-apps fechar: %v\n", err)
 		return 1

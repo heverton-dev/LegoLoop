@@ -100,3 +100,27 @@ O DAG de automação tem 11 nós. O DAG harness usa n00, n01, n02 (architect no 
 - Auditoria reprovada: grava `CORRECOES_<slug>.md`, sai com 1 e sugere `anticorpos registrar`. O `studio-creator --correcoes` reenvia com 0 rodadas.
 - Smoke reprovado: `studio-deploy reverter` faz `docker service rollback` e devolve o zip a `para-deploy`.
 - Modo harness: n02 chama o `legoloop-studio-architect` (classificar, especificação, fundação, fatias, gate, empacotar) e entrega `HARNESS_RECEIPT.json`. O gate dele faz o papel do n04.
+
+## 11. Pasta única de artefatos
+
+Tudo que o macroprocesso gera fica em `projetos/studio-apps/<onda>/`, com uma subpasta por nó do DAG. A pasta `projetos/` é ignorada pelo git, e nada é gravado na raiz do repositório.
+
+```
+projetos/studio-apps/
+  CATALOGO_SUITE.json                 catálogo local (todas as ondas)
+  <onda>/
+    n00_confirmar_modo/MODO.json
+    n01_browser_automation/BROWSER_SESSION.json
+    n01_studio_discovery/             wave_manifest.json, DISCOVERY_RECEIPT.json, specs, bastão
+    n02_studio_architect/studio-<slug>/   projeto de cada app (harness) e HARNESS_RECEIPT.json
+    n03_studio_creator/               zips e CREATOR_RECEIPT.json (modo automação)
+    n08_studio_deploy/em-producao/    zips publicados
+    recibos/<slug>/                   AUDITORIA_*.json, DEPLOY_RECEIPT.json, SMOKE_RECEIPT.json, CORRECOES_<slug>.md
+    _scripts_do_agente/               scripts e anotações soltas
+```
+
+Como usar: passe `--onda NOME` em cada comando (`studio-apps`, `studio-discovery`, `studio-creator`, `studio-architect --slug`, `studio-audit`, `studio-deploy`, `studio-catalogo`, `browser-automation verificar`). O comando monta a subpasta do nó sozinho. Os DAGs já passam `--onda $ONDA`.
+
+Guarda: `--dest`, `--dir`, `--saida`, `--recibos`, `--catalogo`, `--em-producao` e `--para-deploy` só valem dentro de `projetos/studio-apps` (ou da pasta temporária, com caminho absoluto). `.`, `..` e qualquer outra pasta saem com exit 2. Sem `--onda` e sem pasta, o comando recusa em vez de gravar na raiz.
+
+Esta regra substitui `pacotes/para-deploy`, `pacotes/em-producao` e `pacotes/CATALOGO_SUITE.json` citados na SPEC.

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -175,7 +176,52 @@ func prepararApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 	if _, err := d.Classificar(studioarchitect.Config{Slug: slug, Porte: porte, SpecApp: spec, Bastao: cfg.Bastao, SpecMestre: cfg.SpecMestre, Dest: dir}); err != nil {
 		return AppHarness{}, err
 	}
+	if err := garantirRepoGit(ctx, dir); err != nil {
+		return AppHarness{}, err
+	}
 	return AppHarness{Slug: slug, Nome: a.Nome, Dir: dir, SpecApp: spec, Bastao: cfg.Bastao, Mestre: cfg.SpecMestre, Porte: string(porte)}, nil
+}
+
+// garantirRepoGit assegura que dir seja a raiz de um repositório git com HEAD válido para a worktree do Orchestrix.
+func garantirRepoGit(ctx context.Context, dir string) error {
+	if _, err := os.Stat(filepath.Join(dir, ".git")); errors.Is(err, os.ErrNotExist) {
+		if err := rodarGit(ctx, dir, "init", "-q"); err != nil {
+			return err
+		}
+	} else if err != nil {
+		return err
+	}
+	if rodarGit(ctx, dir, "rev-parse", "--verify", "HEAD") != nil {
+		return rodarGit(ctx, dir, "-c", "user.name=LegoLoop", "-c", "user.email=legoloop@local", "-c", "commit.gpgsign=false", "commit", "-q", "--allow-empty", "-m", "init")
+	}
+	return nil
+}
+
+// rodarGit executa git em dir isolado de hooks e configurações globais do usuário.
+func rodarGit(ctx context.Context, dir string, args ...string) error {
+	full := append([]string{"-c", "core.hooksPath=" + os.DevNull, "-c", "core.fsmonitor=false"}, args...)
+	cmd := exec.CommandContext(ctx, "git", full...)
+	cmd.Dir = dir
+	cmd.Env = envGitLimpo()
+	out, err := cmd.CombinedOutput()
+	if err != nil {
+		return fmt.Errorf("studioapps: git %s: %w: %s", args[0], err, strings.TrimSpace(string(out)))
+	}
+	return nil
+}
+
+// envGitLimpo devolve o ambiente sem variáveis que desviem o repositório de cmd.Dir.
+func envGitLimpo() []string {
+	env := make([]string, 0, len(os.Environ())+2)
+	for _, kv := range os.Environ() {
+		k, _, _ := strings.Cut(kv, "=")
+		u := strings.ToUpper(k)
+		if u == "GIT_DIR" || u == "GIT_WORK_TREE" || u == "GIT_INDEX_FILE" {
+			continue
+		}
+		env = append(env, kv)
+	}
+	return append(env, "GIT_CONFIG_GLOBAL="+os.DevNull, "GIT_CONFIG_NOSYSTEM=1")
 }
 
 // gravarJSON grava v em dest/nome como JSON indentado, de forma atômica (temporário e Rename).

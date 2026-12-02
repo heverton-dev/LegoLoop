@@ -91,7 +91,7 @@ func cmdStudioDiscoveryRanquear(args []string, d Deps) int {
 	saida := fs.String("saida", "", "arquivo JSON opcional de saida")
 	limite := fs.Int("limite", studiodiscovery.SelecaoFinalPadrao, "limite do Top N")
 	comoJSON := fs.Bool("json", false, "saida em JSON")
-	if err := fs.Parse(args); err != nil {
+	if err := fs.Parse(args); err != nil || !jaulaFlags("studio-discovery ranquear", d, map[string]string{"saida": *saida}) {
 		return 2
 	}
 	if strings.TrimSpace(*entrada) == "" {
@@ -155,6 +155,8 @@ func parseFlagsDiscoveryManifesto(args []string, d Deps) (studiodiscovery.Opcoes
 	fs.StringVar(&paletaArg, "paleta", "", "cores bloqueadas separadas por virgula ou arquivo")
 	fs.StringVar(&opts.DirSaida, "saida", "", "diretorio de saida para wave_manifest.json")
 	fs.StringVar(&dirArg, "dir", "", "diretorio da onda (alias de --saida)")
+	var ondaArg string
+	fs.StringVar(&ondaArg, "onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/n01_studio_discovery")
 	fs.BoolVar(&comoJSON, "json", false, "saida em JSON")
 	if err := fs.Parse(args); err != nil {
 		return opts, "", false, false
@@ -163,9 +165,11 @@ func parseFlagsDiscoveryManifesto(args []string, d Deps) (studiodiscovery.Opcoes
 		fmt.Fprintln(d.Stderr, "studio-discovery manifesto: informe --entrada ARQ e --categoria CAT")
 		return opts, "", false, false
 	}
-	if strings.TrimSpace(opts.DirSaida) == "" {
-		opts.DirSaida = strings.TrimSpace(dirArg)
+	dirManifesto, ok := dirDoDiscovery(d, "studio-discovery manifesto", opts.DirSaida, dirArg, ondaArg)
+	if !ok {
+		return opts, "", false, false
 	}
+	opts.DirSaida = dirManifesto
 	paleta, err := carregarPaletaDiscovery(paletaArg)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-discovery: %v\n", err)
@@ -178,6 +182,7 @@ func parseFlagsDiscoveryManifesto(args []string, d Deps) (studiodiscovery.Opcoes
 func cmdStudioDiscoveryAuditar(args []string, d Deps) int {
 	fs := newFlags("studio-discovery auditar", d)
 	dir := fs.String("dir", "", "diretorio da onda com specs e handoff")
+	ondaAud := fs.String("onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/n01_studio_discovery")
 	manifestoPath := fs.String("manifesto", "", "caminho para wave_manifest.json")
 	paletaArg := fs.String("paleta", "", "cores bloqueadas separadas por virgula ou arquivo")
 	alvo := fs.String("alvo", studiodiscovery.AlvoLocal, "alvo registrado no recibo (local|chrome)")
@@ -185,10 +190,11 @@ func cmdStudioDiscoveryAuditar(args []string, d Deps) int {
 	if err := fs.Parse(args); err != nil {
 		return 2
 	}
-	if strings.TrimSpace(*dir) == "" {
-		fmt.Fprintln(d.Stderr, "studio-discovery auditar: informe --dir DIR")
+	dirAud, okDir := dirDoDiscovery(d, "studio-discovery auditar", *dir, "", *ondaAud)
+	if !okDir {
 		return 2
 	}
+	*dir = dirAud
 	caminhoManifesto := strings.TrimSpace(*manifestoPath)
 	if caminhoManifesto == "" {
 		caminhoManifesto = filepath.Join(*dir, studiodiscovery.NomeArquivoWaveManifest)
@@ -227,9 +233,9 @@ func reportarAuditoriaDiscovery(d Deps, recibo studiodiscovery.DiscoveryReceipt,
 }
 
 type flagsDiscoveryExecutar struct {
-	vertical, ancora, categoria, entrada, dir, saida, paleta, alvo, perfil string
-	porta                                                                  int
-	comoJSON                                                               bool
+	vertical, ancora, categoria, entrada, dir, saida, paleta, alvo, perfil, onda string
+	porta                                                                        int
+	comoJSON                                                                     bool
 }
 
 func cmdStudioDiscoveryExecutar(ctx context.Context, args []string, d Deps) int {
@@ -254,6 +260,7 @@ func parseFlagsDiscoveryExecutar(args []string, d Deps) (flagsDiscoveryExecutar,
 	fs.StringVar(&f.entrada, "entrada", "", "arquivo JSON opcional de candidatos")
 	fs.StringVar(&f.dir, "dir", "", "diretorio da onda")
 	fs.StringVar(&f.saida, "saida", "", "diretorio de saida (alias de --dir)")
+	fs.StringVar(&f.onda, "onda", "", "nome da onda: os artefatos ficam em projetos/studio-apps/<onda>/n01_studio_discovery")
 	fs.StringVar(&f.paleta, "paleta", "", "cores bloqueadas separadas por virgula ou arquivo")
 	fs.StringVar(&f.alvo, "alvo", studiodiscovery.AlvoChrome, "alvo de execucao (chrome|local)")
 	fs.IntVar(&f.porta, "porta", 0, "porta CDP do navegador (padrao: estado salvo ou 9222)")
@@ -266,7 +273,9 @@ func parseFlagsDiscoveryExecutar(args []string, d Deps) (flagsDiscoveryExecutar,
 		fmt.Fprintln(d.Stderr, "studio-discovery executar: informe --categoria CAT")
 		return f, false
 	}
-	return f, true
+	dir, ok := dirDoDiscovery(d, "studio-discovery executar", f.dir, f.saida, f.onda)
+	f.dir, f.saida = dir, ""
+	return f, ok
 }
 
 func montarOpcoesExecucaoDiscovery(f flagsDiscoveryExecutar, d Deps) (studiodiscovery.OpcoesExecucao, error) {

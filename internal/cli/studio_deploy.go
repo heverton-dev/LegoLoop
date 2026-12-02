@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"path/filepath"
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/studiodeploy"
@@ -85,17 +86,27 @@ func parseFlagsStudioDeploy(args []string, d Deps) (studiodeploy.Config, string,
 	fs.BoolVar(&conferir, "conferir", false, "mostra resumo seguro do .env")
 	fs.BoolVar(&cfg.DryRun, "dry-run", false, "valida sem publicar")
 	fs.StringVar(&cfg.DirAuditoria, "auditoria", "", "pasta dos 3 recibos de auditoria (padrão: <pasta do zip>/auditoria/<slug>)")
+	var onda string
+	fs.StringVar(&onda, "onda", "", "nome da onda: recibo em <onda>/recibos/<slug> e pacote movido para <onda>/n08_studio_deploy/em-producao")
 	semAuditoria := fs.String("sem-auditoria", "", "MOTIVO que dispensa a trava dos 3 recibos de auditoria (fica registrado no stderr)")
 	fs.BoolVar(&emJSON, "json", false, "saida JSON")
 	if err := fs.Parse(args); err != nil {
 		return cfg, "", false, false, false
 	}
-	cfg.Modo = studiodeploy.ModoDeploy(strings.TrimSpace(modoStr))
-	cfg.ExigirAuditoria = strings.TrimSpace(*semAuditoria) == ""
-	if !cfg.ExigirAuditoria {
-		fmt.Fprintf(d.Stderr, "studio-deploy: aviso: trava de auditoria dispensada: %s\n", strings.TrimSpace(*semAuditoria))
+	if !pastasDoDeploy(d, onda, &cfg) {
+		return cfg, "", false, false, false
 	}
+	aplicarModoEAuditoria(d, &cfg, modoStr, *semAuditoria)
 	return cfg, strings.TrimSpace(guia), conferir, emJSON, true
+}
+
+// aplicarModoEAuditoria fixa o modo e liga a trava dos três recibos, salvo dispensa com motivo (vai ao stderr).
+func aplicarModoEAuditoria(d Deps, cfg *studiodeploy.Config, modoStr, semAuditoria string) {
+	cfg.Modo = studiodeploy.ModoDeploy(strings.TrimSpace(modoStr))
+	cfg.ExigirAuditoria = strings.TrimSpace(semAuditoria) == ""
+	if !cfg.ExigirAuditoria {
+		fmt.Fprintf(d.Stderr, "studio-deploy: aviso: trava de auditoria dispensada: %s\n", strings.TrimSpace(semAuditoria))
+	}
 }
 
 func executarGuiaStudioDeploy(guia, envPath string, d Deps) int {
@@ -139,4 +150,20 @@ func emitirSaidaStudioDeploy(rec studiodeploy.ReciboDeploy, emJSON bool, d Deps)
 	}
 	fmt.Fprintf(d.Stdout, "studio-deploy (%s/%s): %s -> %s [%s]\n", rec.Modo, rec.Perfil, rec.AppSlug, rec.URLPublica, rec.Status)
 	return 0
+}
+
+// pastasDoDeploy fecha as pastas de saída do deploy dentro da pasta única de artefatos. Com --onda e sem
+// --saida, o recibo vai para <onda>/recibos/<slug> (slug do zip); sem --em-producao, o pacote vai para
+// <onda>/n08_studio_deploy/em-producao. Sem --onda, nada muda: pasta vazia continua sem gravar.
+func pastasDoDeploy(d Deps, onda string, cfg *studiodeploy.Config) bool {
+	if ondaValida(onda) {
+		if strings.TrimSpace(cfg.DirSaida) == "" && strings.TrimSpace(cfg.ZipPath) != "" {
+			slug := strings.TrimSuffix(strings.TrimPrefix(filepath.Base(cfg.ZipPath), "studio-"), ".zip")
+			cfg.DirSaida = recibosDaOnda(onda, slug)
+		}
+		if strings.TrimSpace(cfg.EmProducao) == "" {
+			cfg.EmProducao = filepath.Join(dirDaOnda(onda, "n08_studio_deploy"), "em-producao")
+		}
+	}
+	return jaulaFlags("studio-deploy", d, map[string]string{"saida": cfg.DirSaida, "em-producao": cfg.EmProducao})
 }
