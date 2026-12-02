@@ -53,3 +53,52 @@ func TestCmdGeminiCreatorSemFlags(t *testing.T) {
 		t.Fatalf("esperava exit 2, obteve %d", code)
 	}
 }
+
+func TestCmdGeminiCreatorComPromptsAfunilamentoV2(t *testing.T) {
+	dir := t.TempDir()
+	spec := filepath.Join(dir, "spec_01_app.md")
+	mestre := filepath.Join(dir, "mestre.md")
+	promptsJSON := filepath.Join(dir, "prompts.json")
+	_ = os.WriteFile(spec, []byte("# App 01 (`studio-app`)"), 0o600)
+	_ = os.WriteFile(mestre, []byte("# Mestre"), 0o600)
+	_ = os.WriteFile(promptsJSON, []byte(`{
+  "schema_version": "prompts_afunilamento.v2",
+  "rodadas_padrao": 2,
+  "prompts": [
+    {
+      "nome": "prompt 1",
+      "rodadas": null,
+      "prompts_por_rodada": ["Ideia", {"prompt": "Implemente", "iteracoes": 2}],
+      "prompts_finais": ["Audite"]
+    }
+  ]
+}`), 0o600)
+
+	var out, errBuf bytes.Buffer
+	code := cmdGeminiCreator(context.Background(), []string{
+		"--alvo", "chrome",
+		"--spec", spec,
+		"--mestre", mestre,
+		"--prompts-afunilamento", promptsJSON,
+		"--saida", filepath.Join(dir, "out"),
+		"--dry-run",
+		"--json",
+	}, Deps{Stdout: &out, Stderr: &errBuf})
+	if code != 0 {
+		t.Fatalf("esperava exit 0, obteve %d stderr=%s", code, errBuf.String())
+	}
+
+	invalido := filepath.Join(dir, "invalido.json")
+	_ = os.WriteFile(invalido, []byte(`{"prompts":[{"nome":"vazio"}]}`), 0o600)
+	var outErr, errErr bytes.Buffer
+	codeErr := cmdGeminiCreator(context.Background(), []string{
+		"--spec", spec,
+		"--mestre", mestre,
+		"--prompts-afunilamento", invalido,
+		"--saida", filepath.Join(dir, "out2"),
+		"--dry-run",
+	}, Deps{Stdout: &outErr, Stderr: &errErr})
+	if codeErr != 1 {
+		t.Fatalf("esperava exit 1 para JSON invalido, obteve %d", codeErr)
+	}
+}

@@ -1,0 +1,1862 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-02",
+  "description": "Espelho executável da ROUTE 2026-12-02_ROUTE_STUDIO_APPS_EXPANSAO",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-studio-apps-expansao",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md",
+        "docs/references/ref-legoloop-studio-apps/REFERENCIAS.json",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md",
+        "docs/references/ref-legoloop-studio-apps/REFERENCIAS.json",
+        "internal/studioarchitect/referencias_test.go"
+      ],
+      "depends_on": [],
+      "id": "TICK-SX-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md') \u0026\u0026 file_exists('docs/references/ref-legoloop-studio-apps/REFERENCIAS.json') \u0026\u0026 file_exists('internal/studioarchitect/referencias_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/referencias_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/gate.go",
+        "internal/studioarchitect/gate_web.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/gate.go",
+        "internal/studioarchitect/gate_web.go",
+        "internal/studioarchitect/gate_web_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-01"
+      ],
+      "id": "TICK-SX-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/gate.go') \u0026\u0026 file_exists('internal/studioarchitect/gate_web.go') \u0026\u0026 file_exists('internal/studioarchitect/gate_web_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.3, AC-E01.8",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/gate_web_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/gate_app.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/gate_app.go",
+        "internal/studioarchitect/gate_app_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-02"
+      ],
+      "id": "TICK-SX-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/gate_app.go') \u0026\u0026 file_exists('internal/studioarchitect/gate_app_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.4",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/gate_app_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioarchitect/fundar.go",
+        "internal/studioarchitect/templates/gate_test.go.tmpl",
+        "internal/studioarchitect/templates/MAPA_MODULOS.md.tmpl",
+        "skills/legoloop-studio-architect/SKILL.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioarchitect/fundar.go",
+        "internal/studioarchitect/fundar_test.go",
+        "internal/studioarchitect/templates/gate_test.go.tmpl",
+        "internal/studioarchitect/templates/MAPA_MODULOS.md.tmpl",
+        "skills/legoloop-studio-architect/SKILL.md"
+      ],
+      "depends_on": [
+        "TICK-SX-03"
+      ],
+      "id": "TICK-SX-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioarchitect/fundar.go') \u0026\u0026 file_exists('internal/studioarchitect/fundar_test.go') \u0026\u0026 file_exists('internal/studioarchitect/templates/gate_test.go.tmpl') \u0026\u0026 file_exists('internal/studioarchitect/templates/MAPA_MODULOS.md.tmpl') \u0026\u0026 file_exists('skills/legoloop-studio-architect/SKILL.md')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/fundar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/studioarchitect/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "docs/analises/2026-12-02_RECONCILIACAO_SPEC_V8.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md",
+        "internal/studioarchitect/classificar.go",
+        "internal/cli/studio_architect.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "docs/analises/2026-12-02_RECONCILIACAO_SPEC_V8.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md",
+        "internal/studioarchitect/classificar.go",
+        "internal/studioarchitect/classificar_test.go",
+        "internal/cli/studio_architect.go"
+      ],
+      "depends_on": [
+        "TICK-SX-04"
+      ],
+      "id": "TICK-SX-05",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_05",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-05.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/analises/2026-12-02_RECONCILIACAO_SPEC_V8.md') \u0026\u0026 file_exists('docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md') \u0026\u0026 file_exists('internal/studioarchitect/classificar.go') \u0026\u0026 file_exists('internal/studioarchitect/classificar_test.go') \u0026\u0026 file_exists('internal/cli/studio_architect.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.6, AC-E01.7",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioarchitect/classificar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/studioarchitect/ ./internal/cli/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SX-01",
+        "TICK-SX-02",
+        "TICK-SX-03",
+        "TICK-SX-04",
+        "TICK-SX-05"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/chatperfil/"
+      ],
+      "context_in": [
+        "internal/chatperfil/perfil.go",
+        "internal/chatperfil/armazem.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/chatperfil/perfil.go",
+        "internal/chatperfil/perfil_test.go",
+        "internal/chatperfil/armazem.go",
+        "internal/chatperfil/armazem_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-05",
+        "SG-E01"
+      ],
+      "id": "TICK-SX-06",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_06",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-06.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/chatperfil/perfil.go') \u0026\u0026 file_exists('internal/chatperfil/perfil_test.go') \u0026\u0026 file_exists('internal/chatperfil/armazem.go') \u0026\u0026 file_exists('internal/chatperfil/armazem_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.1, AC-E04.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/chatperfil/perfil_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/chatperfil/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/chatperfil/"
+      ],
+      "context_in": [
+        "internal/chatperfil/mapear.go",
+        "internal/chatperfil/fumaca.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/chatperfil/mapear.go",
+        "internal/chatperfil/mapear_test.go",
+        "internal/chatperfil/fumaca.go",
+        "internal/chatperfil/fumaca_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-06",
+        "SG-E01"
+      ],
+      "id": "TICK-SX-07",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_07",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-07.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/chatperfil/mapear.go') \u0026\u0026 file_exists('internal/chatperfil/mapear_test.go') \u0026\u0026 file_exists('internal/chatperfil/fumaca.go') \u0026\u0026 file_exists('internal/chatperfil/fumaca_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.3, AC-E04.4, AC-E04.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/chatperfil/mapear_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/chatperfil/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/geminicreator/"
+      ],
+      "context_in": [
+        "internal/geminicreator/driver_perfil.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/geminicreator/driver_perfil.go",
+        "internal/geminicreator/driver_perfil_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-07",
+        "SG-E01"
+      ],
+      "id": "TICK-SX-08",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_08",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-08.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/geminicreator/driver_perfil.go') \u0026\u0026 file_exists('internal/geminicreator/driver_perfil_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.6, AC-E04.7, AC-E04.8, AC-E04.9, AC-E04.12",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/geminicreator/driver_perfil_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/geminicreator/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/geminicreator/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/geminicreator/perfil_gemini.json",
+        "internal/geminicreator/chrome_driver.go",
+        "internal/cli/gemini_creator.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/geminicreator/perfil_gemini.json",
+        "internal/geminicreator/chrome_driver.go",
+        "internal/geminicreator/chrome_driver_test.go",
+        "internal/cli/gemini_creator.go"
+      ],
+      "depends_on": [
+        "TICK-SX-08",
+        "SG-E01"
+      ],
+      "id": "TICK-SX-09",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_09",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-09.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/geminicreator/perfil_gemini.json') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver.go') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver_test.go') \u0026\u0026 file_exists('internal/cli/gemini_creator.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.10",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/geminicreator/chrome_driver_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/geminicreator/ ./internal/cli/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SX-06",
+        "TICK-SX-07",
+        "TICK-SX-08",
+        "TICK-SX-09"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/browser/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/browser/cardapio.go",
+        "internal/cli/studio_apps_cardapio.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/browser/cardapio.go",
+        "internal/browser/cardapio_test.go",
+        "internal/cli/studio_apps_cardapio.go",
+        "internal/cli/studio_apps_cardapio_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-09",
+        "SG-E04"
+      ],
+      "id": "TICK-SX-10",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_10",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-10.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/cardapio.go') \u0026\u0026 file_exists('internal/browser/cardapio_test.go') \u0026\u0026 file_exists('internal/cli/studio_apps_cardapio.go') \u0026\u0026 file_exists('internal/cli/studio_apps_cardapio_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.1, AC-E05.2, AC-E05.6, AC-NF.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/browser/cardapio_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/browser/ ./internal/cli/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/chatperfil/",
+        "./internal/browser/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/cli/chat_perfil.go",
+        "internal/chatperfil/login.go",
+        "internal/browser/cardapio.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/cli/chat_perfil.go",
+        "internal/cli/chat_perfil_test.go",
+        "internal/chatperfil/login.go",
+        "internal/chatperfil/login_test.go",
+        "internal/browser/cardapio.go"
+      ],
+      "depends_on": [
+        "TICK-SX-10",
+        "SG-E04"
+      ],
+      "id": "TICK-SX-11",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_11",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-11.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/chat_perfil.go') \u0026\u0026 file_exists('internal/cli/chat_perfil_test.go') \u0026\u0026 file_exists('internal/chatperfil/login.go') \u0026\u0026 file_exists('internal/chatperfil/login_test.go') \u0026\u0026 file_exists('internal/browser/cardapio.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.3, AC-E05.4",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/chat_perfil_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/chatperfil/ ./internal/browser/ ./internal/cli/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SX-10",
+        "TICK-SX-11"
+      ],
+      "id": "SG-E05",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e05",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E05.json",
+        "gate": "prompt('Evidências do Épico 05 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioapps/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/studioapps/types.go",
+        "internal/studioapps/iniciar.go",
+        "internal/studioapps/perguntador_tty.go",
+        "internal/cli/studio_apps.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioapps/types.go",
+        "internal/studioapps/iniciar.go",
+        "internal/studioapps/iniciar_test.go",
+        "internal/studioapps/perguntador_tty.go",
+        "internal/cli/studio_apps.go",
+        "internal/cli/studio_apps_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-11",
+        "SG-E05"
+      ],
+      "id": "TICK-SX-12",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_12",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-12.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioapps/types.go') \u0026\u0026 file_exists('internal/studioapps/iniciar.go') \u0026\u0026 file_exists('internal/studioapps/iniciar_test.go') \u0026\u0026 file_exists('internal/studioapps/perguntador_tty.go') \u0026\u0026 file_exists('internal/cli/studio_apps.go') \u0026\u0026 file_exists('internal/cli/studio_apps_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-E02.2, AC-E02.3, AC-E02.5, AC-E02.6, AC-E02.7",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioapps/iniciar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioapps/ ./internal/cli/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioapps/",
+        "./internal/studio/"
+      ],
+      "context_in": [
+        "internal/studioapps/perguntador_a2ui.go",
+        "internal/studio/a2ui_studioapps.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioapps/perguntador_a2ui.go",
+        "internal/studioapps/perguntador_a2ui_test.go",
+        "internal/studio/a2ui_studioapps.go"
+      ],
+      "depends_on": [
+        "TICK-SX-12",
+        "SG-E05"
+      ],
+      "id": "TICK-SX-13",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_13",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-13.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioapps/perguntador_a2ui.go') \u0026\u0026 file_exists('internal/studioapps/perguntador_a2ui_test.go') \u0026\u0026 file_exists('internal/studio/a2ui_studioapps.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.4, AC-E05.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioapps/perguntador_a2ui_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioapps/ ./internal/studio/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioapps/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/studioapps/confirmar.go",
+        "internal/cli/studio_apps.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioapps/confirmar.go",
+        "internal/studioapps/confirmar_test.go",
+        "internal/cli/studio_apps.go"
+      ],
+      "depends_on": [
+        "TICK-SX-13",
+        "SG-E05"
+      ],
+      "id": "TICK-SX-14",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_14",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-14.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioapps/confirmar.go') \u0026\u0026 file_exists('internal/studioapps/confirmar_test.go') \u0026\u0026 file_exists('internal/cli/studio_apps.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.8, AC-E05.7",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioapps/confirmar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioapps/ ./internal/cli/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SX-12",
+        "TICK-SX-13",
+        "TICK-SX-14"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "context_in": [
+        "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+        "processos/legoloop-studio-apps-harness/anticorpos.json",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+        "processos/legoloop-studio-apps-harness/anticorpos.json",
+        "internal/studioapps/harness_dag_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-14",
+        "SG-E02"
+      ],
+      "id": "TICK-SX-15",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_15",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-15.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go test -count=1 ./internal/studioapps/ ./internal/dag/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-studio-apps-harness/pipeline.dag.json')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.1, AC-E03.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioapps/harness_dag_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioapps/",
+        "./internal/studioarchitect/"
+      ],
+      "context_in": [
+        "internal/studioapps/harness.go",
+        "internal/studioarchitect/classificar.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioapps/harness.go",
+        "internal/studioapps/harness_test.go",
+        "internal/studioarchitect/classificar.go",
+        "internal/studioarchitect/classificar_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-15",
+        "SG-E02"
+      ],
+      "id": "TICK-SX-16",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_16",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-16.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioapps/harness.go') \u0026\u0026 file_exists('internal/studioapps/harness_test.go') \u0026\u0026 file_exists('internal/studioarchitect/classificar.go') \u0026\u0026 file_exists('internal/studioarchitect/classificar_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.3, AC-E03.4, AC-E03.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioapps/harness_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioapps/ ./internal/studioarchitect/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SX-15",
+        "TICK-SX-16"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioaudit/",
+        "./internal/studiodeploy/"
+      ],
+      "context_in": [
+        "internal/studioaudit/types.go",
+        "internal/studioaudit/recibo.go",
+        "internal/studiodeploy/auditoria.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioaudit/types.go",
+        "internal/studioaudit/recibo.go",
+        "internal/studioaudit/recibo_test.go",
+        "internal/studiodeploy/auditoria.go",
+        "internal/studiodeploy/auditoria_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-16",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-17",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_17",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-17.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioaudit/types.go') \u0026\u0026 file_exists('internal/studioaudit/recibo.go') \u0026\u0026 file_exists('internal/studioaudit/recibo_test.go') \u0026\u0026 file_exists('internal/studiodeploy/auditoria.go') \u0026\u0026 file_exists('internal/studiodeploy/auditoria_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.8",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioaudit/recibo_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioaudit/ ./internal/studiodeploy/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioaudit/"
+      ],
+      "context_in": [
+        "internal/studioaudit/uiux.go",
+        "internal/studioaudit/pdf_cinza.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioaudit/uiux.go",
+        "internal/studioaudit/uiux_test.go",
+        "internal/studioaudit/pdf_cinza.go",
+        "internal/studioaudit/pdf_cinza_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-17",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-18",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_18",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-18.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioaudit/uiux.go') \u0026\u0026 file_exists('internal/studioaudit/uiux_test.go') \u0026\u0026 file_exists('internal/studioaudit/pdf_cinza.go') \u0026\u0026 file_exists('internal/studioaudit/pdf_cinza_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.1, AC-E06.2, AC-E06.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioaudit/uiux_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioaudit/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioaudit/"
+      ],
+      "context_in": [
+        "internal/studioaudit/ciber.go",
+        "internal/studioaudit/segredos.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioaudit/ciber.go",
+        "internal/studioaudit/ciber_test.go",
+        "internal/studioaudit/segredos.go",
+        "internal/studioaudit/segredos_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-18",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-19",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_19",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-19.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioaudit/ciber.go') \u0026\u0026 file_exists('internal/studioaudit/ciber_test.go') \u0026\u0026 file_exists('internal/studioaudit/segredos.go') \u0026\u0026 file_exists('internal/studioaudit/segredos_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.4, AC-E06.5",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioaudit/ciber_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioaudit/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioaudit/"
+      ],
+      "context_in": [
+        "internal/studioaudit/estresse.go",
+        "internal/studioaudit/backup.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioaudit/estresse.go",
+        "internal/studioaudit/estresse_test.go",
+        "internal/studioaudit/backup.go",
+        "internal/studioaudit/backup_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-19",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-20",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_20",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-20.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioaudit/estresse.go') \u0026\u0026 file_exists('internal/studioaudit/estresse_test.go') \u0026\u0026 file_exists('internal/studioaudit/backup.go') \u0026\u0026 file_exists('internal/studioaudit/backup_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.6, AC-E06.7, AC-NF.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioaudit/estresse_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioaudit/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studioaudit/",
+        "./internal/geminicreator/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/studioaudit/correcoes.go",
+        "internal/geminicreator/runner.go",
+        "internal/cli/gemini_creator.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioaudit/correcoes.go",
+        "internal/studioaudit/correcoes_test.go",
+        "internal/geminicreator/runner.go",
+        "internal/geminicreator/runner_test.go",
+        "internal/cli/gemini_creator.go"
+      ],
+      "depends_on": [
+        "TICK-SX-20",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-21",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_21",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-21.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioaudit/correcoes.go') \u0026\u0026 file_exists('internal/studioaudit/correcoes_test.go') \u0026\u0026 file_exists('internal/geminicreator/runner.go') \u0026\u0026 file_exists('internal/geminicreator/runner_test.go') \u0026\u0026 file_exists('internal/cli/gemini_creator.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.9",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioaudit/correcoes_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studioaudit/ ./internal/geminicreator/ ./internal/cli/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studiodeploy/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/studiodeploy/smoke.go",
+        "internal/studiodeploy/reverter.go",
+        "internal/cli/studio_deploy.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studiodeploy/smoke.go",
+        "internal/studiodeploy/smoke_test.go",
+        "internal/studiodeploy/reverter.go",
+        "internal/studiodeploy/reverter_test.go",
+        "internal/cli/studio_deploy.go"
+      ],
+      "depends_on": [
+        "TICK-SX-21",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-22",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_22",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-22.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodeploy/smoke.go') \u0026\u0026 file_exists('internal/studiodeploy/smoke_test.go') \u0026\u0026 file_exists('internal/studiodeploy/reverter.go') \u0026\u0026 file_exists('internal/studiodeploy/reverter_test.go') \u0026\u0026 file_exists('internal/cli/studio_deploy.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.10, AC-E06.11",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studiodeploy/smoke_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studiodeploy/ ./internal/cli/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-cover",
+        "./internal/studiocatalogo/",
+        "./internal/cli/"
+      ],
+      "context_in": [
+        "internal/studiocatalogo/catalogo.go",
+        "internal/cli/studio_catalogo.go",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studiocatalogo/catalogo.go",
+        "internal/studiocatalogo/catalogo_test.go",
+        "internal/cli/studio_catalogo.go",
+        "internal/cli/studio_catalogo_test.go"
+      ],
+      "depends_on": [
+        "TICK-SX-22",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-23",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_23",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-23.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiocatalogo/catalogo.go') \u0026\u0026 file_exists('internal/studiocatalogo/catalogo_test.go') \u0026\u0026 file_exists('internal/cli/studio_catalogo.go') \u0026\u0026 file_exists('internal/cli/studio_catalogo_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.12",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studiocatalogo/catalogo_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -cover ./internal/studiocatalogo/ ./internal/cli/"
+      }
+    },
+    {
+      "context_in": [
+        "internal/cli/studio_audit.go",
+        "processos/legoloop-studio-apps/pipeline.dag.json",
+        "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+        "skills/legoloop-studio-apps/SKILL.md",
+        "docs/manuals/2026-12-02_MANUAL_STUDIO_APPS_EXPANSAO.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/cli/studio_audit.go",
+        "internal/cli/studio_audit_test.go",
+        "processos/legoloop-studio-apps/pipeline.dag.json",
+        "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+        "skills/legoloop-studio-apps/SKILL.md",
+        "docs/manuals/2026-12-02_MANUAL_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "depends_on": [
+        "TICK-SX-23",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-24",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_24",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-24.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go test -count=1 -cover ./internal/cli/ ./internal/dag/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-studio-apps/pipeline.dag.json \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-studio-apps-harness/pipeline.dag.json')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E06.13",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/studio_audit_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./..."
+      ],
+      "context_in": [
+        "docs/reports/2026-12-02_REPORT_STUDIO_APPS_EXPANSAO.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "context_out": [
+        "internal/studioapps/varredura_test.go",
+        "internal/studioaudit/jaula_test.go",
+        "docs/reports/2026-12-02_REPORT_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "depends_on": [
+        "TICK-SX-24",
+        "SG-E03"
+      ],
+      "id": "TICK-SX-25",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_sx_25",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-SX-25.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studioapps/varredura_test.go') \u0026\u0026 file_exists('internal/studioaudit/jaula_test.go') \u0026\u0026 file_exists('docs/reports/2026-12-02_REPORT_STUDIO_APPS_EXPANSAO.md')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-NF.1, AC-NF.2, AC-NF.4, AC-E04.11",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/studioapps/varredura_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./..."
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-SX-25"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-12-02_plan-studio-apps-expansao/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "c15b447af72fc8063d66d5902ec28d7b6df99529693e3596b6b8904c397db58d",
+    "plan": "dbe3de1847098b8f53b4f499cc7d2108468ba04803ff2a5f3b5bdc579e5463e3",
+    "spec": "768c167c22f46d3de797b5695470a7d48337d41875887ee32c680519654bd07c"
+  },
+  "version": "1.0.0"
+}

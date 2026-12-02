@@ -1,9 +1,15 @@
 {
-  "schema_version": "prompts_afunilamento.v1",
+  "schema_version": "prompts_afunilamento.v2",
   "rodadas_padrao": 2,
-  "prompts_por_rodada": [
-    "Tem alguma melhoria, alguma feature, alguma aba, alguma função, algo inusitado que você queira adicionar para agregar ainda mais valor à aplicação?",
-    "Implemente TODAS as sugestões que apresentou"
-  ],
-  "prompts_finais": []
+  "prompts": [
+    {
+      "nome": "prompt 1",
+      "rodadas": null,
+      "prompts_por_rodada": [
+        "Tem alguma melhoria, alguma feature, alguma aba, alguma função, algo inusitado que você queira adicionar para agregar ainda mais valor à aplicação?",
+        "Implemente TODAS as sugestões que apresentou"
+      ],
+      "prompts_finais": []
+    }
+  ]
 }

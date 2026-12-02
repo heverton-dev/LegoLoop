@@ -59,6 +59,21 @@ type Bastao struct {
 	Itens         []ItemOnda `json:"itens"`
 }
 
+// ItemPrompt define um prompt configuravel com repeticao opcional por execucao.
+type ItemPrompt struct {
+	Prompt    string `json:"prompt"`
+	Iteracoes *int   `json:"iteracoes,omitempty"`
+}
+
+// GrupoPrompt define um estagio de prompt com rodadas, prompts por rodada e prompts finais proprios.
+type GrupoPrompt struct {
+	Nome             string       `json:"nome,omitempty"`
+	Prompt           string       `json:"prompt,omitempty"`
+	Rodadas          *int         `json:"rodadas,omitempty"`
+	PromptsPorRodada []ItemPrompt `json:"prompts_por_rodada,omitempty"`
+	PromptsFinais    []ItemPrompt `json:"prompts_finais,omitempty"`
+}
+
 // Solicitacao descreve uma execucao unitaria de criacao no Gemini.
 type Solicitacao struct {
 	Alvo                 Alvo          `json:"alvo"`
@@ -70,6 +85,7 @@ type Solicitacao struct {
 	RodadasAprimoramento int           `json:"rodadas_aprimoramento,omitempty"`
 	PromptsPorRodada     []string      `json:"prompts_por_rodada,omitempty"`
 	PromptsFinais        []string      `json:"prompts_finais,omitempty"`
+	GruposPrompts        []GrupoPrompt `json:"grupos_prompts,omitempty"`
 	Timeout              time.Duration `json:"timeout"`
 	DryRun               bool          `json:"dry_run"`
 	TituloConversa       string        `json:"titulo_conversa,omitempty"`

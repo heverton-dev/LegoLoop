@@ -21,6 +21,8 @@ Automatizar o envio dos documentos de referência para o Gemini: na 1ª aplicaç
 - `--porta N`: porta CDP do Chrome (padrão `9222`).
 - `--gemini-exe ARQ`: caminho opcional do executável `Gemini.exe`.
 - `--timeout DUR`: tempo máximo por aplicação (padrão `15m`).
+- `--rodadas N`: sobrescreve o padrão global de rodadas de melhoria (grupos sem `rodadas` explícita herdam este valor).
+- `--prompts-afunilamento ARQ`: JSON (`prompts_afunilamento.v2` ou `v1`) com `rodadas_padrao` e múltiplos grupos em `prompts` (cada grupo com sua própria `rodadas` ou `null`/`""` para herdar `rodadas_padrao`, `prompts_por_rodada` e `prompts_finais`, além de `iteracoes` variáveis por item).
 - `--lote` e `--limite N`: encadeia automaticamente os próximos bastões gerados na pasta de saída.
 - `--dry-run`: valida os três arquivos, faz o parse do bastão e grava o recibo sem abrir o Gemini.
 - `--json`: imprime o recibo JSON no stdout.

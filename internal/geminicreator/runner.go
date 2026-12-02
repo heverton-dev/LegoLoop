@@ -25,6 +25,7 @@ type Config struct {
 	PromptsAfunilamento  string
 	PromptsPorRodada     []string
 	PromptsFinais        []string
+	GruposPrompts        []GrupoPrompt
 	DirSpecs             string
 	DirSaida             string
 	DirPacotes           string
@@ -158,6 +159,7 @@ func executarItem(ctx context.Context, cfg Config, drv Driver, bastaoArq, specAr
 		RodadasAprimoramento: cfg.RodadasAprimoramento,
 		PromptsPorRodada:     cfg.PromptsPorRodada,
 		PromptsFinais:        cfg.PromptsFinais,
+		GruposPrompts:        cfg.GruposPrompts,
 		Timeout:              cfg.Timeout,
 		TituloConversa:       titulo,
 		FixarConversa:        cfg.FixarConversa,

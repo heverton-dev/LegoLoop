@@ -393,18 +393,75 @@ func montarJSFixarConversa() string {
 }
 
 func (d *DriverChrome) executarRodadasAprimoramento(ctx context.Context, sess SessaoCDP, sol Solicitacao, resposta *string, res *ResultadoItem) error {
-	prompts := promptsRodadaEfetivos(sol.PromptsPorRodada)
-	for r := 0; r < sol.RodadasAprimoramento; r++ {
-		for _, p := range prompts {
-			if err := d.enviarFollowUp(ctx, sess, p, resposta, sol.Timeout); err != nil {
-				return err
-			}
+	for _, grupo := range gruposEfetivos(sol) {
+		if err := d.executarGrupoPrompt(ctx, sess, grupo, sol.RodadasAprimoramento, sol.Timeout, resposta, res); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func gruposEfetivos(sol Solicitacao) []GrupoPrompt {
+	if len(sol.GruposPrompts) > 0 {
+		return sol.GruposPrompts
+	}
+	return []GrupoPrompt{{
+		PromptsPorRodada: itensRodadaEfetivos(sol.PromptsPorRodada),
+		PromptsFinais:    textosParaItens(sol.PromptsFinais),
+	}}
+}
+
+func (d *DriverChrome) executarGrupoPrompt(ctx context.Context, sess SessaoCDP, grupo GrupoPrompt, padrao int, timeout time.Duration, resposta *string, res *ResultadoItem) error {
+	rodadas := padrao
+	if grupo.Rodadas != nil {
+		rodadas = *grupo.Rodadas
+	}
+	base := strings.TrimSpace(grupo.Prompt)
+	if len(grupo.PromptsPorRodada) == 0 && len(grupo.PromptsFinais) == 0 && base != "" {
+		return d.executarPromptDiretoN(ctx, sess, base, rodadas, timeout, resposta, res)
+	}
+	if base != "" {
+		if err := d.enviarFollowUp(ctx, sess, base, resposta, timeout); err != nil {
+			return err
+		}
+	}
+	itensRodada := grupo.PromptsPorRodada
+	if len(itensRodada) == 0 && len(grupo.PromptsFinais) == 0 {
+		itensRodada = itensRodadaEfetivos(nil)
+	}
+	for r := 0; r < rodadas; r++ {
+		if err := d.enviarItensPrompt(ctx, sess, itensRodada, timeout, resposta); err != nil {
+			return err
 		}
 		res.RodadasExecutadas++
 	}
-	for _, p := range limparListaPrompts(sol.PromptsFinais) {
-		if err := d.enviarFollowUp(ctx, sess, p, resposta, sol.Timeout); err != nil {
+	return d.enviarItensPrompt(ctx, sess, grupo.PromptsFinais, timeout, resposta)
+}
+
+func (d *DriverChrome) executarPromptDiretoN(ctx context.Context, sess SessaoCDP, prompt string, rodadas int, timeout time.Duration, resposta *string, res *ResultadoItem) error {
+	for r := 0; r < rodadas; r++ {
+		if err := d.enviarFollowUp(ctx, sess, prompt, resposta, timeout); err != nil {
 			return err
+		}
+		res.RodadasExecutadas++
+	}
+	return nil
+}
+
+func (d *DriverChrome) enviarItensPrompt(ctx context.Context, sess SessaoCDP, itens []ItemPrompt, timeout time.Duration, resposta *string) error {
+	for _, it := range itens {
+		texto := strings.TrimSpace(it.Prompt)
+		if texto == "" {
+			continue
+		}
+		vezes := 1
+		if it.Iteracoes != nil {
+			vezes = *it.Iteracoes
+		}
+		for k := 0; k < vezes; k++ {
+			if err := d.enviarFollowUp(ctx, sess, texto, resposta, timeout); err != nil {
+				return err
+			}
 		}
 	}
 	return nil

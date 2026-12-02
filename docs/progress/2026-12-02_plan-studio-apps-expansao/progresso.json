@@ -1,0 +1,549 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "SX",
+  "plano": "docs/plans/2026-12-02_PLAN_STUDIO_APPS_EXPANSAO.md",
+  "atualizado_em": "2026-12-02T00:00:00Z",
+  "resumo": {
+    "total": 25,
+    "aprovados": 0,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 25
+  },
+  "tickets": [
+    {
+      "id": "TICK-SX-01",
+      "epico": "E01",
+      "titulo": "Registrar a spec v8 como referencia (copia com SHA-256 em REFERENCIAS.json, spec antiga intacta) e acrescentar as Leis 10 a 14 de design",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md",
+        "docs/references/ref-legoloop-studio-apps/REFERENCIAS.json",
+        "internal/studioarchitect/referencias_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1",
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-02",
+      "epico": "E01",
+      "titulo": "Gate do architect: check go-versao (1.24+) e checks web de cabecalho sem badge, rodape sem botao, barra inferior com SVG e palavra, scrollbar, border-left e aria-live",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioarchitect/gate.go",
+        "internal/studioarchitect/gate_web.go",
+        "internal/studioarchitect/gate_web_test.go"
+      ],
+      "criterios": [
+        "AC-E01.3",
+        "AC-E01.8"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-03",
+      "epico": "E01",
+      "titulo": "Gate do architect: checks rotas-manifesto, saude-pronto e pdf-cinza-estatico, fechando 23 checks",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioarchitect/gate_app.go",
+        "internal/studioarchitect/gate_app_test.go"
+      ],
+      "criterios": [
+        "AC-E01.4"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-04",
+      "epico": "E01",
+      "titulo": "Templates gate_test.go e MAPA_MODULOS.md na fundacao, com hash em fundacao.json, e carga lazy TIER-DB e EDGE-OFFLINE na SKILL",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioarchitect/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioarchitect/fundar.go",
+        "internal/studioarchitect/fundar_test.go",
+        "internal/studioarchitect/templates/gate_test.go.tmpl",
+        "internal/studioarchitect/templates/MAPA_MODULOS.md.tmpl",
+        "skills/legoloop-studio-architect/SKILL.md"
+      ],
+      "criterios": [
+        "AC-E01.5"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-05",
+      "epico": "E01",
+      "titulo": "Relatorio de reconciliacao de IDs, emenda datada da SPEC do architect e flags --spec-app e --bastao em classificar",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioarchitect/ ./internal/cli/ \u0026\u0026 go vet ./internal/studioarchitect/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "docs/analises/2026-12-02_RECONCILIACAO_SPEC_V8.md",
+        "docs/specs/2026-12-02_SPEC_STUDIO_ARCHITECT.md",
+        "internal/studioarchitect/classificar.go",
+        "internal/studioarchitect/classificar_test.go",
+        "internal/cli/studio_architect.go"
+      ],
+      "criterios": [
+        "AC-E01.6",
+        "AC-E01.7"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-06",
+      "epico": "E04",
+      "titulo": "Pacote chatperfil: contrato Perfil, Validar (url https, seletores obrigatorios por recurso, campo desconhecido) e armazem atomico em ~/.legoloop/chats",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/chatperfil/ \u0026\u0026 go vet ./internal/chatperfil/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/chatperfil/perfil.go",
+        "internal/chatperfil/perfil_test.go",
+        "internal/chatperfil/armazem.go",
+        "internal/chatperfil/armazem_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1",
+        "AC-E04.2"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-07",
+      "epico": "E04",
+      "titulo": "Mapear chat por heuristica deterministica com ambiguidade virando pergunta e teste de fumaca",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/chatperfil/ \u0026\u0026 go vet ./internal/chatperfil/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/chatperfil/mapear.go",
+        "internal/chatperfil/mapear_test.go",
+        "internal/chatperfil/fumaca.go",
+        "internal/chatperfil/fumaca_test.go"
+      ],
+      "criterios": [
+        "AC-E04.3",
+        "AC-E04.4",
+        "AC-E04.5"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-08",
+      "epico": "E04",
+      "titulo": "DriverPerfil: anexar, enviar, esperar e salvar com argumentos JSON, fallback sem anexo, fallback sem zip, modelo oculto e seletor ausente",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/geminicreator/ \u0026\u0026 go vet ./internal/geminicreator/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/geminicreator/driver_perfil.go",
+        "internal/geminicreator/driver_perfil_test.go"
+      ],
+      "criterios": [
+        "AC-E04.6",
+        "AC-E04.7",
+        "AC-E04.8",
+        "AC-E04.9",
+        "AC-E04.12"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-09",
+      "epico": "E04",
+      "titulo": "Gemini vira perfil embutido (go:embed) sem regressao: testes atuais verdes e studio-creator sem --perfil usa o perfil gemini",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/geminicreator/ ./internal/cli/ \u0026\u0026 go vet ./internal/geminicreator/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/geminicreator/perfil_gemini.json",
+        "internal/geminicreator/chrome_driver.go",
+        "internal/geminicreator/chrome_driver_test.go",
+        "internal/cli/gemini_creator.go"
+      ],
+      "criterios": [
+        "AC-E04.10"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-10",
+      "epico": "E05",
+      "titulo": "Cardapio de pares conta e chat em studio_cardapio.json: gravacao atomica, conta da pasta de automacao, arquivo corrompido e desempenho com 500 pares",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/browser/ ./internal/cli/ \u0026\u0026 go vet ./internal/browser/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/browser/cardapio.go",
+        "internal/browser/cardapio_test.go",
+        "internal/cli/studio_apps_cardapio.go",
+        "internal/cli/studio_apps_cardapio_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1",
+        "AC-E05.2",
+        "AC-E05.6",
+        "AC-NF.5"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-11",
+      "epico": "E05",
+      "titulo": "Subcomando chat-perfil (listar, mapear, testar, remover), login confirmado por teste aprovado e verificacao ao vivo antes de usar",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/chatperfil/ ./internal/browser/ ./internal/cli/ \u0026\u0026 go vet ./internal/chatperfil/ ./internal/browser/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/cli/chat_perfil.go",
+        "internal/cli/chat_perfil_test.go",
+        "internal/chatperfil/login.go",
+        "internal/chatperfil/login_test.go",
+        "internal/browser/cardapio.go"
+      ],
+      "criterios": [
+        "AC-E05.3",
+        "AC-E05.4"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-12",
+      "epico": "E02",
+      "titulo": "Pacote studioapps: Iniciar com modo por flag, pergunta de terminal, saida JSON com pergunta pendente, cardapio filtrado por login e entradas invalidas",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioapps/ ./internal/cli/ \u0026\u0026 go vet ./internal/studioapps/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioapps/types.go",
+        "internal/studioapps/iniciar.go",
+        "internal/studioapps/iniciar_test.go",
+        "internal/studioapps/perguntador_tty.go",
+        "internal/cli/studio_apps.go",
+        "internal/cli/studio_apps_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.2",
+        "AC-E02.3",
+        "AC-E02.5",
+        "AC-E02.6",
+        "AC-E02.7"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-13",
+      "epico": "E02",
+      "titulo": "Perguntador A2UI para o Studio LegoLoop, igualdade das tres vias e chat novo entrando pelo mapa",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioapps/ ./internal/studio/ \u0026\u0026 go vet ./internal/studioapps/ ./internal/studio/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioapps/perguntador_a2ui.go",
+        "internal/studioapps/perguntador_a2ui_test.go",
+        "internal/studio/a2ui_studioapps.go"
+      ],
+      "criterios": [
+        "AC-E02.4",
+        "AC-E05.5"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-14",
+      "epico": "E02",
+      "titulo": "No n00_confirmar_modo que confere MODO.json e registro de ultimo_uso_em no fechamento",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioapps/ ./internal/cli/ \u0026\u0026 go vet ./internal/studioapps/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioapps/confirmar.go",
+        "internal/studioapps/confirmar_test.go",
+        "internal/cli/studio_apps.go"
+      ],
+      "criterios": [
+        "AC-E02.8",
+        "AC-E05.7"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-15",
+      "epico": "E03",
+      "titulo": "Processo legoloop-studio-apps-harness: DAG valido sem Chrome, com n00, discovery em alvo local e architect por app",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioapps/ ./internal/dag/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-studio-apps-harness/pipeline.dag.json",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+        "processos/legoloop-studio-apps-harness/anticorpos.json",
+        "internal/studioapps/harness_dag_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1",
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-16",
+      "epico": "E03",
+      "titulo": "Entradas do agente em porte.json (spec do app, bastao e spec v8 com SHA-256), uma execucao por app com HARNESS_RECEIPT.json e falta de insumo",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioapps/ ./internal/studioarchitect/ \u0026\u0026 go vet ./internal/studioapps/ ./internal/studioarchitect/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioapps/harness.go",
+        "internal/studioapps/harness_test.go",
+        "internal/studioarchitect/classificar.go",
+        "internal/studioarchitect/classificar_test.go"
+      ],
+      "criterios": [
+        "AC-E03.3",
+        "AC-E03.4",
+        "AC-E03.5"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-17",
+      "epico": "E06",
+      "titulo": "Pacote studioaudit: contrato Recibo, ExigirRecibos com SHA-256 do pacote e trava no deploy",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioaudit/ ./internal/studiodeploy/ \u0026\u0026 go vet ./internal/studioaudit/ ./internal/studiodeploy/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioaudit/types.go",
+        "internal/studioaudit/recibo.go",
+        "internal/studioaudit/recibo_test.go",
+        "internal/studiodeploy/auditoria.go",
+        "internal/studiodeploy/auditoria_test.go"
+      ],
+      "criterios": [
+        "AC-E06.8"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-18",
+      "epico": "E06",
+      "titulo": "Auditoria de UI/UX: visual 1280 e 390, contraste AAA, regras de design, a11y, sem rolagem, PDF cinza medido por pixels e parecer informativo",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioaudit/ \u0026\u0026 go vet ./internal/studioaudit/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioaudit/uiux.go",
+        "internal/studioaudit/uiux_test.go",
+        "internal/studioaudit/pdf_cinza.go",
+        "internal/studioaudit/pdf_cinza_test.go"
+      ],
+      "criterios": [
+        "AC-E06.1",
+        "AC-E06.2",
+        "AC-E06.3"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-19",
+      "epico": "E06",
+      "titulo": "Auditoria de ciberseguranca: govulncheck, segredos sem vazar valor, cabecalhos, CSRF, cookie, SSRF, rate limit, container, SBOM e licencas",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioaudit/ \u0026\u0026 go vet ./internal/studioaudit/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioaudit/ciber.go",
+        "internal/studioaudit/ciber_test.go",
+        "internal/studioaudit/segredos.go",
+        "internal/studioaudit/segredos_test.go"
+      ],
+      "criterios": [
+        "AC-E06.4",
+        "AC-E06.5"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-20",
+      "epico": "E06",
+      "titulo": "Auditoria de estresse: sobe o app por exec com timeout, carga com p95, reinicio, backup e restauracao Tier 1 e 2, sem processo preso",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioaudit/ \u0026\u0026 go vet ./internal/studioaudit/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioaudit/estresse.go",
+        "internal/studioaudit/estresse_test.go",
+        "internal/studioaudit/backup.go",
+        "internal/studioaudit/backup_test.go"
+      ],
+      "criterios": [
+        "AC-E06.6",
+        "AC-E06.7",
+        "AC-NF.3"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-21",
+      "epico": "E06",
+      "titulo": "CORRECOES por slug quando uma auditoria reprova e flag --correcoes no studio-creator como quarto anexo",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studioaudit/ ./internal/geminicreator/ ./internal/cli/ \u0026\u0026 go vet ./internal/studioaudit/ ./internal/geminicreator/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioaudit/correcoes.go",
+        "internal/studioaudit/correcoes_test.go",
+        "internal/geminicreator/runner.go",
+        "internal/geminicreator/runner_test.go",
+        "internal/cli/gemini_creator.go"
+      ],
+      "criterios": [
+        "AC-E06.9"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-22",
+      "epico": "E06",
+      "titulo": "studio-deploy smoke (HTTPS 200, TLS, rota Traefik) e reverter com docker service rollback, ssh com BatchMode e timeout",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studiodeploy/ ./internal/cli/ \u0026\u0026 go vet ./internal/studiodeploy/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studiodeploy/smoke.go",
+        "internal/studiodeploy/smoke_test.go",
+        "internal/studiodeploy/reverter.go",
+        "internal/studiodeploy/reverter_test.go",
+        "internal/cli/studio_deploy.go"
+      ],
+      "criterios": [
+        "AC-E06.10",
+        "AC-E06.11"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-23",
+      "epico": "E06",
+      "titulo": "Catalogo local CATALOGO_SUITE.json sem duplicar slug, com os 5 recibos e comando studio-catalogo registrar",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/studiocatalogo/ ./internal/cli/ \u0026\u0026 go vet ./internal/studiocatalogo/ ./internal/cli/",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studiocatalogo/catalogo.go",
+        "internal/studiocatalogo/catalogo_test.go",
+        "internal/cli/studio_catalogo.go",
+        "internal/cli/studio_catalogo_test.go"
+      ],
+      "criterios": [
+        "AC-E06.12"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-24",
+      "epico": "E06",
+      "titulo": "Comando studio-audit, DAG de automacao com 11 nos e DAG harness completos, skill legoloop-studio-apps e manual atualizados",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 -cover ./internal/cli/ ./internal/dag/ \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-studio-apps/pipeline.dag.json \u0026\u0026 ./bin/legoloop.exe validate processos/legoloop-studio-apps-harness/pipeline.dag.json",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/cli/studio_audit.go",
+        "internal/cli/studio_audit_test.go",
+        "processos/legoloop-studio-apps/pipeline.dag.json",
+        "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+        "skills/legoloop-studio-apps/SKILL.md",
+        "docs/manuals/2026-12-02_MANUAL_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "criterios": [
+        "AC-E06.13"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    },
+    {
+      "id": "TICK-SX-25",
+      "epico": "E06",
+      "titulo": "Homologacao: varredura sem credencial em disco, jaula de caminho, zero alert confirm prompt e recibo do teste real com ChatGPT Web",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "go test -count=1 ./... \u0026\u0026 go vet ./... \u0026\u0026 go build -o bin/legoloop.exe ./cmd/legoloop",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "internal/studioapps/varredura_test.go",
+        "internal/studioaudit/jaula_test.go",
+        "docs/reports/2026-12-02_REPORT_STUDIO_APPS_EXPANSAO.md"
+      ],
+      "criterios": [
+        "AC-NF.1",
+        "AC-NF.2",
+        "AC-NF.4",
+        "AC-E04.11"
+      ],
+      "atualizado_em": "2026-12-02T00:00:00Z"
+    }
+  ]
+}

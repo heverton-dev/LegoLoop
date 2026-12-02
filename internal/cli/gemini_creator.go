@@ -24,7 +24,7 @@ Opções:
   --projeto DIR              Pasta temática do projeto (cria pacotes, roadmaps, specs, referencias)
   --origem-referencias DIR   Pasta origem das referências fixas a copiar para o projeto
   --rodadas N                Rodadas de solicitação + implementação de melhorias (padrão: JSON ou 2)
-  --prompts-afunilamento ARQ JSON opcional com rodadas_padrao, prompts_por_rodada e prompts_finais
+  --prompts-afunilamento ARQ JSON opcional com rodadas_padrao, prompts (grupos), prompts_por_rodada e prompts_finais
   --nicho TEXTO              Profissão/nicho para o título da conversa (ex.: Analistas)
   --fixar                    Fixa a conversa ao concluir (padrão: true)
   --saida DIR                Diretório de saída e recibo (padrão: ./saida-gemini)
@@ -69,7 +69,23 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	var alvoStr string
 	var cfg geminicreator.Config
 	var comoJSON bool
-	fs.StringVar(&alvoStr, "alvo", string(geminicreator.AlvoChrome), "alvo: chrome ou gemini-app")
+	registrarFlagsGeminiCreator(fs, &cfg, &alvoStr, &comoJSON)
+	if err := fs.Parse(args); err != nil {
+		return cfg, false, false
+	}
+	if cfg.RodadasAprimoramento < 0 && strings.TrimSpace(cfg.PromptsAfunilamento) == "" && geminicreator.ResolverCaminhoPromptsPadrao(".") == "" {
+		cfg.RodadasAprimoramento = 2
+	}
+	cfg.Alvo = geminicreator.Alvo(strings.TrimSpace(alvoStr))
+	if strings.TrimSpace(cfg.Spec) == "" || strings.TrimSpace(cfg.Mestre) == "" {
+		fmt.Fprintln(d.Stderr, "studio-creator: informe --spec e --mestre (--bastao e opcional na 1a aplicacao)")
+		return cfg, false, false
+	}
+	return cfg, comoJSON, true
+}
+
+func registrarFlagsGeminiCreator(fs *flag.FlagSet, cfg *geminicreator.Config, alvoStr *string, comoJSON *bool) {
+	fs.StringVar(alvoStr, "alvo", string(geminicreator.AlvoChrome), "alvo: chrome ou gemini-app")
 	fs.StringVar(&cfg.Bastao, "bastao", "", "caminho opcional do bastao de handoff")
 	fs.StringVar(&cfg.Spec, "spec", "", "caminho da spec individual")
 	fs.StringVar(&cfg.Mestre, "mestre", "", "caminho da spec mestre")
@@ -88,17 +104,5 @@ func parseFlagsGeminiCreator(args []string, d Deps) (geminicreator.Config, bool,
 	fs.BoolVar(&cfg.Lote, "lote", false, "encadeia proximos bastoes automaticamente")
 	fs.IntVar(&cfg.Limite, "limite", 10, "limite de apps no modo lote")
 	fs.BoolVar(&cfg.DryRun, "dry-run", false, "valida sem executar no Gemini")
-	fs.BoolVar(&comoJSON, "json", false, "saida em JSON")
-	if err := fs.Parse(args); err != nil {
-		return cfg, false, false
-	}
-	if cfg.RodadasAprimoramento < 0 && strings.TrimSpace(cfg.PromptsAfunilamento) == "" && geminicreator.ResolverCaminhoPromptsPadrao(".") == "" {
-		cfg.RodadasAprimoramento = 2
-	}
-	cfg.Alvo = geminicreator.Alvo(strings.TrimSpace(alvoStr))
-	if strings.TrimSpace(cfg.Spec) == "" || strings.TrimSpace(cfg.Mestre) == "" {
-		fmt.Fprintln(d.Stderr, "studio-creator: informe --spec e --mestre (--bastao e opcional na 1a aplicacao)")
-		return cfg, false, false
-	}
-	return cfg, comoJSON, true
+	fs.BoolVar(comoJSON, "json", false, "saida em JSON")
 }

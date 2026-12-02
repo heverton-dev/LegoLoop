@@ -60,7 +60,7 @@ LegoLoop/
 │   ├── diorama/roteiro/     # Processo legoloop-diorama-roteiro: pré-voo, descoberta por nicho e validação epistêmica
 │   ├── diorama/ativos/      # Processo legoloop-diorama-ativos: elenco, sprites, cenários SVG/Flow e storyboard cenas.json
 │   ├── kraften/             # Processo legoloop-kraften-deploy (alias depreciado de studio-deploy)
-│   ├── geminicreator/       # Processo legoloop-studio-creator: criação automatizada no Gemini (Chrome CDP / Gemini.exe UIA)
+│   ├── geminicreator/       # Processo legoloop-studio-creator: criação automatizada no Gemini (Chrome CDP / Gemini.exe UIA) e prompts_afunilamento.v2 (grupos e iterações variáveis)
 │   ├── studiodeploy/        # Processo legoloop-studio-deploy: deploy agnóstico (Launcher cookie / Swarm SSH) e GitHub satélite
 │   ├── studiodiscovery/     # Processo legoloop-studio-discovery: ranking 30/30/20/20, contraste sRGB AAA, wave_manifest.json e auditoria binária DISCOVERY_RECEIPT.json
 │   ├── videofeature/        # Processo legoloop-video-feature: vídeos verticais 9:16 (15-30s) em 3 atos com captura mobile 390x844
