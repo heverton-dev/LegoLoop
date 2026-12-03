@@ -1,0 +1,12 @@
+# keybindings
+
+{
+  "bindings": [
+    {
+      "context": "Chat",
+      "bindings": {
+        "ctrl+alt+g": "command:orca-agent-view"
+      }
+    }
+  ]
+}

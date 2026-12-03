@@ -1,0 +1,3 @@
+# remote-settings
+
+{}

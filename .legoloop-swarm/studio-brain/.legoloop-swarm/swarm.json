@@ -1,0 +1,57 @@
+{
+  "workers": [
+    {
+      "name": "TICK-SB-01",
+      "role": "engenheiro-backend",
+      "workspace_mode": "inherit",
+      "repo_dir": "C:\\Users\\trcnologia\\Desktop\\APPS\\studio-brain",
+      "status": "stopped",
+      "created_at": "2026-12-03T19:57:17.7253458Z",
+      "last_active_at": "2026-12-03T20:08:46.6184188Z"
+    },
+    {
+      "name": "TICK-SB-02",
+      "role": "engenheiro-backend",
+      "workspace_mode": "inherit",
+      "repo_dir": "C:\\Users\\trcnologia\\Desktop\\APPS\\studio-brain",
+      "status": "stopped",
+      "created_at": "2026-12-03T20:21:09.4245466Z",
+      "last_active_at": "2026-12-03T20:24:11.4749718Z"
+    },
+    {
+      "name": "TICK-SB-03",
+      "role": "engenheiro-backend",
+      "workspace_mode": "inherit",
+      "repo_dir": "C:\\Users\\trcnologia\\Desktop\\APPS\\studio-brain",
+      "status": "stopped",
+      "created_at": "2026-12-03T20:36:43.2940529Z",
+      "last_active_at": "2026-12-03T20:39:08.5878866Z"
+    },
+    {
+      "name": "TICK-SB-08",
+      "role": "engenheiro-backend",
+      "workspace_mode": "inherit",
+      "repo_dir": "C:\\Users\\trcnologia\\Desktop\\APPS\\studio-brain",
+      "status": "stopped",
+      "created_at": "2026-12-03T21:03:34.0786118Z",
+      "last_active_at": "2026-12-03T21:06:09.4197041Z"
+    }
+  ],
+  "messages": [
+    {
+      "seq": 1,
+      "from": "TICK-SB-01",
+      "to": "-body",
+      "body": "",
+      "created_at": "2026-12-03T19:24:11.4134406Z"
+    },
+    {
+      "seq": 2,
+      "from": "TICK-SB-01",
+      "to": "-body",
+      "body": "",
+      "created_at": "2026-12-03T19:55:25.8510166Z"
+    }
+  ],
+  "next_seq": 3
+}

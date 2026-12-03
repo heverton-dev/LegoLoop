@@ -1,0 +1,416 @@
+[
+  {
+    "id": "TICK-SB-01",
+    "title": "Bootstrap do modulo Go studio-brain (go 1.24, modernc.org/sqlite) com cmd/server, platform config/errs/uuid/database (WAL, migrations embed, VACUUM INTO), migrations/0001_init.sql, AGENTS.md, MAPA_MODULOS.md e arch_test.go",
+    "epic_id": "E01",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/go.mod",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/database/database.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0001_init.sql",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/arch_test.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/AGENTS.md",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
+    ],
+    "spec_criteria": ["AC-E10.5"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-02",
+    "title": "Platform httpkit e auth local: bind so loopback, token local do primeiro boot trocado por cookie studio_brain_session em /entrar, CSP sem origem externa, anti-CSRF, /health, /ready e POST /api/backup",
+    "epic_id": "E01",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-01"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/auth/auth.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit_test.go"
+    ],
+    "spec_criteria": ["AC-E10.1", "AC-E10.2", "AC-E10.3", "AC-E10.4"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/platform/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-03",
+    "title": "Fatia ingestao: modelo canonico (Unidade, Turno, Evento, Lote), chave harness:id, normalizacao de pedido (USER_REQUEST) e projeto por cwd com raiz .git sem executar git",
+    "epic_id": "E02",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-01"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/model.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/projeto.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service_test.go"
+    ],
+    "spec_criteria": ["AC-E01.4", "AC-E01.9", "AC-E01.10"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-08",
+    "title": "Fatia redacao: camadas de contexto, formato e valor (minimo 6, token inteiro, 2 classes ate 11, sufixos _USER/_USERNAME/_LOGIN/_EMAIL), listas de inclusao e excecao so por SHA-256",
+    "epic_id": "E02",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-01"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/repository.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service_test.go"
+    ],
+    "spec_criteria": ["AC-E02.1", "AC-E02.2", "AC-E02.3", "AC-E02.4", "AC-E02.5"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/redacao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-09",
+    "title": "Fatia cofre: segmentos gzip so de acrescimo (acrescimo, base, linhas), leitura reconstituida e comando cofre ler, sem rota HTTP",
+    "epic_id": "E02",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-01"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/repository.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service_test.go"
+    ],
+    "spec_criteria": ["AC-E04.1", "AC-E04.2", "AC-E04.3", "AC-E04.4", "AC-E04.5"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/cofre/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-10",
+    "title": "Fatia sessao: repositorio de sessao, turno, evento e marcacao; parser de marcacoes (#anticorpo, #padrao, #lei, #aprendizado) so em mensagem do usuario, inicio de linha e fora de bloco de codigo",
+    "epic_id": "E02",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-01"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/model.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/repository.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/marcacao.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service_test.go"
+    ],
+    "spec_criteria": ["AC-E03.1", "AC-E03.2", "AC-E03.3"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/sessao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-11",
+    "title": "Fatia busca: tabela trecho com FTS5 unicode61 remove_diacritics 2, BM25 com snippet, recall CLI com teto 4 KB (max 12 KB), filtros e escape de sintaxe FTS5; BenchmarkRecall p95 < 300 ms",
+    "epic_id": "E02",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-01"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/repository.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service_test.go"
+    ],
+    "spec_criteria": ["AC-E06.1", "AC-E06.2", "AC-E06.3", "AC-E06.4", "AC-NF.1"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 600s go test -run . -bench BenchmarkRecall ./internal/busca/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-04",
+    "title": "Adaptadores jsonl claude (com subagents/ ligados a sessao-mae, is_error, cwd, gitBranch) e omp (aninhados, toolResult isError) sobre fixtures sinteticas",
+    "epic_id": "E03",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-03"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_claude.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_omp.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/claude",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/omp"
+    ],
+    "spec_criteria": ["AC-E01.7", "AC-E01.8"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-05",
+    "title": "Adaptador agy: transcript_full.jsonl, workspace por history.jsonl, pasta sem transcript como so_metadado, erro em status=ERROR ou type=ERROR_MESSAGE",
+    "epic_id": "E03",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-03"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/agy"
+    ],
+    "spec_criteria": ["AC-E01.7"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-06",
+    "title": "Adaptadores SQLite opencode (uniao session e session_v2) e mimo em mode=ro, parent_id como sessao-mae, part tool com state.status=error",
+    "epic_id": "E03",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-03"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_mimo.go"
+    ],
+    "spec_criteria": ["AC-E01.2", "AC-E01.7"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-07",
+    "title": "Adaptador hermes em mode=ro: sessions e messages, parent_session_id, erro de tool por error nao nulo, success=false ou exit_code diferente de 0",
+    "epic_id": "E03",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-03"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes.go"
+    ],
+    "spec_criteria": ["AC-E01.7"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-12",
+    "title": "Orquestracao do ingest: carga inicial com interfaces Redator, GravadorCofre, GravadorSessao e GravadorBusca injetadas no main, fontes intactas, gate de mode=ro e doctor --contagem",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-04", "TICK-SB-05", "TICK-SB-06", "TICK-SB-07", "TICK-SB-08", "TICK-SB-09", "TICK-SB-10", "TICK-SB-11"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/repository.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go"
+    ],
+    "spec_criteria": ["AC-E01.1", "AC-E01.3", "AC-E01.5", "AC-E01.6"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-13",
+    "title": "Corpus de 50 segredos plantados com zero vazamento em todas as tabelas de texto e reindexacao a partir do cofre (POST /api/redacao/reindexar 202)",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-12"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/handler.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/reindexar.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/corpus_test.go"
+    ],
+    "spec_criteria": ["AC-E02.6", "AC-E02.7"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-14",
+    "title": "Cursor por fonte e varredura incremental (tamanho e mtime, deslocamento em bytes, marca SQLite) a cada 60 s com testing/synctest e comando ingest --varrer sem porta HTTP",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-12"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/cursor.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura_test.go"
+    ],
+    "spec_criteria": ["AC-E05.1", "AC-E05.2", "AC-E05.3", "AC-E05.4"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-16",
+    "title": "Jobs de ingest assincronos: POST /api/ingest/jobs 202 com jobId, GET do job, SSE de progresso por harness e GET /api/ingest/estado",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-12", "TICK-SB-02"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler_test.go"
+    ],
+    "spec_criteria": ["AC-NF.2"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/ingestao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-17",
+    "title": "API das abas na fatia sessao: painel, projetos com linha do tempo por cursor, harness, calendario, sessao turno a turno, exportacao Markdown com cerca dinamica e marca de fonte apagada",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-12", "TICK-SB-02"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler_test.go"
+    ],
+    "spec_criteria": ["AC-E07.1", "AC-E07.2", "AC-E07.3", "AC-E07.4", "AC-E07.5"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/sessao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-18",
+    "title": "Fatia lancador: modelos por harness e perfil com {id} {cwd} {model} {effort}, padroes dos 6 harnesses, cd no cwd com aspas seguras, botao inativo sem binario no PATH ou com fonte apagada",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-02", "TICK-SB-10"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/handler.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service_test.go"
+    ],
+    "spec_criteria": ["AC-E08.1", "AC-E08.2", "AC-E08.3", "AC-E08.4"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/lancador/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-19",
+    "title": "Fatia retencao: sentinela de cleanupPeriodDays, fonte apagada, disco do cofre abaixo de 10 GB e gatilho mudo por 24 h, sem alerta duplicado",
+    "epic_id": "E04",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-14"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/handler.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service_test.go"
+    ],
+    "spec_criteria": ["AC-E09.1", "AC-E09.2", "AC-E09.3", "AC-E09.4", "AC-E09.5"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/retencao/... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-15",
+    "title": "Fatia gatilho: comando ingest --harness --sessao com teto de 5 s e saida 0; instalar, testar e remover o gatilho dos 6 harnesses com copia de seguranca datada; tarefa agendada do Windows para ingest --varrer",
+    "epic_id": "E05",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-14"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/harness.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service_test.go"
+    ],
+    "spec_criteria": ["AC-E05.5", "AC-E05.6", "AC-E05.7", "AC-E05.8"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test ./internal/gatilho/... < /dev/null",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-SB-20",
+    "title": "Frontend Modo A: tokens Orchid com brand-text AAA, cabecalho 56 px com busca e 3 icon-btn, 5 abas, gaveta 440 px (Manual, Configuracoes, Conta & Backup), barra inferior mobile, rodape MIT, modais proprios",
+    "epic_id": "E06",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-16", "TICK-SB-17", "TICK-SB-18", "TICK-SB-19"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/index.html",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/tokens/tokens.css",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/app.js",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/manifest.webmanifest"
+    ],
+    "spec_criteria": ["AC-E07.6", "AC-E07.7", "AC-E07.8"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 300s go test -tags=gate ./... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-21",
+    "title": "Quality Gate e pacote: gate_test.go (modais, emojis, hex, mode=ro, cofre fora do HTTP, contraste), studio-app.json estrito, Dockerfile, docker-stack.yml, build.bat, build.sh, .env.example e excecao D4 no AGENTS.md",
+    "epic_id": "E06",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-20"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/gate_test.go",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-app.json",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/Dockerfile",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/docker-stack.yml",
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/build.bat"
+    ],
+    "spec_criteria": ["AC-E10.6", "AC-E10.8"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 600s go vet ./... < /dev/null && timeout 600s go test -race -tags=gate ./... < /dev/null && timeout 300s govulncheck ./... < /dev/null",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SB-22",
+    "title": "Portas universais: skill legoloop-brain no Cofre do LegoLoop chamando studio-brain recall, /brain nativo gerado para os harnesses com pasta provada e linha de instrucao global so com aprovacao",
+    "epic_id": "E07",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-11"],
+    "target_files": [
+      "skills/legoloop-brain/SKILL.md"
+    ],
+    "spec_criteria": ["AC-E06.5", "AC-E06.6", "AC-E06.7"],
+    "validation_cmd": "timeout 60s legoloop espinha verificar < /dev/null",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-SB-23",
+    "title": "Aceite real: carga inicial das 6 fontes com doctor --contagem saida 0, teste manual do lancador nos 6 harnesses, prints 1280 px e 390 px nos dois temas e docs/caderno-auditoria.html",
+    "epic_id": "E08",
+    "initiative_id": "SB",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SB-15", "TICK-SB-21", "TICK-SB-22"],
+    "target_files": [
+      "C:/Users/trcnologia/Desktop/APPS/studio-brain/docs/caderno-auditoria.html"
+    ],
+    "spec_criteria": ["AC-E01.3", "AC-E08.5", "AC-E10.7"],
+    "validation_cmd": "cd C:/Users/trcnologia/Desktop/APPS/studio-brain && timeout 900s ./studio-brain.exe doctor --contagem < /dev/null",
+    "human_gate_after": true
+  }
+]

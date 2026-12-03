@@ -1,0 +1,2191 @@
+{
+  "$schema": "https://legoloop.dev/schemas/route.v2.json",
+  "schema_version": 2,
+  "template_version": "2.2.0",
+  "name": "2026-12-03_ROUTE_STUDIO_BRAIN",
+  "version": "1.0.0",
+  "date": "2026-12-03",
+  "session_id": null,
+  "intent_ref": "docs/intents/2026-12-03_INTENT_STUDIO_BRAIN.md",
+  "spec_ref": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md",
+  "plan_ref": "docs/plans/2026-12-03_PLAN_STUDIO_BRAIN.md",
+  "initiative_ref": null,
+  "upstream_signatures": {
+    "intent": {
+      "path": "docs/intents/2026-12-03_INTENT_STUDIO_BRAIN.md",
+      "sha256": "803381c90b877433976afdde628fb8eba0086ef60be954984827d299c663ec8f"
+    },
+    "spec": {
+      "path": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md",
+      "sha256": "453fb866f39416fe4cc1f0a7266fc5ab06cb5bba514d4b12b7bf712e33dbda7e"
+    },
+    "plan": {
+      "path": "docs/plans/2026-12-03_PLAN_STUDIO_BRAIN.md",
+      "sha256": "459e1864e3b8142dc2d47e42dd37e89f5c9c7449aa71e22bebcba44fc2fb73a1"
+    }
+  },
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {
+      "mode": "hybrid",
+      "max_parallel_subagents": 2,
+      "harness_capability": "subagent_cli_isolated",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "write_boundary": "strict"
+    },
+    "max_parallel_workers": 2,
+    "tdd_enforced": true,
+    "default_timeout_sec": 900,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    }
+  },
+  "nodes": [
+    {
+      "id": "TICK-SB-01",
+      "initiative_id": "SB",
+      "epic_id": "E01",
+      "label": "Bootstrap do modulo Go studio-brain (go 1.24, modernc.org/sqlite) com cmd/server, platform config/errs/uuid/database (WAL, migrations embed, VACUUM INTO), migrations/0001_init.sql, AGENTS.md, MAPA_MODULOS.md e arch_test.go",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/go.mod",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/database/database.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0001_init.sql",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/AGENTS.md",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E10.5",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E10.5",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/arch_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/go.mod",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/database/database.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0001_init.sql",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/arch_test.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/AGENTS.md",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-02",
+      "initiative_id": "SB",
+      "epic_id": "E01",
+      "label": "Platform httpkit e auth local: bind so loopback, token local do primeiro boot trocado por cookie studio_brain_session em /entrar, CSP sem origem externa, anti-CSRF, /health, /ready e POST /api/backup",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/auth/auth.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E10.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E10.1, AC-E10.2, AC-E10.3, AC-E10.4",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/auth/auth.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/platform/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E01",
+      "initiative_id": null,
+      "epic_id": "E01",
+      "label": "Stop-Gate Humano: SG-E01",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-01",
+        "TICK-SB-02"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-03",
+      "initiative_id": "SB",
+      "epic_id": "E02",
+      "label": "Fatia ingestao: modelo canonico (Unidade, Turno, Evento, Lote), chave harness:id, normalizacao de pedido (USER_REQUEST) e projeto por cwd com raiz .git sem executar git",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-01",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/model.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/projeto.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.4",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.4, AC-E01.9, AC-E01.10",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/model.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/projeto.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-08",
+      "initiative_id": "SB",
+      "epic_id": "E02",
+      "label": "Fatia redacao: camadas de contexto, formato e valor (minimo 6, token inteiro, 2 classes ate 11, sufixos _USER/_USERNAME/_LOGIN/_EMAIL), listas de inclusao e excecao so por SHA-256",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-01",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/repository.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E02.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.1, AC-E02.2, AC-E02.3, AC-E02.4, AC-E02.5",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/redacao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-09",
+      "initiative_id": "SB",
+      "epic_id": "E02",
+      "label": "Fatia cofre: segmentos gzip so de acrescimo (acrescimo, base, linhas), leitura reconstituida e comando cofre ler, sem rota HTTP",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-01",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/repository.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E04.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E04.1, AC-E04.2, AC-E04.3, AC-E04.4, AC-E04.5",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/cofre/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-10",
+      "initiative_id": "SB",
+      "epic_id": "E02",
+      "label": "Fatia sessao: repositorio de sessao, turno, evento e marcacao; parser de marcacoes (#anticorpo, #padrao, #lei, #aprendizado) so em mensagem do usuario, inicio de linha e fora de bloco de codigo",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-01",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/model.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/marcacao.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E03.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E03.1, AC-E03.2, AC-E03.3",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/model.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/marcacao.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/sessao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-11",
+      "initiative_id": "SB",
+      "epic_id": "E02",
+      "label": "Fatia busca: tabela trecho com FTS5 unicode61 remove_diacritics 2, BM25 com snippet, recall CLI com teto 4 KB (max 12 KB), filtros e escape de sintaxe FTS5; BenchmarkRecall p95 \u003c 300 ms",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-01",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/repository.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E06.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E06.1, AC-E06.2, AC-E06.3, AC-E06.4, AC-NF.1",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 600s go test -run . -bench BenchmarkRecall ./internal/busca/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E02",
+      "initiative_id": null,
+      "epic_id": "E02",
+      "label": "Stop-Gate Humano: SG-E02",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-03",
+        "TICK-SB-08",
+        "TICK-SB-09",
+        "TICK-SB-10",
+        "TICK-SB-11"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-04",
+      "initiative_id": "SB",
+      "epic_id": "E03",
+      "label": "Adaptadores jsonl claude (com subagents/ ligados a sessao-mae, is_error, cwd, gitBranch) e omp (aninhados, toolResult isError) sobre fixtures sinteticas",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-03",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_claude.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_omp.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/claude",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/omp"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.7",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.7, AC-E01.8",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_claude.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_omp.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/claude",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/omp"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-05",
+      "initiative_id": "SB",
+      "epic_id": "E03",
+      "label": "Adaptador agy: transcript_full.jsonl, workspace por history.jsonl, pasta sem transcript como so_metadado, erro em status=ERROR ou type=ERROR_MESSAGE",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-03",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/agy"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.7",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/agy"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-06",
+      "initiative_id": "SB",
+      "epic_id": "E03",
+      "label": "Adaptadores SQLite opencode (uniao session e session_v2) e mimo em mode=ro, parent_id como sessao-mae, part tool com state.status=error",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-03",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_mimo.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.2, AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_mimo.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-07",
+      "initiative_id": "SB",
+      "epic_id": "E03",
+      "label": "Adaptador hermes em mode=ro: sessions e messages, parent_session_id, erro de tool por error nao nulo, success=false ou exit_code diferente de 0",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-03",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.7",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E03",
+      "initiative_id": null,
+      "epic_id": "E03",
+      "label": "Stop-Gate Humano: SG-E03",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-04",
+        "TICK-SB-05",
+        "TICK-SB-06",
+        "TICK-SB-07"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-12",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "Orquestracao do ingest: carga inicial com interfaces Redator, GravadorCofre, GravadorSessao e GravadorBusca injetadas no main, fontes intactas, gate de mode=ro e doctor --contagem",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-04",
+        "TICK-SB-05",
+        "TICK-SB-06",
+        "TICK-SB-07",
+        "TICK-SB-08",
+        "TICK-SB-09",
+        "TICK-SB-10",
+        "TICK-SB-11",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1, AC-E01.3, AC-E01.5, AC-E01.6",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/repository.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-13",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "Corpus de 50 segredos plantados com zero vazamento em todas as tabelas de texto e reindexacao a partir do cofre (POST /api/redacao/reindexar 202)",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-12",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/reindexar.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E02.6",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.6, AC-E02.7",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/corpus_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/reindexar.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/corpus_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-14",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "Cursor por fonte e varredura incremental (tamanho e mtime, deslocamento em bytes, marca SQLite) a cada 60 s com testing/synctest e comando ingest --varrer sem porta HTTP",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-12",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/cursor.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E05.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E05.1, AC-E05.2, AC-E05.3, AC-E05.4",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/cursor.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-16",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "Jobs de ingest assincronos: POST /api/ingest/jobs 202 com jobId, GET do job, SSE de progresso por harness e GET /api/ingest/estado",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-12",
+        "TICK-SB-02",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-NF.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-NF.2",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/ingestao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-17",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "API das abas na fatia sessao: painel, projetos com linha do tempo por cursor, harness, calendario, sessao turno a turno, exportacao Markdown com cerca dinamica e marca de fonte apagada",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-12",
+        "TICK-SB-02",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E07.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E07.1, AC-E07.2, AC-E07.3, AC-E07.4, AC-E07.5",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/sessao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-18",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "Fatia lancador: modelos por harness e perfil com {id} {cwd} {model} {effort}, padroes dos 6 harnesses, cd no cwd com aspas seguras, botao inativo sem binario no PATH ou com fonte apagada",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-02",
+        "TICK-SB-10",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/handler.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E08.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E08.1, AC-E08.2, AC-E08.3, AC-E08.4",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/lancador/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-19",
+      "initiative_id": "SB",
+      "epic_id": "E04",
+      "label": "Fatia retencao: sentinela de cleanupPeriodDays, fonte apagada, disco do cofre abaixo de 10 GB e gatilho mudo por 24 h, sem alerta duplicado",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-14",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/handler.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E09.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E09.1, AC-E09.2, AC-E09.3, AC-E09.4, AC-E09.5",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/handler.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/retencao/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E04",
+      "initiative_id": null,
+      "epic_id": "E04",
+      "label": "Stop-Gate Humano: SG-E04",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-12",
+        "TICK-SB-13",
+        "TICK-SB-14",
+        "TICK-SB-16",
+        "TICK-SB-17",
+        "TICK-SB-18",
+        "TICK-SB-19"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-15",
+      "initiative_id": "SB",
+      "epic_id": "E05",
+      "label": "Fatia gatilho: comando ingest --harness --sessao com teto de 5 s e saida 0; instalar, testar e remover o gatilho dos 6 harnesses com copia de seguranca datada; tarefa agendada do Windows para ingest --varrer",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-14",
+        "SG-E04"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/harness.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E05.5",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E05.5, AC-E05.6, AC-E05.7, AC-E05.8",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/harness.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service_test.go"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test ./internal/gatilho/... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E05",
+      "initiative_id": null,
+      "epic_id": "E05",
+      "label": "Stop-Gate Humano: SG-E05",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-15"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 05 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-20",
+      "initiative_id": "SB",
+      "epic_id": "E06",
+      "label": "Frontend Modo A: tokens Orchid com brand-text AAA, cabecalho 56 px com busca e 3 icon-btn, 5 abas, gaveta 440 px (Manual, Configuracoes, Conta \u0026 Backup), barra inferior mobile, rodape MIT, modais proprios",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-16",
+        "TICK-SB-17",
+        "TICK-SB-18",
+        "TICK-SB-19",
+        "SG-E05"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/index.html",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/tokens/tokens.css",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/app.js",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/manifest.webmanifest"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E07.6",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E07.6, AC-E07.7, AC-E07.8",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/index.html",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/tokens/tokens.css",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/app.js",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/manifest.webmanifest"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 300s go test -tags=gate ./... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-21",
+      "initiative_id": "SB",
+      "epic_id": "E06",
+      "label": "Quality Gate e pacote: gate_test.go (modais, emojis, hex, mode=ro, cofre fora do HTTP, contraste), studio-app.json estrito, Dockerfile, docker-stack.yml, build.bat, build.sh, .env.example e excecao D4 no AGENTS.md",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-20",
+        "SG-E05"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-app.json",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/Dockerfile",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/docker-stack.yml",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/build.bat"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E10.6",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E10.6, AC-E10.8",
+      "test_target": "C:/Users/trcnologia/Desktop/APPS/studio-brain/gate_test.go",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/gate_test.go",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-app.json",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/Dockerfile",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/docker-stack.yml",
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/build.bat"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 600s go vet ./... \u003c /dev/null \u0026\u0026 timeout 600s go test -race -tags=gate ./... \u003c /dev/null \u0026\u0026 timeout 300s govulncheck ./... \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E06",
+      "initiative_id": null,
+      "epic_id": "E06",
+      "label": "Stop-Gate Humano: SG-E06",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-20",
+        "TICK-SB-21"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 06 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-22",
+      "initiative_id": "SB",
+      "epic_id": "E07",
+      "label": "Portas universais: skill legoloop-brain no Cofre do LegoLoop chamando studio-brain recall, /brain nativo gerado para os harnesses com pasta provada e linha de instrucao global so com aprovacao",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-11",
+        "SG-E06"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-brain/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E06.5",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E06.5, AC-E06.6, AC-E06.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-brain/SKILL.md"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: timeout 60s legoloop espinha verificar \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E07",
+      "initiative_id": null,
+      "epic_id": "E07",
+      "label": "Stop-Gate Humano: SG-E07",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-22"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 07 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-SB-23",
+      "initiative_id": "SB",
+      "epic_id": "E08",
+      "label": "Aceite real: carga inicial das 6 fontes com doctor --contagem saida 0, teste manual do lancador nos 6 harnesses, prints 1280 px e 390 px nos dois temas e docs/caderno-auditoria.html",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-SB-15",
+        "TICK-SB-21",
+        "TICK-SB-22",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/docs/caderno-auditoria.html"
+        ],
+        "spec_anchor": "docs/specs/2026-12-03_SPEC_STUDIO_BRAIN.md#AC-E01.3",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.3, AC-E08.5, AC-E10.7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "C:/Users/trcnologia/Desktop/APPS/studio-brain/docs/caderno-auditoria.html"
+        ],
+        "verify": [],
+        "gate": "prompt('Execute manualmente e confirme exit code 0: cd C:/Users/trcnologia/Desktop/APPS/studio-brain \u0026\u0026 timeout 900s ./studio-brain.exe doctor --contagem \u003c /dev/null')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-FINAL",
+      "initiative_id": null,
+      "epic_id": null,
+      "label": "Homologação Final (Regressão Global \u0026 Recompilação Fresca)",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 900,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-SB-23"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "script/local",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "cmd/legoloop/main.go"
+        ],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [
+          "bin/legoloop.exe"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "./..."
+          ],
+          [
+            "go",
+            "vet",
+            "./..."
+          ],
+          [
+            "go",
+            "build",
+            "-o",
+            "bin/legoloop.exe",
+            "./cmd/legoloop"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "telemetry": null
+    }
+  ]
+}
