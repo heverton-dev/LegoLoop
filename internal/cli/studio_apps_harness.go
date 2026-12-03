@@ -25,7 +25,7 @@ func studioAppsHarness(ctx context.Context, args []string, d Deps) int {
 		deps = *d.Harness
 	}
 	if deps.Fabricar == nil {
-		aprovar, code := aprovacaoDoLote(d, op.aprovarSpecs, stdinInterativo(d.Stdin))
+		aprovar, code := aprovacaoDoLote(d, op.aprovarSpecs, stdinPodePerguntar(d.Stdin))
 		if code != 0 {
 			fmt.Fprintf(d.Stderr, "Comando: legoloop studio-apps harness %s\n", strings.Join(args, " "))
 			return code

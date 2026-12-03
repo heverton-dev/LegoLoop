@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"os"
 	"slices"
 	"strings"
 	"testing"
@@ -65,5 +66,38 @@ func TestPromptDoStopGateDizOndeDigitar(t *testing.T) {
 	}
 	if !strings.Contains(out.String(), "digite S e Enter neste terminal") {
 		t.Fatalf("o aviso deve dizer onde digitar: %q", out.String())
+	}
+}
+
+func TestStdinPodePerguntarAceitaPipeDoGitBashERecusaNuloEArquivo(t *testing.T) {
+	leitor, escritor, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer leitor.Close()
+	defer escritor.Close()
+	if !stdinPodePerguntar(leitor) {
+		t.Fatal("pipe (mintty do Git Bash) deve poder perguntar")
+	}
+	nulo, err := os.Open(os.DevNull)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer nulo.Close()
+	comum, err := os.Open(os.Args[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer comum.Close()
+	if stdinPodePerguntar(nulo) || stdinPodePerguntar(comum) || stdinPodePerguntar(strings.NewReader("")) || stdinPodePerguntar(nil) {
+		t.Fatal("nulo, arquivo comum, leitor em memoria e nil nao perguntam")
+	}
+}
+
+func TestAprovacaoDoLoteComEntradaFechadaSaiComExit3(t *testing.T) {
+	var errBuf bytes.Buffer
+	_, code := aprovacaoDoLote(Deps{Stdin: strings.NewReader(""), Stdout: &bytes.Buffer{}, Stderr: &errBuf}, false, true)
+	if code != 3 || !strings.Contains(errBuf.String(), "no seu terminal") {
+		t.Fatalf("EOF sem resposta: code=%d err=%s", code, errBuf.String())
 	}
 }

@@ -3,6 +3,7 @@ package cli
 import (
 	"fmt"
 	"io"
+	"os"
 	"strings"
 	"time"
 )
@@ -30,24 +31,52 @@ func aprovacaoDoLote(d Deps, flag, interativo bool) (bool, int) {
 		return false, 3
 	}
 	fmt.Fprint(d.Stdout, "Aprovar as especificações de todos os apps da onda de uma vez? [S/n] (n = aprovar app por app): ")
-	resposta := strings.ToLower(strings.TrimSpace(lerLinhaSemBuffer(d.Stdin)))
+	linha, leu := lerLinhaSemBuffer(d.Stdin)
+	if !leu {
+		fmt.Fprintln(d.Stdout)
+		fmt.Fprint(d.Stderr, orientacaoSemTerminal)
+		return false, 3
+	}
+	resposta := strings.ToLower(strings.TrimSpace(linha))
 	return resposta == "" || resposta == "s" || resposta == "sim" || resposta == "y" || resposta == "yes", 0
 }
 
 // lerLinhaSemBuffer lê um byte por vez até a quebra de linha, para não consumir a entrada do architect.
-func lerLinhaSemBuffer(r io.Reader) string {
+// O segundo valor é falso quando a entrada fechou sem nenhum byte (ninguém respondeu).
+func lerLinhaSemBuffer(r io.Reader) (string, bool) {
 	var linha []byte
 	um := make([]byte, 1)
 	for {
 		n, err := r.Read(um)
 		if n == 1 && um[0] == '\n' {
-			return string(linha)
+			return string(linha), true
 		}
 		if n == 1 {
 			linha = append(linha, um[0])
 		}
 		if err != nil {
-			return string(linha)
+			return string(linha), len(linha) > 0
 		}
 	}
+}
+
+// stdinPodePerguntar diz se vale perguntar no teclado: console ou pipe (o mintty do Git Bash entrega o teclado
+// como pipe). Arquivo comum, dispositivo nulo e leitor em memória não perguntam.
+func stdinPodePerguntar(r io.Reader) bool {
+	f, ok := r.(*os.File)
+	if !ok || f == nil {
+		return false
+	}
+	fi, err := f.Stat()
+	if err != nil {
+		return false
+	}
+	if fi.Mode()&os.ModeNamedPipe != 0 {
+		return true
+	}
+	if fi.Mode()&os.ModeCharDevice == 0 {
+		return false
+	}
+	nulo, err := os.Stat(os.DevNull)
+	return err != nil || !os.SameFile(fi, nulo)
 }
