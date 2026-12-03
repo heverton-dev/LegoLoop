@@ -63,3 +63,9 @@
 | `AC-UI-001` | sim | sim | mantido | Densidade e layout; vale nos dois. |
 | `AC-VSA-001` | sim | sim | mantido | Isolamento entre domínios; gate `arch-vsa`. |
 | `AC-PROC-003` | não | não | mantido | Linha extra: regra do operador que a SKILL cita (todo comando com `timeout`). Fica fora dos dois catálogos. |
+| `AC-PALETTE-UNIQUE-001` | não | sim | mantido | Cor primária única livre por app em `--kf-app-brand`, proibida cópia de `#A3E635` por padrão. |
+| `AC-REA-003` | não | sim | mantido | Leitura 100% real do legado com `FILE_INVENTORY.json` SHA-256 e zero contaminação visual. |
+| `AC-REA-004` | não | sim | mantido | Zero casca/placeholder e execução local validada em refatorações. |
+| `AC-REA-005` | não | sim | mantido | Caderno comparativo anotado em HTML (`docs/caderno-auditoria.html`) com prints 1280px/390px e plano. |
+| `AC-SEP-001` | não | sim | mantido | Separador tipográfico exclusivo `•` em `<title>` e UI, proibido travessão `—`. |
+| `AC-WHITELABEL-001` | não | sim | mantido | Identidade visual limpa por app sem vazamento de marca fixa entre apps. |

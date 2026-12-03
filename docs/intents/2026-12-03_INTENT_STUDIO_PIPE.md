@@ -1,6 +1,6 @@
 ---
 id: INTENT-STUDIO-PIPE
-status: DRAFT
+status: APPROVED
 date: 2026-12-03
 schema_version: 2
 upstream: [INTERVIEW-STUDIO-PIPE]
@@ -9,7 +9,7 @@ covers: [Q1]
 
 # 🎯 INTENT: Studio Pipe — Reconstrução Híbrida (Daemon Rust + App Go)
 
-> **Status:** DRAFT  
+> **Status:** APPROVED  
 > **Data:** 2026-12-03  
 > **Autor:** Heverton Eduardo Peres / Antigravity  
 > **Iniciativa:** Studio Pipe (Reconstrução Clean-Room sob Licença MIT)  

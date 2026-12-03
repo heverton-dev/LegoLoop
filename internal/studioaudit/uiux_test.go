@@ -87,6 +87,18 @@ func TestRodarUIUXAprovaProjetoLimpoEGravaORecibo(t *testing.T) {
 	}
 }
 
+func TestRodarUIUXUsaAmostraPrintPadraoQuandoVazia(t *testing.T) {
+	cfg := projetoUIUX(t)
+	escreverDest(t, cfg.Dest, "web/print.css", "@media print { body { color: var(--kf-pdf-ink); } }\n")
+	if err := os.WriteFile(filepath.Join(cfg.Dest, "amostra-print.png"), amostraPNG(100, 100, nil), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	r, err := RodarUIUX(context.Background(), cfg)
+	if err != nil || r.Status != StatusAprovado {
+		t.Fatalf("deveria usar amostra-print.png padrão: %+v %v", r, err)
+	}
+}
+
 func TestRodarUIUXContrasteGravaAsRazoes(t *testing.T) {
 	r, err := RodarUIUX(context.Background(), projetoUIUX(t))
 	if err != nil {

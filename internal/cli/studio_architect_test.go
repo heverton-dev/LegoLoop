@@ -183,7 +183,20 @@ func TestStudioArchitectFatiaEntradaInvalida(t *testing.T) {
 
 func depsFalsasSA(t *testing.T, status int) *studioarchitect.Deps {
 	t.Helper()
-	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(status) }))
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if status == http.StatusOK {
+			w.Header().Set("Content-Security-Policy", "default-src 'self'")
+			w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+			w.Header().Set("X-Frame-Options", "DENY")
+			w.Header().Set("Permissions-Policy", "geolocation=()")
+			w.Header().Set("X-Content-Type-Options", "nosniff")
+			if r.Method == http.MethodPost && r.Header.Get("Origin") != "" {
+				w.WriteHeader(http.StatusForbidden)
+				return
+			}
+		}
+		w.WriteHeader(status)
+	}))
 	t.Cleanup(srv.Close)
 	return &studioarchitect.Deps{
 		Exec: func(context.Context, string, string, ...string) (studioarchitect.Saida, error) {
@@ -226,8 +239,8 @@ func projetoCompletoSA(t *testing.T) string {
 		t.Fatalf("fundação: code=%d err=%s", code, errOut)
 	}
 	extras := map[string]string{
-		"Dockerfile": "FROM scratch\nEXPOSE 8080\nUSER 65532:65532\n", "web/index.html": "<p>ok</p>\n",
-		"go.mod": "module example.com/agenda\n\ngo 1.24\n", "internal/app/rotas.go": "package app\n\nimport \"net/http\"\n\n// Rotas registra a operação createItem do manifesto.\nfunc Rotas(mux *http.ServeMux, h http.HandlerFunc) {\n\tmux.HandleFunc(\"POST /api/v1/items\", h)\n}\n", ".env.example": "PORT=8080\n", "build.bat": "x", "build.sh": "x", "COMO_INSTALAR.md": "x",
+		"Dockerfile": "FROM scratch\nEXPOSE 8080\nUSER 65532:65532\n", "web/index.html": "<title>Agenda • Studio</title><p>ok</p>\n", "web/app.css": "main{min-height:100dvh}\n",
+		"go.mod": "module example.com/agenda\n\ngo 1.24\n", "internal/app/rotas.go": "package app\n\nimport \"net/http\"\n\n// Rotas registra a operação createItem do manifesto.\nfunc Rotas(mux *http.ServeMux, h http.HandlerFunc) {\n\tmux.HandleFunc(\"POST /api/v1/items\", func(w http.ResponseWriter, r *http.Request) {\n\t\tif r.Header.Get(\"X-Limit\") != \"\" {\n\t\t\tw.WriteHeader(http.StatusTooManyRequests)\n\t\t\treturn\n\t\t}\n\t\th(w, r)\n\t})\n}\n", ".env.example": "PORT=8080\n", "build.bat": "x", "build.sh": "x", "COMO_INSTALAR.md": "x",
 	}
 	for rel, c := range extras {
 		escreverSA(t, dest, rel, c)

@@ -23,11 +23,26 @@ func main() {
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		b, _ := os.ReadFile("web/index.html")
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'")
+		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
+		w.Header().Set("X-Frame-Options", "DENY")
+		w.Header().Set("Permissions-Policy", "geolocation=()")
+		w.Header().Set("X-Content-Type-Options", "nosniff")
 		_, _ = w.Write(b)
 	})
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) })
 	mux.HandleFunc("GET /ready", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) })
-	mux.HandleFunc("POST /api/v1/items", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusCreated) })
+	mux.HandleFunc("POST /api/v1/items", func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Origin") != "" {
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
+		if r.Header.Get("X-RateLimit-Test") == "1" {
+			w.WriteHeader(http.StatusTooManyRequests)
+			return
+		}
+		w.WriteHeader(http.StatusCreated)
+	})
 	_ = http.ListenAndServe("127.0.0.1:"+os.Getenv("PORT"), mux)
 }
 `
@@ -136,7 +151,7 @@ func TestRodarGateReal(t *testing.T) {
 	if err != nil {
 		t.Fatalf("gate real deveria aprovar: %v\n%+v", err, res)
 	}
-	if res.Status != statusAprovado || len(res.Checks) != 23 {
+	if res.Status != statusAprovado || len(res.Checks) != 26 {
 		t.Fatalf("resultado inesperado: %+v", res)
 	}
 }

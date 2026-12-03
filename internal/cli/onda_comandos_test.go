@@ -91,6 +91,22 @@ func TestAuditoriaECatalogoComOndaUsamAsPastasDaOnda(t *testing.T) {
 	}
 }
 
+func TestAuditoriaECatalogoComOndaAceitamPastaSemPrefixo(t *testing.T) {
+	raiz := t.TempDir()
+	t.Chdir(raiz)
+	if err := os.MkdirAll(filepath.Join(raiz, "projetos", "studio-apps", "onda-x", "n02_studio_architect", "studio-concur"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	projeto := filepath.Join(raiz, "projetos", "studio-apps", "onda-x", "n02_studio_architect", "concur")
+	gravarArqCatalogo(t, filepath.Join(projeto, "studio-concur.zip"), "zip")
+	f := &auditoriaFalsa{}
+	var out, errBuf bytes.Buffer
+	code := Run(context.Background(), []string{"studio-audit", "uiux", "--onda", "onda-x", "--slug", "concur"}, Deps{Stdout: &out, Stderr: &errBuf, Audit: f.deps()})
+	if code != 0 || filepath.ToSlash(f.uiux.Dest) != "projetos/studio-apps/onda-x/n02_studio_architect/concur" {
+		t.Fatalf("code=%d dest=%q err=%s", code, f.uiux.Dest, errBuf.String())
+	}
+}
+
 func TestPastasDoDeployESmokeComOnda(t *testing.T) {
 	d := Deps{Stderr: &bytes.Buffer{}}
 	cfg := studiodeploy.Config{ZipPath: filepath.Join("qualquer", "studio-agenda.zip")}

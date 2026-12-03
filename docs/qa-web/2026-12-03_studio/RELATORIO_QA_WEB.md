@@ -1,7 +1,7 @@
 # Relatório Consolidado Web-QA — studio
 
 - **Data:** 2026-12-03
-- **URL Alvo:** http://127.0.0.1:60954
+- **URL Alvo:** http://127.0.0.1:61316
 - **Status Final:** NEEDS_BASELINE_STOP_GATE
 - **Rotas Auditadas:** /
 

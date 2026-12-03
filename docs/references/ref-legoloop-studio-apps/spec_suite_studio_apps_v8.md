@@ -239,12 +239,12 @@ studio-<palavra>/
 | **Lei 2** | Etching Vetorial | Zero emojis. Apenas SVG inline de traço fino (`0.75px–1.6px`, `fill="none"`, `stroke-linecap="round"`). |
 | **Lei 3** | Neutralidade 85/15 | Base acromática. Cor viva só em `--kf-app-*` e semáforo (`--kf-status-ok/warn/crit`). |
 | **Lei 4** | Bloqueio de Segredos | Zero chaves, senhas, `.env` reais, `.pem`, `.key` ou `*_data.json` em `.zip` ou Git. |
-| **Lei 5** | Qualidade Binária | Validação com saída `0` ou `1` via `gate_test.go`: tokens, contraste, ícones, anticorpos, modais nativos, SHA-256. |
-| **Lei 6** | Repouso Acromático | Em catálogos, squircle e card ficam acromáticos em repouso (`currentColor`) e acendem no `:hover` (`0.18s ease`, borda `0.9px`). |
+| **Lei 5** | Qualidade Binária | Validação com saída `0` ou `1` via `gate_test.go`: tokens, contraste, ícones/favicon/PWA (`favicon.svg`, `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`, `manifest.webmanifest`, e `.ico` em instaladores desktop/MSI), anticorpos, modais nativos, SHA-256. |
+| **Lei 6** | Repouso Acromático | Em catálogos, squircle e card ficam acromáticos em repouso (`currentColor`) e acendem no `:hover` (`0.18s ease`, borda `0.9px`). Exceção inviolável: o logo do cabeçalho do app não tem estado de repouso e nasce sempre na cor foco (`--kf-app-brand`). |
 | **Lei 7** | Modais Proprietários (`AC-MODAL-001`) | Proibido `alert()`, `confirm()`, `prompt()`. Modal próprio com `role="dialog"`, foco preso, `Esc`, clique no overlay e scrollbar invisível. |
 | **Lei 8** | Viewport & Scrollbars | Listas paginadas por `dvh` recalculadas no `resize`; a scrollbar segue a Lei 13 (invisível em modais). |
 | **Lei 9** | Zero Borda Lateral Espessa (`AC-SLOP-001`) | Proibida `border-left` colorida `>= 2px` (exceção: borda estrutural `0.8px` da gaveta). |
-| **Lei 10** | Cabeçalho Enxuto (`AC-HEADER-001`) | Cabeçalho de `56px` com logo, nome do app, abas (desktop), botão de ação opcional e os 3 `.icon-btn` (Tema, Roteador, Menu). Nunca badge, chip, pill nem tag. |
+| **Lei 10** | Cabeçalho Enxuto (`AC-HEADER-001`) | Cabeçalho de `56px` com logo ativo na cor foco (`--kf-app-brand`, nunca em repouso acromático), nome do app, abas (desktop), botão de ação opcional e os 3 `.icon-btn` (Tema, Roteador, Menu). Nunca badge, chip, pill nem tag. |
 | **Lei 11** | Rodapé de Créditos (`AC-FOOTER-001`) | Fixo na base: `Licença MIT` à esquerda e `© 2026 Desenvolvido por Heverton Eduardo Peres` à direita. Nunca botão, link com papel de botão nem badge. |
 | **Lei 12** | Navegação Inferior (`AC-BOTNAV-001`) | Só em mobile, separada do rodapé de créditos. Cada botão traz um SVG e uma palavra que indica a função. |
 | **Lei 13** | Scrollbar Discreta (`AC-SCROLL-001`) | Mobile: invisível. Fora do mobile: no máximo `3px` e opacidade de 30% (token `--kf-scroll-thumb`). |
@@ -257,7 +257,7 @@ studio-<palavra>/
   --kf-border-subtle: #E5E7EB; --kf-border-focus: #9CA3AF; --kf-border-strong: #111827;
   --kf-text-primary: #111827; --kf-text-secondary: #4B5563; --kf-text-tertiary: #6B7280; --kf-text-faint: #9CA3AF;
   --kf-status-ok: #10B981; --kf-status-warn: #F59E0B; --kf-status-crit: #EF4444;
-  --kf-app-brand: #A3E635; --kf-brand-ink: #111827; --kf-app-brand-text: #111827;
+  --kf-app-brand: var(--app-unique-brand); /* AC-PALETTE-UNIQUE-001: definir HEX único livre para cada app; proibido copiar #A3E635 por padrão */ --kf-brand-ink: #111827; --kf-app-brand-text: #111827;
   --kf-scroll-thumb: rgba(17,24,39,0.30);
   --kf-pdf-ink: #000000; --kf-pdf-ink-soft: #4D4D4D; --kf-pdf-rule: #BFBFBF; --kf-pdf-paper: #FFFFFF;
 }
@@ -268,9 +268,10 @@ studio-<palavra>/
   --kf-scroll-thumb: rgba(250,250,250,0.30);
 }
 ```
-- **Interface (`AC-UI-001..003`):** Densidade compacta (botão `28–32px`, fonte `12–13px`), tela em `100dvh` sem rolagem global, olho em todo campo de senha, `<title>` com `•`, cards de altura fixa (`192/152/128px`), categoria em **uma única palavra** (`AC-CAT-001`), validação em `1280px` e `390px`.
+- **Interface (`AC-UI-001..003` / `AC-SEP-001`):** Densidade compacta (botão `28–32px`, fonte `12–13px`), tela em `100dvh` sem rolagem global, olho em todo campo de senha, `<title>` e todos os separadores tipográficos de texto/aba usando exclusivamente `•` (proibido travessão `—` em qualquer texto visível de UI), cards de altura fixa (`192/152/128px`), categoria em **uma única palavra** (`AC-CAT-001`), validação em `1280px` e `390px`.
 - **Cabeçalho (`56px`, `flex-nowrap`, Lei 10):** Squircle `34×34px` com o logo + nome (`Studio` 900 / `Palavra` 300), abas centrais em desktop, botão de ação opcional e 3 `.icon-btn` (**Tema**, **Roteador 3×3 `data-kf-launcher`**, **Menu**). Nunca badge. Em mobile, as abas viram a barra de navegação inferior da Lei 12. Detalhes na Seção 7.3.
 - **Widget & Gaveta (`440px`):** `<script src="https://laucher.vpsconexao.org/widget.js" data-app="<slug>"></script>` antes de `</body>`. Gaveta com abas **Manual**, **Configurações / API**, **Conta & Backup** (JSON com dry-run + LGPD) e **Admin**.
+- **Aba Identidade White-Label (`AC-WHITELABEL-001`):** Em projetos de **Engenharia Reversa / Refatoração (`[REFACTOR]`)**, a aba **Identidade (White-Label)** é **obrigatória** (*condição sine qua non*). Em **novos aplicativos criados do zero**, a aba Identidade é **opcional e iterativa**: o agente deve perguntar explicitamente ao usuário na etapa inicial se deseja incluir ou não a aba Identidade White-Label.
 
 ### 7.3 Contrato de Cabeçalho, Rodapé, Navegação Inferior, Scrollbar e PDF
 Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a partir de `1024px`. Alvos de teste: `390×844px`, `768px` e `1280px`.
@@ -321,13 +322,13 @@ Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a 
 
 ---
 
-## 9. Protocolo de Refatoração Legada (`AC-REA-001` / `AC-REA-002`) `[REFACTOR]`
+## 9. Protocolo de Refatoração Legada (`AC-REA-001` / `AC-REA-002` / `AC-REA-003`) `[REFACTOR]`
 
-1. **Leitura 100% Real (`AC-REA-001`):** Inspecionar integralmente rotas, controllers, schemas, jobs, middlewares e telas do legado antes de escrever código Go.
-2. **Matriz de Rastreabilidade:** Entregar tabela *"Feature / Rota Legada → Fatia Vertical Go (`internal/<dominio>`) → Status (`Migrado` | `Edge PWA` | `Descartado com Justificativa`)"*.
-3. **Estratégia *Strangler Fig* (`AC-REA-002`):** Para Macro Apps em produção, colocar o binário Go à frente do legado via `net/http/httputil.ReverseProxy`, migrando uma fatia vertical por vez.
-4. **Testes de Paridade (Golden/Shadow Diff):** Validar em `go test` que payloads reais do legado produzem estrutura JSON, status HTTP e cálculos idênticos no Go.
-5. **Migração Idempotente:** Preservar IDs e `ownerId`, convertendo dinheiro para `int64` centavos e datas para UTC RFC 3339.
+1. **Leitura 100% Real (`AC-REA-001` / `AC-REA-003`):** Inspecionar integralmente 100% dos arquivos do legado (rotas, controllers, schemas, migrations, jobs, middlewares, specs e telas) gerando `FILE_INVENTORY.json` com SHA-256 por arquivo e validando `ValidateEvidenceGate` (`files_read == files_total`) antes de escrever código Go.
+2. **Zero Contaminação Visual do Legado (`AC-REA-003`):** Nunca copiar paleta escura ou cores de fundo/texto do legado para `:root`. A refatoração aplica obrigatoriamente o tema claro padrão (`#F8F9FA` / `#FFFFFF` / `#111827`, contraste WCAG AAA), `[data-theme="dark"]`, cabeçalho Lei 10 sem badge com 3 `.icon-btn`, `widget.js`, gaveta e `.app-botnav` (Lei 12).
+3. **Matriz de Rastreabilidade:** Entregar tabela *"Feature / Rota Legada → Fatia Vertical Go (`internal/<dominio>`) → Status (`Migrado` | `Edge PWA` | `Descartado com Justificativa`)"* com 100% dos itens resolvidos.
+4. **Estratégia *Strangler Fig* (`AC-REA-002`):** Para Macro Apps em produção, colocar o binário Go à frente do legado via `net/http/httputil.ReverseProxy`, migrando uma fatia vertical por vez.
+5. **Testes de Paridade, Execução Local & Caderno Comparativo (`AC-REA-003` / `AC-REA-004` / `AC-REA-005`):** Validar em `go test` e `go test -tags=gate ./...`, subir o binário localmente com dados semeados, auditar em `1280px` e `390px` e entregar como condição *sine qua non* o **Caderno Comparativo Anotado em HTML** (grid alinhado `1fr 1fr`, favicon/logo da app, folhas tela a tela e folha final com Plano Iniciativas/Épicos/Microtickets/Nanotickets + Prompt pronto para iteração).
 
 ---
 
@@ -348,7 +349,7 @@ Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a 
 | **AC-FE-001 / A11Y-001 / PRINT-001** | Modo A (`web/`) ou Modo B (`frontend/` → `web/dist/`); teclado/`aria-live`; `@media print` determinístico. |
 | **AC-TAXONOMY-001 / CAT-001 / AUTH-001** | `Studio <Palavra>`, `studio-<palavra>.zip`, categoria em 1 palavra, login universal (`email`/`username`/`identifier`). |
 | **AC-MANIFEST-001 / STACK-001 / PHONE-001** | `studio-app.json` estrito, Swarm `deploy.labels` + `network_conexao`, celular BR `(00) 00000-0000` sem duplicar dígito `9`. |
-| **AC-REA-001 / 002 / PROC-002 / 003** | REA bit-a-bit + *Strangler Fig*; shell com `timeout` e `< /dev/null`, nunca subir servidor pelo shell. |
+| **AC-REA-001 / 002 / 003 / 004** | REA bit-a-bit com `FILE_INVENTORY.json` 100% SHA-256, zero contaminação visual do legado, zero casca/placeholder, execução local e *Strangler Fig*. |
 
 ---
 
@@ -360,6 +361,7 @@ Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a 
 - [ ] **Segurança, Resiliência & Observabilidade (`AC-SEC-001` / `AC-RESIL-001` / `AC-OBS-001`):** CSP (`widget.js`), anti-CSRF, anti-SSRF, zero `http.DefaultClient`, Outbox (se integrar apps), `/health` + `/ready`, `log/slog` PII-safe e exportação/exclusão LGPD.
 - [ ] **Taxonomia, SSO & Manifesto (`AC-TAXONOMY-001` / `AC-AUTH-001` / `AC-MANIFEST-001`):** `Studio <Palavra>`, `studio-<palavra>.zip`, categoria em 1 palavra, cookie `HttpOnly; SameSite=Lax`, login universal, `kfsso.go`, `widget.js` e `studio-app.json` estrito + `GET /api/v1/ping` HMAC.
 - [ ] **UI, Acessibilidade & Edge (`Leis 1–14` / `AC-MODAL-001` / `AC-EDGE-001` / `AC-A11Y-001` / `AC-PRINT-001`):** Tokens `--kf-*`, claro padrão, 85/15, zero emojis, zero `alert/confirm/prompt`, `100dvh`, olho em senhas, teclado/`aria-live`, `@media print`, validado em `1280px` e `390px`, rodapé MIT fixo.
+- [ ] **Paridade, Caderno & Execução Local (`AC-REA-003` / `AC-REA-004` / `AC-REA-005` / `AC-SEP-001`):** Todo app criado na suíte (novo ou refatorado) gera como **última etapa obrigatória** (após todas as auditorias e gates) o `docs/caderno-auditoria.html` (arquitetura v2 paginada, prints reais 1280px/390px, passo a passo para inicialização local, separador `•`, `ROUND_ID` limpo por rodada e prompt dinâmico bloqueado quando vazio). Em refatorações, exige também `studio-forge validate-evidence` (100% SHA-256), `studio-forge validate-parity` (zero placeholder) e `studio-gate` com `exit 0`.
 - [ ] **Swarm & Pacote (`AC-STACK-001`):** `Dockerfile` e `docker-stack.yml` na raiz do `.zip`, labels Traefik em `deploy.labels`, `network_conexao`, `tls=true`, 1 `Host(...)` literal, `PORT=8080`, `.env.example` limpo e zero segredos.
 
 ---

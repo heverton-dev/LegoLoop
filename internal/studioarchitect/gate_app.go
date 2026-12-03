@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // arquivosGo lista os .go de dest que não são teste, sem entrar em .git, vendor, node_modules e web.
@@ -340,4 +341,99 @@ func funcaoColorida(v string) bool {
 func nomeColorido(v string) bool {
 	nomes := "red|green|blue|yellow|orange|purple|pink|brown|cyan|magenta|lime|teal|navy|maroon|olive|aqua|fuchsia|gold|indigo|violet|crimson|coral|salmon|tomato|turquoise|khaki|lavender|tan|beige|plum|orchid|chocolate|firebrick|skyblue|steelblue|royalblue|darkgreen|darkred|darkblue"
 	return regexp.MustCompile(`(?i)\b(?:` + nomes + `)\b`).MatchString(v)
+}
+
+// checarSegurancaHTTP verifica rate-limit no código, cabeçalhos HTTP em GET / e CSRF 403 em POST com Origin externo.
+func checarSegurancaHTTP(ctx context.Context, deps Deps, dest string) Check {
+	const id = "seguranca-http"
+	var falhas []string
+	if !codigoTemRateLimit(dest) {
+		falhas = append(falhas, "código sem limite de taxa (StatusTooManyRequests)")
+	}
+	ctx, cancel := context.WithTimeout(ctx, timeoutComando)
+	defer cancel()
+	url, parar, err := deps.servir()(ctx, dest)
+	if err != nil {
+		return checkErro(id, "o app não subiu: "+err.Error())
+	}
+	defer parar()
+	if _, err := sondarRaiz(ctx, url, tentativasSonda, intervaloSonda); err != nil {
+		return checkErro(id, "servidor indisponível: "+err.Error())
+	}
+	falhas = append(falhas, checarCabecalhosHTTP(ctx, url)...)
+	falhas = append(falhas, checarCSRFOrigemExterna(ctx, url, dest)...)
+	if len(falhas) > 0 {
+		return checkErro(id, strings.Join(falhas, "; "))
+	}
+	return checkOK(id)
+}
+
+func codigoTemRateLimit(dest string) bool {
+	arqs, err := arquivosGo(dest)
+	if err != nil {
+		return false
+	}
+	for _, p := range arqs {
+		if raw, e := os.ReadFile(p); e == nil && strings.Contains(string(raw), "StatusTooManyRequests") {
+			return true
+		}
+	}
+	return false
+}
+
+func checarCabecalhosHTTP(ctx context.Context, baseURL string) []string {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimRight(baseURL, "/")+"/", nil)
+	if err != nil {
+		return []string{err.Error()}
+	}
+	resp, err := (&http.Client{Timeout: 2 * time.Second}).Do(req)
+	if err != nil {
+		return []string{"GET /: " + err.Error()}
+	}
+	defer resp.Body.Close()
+	obrigatorios := []string{"Content-Security-Policy", "Referrer-Policy", "X-Frame-Options", "Permissions-Policy"}
+	var faltam []string
+	for _, h := range obrigatorios {
+		if strings.TrimSpace(resp.Header.Get(h)) == "" {
+			faltam = append(faltam, h)
+		}
+	}
+	if strings.ToLower(strings.TrimSpace(resp.Header.Get("X-Content-Type-Options"))) != "nosniff" {
+		faltam = append(faltam, "X-Content-Type-Options: nosniff")
+	}
+	if len(faltam) == 0 {
+		return nil
+	}
+	return []string{"faltam em GET /: " + strings.Join(faltam, ", ")}
+}
+
+func checarCSRFOrigemExterna(ctx context.Context, baseURL, dest string) []string {
+	caminho := "/api/v1/items"
+	if raw, err := lerDentro(dest, "studio-app.json"); err == nil {
+		var m manifestoAPI
+		if json.Unmarshal(raw, &m) == nil {
+			base := m.API.BasePath
+			for _, op := range m.Operations {
+				if op.Method == http.MethodPost {
+					caminho = base + op.Path
+					break
+				}
+			}
+		}
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, strings.TrimRight(baseURL, "/")+caminho, strings.NewReader("{}"))
+	if err != nil {
+		return []string{err.Error()}
+	}
+	req.Header.Set("Origin", "https://malicioso.exemplo")
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := (&http.Client{Timeout: 2 * time.Second}).Do(req)
+	if err != nil {
+		return []string{"CSRF POST: " + err.Error()}
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusForbidden {
+		return []string{fmt.Sprintf("POST %s com Origin externo devolveu %d (esperado 403)", caminho, resp.StatusCode)}
+	}
+	return nil
 }

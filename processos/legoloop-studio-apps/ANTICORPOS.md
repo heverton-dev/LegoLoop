@@ -1,14 +1,20 @@
 ---
 schema: anticorpos.v1
 processo: legoloop-studio-apps
-total_anticorpos: 2
-globais: 0
+total_anticorpos: 5
+globais: 3
 dominio: 2
 regras_inviolaveis:
   - pacote: "processos/legoloop-studio-apps"
     antidoto: "sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome"
   - pacote: "processos/legoloop-studio-apps"
-    antidoto: "exigir DISCOVERY_RECEIPT.json aprovado como pre-condicao antes de iniciar studio-creator"
+    antidoto: "exigir DISCOVERY_RECEIPT.json aprovado (exit_code == 0) como pre-condicao antes de iniciar studio-creator"
+  - pacote: "studio-apps"
+    antidoto: "Logo do cabecalho sempre nasce na cor foco (--kf-app-brand); Lei 6 vale apenas para cards de catalogos"
+  - pacote: "studio-apps"
+    antidoto: "Removido #A3E635 fixo da Spec V8 e aplicada regra AC-PALETTE-UNIQUE-001 exigindo HEX unico por app"
+  - pacote: "studio-apps"
+    antidoto: "Lei 5 da Spec V8 exige favicon.svg, icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png, manifest.webmanifest ..."
 ---
 
 # 🛡️ Banco de Anticorpos — legoloop-studio-apps
@@ -18,5 +24,34 @@ regras_inviolaveis:
 ## Regras de Domínio (2)
 
 ### `processos/legoloop-studio-apps`
-- Validar `BROWSER_SESSION.json` na abertura da cadeia antes de qualquer operação no Chrome 9222.
-- Nunca iniciar `legoloop-studio-creator` sem `DISCOVERY_RECEIPT.json` aprovado (`codigo_saida: 0`).
+- **Antídoto:** sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome
+- **Erro Evitado:** sessao do navegador nao verificada antes do disparo da onda
+- **Causa Raiz:** execucao web iniciada sem conta selecionada ou com sessao expirada na porta 9222
+- **Assinatura:** `sha256:19f19ffdb00ebd706a939d73d66c2e70e8cdad8ec049115d35028ffa268f854c`
+
+### `processos/legoloop-studio-apps`
+- **Antídoto:** exigir DISCOVERY_RECEIPT.json aprovado (exit_code == 0) como pre-condicao antes de iniciar studio-creator
+- **Erro Evitado:** especificacoes nao auditadas enviadas ao legoloop-studio-creator
+- **Causa Raiz:** passagem de especificacoes sem auditoria de paleta, taxonomia ou contagem N+1 para a etapa de criacao
+- **Assinatura:** `sha256:f2b3fa80ce79f9a57731fefe03ff7643dbf5e72621898916a788a5a20405e8b0`
+
+## Regras Globais (3)
+
+### `studio-apps`
+- **Antídoto:** Logo do cabecalho sempre nasce na cor foco (--kf-app-brand); Lei 6 vale apenas para cards de catalogos
+- **Erro Evitado:** Logo do cabecalho nasce acromatico em repouso
+- **Causa Raiz:** Lei 6 de catalogo aplicada indevidamente ao .brand-squircle do cabecalho
+- **Assinatura:** `sha256:50beb6f628f47fc3dd4e6e63f96b56f42256cee465daf6f7a5ad0c894dfa26c7`
+
+### `studio-apps`
+- **Antídoto:** Removido #A3E635 fixo da Spec V8 e aplicada regra AC-PALETTE-UNIQUE-001 exigindo HEX unico por app
+- **Erro Evitado:** Todos os apps nascem com a mesma cor Lime #A3E635
+- **Causa Raiz:** Secao 7.2 da spec_suite_studio_apps_v8.md trazia #A3E635 literal no bloco CSS
+- **Assinatura:** `sha256:35ffeed6f26f07a7ee19904d161edfc1518857a88056d7faffa85b3fd1e98049`
+
+### `studio-apps`
+- **Antídoto:** Lei 5 da Spec V8 exige favicon.svg, icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png, manifest.webmanifest e .ico desktop validados no gate_test.go
+- **Erro Evitado:** App entregue sem favicon, manifest.webmanifest e icones PWA/desktop
+- **Causa Raiz:** Arvore 4.1 listava icones sem obrigatoriedade explicita na Lei 5 e gate_test.go
+- **Assinatura:** `sha256:71df9f58eb1510abe776331a71428cf205031be842ea724cfbbe8aa969987401`
+

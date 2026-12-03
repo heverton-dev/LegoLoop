@@ -1,15 +1,15 @@
 {
   "date": "2026-12-03",
   "alvo": "studio",
-  "targetUrl": "http://127.0.0.1:60954",
+  "targetUrl": "http://127.0.0.1:61316",
   "routes": [
     "/"
   ],
   "viewports": [
     {
       "name": "desktop",
-      "width": 1440,
-      "height": 900
+      "width": 1280,
+      "height": 720
     },
     {
       "name": "mobile",
@@ -34,6 +34,11 @@
       "critical": 0,
       "serious": 0
     },
+    "scroll": {
+      "390": false,
+      "1280": false
+    },
+    "printSamplePath": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\scratch\\webqa\\2026-12-03T1241-studio\\amostra-print.png",
     "renderlint": {
       "violations": 0
     },

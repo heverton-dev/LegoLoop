@@ -8,6 +8,7 @@ import (
 	"os/exec"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -71,7 +72,8 @@ func coletarChecks(ctx context.Context, cfg Config, op OpcoesGate, deps Deps, er
 		checarGoVersao(d),
 		checarCabecalho(d), checarRodape(d), checarBotnav(d),
 		checarScrollbar(d), checarBorderLeft(d), checarAriaLive(d),
-		checarRotasManifesto(d), checarSaudePronto(ctx, deps, d), checarPdfCinza(d),
+		checarTituloMarcador(d), checar100dvh(d),
+		checarRotasManifesto(d), checarSaudePronto(ctx, deps, d), checarSegurancaHTTP(ctx, deps, d), checarPdfCinza(d),
 	)
 }
 
@@ -108,17 +110,34 @@ func checarVuln(ctx context.Context, deps Deps, dest, motivo string) Check {
 		return checkErro(id, "govulncheck ausente: instale a ferramenta ou declare o motivo da dispensa")
 	case err != nil:
 		return checkErro(id, err.Error())
+	case s.Codigo != 0 && s.Codigo != 3 && motivo != "" && GovulncheckErroRedeTLS(s.Texto):
+		return Check{ID: id, Status: statusDispensado, Detalhe: "govulncheck sem acesso à base; motivo: " + motivo}
 	case s.Codigo != 0:
 		return checkErro(id, fmt.Sprintf("exit %d: %s", s.Codigo, s.Texto))
 	}
 	return checkOK(id)
 }
 
+// GovulncheckErroRedeTLS informa se a saída de erro do govulncheck indica falha de rede ou TLS ao consultar a base.
+func GovulncheckErroRedeTLS(texto string) bool {
+	baixo := strings.ToLower(texto)
+	for _, pista := range []string{
+		"x509:", "tls:", "fetching vulnerabilities:", "dial tcp", "no such host", "i/o timeout", "connection refused",
+	} {
+		if strings.Contains(baixo, pista) {
+			return true
+		}
+	}
+	return false
+}
+
 // visualRegistro é o conteúdo de visual.json, gravado após a validação do web-qa.
 type visualRegistro struct {
-	Aprovado bool   `json:"aprovado"`
-	Larguras []int  `json:"larguras"`
-	Data     string `json:"data"`
+	Aprovado bool            `json:"aprovado"`
+	Larguras []int           `json:"larguras"`
+	Data     string          `json:"data"`
+	A11y     *int            `json:"a11y_violacoes,omitempty"`
+	Rolagem  map[string]bool `json:"rolagem,omitempty"`
 }
 
 func checarVisualComErro(dest, motivo string, errVisual error) Check {

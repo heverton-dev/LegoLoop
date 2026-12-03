@@ -1,25 +1,53 @@
 {
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-studio-apps",
+  "globais": [
+    {
+      "assinatura": "sha256:50beb6f628f47fc3dd4e6e63f96b56f42256cee465daf6f7a5ad0c894dfa26c7",
+      "erro": "Logo do cabecalho nasce acromatico em repouso",
+      "antidoto": "Logo do cabecalho sempre nasce na cor foco (--kf-app-brand); Lei 6 vale apenas para cards de catalogos",
+      "recorrencias": 1,
+      "pacote": "studio-apps",
+      "causa_raiz": "Lei 6 de catalogo aplicada indevidamente ao .brand-squircle do cabecalho",
+      "timestamp": "2026-12-03T11:55:17Z"
+    },
+    {
+      "assinatura": "sha256:35ffeed6f26f07a7ee19904d161edfc1518857a88056d7faffa85b3fd1e98049",
+      "erro": "Todos os apps nascem com a mesma cor Lime #A3E635",
+      "antidoto": "Removido #A3E635 fixo da Spec V8 e aplicada regra AC-PALETTE-UNIQUE-001 exigindo HEX unico por app",
+      "recorrencias": 1,
+      "pacote": "studio-apps",
+      "causa_raiz": "Secao 7.2 da spec_suite_studio_apps_v8.md trazia #A3E635 literal no bloco CSS",
+      "timestamp": "2026-12-03T11:55:17Z"
+    },
+    {
+      "assinatura": "sha256:71df9f58eb1510abe776331a71428cf205031be842ea724cfbbe8aa969987401",
+      "erro": "App entregue sem favicon, manifest.webmanifest e icones PWA/desktop",
+      "antidoto": "Lei 5 da Spec V8 exige favicon.svg, icon.svg, icon-192.png, icon-512.png, apple-touch-icon.png, manifest.webmanifest e .ico desktop validados no gate_test.go",
+      "recorrencias": 1,
+      "pacote": "studio-apps",
+      "causa_raiz": "Arvore 4.1 listava icones sem obrigatoriedade explicita na Lei 5 e gate_test.go",
+      "timestamp": "2026-12-03T11:55:17Z"
+    }
+  ],
   "dominio": [
     {
-      "antidoto": "sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome",
-      "assinatura": "sha256:4e1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f01",
-      "causa_raiz": "execucao web iniciada sem conta selecionada ou com sessao expirada na porta 9222",
+      "assinatura": "sha256:19f19ffdb00ebd706a939d73d66c2e70e8cdad8ec049115d35028ffa268f854c",
       "erro": "sessao do navegador nao verificada antes do disparo da onda",
-      "pacote": "processos/legoloop-studio-apps",
+      "antidoto": "sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome",
       "recorrencias": 1,
+      "pacote": "processos/legoloop-studio-apps",
+      "causa_raiz": "execucao web iniciada sem conta selecionada ou com sessao expirada na porta 9222",
       "timestamp": "2026-12-01T20:20:00Z"
     },
     {
-      "antidoto": "exigir DISCOVERY_RECEIPT.json aprovado (exit_code == 0) como pre-condicao antes de iniciar studio-creator",
-      "assinatura": "sha256:5f2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f02",
-      "causa_raiz": "passagem de especificacoes sem auditoria de paleta, taxonomia ou contagem N+1 para a etapa de criacao",
+      "assinatura": "sha256:f2b3fa80ce79f9a57731fefe03ff7643dbf5e72621898916a788a5a20405e8b0",
       "erro": "especificacoes nao auditadas enviadas ao legoloop-studio-creator",
-      "pacote": "processos/legoloop-studio-apps",
+      "antidoto": "exigir DISCOVERY_RECEIPT.json aprovado (exit_code == 0) como pre-condicao antes de iniciar studio-creator",
       "recorrencias": 1,
+      "pacote": "processos/legoloop-studio-apps",
+      "causa_raiz": "passagem de especificacoes sem auditoria de paleta, taxonomia ou contagem N+1 para a etapa de criacao",
       "timestamp": "2026-12-01T20:20:00Z"
     }
-  ],
-  "globais": [],
-  "processo": "legoloop-studio-apps",
-  "schema_version": "anticorpos.v1"
+  ]
 }

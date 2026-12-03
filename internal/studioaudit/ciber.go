@@ -107,6 +107,8 @@ func checarVulnerabilidades(ctx context.Context, ex studioarchitect.Executor, de
 		return reprovado(id, "govulncheck ausente: instale a ferramenta ou declare o motivo da dispensa")
 	case err != nil:
 		return reprovado(id, err.Error())
+	case s.Codigo != 0 && s.Codigo != 3 && motivo != "" && studioarchitect.GovulncheckErroRedeTLS(s.Texto):
+		return Check{ID: id, Status: StatusDispensado, Detalhe: "govulncheck sem acesso à base; motivo: " + motivo}
 	case s.Codigo != 0:
 		return reprovado(id, fmt.Sprintf("exit %d: %s", s.Codigo, strings.TrimSpace(s.Texto)))
 	}

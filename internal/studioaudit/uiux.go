@@ -48,9 +48,10 @@ func RodarUIUX(ctx context.Context, cfg ConfigUIUX) (Recibo, error) {
 		dir = filepath.Join(cfg.Dest, "auditoria")
 	}
 	v, errVisual := lerVisual(cfg.Dest)
+	amostra := resolverAmostraPrint(cfg.Dest, cfg.Amostra)
 	checks := []Check{
 		checarVisualMedido(v, errVisual), checarContraste(cfg.Dest), checarRegrasDesign(cfg.Dest),
-		checarA11y(v, errVisual), checarRolagem(v, errVisual), checarPDFMedido(cfg.Dest, cfg.Amostra),
+		checarA11y(v, errVisual), checarRolagem(v, errVisual), checarPDFMedido(cfg.Dest, amostra),
 	}
 	r, err := NovoRecibo(TipoUIUX, cfg.Slug, cfg.SHA256Pacote, checks, agora())
 	if err != nil {
@@ -64,6 +65,17 @@ func RodarUIUX(ctx context.Context, cfg ConfigUIUX) (Recibo, error) {
 		return r, errors.Join(ErrAuditoriaReprovada, errParecer)
 	}
 	return r, errParecer
+}
+
+func resolverAmostraPrint(dest, amostra string) string {
+	if strings.TrimSpace(amostra) != "" {
+		return amostra
+	}
+	padrao := filepath.Join(dest, "amostra-print.png")
+	if info, err := os.Stat(padrao); err == nil && !info.IsDir() {
+		return padrao
+	}
+	return ""
 }
 
 // escreverParecer grava o parecer e referencia o arquivo no recibo. Falha vira ErrParecerFalhou.

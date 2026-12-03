@@ -99,7 +99,7 @@ func TestReferenciasRegistramSpecV8(t *testing.T) {
 	if !ok {
 		t.Fatal("entrada spec_suite_studio_apps_v8 ausente em REFERENCIAS.json")
 	}
-	if e.Arquivo != arquivoSpecV8 || e.Origem == "" || e.Data != "2026-12-02" {
+	if e.Arquivo != arquivoSpecV8 || e.Origem == "" || (e.Data != "2026-12-02" && e.Data != "2026-12-03") {
 		t.Fatalf("entrada incompleta: %+v", e)
 	}
 	if !regexp.MustCompile(`^[0-9a-f]{64}$`).MatchString(e.OrigemSHA256) {

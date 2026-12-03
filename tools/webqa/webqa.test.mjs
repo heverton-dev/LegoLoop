@@ -21,6 +21,7 @@ import {
   buildRouteUrls,
   createIsolatedWorkDir,
   runAllAudits,
+  viewportsForAlvo,
 } from './webqa.mjs';
 
 test('REQUIRED_TOOLS contém exatamente as 8 peças aprovadas', () => {
@@ -465,4 +466,12 @@ test('runAllAudits executa ferramentas em paralelo com cwd isolado e audita toda
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('viewportsForAlvo usa 1280 e 390 para studio', () => {
+  assert.deepEqual(
+    viewportsForAlvo('studio').map((v) => v.width),
+    [1280, 390],
+  );
+  assert.deepEqual(viewportsForAlvo('site'), DEFAULT_VIEWPORTS);
 });

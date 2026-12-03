@@ -11,6 +11,15 @@ export const DEFAULT_VIEWPORTS = [
   { name: 'mobile', width: 390, height: 844 },
 ];
 
+export const STUDIO_VIEWPORTS = [
+  { name: 'desktop', width: 1280, height: 720 },
+  { name: 'mobile', width: 390, height: 844 },
+];
+
+export function viewportsForAlvo(alvo) {
+  return alvo === 'studio' ? STUDIO_VIEWPORTS : DEFAULT_VIEWPORTS;
+}
+
 export const REQUIRED_TOOLS = [
   {
     id: 'playwright',
@@ -611,7 +620,7 @@ async function importLocalPackage(pkgSubpath) {
 }
 
 /** Executa auditoria real de rotas (Playwright) e acessibilidade WCAG (axe-core) via Chromium. */
-async function runPlaywrightAndAxeAudit(targetUrl, routes, storageState) {
+async function runPlaywrightAndAxeAudit(targetUrl, routes, storageState, { viewports = DEFAULT_VIEWPORTS, printSamplePath = '' } = {}) {
   const { chromium } = await importLocalPackage('playwright/index.mjs');
   const axeMod = await importLocalPackage('@axe-core/playwright/dist/index.mjs');
   const AxeBuilder = axeMod.default || axeMod.AxeBuilder;
@@ -620,12 +629,14 @@ async function runPlaywrightAndAxeAudit(targetUrl, routes, storageState) {
   let routeErrors = 0;
   let axeCritical = 0;
   let axeSerious = 0;
+  let printSampleGenerated = false;
+  const scroll = Object.fromEntries(viewports.map((vp) => [String(vp.width), false]));
   const inlineStyles = [];
   const findings = [];
 
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, args: ['--disable-lcd-text'] });
   try {
-    for (const vp of DEFAULT_VIEWPORTS) {
+    for (const vp of viewports) {
       const ctxOpts = { viewport: { width: vp.width, height: vp.height } };
       if (storageState) ctxOpts.storageState = storageState;
       const ctx = await browser.newContext(ctxOpts);
@@ -648,6 +659,18 @@ async function runPlaywrightAndAxeAudit(targetUrl, routes, storageState) {
             if (errs.length > 0) {
               consoleErrors += errs.length;
               findings.push({ tool: 'playwright', severity: 'critical', route: `${r} (${vp.name})`, message: errs.join(' | ') });
+            }
+            const rola = await page.evaluate(
+              () => document.documentElement.scrollHeight > window.innerHeight || document.documentElement.scrollWidth > window.innerWidth,
+            );
+            if (rola) {
+              scroll[String(vp.width)] = true;
+            }
+            if (printSamplePath && !printSampleGenerated && vp.width === 1280 && r === routes[0]) {
+              await page.emulateMedia({ media: 'print' });
+              await page.screenshot({ path: printSamplePath, fullPage: true });
+              await page.emulateMedia({ media: 'screen' });
+              printSampleGenerated = true;
             }
             const pageInline = await page.evaluate(() =>
               Array.from(document.querySelectorAll('[style]'))
@@ -685,7 +708,7 @@ async function runPlaywrightAndAxeAudit(targetUrl, routes, storageState) {
   } finally {
     await browser.close();
   }
-  return { consoleErrors, routeErrors, axeCritical, axeSerious, inlineStyles, findings };
+  return { consoleErrors, routeErrors, axeCritical, axeSerious, scroll, printSampleGenerated, inlineStyles, findings };
 }
 
 /** Extrai menor nota (0-100) da saída textual do unlighthouse-ci. */
@@ -725,7 +748,10 @@ export async function runAllAudits(targetUrl, routes, opts = {}, deps = {}) {
         res: await runTool('obscura', ['--allow-private-network', 'fetch', url], workDir),
       })),
     ),
-    runPwAxe(targetUrl, routes, opts.storageState),
+    runPwAxe(targetUrl, routes, opts.storageState, {
+      viewports: viewportsForAlvo(opts.alvo),
+      printSamplePath: path.join(workDir, 'amostra-print.png'),
+    }),
     Promise.all(
       routeUrls.map(async (url, idx) => {
         const rlDir = path.join(workDir, `renderlint-${idx}`);
@@ -801,6 +827,8 @@ export async function runAllAudits(targetUrl, routes, opts = {}, deps = {}) {
       lychee: { brokenLinks },
       playwright: { consoleErrors: pwAxe.consoleErrors, routeErrors: pwAxe.routeErrors },
       axe: { critical: pwAxe.axeCritical, serious: pwAxe.axeSerious },
+      scroll: pwAxe.scroll || {},
+      printSamplePath: pwAxe.printSampleGenerated ? path.join(workDir, 'amostra-print.png') : '',
       renderlint: { violations: renderlintViolations },
       designLinter: { violations: designViolations },
       obscura: { errors: obscuraErrors },
@@ -927,7 +955,7 @@ async function executeRun(opts) {
       alvo: opts.alvo,
       targetUrl,
       routes,
-      viewports: DEFAULT_VIEWPORTS,
+      viewports: viewportsForAlvo(opts.alvo),
       storageState: opts.storageState || null,
       status: evaluation.status,
       failures: evaluation.failures,

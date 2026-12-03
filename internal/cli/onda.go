@@ -55,6 +55,28 @@ func recibosDaOnda(onda, slug string) string {
 	return filepath.Join(raizArtefatos, onda, "recibos", slug)
 }
 
+// pastaDoAppNaOnda resolve a pasta do app em n02_studio_architect: prefere studio-<slug>,
+// mas aceita <slug> quando criado pelo harness sem prefixo.
+func pastaDoAppNaOnda(onda, slug string) string {
+	base := dirDaOnda(onda, "n02_studio_architect")
+	comPrefixo := filepath.Join(base, "studio-"+slug)
+	semPrefixo := filepath.Join(base, slug)
+	zipNome := "studio-" + slug + ".zip"
+	if _, err := os.Stat(filepath.Join(comPrefixo, zipNome)); err == nil {
+		return comPrefixo
+	}
+	if _, err := os.Stat(filepath.Join(semPrefixo, zipNome)); err == nil {
+		return semPrefixo
+	}
+	if _, err := os.Stat(comPrefixo); err == nil {
+		return comPrefixo
+	}
+	if _, err := os.Stat(semPrefixo); err == nil {
+		return semPrefixo
+	}
+	return comPrefixo
+}
+
 // dirDoDiscovery escolhe a pasta da onda do discovery (--dir, --saida ou --onda) e a confere na jaula.
 func dirDoDiscovery(d Deps, rotulo, dir, saida, onda string) (string, bool) {
 	valor := strings.TrimSpace(dir)

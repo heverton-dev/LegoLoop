@@ -1,0 +1,183 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "SP",
+  "plano": "docs/plans/2026-12-03_PLAN_STUDIO_PIPE.md",
+  "atualizado_em": "2026-12-03T11:41:58Z",
+  "resumo": {
+    "total": 8,
+    "aprovados": 8,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-SP-01",
+      "epico": "E01",
+      "titulo": "Bootstrap do workspace clean-room MIT em projetos/studio-apps/studio-pipe com LICENSE MIT, daemon Rust (Cargo.toml) e schema SQLite WAL 001_init.sql",
+      "estado": "PASSED",
+      "responsavel": "rust-daemon",
+      "comando": "cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+      "exit_code": 0,
+      "prova": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s |      Running unittests src\\lib.rs (projetos\\studio-apps\\studio-pipe\\daemon\\target\\debug\\deps\\studio_pipe_daemon-46416ea987c5eeef.exe) |  | running...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/LICENSE",
+        "projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+        "projetos/studio-apps/studio-pipe/daemon/src/db.rs",
+        "projetos/studio-apps/studio-pipe/daemon/src/pipeline.rs"
+      ],
+      "criterios": [
+        "AC-E01.1"
+      ],
+      "atualizado_em": "2026-12-03T11:40:51Z"
+    },
+    {
+      "id": "TICK-SP-02",
+      "epico": "E01",
+      "titulo": "Implementar filtro deterministico de janelas sensiveis e captura nativa Windows (UIA/janela ativa/audio) no daemon Rust",
+      "estado": "PASSED",
+      "responsavel": "rust-daemon",
+      "comando": "cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+      "exit_code": 0,
+      "prova": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s |      Running unittests src\\lib.rs (projetos\\studio-apps\\studio-pipe\\daemon\\target\\debug\\deps\\studio_pipe_daemon-46416ea987c5eeef.exe) |  | running...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/daemon/src/privacy.rs",
+        "projetos/studio-apps/studio-pipe/daemon/src/capture.rs"
+      ],
+      "criterios": [
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-03T11:41:05Z"
+    },
+    {
+      "id": "TICK-SP-03",
+      "epico": "E01",
+      "titulo": "Implementar servidor HTTP loopback 127.0.0.1 no daemon Rust com GET /health e POST /control",
+      "estado": "PASSED",
+      "responsavel": "rust-daemon",
+      "comando": "cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+      "exit_code": 0,
+      "prova": "Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s |      Running unittests src\\lib.rs (projetos\\studio-apps\\studio-pipe\\daemon\\target\\debug\\deps\\studio_pipe_daemon-46416ea987c5eeef.exe) |  | running...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/daemon/src/http_api.rs",
+        "projetos/studio-apps/studio-pipe/daemon/src/main.rs"
+      ],
+      "criterios": [
+        "AC-E01.3"
+      ],
+      "atualizado_em": "2026-12-03T11:41:08Z"
+    },
+    {
+      "id": "TICK-SP-04",
+      "epico": "E02",
+      "titulo": "Bootstrap do app Go 1.24+ VSA (go.mod com modernc.org/sqlite, platform/auth, platform/errs, platform/sqlitewal) e dominio busca FTS5 com TDD",
+      "estado": "PASSED",
+      "responsavel": "go-core",
+      "comando": "go test -count=1 ./...",
+      "exit_code": 0,
+      "prova": "ok  \tstudio-pipe\t0.022s | ok  \tstudio-pipe/cmd/studio-pipe\t0.109s | ok  \tstudio-pipe/internal/busca\t0.123s | ok  \tstudio-pipe/internal/daemon\t0.028s | ok  \tstudio-pipe/internal/mcp\t0.020s | ?   \tstudio-pipe/internal/p...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/app/go.mod",
+        "projetos/studio-apps/studio-pipe/app/internal/platform/auth/actor.go",
+        "projetos/studio-apps/studio-pipe/app/internal/platform/errs/errs.go",
+        "projetos/studio-apps/studio-pipe/app/internal/platform/sqlitewal/db.go",
+        "projetos/studio-apps/studio-pipe/app/internal/busca/model.go",
+        "projetos/studio-apps/studio-pipe/app/internal/busca/repository.go",
+        "projetos/studio-apps/studio-pipe/app/internal/busca/service.go",
+        "projetos/studio-apps/studio-pipe/app/internal/busca/handler.go",
+        "projetos/studio-apps/studio-pipe/app/internal/busca/service_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1",
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-03T11:41:10Z"
+    },
+    {
+      "id": "TICK-SP-05",
+      "epico": "E02",
+      "titulo": "Implementar dominio retencao (expurgo por dias em db.sqlite e media/, trava de piso de 20 GB livres) e dominio daemon supervisor",
+      "estado": "PASSED",
+      "responsavel": "go-core",
+      "comando": "go test -count=1 ./...",
+      "exit_code": 0,
+      "prova": "ok  \tstudio-pipe\t0.031s | ok  \tstudio-pipe/cmd/studio-pipe\t0.117s | ok  \tstudio-pipe/internal/busca\t0.143s | ok  \tstudio-pipe/internal/daemon\t0.030s | ok  \tstudio-pipe/internal/mcp\t0.026s | ?   \tstudio-pipe/internal/p...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/app/internal/retencao/model.go",
+        "projetos/studio-apps/studio-pipe/app/internal/retencao/repository.go",
+        "projetos/studio-apps/studio-pipe/app/internal/retencao/service.go",
+        "projetos/studio-apps/studio-pipe/app/internal/retencao/handler.go",
+        "projetos/studio-apps/studio-pipe/app/internal/retencao/service_test.go",
+        "projetos/studio-apps/studio-pipe/app/internal/daemon/service.go",
+        "projetos/studio-apps/studio-pipe/app/internal/daemon/handler.go",
+        "projetos/studio-apps/studio-pipe/app/internal/daemon/service_test.go"
+      ],
+      "criterios": [
+        "AC-E02.3",
+        "AC-E02.4"
+      ],
+      "atualizado_em": "2026-12-03T11:41:11Z"
+    },
+    {
+      "id": "TICK-SP-06",
+      "epico": "E03",
+      "titulo": "Implementar interface web acromatica AAA da spec v8 (tokens --kf-*, linha do tempo, busca FTS5, privacidade, retencao, workflows) e API REST loopback",
+      "estado": "PASSED",
+      "responsavel": "go-ui-mcp",
+      "comando": "go test -count=1 ./...",
+      "exit_code": 0,
+      "prova": "ok  \tstudio-pipe\t0.026s | ok  \tstudio-pipe/cmd/studio-pipe\t0.120s | ok  \tstudio-pipe/internal/busca\t0.131s | ok  \tstudio-pipe/internal/daemon\t0.026s | ok  \tstudio-pipe/internal/mcp\t0.019s | ?   \tstudio-pipe/internal/p...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/app/internal/web/assets.go",
+        "projetos/studio-apps/studio-pipe/app/internal/web/static/index.html",
+        "projetos/studio-apps/studio-pipe/app/internal/web/static/app.css",
+        "projetos/studio-apps/studio-pipe/app/internal/web/static/app.js",
+        "projetos/studio-apps/studio-pipe/app/internal/web/handler_test.go",
+        "projetos/studio-apps/studio-pipe/app/studio-app.json"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-03T11:41:12Z"
+    },
+    {
+      "id": "TICK-SP-07",
+      "epico": "E03",
+      "titulo": "Implementar servidor MCP STDIO JSON-RPC 2.0 proprio (studio-pipe mcp) e entrypoint cmd/studio-pipe",
+      "estado": "PASSED",
+      "responsavel": "go-ui-mcp",
+      "comando": "go test -count=1 ./...",
+      "exit_code": 0,
+      "prova": "ok  \tstudio-pipe\t0.019s | ok  \tstudio-pipe/cmd/studio-pipe\t0.105s | ok  \tstudio-pipe/internal/busca\t0.135s | ok  \tstudio-pipe/internal/daemon\t0.027s | ok  \tstudio-pipe/internal/mcp\t0.027s | ?   \tstudio-pipe/internal/p...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/app/internal/mcp/server.go",
+        "projetos/studio-apps/studio-pipe/app/internal/mcp/server_test.go",
+        "projetos/studio-apps/studio-pipe/app/cmd/studio-pipe/main.go"
+      ],
+      "criterios": [
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-12-03T11:41:13Z"
+    },
+    {
+      "id": "TICK-SP-08",
+      "epico": "E04",
+      "titulo": "Implementar Quality Gate nativo Go (arch_test.go, gate_test.go com -tags=gate), compilar binarios finais e validar smoke real + registro MCP lazy",
+      "estado": "PASSED",
+      "responsavel": "verifier",
+      "comando": "go -C projetos/studio-apps/studio-pipe/app test -tags=gate ./... \u0026\u0026 cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+      "exit_code": 0,
+      "prova": "ok  \tstudio-pipe\t(cached) | ok  \tstudio-pipe/cmd/studio-pipe\t(cached) | ok  \tstudio-pipe/internal/busca\t(cached) | ok  \tstudio-pipe/internal/daemon\t(cached) | ok  \tstudio-pipe/internal/mcp\t(cached) | ?   \tstudio-pipe/...",
+      "alvos": [
+        "projetos/studio-apps/studio-pipe/app/arch_test.go",
+        "projetos/studio-apps/studio-pipe/app/gate_test.go"
+      ],
+      "criterios": [
+        "AC-NF.1",
+        "AC-NF.2"
+      ],
+      "atualizado_em": "2026-12-03T11:41:58Z"
+    }
+  ]
+}

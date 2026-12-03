@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TICK-SP-01",
+    "title": "Bootstrap do workspace clean-room MIT em projetos/studio-apps/studio-pipe com LICENSE MIT, daemon Rust (Cargo.toml) e schema SQLite WAL 001_init.sql",
+    "epic_id": "E01",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": [],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/LICENSE",
+      "projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+      "projetos/studio-apps/studio-pipe/daemon/src/db.rs",
+      "projetos/studio-apps/studio-pipe/daemon/src/pipeline.rs"
+    ],
+    "spec_criteria": ["AC-E01.1"],
+    "validation_cmd": "cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-02",
+    "title": "Implementar filtro deterministico de janelas sensiveis e captura nativa Windows (UIA/janela ativa/audio) no daemon Rust",
+    "epic_id": "E01",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-01"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/daemon/src/privacy.rs",
+      "projetos/studio-apps/studio-pipe/daemon/src/capture.rs"
+    ],
+    "spec_criteria": ["AC-E01.2"],
+    "validation_cmd": "cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-03",
+    "title": "Implementar servidor HTTP loopback 127.0.0.1 no daemon Rust com GET /health e POST /control",
+    "epic_id": "E01",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-02"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/daemon/src/http_api.rs",
+      "projetos/studio-apps/studio-pipe/daemon/src/main.rs"
+    ],
+    "spec_criteria": ["AC-E01.3"],
+    "validation_cmd": "cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-04",
+    "title": "Bootstrap do app Go 1.24+ VSA (go.mod com modernc.org/sqlite, platform/auth, platform/errs, platform/sqlitewal) e dominio busca FTS5 com TDD",
+    "epic_id": "E02",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-01"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/app/go.mod",
+      "projetos/studio-apps/studio-pipe/app/internal/platform/auth/actor.go",
+      "projetos/studio-apps/studio-pipe/app/internal/platform/errs/errs.go",
+      "projetos/studio-apps/studio-pipe/app/internal/platform/sqlitewal/db.go",
+      "projetos/studio-apps/studio-pipe/app/internal/busca/model.go",
+      "projetos/studio-apps/studio-pipe/app/internal/busca/repository.go",
+      "projetos/studio-apps/studio-pipe/app/internal/busca/service.go",
+      "projetos/studio-apps/studio-pipe/app/internal/busca/handler.go",
+      "projetos/studio-apps/studio-pipe/app/internal/busca/service_test.go"
+    ],
+    "spec_criteria": ["AC-E02.1", "AC-E02.2"],
+    "validation_cmd": "go test -count=1 ./...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-05",
+    "title": "Implementar dominio retencao (expurgo por dias em db.sqlite e media/, trava de piso de 20 GB livres) e dominio daemon supervisor",
+    "epic_id": "E02",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-04"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/app/internal/retencao/model.go",
+      "projetos/studio-apps/studio-pipe/app/internal/retencao/repository.go",
+      "projetos/studio-apps/studio-pipe/app/internal/retencao/service.go",
+      "projetos/studio-apps/studio-pipe/app/internal/retencao/handler.go",
+      "projetos/studio-apps/studio-pipe/app/internal/retencao/service_test.go",
+      "projetos/studio-apps/studio-pipe/app/internal/daemon/service.go",
+      "projetos/studio-apps/studio-pipe/app/internal/daemon/handler.go",
+      "projetos/studio-apps/studio-pipe/app/internal/daemon/service_test.go"
+    ],
+    "spec_criteria": ["AC-E02.3", "AC-E02.4"],
+    "validation_cmd": "go test -count=1 ./...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-06",
+    "title": "Implementar interface web acromatica AAA da spec v8 (tokens --kf-*, linha do tempo, busca FTS5, privacidade, retencao, workflows) e API REST loopback",
+    "epic_id": "E03",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-05"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/app/internal/web/assets.go",
+      "projetos/studio-apps/studio-pipe/app/internal/web/static/index.html",
+      "projetos/studio-apps/studio-pipe/app/internal/web/static/app.css",
+      "projetos/studio-apps/studio-pipe/app/internal/web/static/app.js",
+      "projetos/studio-apps/studio-pipe/app/internal/web/handler_test.go",
+      "projetos/studio-apps/studio-pipe/app/studio-app.json"
+    ],
+    "spec_criteria": ["AC-E03.1"],
+    "validation_cmd": "go test -count=1 ./...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-07",
+    "title": "Implementar servidor MCP STDIO JSON-RPC 2.0 proprio (studio-pipe mcp) e entrypoint cmd/studio-pipe",
+    "epic_id": "E03",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-06"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/app/internal/mcp/server.go",
+      "projetos/studio-apps/studio-pipe/app/internal/mcp/server_test.go",
+      "projetos/studio-apps/studio-pipe/app/cmd/studio-pipe/main.go"
+    ],
+    "spec_criteria": ["AC-E03.2"],
+    "validation_cmd": "go test -count=1 ./...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-SP-08",
+    "title": "Implementar Quality Gate nativo Go (arch_test.go, gate_test.go com -tags=gate), compilar binarios finais e validar smoke real + registro MCP lazy",
+    "epic_id": "E04",
+    "initiative_id": "SP",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "executor": "orchestrix_hermetic",
+    "depends_on": ["TICK-SP-03", "TICK-SP-07"],
+    "target_files": [
+      "projetos/studio-apps/studio-pipe/app/arch_test.go",
+      "projetos/studio-apps/studio-pipe/app/gate_test.go"
+    ],
+    "spec_criteria": ["AC-NF.1", "AC-NF.2"],
+    "validation_cmd": "go test -tags=gate ./... && cargo test --manifest-path projetos/studio-apps/studio-pipe/daemon/Cargo.toml",
+    "human_gate_after": true
+  }
+]

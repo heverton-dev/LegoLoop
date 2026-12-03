@@ -140,10 +140,21 @@ func TestChecarPdfCinzaCodigoGo(t *testing.T) {
 	}
 }
 
-func TestRodarGateTemVinteETresChecks(t *testing.T) {
+func TestChecarSegurancaHTTPExigeHeadersCSRFERRateLimit(t *testing.T) {
+	dest := projetoGate(t)
+	escreverArq(t, dest, "internal/app/rotas.go", "package app\n\nimport \"net/http\"\n\nfunc Rotas(mux *http.ServeMux, h http.HandlerFunc) {\n\tmux.HandleFunc(\"POST /api/v1/items\", h)\n}\n")
+	srv := servidorHTTP(t, func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) })
+	var parou bool
+	got := checarSegurancaHTTP(context.Background(), Deps{Servir: servirURL(srv.URL, &parou)}, dest)
+	if got.ID != "seguranca-http" || got.Status != statusReprovado || !strings.Contains(got.Detalhe, "StatusTooManyRequests") {
+		t.Fatalf("esperava reprovacao por rate-limit/headers/csrf, obteve %+v", got)
+	}
+}
+
+func TestRodarGateTemVinteESeisChecks(t *testing.T) {
 	dest := projetoGate(t)
 	res, err := RodarGate(context.Background(), Config{Slug: "agenda", Dest: dest}, OpcoesGate{SemVuln: "x", SemVisual: "y"}, depsGate(t, 200))
-	if err != nil || len(res.Checks) != 23 {
-		t.Fatalf("esperava 23 checks aprovados, obteve %d e %v\n%+v", len(res.Checks), err, res.Checks)
+	if err != nil || len(res.Checks) != 26 {
+		t.Fatalf("esperava 26 checks aprovados, obteve %d e %v\n%+v", len(res.Checks), err, res.Checks)
 	}
 }

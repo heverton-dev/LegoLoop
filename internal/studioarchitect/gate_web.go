@@ -355,11 +355,41 @@ func problemaTokenScroll(dest string) string {
 }
 
 // ChecagensDeDesign roda as checagens estáticas de design do gate (Leis 10 a 14, modais, emoji, hex, borda
-// lateral, aria-live e PDF em cinza) e devolve os resultados. A auditoria de UI/UX reaproveita as mesmas regras.
+// lateral, aria-live, PDF em cinza, título com • e 100dvh) e devolve os resultados. A auditoria de UI/UX reaproveita as mesmas regras.
 func ChecagensDeDesign(dest string) []Check {
 	return []Check{
 		checarModais(dest), checarEmojis(dest), checarHex(dest),
 		checarCabecalho(dest), checarRodape(dest), checarBotnav(dest),
 		checarScrollbar(dest), checarBorderLeft(dest), checarAriaLive(dest), checarPdfCinza(dest),
+		checarTituloMarcador(dest), checar100dvh(dest),
 	}
+}
+
+func checarTituloMarcador(dest string) Check {
+	const id = "web-title-marcador"
+	if webContem(dest, ".html", regexp.MustCompile(`(?is)<title>[^<]*•[^<]*</title>`)) {
+		return checkOK(id)
+	}
+	return checkErro(id, "AC-UI-001: <title> em web/ sem o marcador •")
+}
+
+func checar100dvh(dest string) Check {
+	const id = "web-100dvh"
+	if webContem(dest, ".css", regexp.MustCompile(`100dvh`)) {
+		return checkOK(id)
+	}
+	return checkErro(id, "AC-UI-003: nenhum CSS em web/ usa 100dvh")
+}
+
+func webContem(dest, ext string, re *regexp.Regexp) bool {
+	arqs, err := arquivosWeb(dest, []string{ext})
+	if err != nil {
+		return false
+	}
+	for _, p := range arqs {
+		if raw, e := os.ReadFile(p); e == nil && re.Match(raw) {
+			return true
+		}
+	}
+	return false
 }

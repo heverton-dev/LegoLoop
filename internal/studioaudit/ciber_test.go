@@ -113,6 +113,8 @@ func TestCiberGovulncheck(t *testing.T) {
 	}{
 		{"ausente sem motivo", studioarchitect.Saida{}, exec.ErrNotFound, "", StatusReprovado},
 		{"ausente com motivo", studioarchitect.Saida{}, exec.ErrNotFound, "sem rede", StatusDispensado},
+		{"erro tls sem motivo", studioarchitect.Saida{Codigo: 1, Texto: "fetching vulnerabilities: x509: certificate signed by unknown authority"}, nil, "", StatusReprovado},
+		{"erro tls com motivo", studioarchitect.Saida{Codigo: 1, Texto: "fetching vulnerabilities: x509: certificate signed by unknown authority"}, nil, "sem CA para vuln.go.dev", StatusDispensado},
 		{"achado", studioarchitect.Saida{Codigo: 3, Texto: "GO-2026-0001"}, nil, "x", StatusReprovado},
 		{"limpo", studioarchitect.Saida{}, nil, "", StatusAprovado},
 		{"falha de execução", studioarchitect.Saida{}, context.DeadlineExceeded, "x", StatusReprovado},

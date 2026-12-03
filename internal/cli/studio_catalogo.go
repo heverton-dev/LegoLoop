@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"path/filepath"
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/studiocatalogo"
@@ -87,7 +86,7 @@ func destinosDoCatalogo(d Deps, onda string, cfg *studiocatalogo.Config) bool {
 		return false
 	}
 	if strings.TrimSpace(cfg.Dest) == "" && ondaValida(onda) {
-		cfg.Dest = filepath.Join(dirDaOnda(onda, "n02_studio_architect"), "studio-"+cfg.Slug)
+		cfg.Dest = pastaDoAppNaOnda(onda, cfg.Slug)
 	}
 	dest, ok := destinoSeguro(d, rotulo, cfg.Dest, onda, "n02_studio_architect")
 	if !ok {

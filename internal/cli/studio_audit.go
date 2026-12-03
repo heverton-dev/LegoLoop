@@ -180,7 +180,7 @@ func reportarReprovacao(rec studioaudit.Recibo, sub string, f flagsAudit, d Deps
 func destinosDaAuditoria(d Deps, sub, onda string, f *flagsAudit) bool {
 	rotulo := "studio-audit " + sub
 	if strings.TrimSpace(f.Dest) == "" && ondaValida(onda) {
-		f.Dest = filepath.Join(dirDaOnda(onda, "n02_studio_architect"), "studio-"+f.Slug)
+		f.Dest = pastaDoAppNaOnda(onda, f.Slug)
 	}
 	dest, ok := destinoSeguro(d, rotulo, f.Dest, onda, "n02_studio_architect")
 	if !ok {

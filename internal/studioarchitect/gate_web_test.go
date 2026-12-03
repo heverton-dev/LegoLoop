@@ -276,8 +276,9 @@ func TestRodarGateReprovaCabecalhoComBadge(t *testing.T) {
 
 func TestChecagensDeDesignCobremAsRegrasDaV8(t *testing.T) {
 	dest := t.TempDir()
-	escreverArq(t, dest, "web/index.html", "<p>ok</p>\n")
-	quer := []string{"web-modais", "web-emoji", "web-hex", "web-cabecalho-sem-badge", "web-rodape-sem-botao", "web-botnav-svg-palavra", "web-scrollbar", "web-border-left", "web-aria-live", "pdf-cinza-estatico"}
+	escreverArq(t, dest, "web/index.html", "<title>Agenda • Gestão</title><p>ok</p>\n")
+	escreverArq(t, dest, "web/app.css", "body { min-height: 100dvh; }\n")
+	quer := []string{"web-modais", "web-emoji", "web-hex", "web-cabecalho-sem-badge", "web-rodape-sem-botao", "web-botnav-svg-palavra", "web-scrollbar", "web-border-left", "web-aria-live", "pdf-cinza-estatico", "web-title-marcador", "web-100dvh"}
 	got := ChecagensDeDesign(dest)
 	if len(got) != len(quer) {
 		t.Fatalf("esperava %d checagens, obteve %d", len(quer), len(got))
@@ -286,5 +287,17 @@ func TestChecagensDeDesignCobremAsRegrasDaV8(t *testing.T) {
 		if c.ID != quer[i] || c.Status != statusAprovado {
 			t.Fatalf("checagem %d: %+v", i, c)
 		}
+	}
+}
+
+func TestChecarTituloMarcadorE100dvhReprovamAusentes(t *testing.T) {
+	dest := t.TempDir()
+	escreverArq(t, dest, "web/index.html", "<title>Agenda</title>\n")
+	escreverArq(t, dest, "web/app.css", "body { height: 100vh; }\n")
+	if got := checarTituloMarcador(dest); got.ID != "web-title-marcador" || got.Status != statusReprovado {
+		t.Fatalf("esperava web-title-marcador reprovado, obteve %+v", got)
+	}
+	if got := checar100dvh(dest); got.ID != "web-100dvh" || got.Status != statusReprovado {
+		t.Fatalf("esperava web-100dvh reprovado, obteve %+v", got)
 	}
 }
