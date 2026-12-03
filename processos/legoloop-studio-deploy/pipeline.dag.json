@@ -67,7 +67,7 @@
       "name": "Deploy agnóstico (Launcher ou Swarm), GitHub satélite, gates e mudança para em-producao",
       "nature": "micro",
       "type": "script",
-      "command": ["legoloop", "studio-deploy", "--env", "$ENV_PATH", "--perfil", "$PERFIL", "--nicho", "$NICHO", "--zip", "$ZIP", "--em-producao", "$EM_PRODUCAO", "--repo-satelite", "$REPO_SATELITE", "--saida", "$SAIDA", "--json"],
+      "command": ["legoloop", "studio-deploy", "--env", "$ENV_PATH", "--perfil", "$PERFIL", "--nicho", "$NICHO", "--zip", "$ZIP", "--em-producao", "$EM_PRODUCAO", "--repo-satelite", "$REPO_SATELITE", "--saida", "$SAIDA", "--auditoria", "$SAIDA", "--json"],
       "ref": "legoloop studio-deploy",
       "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
       "timeout_sec": 300,

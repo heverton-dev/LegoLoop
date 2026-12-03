@@ -37,7 +37,7 @@ type Estado struct {
 func passosDoApp() []struct{ id, arquivo string } {
 	return []struct{ id, arquivo string }{
 		{"uiux", "AUDITORIA_UIUX.json"}, {"ciber", "AUDITORIA_CIBER.json"}, {"estresse", "AUDITORIA_ESTRESSE.json"},
-		{"caderno", "CADERNO_RECEIPT.json"}, {"deploy", "DEPLOY_RECEIPT.json"}, {"smoke", "SMOKE_RECEIPT.json"}, {"catalogo", ""},
+		{"caderno", "CADERNO_RECEIPT.json"}, {"aprovacao", "CADERNO_APROVACAO.json"}, {"deploy", "DEPLOY_RECEIPT.json"}, {"smoke", "SMOKE_RECEIPT.json"}, {"catalogo", ""},
 	}
 }
 
@@ -248,6 +248,8 @@ func comandoDoApp(onda, slug, faltam string) string {
 		return base + "studio-deploy smoke --onda " + onda + " --slug " + slug + " --url https://HOST/"
 	case "caderno":
 		return base + "studio-caderno gerar --onda " + onda + " --slug " + slug
+	case "aprovacao":
+		return base + "studio-caderno aprovar --onda " + onda + " --slug " + slug + " --por OPERADOR (só com o sim do operador no chat; o agente nunca aprova por ele)"
 	}
 	return base + "studio-catalogo registrar --onda " + onda + " --slug " + slug
 }

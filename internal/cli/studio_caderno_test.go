@@ -13,6 +13,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/studiocaderno"
 )
@@ -289,5 +290,93 @@ func TestAppDaOndaParaCadernoAceitaPastaSemPrefixo(t *testing.T) {
 	}
 	if got := appDaOndaParaCaderno("onda-x", "agenda"); got != semPrefixo {
 		t.Fatalf("sem zip, vale a pasta que existe: %s", got)
+	}
+}
+
+// Aprovacao do operador: so com o sim dele no chat. O comando grava a aprovacao da rodada e do zip do caderno.
+func TestCadernoAprovarGravaAprovacaoDoOperador(t *testing.T) {
+	raiz := t.TempDir()
+	t.Chdir(raiz)
+	appParaCaderno(t, raiz, "onda-x", "agenda")
+	if code, _, errOut := rodarCaderno(t, depsCadernoFalsas(t), "gerar", "--onda", "onda-x", "--slug", "agenda"); code != 0 {
+		t.Fatalf("gerar: code=%d err=%s", code, errOut)
+	}
+	code, out, errOut := rodarCaderno(t, nil, "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador")
+	if code != 0 || !strings.Contains(out, "caderno r1 de agenda aprovado por operador") {
+		t.Fatalf("aprovar: code=%d out=%s err=%s", code, out, errOut)
+	}
+	raw, err := os.ReadFile(filepath.Join(raiz, "projetos", "studio-apps", "onda-x", "recibos", "agenda", "CADERNO_APROVACAO.json"))
+	var ap struct {
+		Slug, Rodada string
+		AprovadoPor  string `json:"aprovado_por"`
+		ZipSHA256    string `json:"zip_sha256"`
+	}
+	if err != nil || json.Unmarshal(raw, &ap) != nil || ap.Slug != "agenda" || ap.Rodada != "r1" || len(ap.ZipSHA256) != 64 || ap.AprovadoPor != "operador" {
+		t.Fatalf("aprovacao: %s %v", raw, err)
+	}
+	semArquivosNaRaiz(t, raiz)
+}
+
+func TestCadernoAprovarJSONERecusas(t *testing.T) {
+	raiz := t.TempDir()
+	t.Chdir(raiz)
+	app := appParaCaderno(t, raiz, "onda-x", "agenda")
+	code, _, errOut := rodarCaderno(t, nil, "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador")
+	if code != 1 || !strings.Contains(errOut, "caderno de auditoria ausente") {
+		t.Fatalf("sem caderno: code=%d err=%s", code, errOut)
+	}
+	if code, _, errOut = rodarCaderno(t, nil, "aprovar", "--onda", "onda-x", "--slug", "agenda"); code != 2 || !strings.Contains(errOut, "--por") {
+		t.Fatalf("sem --por: code=%d err=%s", code, errOut)
+	}
+	if code, _, errOut = rodarCaderno(t, depsCadernoFalsas(t), "gerar", "--onda", "onda-x", "--slug", "agenda"); code != 0 {
+		t.Fatalf("gerar: code=%d err=%s", code, errOut)
+	}
+	code, out, errOut := rodarCaderno(t, nil, "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador", "--json")
+	var ap struct {
+		AprovadoPor string `json:"aprovado_por"`
+	}
+	if code != 0 || json.Unmarshal([]byte(out), &ap) != nil || ap.AprovadoPor != "operador" {
+		t.Fatalf("aprovar --json: code=%d out=%s err=%s", code, out, errOut)
+	}
+	// o zip muda depois do caderno: a aprovacao nao vale e o comando recusa uma nova
+	escreverParaCaderno(t, filepath.Join(app, "studio-agenda.zip"), "outro pacote")
+	if code, _, errOut = rodarCaderno(t, nil, "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador"); code != 1 || !strings.Contains(errOut, "outro pacote") {
+		t.Fatalf("zip alterado: code=%d err=%s", code, errOut)
+	}
+	code = Run(context.Background(), []string{"studio-caderno", "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador", "--json"},
+		Deps{Stdout: escritaCadernoQuebrada{}, Stderr: &bytes.Buffer{}, Home: t.TempDir()})
+	if code != 1 {
+		t.Fatalf("saida que falha: code=%d", code)
+	}
+}
+
+func TestCadernoAprovarRecusaCadernoComPendencia(t *testing.T) {
+	raiz := t.TempDir()
+	t.Chdir(raiz)
+	app := appParaCaderno(t, raiz, "onda-x", "agenda")
+	if err := os.Remove(filepath.Join(app, "gate.json")); err != nil {
+		t.Fatal(err)
+	}
+	if code, _, errOut := rodarCaderno(t, depsCadernoFalsas(t), "gerar", "--onda", "onda-x", "--slug", "agenda"); code != 0 {
+		t.Fatalf("gerar: code=%d err=%s", code, errOut)
+	}
+	code, _, errOut := rodarCaderno(t, nil, "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador")
+	if code != 1 || !strings.Contains(errOut, "pendências técnicas") {
+		t.Fatalf("caderno com pendencia nao se aprova: code=%d err=%s", code, errOut)
+	}
+}
+
+func TestCadernoAprovarUsaORelogioInjetado(t *testing.T) {
+	raiz := t.TempDir()
+	t.Chdir(raiz)
+	appParaCaderno(t, raiz, "onda-x", "agenda")
+	deps := depsCadernoFalsas(t)
+	deps.Agora = func() time.Time { return time.Date(2026, 12, 3, 15, 0, 0, 0, time.UTC) }
+	if code, _, errOut := rodarCaderno(t, deps, "gerar", "--onda", "onda-x", "--slug", "agenda"); code != 0 {
+		t.Fatalf("gerar: code=%d err=%s", code, errOut)
+	}
+	code, out, errOut := rodarCaderno(t, deps, "aprovar", "--onda", "onda-x", "--slug", "agenda", "--por", "operador", "--json")
+	if code != 0 || !strings.Contains(out, "2026-12-03T15:00:00Z") {
+		t.Fatalf("aprovar: code=%d out=%s err=%s", code, out, errOut)
 	}
 }

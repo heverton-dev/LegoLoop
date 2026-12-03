@@ -34,6 +34,7 @@ Opções:
   --dry-run              Valida .env e .zip sem alterar VPS, DNS ou GitHub
   --auditoria DIR        Pasta dos recibos AUDITORIA_UIUX, _CIBER e _ESTRESSE (padrão: <pasta do zip>/auditoria/<slug>)
   --sem-auditoria MOTIVO Dispensa a trava dos 3 recibos aprovados com o SHA-256 do zip; o motivo vai ao stderr
+  --sem-caderno MOTIVO   Dispensa a trava do caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar); o motivo vai ao stderr
   --json                 Emite saída estruturada em JSON
 `
 
@@ -89,6 +90,7 @@ func parseFlagsStudioDeploy(args []string, d Deps) (studiodeploy.Config, string,
 	var onda string
 	fs.StringVar(&onda, "onda", "", "nome da onda: recibo em <onda>/recibos/<slug> e pacote movido para <onda>/n08_studio_deploy/em-producao")
 	semAuditoria := fs.String("sem-auditoria", "", "MOTIVO que dispensa a trava dos 3 recibos de auditoria (fica registrado no stderr)")
+	semCaderno := fs.String("sem-caderno", "", "MOTIVO que dispensa a trava do caderno de auditoria aprovado (fica registrado no stderr)")
 	fs.BoolVar(&emJSON, "json", false, "saida JSON")
 	if err := fs.Parse(args); err != nil {
 		return cfg, "", false, false, false
@@ -96,16 +98,21 @@ func parseFlagsStudioDeploy(args []string, d Deps) (studiodeploy.Config, string,
 	if !pastasDoDeploy(d, onda, &cfg) {
 		return cfg, "", false, false, false
 	}
-	aplicarModoEAuditoria(d, &cfg, modoStr, *semAuditoria)
+	aplicarModoEAuditoria(d, &cfg, modoStr, *semAuditoria, *semCaderno)
 	return cfg, strings.TrimSpace(guia), conferir, emJSON, true
 }
 
-// aplicarModoEAuditoria fixa o modo e liga a trava dos três recibos, salvo dispensa com motivo (vai ao stderr).
-func aplicarModoEAuditoria(d Deps, cfg *studiodeploy.Config, modoStr, semAuditoria string) {
+// aplicarModoEAuditoria fixa o modo e liga a trava dos três recibos e a do caderno aprovado, salvo dispensa com
+// motivo (o motivo vai ao stderr). Cada trava se dispensa sozinha.
+func aplicarModoEAuditoria(d Deps, cfg *studiodeploy.Config, modoStr, semAuditoria, semCaderno string) {
 	cfg.Modo = studiodeploy.ModoDeploy(strings.TrimSpace(modoStr))
 	cfg.ExigirAuditoria = strings.TrimSpace(semAuditoria) == ""
 	if !cfg.ExigirAuditoria {
 		fmt.Fprintf(d.Stderr, "studio-deploy: aviso: trava de auditoria dispensada: %s\n", strings.TrimSpace(semAuditoria))
+	}
+	cfg.ExigirCaderno = strings.TrimSpace(semCaderno) == ""
+	if !cfg.ExigirCaderno {
+		fmt.Fprintf(d.Stderr, "studio-deploy: aviso: trava do caderno dispensada: %s\n", strings.TrimSpace(semCaderno))
 	}
 }
 
@@ -152,14 +159,20 @@ func emitirSaidaStudioDeploy(rec studiodeploy.ReciboDeploy, emJSON bool, d Deps)
 	return 0
 }
 
-// pastasDoDeploy fecha as pastas de saída do deploy dentro da pasta única de artefatos. Com --onda e sem
-// --saida, o recibo vai para <onda>/recibos/<slug> (slug do zip); sem --em-producao, o pacote vai para
-// <onda>/n08_studio_deploy/em-producao. Sem --onda, nada muda: pasta vazia continua sem gravar.
+// pastasDoDeploy fecha as pastas do deploy dentro da pasta única de artefatos. Com --onda, o recibo vai para
+// <onda>/recibos/<slug> (slug do zip) e os recibos de auditoria e o caderno são lidos da mesma pasta, onde
+// studio-audit e studio-caderno os gravam. Sem --em-producao, o pacote vai para <onda>/n08_studio_deploy/em-producao.
+// --saida e --auditoria explícitas valem mais. Sem --onda, nada muda: pasta vazia continua sem gravar.
 func pastasDoDeploy(d Deps, onda string, cfg *studiodeploy.Config) bool {
 	if ondaValida(onda) {
-		if strings.TrimSpace(cfg.DirSaida) == "" && strings.TrimSpace(cfg.ZipPath) != "" {
+		if strings.TrimSpace(cfg.ZipPath) != "" {
 			slug := strings.TrimSuffix(strings.TrimPrefix(filepath.Base(cfg.ZipPath), "studio-"), ".zip")
-			cfg.DirSaida = recibosDaOnda(onda, slug)
+			if strings.TrimSpace(cfg.DirSaida) == "" {
+				cfg.DirSaida = recibosDaOnda(onda, slug)
+			}
+			if strings.TrimSpace(cfg.DirAuditoria) == "" {
+				cfg.DirAuditoria = recibosDaOnda(onda, slug)
+			}
 		}
 		if strings.TrimSpace(cfg.EmProducao) == "" {
 			cfg.EmProducao = filepath.Join(dirDaOnda(onda, "n08_studio_deploy"), "em-producao")

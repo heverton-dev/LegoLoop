@@ -61,7 +61,7 @@ func TestEstadoDoHarnessApontaOProximoPassoDoAppIncompleto(t *testing.T) {
 		}
 	}
 	app := etapa(e, "app:agenda")
-	if app.Status != EtapaParcial || !strings.Contains(app.Detalhe, "faltam: ciber, estresse, caderno, deploy, smoke, catalogo") {
+	if app.Status != EtapaParcial || !strings.Contains(app.Detalhe, "faltam: ciber, estresse, caderno, aprovacao, deploy, smoke, catalogo") {
 		t.Fatalf("app: %+v", app)
 	}
 	if !strings.Contains(e.Proximo, "studio-audit ciber --onda onda-x --slug agenda") {
@@ -104,8 +104,13 @@ func TestEstadoComTudoProntoIncluiOCatalogo(t *testing.T) {
 	}
 	gravarEm(t, dir, "recibos", "agenda", "CADERNO_RECEIPT.json", `{}`)
 	e, err = EstadoDaOnda(dir, "onda-z")
+	if err != nil || !strings.Contains(e.Proximo, "studio-caderno aprovar --onda onda-z --slug agenda --por OPERADOR") || !strings.Contains(e.Proximo, "sim do operador") {
+		t.Fatalf("com o caderno gerado vem a aprovação do operador, e só com o sim dele: %+v %v", e, err)
+	}
+	gravarEm(t, dir, "recibos", "agenda", "CADERNO_APROVACAO.json", `{}`)
+	e, err = EstadoDaOnda(dir, "onda-z")
 	if err != nil || !strings.Contains(e.Proximo, "studio-deploy --onda onda-z --zip studio-agenda.zip") {
-		t.Fatalf("com o caderno pronto vem o deploy: %+v %v", e, err)
+		t.Fatalf("com o caderno aprovado vem o deploy: %+v %v", e, err)
 	}
 	for _, r := range []string{"DEPLOY_RECEIPT", "SMOKE_RECEIPT"} {
 		gravarEm(t, dir, "recibos", "agenda", r+".json", `{}`)

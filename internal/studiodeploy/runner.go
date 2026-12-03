@@ -33,6 +33,9 @@ type Config struct {
 	// ExigirAuditoria liga a trava dos três recibos de auditoria. DirAuditoria troca a pasta dos recibos.
 	ExigirAuditoria bool
 	DirAuditoria    string
+	// ExigirCaderno liga a trava do caderno de auditoria (AC-REA-005): o deploy só segue com o caderno do mesmo zip
+	// aprovado pelo operador, na mesma pasta de recibos de DirAuditoria.
+	ExigirCaderno bool
 }
 
 // Deps permite injetar transporte HTTP, SSH e sonda HTTP em testes hermeticos.

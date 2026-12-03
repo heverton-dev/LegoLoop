@@ -242,7 +242,7 @@
     },
     {
       "id": "n08_studio_deploy",
-      "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria",
+      "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar)",
       "nature": "micro",
       "type": "subprocesso",
       "ref": "legoloop-studio-deploy",

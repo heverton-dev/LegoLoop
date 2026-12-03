@@ -15,12 +15,9 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/studiocaderno"
 )
 
-const (
-	timeoutCaderno = 15 * time.Minute
-	reciboCaderno  = "CADERNO_RECEIPT.json"
-)
+const timeoutCaderno = 15 * time.Minute
 
-const usoStudioCaderno = `uso: legoloop studio-caderno <gerar|validar> --slug SLUG [--onda NOME | --dest DIR] [opções]
+const usoStudioCaderno = `uso: legoloop studio-caderno <gerar|validar|aprovar> --slug SLUG [--onda NOME | --dest DIR] [opções]
 
 Auditoria de pré-produção do macroprocesso legoloop-studio-apps (AC-REA-005 e AC-SEP-001).
 Roda depois das três auditorias e antes do deploy: o caderno descreve o pacote que vai para produção.
@@ -30,6 +27,10 @@ métricas medidas, painel de auditoria e a aba Plano & Prompt. Só grava o cader
 Subcomandos:
   gerar     sobe o app, tira os prints, grava o caderno e o recibo CADERNO_RECEIPT.json
   validar   confere o caderno que já existe em docs/caderno-auditoria.html
+  aprovar   registra o sim do operador em CADERNO_APROVACAO.json, para a rodada e o zip do caderno
+
+Aprovação: o studio-deploy só publica com o caderno aprovado. Rode aprovar SOMENTE depois do sim do operador
+no chat, com o nome dele em --por. O agente nunca aprova por ele. Caderno com pendência técnica não se aprova.
 
 Opções:
   --slug SLUG      Palavra do app
@@ -37,23 +38,17 @@ Opções:
   --dest DIR       Pasta do app (padrão: a do app na onda)
   --recibos DIR    Pasta do recibo (padrão: a de recibos da onda, ou <dest>/auditoria)
   --rodada rN      Força a rodada (padrão: a seguinte à do caderno anterior; a primeira é r1)
+  --por NOME       Quem aprovou (só em aprovar): o operador, com o sim dado no chat
   --json           Saída em JSON
 `
 
 type flagsCaderno struct {
-	slug, onda, dest, recibos, rodada string
-	emJSON                            bool
-}
-
-// reciboDoCaderno é o CADERNO_RECEIPT.json: o resultado da geração mais a identidade do app.
-type reciboDoCaderno struct {
-	Slug string `json:"slug"`
-	Onda string `json:"onda,omitempty"`
-	studiocaderno.Resultado
+	slug, onda, dest, recibos, rodada, por string
+	emJSON                                 bool
 }
 
 func cmdStudioCaderno(ctx context.Context, args []string, d Deps) int {
-	if len(args) == 0 || (args[0] != "gerar" && args[0] != "validar") {
+	if len(args) == 0 || !slicesContem([]string{"gerar", "validar", "aprovar"}, args[0]) {
 		fmt.Fprint(d.Stderr, usoStudioCaderno)
 		return 2
 	}
@@ -61,8 +56,11 @@ func cmdStudioCaderno(ctx context.Context, args []string, d Deps) int {
 	if !ok {
 		return 2
 	}
-	if args[0] == "validar" {
+	switch args[0] {
+	case "validar":
 		return validarCaderno(f, d)
+	case "aprovar":
+		return aprovarCaderno(f, d)
 	}
 	return gerarCaderno(ctx, f, d)
 }
@@ -78,12 +76,17 @@ func parseFlagsCaderno(sub string, args []string, d Deps) (flagsCaderno, bool) {
 	fs.StringVar(&f.dest, "dest", "", "pasta do app")
 	fs.StringVar(&f.recibos, "recibos", "", "pasta do recibo")
 	fs.StringVar(&f.rodada, "rodada", "", "rodada (r1, r2, ...)")
+	fs.StringVar(&f.por, "por", "", "quem aprovou (só em aprovar)")
 	fs.BoolVar(&f.emJSON, "json", false, "saída JSON")
 	if err := fs.Parse(args); err != nil {
 		return f, false
 	}
 	if !regexp.MustCompile(`^[a-z][a-z0-9-]*$`).MatchString(f.slug) {
 		fmt.Fprintln(d.Stderr, rotulo+": informe --slug com letras minúsculas, números e hífen")
+		return f, false
+	}
+	if sub == "aprovar" && strings.TrimSpace(f.por) == "" {
+		fmt.Fprintln(d.Stderr, rotulo+": informe --por NOME: é o operador que aprova, com o sim dado no chat. O agente nunca aprova por ele")
 		return f, false
 	}
 	return f, resolverPastasDoCaderno(rotulo, &f, d)
@@ -154,26 +157,39 @@ func gerarCaderno(ctx context.Context, f flagsCaderno, d Deps) int {
 		fmt.Fprintf(d.Stderr, "studio-caderno gerar: %v\n", err)
 		return 1
 	}
-	recibo := reciboDoCaderno{Slug: f.slug, Onda: f.onda, Resultado: res}
-	if err := gravarReciboDoCaderno(f.recibos, recibo); err != nil {
+	recibo := studiocaderno.Recibo{Slug: f.slug, Onda: f.onda, Resultado: res}
+	if err := studiocaderno.GravarRecibo(f.recibos, recibo); err != nil {
 		fmt.Fprintf(d.Stderr, "studio-caderno gerar: o caderno foi gravado, mas o recibo falhou: %v\n", err)
 		return 1
 	}
 	return emitirCaderno(recibo, filepath.Join(f.dest, filepath.FromSlash(res.Arquivo)), f.emJSON, d)
 }
 
-func gravarReciboDoCaderno(pasta string, r reciboDoCaderno) error {
-	raw, err := json.MarshalIndent(r, "", "  ")
+// aprovarCaderno grava o sim do operador. Quem roda deve ter o sim dele no chat: o agente nunca aprova por ele.
+func aprovarCaderno(f flagsCaderno, d Deps) int {
+	agora := time.Now
+	if d.Caderno != nil && d.Caderno.Agora != nil {
+		agora = d.Caderno.Agora
+	}
+	ap, err := studiocaderno.Aprovar(f.recibos, f.dest, f.slug, f.por, agora)
 	if err != nil {
-		return err
+		fmt.Fprintf(d.Stderr, "studio-caderno aprovar: %v\n", err)
+		return 1
 	}
-	if err := os.MkdirAll(pasta, 0o755); err != nil {
-		return err
+	if f.emJSON {
+		enc := json.NewEncoder(d.Stdout)
+		enc.SetIndent("", "  ")
+		if err := enc.Encode(ap); err != nil {
+			fmt.Fprintf(d.Stderr, "studio-caderno aprovar: %v\n", err)
+			return 1
+		}
+		return 0
 	}
-	return os.WriteFile(filepath.Join(pasta, reciboCaderno), append(raw, '\n'), 0o600)
+	fmt.Fprintf(d.Stdout, "studio-caderno: caderno %s de %s aprovado por %s (zip %.12s)\n", ap.Rodada, ap.Slug, ap.AprovadoPor, ap.ZipSHA256)
+	return 0
 }
 
-func emitirCaderno(r reciboDoCaderno, caminho string, emJSON bool, d Deps) int {
+func emitirCaderno(r studiocaderno.Recibo, caminho string, emJSON bool, d Deps) int {
 	if emJSON {
 		enc := json.NewEncoder(d.Stdout)
 		enc.SetIndent("", "  ")

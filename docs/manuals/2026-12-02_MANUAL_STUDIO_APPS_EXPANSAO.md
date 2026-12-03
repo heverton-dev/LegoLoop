@@ -93,7 +93,7 @@ O DAG de automação tem 12 nós. O DAG harness usa n00, n01, n02 (architect no 
 | n06_auditoria_ciber | `AUDITORIA_UIUX.json` | `studio-audit ciber`: govulncheck, arquivos proibidos, segredos, cabeçalhos, CSRF, cookies, SBOM | `AUDITORIA_CIBER.json` e `SBOM.json` |
 | n07_auditoria_estresse | `AUDITORIA_CIBER.json` | `studio-audit estresse`: sobe o app, rotas do manifesto, carga, 3 reinícios com dados intactos, backup e restauração | `AUDITORIA_ESTRESSE.json` |
 | n07b_caderno_auditoria | os 3 recibos, o zip, a pasta do app, `gate.json` e os tokens `--kf-*` | `studio-caderno gerar`: sobe o app, descobre as rotas reais, tira os prints de 1280 e 390 px no Chrome headless, mede peso e contraste, calcula o SHA-256 do zip, monta o HTML e só o grava depois de validar o contrato (AC-REA-005 e AC-SEP-001) | `docs/caderno-auditoria.html` na pasta do app (fora do zip) e `CADERNO_RECEIPT.json` nos recibos |
-| n08_studio_deploy | os 3 recibos e `CADERNO_RECEIPT.json` | Trava: recibos aprovados com o mesmo SHA-256 do zip. Depois publica (Launcher ou Swarm via SSH), cria DNS e o repositório satélite, move o zip para `em-producao` | `DEPLOY_RECEIPT.json` |
+| n08_studio_deploy | os 3 recibos, `CADERNO_RECEIPT.json` e `CADERNO_APROVACAO.json` | Trava: recibos e caderno aprovados pelo operador, todos com o mesmo SHA-256 do zip. Depois publica (Launcher ou Swarm via SSH), cria DNS e o repositório satélite, move o zip para `em-producao` | `DEPLOY_RECEIPT.json` |
 | n09_smoke_producao | `DEPLOY_RECEIPT.json` e a URL pública | `studio-deploy smoke`: HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais, rota Traefik com `Host(...)` literal | `SMOKE_RECEIPT.json` (aprovado, reprovado ou revertido) |
 | n10_catalogo | `SMOKE_RECEIPT.json` aprovado e os outros 4 recibos | `studio-catalogo registrar`: junta nome, categoria, versão, cor, subdomínio, SHA-256, manual e `COMO_INSTALAR.md`; repetir o slug atualiza | `pacotes/CATALOGO_SUITE.json` |
 
@@ -113,9 +113,11 @@ O caderno é uma auditoria de pré-produção. Roda depois das três auditorias 
 - **Evidência real:** os prints vêm do Chrome ou do Edge da máquina (`CHROME_PATH` aponta outro), com perfil descartável e sem a porta 9222. Peso, contraste, `studio-gate` e `go test` vêm de medição ou de `gate.json`. O que não tem prova aparece como pendência.
 - **Rotas:** a raiz, cada página `.html` de `web/` e cada rota de hash (`#/rota` ou `data-route`). Rota que só existe por clique, sem URL, não entra.
 - **Limite da captura:** o print mostra o que um visitante sem sessão vê. Tela atrás de login aparece como o app a entrega a quem não entrou.
-- **Limite da ordem:** no DAG o deploy só começa depois do caderno, e `studio-apps estado` aponta o caderno antes do deploy. O comando `studio-deploy` ainda confere só os três recibos de auditoria.
+- **Aprovação do operador:** depois de gerar, o agente mostra o caderno ao operador e pergunta no chat. Só com o sim dele roda `legoloop studio-caderno aprovar --onda NOME --slug SLUG --por OPERADOR`. O comando grava `CADERNO_APROVACAO.json` com a rodada, o SHA-256 do zip e o nome de quem aprovou. Caderno com pendência técnica, de outro zip ou sem recibo não se aprova. O agente nunca aprova por ele.
+- **Trava do deploy:** `studio-deploy` confere, antes de tocar a VPS, os três recibos e o caderno. O caderno precisa existir, certificar o zip atual e ter a aprovação da mesma rodada. Caderno gerado de novo (`r2`) invalida a aprovação de `r1`. `--sem-caderno MOTIVO` dispensa a trava, e o motivo vai ao stderr. Com `--onda`, o deploy lê recibos e caderno de `recibos/<slug>`, a pasta onde `studio-audit` e `studio-caderno` gravam. No Processo `legoloop-studio-deploy`, `SAIDA` é essa pasta.
+- **Estado da onda:** `studio-apps estado` aponta o caderno, depois a aprovação e só então o deploy.
 - **Prompt:** sem pendência técnica e sem anotação, a área do prompt mostra "Nenhuma iteração a ser feita • Aplicação 100% funcional e aprovada no Studio Gate." e `Copiar Prompt` fica desabilitado.
-- **Saídas:** `0` caderno gravado, `1` falha (app não sobe, nenhum print, contrato violado), `2` uso incorreto.
+- **Saídas:** `0` caderno gravado ou aprovado, `1` falha (app não sobe, nenhum print, contrato violado, caderno que não se aprova), `2` uso incorreto (inclui `aprovar` sem `--por`).
 
 ## 11. Pasta única de artefatos
 
