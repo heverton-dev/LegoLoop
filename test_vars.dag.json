@@ -1,0 +1,26 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "test-vars",
+  "name": "test-vars",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-02",
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {"mode": "sequential", "max_parallel_subagents": 0},
+    "default_isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 300
+  },
+  "nodes": [
+    {
+      "id": "n01",
+      "name": "test vars",
+      "type": "script",
+      "command": ["cmd", "/c", "echo", "SLUG=${SLUG}", "PORTE=${PORTE}"],
+      "timeout_sec": 10,
+      "output": {"artifact": "out.txt", "gate": "exit_code == 0"}
+    }
+  ]
+}

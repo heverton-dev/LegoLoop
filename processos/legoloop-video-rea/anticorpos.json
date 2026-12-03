@@ -2,5 +2,24 @@
   "schema_version": "anticorpos.v1",
   "processo": "legoloop-video-rea",
   "globais": [],
-  "dominio": []
+  "dominio": [
+    {
+      "assinatura": "sha256:71227a9955565d3d4968f65bcbae3b211e61ebbaabc2787b7b6f0a579cfc1144",
+      "erro": "video-rea run pulava ingest e falhava em SSL/m4a",
+      "antidoto": "chamar ingestVideo no run, retry no-certifi em erro SSL, aceitar audio.m4a e transcrever via faster-whisper",
+      "recorrencias": 1,
+      "pacote": "internal/videorea",
+      "causa_raiz": "runProcessoCompleto ignorava ingest, DownloadWithRunner só aceitava audio.aac e falhava em SSL no Windows",
+      "timestamp": "2026-12-02T23:06:10Z"
+    },
+    {
+      "assinatura": "sha256:ec04ed88f2cf019d8212f924cda70a0deea1e14af49c849de4d6cc2ffb65659c",
+      "erro": "PDF gerado por writeLocalBook era stub com bytes nulos",
+      "antidoto": "compilar PDF real via pandoc+typst em bundle_pdf.go e gerar governanca/skill/livro ricos em bundle_content.go",
+      "recorrencias": 1,
+      "pacote": "internal/videorea",
+      "causa_raiz": "bundle_factory.go gravava 55KB de zeros com cabecalho PDF-1.4 e ignorava brain e dossier",
+      "timestamp": "2026-12-02T23:20:08Z"
+    }
+  ]
 }

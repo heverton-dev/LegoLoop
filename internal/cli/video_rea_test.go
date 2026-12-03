@@ -359,3 +359,118 @@ func TestVideoReaCLI_ForensicsRejeitaDossieSemAchados(t *testing.T) {
 
 // noModels evita a sondagem de rede do inventário real: sem modelos, o cérebro fica nulo.
 func noModels(context.Context) provider.Inventory { return provider.Inventory{} }
+
+type richYtdlp struct{}
+
+func (richYtdlp) Run(_ context.Context, _ string, args ...string) ([]byte, error) {
+	for i, a := range args {
+		if a == "-o" && i+1 < len(args) {
+			if err := os.WriteFile(filepath.Join(filepath.Dir(args[i+1]), "audio.m4a"), []byte("m4a"), 0o644); err != nil {
+				return nil, err
+			}
+		}
+	}
+	return []byte(`{"title":"Secret Workflow 90 Days","description":"Tools: ComfyUI and Claude Code","duration":698}`), nil
+}
+
+type failingYtdlp struct{}
+
+func (failingYtdlp) Run(_ context.Context, _ string, _ ...string) ([]byte, error) {
+	return nil, os.ErrNotExist
+}
+
+func TestVideoReaCLI_ForensicsUsaDescricaoDoInput(t *testing.T) {
+	tempDir := t.TempDir()
+	var stdout, stderr bytes.Buffer
+	deps := cli.Deps{Stdout: &stdout, Stderr: &stderr, VideoRunner: richYtdlp{}, Discover: noModels}
+
+	videoJSON := filepath.Join(tempDir, "raw.json")
+	if exit := cli.Run(context.Background(), []string{
+		"video-rea", "ingest", "--url", "https://youtu.be/omTkOkjWYyQ", "--out", videoJSON,
+	}, deps); exit != 0 {
+		t.Fatalf("ingest falhou: %s", stderr.String())
+	}
+
+	dossierJSON := filepath.Join(tempDir, "dossier.json")
+	if exit := cli.Run(context.Background(), []string{
+		"video-rea", "forensics", "--input", videoJSON, "--out", dossierJSON,
+	}, deps); exit != 0 {
+		t.Fatalf("forensics deveria usar description do raw.json (exit %d): %s", exit, stderr.String())
+	}
+
+	data, err := os.ReadFile(dossierJSON)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(data), "ComfyUI") {
+		t.Errorf("dossiê não extraiu ComfyUI da descrição de raw.json: %s", string(data))
+	}
+}
+
+func TestVideoReaCLI_RunExecutaIngestEPropagaErro(t *testing.T) {
+	tempDir := t.TempDir()
+	var stdout, stderr bytes.Buffer
+
+	// 1. Falha no ingest deve abortar video-rea run com exit 1
+	failDeps := cli.Deps{Stdout: &stdout, Stderr: &stderr, VideoRunner: failingYtdlp{}, Discover: noModels}
+	exit := cli.Run(context.Background(), []string{
+		"video-rea", "run",
+		"--url", "https://www.youtube.com/watch?v=omTkOkjWYyQ",
+		"--bundle", filepath.Join(tempDir, "fail_bundle"),
+		"--repo", tempDir,
+	}, failDeps)
+	if exit != 1 {
+		t.Errorf("esperava exit 1 quando ingest falha no run, obteve %d", exit)
+	}
+
+	// 2. Sucesso no ingest deve preencher original_matrix.json com ferramentas reais
+	stdout.Reset()
+	stderr.Reset()
+	okDeps := cli.Deps{Stdout: &stdout, Stderr: &stderr, VideoRunner: richYtdlp{}, Discover: noModels}
+	runBundle := filepath.Join(tempDir, "ok_bundle")
+	exit = cli.Run(context.Background(), []string{
+		"video-rea", "run",
+		"--url", "https://www.youtube.com/watch?v=omTkOkjWYyQ",
+		"--bundle", runBundle,
+		"--repo", tempDir,
+	}, okDeps)
+	if exit != 0 {
+		t.Fatalf("video-rea run falhou (exit %d): %s", exit, stderr.String())
+	}
+	matrixPath := filepath.Join(runBundle, "legoloop-secret-workflow-90-days", "original_matrix.json")
+	data, err := os.ReadFile(matrixPath)
+	if err != nil {
+		t.Fatalf("esperava original_matrix.json em %s: %v", matrixPath, err)
+	}
+	if !strings.Contains(string(data), "ComfyUI") {
+		t.Errorf("esperava ComfyUI em original_matrix.json, obteve: %s", string(data))
+	}
+}
+
+func TestVideoReaCLI_StopGatePausaAntesDaMaterializacao(t *testing.T) {
+	tempDir := t.TempDir()
+	var stdout, stderr bytes.Buffer
+	deps := cli.Deps{Stdout: &stdout, Stderr: &stderr, VideoRunner: richYtdlp{}, Discover: noModels}
+	runBundle := filepath.Join(tempDir, "gate_bundle")
+	exit := cli.Run(context.Background(), []string{
+		"video-rea", "run",
+		"--url", "https://www.youtube.com/watch?v=omTkOkjWYyQ",
+		"--bundle", runBundle,
+		"--stop-gate",
+	}, deps)
+	if exit != 0 {
+		t.Fatalf("video-rea run --stop-gate falhou (exit %d): %s", exit, stderr.String())
+	}
+	slugDir := filepath.Join(runBundle, "legoloop-secret-workflow-90-days")
+	curationPath := filepath.Join(slugDir, "curation.json")
+	data, err := os.ReadFile(curationPath)
+	if err != nil {
+		t.Fatalf("esperava curation.json no Stop-Gate em %s: %v", curationPath, err)
+	}
+	if strings.Contains(string(data), `"approved": true`) {
+		t.Errorf("com --stop-gate, approved deve iniciar false")
+	}
+	if _, err := os.Stat(filepath.Join(slugDir, "processo", "pipeline.dag.json")); err == nil {
+		t.Errorf("não deve materializar pipeline.dag.json antes de aprovar --stop-gate")
+	}
+}

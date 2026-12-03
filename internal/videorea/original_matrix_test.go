@@ -176,3 +176,17 @@ func TestOriginalMatrix_StackLocalGratuita(t *testing.T) {
 		t.Errorf("custo original esperado R$ 0,00/mes, obteve %q", matrix.TotalMonthlyCost)
 	}
 }
+
+func TestOriginalMatrix_SomaRealDeCustos(t *testing.T) {
+	dossier := &videorea.ForensicsDossier{
+		Title:           "Workflow com SaaS",
+		ToolsIdentified: []string{"Higgsfield", "Claude"},
+	}
+	matrix, err := videorea.BuildOriginalMatrix(dossier)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if matrix.TotalMonthlyCost != "R$ 159,00/mes" {
+		t.Errorf("esperava soma real R$ 159,00/mes (49 + 110), obteve %q", matrix.TotalMonthlyCost)
+	}
+}

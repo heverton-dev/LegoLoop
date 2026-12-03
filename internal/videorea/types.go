@@ -26,8 +26,28 @@ const (
 	PlatformYouTube   Platform = "youtube"
 	PlatformInstagram Platform = "instagram"
 	PlatformTikTok    Platform = "tiktok"
+	PlatformLinkedIn  Platform = "linkedin"
+	PlatformWeb       Platform = "web"
 	PlatformLocal     Platform = "local"
 )
+
+// ExtractedLink representa uma URL encontrada na descrição ou transcrição do vídeo.
+type ExtractedLink struct {
+	URL        string `json:"url"`
+	Kind       string `json:"kind"`
+	Downloaded bool   `json:"downloaded,omitempty"`
+	LocalPath  string `json:"local_path,omitempty"`
+	Note       string `json:"note,omitempty"`
+}
+
+// MatchedVaultPiece representa uma peça do Cofre LegoLoop ranqueada via internal/matriz.
+type MatchedVaultPiece struct {
+	Ref     string  `json:"ref"`
+	Nome    string  `json:"nome"`
+	Tipo    string  `json:"tipo"`
+	Aptidao float64 `json:"aptidao"`
+	Motivo  string  `json:"motivo"`
+}
 
 // VideoInput representa a entrada para o crawler de engenharia reversa.
 type VideoInput struct {
@@ -44,19 +64,20 @@ type VideoInput struct {
 
 // ForensicsDossier consolida as evidências forenses extraídas do vídeo.
 type ForensicsDossier struct {
-	VideoURL        string   `json:"video_url"`
-	Platform        Platform `json:"platform"`
-	Title           string   `json:"title"`
-	TranscribedText string   `json:"transcribed_text"`
-	ExplicitPrompts []string `json:"explicit_prompts"`
-	HiddenPrompts   []string `json:"hidden_prompts"`
-	ToolsIdentified []string `json:"tools_identified"`
-	HiddenTools     []string `json:"hidden_tools"`
-	Concepts        []string `json:"concepts"`
-	Processes       []string `json:"processes"`
-	Repositories    []string `json:"repositories"`
-	OCRFindings     []string `json:"ocr_findings"`
-	SuggestedSlugs  []string `json:"suggested_slugs"`
+	VideoURL        string          `json:"video_url"`
+	Platform        Platform        `json:"platform"`
+	Title           string          `json:"title"`
+	TranscribedText string          `json:"transcribed_text"`
+	ExplicitPrompts []string        `json:"explicit_prompts"`
+	HiddenPrompts   []string        `json:"hidden_prompts"`
+	ToolsIdentified []string        `json:"tools_identified"`
+	HiddenTools     []string        `json:"hidden_tools"`
+	Concepts        []string        `json:"concepts"`
+	Processes       []string        `json:"processes"`
+	Repositories    []string        `json:"repositories"`
+	ExternalLinks   []ExtractedLink `json:"external_links,omitempty"`
+	OCRFindings     []string        `json:"ocr_findings"`
+	SuggestedSlugs  []string        `json:"suggested_slugs"`
 }
 
 // ValidateStrict rejeita o dossiê que não traz nenhum achado forense.
@@ -145,16 +166,19 @@ const (
 
 // CurationReport consolida a curadoria contra o cofre e economia de soberania.
 type CurationReport struct {
-	SuggestedName    string            `json:"suggested_name"`
-	VideoTitle       string            `json:"video_title"`
-	OriginalCost     string            `json:"original_cost"`
-	SovereignCost    string            `json:"sovereign_cost"`
-	Replacements     map[string]string `json:"replacements"`
-	SubstitutedTools []SubstitutedTool `json:"substituted_tools,omitempty"`
-	AdoptedTools     []AdoptedTool     `json:"adopted_tools,omitempty"`
-	Findings         []Finding         `json:"findings,omitempty"`
-	OriginalMatrix   *OriginalMatrix   `json:"original_matrix,omitempty"`
-	Approved         bool              `json:"approved"`
+	SuggestedName      string              `json:"suggested_name"`
+	VideoTitle         string              `json:"video_title"`
+	OriginalCost       string              `json:"original_cost"`
+	SovereignCost      string              `json:"sovereign_cost"`
+	Replacements       map[string]string   `json:"replacements"`
+	SubstitutedTools   []SubstitutedTool   `json:"substituted_tools,omitempty"`
+	AdoptedTools       []AdoptedTool       `json:"adopted_tools,omitempty"`
+	MatchedVaultPieces []MatchedVaultPiece `json:"matched_vault_pieces,omitempty"`
+	ExternalLinks      []ExtractedLink     `json:"external_links,omitempty"`
+	Findings           []Finding           `json:"findings,omitempty"`
+	OriginalMatrix     *OriginalMatrix     `json:"original_matrix,omitempty"`
+	Dossier            *ForensicsDossier   `json:"-"`
+	Approved           bool                `json:"approved"`
 }
 
 // GovernanceDraft representa os arquivos gerados pela fábrica.

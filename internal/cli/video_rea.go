@@ -89,14 +89,14 @@ func ingestVideo(ctx context.Context, rawURL, out, dest string, d Deps) (*videor
 	if err != nil {
 		return nil, err
 	}
-	if platform == videorea.PlatformLocal {
-		return &videorea.VideoInput{URL: rawURL, Platform: platform}, nil
-	}
 	if dest == "" {
 		dest = filepath.Join("scratch", "videorea")
 		if out != "" {
 			dest = filepath.Dir(out)
 		}
+	}
+	if platform == videorea.PlatformLocal {
+		return videorea.IngestLocalMedia(ctx, rawURL, dest), nil
 	}
 	var runner videorea.Runner = videorea.ExecRunner{}
 	if d.VideoRunner != nil {
@@ -142,8 +142,16 @@ func executeForensics(ctx context.Context, b brain.Brain, inPath, tr, trFile, de
 		fmt.Fprintf(d.Stderr, "erro lendo input: %v\n", err)
 		return 1
 	}
+	if desc == "" {
+		desc = vInput.Description
+	}
+	if text == "" && vInput.AudioPath != "" && d.VideoRunner == nil {
+		if tr, err := videorea.TranscribeAudioWithRunner(ctx, videorea.ExecRunner{}, vInput.AudioPath); err == nil && tr != "" {
+			text = tr
+		}
+	}
 	if text == "" && desc == "" {
-		desc = fmt.Sprintf("Vídeo analisado via %s", vInput.URL)
+		desc = fallbackVideoDesc(vInput)
 	}
 	dossier, err := videorea.ExtractForensicsWithBrain(ctx, vInput, text, desc, b)
 	if err != nil {
@@ -182,7 +190,7 @@ func runCurate(args []string, d Deps) int {
 		fmt.Fprintf(d.Stderr, "erro lendo dossie: %v\n", err)
 		return 1
 	}
-	report, err := videorea.CurateAgainstMatrix(&dossier)
+	report, err := videorea.CurateAgainstMatrixWithVault(&dossier, "")
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "erro na curadoria: %v\n", err)
 		return 1
@@ -374,6 +382,7 @@ func runProcessoCompleto(ctx context.Context, args []string, d Deps) int {
 	repoFlag := fs.String("repo", "", "raiz do repositorio")
 	model := fs.String("model", "", "modelo para inferência")
 	effort := fs.String("effort", "", "esforço cognitivo (low, medium, high)")
+	stopGate := fs.Bool("stop-gate", false, "pausa humana na curadoria antes da materialização")
 	if err := fs.Parse(args); err != nil || *rawURL == "" {
 		if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
 			*rawURL = args[0]
@@ -391,21 +400,53 @@ func runProcessoCompleto(ctx context.Context, args []string, d Deps) int {
 		fmt.Fprintf(d.Stderr, "erro na plataforma: %v\n", err)
 		return 1
 	}
-	if *transcript == "" && *desc == "" {
-		*desc = fmt.Sprintf("Vídeo analisado via %s", *rawURL)
+	vInput, tr, ds, ok := prepareVideoInputs(ctx, *rawURL, *title, *transcript, *desc, *bundleDir, d)
+	if !ok {
+		return 1
 	}
-	root := resolveRepoRoot(*repoFlag)
-	vInput := videorea.VideoInput{URL: *rawURL, Title: *title}
-	return executeFullVideoREA(ctx, vInput, *transcript, *desc, *bundleDir, root, *name, b, d)
+	return executeFullVideoREA(ctx, vInput, tr, ds, *bundleDir, *repoFlag, *name, *stopGate, b, d)
 }
 
-func executeFullVideoREA(ctx context.Context, vInput videorea.VideoInput, transcript, desc, baseDir, repoRoot, canonicalName string, b brain.Brain, d Deps) int {
+func prepareVideoInputs(ctx context.Context, rawURL, title, tr, ds, bundleDir string, d Deps) (videorea.VideoInput, string, string, bool) {
+	vInput := videorea.VideoInput{URL: rawURL, Title: title}
+	if tr == "" && ds == "" {
+		scratchDest := filepath.Join(bundleDir, "_ingest_scratch")
+		ingested, err := ingestVideo(ctx, rawURL, "", scratchDest, d)
+		if err != nil {
+			fmt.Fprintf(d.Stderr, "erro na ingestão: %v\n", err)
+			return vInput, "", "", false
+		}
+		vInput = *ingested
+		if title != "" {
+			vInput.Title = title
+		}
+		ds = vInput.Description
+	}
+	if tr == "" && vInput.AudioPath != "" && d.VideoRunner == nil {
+		if transcribed, err := videorea.TranscribeAudioWithRunner(ctx, videorea.ExecRunner{}, vInput.AudioPath); err == nil && transcribed != "" {
+			tr = transcribed
+		}
+	}
+	if tr == "" && ds == "" {
+		ds = fallbackVideoDesc(vInput)
+	}
+	return vInput, tr, ds, true
+}
+
+func fallbackVideoDesc(v videorea.VideoInput) string {
+	if strings.TrimSpace(v.Title) != "" {
+		return v.Title
+	}
+	return fmt.Sprintf("Vídeo analisado via %s", v.URL)
+}
+
+func executeFullVideoREA(ctx context.Context, vInput videorea.VideoInput, transcript, desc, baseDir, repoRoot, canonicalName string, stopGate bool, b brain.Brain, d Deps) int {
 	dossier, err := videorea.ExtractForensicsWithBrain(ctx, vInput, transcript, desc, b)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "erro forense: %v\n", err)
 		return 1
 	}
-	report, err := videorea.CurateAgainstMatrix(dossier)
+	report, err := videorea.CurateAgainstMatrixWithVault(dossier, "")
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "erro curadoria: %v\n", err)
 		return 1
@@ -413,11 +454,58 @@ func executeFullVideoREA(ctx context.Context, vInput videorea.VideoInput, transc
 	if canonical := strings.TrimSpace(canonicalName); canonical != "" {
 		report.SuggestedName = canonical
 	}
-	report.Approved = true
-	bundle, err := videorea.MaterializeAndProject(report, baseDir, repoRoot)
+	return finalizeVideoREABundle(ctx, dossier, report, baseDir, repoRoot, stopGate, b, d)
+}
+
+func finalizeVideoREABundle(ctx context.Context, dossier *videorea.ForensicsDossier, report *videorea.CurationReport, baseDir, repoRoot string, stopGate bool, b brain.Brain, d Deps) int {
+	bundle, err := videorea.NewTargetBundle(baseDir, report.SuggestedName)
 	if err != nil {
+		fmt.Fprintf(d.Stderr, "erro bundle: %v\n", err)
+		return 1
+	}
+	if err := bundle.Materialize(); err != nil {
+		fmt.Fprintf(d.Stderr, "erro criando pastas: %v\n", err)
+		return 1
+	}
+	collectBundleAssets(ctx, dossier, report, bundle.ScratchDir)
+	if stopGate {
+		return stopAtCurationGate(bundle, dossier, report, baseDir, d)
+	}
+	report.Approved = true
+	if _, err := videorea.MaterializeAndProjectWithBrain(ctx, report, baseDir, repoRoot, b); err != nil {
 		fmt.Fprintf(d.Stderr, "erro materialização: %v\n", err)
 		return 1
+	}
+	return persistAndFinishBundle(bundle, dossier, report, baseDir, d)
+}
+
+func collectBundleAssets(ctx context.Context, dossier *videorea.ForensicsDossier, report *videorea.CurationReport, scratchDir string) {
+	if len(dossier.ExternalLinks) == 0 {
+		return
+	}
+	collected := videorea.CollectFreeAssets(ctx, dossier.ExternalLinks, filepath.Join(scratchDir, "assets"), nil)
+	dossier.ExternalLinks = collected
+	report.ExternalLinks = collected
+}
+
+func stopAtCurationGate(bundle *videorea.TargetBundle, dossier *videorea.ForensicsDossier, report *videorea.CurationReport, baseDir string, d Deps) int {
+	report.Approved = false
+	if code := persistAndFinishBundle(bundle, dossier, report, baseDir, d); code != 0 {
+		return code
+	}
+	fmt.Fprintf(d.Stdout, "Stop-Gate SG-CURADORIA aguardando aprovação em: %s\n", bundle.CurationPath)
+	return 0
+}
+
+func persistAndFinishBundle(bundle *videorea.TargetBundle, dossier *videorea.ForensicsDossier, report *videorea.CurationReport, baseDir string, d Deps) int {
+	if code := saveJSONOutput(dossier, bundle.DossierPath, d); code != 0 {
+		return code
+	}
+	if code := saveJSONOutput(report, bundle.CurationPath, d); code != 0 {
+		return code
+	}
+	if err := os.RemoveAll(filepath.Join(baseDir, "_ingest_scratch")); err != nil {
+		fmt.Fprintf(d.Stderr, "aviso limpando scratch temporário: %v\n", err)
 	}
 	fmt.Fprintf(d.Stdout, "Processo VideoREA concluído com sucesso: %s\n", bundle.BaseDir)
 	return 0

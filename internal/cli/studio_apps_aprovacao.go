@@ -61,7 +61,7 @@ func lerLinhaSemBuffer(r io.Reader) (string, bool) {
 }
 
 // stdinPodePerguntar diz se vale perguntar no teclado: console ou pipe (o mintty do Git Bash entrega o teclado
-// como pipe). Arquivo comum, dispositivo nulo e leitor em memória não perguntam.
+// como pipe). Arquivo comum e leitor em memória não perguntam.
 func stdinPodePerguntar(r io.Reader) bool {
 	f, ok := r.(*os.File)
 	if !ok || f == nil {
@@ -71,12 +71,6 @@ func stdinPodePerguntar(r io.Reader) bool {
 	if err != nil {
 		return false
 	}
-	if fi.Mode()&os.ModeNamedPipe != 0 {
-		return true
-	}
-	if fi.Mode()&os.ModeCharDevice == 0 {
-		return false
-	}
-	nulo, err := os.Stat(os.DevNull)
-	return err != nil || !os.SameFile(fi, nulo)
+	// No Windows, os.SameFile confunde console e NUL. O NUL cai no exit 3 porque a leitura devolve EOF.
+	return fi.Mode()&(os.ModeNamedPipe|os.ModeCharDevice) != 0
 }

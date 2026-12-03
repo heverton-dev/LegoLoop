@@ -1,11 +1,18 @@
 package videorea_test
 
 import (
+	"bytes"
+	"context"
 	"encoding/json"
+	"github.com/heverton-dev/LegoLoop/internal/brain"
 	"github.com/heverton-dev/LegoLoop/internal/caminhos"
+	"github.com/heverton-dev/LegoLoop/internal/interview"
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
+	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/videorea"
@@ -235,3 +242,172 @@ func TestBundlePathJailSecurity(t *testing.T) {
 		t.Fatalf("bundle válido: %+v %v", b, err)
 	}
 }
+
+func TestTargetBundle_PDFRealSemStubNulo(t *testing.T) {
+	tempRoot := t.TempDir()
+	baseDir := filepath.Join(tempRoot, "docs", "videorea")
+	dossier := &videorea.ForensicsDossier{
+		VideoURL:        "https://www.youtube.com/watch?v=omTkOkjWYyQ",
+		Platform:        videorea.PlatformYouTube,
+		Title:           "Workflow Real 100K",
+		TranscribedText: "Step 1 is setting your direction. Step 2 is scripting for retention. Step 3 is thumbnail psychology.",
+		ToolsIdentified: []string{"Higgsfield", "Claude"},
+	}
+	report, err := videorea.CurateAgainstMatrix(dossier)
+	if err != nil {
+		t.Fatal(err)
+	}
+	report.Approved = true
+	bundle, err := videorea.MaterializeAndProject(report, baseDir, tempRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pdfPath := filepath.Join(bundle.BookDir, bundle.Slug+".pdf")
+	if _, err := exec.LookPath("pandoc"); err == nil {
+		if _, err := exec.LookPath("typst"); err == nil {
+			data, err := os.ReadFile(pdfPath)
+			if err != nil {
+				t.Fatalf("esperava PDF compilado em %s: %v", pdfPath, err)
+			}
+			if !bytes.HasPrefix(data, []byte("%PDF-")) || !bytes.Contains(data, []byte("endobj")) {
+				t.Errorf("PDF inválido ou stub (sem estrutura PDF real): %d bytes", len(data))
+			}
+			if bytes.Count(data, []byte{0}) > len(data)/4 {
+				t.Errorf("PDF contém excesso de bytes nulos (stub detectado)")
+			}
+		}
+	}
+}
+
+func TestTargetBundle_GovernancaESkillRicosComDadosDoDossie(t *testing.T) {
+	tempRoot := t.TempDir()
+	baseDir := filepath.Join(tempRoot, "docs", "videorea")
+	dossier := &videorea.ForensicsDossier{
+		VideoURL:        "https://www.youtube.com/watch?v=omTkOkjWYyQ",
+		Platform:        videorea.PlatformYouTube,
+		Title:           "Secret Workflow 90 Days",
+		TranscribedText: "Step 1 is channel bubble. Step 2 is retention hook. Step 3 is AB testing thumbnails.",
+		ToolsIdentified: []string{"Higgsfield", "Claude"},
+		Concepts:        []string{"Channel Bubble"},
+		Processes:       []string{"Retention Scripting"},
+	}
+	report, err := videorea.CurateAgainstMatrix(dossier)
+	if err != nil {
+		t.Fatal(err)
+	}
+	report.Approved = true
+	bundle, err := videorea.MaterializeAndProject(report, baseDir, tempRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	checks := []struct {
+		glob string
+		want []string
+	}{
+		{filepath.Join(bundle.GovernanceDir, "*_INTENT_*"), []string{"Secret Workflow 90 Days", "Higgsfield", "Channel Bubble"}},
+		{filepath.Join(bundle.GovernanceDir, "*_SPEC_*"), []string{"Higgsfield", "Claude", "9Router Local"}},
+		{filepath.Join(bundle.GovernanceDir, "*_PLAN_*"), []string{"Higgsfield", "Retention Scripting"}},
+		{filepath.Join(bundle.SkillDir, "SKILL.md"), []string{"Secret Workflow 90 Days", "https://www.youtube.com/watch?v=omTkOkjWYyQ", "Higgsfield"}},
+		{filepath.Join(bundle.BookDir, "partes", "02-matriz-original.md"), []string{"Higgsfield", "Claude"}},
+	}
+	for _, c := range checks {
+		matches, _ := filepath.Glob(c.glob)
+		if len(matches) == 0 {
+			t.Fatalf("arquivo esperado não encontrado: %s", c.glob)
+		}
+		raw, err := os.ReadFile(matches[0])
+		if err != nil {
+			t.Fatal(err)
+		}
+		text := string(raw)
+		for _, w := range c.want {
+			if !strings.Contains(text, w) {
+				t.Errorf("%s não contém dado real %q", filepath.Base(matches[0]), w)
+			}
+		}
+	}
+}
+
+func TestTargetBundle_DAGDinamicoETriagemValida(t *testing.T) {
+	tempRoot := t.TempDir()
+	baseDir := filepath.Join(tempRoot, "docs", "videorea")
+	dossier := &videorea.ForensicsDossier{
+		VideoURL:        "https://www.youtube.com/watch?v=omTkOkjWYyQ",
+		Platform:        videorea.PlatformYouTube,
+		Title:           "YouTube Growth System",
+		TranscribedText: "Step 1 definir nicho do canal. Step 2 roteiro de retencao. Step 3 testar thumbnail no YouTube Studio.",
+		ToolsIdentified: []string{"Claude", "Photoshop", "YouTube Studio"},
+		Processes:       []string{"Passo 1: definir nicho do canal", "Passo 2: roteiro de retencao", "Passo 3: testar thumbnail no YouTube Studio"},
+	}
+	report, err := videorea.CurateAgainstMatrix(dossier)
+	if err != nil {
+		t.Fatal(err)
+	}
+	report.Approved = true
+	bundle, err := videorea.MaterializeAndProject(report, baseDir, tempRoot)
+	if err != nil {
+		t.Fatal(err)
+	}
+	dagBytes, err := os.ReadFile(caminhos.CaminhoDAG(bundle.ProcessoDir()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	dagText := string(dagBytes)
+	if strings.Contains(dagText, `"video-motion"`) {
+		t.Errorf("DAG não pode usar legoloop video-motion hardcoded para vídeo de crescimento no YouTube:\n%s", dagText)
+	}
+	parsed, err := dag.Parse(dagBytes)
+	if err != nil {
+		t.Fatalf("DAG dinâmico inválido: %v", err)
+	}
+	if len(parsed.Nodes) < 3 {
+		t.Errorf("esperava ao menos 3 nós dinâmicos no DAG, obteve %d", len(parsed.Nodes))
+	}
+	for _, aux := range []string{"triagem.json", "anticorpos.json"} {
+		if _, err := os.Stat(filepath.Join(bundle.ProcessoDir(), aux)); err != nil {
+			t.Errorf("arquivo obrigatório para legoloop validate ausente: %s (%v)", aux, err)
+		}
+	}
+}
+
+func TestTargetBundle_SeparadorHorizontalNoBrainNaoQuebraPandoc(t *testing.T) {
+	if _, err := exec.LookPath("pandoc"); err != nil {
+		t.Skip("pandoc ausente")
+	}
+	if _, err := exec.LookPath("typst"); err != nil {
+		t.Skip("typst ausente")
+	}
+	tempRoot := t.TempDir()
+	baseDir := filepath.Join(tempRoot, "docs", "videorea")
+	dossier := &videorea.ForensicsDossier{
+		VideoURL:        "https://www.youtube.com/watch?v=abc",
+		Platform:        videorea.PlatformYouTube,
+		Title:           "Video com Separadores YAML",
+		TranscribedText: "Step 1 definir nicho.\n---\n**Substituição:** usar ferramenta livre\n---\n",
+		ToolsIdentified: []string{"Claude"},
+		Processes:       []string{"Step 1 definir nicho"},
+	}
+	report, err := videorea.CurateAgainstMatrix(dossier)
+	if err != nil {
+		t.Fatal(err)
+	}
+	report.Approved = true
+	b := &yamlBreakerBrain{}
+	if _, err := videorea.MaterializeAndProjectWithBrain(t.Context(), report, baseDir, tempRoot, b); err != nil {
+		t.Fatalf("separadores --- no corpo do brain quebraram a compilação PDF: %v", err)
+	}
+}
+
+type yamlBreakerBrain struct{}
+
+func (yamlBreakerBrain) Infer(_ context.Context, _ string) (string, error) {
+	return "Resumo.\n\n---\n**Substituição zero-custo:**\n---\nFim.", nil
+}
+func (yamlBreakerBrain) Chat(_ context.Context, _ []interview.Message) (string, error) {
+	return "", nil
+}
+func (yamlBreakerBrain) Name() string           { return "yaml-breaker" }
+func (yamlBreakerBrain) Model() string          { return "yaml-breaker" }
+func (yamlBreakerBrain) Timeout() time.Duration { return time.Second }
+func (yamlBreakerBrain) Effort() brain.Effort   { return brain.EffortLow }

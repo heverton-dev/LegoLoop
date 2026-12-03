@@ -115,12 +115,15 @@ func GenerateGovernanceTriad(report *CurationReport, outDir string) (*Governance
 	}, nil
 }
 
-// SynthesizeGoldenFixture cria um arquivo sintético determinístico de teste de 3s.
+// SynthesizeGoldenFixture gera um MP4 3s real via FFmpeg quando disponível, ou metadados JSON em ambientes sem FFmpeg.
 func SynthesizeGoldenFixture(durationSec float64, outDir string) (string, error) {
 	if err := os.MkdirAll(outDir, 0755); err != nil {
 		return "", err
 	}
 	fixturePath := filepath.Join(outDir, "fixture_3s.mp4")
+	if err := GenerateCartoonFixture3s(fixturePath); err == nil {
+		return fixturePath, nil
+	}
 	meta := map[string]interface{}{
 		"format": "mp4", "duration_sec": durationSec, "fps": 60, "audio_hz": 48000, "channels": 2, "punch_word": "LEGO",
 	}

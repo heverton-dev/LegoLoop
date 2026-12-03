@@ -36,6 +36,8 @@ func FuzzCrawler(f *testing.F) {
 			if plat != videorea.PlatformYouTube &&
 				plat != videorea.PlatformInstagram &&
 				plat != videorea.PlatformTikTok &&
+				plat != videorea.PlatformLinkedIn &&
+				plat != videorea.PlatformWeb &&
 				plat != videorea.PlatformLocal {
 				t.Fatalf("plataforma retornada desconhecida: %v", plat)
 			}

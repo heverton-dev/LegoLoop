@@ -23,8 +23,13 @@ func DiagnoseToolFit(toolName string) ToolDiagnosis {
 		return diagnoseWhisperLocal()
 	case strings.Contains(lower, "sfx") || strings.Contains(lower, "epidemic"):
 		return diagnoseSFX()
-	case strings.Contains(lower, "claude") || strings.Contains(lower, "9router"):
+	case strings.Contains(lower, "claude") || strings.Contains(lower, "9router") ||
+		strings.Contains(lower, "chatgpt") || strings.Contains(lower, "gemini"):
 		return diagnoseRouter()
+	case strings.Contains(lower, "gimp") || strings.Contains(lower, "photoshop") || strings.Contains(lower, "inkscape"):
+		return diagnoseImageEditor()
+	case strings.Contains(lower, "youtube studio"):
+		return diagnoseYouTubeStudio()
 	case strings.Contains(lower, "comfy"):
 		return diagnoseComfyUI()
 	case strings.Contains(lower, "minimax") || strings.Contains(lower, "minimx") ||
@@ -174,5 +179,31 @@ func diagnoseLocalScript(name string) ToolDiagnosis {
 		InstalledOnHost: true, HostLocation: "Target Workspace Local (scratch)", FitStatus: FitOuro,
 		FitSolution:  "Encaixe perfeito: script autoral extraido e funcional no scratch local para consumo do Processo.",
 		GoldStandard: "Script autoral do criador adaptado para LegoLoop",
+	}
+}
+
+func diagnoseImageEditor() ToolDiagnosis {
+	for _, bin := range []string{"gimp", "inkscape"} {
+		if path, err := exec.LookPath(bin); err == nil {
+			return ToolDiagnosis{
+				InstalledOnHost: true, HostLocation: path, FitStatus: FitOuro,
+				FitSolution:  "Encaixe perfeito: editor gráfico livre instalado no PATH para composição sem Adobe.",
+				GoldStandard: "GIMP / Inkscape + SVG/CSS Procedural",
+			}
+		}
+	}
+	return ToolDiagnosis{
+		InstalledOnHost: false, FitStatus: MissingAquisicao,
+		FitSolution:    "Instalar GIMP ou Inkscape (ou usar SVG procedural em HTML/Typst) no lugar de suítes pagas.",
+		GoldStandard:   "GIMP / Inkscape + SVG/CSS Procedural",
+		InstallCommand: "winget install GIMP.GIMP || winget install Inkscape.Inkscape",
+	}
+}
+
+func diagnoseYouTubeStudio() ToolDiagnosis {
+	return ToolDiagnosis{
+		InstalledOnHost: true, HostLocation: "Browser / legoloop video-distribuicao", FitStatus: FitOuro,
+		FitSolution:  "Ferramenta gratuita nativa do YouTube; publicar e configurar Test & Compare via Stop-Gate ou legoloop video-distribuicao.",
+		GoldStandard: "YouTube Studio + legoloop video-distribuicao",
 	}
 }

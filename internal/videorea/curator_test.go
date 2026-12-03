@@ -1,6 +1,8 @@
 package videorea_test
 
 import (
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -133,5 +135,54 @@ func TestCurateAgainstMatrix_FerramentaGratisSegueOEncaixe(t *testing.T) {
 	ouro := report.AdoptedTools[0].Diagnosis.FitStatus == videorea.FitOuro
 	if ouro != (f.Class == videorea.ClassDeve) {
 		t.Errorf("DEVE deve coincidir com FIT_OURO: classe %s, fit %s", f.Class, report.AdoptedTools[0].Diagnosis.FitStatus)
+	}
+}
+
+func TestCurateAgainstMatrixWithVault(t *testing.T) {
+	tmp := t.TempDir()
+	regPath := filepath.Join(tmp, "registry_matrix.json")
+	regJSON := `{
+  "generated_at": "2026-12-02T00:00:00Z",
+  "matrix_version": "2.0.0",
+  "total_pieces": 2,
+  "ratings": [
+    {"ref": "legoloop-video-roteiro", "tier": "ouro", "score": 9.5},
+    {"ref": "legoloop-video-distribuicao", "tier": "ouro", "score": 9.2}
+  ],
+  "entradas": [
+    {
+      "ref": "legoloop-video-roteiro",
+      "nome": "legoloop-video-roteiro",
+      "tipo": "skill",
+      "hash": "abc",
+      "perfil": {"etapas": ["roteiro"], "casos_de_uso": ["retencao", "gancho"], "naturezas": ["qualquer"], "origem": "declarado"}
+    },
+    {
+      "ref": "legoloop-video-distribuicao",
+      "nome": "legoloop-video-distribuicao",
+      "tipo": "skill",
+      "hash": "def",
+      "perfil": {"etapas": ["publicacao"], "casos_de_uso": ["thumbnail", "youtube"], "naturezas": ["qualquer"], "origem": "declarado"}
+    }
+  ]
+}`
+	if err := os.WriteFile(regPath, []byte(regJSON), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	dossier := &videorea.ForensicsDossier{
+		Title:           "Crescimento YouTube",
+		TranscribedText: "Step 1 roteiro com gancho e retencao. Step 2 thumbnail para youtube.",
+		ToolsIdentified: []string{"Claude", "Photoshop"},
+		Processes:       []string{"Passo 1: roteiro com gancho e retencao", "Passo 2: criar thumbnail e publicar no youtube"},
+	}
+	report, err := videorea.CurateAgainstMatrixWithVault(dossier, regPath)
+	if err != nil {
+		t.Fatalf("CurateAgainstMatrixWithVault falhou: %v", err)
+	}
+	if len(report.MatchedVaultPieces) == 0 {
+		t.Fatalf("esperava peças do Cofre ranqueadas via internal/matriz, obteve vazio")
+	}
+	if _, ok := report.Replacements["Photoshop"]; !ok {
+		t.Errorf("esperava substituto soberano para Photoshop, obteve %+v", report.Replacements)
 	}
 }

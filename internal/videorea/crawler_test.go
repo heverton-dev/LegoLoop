@@ -20,8 +20,12 @@ func TestDetectPlatform(t *testing.T) {
 		{"https://youtu.be/FJZkfjM8WhI", videorea.PlatformYouTube},
 		{"https://www.instagram.com/reel/C7xY9Z1A2bC/", videorea.PlatformInstagram},
 		{"https://www.tiktok.com/@user/video/71234567890", videorea.PlatformTikTok},
+		{"https://www.linkedin.com/posts/dev_ai-activity-123", videorea.PlatformLinkedIn},
+		{"https://example.com/aula/video.mp4", videorea.PlatformWeb},
 		{"file://C:/videos/tutorial.mp4", videorea.PlatformLocal},
 		{"local://scratch/test.mp4", videorea.PlatformLocal},
+		{`C:\videos\aula.mp4`, videorea.PlatformLocal},
+		{"./demo.mp4", videorea.PlatformLocal},
 	}
 
 	for _, c := range cases {
@@ -40,7 +44,9 @@ func TestInvalidURLHandling(t *testing.T) {
 		"",
 		"   ",
 		"ftp://malformed-url.com",
-		"https://unknownplatform.org/video/123",
+		"https://",
+		"://sem-esquema",
+		"apenas-texto-sem-extensao",
 	}
 
 	for _, u := range invalids {
@@ -102,5 +108,84 @@ func TestDownloadMediaAndMetadataFailures(t *testing.T) {
 	}
 	if _, err := videorea.DownloadWithRunner(ctx, &fakeRunner{out: "{}"}, "ftp://x", t.TempDir()); err == nil {
 		t.Error("URL inválida deve falhar")
+	}
+}
+
+type sslRetryRunner struct {
+	calls [][]string
+}
+
+func (r *sslRetryRunner) Run(_ context.Context, name string, args ...string) ([]byte, error) {
+	r.calls = append(r.calls, append([]string{name}, args...))
+	if len(r.calls) == 1 {
+		return nil, errors.New("yt-dlp: exit status 1: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed")
+	}
+	for i, a := range args {
+		if a == "-o" && i+1 < len(args) {
+			dest := filepath.Dir(args[i+1])
+			_ = os.WriteFile(filepath.Join(dest, "audio.m4a"), []byte("m4a"), 0o644)
+		}
+	}
+	return []byte(`{"title":"Video SSL","description":"ComfyUI workflow","duration":120}`), nil
+}
+
+func TestDownloadWithRunner_RetryNoCertifiEM4a(t *testing.T) {
+	dest := t.TempDir()
+	sr := &sslRetryRunner{}
+	in, err := videorea.DownloadWithRunner(context.Background(), sr, "https://youtu.be/abc", dest)
+	if err != nil {
+		t.Fatalf("esperava retry com no-certifi e detecção de audio.m4a, obteve erro: %v", err)
+	}
+	if len(sr.calls) != 2 {
+		t.Fatalf("esperava 2 chamadas (1ª falha SSL + retry), obteve %d", len(sr.calls))
+	}
+	if !strings.Contains(strings.Join(sr.calls[1], " "), "--compat-options no-certifi") {
+		t.Errorf("retry deveria incluir --compat-options no-certifi: %v", sr.calls[1])
+	}
+	if in.AudioPath != filepath.Join(dest, "audio.m4a") {
+		t.Errorf("esperava AudioPath audio.m4a, obteve %q", in.AudioPath)
+	}
+}
+
+func TestTranscribeAudioWithRunner(t *testing.T) {
+	tmp := t.TempDir()
+	audio := filepath.Join(tmp, "audio.m4a")
+	if err := os.WriteFile(audio, []byte("fake"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	fr := &fakeRunner{out: "Hoje vamos usar o ComfyUI e o WhisperX."}
+	txt, err := videorea.TranscribeAudioWithRunner(context.Background(), fr, audio)
+	if err != nil {
+		t.Fatalf("TranscribeAudioWithRunner falhou: %v", err)
+	}
+	if !strings.Contains(txt, "ComfyUI") {
+		t.Errorf("esperava transcrição retornada, obteve %q", txt)
+	}
+}
+
+func TestCollectFreeAssets(t *testing.T) {
+	desc := "Repo: https://github.com/obra/superpowers Guia gratis: https://exemplo.com/guia.txt Pago: https://youtube.com/@canal"
+	links := videorea.ExtractDescriptionLinks(desc)
+	if len(links) < 2 {
+		t.Fatalf("esperava ao menos 2 links úteis extraídos, obteve %+v", links)
+	}
+	assetsDir := t.TempDir()
+	fetcher := func(_ context.Context, rawURL string) ([]byte, string, error) {
+		if strings.Contains(rawURL, "guia.txt") {
+			return []byte("Prompt: use analogia simples"), ".txt", nil
+		}
+		return nil, "", errors.New("403 forbidden")
+	}
+	collected := videorea.CollectFreeAssets(context.Background(), links, assetsDir, fetcher)
+	var gotDownloaded bool
+	for _, c := range collected {
+		if c.Downloaded && c.LocalPath != "" {
+			if _, err := os.Stat(c.LocalPath); err == nil {
+				gotDownloaded = true
+			}
+		}
+	}
+	if !gotDownloaded {
+		t.Errorf("esperava ao menos 1 material gratuito baixado em %s: %+v", assetsDir, collected)
 	}
 }

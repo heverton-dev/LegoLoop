@@ -13,7 +13,13 @@ var knownReplacements = map[string]string{
 	"Whisper":        "Whisper Local (whisper.cpp / ffmpeg silenceremove)",
 	"CapCut":         "LegoLoop Video Motion Engine",
 	"Claude":         "9Router Local / Modelos Abertos Gratuitos",
+	"ChatGPT":        "9Router Local / Modelos Abertos Gratuitos",
+	"Gemini":         "9Router Local / Modelos Abertos Gratuitos",
 	"Epidemic Sound": "Biblioteca Local de SFX Curada (CC0 / Freesound)",
+	"Photoshop":      "GIMP / Inkscape + SVG/CSS Procedural",
+	"Canva":          "Penpot / SVG Procedural + Typst",
+	"Midjourney":     "FLUX / ComfyUI Local",
+	"Runway":         "ComfyUI / MiniMax H3 Local",
 }
 
 var sovereignDetails = map[string]SovereignReplacement{
@@ -73,6 +79,8 @@ func CurateAgainstMatrixWithOriginal(dossier *ForensicsDossier, orig *OriginalMa
 	}
 	repl, substituted, adopted, origCost := curateOriginalTools(orig)
 	report := buildCurationReport(dossier.Title, origCost, repl, substituted, adopted, orig)
+	report.Dossier = dossier
+	report.ExternalLinks = append([]ExtractedLink{}, dossier.ExternalLinks...)
 	report.Findings = classifyFindings(dossier, substituted, adopted)
 	return report, nil
 }

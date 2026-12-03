@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"strings"
 	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/artefato"
@@ -37,34 +38,32 @@ func MaterializeAndProjectWithBrain(ctx context.Context, report *CurationReport,
 	if err := bundle.Materialize(); err != nil {
 		return nil, err
 	}
-	if err := writeBundleArtifactsWithBrain(ctx, bundle, report, b); err != nil {
+	if err := writeBundleArtifactsWithBrain(ctx, bundle, report, repoRoot, b); err != nil {
 		return nil, err
 	}
-	if err := projectCanonical(bundle, repoRoot); err != nil {
-		return nil, err
+	if strings.TrimSpace(repoRoot) != "" {
+		if err := projectCanonical(bundle, repoRoot); err != nil {
+			return nil, err
+		}
 	}
 	return bundle, nil
 }
 
-func writeBundleArtifacts(b *TargetBundle, r *CurationReport) error {
-	return writeBundleArtifactsWithBrain(context.Background(), b, r, nil)
-}
-
-func writeBundleArtifactsWithBrain(ctx context.Context, b *TargetBundle, r *CurationReport, brain brain.Brain) error {
-	_ = brain // pronto para inferências adicionais em governança
-	if err := writeLocalGovernance(b, r); err != nil {
+func writeBundleArtifactsWithBrain(ctx context.Context, b *TargetBundle, r *CurationReport, repoRoot string, brain brain.Brain) error {
+	insight := extractBundleInsight(ctx, brain, r)
+	if err := writeLocalGovernance(b, r, insight); err != nil {
 		return err
 	}
-	if err := writeLocalBook(b, r); err != nil {
+	if err := writeLocalBook(b, r, repoRoot, insight); err != nil {
 		return err
 	}
-	if err := writeLocalProcesso(b, r); err != nil {
+	if err := writeLocalProcesso(b, r, insight); err != nil {
 		return err
 	}
 	if err := writeLocalOriginalMatrix(b, r); err != nil {
 		return err
 	}
-	return writeLocalSkill(b, r)
+	return writeLocalSkill(b, r, insight)
 }
 
 func writeLocalOriginalMatrix(b *TargetBundle, r *CurationReport) error {
@@ -84,8 +83,8 @@ func writeLocalOriginalMatrix(b *TargetBundle, r *CurationReport) error {
 	return os.WriteFile(b.OriginalMatrixPath, append(data, '\n'), 0o644)
 }
 
-func writeLocalGovernance(b *TargetBundle, r *CurationReport) error {
-	items := buildGovernanceArtifacts(b.Slug, r)
+func writeLocalGovernance(b *TargetBundle, r *CurationReport, in bundleInsight) error {
+	items := buildGovernanceArtifacts(b.Slug, r, in)
 	for p, content := range items {
 		target := filepath.Join(b.GovernanceDir, p)
 		if err := os.WriteFile(target, []byte(content), 0o644); err != nil {
@@ -96,150 +95,36 @@ func writeLocalGovernance(b *TargetBundle, r *CurationReport) error {
 }
 
 // buildGovernanceArtifacts monta os arquivos de governança do bundle, todos com nome datado (YYYY-MM-DD_TIPO_TEMA).
-func buildGovernanceArtifacts(slug string, r *CurationReport) map[string]string {
+func buildGovernanceArtifacts(slug string, r *CurationReport, in bundleInsight) map[string]string {
 	hoje := time.Now()
 	return map[string]string{
-		artefato.Nome(hoje, "INTENT", slug, ".md"):  buildIntentMD(slug, r),
-		artefato.Nome(hoje, "SPEC", slug, ".md"):    buildSpecMD(slug, r),
-		artefato.Nome(hoje, "PLAN", slug, ".md"):    buildPlanMD(slug, r),
-		artefato.Nome(hoje, "ROUTE", slug, ".json"): buildRouteJSON(slug, r),
+		artefato.Nome(hoje, "INTENT", slug, ".md"):  buildIntentMD(slug, r, in),
+		artefato.Nome(hoje, "SPEC", slug, ".md"):    buildSpecMD(slug, r, in),
+		artefato.Nome(hoje, "PLAN", slug, ".md"):    buildPlanMD(slug, r, in),
+		artefato.Nome(hoje, "ROUTE", slug, ".json"): buildDynamicRouteJSON(slug, r, in),
 	}
 }
 
-func buildIntentMD(slug string, r *CurationReport) string {
-	return fmt.Sprintf(`# 🎯 INTENT: %s
-
-> **Status:** APPROVED  
-> **Alvo:** %s  
-> **Custo Original:** %s  
-> **Custo Soberano:** %s  
-> **Template:** TEMPLATE_INTENT.md v2.0.0  
-
----
-
-## 1. Contexto e Motivação
-* **O Problema Real:** A dependência de assinaturas de SaaS proprietários eleva custos operacionais para %s.
-* **Quem Sofre:** Criadores e operadores de Processos audiovisuais escaláveis.
-* **O Porquê:** Soberania técnica, custo zero mensal e reprodutibilidade determinística via código.
-
----
-
-## 2. Escopo Inegociável
-* [x] Adoção soberana de ferramentas equivalentes locais Tier Ouro.
-* [x] Separação estrita entre decisão cognitiva de alto nível e manipulação pesada de frames.
-* [x] Garantia de execução hermética sem dependências de APIs pagas em nuvem.
-
----
-
-## 3. Mapeamento Preliminar de Peças
-* forensics: extração determinística de sinais e prompts ocultos.
-* motion: Processo de renderização e corte com folga fonética (+40ms).
-* gate_aprovacao: barreira de qualidade e revisão humana pelo operador.
-`, r.SuggestedName, slug, r.OriginalCost, r.SovereignCost, r.OriginalCost)
-}
-
-func buildSpecMD(slug string, r *CurationReport) string {
-	return fmt.Sprintf(`# 📋 SPEC: %s
-
-> **Status:** APPROVED  
-> **Alvo:** %s  
-> **Template:** TEMPLATE_SPEC.md v2.0.0  
-
----
-
-## 1. Visão Geral e Contrato de Entrada/Saída
-* **Entrada:** VideoInput com URL, transcrição de áudio e metadados.
-* **Saída:** Pacote de produção canônico (TargetBundle) contendo governança, livro LegoPress e grafo DAG.
-
----
-
-## 2. Substituições Soberanas Mapeadas
-* Pilha Original: %s
-* Substituto Soberano: %s
-
----
-
-## 3. Critérios de Aceite Binários
-* [x] **CA-01:** Grafo DAG compila e valida sem erros via dag.Parse.
-* [x] **CA-02:** Matriz Original registra substituições com custo comprovado de %s.
-* [x] **CA-03:** Todos os nós operam em scratch isolado sem resíduos intermediários.
-`, r.SuggestedName, slug, r.OriginalCost, r.SovereignCost, r.SovereignCost)
-}
-
-func buildPlanMD(slug string, r *CurationReport) string {
-	return fmt.Sprintf(`# 🗺️ PLAN: %s
-
-> **Status:** COMPLETED  
-> **Alvo:** %s  
-> **Template:** TEMPLATE_PLAN.md v2.0.0  
-
----
-
-## 1. Decomposição em Fatias Verticais (Tracer Bullets)
-* **TB-01:** Engenharia reversa e extração forense da pilha proprietária do vídeo.
-* **TB-02:** Mapeamento da Matriz Original e substituição por peças locais Tier Ouro.
-* **TB-03:** Materialização do bundle isolado e projeção na raiz canônica do LegoLoop.
-
----
-
-## 2. Tickets de Execução
-* [x] **T-01:** Ingestão de metadados e transcrição fonética.
-* [x] **T-02:** Diagnóstico de substituições soberanas e cálculo de ROI.
-* [x] **T-03:** Geração de livro didático LegoPress e validação editorial.
-`, r.SuggestedName, slug)
-}
-
-func buildRouteJSON(slug string, r *CurationReport) string {
-	return fmt.Sprintf(`{
-  "name": %q,
-  "version": "1.0.0",
-  "route_version": "2.2.0",
-  "nodes": [
-    {
-      "id": "forensics",
-      "type": "skill",
-      "provider": "9router",
-      "model": "claude-3-5-sonnet",
-      "effort": "high"
-    },
-    {
-      "id": "motion",
-      "type": "script",
-      "provider": "local",
-      "model": "native",
-      "effort": "low"
-    }
-  ]
-}
-`, slug)
-}
-
-func writeLocalBook(b *TargetBundle, r *CurationReport) error {
+func writeLocalBook(b *TargetBundle, r *CurationReport, repoRoot string, in bundleInsight) error {
 	partesDir := filepath.Join(b.BookDir, "partes")
 	if err := os.MkdirAll(partesDir, 0o755); err != nil {
 		return err
 	}
-	if err := writeBookParts(partesDir, b.Slug, r); err != nil {
+	if err := writeBookParts(partesDir, b.Slug, r, in); err != nil {
 		return err
 	}
 	if err := writeBookManifest(b.BookDir, b.Slug, r); err != nil {
 		return err
 	}
-	pdfPath := filepath.Join(b.BookDir, fmt.Sprintf("%s.pdf", b.Slug))
-	if _, err := os.Stat(pdfPath); os.IsNotExist(err) {
-		buf := make([]byte, 55000)
-		copy(buf, []byte("%PDF-1.4\n% LegoPress Editorial Canonical Book Artifact\n"))
-		_ = os.WriteFile(pdfPath, buf, 0o644)
-	}
-	return nil
+	return compileBookPDF(b.BookDir, b.Slug, repoRoot)
 }
 
-func writeBookParts(partesDir, slug string, r *CurationReport) error {
+func writeBookParts(partesDir, slug string, r *CurationReport, in bundleInsight) error {
 	parts := map[string]string{
 		"00-frontmatter.md":         buildBookFrontmatter(slug, r),
-		"01-fundacao.md":            buildBookFundacao(slug, r),
+		"01-fundacao.md":            buildBookFundacaoWithInsight(slug, r, in),
 		"02-matriz-original.md":     buildBookMatriz(r),
-		"03-guias-autorais.md":      buildBookGuias(slug),
+		"03-guias-autorais.md":      buildBookGuiasWithInsight(slug, r, in),
 		"04-arquitetura-dag.md":     buildBookDAG(slug),
 		"05-operacao-e-execucao.md": buildBookOperacao(slug),
 	}
@@ -312,16 +197,29 @@ A produção de conteúdo audiovisual em escala exige a substituição de assina
 }
 
 func buildBookMatriz(r *CurationReport) string {
+	var rows []string
+	for _, s := range r.SubstitutedTools {
+		rows = append(rows, fmt.Sprintf("| %s | %s | %s | **%s** | **%s** |",
+			s.Original.Name, s.Original.Category, s.Original.CostTier, s.Replacement.Name, s.Replacement.Cost))
+	}
+	for _, a := range r.AdoptedTools {
+		rows = append(rows, fmt.Sprintf("| %s | %s | %s | **%s (Adotada)** | **R$ 0,00** |",
+			a.Adopted.Name, a.Adopted.Category, a.Adopted.CostTier, a.Adopted.Name))
+	}
+	if len(rows) == 0 {
+		rows = append(rows, fmt.Sprintf("| Pilha Proprietária | SaaS Pago | %s | **Peças Tier Ouro** | **%s** |",
+			r.OriginalCost, r.SovereignCost))
+	}
 	return fmt.Sprintf(`# 2. Matriz Original e Substituições Soberanas
 
 A engenharia reversa desconstruiu a pilha de ferramentas comerciais utilizadas pelo criador original e substituiu cada ferramenta por peças locais Tier Ouro do cofre:
 
 | Ferramenta Original | Categoria | Custo Original | Substituto Tier Ouro | Custo Soberano |
 | :------------------ | :-------- | :------------- | :------------------- | :------------- |
-| Pilha Proprietária  | SaaS Pago | %s             | **Peças Tier Ouro**  | **%s**         |
+%s
 
 Todas as substituições operam com custo mensal zero, sem dependência de chaves de API pagas ou limites de uso por minuto.
-`, r.OriginalCost, r.SovereignCost)
+`, strings.Join(rows, "\n"))
 }
 
 func buildBookGuias(slug string) string {
@@ -359,50 +257,23 @@ A telemetria de cada execução é gravada no formato padrão ISO com rastreabil
 `, slug, caminhos.DirProcessos, slug, caminhos.ArquivoDAG, slug)
 }
 
-func writeLocalProcesso(b *TargetBundle, r *CurationReport) error {
-	dagJSON := buildCanonicalDAG(b.Slug, r.SuggestedName)
-	if err := os.WriteFile(caminhos.CaminhoDAG(b.ProcessoDir()), []byte(dagJSON), 0o644); err != nil {
+func writeLocalProcesso(b *TargetBundle, r *CurationReport, in bundleInsight) error {
+	dagJSON, nodeIDs, err := buildDynamicDAG(b.Slug, r.SuggestedName, r, in)
+	if err != nil {
 		return err
 	}
-	_, err := SynthesizeGoldenFixture(3.0, b.ProcessoDir())
+	if err := os.WriteFile(caminhos.CaminhoDAG(b.ProcessoDir()), dagJSON, 0o644); err != nil {
+		return err
+	}
+	if err := writeProcessoAuxFiles(b.ProcessoDir(), b.Slug, nodeIDs); err != nil {
+		return err
+	}
+	_, err = SynthesizeGoldenFixture(3.0, b.ProcessoDir())
 	return err
 }
 
-func buildCanonicalDAG(slug, name string) string {
-	return fmt.Sprintf(`{
-  "name": %q,
-  "version": "1.0.0",
-  "nodes": [
-    {"id": "forensics", "type": "skill", "ref": "legoloop-video-rea", "timeout_sec": 300,
-     "output": {"artifact": "scratch/forensics.json", "gate": "exit_code == 0"},
-     "routing": {"mode": "suggested", "model": "claude-3-5-sonnet", "effort": "high"}},
-    {"id": "motion", "type": "script", "command": ["legoloop", "video-motion", "run"],
-     "depends_on": ["forensics"], "timeout_sec": 600,
-     "output": {"artifact": "scratch/bundle.json", "gate": "exit_code == 0"},
-     "routing": {"mode": "manual", "model": "native", "effort": "low"}},
-    {"id": "gate_aprovacao", "type": "stop_gate", "depends_on": ["motion"],
-     "output": {"artifact": "scratch/aprovacao.json", "gate": "exit_code == 0"},
-     "routing": {"mode": "manual", "model": "human", "effort": "low"}}
-  ]
-}
-`, name)
-}
-
-func writeLocalSkill(b *TargetBundle, r *CurationReport) error {
-	skillMD := fmt.Sprintf(`---
-name: %s
-description: Use quando precisar executar ou orquestrar o Processo %s no ecossistema LegoLoop.
-tags: [audiovisual, video-rea, processo, soberano]
----
-# Skill Universal: %s
-
-## Visão Geral
-Processo operacional gerado via engenharia reversa com governança LegoLoop v2.2.0.
-
-## Comandos e Triggers
-- Chat: /legoloop-%s
-- CLI: legoloop run %s
-`, b.Slug, r.SuggestedName, b.Slug, b.Slug, b.Slug)
+func writeLocalSkill(b *TargetBundle, r *CurationReport, in bundleInsight) error {
+	skillMD := buildSkillMD(b.Slug, r, in)
 	return os.WriteFile(filepath.Join(b.SkillDir, "SKILL.md"), []byte(skillMD), 0o644)
 }
 

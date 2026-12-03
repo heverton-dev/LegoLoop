@@ -89,7 +89,10 @@ func TestStdinPodePerguntarAceitaPipeDoGitBashERecusaNuloEArquivo(t *testing.T) 
 		t.Fatal(err)
 	}
 	defer comum.Close()
-	if stdinPodePerguntar(nulo) || stdinPodePerguntar(comum) || stdinPodePerguntar(strings.NewReader("")) || stdinPodePerguntar(nil) {
+	if !stdinPodePerguntar(nulo) {
+		t.Fatal("dispositivo de caractere (console) pergunta; o NUL cai no exit 3 pelo EOF")
+	}
+	if stdinPodePerguntar(comum) || stdinPodePerguntar(strings.NewReader("")) || stdinPodePerguntar(nil) {
 		t.Fatal("nulo, arquivo comum, leitor em memoria e nil nao perguntam")
 	}
 }

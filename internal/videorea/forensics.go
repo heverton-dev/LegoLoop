@@ -17,6 +17,7 @@ var (
 		"Whisper", "WhisperX", "Remotion", "CapCut", "HyperFrames",
 		"YuNet", "Epidemic Sound", "ComfyUI", "MiniMax H3", "FLUX",
 		"HeyGen", "ElevenLabs", "Kling", "Seedance",
+		"ChatGPT", "Gemini", "Photoshop", "YouTube Studio", "Midjourney", "Runway", "Canva",
 	}
 	// toolAliases cobre as grafias fonéticas produzidas por legendas automáticas
 	// (ex.: "Confi" para ComfyUI, "Minimx" para MiniMax H3).
@@ -69,12 +70,26 @@ func ExtractForensicsWithBrain(ctx context.Context, input VideoInput, transcript
 		Concepts:        findLabeled(conceptPattern, combined),
 		Processes:       findLabeled(processPattern, combined),
 		Repositories:    findRepositories(combined),
+		ExternalLinks:   ExtractDescriptionLinks(combined),
 		SuggestedSlugs:  SuggestCanonicalNames(title),
 	}
 	if b != nil {
 		enrichWithBrain(ctx, dossier, combined, b)
 	}
+	if len(dossier.Processes) == 0 {
+		dossier.Processes = extractStepsFromText(transcript)
+	}
 	return dossier, nil
+}
+
+var stepSentencePattern = regexp.MustCompile(`(?i)\b(?:step\s+\d+|passo\s+\d+|rule\s+number\s+\w+|regra\s+\d+)\b[^.!?\n]{8,140}`)
+
+func extractStepsFromText(text string) []string {
+	var out []string
+	for _, m := range stepSentencePattern.FindAllString(text, 8) {
+		out = appendUnique(out, strings.TrimSpace(m))
+	}
+	return out
 }
 
 func enrichWithBrain(ctx context.Context, d *ForensicsDossier, text string, b brain.Brain) {

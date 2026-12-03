@@ -1,8 +1,40 @@
 package videorea
 
 import (
+	"fmt"
 	"strings"
 )
+
+func commercialCostValue(name string) (float64, bool) {
+	switch name {
+	case "Higgsfield":
+		return 49, true
+	case "Pika":
+		return 59, true
+	case "After Effects", "Premiere":
+		return 124, true
+	case "CapCut":
+		return 39, true
+	case "Whisper":
+		return 20, true
+	case "Claude", "ChatGPT":
+		return 110, true
+	case "Epidemic Sound":
+		return 75, true
+	case "Photoshop":
+		return 104, true
+	case "Midjourney":
+		return 55, true
+	case "Runway":
+		return 76, true
+	case "Gemini":
+		return 97, true
+	case "Canva":
+		return 35, true
+	default:
+		return 0, false
+	}
+}
 
 var defaultCommercialCosts = map[string]string{
 	"Higgsfield":     "R$ 49,00/mes",
@@ -13,15 +45,22 @@ var defaultCommercialCosts = map[string]string{
 	"Whisper":        "R$ 20,00/mes (API comercial)",
 	"Claude":         "R$ 110,00/mes (Pro)",
 	"Epidemic Sound": "R$ 75,00/mes",
+	"Photoshop":      "R$ 104,00/mes",
+	"Midjourney":     "R$ 55,00/mes",
+	"Runway":         "R$ 76,00/mes",
+	"ChatGPT":        "R$ 110,00/mes",
+	"Gemini":         "R$ 97,00/mes",
+	"Canva":          "R$ 35,00/mes",
 }
 
 var defaultFreeTools = map[string]string{
-	"HyperFrames": "Framework Motion em Codigo (HTML/CSS/GSAP)",
-	"YuNet":       "Detector e Rastreio Facial Local (OpenCV)",
-	"WhisperX":    "Transcricao Local Alinhada por Palavra (Open Source)",
-	"ComfyUI":     "Interface de Orquestracao de Diffusion Local (Open Source)",
-	"MiniMax H3":  "Modelo Aberto de Geracao de Video (Open Weights)",
-	"FLUX":        "Modelo Local de Difusao Texto-para-Imagem",
+	"HyperFrames":    "Framework Motion em Codigo (HTML/CSS/GSAP)",
+	"YuNet":          "Detector e Rastreio Facial Local (OpenCV)",
+	"WhisperX":       "Transcricao Local Alinhada por Palavra (Open Source)",
+	"ComfyUI":        "Interface de Orquestracao de Diffusion Local (Open Source)",
+	"MiniMax H3":     "Modelo Aberto de Geracao de Video (Open Weights)",
+	"FLUX":           "Modelo Local de Difusao Texto-para-Imagem",
+	"YouTube Studio": "Painel Nativo de Publicacao e Test & Compare (Gratuito)",
 }
 
 // BuildOriginalMatrix constrói a matriz tecnológica original antes da curadoria.
@@ -126,14 +165,18 @@ func matchTerminalMediaTool(finding, lower string) *OriginalTool {
 }
 
 func calculateTotalCost(matrix *OriginalMatrix) {
+	total := 0.0
 	hasPaid := false
 	for _, tool := range matrix.Tools {
 		if !tool.IsFree {
 			hasPaid = true
-			break
+			if v, ok := commercialCostValue(tool.Name); ok {
+				total += v
+			}
 		}
 	}
 	if hasPaid {
-		matrix.TotalMonthlyCost = "R$ 180,00/mes (SaaS + Softwares Proprietarios)"
+		formatted := strings.ReplaceAll(fmt.Sprintf("%.2f", total), ".", ",")
+		matrix.TotalMonthlyCost = fmt.Sprintf("R$ %s/mes", formatted)
 	}
 }
