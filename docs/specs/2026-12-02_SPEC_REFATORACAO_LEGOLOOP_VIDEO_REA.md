@@ -99,40 +99,40 @@ type MatchedVaultPiece struct {
 
 ### Épico 01 — Entrada Universal e Coleta de Links / Keyframes
 
-* [ ] `AC-E01.1`: **Detecção de LinkedIn, sites web e arquivos locais diretos**
+* [x] `AC-E01.1`: **Detecção de LinkedIn, sites web e arquivos locais diretos**
   * **Dado que:** URLs `https://www.linkedin.com/posts/abc`, `https://site.com/video.mp4` e caminho `C:\videos\aula.mp4` ou `./demo.mp4`
   * **Quando:** `DetectPlatform` é invocada
   * **Então:** retorna `PlatformLinkedIn`, `PlatformWeb` e `PlatformLocal` respectivamente sem erro; URLs vazias ou `ftp://` continuam retornando `ErrInvalidURL`
-* [ ] `AC-E01.2`: **Extração de links da descrição e descarga segura de materiais gratuitos**
+* [x] `AC-E01.2`: **Extração de links da descrição e descarga segura de materiais gratuitos**
   * **Dado que:** descrição contendo `https://github.com/obra/superpowers` e `https://exemplo.com/guia.txt`
   * **Quando:** `ExtractDescriptionLinks` e `CollectFreeAssets` são executados com HTTP fetcher injetável
   * **Então:** lista os links classificados em `ExternalLinks` e baixa o material gratuito acessível para `scratch/assets/`, sem falhar o pipeline se um link externo retornar erro HTTP
 
 ### Épico 02 — Curadoria Conectada ao Cofre (`internal/matriz`) e Custos Reais
 
-* [ ] `AC-E02.1`: **Consulta ao registro real do Cofre via `internal/matriz`**
+* [x] `AC-E02.1`: **Consulta ao registro real do Cofre via `internal/matriz`**
   * **Dado que:** `ForensicsDossier` com necessidades/etapas e um `registry_matrix.json` com peças tipadas
   * **Quando:** `CurateAgainstMatrixWithVault` é invocada
   * **Então:** `MatchedVaultPieces` contém as peças ranqueadas pelo `matriz.Rank` com `Ref`, `Aptidao` e `Motivo` reais
-* [ ] `AC-E02.2`: **Soma real de custos pagos e cobertura ampliada de ferramentas**
+* [x] `AC-E02.2`: **Soma real de custos pagos e cobertura ampliada de ferramentas**
   * **Dado que:** `ForensicsDossier` citando `Higgsfield` (R$ 49), `Claude` (R$ 110) e `Photoshop`
   * **Quando:** `BuildOriginalMatrix` e `CurateAgainstMatrix` são executadas
   * **Então:** `TotalMonthlyCost` reflete a soma real das ferramentas identificadas (não `R$ 180,00` fixo) e `Photoshop` recebe substituto gratuito soberano com diagnóstico no SO
 
 ### Épico 03 — DAG Dinâmico, Paridade de Fábrica e Stop-Gate
 
-* [ ] `AC-E03.1`: **DAG dinâmico fiel às etapas do vídeo**
+* [x] `AC-E03.1`: **DAG dinâmico fiel às etapas do vídeo**
   * **Dado que:** dossiê de um vídeo que não é de edição (ex.: crescimento no YouTube com passos de nicho, roteiro e thumbnail)
   * **Quando:** `MaterializeAndProject` gera `processo/pipeline.dag.json`
   * **Então:** o DAG possui nós correspondentes às etapas reais do vídeo (e peças do Cofre casadas), NÃO contém `legoloop video-motion run` hardcoded, e inclui `triagem.json` e `anticorpos.json` válidos no `legoloop validate`
-* [ ] `AC-E03.2`: **Controle explícito de Stop-Gate em `video-rea run`**
+* [x] `AC-E03.2`: **Controle explícito de Stop-Gate em `video-rea run`**
   * **Dado que:** execução de `legoloop video-rea run --url ... --stop-gate`
   * **Quando:** a curadoria conclui antes da materialização
   * **Então:** grava `raw.json`, `dossier.json` e `curation.json` com `approved: false`, não cria `governance/` nem `processo/` finais e imprime instrução de retomada com `video-rea gate --approve`
 
 ### Épico 04 — Validação Global e Reexecução Real
 
-* [ ] `AC-E04.1`: **Isolamento de raiz em `video-rea run` e execução real ponta a ponta**
+* [x] `AC-E04.1`: **Isolamento de raiz em `video-rea run` e execução real ponta a ponta**
   * **Dado que:** execução de `bin/legoloop.exe video-rea run --url https://www.youtube.com/watch?v=omTkOkjWYyQ` sem `--repo` de projeção na raiz
   * **Quando:** o processo conclui
   * **Então:** o bundle em `docs/videorea/<slug>/` contém DAG dinâmico válido em `bin/legoloop.exe validate`, `triagem.json`, PDF legível (> 50KB) e a raiz `processos/` permanece íntegra para `TestCmdEspinhaVerificarRepositorioReal`

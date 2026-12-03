@@ -1,0 +1,300 @@
+{
+  "suggested_name": "legoloop-how-i-grew-from-0-to-100k-subs",
+  "video_title": "How I Grew From 0 to 100K Subscribers in 90 Days (Secret Workflow)",
+  "original_cost": "R$ 360,00/mes",
+  "sovereign_cost": "R$ 0,00/mes",
+  "replacements": {
+    "Claude": "9Router Local / Modelos Abertos Gratuitos",
+    "Gemini": "9Router Local / Modelos Abertos Gratuitos",
+    "Higgsfield": "Google AI Studio + Texturas Procedurais Locais",
+    "Photoshop": "GIMP / Inkscape + SVG/CSS Procedural"
+  },
+  "substituted_tools": [
+    {
+      "original": {
+        "name": "Higgsfield",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 49,00/mes",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      "replacement": {
+        "name": "Google AI Studio + Texturas Procedurais Locais",
+        "tier": "Tier Ouro (LegoLoop)",
+        "cost": "R$ 0,00",
+        "license": "open_source",
+        "rationale": "Substituicao equivalente soberana"
+      },
+      "diagnosis": {
+        "installed_on_host": true,
+        "host_location": "Target Workspace Local (scratch)",
+        "fit_status": "FIT_OURO",
+        "fit_solution": "Encaixe perfeito: script autoral extraido e funcional no scratch local para consumo do Processo.",
+        "gold_standard": "Script autoral do criador adaptado para LegoLoop"
+      }
+    },
+    {
+      "original": {
+        "name": "Claude",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 110,00/mes (Pro)",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      "replacement": {
+        "name": "9Router Local / Modelos Abertos Gratuitos",
+        "tier": "Tier Ouro (LegoLoop)",
+        "cost": "R$ 0,00",
+        "license": "open_source_mit",
+        "rationale": "Roteamento inteligente para modelos abertos locais e APIs comunitarias com custo zero fixo"
+      },
+      "diagnosis": {
+        "installed_on_host": true,
+        "host_location": "Claude CLI / agy",
+        "fit_status": "FIT_FROUXO_DEFASADO",
+        "fit_solution": "Configurar o endpoint seguro do 9Router na VPS para roteamento resiliente de modelos abertos, eliminando a dependência do plano Pro comercial e evitando rate-limits.",
+        "gold_standard": "9Router Local / Modelos Abertos Gratuitos",
+        "install_command": "setx NINEROUTER_URL https://9router.vpsconexao.org"
+      }
+    },
+    {
+      "original": {
+        "name": "Gemini",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 97,00/mes",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      "replacement": {
+        "name": "9Router Local / Modelos Abertos Gratuitos",
+        "tier": "Tier Ouro (LegoLoop)",
+        "cost": "R$ 0,00",
+        "license": "open_source",
+        "rationale": "Substituicao equivalente soberana"
+      },
+      "diagnosis": {
+        "installed_on_host": true,
+        "host_location": "Claude CLI / agy",
+        "fit_status": "FIT_FROUXO_DEFASADO",
+        "fit_solution": "Configurar o endpoint seguro do 9Router na VPS para roteamento resiliente de modelos abertos, eliminando a dependência do plano Pro comercial e evitando rate-limits.",
+        "gold_standard": "9Router Local / Modelos Abertos Gratuitos",
+        "install_command": "setx NINEROUTER_URL https://9router.vpsconexao.org"
+      }
+    },
+    {
+      "original": {
+        "name": "Photoshop",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 104,00/mes",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      "replacement": {
+        "name": "GIMP / Inkscape + SVG/CSS Procedural",
+        "tier": "Tier Ouro (LegoLoop)",
+        "cost": "R$ 0,00",
+        "license": "open_source",
+        "rationale": "Substituicao equivalente soberana"
+      },
+      "diagnosis": {
+        "installed_on_host": false,
+        "fit_status": "MISSING_AQUISICAO",
+        "fit_solution": "Instalar GIMP ou Inkscape (ou usar SVG procedural em HTML/Typst) no lugar de suítes pagas.",
+        "gold_standard": "GIMP / Inkscape + SVG/CSS Procedural",
+        "install_command": "winget install GIMP.GIMP || winget install Inkscape.Inkscape"
+      }
+    }
+  ],
+  "adopted_tools": [
+    {
+      "adopted": {
+        "name": "YouTube Studio",
+        "category": "Painel Nativo de Publicacao e Test \u0026 Compare (Gratuito)",
+        "is_free": true,
+        "license_type": "open_source_free",
+        "cost_tier": "R$ 0,00 (Gratuito/Aberto)",
+        "detection": "explicit_mention",
+        "source_evidence": "Disponibilizado ou mencionado gratuitamente pelo autor"
+      },
+      "diagnosis": {
+        "installed_on_host": true,
+        "host_location": "Browser / legoloop video-distribuicao",
+        "fit_status": "FIT_OURO",
+        "fit_solution": "Ferramenta gratuita nativa do YouTube; publicar e configurar Test \u0026 Compare via Stop-Gate ou legoloop video-distribuicao.",
+        "gold_standard": "YouTube Studio + legoloop video-distribuicao"
+      }
+    }
+  ],
+  "external_links": [
+    {
+      "url": "https://higgsfield.ai/ab/kmvzfz",
+      "kind": "reference"
+    },
+    {
+      "url": "https://chat.whatsapp.com/CNi7KsWgVSjJ3QIyVIeDjU",
+      "kind": "reference"
+    },
+    {
+      "url": "https://youtu.be/AsvN_feasyY",
+      "kind": "reference"
+    },
+    {
+      "url": "https://youtu.be/zZ1bgIaoPas",
+      "kind": "reference"
+    },
+    {
+      "url": "https://youtu.be/k-FNGqaindk",
+      "kind": "reference"
+    },
+    {
+      "url": "https://instagram.com/kaye.creatives",
+      "kind": "reference"
+    }
+  ],
+  "findings": [
+    {
+      "kind": "ferramenta",
+      "name": "Higgsfield",
+      "class": "NAO_PODE",
+      "why": "Ferramenta proprietária paga (R$ 49,00/mes) cria custo fixo e dependência de fornecedor.",
+      "how": "Integrar o substituto soberano: Google AI Studio + Texturas Procedurais Locais."
+    },
+    {
+      "kind": "ferramenta",
+      "name": "Claude",
+      "class": "NAO_PODE",
+      "why": "Ferramenta proprietária paga (R$ 110,00/mes (Pro)) cria custo fixo e dependência de fornecedor.",
+      "how": "Integrar o substituto soberano: 9Router Local / Modelos Abertos Gratuitos."
+    },
+    {
+      "kind": "ferramenta",
+      "name": "Gemini",
+      "class": "NAO_PODE",
+      "why": "Ferramenta proprietária paga (R$ 97,00/mes) cria custo fixo e dependência de fornecedor.",
+      "how": "Integrar o substituto soberano: 9Router Local / Modelos Abertos Gratuitos."
+    },
+    {
+      "kind": "ferramenta",
+      "name": "Photoshop",
+      "class": "NAO_PODE",
+      "why": "Ferramenta proprietária paga (R$ 104,00/mes) cria custo fixo e dependência de fornecedor.",
+      "how": "Integrar o substituto soberano: GIMP / Inkscape + SVG/CSS Procedural."
+    },
+    {
+      "kind": "ferramenta",
+      "name": "YouTube Studio",
+      "class": "DEVE",
+      "why": "Ferramenta gratuita com encaixe ouro no host do operador.",
+      "how": "Ferramenta gratuita nativa do YouTube; publicar e configurar Test \u0026 Compare via Stop-Gate ou legoloop video-distribuicao."
+    },
+    {
+      "kind": "processo",
+      "name": "Step 1 is setting your direction and knowing exactly who you're talking to",
+      "class": "PODE",
+      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
+      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+    },
+    {
+      "kind": "processo",
+      "name": "Step 2 is all about",
+      "class": "PODE",
+      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
+      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+    },
+    {
+      "kind": "processo",
+      "name": "Step 2 is scripting your video for retention because on YouTube, watch time is the number one metric that decides whether your video dies at 200 v",
+      "class": "PODE",
+      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
+      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+    },
+    {
+      "kind": "processo",
+      "name": "Rule number one, before you teach any step, name the mistake 90% of people make and why skipping that step ruins their result",
+      "class": "PODE",
+      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
+      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+    },
+    {
+      "kind": "processo",
+      "name": "Rule number two, kill every piece of advanced terminology the second it appears and swap it in for a real-life analogy, like calling reference images, ingr",
+      "class": "PODE",
+      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
+      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+    },
+    {
+      "kind": "processo",
+      "name": "rule number three, cut all the filler",
+      "class": "PODE",
+      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
+      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+    }
+  ],
+  "original_matrix": {
+    "video_title": "How I Grew From 0 to 100K Subscribers in 90 Days (Secret Workflow)",
+    "total_monthly_cost": "R$ 360,00/mes",
+    "tools": [
+      {
+        "name": "Higgsfield",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 49,00/mes",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      {
+        "name": "Claude",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 110,00/mes (Pro)",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      {
+        "name": "Gemini",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 97,00/mes",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      {
+        "name": "Photoshop",
+        "category": "commercial_saas",
+        "is_free": false,
+        "license_type": "proprietary_paid",
+        "cost_tier": "R$ 104,00/mes",
+        "detection": "explicit_mention",
+        "source_evidence": "Identificado no roteiro ou mencao verbal"
+      },
+      {
+        "name": "YouTube Studio",
+        "category": "Painel Nativo de Publicacao e Test \u0026 Compare (Gratuito)",
+        "is_free": true,
+        "license_type": "open_source_free",
+        "cost_tier": "R$ 0,00 (Gratuito/Aberto)",
+        "detection": "explicit_mention",
+        "source_evidence": "Disponibilizado ou mencionado gratuitamente pelo autor"
+      }
+    ],
+    "original_steps": [
+      "Uso do servico proprietario Higgsfield",
+      "Uso do servico proprietario Claude",
+      "Uso do servico proprietario Gemini",
+      "Uso do servico proprietario Photoshop",
+      "Uso de ferramenta gratuita/aberta YouTube Studio"
+    ]
+  },
+  "approved": true
+}

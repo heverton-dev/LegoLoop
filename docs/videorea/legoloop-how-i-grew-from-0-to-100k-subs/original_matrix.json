@@ -1,0 +1,58 @@
+{
+  "video_title": "How I Grew From 0 to 100K Subscribers in 90 Days (Secret Workflow)",
+  "total_monthly_cost": "R$ 360,00/mes",
+  "tools": [
+    {
+      "name": "Higgsfield",
+      "category": "commercial_saas",
+      "is_free": false,
+      "license_type": "proprietary_paid",
+      "cost_tier": "R$ 49,00/mes",
+      "detection": "explicit_mention",
+      "source_evidence": "Identificado no roteiro ou mencao verbal"
+    },
+    {
+      "name": "Claude",
+      "category": "commercial_saas",
+      "is_free": false,
+      "license_type": "proprietary_paid",
+      "cost_tier": "R$ 110,00/mes (Pro)",
+      "detection": "explicit_mention",
+      "source_evidence": "Identificado no roteiro ou mencao verbal"
+    },
+    {
+      "name": "Gemini",
+      "category": "commercial_saas",
+      "is_free": false,
+      "license_type": "proprietary_paid",
+      "cost_tier": "R$ 97,00/mes",
+      "detection": "explicit_mention",
+      "source_evidence": "Identificado no roteiro ou mencao verbal"
+    },
+    {
+      "name": "Photoshop",
+      "category": "commercial_saas",
+      "is_free": false,
+      "license_type": "proprietary_paid",
+      "cost_tier": "R$ 104,00/mes",
+      "detection": "explicit_mention",
+      "source_evidence": "Identificado no roteiro ou mencao verbal"
+    },
+    {
+      "name": "YouTube Studio",
+      "category": "Painel Nativo de Publicacao e Test \u0026 Compare (Gratuito)",
+      "is_free": true,
+      "license_type": "open_source_free",
+      "cost_tier": "R$ 0,00 (Gratuito/Aberto)",
+      "detection": "explicit_mention",
+      "source_evidence": "Disponibilizado ou mencionado gratuitamente pelo autor"
+    }
+  ],
+  "original_steps": [
+    "Uso do servico proprietario Higgsfield",
+    "Uso do servico proprietario Claude",
+    "Uso do servico proprietario Gemini",
+    "Uso do servico proprietario Photoshop",
+    "Uso de ferramenta gratuita/aberta YouTube Studio"
+  ]
+}

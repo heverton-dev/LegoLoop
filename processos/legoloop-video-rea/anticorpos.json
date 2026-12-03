@@ -20,6 +20,15 @@
       "pacote": "internal/videorea",
       "causa_raiz": "bundle_factory.go gravava 55KB de zeros com cabecalho PDF-1.4 e ignorava brain e dossier",
       "timestamp": "2026-12-02T23:20:08Z"
+    },
+    {
+      "assinatura": "sha256:b5e128b5e8015cddb94a60d371f21732a38821c4e87370cf600973778fc208ad",
+      "erro": "video-rea V1 ignorava matriz, LinkedIn/Web/local, coleta de links e gerava DAG video-motion fixo",
+      "antidoto": "V2: DetectPlatform universal, assets_collect, vault_match com matriz.Rank, custo somado real, dag_dynamic+triagem e --stop-gate",
+      "recorrencias": 1,
+      "pacote": "internal/videorea",
+      "causa_raiz": "curator sem internal/matriz, DetectPlatform restrito, calculateTotalCost fixo 180 e buildCanonicalDAG hardcoded",
+      "timestamp": "2026-12-03T00:15:24Z"
     }
   ]
 }

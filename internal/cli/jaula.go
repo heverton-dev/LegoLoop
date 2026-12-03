@@ -20,7 +20,7 @@ func destinoNaJaula(alvo string) (string, error) {
 	if strings.TrimSpace(alvo) == "" {
 		return "", fmt.Errorf("%w: caminho vazio", jail.ErrEscapeRaiz)
 	}
-	raizes := []string{filepath.Join(cwd, filepath.FromSlash(raizArtefatos))}
+	raizes := []string{raizDeArtefatos(cwd)}
 	if filepath.IsAbs(alvo) {
 		raizes = append(raizes, os.TempDir()) // a pasta temporária só vale para caminho absoluto
 	} else {
@@ -32,6 +32,17 @@ func destinoNaJaula(alvo string) (string, error) {
 		}
 	}
 	return "", fmt.Errorf("%w: %q", jail.ErrEscapeRaiz, alvo)
+}
+
+// raizDeArtefatos devolve a pasta projetos/studio-apps que contém o cwd. Os nós dos Processos rodam com a pasta
+// do app como cwd e gravam em ".": essa pasta já está dentro da raiz. Fora dela, vale cwd/projetos/studio-apps.
+func raizDeArtefatos(cwd string) string {
+	for p := cwd; filepath.Dir(p) != p; p = filepath.Dir(p) {
+		if filepath.Base(p) == "studio-apps" && filepath.Base(filepath.Dir(p)) == "projetos" {
+			return p
+		}
+	}
+	return filepath.Join(cwd, filepath.FromSlash(raizArtefatos))
 }
 
 // jaulaFlags confere as pastas dos comandos que gravam (AC-NF.2). Valor vazio fica de fora.

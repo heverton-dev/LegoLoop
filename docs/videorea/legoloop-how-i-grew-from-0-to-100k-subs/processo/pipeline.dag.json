@@ -1,0 +1,167 @@
+{
+  "name": "legoloop-how-i-grew-from-0-to-100k-subs",
+  "version": "1.0.0",
+  "nodes": [
+    {
+      "id": "n01_coleta_ativos",
+      "name": "Coleta de materiais gratuitos e peças do Cofre",
+      "type": "script",
+      "command": [
+        "legoloop",
+        "video-rea",
+        "curate",
+        "--dossier",
+        "scratch/dossier.json",
+        "--out",
+        "scratch/curation.json"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/curation.json",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "low",
+        "mode": "manual",
+        "model": "native"
+      }
+    },
+    {
+      "id": "n02_step-1-is-setting-your",
+      "name": "Step 1 is setting your direction and knowing exactly who you're talking to",
+      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "type": "skill",
+      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "depends_on": [
+        "n01_coleta_ativos"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/n02_step-1-is-setting-your.md",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      }
+    },
+    {
+      "id": "n03_step-2-is-all-about",
+      "name": "Step 2 is all about",
+      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "type": "skill",
+      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "depends_on": [
+        "n02_step-1-is-setting-your"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/n03_step-2-is-all-about.md",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      }
+    },
+    {
+      "id": "n04_step-2-is-scripting-yo",
+      "name": "Step 2 is scripting your video for retention because on YouTube, watch time is the number one metric that decides whether your video dies at 200 v",
+      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "type": "skill",
+      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "depends_on": [
+        "n03_step-2-is-all-about"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/n04_step-2-is-scripting-yo.md",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      }
+    },
+    {
+      "id": "n05_rule-number-one-before",
+      "name": "Rule number one, before you teach any step, name the mistake 90% of people make and why skipping that step ruins their result",
+      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "type": "skill",
+      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "depends_on": [
+        "n04_step-2-is-scripting-yo"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/n05_rule-number-one-before.md",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      }
+    },
+    {
+      "id": "n06_rule-number-two-kill-e",
+      "name": "Rule number two, kill every piece of advanced terminology the second it appears and swap it in for a real-life analogy, like calling reference images, ingr",
+      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "type": "skill",
+      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "depends_on": [
+        "n05_rule-number-one-before"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/n06_rule-number-two-kill-e.md",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      }
+    },
+    {
+      "id": "n07_rule-number-three-cut",
+      "name": "rule number three, cut all the filler",
+      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "type": "skill",
+      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "depends_on": [
+        "n06_rule-number-two-kill-e"
+      ],
+      "timeout_sec": 300,
+      "output": {
+        "artifact": "scratch/n07_rule-number-three-cut.md",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      }
+    },
+    {
+      "id": "gate_aprovacao",
+      "name": "Aprovação final do operador",
+      "type": "stop_gate",
+      "depends_on": [
+        "n07_rule-number-three-cut"
+      ],
+      "output": {
+        "artifact": "scratch/gate_aprovacao.json",
+        "gate": "exit_code == 0"
+      },
+      "routing": {
+        "effort": "low",
+        "mode": "manual",
+        "model": "human"
+      }
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-how-i-grew-from-0-to-100k-subs",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "comandos_cli": [
+        "legoloop legoloop-how-i-grew-from-0-to-100k-subs",
+        "/legoloop-legoloop-how-i-grew-from-0-to-100k-subs"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o processo legoloop-how-i-grew-from-0-to-100k-subs",
+    "etapas": [
+      "n01_coleta_ativos",
+      "n02_step-1-is-setting-your",
+      "n03_step-2-is-all-about",
+      "n04_step-2-is-scripting-yo",
+      "n05_rule-number-one-before",
+      "n06_rule-number-two-kill-e",
+      "n07_rule-number-three-cut",
+      "gate_aprovacao"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_coleta_ativos",
+      "palavras_chave": [
+        "coleta ativos",
+        "coleta-ativos"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-coleta-ativos",
+      "flag_cli": "--etapa n01_coleta_ativos"
+    },
+    {
+      "id": "n02_step-1-is-setting-your",
+      "palavras_chave": [
+        "step 1 is setting your",
+        "step-1-is-setting-your"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-step-1-is-setting-your",
+      "flag_cli": "--etapa n02_step-1-is-setting-your"
+    },
+    {
+      "id": "n03_step-2-is-all-about",
+      "palavras_chave": [
+        "step 2 is all about",
+        "step-2-is-all-about"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-step-2-is-all-about",
+      "flag_cli": "--etapa n03_step-2-is-all-about"
+    },
+    {
+      "id": "n04_step-2-is-scripting-yo",
+      "palavras_chave": [
+        "step 2 is scripting yo",
+        "step-2-is-scripting-yo"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-step-2-is-scripting-yo",
+      "flag_cli": "--etapa n04_step-2-is-scripting-yo"
+    },
+    {
+      "id": "n05_rule-number-one-before",
+      "palavras_chave": [
+        "rule number one before",
+        "rule-number-one-before"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-rule-number-one-before",
+      "flag_cli": "--etapa n05_rule-number-one-before"
+    },
+    {
+      "id": "n06_rule-number-two-kill-e",
+      "palavras_chave": [
+        "rule number two kill e",
+        "rule-number-two-kill-e"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-rule-number-two-kill-e",
+      "flag_cli": "--etapa n06_rule-number-two-kill-e"
+    },
+    {
+      "id": "n07_rule-number-three-cut",
+      "palavras_chave": [
+        "rule number three cut",
+        "rule-number-three-cut"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-rule-number-three-cut",
+      "flag_cli": "--etapa n07_rule-number-three-cut"
+    },
+    {
+      "id": "gate_aprovacao",
+      "palavras_chave": [
+        "gate aprovacao",
+        "gate-aprovacao"
+      ],
+      "slash_command": "/legoloop-how-i-grew-from-0-to-100k-subs-gate-aprovacao",
+      "flag_cli": "--etapa gate_aprovacao"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

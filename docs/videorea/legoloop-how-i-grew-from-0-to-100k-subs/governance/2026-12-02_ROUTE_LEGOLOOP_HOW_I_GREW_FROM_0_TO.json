@@ -1,0 +1,88 @@
+{
+  "name": "legoloop-how-i-grew-from-0-to-100k-subs",
+  "nodes": [
+    {
+      "id": "n01_coleta_ativos",
+      "routing": {
+        "effort": "low",
+        "mode": "manual",
+        "model": "native"
+      },
+      "status": "PENDING",
+      "type": "script"
+    },
+    {
+      "id": "n02_step-1-is-setting-your",
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      },
+      "status": "PENDING",
+      "type": "skill"
+    },
+    {
+      "id": "n03_step-2-is-all-about",
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      },
+      "status": "PENDING",
+      "type": "skill"
+    },
+    {
+      "id": "n04_step-2-is-scripting-yo",
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      },
+      "status": "PENDING",
+      "type": "skill"
+    },
+    {
+      "id": "n05_rule-number-one-before",
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      },
+      "status": "PENDING",
+      "type": "skill"
+    },
+    {
+      "id": "n06_rule-number-two-kill-e",
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      },
+      "status": "PENDING",
+      "type": "skill"
+    },
+    {
+      "id": "n07_rule-number-three-cut",
+      "routing": {
+        "effort": "medium",
+        "mode": "suggested",
+        "model": "claude-3-5-sonnet"
+      },
+      "status": "PENDING",
+      "type": "skill"
+    },
+    {
+      "id": "gate_aprovacao",
+      "routing": {
+        "effort": "low",
+        "mode": "manual",
+        "model": "human"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "route_version": "2.2.0",
+  "status": "PENDING",
+  "version": "1.0.0"
+}
