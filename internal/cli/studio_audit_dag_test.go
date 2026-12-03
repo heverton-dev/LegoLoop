@@ -35,11 +35,11 @@ func noDoDAG(t *testing.T, d *dag.DAG, id string) dag.Node {
 	return dag.Node{}
 }
 
-// AC-E06.13: o DAG de automação tem 11 nós na ordem da SPEC.
-func TestDAGAutomacaoTemOnzeNosNaOrdem(t *testing.T) {
+// AC-E06.13 e AC-REA-005: o DAG de automação tem 12 nós na ordem da SPEC, com o caderno de auditoria por último.
+func TestDAGAutomacaoTemDozeNosNaOrdem(t *testing.T) {
 	d := dagDoProcesso(t, "legoloop-studio-apps")
 	quer := []string{"n00_confirmar_modo", "n01_browser_automation", "n02_studio_discovery", "n03_studio_creator", "n04_gate_architect",
-		"n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n08_studio_deploy", "n09_smoke_producao", "n10_catalogo"}
+		"n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n08_studio_deploy", "n09_smoke_producao", "n10_catalogo", "n11_caderno_auditoria_final"}
 	var ids []string
 	for _, n := range d.Nodes {
 		ids = append(ids, n.ID)
@@ -47,7 +47,7 @@ func TestDAGAutomacaoTemOnzeNosNaOrdem(t *testing.T) {
 	if !slices.Equal(ids, quer) {
 		t.Fatalf("nós: %v", ids)
 	}
-	if d.Name != "legoloop-studio-apps" || len(d.Nodes) != 11 {
+	if d.Name != "legoloop-studio-apps" || len(d.Nodes) != 12 {
 		t.Fatalf("DAG de automação: %s com %d nós", d.Name, len(d.Nodes))
 	}
 }
@@ -67,8 +67,8 @@ func TestDeployDependeDasTresAuditoriasNosDoisDAGs(t *testing.T) {
 // AC-E06.13: auditorias, n00, n04, n09 e n10 são script com routing.model none.
 func TestNosDeterministicosSaoScriptSemModelo(t *testing.T) {
 	casos := map[string][]string{
-		"legoloop-studio-apps":         {"n00_confirmar_modo", "n04_gate_architect", "n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n09_smoke_producao", "n10_catalogo"},
-		"legoloop-studio-apps-harness": {"n00_confirmar_modo", "n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n09_smoke_producao", "n10_catalogo"},
+		"legoloop-studio-apps":         {"n00_confirmar_modo", "n04_gate_architect", "n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n09_smoke_producao", "n10_catalogo", "n11_caderno_auditoria_final"},
+		"legoloop-studio-apps-harness": {"n00_confirmar_modo", "n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n09_smoke_producao", "n10_catalogo", "n11_caderno_auditoria_final"},
 	}
 	for nome, ids := range casos {
 		d := dagDoProcesso(t, nome)
@@ -87,7 +87,7 @@ func TestComandosDosNosChamamOsVerbosNovos(t *testing.T) {
 		d := dagDoProcesso(t, nome)
 		for id, sub := range map[string][]string{
 			"n05_auditoria_uiux": {"studio-audit", "uiux"}, "n06_auditoria_ciber": {"studio-audit", "ciber"}, "n07_auditoria_estresse": {"studio-audit", "estresse"},
-			"n09_smoke_producao": {"studio-deploy", "smoke"}, "n10_catalogo": {"studio-catalogo", "registrar"},
+			"n09_smoke_producao": {"studio-deploy", "smoke"}, "n10_catalogo": {"studio-catalogo", "registrar"}, "n11_caderno_auditoria_final": {"studio-caderno", "gerar"},
 		} {
 			cmd := noDoDAG(t, d, id).Command
 			if len(cmd) < 3 || cmd[1] != sub[0] || cmd[2] != sub[1] {

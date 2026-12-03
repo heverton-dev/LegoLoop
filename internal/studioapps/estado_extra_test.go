@@ -18,6 +18,7 @@ func TestComandosSugeridosParaCadaEtapaEPassoDoApp(t *testing.T) {
 		comandoDoApp("o", "agenda", "faltam: deploy"):   "studio-deploy --onda o --zip studio-agenda.zip",
 		comandoDoApp("o", "agenda", "faltam: smoke"):    "studio-deploy smoke --onda o --slug agenda",
 		comandoDoApp("o", "agenda", "faltam: catalogo"): "studio-catalogo registrar --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: caderno"):  "studio-caderno gerar --onda o --slug agenda",
 	}
 	for got, quer := range casos {
 		if !strings.Contains(got, quer) {

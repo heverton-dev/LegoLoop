@@ -45,7 +45,7 @@ Cada onda (projeto) tem a sua memória volátil: `projetos/studio-apps/<onda>/ME
 3. Se o agente cair, outro lê `estado` e continua no mesmo ponto.
 4. **Encerrar:** só quando o operador disser que a demanda terminou ("encerramos"), rode `legoloop studio-apps encerrar --onda NOME --confirmar`. Isso apaga só a memória; os artefatos ficam. Nunca encerre por conta própria.
 
-## Os 11 nós da automação (o harness segue a mesma ordem a partir de n05)
+## Os 12 nós da automação (o harness segue a mesma ordem a partir de n05)
 1. `n00_confirmar_modo`: `studio-apps confirmar`.
 2. `n01_browser_automation`: sessão Chrome 9222 e conta Google (`BROWSER_SESSION.json`).
 3. `n02_studio_discovery`: onda e `DISCOVERY_RECEIPT.json`.
@@ -55,6 +55,19 @@ Cada onda (projeto) tem a sua memória volátil: `projetos/studio-apps/<onda>/ME
 7. `n08_studio_deploy`: depende dos três recibos. Sem recibo aprovado ou com o zip alterado, o deploy para (`--sem-auditoria MOTIVO` dispensa, com o motivo no stderr).
 8. `n09_smoke_producao`: `studio-deploy smoke --slug SLUG --url https://HOST/` confere HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais e a rota Traefik. Grava `SMOKE_RECEIPT.json`.
 9. `n10_catalogo`: `studio-catalogo registrar --slug SLUG --dest DIR` acrescenta ou atualiza o item em `pacotes/CATALOGO_SUITE.json`.
+10. `n11_caderno_auditoria_final`: a última etapa de cada app, depois das auditorias, do deploy, do smoke e do catálogo. `studio-caderno gerar --onda NOME --slug SLUG` sobe o app, tira prints reais no Chrome headless e grava `docs/caderno-auditoria.html` na pasta do app. Grava também `CADERNO_RECEIPT.json` na pasta de recibos.
+
+## O caderno de auditoria (AC-REA-005 e AC-SEP-001)
+Todo app da suíte, novo ou refatorado, termina com `docs/caderno-auditoria.html`. O arquivo é um HTML só, sem recurso externo, e abre por `file://`.
+- Cabeçalho fixo com logo, nome (`Studio` 900 e a palavra 300), contador de folhas, barra de rotas e botão Imprimir PDF. O favicon SVG do app vai na aba.
+- Capa para leigos com a seção **Passo a Passo para Inicialização Local**: o comando exato para subir o binário, a porta, o `DATA_DIR` e as credenciais de teste.
+- Uma folha por rota real (página `.html` ou rota de hash). Cada folha tem o alternador `Desktop 1280px` e `Mobile 390px`, prints reais e zoom por clique (`Esc` fecha). O layout usa duas colunas `1fr 1fr` com `gap` de 20px.
+- Faixa de métricas medidas por rota: peso em KB, contraste WCAG, status do `studio-gate` e resultado do `go test`. Sem evidência, o valor sai como "sem evidência" e vira pendência. Nada é presumido.
+- Painel de auditoria em cada folha: `Aprovada`, `Requer Iteração`, anotação, `Incluir Anotação no Prompt` e `Ver Prompt Final`. O estado fica no armazenamento local do navegador, com a chave versionada por rodada (`ROUND_ID`: `r1`, `r2`, ...). Rodada nova nasce limpa.
+- Última aba **Plano & Prompt**, com o plano (Iniciativa, Épico, Microticket, Nanoticket) e o botão `Copiar Prompt`, com fallback para `file://`. Sem pendência técnica e sem anotação, a área do prompt mostra "Nenhuma iteração a ser feita • Aplicação 100% funcional e aprovada no Studio Gate." e o botão fica desabilitado.
+- Separador único •. Travessão em texto visível é proibido (AC-SEP-001). Nada de `alert`, `confirm` ou `prompt` nativos.
+
+O comando valida o contrato antes de gravar. Caderno inválido nunca vai para o disco. Print que falha vira pendência; nenhum print é erro (exit 1). Os prints precisam do Chrome ou do Edge na máquina (`CHROME_PATH` aponta outro). A captura usa perfil descartável e nunca a porta 9222. `studio-caderno validar --onda NOME --slug SLUG` confere um caderno que já existe.
 
 ## Quando algo reprova
 - Auditoria reprovada: o comando grava `CORRECOES_<slug>.md`, sai com 1 e sugere `legoloop anticorpos registrar`. Reenvie com `legoloop studio-creator --perfil ID --conta NOME --correcoes ARQ` (0 rodadas, salvo `--rodadas` explícito).

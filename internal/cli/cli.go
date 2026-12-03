@@ -20,6 +20,7 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/provider"
 	"github.com/heverton-dev/LegoLoop/internal/studioapps"
 	"github.com/heverton-dev/LegoLoop/internal/studioarchitect"
+	"github.com/heverton-dev/LegoLoop/internal/studiocaderno"
 	"github.com/heverton-dev/LegoLoop/internal/studiodeploy"
 	"github.com/heverton-dev/LegoLoop/internal/videofeature"
 	"github.com/heverton-dev/LegoLoop/internal/videorea"
@@ -71,6 +72,8 @@ type Deps struct {
 	DeploySmoke *studiodeploy.DepsSmoke
 	// Audit troca a execução das auditorias do studio-audit (nil = real; usado em testes).
 	Audit *StudioAuditDeps
+	// Caderno injeta servidor, capturador de prints e relógio do studio-caderno (nil = real; usado em testes).
+	Caderno *studiocaderno.Deps
 }
 
 func (d Deps) discover(ctx context.Context) provider.Inventory {
@@ -141,6 +144,7 @@ Comandos:
   commit [-m MSG] [--no-push] [--no-instalar] [--no-cofre] [--dry-run]            commit, push, rebuild, troca do binário do PATH (o antigo vira .old) e skills no Cofre
   studio-audit <uiux|ciber|estresse> --dest DIR --slug SLUG [--zip ARQ]           três auditorias do pacote; reprovada grava CORRECOES_<slug>.md
   studio-catalogo registrar --slug SLUG --dest DIR [--catalogo ARQ]               registra o app aprovado em pacotes/CATALOGO_SUITE.json (sem tocar o Launcher)
+  studio-caderno <gerar|validar> --slug SLUG [--onda NOME]                        última etapa: docs/caderno-auditoria.html com prints reais, métricas e prompt de iteração
   studio-architect <classificar|especificacao|fundacao|fatia|gate|empacotar> [opções]  nós determinísticos do Processo de engenharia de apps Go da Suíte Studio
   motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
   video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
@@ -169,6 +173,7 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"studio-deploy":      cmdStudioDeploy,
 		"studio-catalogo":    cmdStudioCatalogo,
 		"studio-audit":       cmdStudioAudit,
+		"studio-caderno":     cmdStudioCaderno,
 		"studio-architect":   cmdStudioArchitect,
 		"motion-style":       cmdMotionStyle,
 		"video-feature":      cmdVideoFeature,

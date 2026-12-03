@@ -46,4 +46,4 @@ atualizado_em: "2026-12-02T17:28:30Z"
 | `TICK-EV-07` | E04 | 0 | PASS: internal/a2ui (0.281s, cov 87.1%), internal/studio (10.534s, cov 73.8%); SemanticStatusClass e Web Audio fallback | 2026-12-02T17:28:30Z |
 | `TICK-EV-08` | E04 | 0 | PASS: LegoLogStream publicado em ConcepcaoState.Logs e sessao_status sem bloqueio de interacao | 2026-12-02T17:28:30Z |
 | `TICK-EV-09` | E04 | 0 | PASS: pendingActionLock e _lockActionButtons validados; erro de PublishStatus tratado e espinha verde | 2026-12-02T17:28:30Z |
-| `TICK-EV-10` | E04 | 0 | PASS: 13 pacotes EV+espinha+cli verdes, go vet, funclen, gofmt, taxlinter EV, go.mod/sum e go build exit 0 | 2026-12-02T17:28:30Z |
+| `TICK-EV-10` | E04 | 0 | PASS: 13 pacotes EV+espinha+cli verdes, go vet, funclen, gofmt, taxlinter EV, go.mod/sum e go build exit 0; apenas 2 falhas pre-existentes fora de EV (studioarchitect TestSpecAntigaIntacta por docs/references D e tools/release curl 400) | 2026-12-02T17:28:30Z |

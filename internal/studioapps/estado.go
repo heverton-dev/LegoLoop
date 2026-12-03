@@ -37,7 +37,7 @@ type Estado struct {
 func passosDoApp() []struct{ id, arquivo string } {
 	return []struct{ id, arquivo string }{
 		{"uiux", "AUDITORIA_UIUX.json"}, {"ciber", "AUDITORIA_CIBER.json"}, {"estresse", "AUDITORIA_ESTRESSE.json"},
-		{"deploy", "DEPLOY_RECEIPT.json"}, {"smoke", "SMOKE_RECEIPT.json"}, {"catalogo", ""},
+		{"deploy", "DEPLOY_RECEIPT.json"}, {"smoke", "SMOKE_RECEIPT.json"}, {"catalogo", ""}, {"caderno", "CADERNO_RECEIPT.json"},
 	}
 }
 
@@ -246,6 +246,8 @@ func comandoDoApp(onda, slug, faltam string) string {
 		return base + "studio-deploy --onda " + onda + " --zip studio-" + slug + ".zip"
 	case "smoke":
 		return base + "studio-deploy smoke --onda " + onda + " --slug " + slug + " --url https://HOST/"
+	case "caderno":
+		return base + "studio-caderno gerar --onda " + onda + " --slug " + slug
 	}
 	return base + "studio-catalogo registrar --onda " + onda + " --slug " + slug
 }

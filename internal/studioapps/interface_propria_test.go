@@ -14,7 +14,7 @@ func TestInterfacePropriaSemDialogoDoNavegador(t *testing.T) {
 	raiz := filepath.Join("..", "..")
 	padrao := regexp.MustCompile(`\b(alert|confirm|prompt)\(`)
 	web := map[string]bool{".html": true, ".js": true, ".mjs": true, ".tmpl": true}
-	goDeTela := []string{"studio", "studioapps", "studioarchitect", "studioaudit", "studiodeploy", "studiocatalogo", "chatperfil"}
+	goDeTela := []string{"studio", "studioapps", "studioarchitect", "studioaudit", "studiodeploy", "studiocatalogo", "studiocaderno", "chatperfil"}
 	varridos := 0
 	err := filepath.WalkDir(raiz, func(caminho string, e fs.DirEntry, err error) error {
 		if err != nil {

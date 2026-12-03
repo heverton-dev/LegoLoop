@@ -14,7 +14,8 @@
       "n07_auditoria_estresse",
       "n08_studio_deploy",
       "n09_smoke_producao",
-      "n10_catalogo"
+      "n10_catalogo",
+      "n11_caderno_auditoria_final"
     ]
   },
   "etapas": [
@@ -28,7 +29,8 @@
     {"id": "n07_auditoria_estresse", "flag_cli": "studio-audit estresse", "palavras_chave": ["auditoria estresse", "carga e reinicio", "auditoria_estresse"], "slash_command": "/legoloop-studio-apps"},
     {"id": "n08_studio_deploy", "flag_cli": "studio-deploy", "palavras_chave": ["deploy studio", "publicar producao", "em-producao"], "slash_command": "/legoloop-studio-deploy"},
     {"id": "n09_smoke_producao", "flag_cli": "studio-deploy smoke", "palavras_chave": ["smoke test", "smoke producao", "smoke_receipt"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n10_catalogo", "flag_cli": "studio-catalogo registrar", "palavras_chave": ["catalogo local", "registrar catalogo", "catalogo_suite"], "slash_command": "/legoloop-studio-apps"}
+    {"id": "n10_catalogo", "flag_cli": "studio-catalogo registrar", "palavras_chave": ["catalogo local", "registrar catalogo", "catalogo_suite"], "slash_command": "/legoloop-studio-apps"},
+    {"id": "n11_caderno_auditoria_final", "flag_cli": "studio-caderno gerar", "palavras_chave": ["caderno de auditoria", "caderno final", "caderno_receipt"], "slash_command": "/legoloop-studio-apps"}
   ],
   "pontos_entrada": [
     "cli:legoloop run processos/legoloop-studio-apps/dag.json",
@@ -49,7 +51,8 @@
         "AUDITORIA_ESTRESSE.json",
         "DEPLOY_RECEIPT.json",
         "SMOKE_RECEIPT.json",
-        "CATALOGO_SUITE.json"
+        "CATALOGO_SUITE.json",
+        "CADERNO_RECEIPT.json"
       ],
       "comandos_cli": [
         "/legoloop-studio-apps"

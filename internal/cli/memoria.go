@@ -16,7 +16,7 @@ import (
 // verbosComMemoria são os comandos do macroprocesso: com --onda válida, cada execução entra na memória da onda.
 func verbosComMemoria() map[string]bool {
 	return map[string]bool{"studio-apps": true, "studio-discovery": true, "studio-creator": true, "studio-architect": true,
-		"studio-audit": true, "studio-deploy": true, "studio-catalogo": true, "browser-automation": true}
+		"studio-audit": true, "studio-deploy": true, "studio-catalogo": true, "studio-caderno": true, "browser-automation": true}
 }
 
 // passoDaMemoria devolve a onda e o id do passo ("verbo sub:slug") de uma chamada. ok=false: não grava memória.
