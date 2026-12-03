@@ -18,8 +18,10 @@ const usoStudioApps = `uso: legoloop studio-apps <subcomando> [opções]
 Subcomandos:
   iniciar [--modo automacao|harness] [--chat ID] [--conta NOME] [--url URL] [--dest DIR] [--mestre ARQ] [--json]
                                         escolhe o modo, o chat e a conta e grava MODO.json
-  harness --bastao ARQ [--manifesto ARQ] [--dest DIR] [--mestre ARQ] [--specs DIR] [--porte P]
+  harness --bastao ARQ [--onda NOME] [--manifesto ARQ] [--mestre ARQ] [--specs DIR] [--porte P] [--aprovar-specs] [--refazer]
                                         modo harness: um app por vez no architect; grava HARNESS_RECEIPT.json
+                                        no terminal, pergunta uma vez se aprova as especificações de todos os apps
+                                        sem terminal (agente), sai com 3 e mostra o comando para o operador
   confirmar --modo automacao|harness [--dest DIR] [--raiz DIR]
                                         n00 de cada Processo: confere MODO.json; sai com 1 se não serve
   fechar [--dest DIR] [--raiz DIR]      fechamento: marca ultimo_uso_em no par da escolha
@@ -27,7 +29,7 @@ Subcomandos:
   encerrar --onda NOME --confirmar      apaga a memória da onda; só depois que o operador disser que a demanda terminou
   cardapio <listar|registrar|remover>   pares conta e chat  [--conta NOME --chat ID --plano TEXTO] [--json]
 
-Saída 0 = ok, 1 = reprovado ou falha, 2 = uso incorreto, 3 = pergunta pendente (só com --json).
+Saída 0 = ok, 1 = reprovado ou falha, 2 = uso incorreto, 3 = pergunta ou aprovação pendente do operador.
 `
 
 // mestrePadrao é a spec v8 registrada como referência da suíte.

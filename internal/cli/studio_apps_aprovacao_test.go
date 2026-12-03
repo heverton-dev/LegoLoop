@@ -1,0 +1,69 @@
+package cli
+
+import (
+	"bufio"
+	"bytes"
+	"context"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/heverton-dev/LegoLoop/internal/studioapps"
+)
+
+func TestArgsDoArchitectAprovaEmLoteSoQuandoOOperadorPediu(t *testing.T) {
+	app := studioapps.AppHarness{Slug: "agenda", Dir: t.TempDir(), SpecApp: "s.md", Bastao: "b.md", Mestre: "m.md"}
+	if slices.Contains(argsDoArchitect(app, "micro", false), "--yes") {
+		t.Fatal("sem o aceite do operador, cada app pede o seu Stop-Gate")
+	}
+	if !slices.Contains(argsDoArchitect(app, "micro", true), "--yes") {
+		t.Fatal("com o aceite do lote, o architect recebe --yes")
+	}
+}
+
+func TestAprovacaoDoLoteComFlagNaoPergunta(t *testing.T) {
+	var out, errBuf bytes.Buffer
+	aprovar, code := aprovacaoDoLote(Deps{Stdout: &out, Stderr: &errBuf}, true, false)
+	if !aprovar || code != 0 || out.Len() != 0 {
+		t.Fatalf("flag: aprovar=%v code=%d out=%q", aprovar, code, out.String())
+	}
+}
+
+func TestAprovacaoDoLotePerguntaUmaVezNoTerminal(t *testing.T) {
+	for resposta, quer := range map[string]bool{"s\n": true, "\n": true, "n\n": false} {
+		var out bytes.Buffer
+		aprovar, code := aprovacaoDoLote(Deps{Stdin: strings.NewReader(resposta), Stdout: &out, Stderr: &bytes.Buffer{}}, false, true)
+		if aprovar != quer || code != 0 || !strings.Contains(out.String(), "todos os apps") {
+			t.Fatalf("resposta %q: aprovar=%v code=%d out=%q", resposta, aprovar, code, out.String())
+		}
+	}
+}
+
+func TestAprovacaoDoLoteSemTerminalSaiComExit3EOrientaOComando(t *testing.T) {
+	var errBuf bytes.Buffer
+	_, code := aprovacaoDoLote(Deps{Stdout: &bytes.Buffer{}, Stderr: &errBuf}, false, false)
+	msg := errBuf.String()
+	if code != 3 || !strings.Contains(msg, "no seu terminal") || !strings.Contains(msg, "--aprovar-specs") {
+		t.Fatalf("sem terminal: code=%d err=%s", code, msg)
+	}
+}
+
+func TestHarnessRealSemTerminalSaiComExit3(t *testing.T) {
+	_, args := ondaNoDisco(t)
+	var errBuf bytes.Buffer
+	code := cmdStudioApps(context.Background(), args, Deps{Stdin: strings.NewReader(""), Stdout: &bytes.Buffer{}, Stderr: &errBuf})
+	if code != 3 || !strings.Contains(errBuf.String(), "studio-apps harness") {
+		t.Fatalf("harness sem terminal: code=%d err=%s", code, errBuf.String())
+	}
+}
+
+func TestPromptDoStopGateDizOndeDigitar(t *testing.T) {
+	var out bytes.Buffer
+	tp := &terminalPrompter{reader: bufio.NewReader(strings.NewReader("s\n")), out: &out}
+	if ok, err := tp.Prompt("especificacao.md pronto. Aprovar?"); err != nil || !ok {
+		t.Fatalf("prompt: %v %v", ok, err)
+	}
+	if !strings.Contains(out.String(), "digite S e Enter neste terminal") {
+		t.Fatalf("o aviso deve dizer onde digitar: %q", out.String())
+	}
+}

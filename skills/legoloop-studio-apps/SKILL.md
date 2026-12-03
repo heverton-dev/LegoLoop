@@ -16,7 +16,7 @@ Use esta Skill para executar uma onda da Suíte Studio do início ao fim: escolh
 - `legoloop studio-apps iniciar [--modo automacao|harness] [--chat ID] [--conta NOME] [--json] [--dest DIR]` grava `MODO.json`. Sem `--modo`, o comando pergunta.
 - `automacao`: o DAG em `processos/legoloop-studio-apps/` fabrica o app no chat do navegador (Chrome 9222).
 - `harness`: o DAG em `processos/legoloop-studio-apps-harness/` fabrica o app com o `legoloop-studio-architect`, sem navegador.
-- `legoloop studio-apps harness --bastao ARQ [--manifesto ARQ] [--specs DIR]` roda o modo harness, um app por vez, e grava `HARNESS_RECEIPT.json`.
+- `legoloop studio-apps harness --onda NOME --bastao ARQ [--manifesto ARQ] [--specs DIR] [--aprovar-specs]` roda o modo harness, um app por vez, e grava `HARNESS_RECEIPT.json`.
 - `legoloop studio-apps confirmar --modo MODO --dest DIR` é o nó `n00`: reprova se `MODO.json` indicar o outro modo.
 
 ## Regra para agentes: pergunta pendente (exit 3)
@@ -24,6 +24,12 @@ Agente roda `legoloop studio-apps iniciar --json`. Sem `--modo`, `--chat` ou `--
 1. Mostre ao operador o `texto` e as `opcoes` do JSON, com a `sugestao`.
 2. Espere a resposta do operador. Nunca escolha por ele.
 3. Rode de novo com a resposta: `--modo automacao|harness`, depois `--chat ID`, depois `--conta NOME`. Repita até sair com 0.
+
+## Regra para agentes: aprovação das especificações no harness (exit 3)
+O `studio-apps harness` precisa da aprovação do operador para a especificação de cada app. Agente não tem teclado, então o comando sai com **3** e imprime o comando exato. Isso não é erro.
+1. Diga ao operador, em uma frase: rode o comando impresso no seu terminal. O harness pergunta **uma vez** "Aprovar as especificações de todos os apps?" e segue sozinho. Responda S só se aprovar o lote.
+2. Se o operador já autorizou o lote na conversa, rode o mesmo comando com `--aprovar-specs`. Nunca use essa flag sem a autorização dele.
+3. Com `n` na pergunta, cada app pede a sua aprovação (`digite S e Enter neste terminal`).
 
 ## Pasta única de artefatos (regra inegociável)
 Tudo que o macroprocesso gera fica em **uma pasta só**: `projetos/studio-apps/<onda>/<nó>/` (ignorada pelo git). Nunca grave na raiz do repositório, nem em `harness_out`, `onda_*`, `research`, `pacotes` ou `saida-gemini`.

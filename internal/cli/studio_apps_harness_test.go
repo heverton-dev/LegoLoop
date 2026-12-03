@@ -96,7 +96,7 @@ func TestStudioAppsHarnessUsoIncorreto(t *testing.T) {
 
 func TestArgsDoArchitectLevaAsTresEntradasEmCaminhoAbsoluto(t *testing.T) {
 	app := studioapps.AppHarness{Slug: "agenda", Dir: t.TempDir(), SpecApp: "spec.md", Bastao: "bastao.md", Mestre: "v8.md"}
-	args := argsDoArchitect(app, "medio")
+	args := argsDoArchitect(app, "medio", false)
 	for _, quer := range []string{"exec", "legoloop-studio-architect", "SLUG=agenda", "PORTE=medio", "LEGADO=false", "--allow-scripts", "--allow-unit-no"} {
 		if !slices.Contains(args, quer) {
 			t.Fatalf("args sem %q: %v", quer, args)
@@ -139,15 +139,15 @@ func TestRodarArchitectExecutaOProcessoEDevolveOZip(t *testing.T) {
 	app := studioapps.AppHarness{Slug: "agenda", Dir: dir, SpecApp: "s.md", Bastao: "b.md", Mestre: "m.md"}
 	t.Setenv("STUDIOAPPS_AUXILIAR", "ok")
 	var out, errBuf bytes.Buffer
-	zip, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf})
+	zip, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}, false)
 	if err != nil || filepath.Base(zip) != "studio-agenda.zip" {
 		t.Fatalf("zip: %q %v %s", zip, err, errBuf.String())
 	}
 	t.Setenv("STUDIOAPPS_AUXILIAR", "falha")
-	if _, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}); err == nil || !strings.Contains(err.Error(), "exit") {
+	if _, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}, false); err == nil || !strings.Contains(err.Error(), "exit") {
 		t.Fatalf("falha do processo: %v", err)
 	}
-	if _, err := rodarArchitect(context.Background(), filepath.Join(t.TempDir(), "nao-existe"), nil, app, Deps{Stdout: &out, Stderr: &errBuf}); err == nil {
+	if _, err := rodarArchitect(context.Background(), filepath.Join(t.TempDir(), "nao-existe"), nil, app, Deps{Stdout: &out, Stderr: &errBuf}, false); err == nil {
 		t.Fatal("executável ausente deve falhar")
 	}
 }
@@ -160,7 +160,7 @@ func TestFabricarComArchitectUsaOExecutavelEOTempoLimite(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "clinica")
 	_ = os.MkdirAll(dir, 0o755)
 	t.Setenv("STUDIOAPPS_AUXILIAR", "ok")
-	fab := fabricarComArchitect(Deps{Stdout: &bytes.Buffer{}, Stderr: &bytes.Buffer{}}, time.Minute, exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"})
+	fab := fabricarComArchitect(Deps{Stdout: &bytes.Buffer{}, Stderr: &bytes.Buffer{}}, time.Minute, false, exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"})
 	zip, err := fab(context.Background(), studioapps.AppHarness{Slug: "clinica", Dir: dir})
 	if err != nil || filepath.Base(zip) != "studio-clinica.zip" {
 		t.Fatalf("zip: %q %v", zip, err)
@@ -171,6 +171,7 @@ func TestStudioAppsHarnessSemExecutorInjetadoUsaOBinarioAtual(t *testing.T) {
 	_, args := ondaNoDisco(t)
 	i := slices.Index(args, "--manifesto")
 	args[i+1] = filepath.Join(t.TempDir(), "nao-existe.json")
+	args = append(args, "--aprovar-specs")
 	var errBuf bytes.Buffer
 	if code := cmdStudioApps(context.Background(), args, Deps{Stdout: &bytes.Buffer{}, Stderr: &errBuf}); code != 1 || !strings.Contains(errBuf.String(), "nao-existe.json") {
 		t.Fatalf("sem Harness injetado: code=%d err=%s", code, errBuf.String())

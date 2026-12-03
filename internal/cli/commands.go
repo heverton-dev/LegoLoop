@@ -232,7 +232,7 @@ type terminalPrompter struct {
 }
 
 func (tp *terminalPrompter) Prompt(msg string) (bool, error) {
-	fmt.Fprintf(tp.out, "\n🛑 [STOP-GATE INTERATIVO] %s\nConfirmar execução? [S/n]: ", msg)
+	fmt.Fprintf(tp.out, "\n🛑 [STOP-GATE INTERATIVO] %s\nAprovação sua necessária: digite S e Enter neste terminal.\nConfirmar execução? [S/n]: ", msg)
 	ans, err := tp.reader.ReadString('\n')
 	if err != nil && !errors.Is(err, io.EOF) {
 		return false, err
