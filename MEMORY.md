@@ -802,3 +802,5 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
   - Relatório: `docs/reports/2026-12-02_REPORT_STUDIO_APPS_EXPANSAO.md`. O AC-E04.11 (ChatGPT Web) exige o recibo manual do operador.
 
 * **Processo Canonizado `legoloop-studio-architect` (2026-12-02):** `skills/legoloop-studio-architect/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-refatoracao-studio-apps` (2026-12-03):** `skills/legoloop-refatoracao-studio-apps/SKILL.md` · `docs/reports/`
