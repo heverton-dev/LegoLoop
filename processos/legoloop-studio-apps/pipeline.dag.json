@@ -5,7 +5,7 @@
   "version": "2.1.0",
   "schema_version": 2,
   "date": "2026-12-03",
-  "description": "Macroprocesso composto da Suite Studio, modo automacao: confere MODO.json, prepara a sessao Chrome 9222, descobre a onda, fabrica o pacote no chat, roda o gate do architect, as tres auditorias (UI/UX, ciber e estresse), o deploy, o smoke test em producao, o registro no catalogo local e, como ultima etapa, o caderno de auditoria de cada app (AC-REA-005 e AC-SEP-001).",
+  "description": "Macroprocesso composto da Suite Studio, modo automacao: confere MODO.json, prepara a sessao Chrome 9222, descobre a onda, fabrica o pacote no chat, roda o gate do architect, as tres auditorias (UI/UX, ciber e estresse), o deploy, o smoke test em producao, o registro no catalogo local. O caderno de auditoria de cada app (AC-REA-005 e AC-SEP-001) nasce depois das tres auditorias e antes do deploy.",
   "upstream_signatures": {
     "intent": "docs/intents/2026-12-02_INTENT_STUDIO_APPS_EXPANSAO.md",
     "spec": "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md",
@@ -219,8 +219,30 @@
       "depends_on": ["n06_auditoria_ciber"]
     },
     {
+      "id": "n07b_caderno_auditoria",
+      "name": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001)",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-caderno", "gerar", "--onda", "$ONDA", "--slug", "$SLUG", "--json"],
+      "ref": "legoloop studio-caderno gerar",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 900,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["AUDITORIA_UIUX.json", "AUDITORIA_CIBER.json", "AUDITORIA_ESTRESSE.json"],
+      "context_out": ["CADERNO_RECEIPT.json"],
+      "output": {"artifact": "CADERNO_RECEIPT.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-REA-005",
+      "status": "pending",
+      "execution": {"mode": "inline"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 900},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n07_auditoria_estresse"]
+    },
+    {
       "id": "n08_studio_deploy",
-      "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria",
+      "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria",
       "nature": "micro",
       "type": "subprocesso",
       "ref": "legoloop-studio-deploy",
@@ -228,7 +250,7 @@
       "timeout_sec": 600,
       "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
       "tooling": {"runtime": "legoloop"},
-      "context_in": ["AUDITORIA_UIUX.json", "AUDITORIA_CIBER.json", "AUDITORIA_ESTRESSE.json"],
+      "context_in": ["AUDITORIA_UIUX.json", "AUDITORIA_CIBER.json", "AUDITORIA_ESTRESSE.json", "CADERNO_RECEIPT.json"],
       "context_out": ["DEPLOY_RECEIPT.json"],
       "output": {"artifact": "DEPLOY_RECEIPT.json", "gate": "exit_code == 0"},
       "spec_ref": "AC-E06.8",
@@ -237,7 +259,7 @@
       "limits": {"max_attempts": 1, "timeout_seconds": 600},
       "rollback_strategy": "abort_and_pause",
       "verification": {"gate": "exit_code == 0"},
-      "depends_on": ["n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse"]
+      "depends_on": ["n05_auditoria_uiux", "n06_auditoria_ciber", "n07_auditoria_estresse", "n07b_caderno_auditoria"]
     },
     {
       "id": "n09_smoke_producao",
@@ -282,28 +304,6 @@
       "rollback_strategy": "abort_and_pause",
       "verification": {"gate": "exit_code == 0"},
       "depends_on": ["n09_smoke_producao"]
-    },
-    {
-      "id": "n11_caderno_auditoria_final",
-      "name": "Ultima etapa: caderno de auditoria docs/caderno-auditoria.html do app, com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao (AC-REA-005 e AC-SEP-001)",
-      "nature": "micro",
-      "type": "script",
-      "command": ["legoloop", "studio-caderno", "gerar", "--onda", "$ONDA", "--slug", "$SLUG", "--json"],
-      "ref": "legoloop studio-caderno gerar",
-      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
-      "timeout_sec": 900,
-      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
-      "tooling": {"runtime": "legoloop"},
-      "context_in": ["CATALOGO_SUITE.json"],
-      "context_out": ["CADERNO_RECEIPT.json"],
-      "output": {"artifact": "CADERNO_RECEIPT.json", "gate": "exit_code == 0"},
-      "spec_ref": "AC-REA-005",
-      "status": "pending",
-      "execution": {"mode": "inline"},
-      "limits": {"max_attempts": 1, "timeout_seconds": 900},
-      "rollback_strategy": "abort_and_pause",
-      "verification": {"gate": "exit_code == 0"},
-      "depends_on": ["n10_catalogo"]
     }
   ]
 }

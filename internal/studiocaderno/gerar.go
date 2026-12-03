@@ -58,6 +58,9 @@ func colher(ctx context.Context, cfg Config, deps Deps) (Dados, error) {
 	if d.Gate, err = LerGate(cfg.Dest); err != nil {
 		return Dados{}, err
 	}
+	if d.ZipNome, d.ZipSHA256, err = SHA256DoPacote(cfg.Dest, cfg.Slug); err != nil {
+		return Dados{}, err
+	}
 	rotas, err := DescobrirRotas(cfg.Dest)
 	if err != nil {
 		return Dados{}, err
@@ -71,12 +74,13 @@ func colher(ctx context.Context, cfg Config, deps Deps) (Dados, error) {
 		return Dados{}, err
 	}
 	d.Folhas = folhas
-	d.Pendencias = pendenciasTecnicas(d.Gate, contraste, falhas)
+	d.Pendencias = pendenciasTecnicas(d, contraste, falhas)
 	return d, nil
 }
 
 // pendenciasTecnicas transforma o que foi medido e não passou em itens do prompt.
-func pendenciasTecnicas(g Gate, c Contraste, falhasDePrint []Pendencia) []Pendencia {
+func pendenciasTecnicas(d Dados, c Contraste, falhasDePrint []Pendencia) []Pendencia {
+	g := d.Gate
 	var out []Pendencia
 	switch g.Status {
 	case statusAprovado:
@@ -93,6 +97,9 @@ func pendenciasTecnicas(g Gate, c Contraste, falhasDePrint []Pendencia) []Penden
 		out = append(out, Pendencia{Texto: "contraste sem medição: defina os tokens --kf-* em web/tokens/tokens.css"})
 	case c.Nivel != nivelAAA:
 		out = append(out, Pendencia{Texto: fmt.Sprintf("contraste dos tokens abaixo de AAA (nível %s, razão %s:1, mínimo 7:1)", c.Nivel, ptbr(c.Razao, 2))})
+	}
+	if d.ZipSHA256 == "" {
+		out = append(out, Pendencia{Texto: "pacote " + d.ZipNome + " ausente: o caderno não identifica o que vai para produção"})
 	}
 	return append(out, falhasDePrint...)
 }
@@ -173,6 +180,6 @@ func gravar(dest string, raw []byte, d Dados, deps Deps) (Resultado, error) {
 	if len(d.Pendencias) == 0 {
 		status = StatusSemIteracao
 	}
-	return Resultado{Arquivo: ArquivoCaderno, SHA256: hex.EncodeToString(soma[:]), Rodada: d.Rodada, Folhas: len(d.Folhas),
+	return Resultado{Arquivo: ArquivoCaderno, SHA256: hex.EncodeToString(soma[:]), Rodada: d.Rodada, ZipNome: d.ZipNome, ZipSHA256: d.ZipSHA256, Folhas: len(d.Folhas),
 		Prints: contarPrints(d), Pendencias: len(d.Pendencias), Status: status, Gerado: deps.agora().UTC().Format(time.RFC3339)}, nil
 }

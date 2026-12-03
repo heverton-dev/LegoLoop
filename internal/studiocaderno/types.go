@@ -1,5 +1,5 @@
-// Package studiocaderno gera e valida docs/caderno-auditoria.html, a última etapa do macroprocesso
-// legoloop-studio-apps (AC-REA-005 e AC-SEP-001). O caderno junta prints reais, métricas medidas
+// Package studiocaderno gera e valida docs/caderno-auditoria.html, a auditoria de pré-produção do macroprocesso
+// legoloop-studio-apps (AC-REA-005 e AC-SEP-001). Roda depois das três auditorias e antes do deploy. O caderno junta prints reais, métricas medidas
 // e o painel de auditoria de cada rota do app. Nada aqui fabrica evidência: o que falta vira pendência.
 package studiocaderno
 
@@ -118,6 +118,8 @@ type Dados struct {
 	Cor        string
 	Logo       string
 	Gate       Gate
+	ZipNome    string // studio-<slug>.zip: o pacote que o caderno certifica
+	ZipSHA256  string // vazio quando o zip não existe
 	Folhas     []Folha
 	Pendencias []Pendencia
 }
@@ -127,6 +129,8 @@ type Resultado struct {
 	Arquivo    string `json:"arquivo"`
 	SHA256     string `json:"sha256"`
 	Rodada     string `json:"rodada"`
+	ZipNome    string `json:"zip,omitempty"`
+	ZipSHA256  string `json:"zip_sha256,omitempty"`
 	Folhas     int    `json:"folhas"`
 	Prints     int    `json:"prints"`
 	Pendencias int    `json:"pendencias"`

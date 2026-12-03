@@ -45,20 +45,21 @@ Cada onda (projeto) tem a sua memória volátil: `projetos/studio-apps/<onda>/ME
 3. Se o agente cair, outro lê `estado` e continua no mesmo ponto.
 4. **Encerrar:** só quando o operador disser que a demanda terminou ("encerramos"), rode `legoloop studio-apps encerrar --onda NOME --confirmar`. Isso apaga só a memória; os artefatos ficam. Nunca encerre por conta própria.
 
-## Os 12 nós da automação (o harness segue a mesma ordem a partir de n05)
+## Os 12 nós da automação (o harness segue a mesma ordem a partir de n05; o `n07b` fica entre `n07` e `n08`)
 1. `n00_confirmar_modo`: `studio-apps confirmar`.
 2. `n01_browser_automation`: sessão Chrome 9222 e conta Google (`BROWSER_SESSION.json`).
 3. `n02_studio_discovery`: onda e `DISCOVERY_RECEIPT.json`.
 4. `n03_studio_creator`: `studio-creator` com `--prompts-afunilamento docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json` (caminho explícito, pois o padrão só resolve a partir da raiz).
 5. `n04_gate_architect`: `studio-architect gate` sobre o zip extraído.
 6. `n05_auditoria_uiux`, `n06_auditoria_ciber`, `n07_auditoria_estresse`: `studio-audit <uiux|ciber|estresse> --dest DIR --slug SLUG --zip ZIP`. Cada um grava `AUDITORIA_<TIPO>.json` com o SHA-256 do zip.
-7. `n08_studio_deploy`: depende dos três recibos. Sem recibo aprovado ou com o zip alterado, o deploy para (`--sem-auditoria MOTIVO` dispensa, com o motivo no stderr).
-8. `n09_smoke_producao`: `studio-deploy smoke --slug SLUG --url https://HOST/` confere HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais e a rota Traefik. Grava `SMOKE_RECEIPT.json`.
-9. `n10_catalogo`: `studio-catalogo registrar --slug SLUG --dest DIR` acrescenta ou atualiza o item em `pacotes/CATALOGO_SUITE.json`.
-10. `n11_caderno_auditoria_final`: a última etapa de cada app, depois das auditorias, do deploy, do smoke e do catálogo. `studio-caderno gerar --onda NOME --slug SLUG` sobe o app, tira prints reais no Chrome headless e grava `docs/caderno-auditoria.html` na pasta do app. Grava também `CADERNO_RECEIPT.json` na pasta de recibos.
+7. `n07b_caderno_auditoria`: depois das três auditorias e ANTES do deploy. `studio-caderno gerar --onda NOME --slug SLUG` sobe o app, tira prints reais no Chrome headless e grava `docs/caderno-auditoria.html` na pasta do app, fora do zip. Grava também `CADERNO_RECEIPT.json` na pasta de recibos, com o SHA-256 do zip auditado. Gerar o caderno depois do deploy não serve: ele descreve o pacote que vai para produção.
+8. `n08_studio_deploy`: depende dos três recibos e do caderno. Sem recibo aprovado ou com o zip alterado, o deploy para (`--sem-auditoria MOTIVO` dispensa, com o motivo no stderr).
+9. `n09_smoke_producao`: `studio-deploy smoke --slug SLUG --url https://HOST/` confere HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais e a rota Traefik. Grava `SMOKE_RECEIPT.json`.
+10. `n10_catalogo`: `studio-catalogo registrar --slug SLUG --dest DIR` acrescenta ou atualiza o item em `pacotes/CATALOGO_SUITE.json`.
 
 ## O caderno de auditoria (AC-REA-005 e AC-SEP-001)
-Todo app da suíte, novo ou refatorado, termina com `docs/caderno-auditoria.html`. O arquivo é um HTML só, sem recurso externo, e abre por `file://`.
+Todo app da suíte, novo ou refatorado, ganha `docs/caderno-auditoria.html` depois das três auditorias e antes do deploy. O arquivo é um HTML só, sem recurso externo, e abre por `file://`. Ele fica fora do zip: pôr o caderno dentro do zip mudaria o SHA-256 que as auditorias leram.
+- Capa com o **Pacote auditado**: o nome do zip e o início do SHA-256. O recibo guarda o SHA-256 inteiro. Sem o zip, vira pendência técnica.
 - Cabeçalho fixo com logo, nome (`Studio` 900 e a palavra 300), contador de folhas, barra de rotas e botão Imprimir PDF. O favicon SVG do app vai na aba.
 - Capa para leigos com a seção **Passo a Passo para Inicialização Local**: o comando exato para subir o binário, a porta, o `DATA_DIR` e as credenciais de teste.
 - Uma folha por rota real (página `.html` ou rota de hash). Cada folha tem o alternador `Desktop 1280px` e `Mobile 390px`, prints reais e zoom por clique (`Esc` fecha). O layout usa duas colunas `1fr 1fr` com `gap` de 20px.

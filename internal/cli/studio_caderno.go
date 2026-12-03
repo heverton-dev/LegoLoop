@@ -22,7 +22,8 @@ const (
 
 const usoStudioCaderno = `uso: legoloop studio-caderno <gerar|validar> --slug SLUG [--onda NOME | --dest DIR] [opções]
 
-Última etapa do macroprocesso legoloop-studio-apps (AC-REA-005 e AC-SEP-001).
+Auditoria de pré-produção do macroprocesso legoloop-studio-apps (AC-REA-005 e AC-SEP-001).
+Roda depois das três auditorias e antes do deploy: o caderno descreve o pacote que vai para produção.
 Gera docs/caderno-auditoria.html dentro da pasta do app, com prints reais em Chrome headless (1280px e 390px),
 métricas medidas, painel de auditoria e a aba Plano & Prompt. Só grava o caderno depois de validar o contrato.
 

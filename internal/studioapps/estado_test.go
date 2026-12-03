@@ -61,7 +61,7 @@ func TestEstadoDoHarnessApontaOProximoPassoDoAppIncompleto(t *testing.T) {
 		}
 	}
 	app := etapa(e, "app:agenda")
-	if app.Status != EtapaParcial || !strings.Contains(app.Detalhe, "faltam: ciber, estresse, deploy, smoke, catalogo, caderno") {
+	if app.Status != EtapaParcial || !strings.Contains(app.Detalhe, "faltam: ciber, estresse, caderno, deploy, smoke, catalogo") {
 		t.Fatalf("app: %+v", app)
 	}
 	if !strings.Contains(e.Proximo, "studio-audit ciber --onda onda-x --slug agenda") {
@@ -94,19 +94,27 @@ func TestEstadoComTudoProntoIncluiOCatalogo(t *testing.T) {
 	gravarEm(t, dir, "n00_confirmar_modo", "MODO.json", `{"schema_version":"studio_modo.v1","modo":"harness"}`)
 	gravarEm(t, dir, "n01_studio_discovery", "DISCOVERY_RECEIPT.json", `{}`)
 	gravarEm(t, dir, "n02_studio_architect", "HARNESS_RECEIPT.json", `{"status":"aprovado","itens":[{"slug":"studio-agenda","status":"aprovado"}]}`)
-	for _, r := range []string{"AUDITORIA_UIUX", "AUDITORIA_CIBER", "AUDITORIA_ESTRESSE", "DEPLOY_RECEIPT", "SMOKE_RECEIPT"} {
+	for _, r := range []string{"AUDITORIA_UIUX", "AUDITORIA_CIBER", "AUDITORIA_ESTRESSE"} {
 		gravarEm(t, dir, "recibos", "agenda", r+".json", `{}`)
 	}
+	// AC-REA-005: o caderno é auditoria de pré-produção. Vem logo depois das três auditorias e antes do deploy.
 	e, err := EstadoDaOnda(dir, "onda-z")
+	if err != nil || etapa(e, "app:agenda").Status != EtapaParcial || !strings.Contains(e.Proximo, "studio-caderno gerar --onda onda-z --slug agenda") {
+		t.Fatalf("depois das auditorias vem o caderno: %+v %v", e, err)
+	}
+	gravarEm(t, dir, "recibos", "agenda", "CADERNO_RECEIPT.json", `{}`)
+	e, err = EstadoDaOnda(dir, "onda-z")
+	if err != nil || !strings.Contains(e.Proximo, "studio-deploy --onda onda-z --zip studio-agenda.zip") {
+		t.Fatalf("com o caderno pronto vem o deploy: %+v %v", e, err)
+	}
+	for _, r := range []string{"DEPLOY_RECEIPT", "SMOKE_RECEIPT"} {
+		gravarEm(t, dir, "recibos", "agenda", r+".json", `{}`)
+	}
+	e, err = EstadoDaOnda(dir, "onda-z")
 	if err != nil || etapa(e, "app:agenda").Status != EtapaParcial || !strings.Contains(e.Proximo, "studio-catalogo registrar --onda onda-z --slug agenda") {
 		t.Fatalf("falta só o catálogo: %+v %v", e, err)
 	}
 	gravarEm(t, raiz, "CATALOGO_SUITE.json", `{"schema_version":"studio_catalogo.v1","itens":[{"slug":"agenda"}]}`)
-	e, err = EstadoDaOnda(dir, "onda-z")
-	if err != nil || etapa(e, "app:agenda").Status != EtapaParcial || !strings.Contains(e.Proximo, "studio-caderno gerar --onda onda-z --slug agenda") {
-		t.Fatalf("o caderno é a última etapa do app: %+v %v", e, err)
-	}
-	gravarEm(t, dir, "recibos", "agenda", "CADERNO_RECEIPT.json", `{}`)
 	e, err = EstadoDaOnda(dir, "onda-z")
 	if err != nil || etapa(e, "app:agenda").Status != EtapaConcluida || !strings.Contains(e.Proximo, "encerrar") {
 		t.Fatalf("tudo pronto sugere encerrar: %+v %v", e, err)

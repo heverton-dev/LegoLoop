@@ -73,14 +73,14 @@ legoloop studio-catalogo registrar --slug PALAVRA --dest DIR [--recibos DIR] [--
 legoloop validate processos/legoloop-studio-apps/pipeline.dag.json
 legoloop validate processos/legoloop-studio-apps-harness/pipeline.dag.json
 ```
-O primeiro tem 12 nós (`n00` a `n11`). O segundo segue a mesma ordem a partir de `n05`. Nos dois, `n11_caderno_auditoria_final` é a última etapa.
+O primeiro tem 12 nós (`n00` a `n10`, mais `n07b_caderno_auditoria`). O segundo segue a mesma ordem a partir de `n05`. Nos dois, o caderno fica entre a última auditoria e o deploy.
 
 ## 9. Códigos de saída
 `0` ok, `1` reprovado ou falha, `2` uso incorreto, `3` pergunta pendente (só com `--json`).
 
 ## 10. Cada nó do Macroprocesso: recebe, processa, entrega
 
-O DAG de automação tem 12 nós. O DAG harness usa n00, n01, n02 (architect no lugar de browser, discovery e creator) e depois n05 a n11. Cada nó só roda se o anterior saír com exit 0 (`abort_and_pause`).
+O DAG de automação tem 12 nós. O DAG harness usa n00, n01, n02 (architect no lugar de browser, discovery e creator) e depois n05 a n10, com o n07b entre n07 e n08. Cada nó só roda se o anterior saír com exit 0 (`abort_and_pause`).
 
 | Nó | Recebe | Processa | Entrega |
 |---|---|---|---|
@@ -92,24 +92,27 @@ O DAG de automação tem 12 nós. O DAG harness usa n00, n01, n02 (architect no 
 | n05_auditoria_uiux | `gate.json` | `studio-audit uiux`: visual 1280 e 390 px, contraste AAA, regras de design, a11y, sem rolagem, PDF em cinza | `AUDITORIA_UIUX.json` (SHA-256 do zip) |
 | n06_auditoria_ciber | `AUDITORIA_UIUX.json` | `studio-audit ciber`: govulncheck, arquivos proibidos, segredos, cabeçalhos, CSRF, cookies, SBOM | `AUDITORIA_CIBER.json` e `SBOM.json` |
 | n07_auditoria_estresse | `AUDITORIA_CIBER.json` | `studio-audit estresse`: sobe o app, rotas do manifesto, carga, 3 reinícios com dados intactos, backup e restauração | `AUDITORIA_ESTRESSE.json` |
-| n08_studio_deploy | os 3 recibos | Trava: recibos aprovados com o mesmo SHA-256 do zip. Depois publica (Launcher ou Swarm via SSH), cria DNS e o repositório satélite, move o zip para `em-producao` | `DEPLOY_RECEIPT.json` |
+| n07b_caderno_auditoria | os 3 recibos, o zip, a pasta do app, `gate.json` e os tokens `--kf-*` | `studio-caderno gerar`: sobe o app, descobre as rotas reais, tira os prints de 1280 e 390 px no Chrome headless, mede peso e contraste, calcula o SHA-256 do zip, monta o HTML e só o grava depois de validar o contrato (AC-REA-005 e AC-SEP-001) | `docs/caderno-auditoria.html` na pasta do app (fora do zip) e `CADERNO_RECEIPT.json` nos recibos |
+| n08_studio_deploy | os 3 recibos e `CADERNO_RECEIPT.json` | Trava: recibos aprovados com o mesmo SHA-256 do zip. Depois publica (Launcher ou Swarm via SSH), cria DNS e o repositório satélite, move o zip para `em-producao` | `DEPLOY_RECEIPT.json` |
 | n09_smoke_producao | `DEPLOY_RECEIPT.json` e a URL pública | `studio-deploy smoke`: HTTPS 200 sem redirecionamento, certificado com 7 dias ou mais, rota Traefik com `Host(...)` literal | `SMOKE_RECEIPT.json` (aprovado, reprovado ou revertido) |
 | n10_catalogo | `SMOKE_RECEIPT.json` aprovado e os outros 4 recibos | `studio-catalogo registrar`: junta nome, categoria, versão, cor, subdomínio, SHA-256, manual e `COMO_INSTALAR.md`; repetir o slug atualiza | `pacotes/CATALOGO_SUITE.json` |
-| n11_caderno_auditoria_final | `CATALOGO_SUITE.json`, a pasta do app, `gate.json` e os tokens `--kf-*` | `studio-caderno gerar`: sobe o app, descobre as rotas reais, tira os prints de 1280 e 390 px no Chrome headless, mede peso e contraste, monta o HTML e só o grava depois de validar o contrato (AC-REA-005 e AC-SEP-001) | `docs/caderno-auditoria.html` na pasta do app e `CADERNO_RECEIPT.json` nos recibos |
 
 ### Desvios
 - Auditoria reprovada: grava `CORRECOES_<slug>.md`, sai com 1 e sugere `anticorpos registrar`. O `studio-creator --correcoes` reenvia com 0 rodadas.
 - Smoke reprovado: `studio-deploy reverter` faz `docker service rollback` e devolve o zip a `para-deploy`.
 - Modo harness: n02 chama o `legoloop-studio-architect` (classificar, especificação, fundação, fatias, gate, empacotar) e entrega `HARNESS_RECEIPT.json`. O gate dele faz o papel do n04.
 
-### O caderno de auditoria (n11)
-O caderno é a última etapa de cada app e só roda depois de todas as auditorias, do deploy, do smoke e do catálogo.
+### O caderno de auditoria (n07b)
+O caderno é uma auditoria de pré-produção. Roda depois das três auditorias e antes do deploy, porque descreve o pacote que vai para produção. Gerado depois do deploy, ele não serviria: o auditor não poderia pedir ajuste antes de o app ir ao ar.
+- **Fora do zip:** o caderno fica em `docs/` da pasta do app, nunca dentro do `.zip`. Pôr o arquivo no zip mudaria o SHA-256 que as três auditorias leram.
+- **Pacote auditado:** a capa mostra o nome do zip e o início do SHA-256. O recibo guarda o SHA-256 inteiro. Sem o zip, o caderno aponta isso como pendência técnica.
 - **Comando:** `legoloop studio-caderno gerar --onda NOME --slug SLUG`. Para conferir um caderno que já existe: `legoloop studio-caderno validar --onda NOME --slug SLUG`.
 - **O que sai:** `docs/caderno-auditoria.html` (um HTML só, abre por `file://`) e `CADERNO_RECEIPT.json` com o SHA-256, a rodada, as folhas, os prints e as pendências.
 - **Rodada:** a primeira é `r1`. Cada nova geração sobe uma (`r2`, `r3`, ...), e o armazenamento local do navegador guarda as decisões do auditor com a rodada na chave. `--rodada rN` força a rodada.
 - **Evidência real:** os prints vêm do Chrome ou do Edge da máquina (`CHROME_PATH` aponta outro), com perfil descartável e sem a porta 9222. Peso, contraste, `studio-gate` e `go test` vêm de medição ou de `gate.json`. O que não tem prova aparece como pendência.
 - **Rotas:** a raiz, cada página `.html` de `web/` e cada rota de hash (`#/rota` ou `data-route`). Rota que só existe por clique, sem URL, não entra.
-- **Limite:** a captura mostra o que um visitante sem sessão vê. Tela atrás de login aparece como o app a entrega a quem não entrou.
+- **Limite da captura:** o print mostra o que um visitante sem sessão vê. Tela atrás de login aparece como o app a entrega a quem não entrou.
+- **Limite da ordem:** no DAG o deploy só começa depois do caderno, e `studio-apps estado` aponta o caderno antes do deploy. O comando `studio-deploy` ainda confere só os três recibos de auditoria.
 - **Prompt:** sem pendência técnica e sem anotação, a área do prompt mostra "Nenhuma iteração a ser feita • Aplicação 100% funcional e aprovada no Studio Gate." e `Copiar Prompt` fica desabilitado.
 - **Saídas:** `0` caderno gravado, `1` falha (app não sobe, nenhum print, contrato violado), `2` uso incorreto.
 

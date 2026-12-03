@@ -24,6 +24,10 @@ func TestGerarCadernoCompleto(t *testing.T) {
 	if len(res.SHA256) != 64 || res.Gerado != "2026-12-03T10:00:00Z" {
 		t.Fatalf("recibo: %+v", res)
 	}
+	// o caderno diz qual pacote ele certifica: o mesmo zip que as três auditorias leram e o deploy vai publicar
+	if res.ZipNome != "studio-teste.zip" || res.ZipSHA256 != somaDoZipDeTeste {
+		t.Fatalf("pacote do recibo: %q %q", res.ZipNome, res.ZipSHA256)
+	}
 	raw, err := os.ReadFile(filepath.Join(dest, "docs", "caderno-auditoria.html"))
 	if err != nil {
 		t.Fatal(err)
@@ -32,7 +36,7 @@ func TestGerarCadernoCompleto(t *testing.T) {
 	contem(t, h, "<title>Caderno de Auditoria • Studio Teste</title>", "Folha 1 de 8", "Passo a Passo para Inicialização Local",
 		"./studio-teste", ".\\studio-teste.exe", "PORT=8080 DATA_DIR=./data ADMIN_USER=admin", "Desktop 1280px", "Mobile 390px",
 		"Plano &amp; Prompt", "Copiar Prompt", "const ROUND_ID = 'r1';", MensagemSemIteracao, `id="btn-copiar" disabled`,
-		"legoloop studio-caderno gerar --slug teste --onda onda-x")
+		"legoloop studio-caderno gerar --slug teste --onda onda-x", "Pacote auditado", "studio-teste.zip • de090c621a8c")
 	if n := strings.Count(h, `<section class="folha rota"`); n != 6 {
 		t.Fatalf("uma folha por rota: %d", n)
 	}
@@ -293,6 +297,7 @@ func TestValidarPegaCadaQuebra(t *testing.T) {
 		{"emoji", "Resumo da rodada", "Resumo \U0001F642 da rodada", "emoji"},
 		{"dingbat", "Resumo da rodada", "Resumo ✅ da rodada", "emoji"},
 		{"passo", "Passo a Passo para Inicialização Local", "Passo", "Passo a Passo"},
+		{"pacote", "Pacote auditado", "Pacote", "Pacote auditado"},
 		{"comando", "ADMIN_USER=", "USUARIO=", "ADMIN_USER="},
 		{"grade", "grid-template-columns: 1fr 1fr", "grid-template-columns: 1fr 2fr", "grade"},
 		{"gap", "gap: 20px; align-items: start", "gap: 12px; align-items: start", "grade"},
@@ -369,5 +374,49 @@ func TestAssetsNaoTemTravessaoNemModalNativo(t *testing.T) {
 		if regexp.MustCompile(`\b(?:alert|confirm|prompt)\s*\(`).Match(raw) {
 			t.Fatalf("%s usa modal nativo", nome)
 		}
+	}
+}
+
+// Sem o zip o caderno nao sabe o que certifica: o pacote ausente vira pendencia tecnica e o prompt fica ativo.
+func TestGerarSemZipViraPendenciaTecnica(t *testing.T) {
+	dest := appDeTeste(t)
+	if err := os.Remove(filepath.Join(dest, "studio-teste.zip")); err != nil {
+		t.Fatal(err)
+	}
+	h := cadernoGerado(t, dest)
+	contem(t, h, "pacote studio-teste.zip ausente", `data-vazio="false"`, "Pacote auditado")
+}
+
+func TestSHA256DoPacote(t *testing.T) {
+	dir := t.TempDir()
+	if nome, soma, err := SHA256DoPacote(dir, "x"); err != nil || nome != "studio-x.zip" || soma != "" {
+		t.Fatalf("sem zip: %q %q %v", nome, soma, err)
+	}
+	escrever(t, dir, "studio-x.zip", conteudoDoZipDeTeste)
+	if _, soma, err := SHA256DoPacote(dir, "x"); err != nil || soma != somaDoZipDeTeste {
+		t.Fatalf("com zip: %q %v", soma, err)
+	}
+	if err := os.Remove(filepath.Join(dir, "studio-x.zip")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(dir, "studio-x.zip"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := SHA256DoPacote(dir, "x"); err == nil {
+		t.Fatal("zip que e pasta deve falhar")
+	}
+}
+
+func TestGerarPropagaErroDoPacote(t *testing.T) {
+	dest := appDeTeste(t)
+	if err := os.Remove(filepath.Join(dest, "studio-teste.zip")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Mkdir(filepath.Join(dest, "studio-teste.zip"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	var urls []string
+	if _, err := Gerar(context.Background(), Config{Dest: dest, Slug: "teste"}, depsDeTeste(t, &urls, nil)); err == nil {
+		t.Fatal("zip ilegivel deve falhar")
 	}
 }

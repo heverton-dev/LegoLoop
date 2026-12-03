@@ -64,7 +64,7 @@ LegoLoop/
 │   ├── studiodeploy/        # Processo legoloop-studio-deploy: deploy agnóstico (Launcher cookie / Swarm SSH) e GitHub satélite
 │   ├── studioaudit/         # Três auditorias do pacote (UI/UX, ciber, estresse) com recibo AUDITORIA_*.json e CORRECOES_<slug>.md
 │   ├── studiocatalogo/      # Catálogo local pacotes/CATALOGO_SUITE.json (studio-catalogo registrar)
-│   ├── studiocaderno/       # Caderno de auditoria docs/caderno-auditoria.html, última etapa do app (studio-caderno gerar|validar)
+│   ├── studiocaderno/       # Caderno de auditoria docs/caderno-auditoria.html, auditoria antes do deploy (studio-caderno gerar|validar)
 │   ├── studioapps/          # Modos automação e harness, MODO.json e HARNESS_RECEIPT.json
 │   ├── chatperfil/          # Perfis de chat por conta e teste de fumaça
 │   ├── studiodiscovery/     # Processo legoloop-studio-discovery: ranking 30/30/20/20, contraste sRGB AAA, wave_manifest.json e auditoria binária DISCOVERY_RECEIPT.json

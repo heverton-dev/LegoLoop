@@ -48,6 +48,12 @@ const indexDeTeste = `<!doctype html><html><head><title>Studio Teste</title>
 <main id="conteudo"></main>
 <script src="/widget.js"></script><script src="/app.js"></script></body></html>`
 
+// conteudoDoZipDeTeste tem SHA-256 conhecido: o teste confere o valor, não só o formato.
+const (
+	conteudoDoZipDeTeste = "pacote de teste"
+	somaDoZipDeTeste     = "de090c621a8cb6a1cc17d3b07e9ff58c71a0609aef99c171854e51a8e40fd1bc"
+)
+
 const gateAprovado = `{"slug":"teste","checks":[{"id":"go-vet","status":"aprovado"},{"id":"go-test-race","status":"aprovado"}],"status":"aprovado"}`
 
 func escrever(t *testing.T, base, rel, conteudo string) {
@@ -75,6 +81,7 @@ func appDeTeste(t *testing.T) string {
 	escrever(t, dir, "web/favicon.svg", `<?xml version="1.0"?><svg viewBox="0 0 8 8"><circle cx="4" cy="4" r="3"/></svg>`)
 	escrever(t, dir, "studio-app.json", `{"slug":"studio-teste","name":"Studio Teste"}`)
 	escrever(t, dir, "gate.json", gateAprovado)
+	escrever(t, dir, "studio-teste.zip", conteudoDoZipDeTeste)
 	return dir
 }
 

@@ -1066,7 +1066,7 @@
     },
     {
       "camada": "dominio",
-      "contrato": "Ultima etapa do macroprocesso legoloop-studio-apps (AC-REA-005 e AC-SEP-001): gera docs/caderno-auditoria.html na pasta do app com prints reais 1280px e 390px por rota, metricas medidas, painel de auditoria e aba Plano e Prompt; valida o contrato antes de gravar e nunca usa travessao",
+      "contrato": "Auditoria de pre-producao do macroprocesso legoloop-studio-apps, depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001): gera docs/caderno-auditoria.html na pasta do app com prints reais 1280px e 390px por rota, metricas medidas, painel de auditoria e aba Plano e Prompt; valida o contrato antes de gravar e nunca usa travessao",
       "motor": "internal/studiocaderno",
       "nome": "studio-caderno"
     },

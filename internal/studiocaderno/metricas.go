@@ -1,9 +1,12 @@
 package studiocaderno
 
 import (
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"math"
 	"os"
@@ -58,6 +61,32 @@ func LerGate(dest string) (Gate, error) {
 		out.Status = statusSemProva
 	}
 	return out, nil
+}
+
+// SHA256DoPacote calcula o SHA-256 de <dest>/studio-<slug>.zip, o pacote que as auditorias leram e o deploy publica.
+// Sem o zip devolve o nome e a soma vazia; o chamador decide o que isso significa.
+func SHA256DoPacote(dest, slug string) (string, string, error) {
+	nome := "studio-" + slug + ".zip"
+	alvo, err := jail.DentroDaRaiz(dest, nome)
+	if err != nil {
+		return nome, "", err
+	}
+	f, err := os.Open(alvo)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nome, "", nil
+	}
+	if err != nil {
+		return nome, "", err
+	}
+	h := sha256.New()
+	_, errCopia := io.Copy(h, f)
+	if errFecha := f.Close(); errCopia == nil {
+		errCopia = errFecha
+	}
+	if errCopia != nil {
+		return nome, "", errCopia
+	}
+	return nome, hex.EncodeToString(h.Sum(nil)), nil
 }
 
 // PesoKB soma, em KB, a página da rota e os recursos locais que ela carrega (css, js, imagens, fontes).

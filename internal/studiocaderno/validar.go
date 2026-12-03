@@ -53,7 +53,7 @@ func validarTopo(h string) []string {
 }
 
 func validarCapa(h string) []string {
-	return ausentes(h, "capa", `id="capa"`, "Passo a Passo para Inicialização Local", "PORT=", "DATA_DIR=", "ADMIN_USER=", "ADMIN_PASS=")
+	return ausentes(h, "capa", `id="capa"`, "Pacote auditado", "Passo a Passo para Inicialização Local", "PORT=", "DATA_DIR=", "ADMIN_USER=", "ADMIN_PASS=")
 }
 
 func validarFolhas(h string) []string {

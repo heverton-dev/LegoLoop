@@ -37,6 +37,7 @@ func appParaCaderno(t *testing.T, raiz, onda, slug string) string {
 	escreverParaCaderno(t, filepath.Join(app, "web", "tokens", "tokens.css"), tokensParaCaderno)
 	escreverParaCaderno(t, filepath.Join(app, "gate.json"), `{"checks":[{"id":"go-test-race","status":"aprovado"}],"status":"aprovado"}`)
 	escreverParaCaderno(t, filepath.Join(app, "studio-app.json"), `{"slug":"studio-`+slug+`","name":"Studio Agenda"}`)
+	escreverParaCaderno(t, filepath.Join(app, "studio-"+slug+".zip"), "pacote de teste")
 	return app
 }
 
@@ -80,8 +81,13 @@ func TestCadernoGerarComOndaGravaNoAppENoRecibo(t *testing.T) {
 		t.Fatal(err)
 	}
 	var r struct {
-		Slug, Onda, Rodada, Status, Arquivo string
-		Folhas, Prints                      int
+		Slug, Onda, Rodada, Status, Arquivo, Zip string
+		ZipSHA256                                string `json:"zip_sha256"`
+		Folhas, Prints                           int
+	}
+	// o recibo amarra o caderno ao pacote que as auditorias leram e o deploy vai publicar
+	if err := json.Unmarshal(raw, &r); err != nil || r.Zip != "studio-agenda.zip" || len(r.ZipSHA256) != 64 {
+		t.Fatalf("pacote do recibo: %+v err=%v", r, err)
 	}
 	if err := json.Unmarshal(raw, &r); err != nil || r.Slug != "agenda" || r.Onda != "onda-x" || r.Rodada != "r1" || r.Status != "sem_iteracao" || r.Folhas != 2 || r.Prints != 4 || r.Arquivo != "docs/caderno-auditoria.html" {
 		t.Fatalf("recibo: %+v err=%v", r, err)
