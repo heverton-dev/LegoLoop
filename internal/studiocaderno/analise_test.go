@@ -318,3 +318,18 @@ func TestSvgSeguro(t *testing.T) {
 		t.Fatalf("svg sem xmlns deve ganhar o atributo: %s", svg)
 	}
 }
+
+// O gate do architect aceita check dispensado com motivo (por exemplo govulncheck sem acesso a base).
+// O caderno nao trata isso como falha, mas registra o que foi dispensado.
+func TestLerGateTrataDispensadoComoAprovadoERegistra(t *testing.T) {
+	dir := t.TempDir()
+	escrever(t, dir, "gate.json", `{"checks":[{"id":"go-test-race","status":"aprovado"},{"id":"govulncheck","status":"dispensado","detalhe":"sem acesso a base"}],"status":"aprovado"}`)
+	g, err := LerGate(dir)
+	if err != nil || g.Status != "aprovado" || g.GoTest != "aprovado" || len(g.Falhas) != 0 || !slices.Equal(g.Dispensados, []string{"govulncheck"}) {
+		t.Fatalf("dispensado: %+v %v", g, err)
+	}
+	escrever(t, dir, "gate.json", `{"checks":[{"id":"go-test-race","status":"aprovado"},{"id":"stack","status":"pendente"}],"status":"aprovado"}`)
+	if g, _ = LerGate(dir); g.Status != "reprovado" || !slices.Equal(g.Falhas, []string{"stack"}) || len(g.Dispensados) != 0 {
+		t.Fatalf("status desconhecido segue sendo falha: %+v", g)
+	}
+}

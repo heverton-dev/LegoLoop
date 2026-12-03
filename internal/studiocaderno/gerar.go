@@ -180,6 +180,6 @@ func gravar(dest string, raw []byte, d Dados, deps Deps) (Resultado, error) {
 	if len(d.Pendencias) == 0 {
 		status = StatusSemIteracao
 	}
-	return Resultado{Arquivo: ArquivoCaderno, SHA256: hex.EncodeToString(soma[:]), Rodada: d.Rodada, ZipNome: d.ZipNome, ZipSHA256: d.ZipSHA256, Folhas: len(d.Folhas),
+	return Resultado{Arquivo: ArquivoCaderno, SHA256: hex.EncodeToString(soma[:]), Rodada: d.Rodada, ZipNome: d.ZipNome, ZipSHA256: d.ZipSHA256, ChecksDispensados: d.Gate.Dispensados, Folhas: len(d.Folhas),
 		Prints: contarPrints(d), Pendencias: len(d.Pendencias), Status: status, Gerado: deps.agora().UTC().Format(time.RFC3339)}, nil
 }

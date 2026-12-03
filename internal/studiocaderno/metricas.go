@@ -18,8 +18,9 @@ import (
 )
 
 const (
-	statusAprovado = "aprovado"
-	statusSemProva = "sem evidência"
+	statusAprovado   = "aprovado"
+	statusDispensado = "dispensado"
+	statusSemProva   = "sem evidência"
 )
 
 func reRecurso() *regexp.Regexp {
@@ -36,21 +37,33 @@ func LerGate(dest string) (Gate, error) {
 		return Gate{}, err
 	}
 	var g struct {
-		Status string `json:"status"`
-		Checks []struct {
-			ID     string `json:"id"`
-			Status string `json:"status"`
-		} `json:"checks"`
+		Status string        `json:"status"`
+		Checks []checkDoGate `json:"checks"`
 	}
 	if err := json.Unmarshal(raw, &g); err != nil {
 		return Gate{}, fmt.Errorf("gate.json ilegível: %w", err)
 	}
-	out := Gate{Status: g.Status, GoTest: statusSemProva}
-	for _, c := range g.Checks {
+	return resumirGate(g.Status, g.Checks), nil
+}
+
+type checkDoGate struct {
+	ID     string `json:"id"`
+	Status string `json:"status"`
+}
+
+// resumirGate separa os checks em aprovados, dispensados com motivo e falhos. Qualquer check fora desses dois
+// primeiros estados reprova o gate, mesmo que o status do topo diga aprovado.
+func resumirGate(status string, checks []checkDoGate) Gate {
+	out := Gate{Status: status, GoTest: statusSemProva}
+	for _, c := range checks {
 		if c.ID == "go-test-race" || c.ID == "go-test" {
 			out.GoTest = c.Status
 		}
-		if c.Status != statusAprovado {
+		switch c.Status {
+		case statusAprovado:
+		case statusDispensado:
+			out.Dispensados = append(out.Dispensados, c.ID)
+		default:
 			out.Falhas = append(out.Falhas, c.ID)
 		}
 	}
@@ -60,7 +73,7 @@ func LerGate(dest string) (Gate, error) {
 	if out.Status == "" {
 		out.Status = statusSemProva
 	}
-	return out, nil
+	return out
 }
 
 // SHA256DoPacote calcula o SHA-256 de <dest>/studio-<slug>.zip, o pacote que as auditorias leram e o deploy publica.

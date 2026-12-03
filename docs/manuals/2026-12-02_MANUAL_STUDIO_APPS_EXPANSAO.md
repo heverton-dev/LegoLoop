@@ -106,6 +106,7 @@ O DAG de automação tem 12 nós. O DAG harness usa n00, n01, n02 (architect no 
 O caderno é uma auditoria de pré-produção. Roda depois das três auditorias e antes do deploy, porque descreve o pacote que vai para produção. Gerado depois do deploy, ele não serviria: o auditor não poderia pedir ajuste antes de o app ir ao ar.
 - **Fora do zip:** o caderno fica em `docs/` da pasta do app, nunca dentro do `.zip`. Pôr o arquivo no zip mudaria o SHA-256 que as três auditorias leram.
 - **Pacote auditado:** a capa mostra o nome do zip e o início do SHA-256. O recibo guarda o SHA-256 inteiro. Sem o zip, o caderno aponta isso como pendência técnica.
+- **Checks dispensados:** o gate do architect aceita um check dispensado com motivo (por exemplo `govulncheck` sem acesso à base). O caderno conta esse check como aprovado, mostra o nome na capa e o recibo o lista em `checks_dispensados`.
 - **Comando:** `legoloop studio-caderno gerar --onda NOME --slug SLUG`. Para conferir um caderno que já existe: `legoloop studio-caderno validar --onda NOME --slug SLUG`.
 - **O que sai:** `docs/caderno-auditoria.html` (um HTML só, abre por `file://`) e `CADERNO_RECEIPT.json` com o SHA-256, a rodada, as folhas, os prints e as pendências.
 - **Rodada:** a primeira é `r1`. Cada nova geração sobe uma (`r2`, `r3`, ...), e o armazenamento local do navegador guarda as decisões do auditor com a rodada na chave. `--rodada rN` força a rodada.

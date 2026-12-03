@@ -60,6 +60,7 @@ Cada onda (projeto) tem a sua memória volátil: `projetos/studio-apps/<onda>/ME
 ## O caderno de auditoria (AC-REA-005 e AC-SEP-001)
 Todo app da suíte, novo ou refatorado, ganha `docs/caderno-auditoria.html` depois das três auditorias e antes do deploy. O arquivo é um HTML só, sem recurso externo, e abre por `file://`. Ele fica fora do zip: pôr o caderno dentro do zip mudaria o SHA-256 que as auditorias leram.
 - Capa com o **Pacote auditado**: o nome do zip e o início do SHA-256. O recibo guarda o SHA-256 inteiro. Sem o zip, vira pendência técnica.
+- A capa mostra também os **Checks dispensados** que o gate aceitou com motivo (por exemplo `govulncheck`). Eles contam como aprovados e ficam à vista do auditor. O recibo os lista em `checks_dispensados`.
 - Cabeçalho fixo com logo, nome (`Studio` 900 e a palavra 300), contador de folhas, barra de rotas e botão Imprimir PDF. O favicon SVG do app vai na aba.
 - Capa para leigos com a seção **Passo a Passo para Inicialização Local**: o comando exato para subir o binário, a porta, o `DATA_DIR` e as credenciais de teste.
 - Uma folha por rota real (página `.html` ou rota de hash). Cada folha tem o alternador `Desktop 1280px` e `Mobile 390px`, prints reais e zoom por clique (`Esc` fecha). O layout usa duas colunas `1fr 1fr` com `gap` de 20px.

@@ -100,7 +100,7 @@ func blocoResumo(d Dados) string {
 	var b strings.Builder
 	b.WriteString("<div class=\"cartao\"><h3>Resumo da rodada</h3>\n<div class=\"resumo\">")
 	b.WriteString(metrica("Folhas de rota", strconv.Itoa(len(d.Folhas)), "") + metrica("Prints reais", fmt.Sprintf("%d de %d", prints, total), classePrints))
-	b.WriteString(metricaDoPacote(d))
+	b.WriteString(metricaDoPacote(d) + metricaDeDispensados(d))
 	b.WriteString(metrica("studio-gate", d.Gate.Status, classeStatus(d.Gate.Status)) + metrica("go test", d.Gate.GoTest, classeStatus(d.Gate.GoTest)))
 	b.WriteString(metrica("Pendências técnicas", strconv.Itoa(len(d.Pendencias)), classeSePendencias(len(d.Pendencias))) + "</div>")
 	b.WriteString(listaPendencias(d.Pendencias, "") + "</div>\n")
@@ -113,6 +113,14 @@ func metricaDoPacote(d Dados) string {
 		return metrica("Pacote auditado", d.ZipNome+" • ausente", "crit")
 	}
 	return metrica("Pacote auditado", d.ZipNome+" • "+d.ZipSHA256[:12], "ok")
+}
+
+// metricaDeDispensados mostra o que o gate dispensou com motivo. Sem dispensa, não mostra nada.
+func metricaDeDispensados(d Dados) string {
+	if len(d.Gate.Dispensados) == 0 {
+		return ""
+	}
+	return metrica("Checks dispensados", strings.Join(d.Gate.Dispensados, ", "), "warn")
 }
 
 func classeSePendencias(n int) string {

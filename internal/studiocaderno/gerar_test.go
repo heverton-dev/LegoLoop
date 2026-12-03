@@ -420,3 +420,18 @@ func TestGerarPropagaErroDoPacote(t *testing.T) {
 		t.Fatal("zip ilegivel deve falhar")
 	}
 }
+
+func TestGerarComCheckDispensadoNaoViraPendencia(t *testing.T) {
+	dest := appDeTeste(t)
+	escrever(t, dest, "gate.json", `{"checks":[{"id":"go-test-race","status":"aprovado"},{"id":"govulncheck","status":"dispensado"}],"status":"aprovado"}`)
+	var urls []string
+	res, err := Gerar(context.Background(), Config{Dest: dest, Slug: "teste"}, depsDeTeste(t, &urls, nil))
+	if err != nil || res.Pendencias != 0 || res.Status != StatusSemIteracao || len(res.ChecksDispensados) != 1 || res.ChecksDispensados[0] != "govulncheck" {
+		t.Fatalf("resultado: %+v %v", res, err)
+	}
+	raw, err := os.ReadFile(filepath.Join(dest, "docs", "caderno-auditoria.html"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	contem(t, string(raw), "Checks dispensados", "govulncheck", MensagemSemIteracao)
+}

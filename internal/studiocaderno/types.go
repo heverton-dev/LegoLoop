@@ -89,6 +89,8 @@ type Gate struct {
 	Status string   `json:"status"`
 	GoTest string   `json:"go_test"`
 	Falhas []string `json:"falhas,omitempty"`
+	// Dispensados são os checks que o gate dispensou com motivo. Contam como aprovados, mas o caderno os mostra.
+	Dispensados []string `json:"dispensados,omitempty"`
 }
 
 // Folha é a página de uma rota no caderno.
@@ -126,14 +128,16 @@ type Dados struct {
 
 // Resultado é o recibo de uma geração.
 type Resultado struct {
-	Arquivo    string `json:"arquivo"`
-	SHA256     string `json:"sha256"`
-	Rodada     string `json:"rodada"`
-	ZipNome    string `json:"zip,omitempty"`
-	ZipSHA256  string `json:"zip_sha256,omitempty"`
-	Folhas     int    `json:"folhas"`
-	Prints     int    `json:"prints"`
-	Pendencias int    `json:"pendencias"`
-	Status     string `json:"status"`
-	Gerado     string `json:"gerado_em"`
+	Arquivo   string `json:"arquivo"`
+	SHA256    string `json:"sha256"`
+	Rodada    string `json:"rodada"`
+	ZipNome   string `json:"zip,omitempty"`
+	ZipSHA256 string `json:"zip_sha256,omitempty"`
+	// ChecksDispensados lista o que o gate dispensou, para o recibo registrar a garantia reduzida.
+	ChecksDispensados []string `json:"checks_dispensados,omitempty"`
+	Folhas            int      `json:"folhas"`
+	Prints            int      `json:"prints"`
+	Pendencias        int      `json:"pendencias"`
+	Status            string   `json:"status"`
+	Gerado            string   `json:"gerado_em"`
 }
