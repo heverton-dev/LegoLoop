@@ -1,0 +1,23 @@
+{
+  "schema_version": "memoria_execucao.v1",
+  "processo": "legoloop-how-i-grew-from-0-to-100k-subs",
+  "sessoes": {
+    "37237ef688ba425078260cfb518590f0": {
+      "processo": "",
+      "sessao_id": "37237ef688ba425078260cfb518590f0",
+      "pid": 22480,
+      "etapa_atual": "n01_coleta_ativos",
+      "proximo_passo": "n02_step-1-is-setting-your",
+      "atualizado_em": "2026-12-03T00:17:44.2972613Z"
+    },
+    "4652117d761610a8c83e5d6565a99905": {
+      "processo": "",
+      "sessao_id": "4652117d761610a8c83e5d6565a99905",
+      "pid": 3540,
+      "etapa_atual": "n01_coleta_ativos",
+      "proximo_passo": "n02_step-1-is-setting-your",
+      "atualizado_em": "2026-12-03T00:17:57.0171483Z"
+    }
+  },
+  "atualizado_em": "2026-12-03T00:17:57.0176934Z"
+}
