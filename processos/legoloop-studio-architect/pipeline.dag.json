@@ -124,6 +124,7 @@
       "papel": "engenheiro-backend",
       "cognitive_complexity": "complexa",
       "ref": "skills/legoloop-studio-architect",
+      "command": ["go", "test", "-race", "./..."],
       "depends_on": ["n03_fundacao"],
       "timeout_sec": 1800,
       "routing": {"mode": "suggested", "harness": "9router", "via": "9router", "combo": "t-codigo-128k", "model": "t-codigo-128k", "effort": "high", "fallback": "t-agente-128k"},
@@ -138,11 +139,11 @@
       },
       "spec_ref": "AC-E04.1",
       "status": "PENDING",
-      "context_in": ["fundacao.json"],
-      "context_out": ["fatias.json"],
+      "context_in": ["fundacao.json", "especificacao.md", "porte.json"],
+      "context_out": ["fatias.json", "go.mod", "go.sum", "cmd/", "internal/", "web/", "Dockerfile", ".env.example", "build.bat", "build.sh", "COMO_INSTALAR.md", "studio-app.json", "docker-stack.yml"],
       "output": {
         "artifact": "fatias.json",
-        "gate": "file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"')"
+        "gate": "exit_code == 0 && file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"')"
       }
     },
     {

@@ -104,11 +104,7 @@ func (o *Orchestrix) runUnitTask(ctx context.Context, n dag.Node, workdir string
 	if err != nil {
 		return res, fmt.Errorf("orchestrix: nó %q: %w", n.ID, err)
 	}
-	data, err := json.MarshalIndent(report, "", "  ")
-	if err != nil {
-		return res, err
-	}
-	return res, writeArtifact(main, n.Output.Artifact, data)
+	return res, writeReportIfMissing(main, n.Output.Artifact, report, true)
 }
 
 // unitInWorktree roda claude e command na worktree e decide o gate. Não escreve no principal.
@@ -247,12 +243,33 @@ func (o *Orchestrix) unitGate(w *Worktree, n dag.Node, expr *gate.Expr, report u
 		return false, err
 	}
 	defer root.Close()
-	if data, err := json.Marshal(report); err == nil && n.Output.Artifact != "" {
-		if err := writeArtifact(root, n.Output.Artifact, data); err != nil {
-			return false, err
-		}
+	if err := writeReportIfMissing(root, n.Output.Artifact, report, false); err != nil {
+		return false, err
 	}
 	return expr.Eval(gate.Env{Root: root, ExitCode: report.ExitCode, Vars: o.Vars})
+}
+
+// writeReportIfMissing grava unitReport no artefato apenas quando o nó ou comando não o produziu.
+func writeReportIfMissing(root *os.Root, rel string, report unitReport, indent bool) error {
+	if rel == "" {
+		return nil
+	}
+	if _, err := root.Stat(filepath.FromSlash(rel)); err == nil {
+		return nil
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	var data []byte
+	var err error
+	if indent {
+		data, err = json.MarshalIndent(report, "", "  ")
+	} else {
+		data, err = json.Marshal(report)
+	}
+	if err != nil {
+		return err
+	}
+	return writeArtifact(root, rel, data)
 }
 
 // unitCommand roda o command do nó na worktree, sem shell. Sem command o código de saída é 0.

@@ -542,3 +542,16 @@ func TestUnitTaskPromptQualityInstruction(t *testing.T) {
 		t.Fatalf("prompt base deve conter instrução curta de qualidade:\n%s", prompt)
 	}
 }
+
+func TestUnitTaskPreservesExistingArtifact(t *testing.T) {
+	repo := newRepoT(t)
+	n := unitNode("n1", "fatias.json", `file_exists('fatias.json') && has_pattern('fatias.json', '"status":\s*"aprovado"')`, nil)
+	n.ContextOut = []string{"fatias.json"}
+	if _, err := unitOrchestrix(`fatias.json={"status":"aprovado"}`).Execute(context.Background(), n, repo); err != nil {
+		t.Fatalf("Execute deveria preservar fatias.json existente: %v", err)
+	}
+	got := readT(t, repo, "fatias.json")
+	if !strings.Contains(got, `"aprovado"`) {
+		t.Fatalf("fatias.json foi sobrescrito: %s", got)
+	}
+}
