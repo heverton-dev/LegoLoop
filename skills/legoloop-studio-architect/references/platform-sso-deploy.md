@@ -53,7 +53,8 @@ Modulo `[CORE-OPS]` da Especificacao Mestre Studio Apps v8.0 Gold Master.
 - `Dockerfile` e `docker-stack.yml` obrigatoriamente na raiz direta do `.zip` (sem subpasta wrapper).
 - Arquivos obrigatorios: codigo Go, `go.mod`, `studio-app.json`, `web/`, `Dockerfile`, `docker-stack.yml`, `.env.example`, `AGENTS.md`, `build.bat`, `build.sh`, `COMO_INSTALAR.md`.
 - Arquivos proibidos: `.env`, `master.env`, `*.key`, `*.pem`, `*.pfx`, `*_data.json`, `_kf_harness.html`.
-- `.env.example` declara: `PORT=8080`, `DATA_DIR=/data`, `APP_HOST=<subdominio>.vpsconexao.org`, `ADMIN_USER=`, `ADMIN_PASS=`, `KF_LAUNCHER_URL=`, `KF_SSO_SECRET=`.
+- `.env.example` declara: `HOST=127.0.0.1`, `PORT=8080`, `DATA_DIR=/data`, `APP_HOST=<subdominio>.vpsconexao.org`, `ADMIN_USER=`, `ADMIN_PASS=`, `KF_LAUNCHER_URL=`, `KF_SSO_SECRET=`.
+- `Dockerfile` declara `ENV HOST=0.0.0.0 PORT=8080 DATA_DIR=/data` e o servidor Go usa `HOST` com padrao `127.0.0.1` (`net.JoinHostPort(host, port)`) para nunca disparar pop-up do Windows Firewall em execucoes locais.
 
 ### 4.2 Regras Inviolaveis do `docker-stack.yml`
 1. Todas as labels `traefik.*` obrigatoriamente dentro de `services.<slug>.deploy.labels:` (Docker Swarm ignora labels no nivel do servico).

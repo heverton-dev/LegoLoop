@@ -105,7 +105,7 @@
       "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
       "tooling": {"runtime": "legoloop"},
       "context_in": ["especificacao.md"],
-      "context_out": ["fundacao.json", "especificacao.json"],
+      "context_out": ["fundacao.json", "especificacao.json", "AGENTS.md", "studio-app.json", "arch_test.go", "gate_test.go", "docker-stack.yml", "web/tokens/tokens.css", "internal/platform/.gitkeep"],
       "output": {"artifact": "fundacao.json", "gate": "exit_code == 0"},
       "spec_ref": "AC-E03.1",
       "status": "pending",
@@ -117,14 +117,14 @@
     },
     {
       "id": "n04_fatias",
-      "name": "Implementação por fatia vertical internal/<dominio>/, uma por vez, com go vet, go test -race e arch_test verdes",
+      "name": "Implementação por fatia vertical internal/<dominio>/, cmd/server/main.go, Dockerfile, go.mod (Go 1.24+), studio-app.json alinhado e Quality Gate verde",
       "type": "unit_no",
       "nature": "micro",
       "role": "engenheiro-backend",
       "papel": "engenheiro-backend",
       "cognitive_complexity": "complexa",
       "ref": "skills/legoloop-studio-architect",
-      "command": ["go", "test", "-race", "./..."],
+      "command": ["legoloop", "studio-architect", "gate", "--slug", "${SLUG}", "--dest", ".", "--sem-vuln", "${SEM_VULN}", "--sem-visual", "${SEM_VISUAL}", "--com-visual"],
       "depends_on": ["n03_fundacao"],
       "timeout_sec": 1800,
       "routing": {"mode": "suggested", "harness": "9router", "via": "9router", "combo": "t-codigo-128k", "model": "t-codigo-128k", "effort": "high", "fallback": "t-agente-128k"},
@@ -135,15 +135,15 @@
       "rollback_strategy": "stash_changes",
       "tooling": {"runtime": "legoloop"},
       "verification": {
-        "gate": "file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"')"
+        "gate": "exit_code == 0 && file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"') && file_exists('.env.example') && file_exists('build.bat') && file_exists('build.sh') && file_exists('COMO_INSTALAR.md')"
       },
       "spec_ref": "AC-E04.1",
       "status": "PENDING",
-      "context_in": ["fundacao.json", "especificacao.md", "porte.json"],
-      "context_out": ["fatias.json", "go.mod", "go.sum", "cmd/", "internal/", "web/", "Dockerfile", ".env.example", "build.bat", "build.sh", "COMO_INSTALAR.md", "studio-app.json", "docker-stack.yml"],
+      "context_in": ["fundacao.json", "especificacao.md", "porte.json", "AGENTS.md", "studio-app.json", "arch_test.go", "gate_test.go", "docker-stack.yml", "web/tokens/tokens.css", "internal/platform/.gitkeep"],
+      "context_out": ["fatias.json", "gate.json", "visual.json", "embed.go", "go.mod", "go.sum", "cmd/", "internal/", "web/", "Dockerfile", ".env.example", "build.bat", "build.sh", "COMO_INSTALAR.md", "studio-app.json", "docker-stack.yml"],
       "output": {
         "artifact": "fatias.json",
-        "gate": "exit_code == 0 && file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"')"
+        "gate": "exit_code == 0 && file_exists('fatias.json') && has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') && !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"') && file_exists('.env.example') && file_exists('build.bat') && file_exists('build.sh') && file_exists('COMO_INSTALAR.md')"
       }
     },
     {
@@ -151,7 +151,7 @@
       "name": "Quality Gate de 13 checks e empacotamento de studio-<palavra>.zip sem pasta wrapper",
       "nature": "micro",
       "type": "script",
-      "command": ["legoloop", "studio-architect", "gate", "--slug", "${SLUG}", "--dest", ".", "--sem-vuln", "${SEM_VULN}", "--sem-visual", "${SEM_VISUAL}", "--empacotar", "--json"],
+      "command": ["legoloop", "studio-architect", "gate", "--slug", "${SLUG}", "--dest", ".", "--sem-vuln", "${SEM_VULN}", "--sem-visual", "${SEM_VISUAL}", "--com-visual", "--empacotar", "--json"],
       "ref": "legoloop studio-architect gate",
       "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
       "timeout_sec": 600,

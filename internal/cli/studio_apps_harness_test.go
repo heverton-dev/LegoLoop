@@ -96,8 +96,8 @@ func TestStudioAppsHarnessUsoIncorreto(t *testing.T) {
 
 func TestArgsDoArchitectLevaAsTresEntradasEmCaminhoAbsoluto(t *testing.T) {
 	app := studioapps.AppHarness{Slug: "agenda", Dir: t.TempDir(), SpecApp: "spec.md", Bastao: "bastao.md", Mestre: "v8.md"}
-	args := argsDoArchitect(app, "medio", false)
-	for _, quer := range []string{"exec", "legoloop-studio-architect", "SLUG=agenda", "PORTE=medio", "LEGADO=false", "--allow-scripts", "--allow-unit-no"} {
+	args := argsDoArchitect(app, "medio", opcoesHarness{semVuln: "sem govulncheck", semVisual: "harness sem navegador"})
+	for _, quer := range []string{"exec", "legoloop-studio-architect", "SLUG=agenda", "PORTE=medio", "LEGADO=false", "SEM_VULN=sem govulncheck", "SEM_VISUAL=harness sem navegador", "--allow-scripts", "--allow-unit-no"} {
 		if !slices.Contains(args, quer) {
 			t.Fatalf("args sem %q: %v", quer, args)
 		}
@@ -110,6 +110,22 @@ func TestArgsDoArchitectLevaAsTresEntradasEmCaminhoAbsoluto(t *testing.T) {
 	}
 	if slices.Contains(args, "--yes") {
 		t.Fatal("nunca usar --yes: ele aprova os Stop-Gates")
+	}
+}
+
+func TestFlagsDoHarnessNaoDispensaVisualNemVulnPorPadrao(t *testing.T) {
+	_, baseArgs := ondaNoDisco(t)
+	_, op, ok := flagsDoHarness(baseArgs[1:], Deps{Stderr: &bytes.Buffer{}})
+	if !ok {
+		t.Fatal("flagsDoHarness deveria aceitar baseArgs")
+	}
+	if op.semVisual != "" || op.semVuln != "" {
+		t.Fatalf("não deve dispensar visual nem vuln por padrão: %+v", op)
+	}
+	comFlags := append(append([]string{}, baseArgs[1:]...), "--sem-visual", "motivo-v", "--sem-vuln", "motivo-g")
+	_, op2, ok := flagsDoHarness(comFlags, Deps{Stderr: &bytes.Buffer{}})
+	if !ok || op2.semVisual != "motivo-v" || op2.semVuln != "motivo-g" {
+		t.Fatalf("deveria respeitar flags explícitas: ok=%v op=%+v", ok, op2)
 	}
 }
 
@@ -139,15 +155,15 @@ func TestRodarArchitectExecutaOProcessoEDevolveOZip(t *testing.T) {
 	app := studioapps.AppHarness{Slug: "agenda", Dir: dir, SpecApp: "s.md", Bastao: "b.md", Mestre: "m.md"}
 	t.Setenv("STUDIOAPPS_AUXILIAR", "ok")
 	var out, errBuf bytes.Buffer
-	zip, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}, false)
+	zip, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}, opcoesHarness{})
 	if err != nil || filepath.Base(zip) != "studio-agenda.zip" {
 		t.Fatalf("zip: %q %v %s", zip, err, errBuf.String())
 	}
 	t.Setenv("STUDIOAPPS_AUXILIAR", "falha")
-	if _, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}, false); err == nil || !strings.Contains(err.Error(), "exit") {
+	if _, err := rodarArchitect(context.Background(), exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"}, app, Deps{Stdout: &out, Stderr: &errBuf}, opcoesHarness{}); err == nil || !strings.Contains(err.Error(), "exit") {
 		t.Fatalf("falha do processo: %v", err)
 	}
-	if _, err := rodarArchitect(context.Background(), filepath.Join(t.TempDir(), "nao-existe"), nil, app, Deps{Stdout: &out, Stderr: &errBuf}, false); err == nil {
+	if _, err := rodarArchitect(context.Background(), filepath.Join(t.TempDir(), "nao-existe"), nil, app, Deps{Stdout: &out, Stderr: &errBuf}, opcoesHarness{}); err == nil {
 		t.Fatal("executável ausente deve falhar")
 	}
 }
@@ -160,7 +176,7 @@ func TestFabricarComArchitectUsaOExecutavelEOTempoLimite(t *testing.T) {
 	dir := filepath.Join(t.TempDir(), "clinica")
 	_ = os.MkdirAll(dir, 0o755)
 	t.Setenv("STUDIOAPPS_AUXILIAR", "ok")
-	fab := fabricarComArchitect(Deps{Stdout: &bytes.Buffer{}, Stderr: &bytes.Buffer{}}, time.Minute, false, exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"})
+	fab := fabricarComArchitect(Deps{Stdout: &bytes.Buffer{}, Stderr: &bytes.Buffer{}}, opcoesHarness{timeout: time.Minute}, exe, []string{"-test.run=^TestProcessoAuxiliarDoArchitect$"})
 	zip, err := fab(context.Background(), studioapps.AppHarness{Slug: "clinica", Dir: dir})
 	if err != nil || filepath.Base(zip) != "studio-clinica.zip" {
 		t.Fatalf("zip: %q %v", zip, err)

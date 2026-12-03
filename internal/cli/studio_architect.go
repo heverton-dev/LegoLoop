@@ -224,6 +224,7 @@ func saGate(ctx context.Context, args []string, d Deps) int {
 	fs.StringVar(&e.cfg.Slug, "slug", "", "palavra do app, em minúscula")
 	fs.StringVar(&op.SemVuln, "sem-vuln", "", "motivo para dispensar o govulncheck ausente")
 	fs.StringVar(&op.SemVisual, "sem-visual", "", "motivo para dispensar a validação visual")
+	fs.BoolVar(&op.ComVisual, "com-visual", false, "executa web-qa antes do gate para gerar visual.json")
 	fs.BoolVar(&empacotar, "empacotar", false, "grava studio-<slug>.zip se o gate aprovar")
 	if !e.analisar(fs, args, d) {
 		return 2

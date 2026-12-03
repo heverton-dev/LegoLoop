@@ -179,3 +179,34 @@ func TestWebQA_ErroExplicitoSemScript(t *testing.T) {
 		t.Fatalf("erro deveria mencionar webqa.mjs, obteve: %s", errb.String())
 	}
 }
+
+func TestWebQA_LocalizaViaLegoloopRootForaDoRepo(t *testing.T) {
+	raiz := t.TempDir()
+	script := filepath.Join(raiz, "tools", "webqa", "webqa.mjs")
+	if err := os.MkdirAll(filepath.Dir(script), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(script, []byte("// ok\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(t.TempDir())
+	t.Setenv("LEGOLOOP_ROOT", raiz)
+	var got string
+	d := Deps{
+		Stdout: &bytes.Buffer{},
+		Stderr: &bytes.Buffer{},
+		WebQARunner: func(_ context.Context, args []string, _, _ io.Writer) int {
+			got = args[0]
+			return 0
+		},
+	}
+	if code := Run(context.Background(), []string{"web-qa", "run", "--url", "http://127.0.0.1:7878"}, d); code != 0 {
+		t.Fatalf("esperava exit 0 via LEGOLOOP_ROOT, obteve %d", code)
+	}
+	if got != script {
+		t.Fatalf("esperava %q, obteve %q", script, got)
+	}
+	if dir := repoDirDeScript(script); dir != raiz {
+		t.Fatalf("repoDirDeScript(%q) = %q, esperava %q", script, dir, raiz)
+	}
+}

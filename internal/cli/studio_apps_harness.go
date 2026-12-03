@@ -34,7 +34,7 @@ func studioAppsHarness(ctx context.Context, args []string, d Deps) int {
 			fmt.Fprintln(d.Stdout, "cancelado: o operador não aprovou as especificações; nenhum app foi fabricado")
 			return 0
 		}
-		deps.Fabricar = fabricarComArchitect(d, op.timeout, aprovar, exeAtual(), nil)
+		deps.Fabricar = fabricarComArchitect(d, op, exeAtual(), nil)
 	}
 	rec, err := studioapps.ExecutarOnda(ctx, cfg, deps)
 	if err != nil {
@@ -58,6 +58,8 @@ func flagsDoHarness(args []string, d Deps) (studioapps.ConfigHarness, opcoesHarn
 	timeout := fs.Duration("timeout", time.Hour, "tempo limite por app")
 	aprovar := fs.Bool("aprovar-specs", false, "o operador já aprovou as especificações de todos os apps: o architect roda sem Stop-Gate")
 	refazer := fs.Bool("refazer", false, "roda todos os apps de novo (padrão: app aprovado com o zip intacto é retomado, sem novo gasto)")
+	semVuln := fs.String("sem-vuln", "", "motivo para dispensar govulncheck quando ausente")
+	semVisual := fs.String("sem-visual", "", "motivo para dispensar validação visual no harness")
 	if fs.Parse(args) != nil {
 		return studioapps.ConfigHarness{}, opcoesHarness{}, false
 	}
@@ -76,7 +78,17 @@ func flagsDoHarness(args []string, d Deps) (studioapps.ConfigHarness, opcoesHarn
 	if base == "" {
 		base = filepath.Dir(*manifesto)
 	}
-	return studioapps.ConfigHarness{Manifesto: *manifesto, Dest: destino, Bastao: abs(*bastao), SpecMestre: abs(*mestre), DirSpecs: abs(base), Porte: *porte, Refazer: *refazer}, opcoesHarness{timeout: *timeout, aprovarSpecs: *aprovar}, true
+	op := resolverOpcoesHarness(*timeout, *aprovar, *semVuln, *semVisual)
+	return studioapps.ConfigHarness{Manifesto: *manifesto, Dest: destino, Bastao: abs(*bastao), SpecMestre: abs(*mestre), DirSpecs: abs(base), Porte: *porte, Refazer: *refazer}, op, true
+}
+
+func resolverOpcoesHarness(timeout time.Duration, aprovar bool, semVuln, semVisual string) opcoesHarness {
+	return opcoesHarness{
+		timeout:      timeout,
+		aprovarSpecs: aprovar,
+		semVuln:      strings.TrimSpace(semVuln),
+		semVisual:    strings.TrimSpace(semVisual),
+	}
 }
 
 // exeAtual devolve o executável do legoloop em uso, com o nome de chamada como alternativa.
@@ -103,21 +115,26 @@ func absDe(f func(string) (string, error), p string) string {
 
 // argsDoArchitect monta os argumentos do `legoloop exec`. O architect não tem Stop-Gate: o n02 usa modelo e o
 // aprovo do operador entra no n03 pela variável APROVADO_POR, que só vai com o aceite do operador (aprovar).
-func argsDoArchitect(app studioapps.AppHarness, porte string, aprovar bool) []string {
+func argsDoArchitect(app studioapps.AppHarness, porte string, op opcoesHarness) []string {
 	args := []string{"exec", "legoloop-studio-architect", "--workdir", app.Dir,
 		"--var", "SLUG=" + app.Slug, "--var", "PORTE=" + porte, "--var", "LEGADO=false",
 		"--var", "SPEC_APP=" + abs(app.SpecApp), "--var", "BASTAO=" + abs(app.Bastao), "--var", "SPEC_MESTRE=" + abs(app.Mestre),
-		"--var", "DOMINIO_BASE=", "--var", "SEM_VULN=", "--var", "SEM_VISUAL=", "--allow-scripts", "--allow-unit-no"}
-	if aprovar {
+		"--var", "DOMINIO_BASE=", "--var", "SEM_VULN=" + op.semVuln, "--var", "SEM_VISUAL=" + op.semVisual, "--allow-scripts", "--allow-unit-no"}
+	if op.aprovarSpecs {
 		args = append(args, "--var", "APROVADO_POR=operador")
 	}
 	return args
 }
 
 // rodarArchitect executa o Processo e devolve o caminho do zip que o n05 grava na pasta do app.
-func rodarArchitect(ctx context.Context, exe string, prefixo []string, app studioapps.AppHarness, d Deps, aprovar bool) (string, error) {
-	cmd := exec.CommandContext(ctx, exe, append(append([]string{}, prefixo...), argsDoArchitect(app, app.Porte, aprovar)...)...)
+func rodarArchitect(ctx context.Context, exe string, prefixo []string, app studioapps.AppHarness, d Deps, op opcoesHarness) (string, error) {
+	cmd := exec.CommandContext(ctx, exe, append(append([]string{}, prefixo...), argsDoArchitect(app, app.Porte, op)...)...)
 	cmd.Stdin, cmd.Stdout, cmd.Stderr = d.Stdin, d.Stdout, d.Stderr
+	if os.Getenv("LEGOLOOP_ROOT") == "" {
+		if cwd, err := os.Getwd(); err == nil {
+			cmd.Env = append(os.Environ(), "LEGOLOOP_ROOT="+cwd)
+		}
+	}
 	if err := cmd.Run(); err != nil {
 		var saida *exec.ExitError
 		if errors.As(err, &saida) {
@@ -130,10 +147,10 @@ func rodarArchitect(ctx context.Context, exe string, prefixo []string, app studi
 
 // fabricarComArchitect roda `legoloop exec legoloop-studio-architect` no app com o executável exe.
 // Prefixo entra antes dos argumentos (os testes usam para chamar o processo auxiliar).
-func fabricarComArchitect(d Deps, timeout time.Duration, aprovar bool, exe string, prefixo []string) func(context.Context, studioapps.AppHarness) (string, error) {
+func fabricarComArchitect(d Deps, op opcoesHarness, exe string, prefixo []string) func(context.Context, studioapps.AppHarness) (string, error) {
 	return func(ctx context.Context, app studioapps.AppHarness) (string, error) {
-		ctx, cancel := context.WithTimeout(ctx, timeout)
+		ctx, cancel := context.WithTimeout(ctx, op.timeout)
 		defer cancel()
-		return rodarArchitect(ctx, exe, prefixo, app, d, aprovar)
+		return rodarArchitect(ctx, exe, prefixo, app, d, op)
 	}
 }

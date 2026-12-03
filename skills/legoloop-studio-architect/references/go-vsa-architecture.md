@@ -79,6 +79,7 @@ studio-<palavra>/
 - Limite leitura de corpo com `http.MaxBytesReader(w, r.Body, 2<<20)` (ou teto especifico de upload).
 - `GET /health` (liveness: processo de pe) separado de `GET /ready` (readiness: banco acessivel e migracoes concluidas).
 - Proibido loop 301 do `http.FileServer` (`AC-HTTP-001`): sirva `index.html` via `fs.ReadFile` para fallback SPA.
+- **Bind local seguro no Windows:** Leia `HOST` com padrao `127.0.0.1` e configure `Addr: net.JoinHostPort(host, port)` (nunca `":"+port` fixo) para evitar bloqueio/pop-up do Firewall do Windows; defina `ENV HOST=0.0.0.0` no `Dockerfile` para producao em container.
 
 ### 4.2 Taxonomia de Erros (`AC-ERR-001`)
 Pacote `internal/platform/errs` define erros sentinela canonicos:

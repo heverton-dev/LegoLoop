@@ -178,6 +178,9 @@ func prepararApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return AppHarness{}, err
 	}
+	if err := limparPastaSemGit(dir); err != nil {
+		return AppHarness{}, err
+	}
 	if err := garantirRepoGit(ctx, dir); err != nil {
 		return AppHarness{}, err
 	}
@@ -193,6 +196,23 @@ func prepararApp(ctx context.Context, cfg ConfigHarness, d DepsHarness, a studio
 		return AppHarness{}, err
 	}
 	return AppHarness{Slug: slug, Nome: a.Nome, Dir: dir, SpecApp: spec, Bastao: cfg.Bastao, Mestre: cfg.SpecMestre, Porte: string(porte)}, nil
+}
+
+// limparPastaSemGit remove artefatos parciais de tentativas anteriores sem apagar o .git.
+func limparPastaSemGit(dir string) error {
+	entradas, err := os.ReadDir(dir)
+	if err != nil {
+		return err
+	}
+	for _, e := range entradas {
+		if e.Name() == ".git" {
+			continue
+		}
+		if err := os.RemoveAll(filepath.Join(dir, e.Name())); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // garantirRepoGit assegura que dir seja a raiz de um repositório git com HEAD válido para a worktree do Orchestrix.

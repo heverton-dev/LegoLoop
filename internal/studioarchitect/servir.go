@@ -51,7 +51,13 @@ func servirRealComDados(ex Executor) func(ctx context.Context, dest, dados strin
 			return "", nil, err
 		}
 		bin := filepath.Join(tmp, nomeExe())
-		if err := compilarServidor(ctx, ex, dest, bin); err != nil {
+		var overlay string
+		if runtime.GOOS == "windows" {
+			if ov, ovErr := prepararOverlayLoopback(dest, tmp); ovErr == nil {
+				overlay = ov
+			}
+		}
+		if err := compilarServidor(ctx, ex, dest, bin, overlay); err != nil {
 			return "", nil, errors.Join(err, os.RemoveAll(tmp))
 		}
 		url, parar, err := iniciarServidor(ctx, dest, tmp, bin, dados)
@@ -70,9 +76,14 @@ func nomeExe() string {
 	return nome
 }
 
-// compilarServidor roda go build -o bin ./cmd/server em dest.
-func compilarServidor(ctx context.Context, ex Executor, dest, bin string) error {
-	s, err := ex(ctx, dest, "go", "build", "-o", bin, "./cmd/server")
+// compilarServidor roda go build [-overlay ...] -o bin ./cmd/server em dest.
+func compilarServidor(ctx context.Context, ex Executor, dest, bin, overlay string) error {
+	args := []string{"build"}
+	if overlay != "" {
+		args = append(args, "-overlay", overlay)
+	}
+	args = append(args, "-o", bin, "./cmd/server")
+	s, err := ex(ctx, dest, "go", args...)
 	if err != nil {
 		return fmt.Errorf("go build: %w", err)
 	}
@@ -92,7 +103,20 @@ func portaLivre() (string, error) {
 	return strconv.Itoa(l.Addr().(*net.TCPAddr).Port), nil
 }
 
-// iniciarServidor roda bin em dest com PORT e DATA_DIR de teste. A função parar
+func envServidor(porta, dados string) []string {
+	return append(os.Environ(),
+		"PORT="+porta,
+		"HOST=127.0.0.1",
+		"BIND_HOST=127.0.0.1",
+		"LISTEN_HOST=127.0.0.1",
+		"ADDR=127.0.0.1:"+porta,
+		"DATA_DIR="+dados,
+		"ADMIN_USER=gate",
+		"ADMIN_PASS=gate-"+porta,
+	)
+}
+
+// iniciarServidor roda bin em dest com PORT, HOST=127.0.0.1 e DATA_DIR de teste. A função parar
 // mata o processo, espera o fim e apaga tmp. Com dados, DATA_DIR aponta para a pasta persistente do chamador.
 func iniciarServidor(ctx context.Context, dest, tmp, bin, dados string) (string, func(), error) {
 	if dados == "" {
@@ -105,7 +129,7 @@ func iniciarServidor(ctx context.Context, dest, tmp, bin, dados string) (string,
 	ctxP, cancel := context.WithCancel(ctx)
 	cmd := exec.CommandContext(ctxP, bin)
 	cmd.Dir = dest
-	cmd.Env = append(os.Environ(), "PORT="+porta, "DATA_DIR="+dados, "ADMIN_USER=gate", "ADMIN_PASS=gate-"+porta)
+	cmd.Env = envServidor(porta, dados)
 	cmd.Stdout, cmd.Stderr = io.Discard, io.Discard
 	if err := cmd.Start(); err != nil {
 		cancel()

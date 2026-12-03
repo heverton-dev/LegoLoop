@@ -47,10 +47,10 @@ func (d Deps) agora() time.Time {
 	return time.Now()
 }
 
-// ExecutorGo é o Executor real. Só aceita go e govulncheck, usa exec.CommandContext
-// (AC-PROC-003), lê stdin do dispositivo nulo e junta stdout e stderr.
+// ExecutorGo é o Executor real. Aceita go, govulncheck e legoloop web-qa run, usa
+// exec.CommandContext (AC-PROC-003), lê stdin do dispositivo nulo e junta stdout e stderr.
 func ExecutorGo(ctx context.Context, dir, nome string, args ...string) (Saida, error) {
-	if nome != "go" && nome != "govulncheck" {
+	if !comandoPermitido(nome, args) {
 		return Saida{}, fmt.Errorf("%w: %q", ErrComandoNegado, nome)
 	}
 	cmd := exec.CommandContext(ctx, nome, args...)
@@ -68,6 +68,14 @@ func ExecutorGo(ctx context.Context, dir, nome string, args ...string) (Saida, e
 		return s, nil
 	}
 	return s, err
+}
+
+// comandoPermitido restringe os executáveis externos ao conjunto auditado do gate.
+func comandoPermitido(nome string, args []string) bool {
+	if nome == "go" || nome == "govulncheck" {
+		return true
+	}
+	return nome == "legoloop" && len(args) >= 2 && args[0] == "web-qa" && args[1] == "run"
 }
 
 // cortar limita o texto a limiteSaida bytes, em UTF-8 válido, e marca o corte.

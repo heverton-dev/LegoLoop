@@ -125,3 +125,22 @@ func TestExecutarOndaCriaORepoGitAntesDoClassificar(t *testing.T) {
 		t.Fatal("o repositório git deve existir antes do Classificar")
 	}
 }
+
+func TestExecutarOndaLimpaArtefatosParciaisDeAppReprovado(t *testing.T) {
+	cfg := ondaDeTeste(t, "alfa")
+	var r1 registroOnda
+	if _, err := ExecutarOnda(context.Background(), cfg, depsOnda(&r1, "alfa")); err == nil {
+		t.Fatal("esperava reprovação de alfa na primeira rodada")
+	}
+	dirAlfa := filepath.Join(cfg.Dest, "alfa")
+	if err := os.WriteFile(filepath.Join(dirAlfa, "fundacao.json"), []byte("{}"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	var r2 registroOnda
+	if _, err := ExecutarOnda(context.Background(), cfg, depsOnda(&r2, "")); err != nil {
+		t.Fatalf("esperava sucesso na retomada: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(dirAlfa, "fundacao.json")); !os.IsNotExist(err) {
+		t.Fatalf("fundacao.json parcial deveria ter sido removido antes da nova tentativa: %v", err)
+	}
+}

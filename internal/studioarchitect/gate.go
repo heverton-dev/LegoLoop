@@ -22,6 +22,8 @@ type OpcoesGate struct {
 	SemVuln string
 	// SemVisual dispensa a validação visual em 1280 e 390 px.
 	SemVisual string
+	// ComVisual executa `legoloop web-qa run` antes do gate quando visual.json falta.
+	ComVisual bool
 }
 
 // RodarGate executa o Quality Gate do nó n05 em cfg.Dest, grava gate.json e devolve
@@ -31,8 +33,12 @@ func RodarGate(ctx context.Context, cfg Config, op OpcoesGate, deps Deps) (Resul
 	if !slugValido(cfg.Slug) {
 		return ResultadoGate{}, fmt.Errorf("%w: %q", ErrSlugInvalido, cfg.Slug)
 	}
+	var errVisual error
+	if op.ComVisual && op.SemVisual == "" && problemaVisual(cfg.Dest) != "" {
+		errVisual = ExecutarVisual(ctx, cfg.Dest, deps)
+	}
 	res := ResultadoGate{Slug: cfg.Slug, Status: statusAprovado, Timestamp: deps.agora().UTC().Format(time.RFC3339)}
-	res.Checks = coletarChecks(ctx, cfg, op, deps)
+	res.Checks = coletarChecks(ctx, cfg, op, deps, errVisual)
 	for _, c := range res.Checks {
 		if c.Status == statusReprovado {
 			res.Status = statusReprovado
@@ -48,7 +54,7 @@ func RodarGate(ctx context.Context, cfg Config, op OpcoesGate, deps Deps) (Resul
 }
 
 // coletarChecks roda todos os checks, sem parar no primeiro que reprova.
-func coletarChecks(ctx context.Context, cfg Config, op OpcoesGate, deps Deps) []Check {
+func coletarChecks(ctx context.Context, cfg Config, op OpcoesGate, deps Deps, errVisual error) []Check {
 	d := cfg.Dest
 	var cs []Check
 	for _, c := range comandosDaFatia() {
@@ -61,7 +67,7 @@ func coletarChecks(ctx context.Context, cfg Config, op OpcoesGate, deps Deps) []
 		checarDockerfile(d), checarProibidos(d),
 		checarRaiz(ctx, deps, d),
 		checarVuln(ctx, deps, d, op.SemVuln),
-		checarVisual(d, op.SemVisual),
+		checarVisualComErro(d, op.SemVisual, errVisual),
 		checarGoVersao(d),
 		checarCabecalho(d), checarRodape(d), checarBotnav(d),
 		checarScrollbar(d), checarBorderLeft(d), checarAriaLive(d),
@@ -113,6 +119,14 @@ type visualRegistro struct {
 	Aprovado bool   `json:"aprovado"`
 	Larguras []int  `json:"larguras"`
 	Data     string `json:"data"`
+}
+
+func checarVisualComErro(dest, motivo string, errVisual error) Check {
+	c := checarVisual(dest, motivo)
+	if c.Status == statusReprovado && errVisual != nil {
+		c.Detalhe = errVisual.Error()
+	}
+	return c
 }
 
 // checarVisual exige visual.json aprovado em 1280 e 390 px. Sem ele, só um motivo

@@ -125,7 +125,7 @@ func appendInt(args []string, flagName string, v int) []string {
 
 // webQAExec localiza o script e delega ao runner (real ou injetado), devolvendo o exit code real.
 func webQAExec(ctx context.Context, fwd []string, d Deps) int {
-	script, err := findUpFrom(webQAScript)
+	script, err := localizarWebQAScript()
 	if err != nil {
 		return fail(d, fmt.Errorf("%s não encontrado a partir do diretório atual: %w", webQAScript, err))
 	}
@@ -136,8 +136,33 @@ func webQAExec(ctx context.Context, fwd []string, d Deps) int {
 	return runNode(ctx, full, d.Stdout, d.Stderr)
 }
 
+func localizarWebQAScript() (string, error) {
+	if dir, err := os.Getwd(); err == nil {
+		if p, err := findUpInDir(dir, webQAScript); err == nil {
+			return p, nil
+		}
+	}
+	if root := strings.TrimSpace(os.Getenv("LEGOLOOP_ROOT")); root != "" {
+		cand := filepath.Join(root, filepath.FromSlash(webQAScript))
+		if _, err := os.Stat(cand); err == nil {
+			return cand, nil
+		}
+	}
+	if exe, err := os.Executable(); err == nil {
+		if p, err := findUpInDir(filepath.Dir(exe), webQAScript); err == nil {
+			return p, nil
+		}
+	}
+	return "", os.ErrNotExist
+}
+
 func runNode(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	cmd := exec.CommandContext(ctx, "node", args...)
+	if len(args) > 0 {
+		if dir := repoDirDeScript(args[0]); dir != "" {
+			cmd.Dir = dir
+		}
+	}
 	cmd.Stdout, cmd.Stderr, cmd.Stdin = stdout, stderr, os.Stdin
 	err := cmd.Run()
 	var ee *exec.ExitError
@@ -151,12 +176,23 @@ func runNode(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	return 1
 }
 
+func repoDirDeScript(script string) string {
+	if script == "" {
+		return ""
+	}
+	return filepath.Dir(filepath.Dir(filepath.Dir(script)))
+}
+
 // findUpFrom sobe a partir do diretório atual até achar o caminho relativo informado.
 func findUpFrom(rel string) (string, error) {
 	dir, err := os.Getwd()
 	if err != nil {
 		return "", err
 	}
+	return findUpInDir(dir, rel)
+}
+
+func findUpInDir(dir, rel string) (string, error) {
 	for {
 		cand := filepath.Join(dir, filepath.FromSlash(rel))
 		if _, err := os.Stat(cand); err == nil {

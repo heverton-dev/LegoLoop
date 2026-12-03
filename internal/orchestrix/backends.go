@@ -360,7 +360,7 @@ func trimStderr(b []byte) string {
 func sterileEnv(getenv func(string) string) []string {
 	keys := []string{"PATH", "PATHEXT", "SYSTEMROOT", "SYSTEMDRIVE", "WINDIR", "COMSPEC",
 		"HOME", "USERPROFILE", "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "TMPDIR", "LANG",
-		"CLAUDE_CONFIG_DIR"}
+		"CLAUDE_CONFIG_DIR", "LEGOLOOP_ROOT"}
 	env := []string{"NoDefaultCurrentDirectoryInExePath=1"}
 	for _, k := range keys {
 		if v := getenv(k); v != "" {

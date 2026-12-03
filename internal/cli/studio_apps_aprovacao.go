@@ -12,6 +12,8 @@ import (
 type opcoesHarness struct {
 	timeout      time.Duration
 	aprovarSpecs bool
+	semVuln      string
+	semVisual    string
 }
 
 const orientacaoSemTerminal = `studio-apps harness: a aprovação das especificações é do operador e não há terminal aqui.

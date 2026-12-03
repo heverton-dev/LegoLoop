@@ -92,6 +92,7 @@ O gate roda 23 checks e grava `gate.json`: `go-vet`, `go-test-race`, `arch-vsa`,
 ## Armadilhas
 - Não renomeie identificadores legados: tokens `--kf-*`, headers `X-KF-*`, variáveis `KF_*`, cookie `kf_launcher_session` e `window.KF`.
 - Não reescreva `/` para `/index.html` antes do `http.FileServer`. Sirva `index.html` com `fs.ReadFile` (AC-HTTP-001).
+- Use `HOST` (padrão `127.0.0.1`) e `net.JoinHostPort(host, port)` no `http.Server` (e `ENV HOST=0.0.0.0` no `Dockerfile`) para nunca disparar pop-up do Firewall do Windows localmente.
 - O `//go:embed web` só enxerga pastas abaixo do pacote que o declara. Em `cmd/server/` ele não alcança o `web/` da raiz. Declare o embed em um pacote na raiz ou dentro de `web/`.
 - O template de stack traz o domínio de exemplo `vpsconexao.org`. Use `--dominio-base` para trocar.
 - Guarde estado volátil fora desta skill e do `AGENTS.md`: cores em `PALETA_CORES_SUITE.md`, progresso no arquivo de handoff.

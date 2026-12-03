@@ -14,7 +14,7 @@ import (
 
 func TestArgsDoArchitectAprovaEmLoteSoQuandoOOperadorPediu(t *testing.T) {
 	app := studioapps.AppHarness{Slug: "agenda", Dir: t.TempDir(), SpecApp: "s.md", Bastao: "b.md", Mestre: "m.md"}
-	sem, com := argsDoArchitect(app, "micro", false), argsDoArchitect(app, "micro", true)
+	sem, com := argsDoArchitect(app, "micro", opcoesHarness{}), argsDoArchitect(app, "micro", opcoesHarness{aprovarSpecs: true})
 	if slices.Contains(sem, "APROVADO_POR=operador") || slices.Contains(sem, "--yes") {
 		t.Fatal("sem o aceite do operador, o n03 não recebe o aprovo")
 	}

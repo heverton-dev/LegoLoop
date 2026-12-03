@@ -137,3 +137,18 @@ func TestLinkedParentCreatesNothing(t *testing.T) {
 		t.Fatalf("diretórios reais aninhados deveriam ser criados: %v", err)
 	}
 }
+
+func TestSterileEnvPreservaLegoloopRoot(t *testing.T) {
+	env := sterileEnv(func(k string) string {
+		if k == "LEGOLOOP_ROOT" {
+			return `C:\LegoLoop`
+		}
+		return ""
+	})
+	for _, kv := range env {
+		if kv == `LEGOLOOP_ROOT=C:\LegoLoop` {
+			return
+		}
+	}
+	t.Fatalf("sterileEnv deveria preservar LEGOLOOP_ROOT: %v", env)
+}

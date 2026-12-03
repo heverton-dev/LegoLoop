@@ -323,7 +323,7 @@ func checarScrollbar(dest string) Check {
 	c := varrerWeb(dest, regraWeb{
 		id:     "web-scrollbar",
 		exts:   []string{".css"},
-		rotulo: "scrollbar fora da Lei 13",
+		rotulo: "scrollbar fora da Lei 13 (use width/height<=3px, scrollbar-width:thin e var(--kf-scroll-thumb))",
 		linhas: scrollbarFora,
 	})
 	if c.Status == statusReprovado {
