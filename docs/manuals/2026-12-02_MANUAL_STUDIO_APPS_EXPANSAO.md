@@ -145,10 +145,9 @@ legoloop studio-apps encerrar --onda onda-despesas --confirmar            # só 
 
 ## 13. Aprovação das especificações no harness
 
-O architect tem um só Stop-Gate: a aprovação da especificação (n02). Quem aprova é o operador, no terminal onde o comando roda.
+O architect não tem Stop-Gate. O n02 usa modelo e escreve `especificacao.md`; nenhum humano responde dentro dele. O aprovo do operador entra no n03: o harness passa `--var APROVADO_POR=operador` e o `studio-architect fundacao --aprovado-por` grava `especificacao.json` com `aprovado: true`, a data e o operador. O n03 grava por cima do que o modelo escreveu, então o modelo nunca aprova por conta própria. Sem a variável, o n03 recusa.
 
-- No terminal: `legoloop studio-apps harness --onda NOME --bastao ARQ` pergunta uma vez "Aprovar as especificações de todos os apps da onda de uma vez? [S/n]". S aprova o lote e o harness segue sozinho. `n` pede a aprovação app por app, com o aviso "digite S e Enter neste terminal".
+- No terminal: `legoloop studio-apps harness --onda NOME --bastao ARQ` pergunta uma vez "Aprovar as especificações de todos os apps da onda de uma vez? [S/n]". S aprova o lote e o harness segue sozinho. `n` cancela sem fabricar nada. O Git Bash entrega o teclado como pipe, e o harness aceita isso.
 - Pelo agente (sem teclado): o comando sai com 3 e imprime o comando exato. O agente pergunta ao operador no chat e, com o sim dele, roda de novo com `--aprovar-specs`. Se o operador preferir, cola o comando no terminal. O agente nunca aprova por ele.
-- Se o agente rodar `legoloop exec` na mão, o Stop-Gate imprime "Agente sem teclado" com a mesma orientação (`--yes` depois do sim no chat). Entrada fechada sem resposta nunca aprova.
-- Com `--aprovar-specs`: aceite explícito do lote, sem pergunta. Vale só depois da autorização do operador.
+- Se o agente rodar `legoloop exec` na mão com um Stop-Gate qualquer, o prompt imprime "Agente sem teclado" com a mesma orientação (`--yes` depois do sim no chat). Entrada fechada sem resposta nunca aprova.
 - A retomada continua igual: app aprovado com o zip intacto não volta ao architect.

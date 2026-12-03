@@ -60,14 +60,14 @@ legoloop studio-architect fundacao --slug agenda --dest . --dominio-base exemplo
 legoloop studio-architect fatia --fatia pedidos --dest .
 legoloop studio-architect gate --slug agenda --dest . --empacotar
 ```
-Pelo Processo: `legoloop exec legoloop-studio-architect --workdir <pasta do projeto> --var SLUG=agenda --var PORTE=medio --var LEGADO=false --var SPEC_APP= --var BASTAO= --var SPEC_MESTRE= --var DOMINIO_BASE= --var SEM_VULN= --var SEM_VISUAL= --allow-scripts --allow-unit-no`. Nunca use `--yes`: ele aprova os Stop-Gates sem o operador. No modo harness, passe os caminhos em `SPEC_APP`, `BASTAO` e `SPEC_MESTRE`; o n01 grava o SHA-256 de cada um em `porte.json`, e `legoloop studio-architect especificacao --harness` só aprova com os três presentes e com o hash conferido.
+Pelo Processo: `legoloop exec legoloop-studio-architect --workdir <pasta do projeto> --var SLUG=agenda --var PORTE=medio --var LEGADO=false --var SPEC_APP= --var BASTAO= --var SPEC_MESTRE= --var DOMINIO_BASE= --var SEM_VULN= --var SEM_VISUAL= --var APROVADO_POR=operador --allow-scripts --allow-unit-no`. Use `APROVADO_POR=operador` só depois do sim do operador. Sem a variável, o n03 recusa: não há aprovo. No modo harness, passe os caminhos em `SPEC_APP`, `BASTAO` e `SPEC_MESTRE`; o n01 grava o SHA-256 de cada um em `porte.json`, e `legoloop studio-architect especificacao --harness` só aprova com os três presentes e com o hash conferido.
 
 ## Como executar os nós com LLM
 **n02, especificar:**
 1. Escreva `especificacao.md` com 4 títulos de nível 2: árvore VSA; entidades, erros de domínio e interfaces; persistência e migrações; rotas HTTP e `studio-app.json`. Cada seção precisa de texto.
 2. Com `--legado`, inclua a seção Matriz de Rastreabilidade. A tabela traz origem, destino, status e justificativa. O status é Migrado, Edge PWA, Adiado ou Descartado. Adiado e Descartado exigem justificativa.
-3. Mostre a especificação ao operador e peça `[1] seguir | [2] personalizar | [0] cancelar`.
-4. Com `[1]`, grave `especificacao.json` com `{"aprovado": true, "data": "<UTC em RFC 3339>"}`.
+3. **Dentro do Processo (`legoloop exec`), pare aqui.** Você roda sem humano: não espere resposta e nunca grave `aprovado: true`. O aprovo do operador entra no n03 pela variável `APROVADO_POR`, e o n03 grava `especificacao.json` por cima de qualquer coisa que você escrever.
+4. **Fora do Processo (sessão interativa com o operador):** mostre a especificação e peça `[1] seguir | [2] personalizar | [0] cancelar`. Com `[1]`, grave `especificacao.json` com `{"aprovado": true, "data": "<UTC em RFC 3339>"}`.
 
 **n04, fatias:** implemente uma fatia por vez com `handler.go`, `service.go`, `repository.go`, `model.go` e `service_test.go`. Rode `legoloop studio-architect fatia --fatia <dominio>` e só siga com a fatia verde. O resultado acumula em `fatias.json`.
 

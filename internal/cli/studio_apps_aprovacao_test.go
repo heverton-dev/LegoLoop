@@ -14,11 +14,35 @@ import (
 
 func TestArgsDoArchitectAprovaEmLoteSoQuandoOOperadorPediu(t *testing.T) {
 	app := studioapps.AppHarness{Slug: "agenda", Dir: t.TempDir(), SpecApp: "s.md", Bastao: "b.md", Mestre: "m.md"}
-	if slices.Contains(argsDoArchitect(app, "micro", false), "--yes") {
-		t.Fatal("sem o aceite do operador, cada app pede o seu Stop-Gate")
+	sem, com := argsDoArchitect(app, "micro", false), argsDoArchitect(app, "micro", true)
+	if slices.Contains(sem, "APROVADO_POR=operador") || slices.Contains(sem, "--yes") {
+		t.Fatal("sem o aceite do operador, o n03 não recebe o aprovo")
 	}
-	if !slices.Contains(argsDoArchitect(app, "micro", true), "--yes") {
-		t.Fatal("com o aceite do lote, o architect recebe --yes")
+	if !slices.Contains(com, "APROVADO_POR=operador") {
+		t.Fatalf("com o aceite do lote, o architect recebe APROVADO_POR: %v", com)
+	}
+	if slices.Contains(com, "--yes") {
+		t.Fatal("--yes não entra: o architect não tem Stop-Gate")
+	}
+}
+
+func TestHarnessComRespostaNCancelaSemRodarOArchitect(t *testing.T) {
+	_, args := ondaNoDisco(t)
+	leitor, escritor, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer leitor.Close()
+	if _, err := escritor.WriteString("n\n"); err != nil {
+		t.Fatal(err)
+	}
+	if err := escritor.Close(); err != nil {
+		t.Fatal(err)
+	}
+	var out, errBuf bytes.Buffer
+	code := cmdStudioApps(context.Background(), args, Deps{Stdin: leitor, Stdout: &out, Stderr: &errBuf})
+	if code != 0 || !strings.Contains(out.String(), "cancelado") {
+		t.Fatalf("n cancela: code=%d out=%s err=%s", code, out.String(), errBuf.String())
 	}
 }
 

@@ -30,6 +30,10 @@ func studioAppsHarness(ctx context.Context, args []string, d Deps) int {
 			fmt.Fprintf(d.Stderr, "Comando: legoloop studio-apps harness %s\n", strings.Join(args, " "))
 			return code
 		}
+		if !aprovar {
+			fmt.Fprintln(d.Stdout, "cancelado: o operador não aprovou as especificações; nenhum app foi fabricado")
+			return 0
+		}
 		deps.Fabricar = fabricarComArchitect(d, op.timeout, aprovar, exeAtual(), nil)
 	}
 	rec, err := studioapps.ExecutarOnda(ctx, cfg, deps)
@@ -97,15 +101,15 @@ func absDe(f func(string) (string, error), p string) string {
 	return p
 }
 
-// argsDoArchitect monta os argumentos do `legoloop exec`. O --yes só entra com o aceite do operador (aprovar):
-// o único Stop-Gate do architect é a aprovação da especificação.
+// argsDoArchitect monta os argumentos do `legoloop exec`. O architect não tem Stop-Gate: o n02 usa modelo e o
+// aprovo do operador entra no n03 pela variável APROVADO_POR, que só vai com o aceite do operador (aprovar).
 func argsDoArchitect(app studioapps.AppHarness, porte string, aprovar bool) []string {
 	args := []string{"exec", "legoloop-studio-architect", "--workdir", app.Dir,
 		"--var", "SLUG=" + app.Slug, "--var", "PORTE=" + porte, "--var", "LEGADO=false",
 		"--var", "SPEC_APP=" + abs(app.SpecApp), "--var", "BASTAO=" + abs(app.Bastao), "--var", "SPEC_MESTRE=" + abs(app.Mestre),
 		"--var", "DOMINIO_BASE=", "--var", "SEM_VULN=", "--var", "SEM_VISUAL=", "--allow-scripts", "--allow-unit-no"}
 	if aprovar {
-		args = append(args, "--yes")
+		args = append(args, "--var", "APROVADO_POR=operador")
 	}
 	return args
 }

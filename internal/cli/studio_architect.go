@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/studioarchitect"
 )
@@ -23,7 +24,7 @@ func usoStudioArchitect() string {
 Subcomandos (um por nó do Processo legoloop-studio-architect):
   classificar    n01: grava porte.json           --slug PALAVRA --porte %s [--legado] [--edge] [--spec-app ARQ] [--bastao ARQ]
   especificacao  gate do n02: confere especificacao.md e a aprovação em especificacao.json  [--legado]
-  fundacao       n03: cria os templates e internal/platform/  --slug PALAVRA [--dominio-base DOMINIO] [--force] [--legado]
+  fundacao       n03: grava o aprovo do operador e cria os templates e internal/platform/  --slug PALAVRA [--aprovado-por OPERADOR] [--dominio-base DOMINIO] [--force] [--legado]
   fatia          gate do n04: go vet, go test -race e arch_test de uma fatia  --fatia NOME
   gate           n05: Quality Gate  --slug PALAVRA [--sem-vuln MOTIVO] [--sem-visual MOTIVO] [--empacotar]
   empacotar      n05: grava studio-<slug>.zip  --slug PALAVRA
@@ -148,6 +149,7 @@ func saEspecificacao(args []string, d Deps) int {
 	fs := saNovoFlagSet("especificacao", d, &e)
 	fs.BoolVar(&e.cfg.Legado, "legado", false, "exige a Matriz de Rastreabilidade")
 	harness := fs.Bool("harness", false, "modo harness: exige spec_app, bastao e spec_mestre em porte.json, com SHA-256 que confere")
+	semAprovo := fs.Bool("sem-aprovo", false, "confere só a estrutura de especificacao.md (verificação do n02; o aprovo do operador entra no n03)")
 	if !e.analisar(fs, args, d) {
 		return 2
 	}
@@ -158,6 +160,9 @@ func saEspecificacao(args []string, d Deps) int {
 	}
 	if err := studioarchitect.ValidarEspecificacao(e.cfg.Dest, e.cfg.Legado); err != nil {
 		return saErro(d, err)
+	}
+	if *semAprovo {
+		return saEmitir(d, e.emJSON, map[string]bool{"valida": true}, "studio-architect especificacao: estrutura válida")
 	}
 	if err := studioarchitect.VerificarAprovacao(e.cfg.Dest); err != nil {
 		return saErro(d, err)
@@ -172,11 +177,17 @@ func saFundacao(args []string, d Deps) int {
 	fs.StringVar(&e.cfg.Dominio, "dominio-base", "", "domínio base que substitui o do template")
 	fs.BoolVar(&e.cfg.Force, "force", false, "sobrescreve arquivos existentes")
 	fs.BoolVar(&e.cfg.Legado, "legado", false, "exige a Matriz de Rastreabilidade")
+	aprovadoPor := fs.String("aprovado-por", "", "operador que aprovou a especificação: grava o aprovo em especificacao.json (o n02 usa modelo e não aprova)")
 	if !e.analisar(fs, args, d) {
 		return 2
 	}
 	if err := studioarchitect.ValidarEspecificacao(e.cfg.Dest, e.cfg.Legado); err != nil {
 		return saErro(d, err)
+	}
+	if strings.TrimSpace(*aprovadoPor) != "" {
+		if err := studioarchitect.GravarAprovacao(e.cfg.Dest, *aprovadoPor, time.Now); err != nil {
+			return saErro(d, err)
+		}
 	}
 	f, err := studioarchitect.Fundar(e.cfg)
 	if err != nil {

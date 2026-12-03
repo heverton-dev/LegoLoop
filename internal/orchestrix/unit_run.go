@@ -264,7 +264,11 @@ func (o *Orchestrix) unitCommand(ctx context.Context, n dag.Node, dir string) ([
 	if err != nil {
 		return nil, 0, err
 	}
-	return o.spawn(ctx, bin, o.expandArgs(n.Command[1:]), dir, nil)
+	out, stderrOut, code, err := o.spawnEnvCaptured(ctx, bin, o.expandArgs(n.Command[1:]), dir, nil, nil)
+	if err != nil {
+		return nil, code, appendStderr(err, stderrOut)
+	}
+	return append(out, stderrOut...), code, nil
 }
 
 // maxRedBytes limita a saída vermelha do command que entra no prompt.

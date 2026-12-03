@@ -147,8 +147,9 @@ func ValidarEspecificacao(dest string, legado bool) error {
 
 // aprovacao é o conteúdo mínimo de especificacao.json.
 type aprovacao struct {
-	Aprovado bool   `json:"aprovado"`
-	Data     string `json:"data"`
+	Aprovado    bool   `json:"aprovado"`
+	Data        string `json:"data"`
+	AprovadoPor string `json:"aprovado_por,omitempty"`
 }
 
 // VerificarAprovacao confere a aprovação humana em dest/especificacao.json.

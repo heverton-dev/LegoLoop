@@ -31,7 +31,7 @@ func aprovacaoDoLote(d Deps, flag, interativo bool) (bool, int) {
 		return false, 3
 	}
 	fmt.Fprintln(d.Stdout, "Agente sem teclado: não espere e não aprove por ele. Pergunte ao operador no chat e, com o sim dele, rode o mesmo comando com --aprovar-specs.")
-	fmt.Fprint(d.Stdout, "Aprovar as especificações de todos os apps da onda de uma vez? [S/n] (n = aprovar app por app): ")
+	fmt.Fprint(d.Stdout, "Aprovar as especificações de todos os apps da onda de uma vez? [S/n] (n = cancelar): ")
 	linha, leu := lerLinhaSemBuffer(d.Stdin)
 	if !leu {
 		fmt.Fprintln(d.Stdout)

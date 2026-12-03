@@ -364,3 +364,51 @@ func TestStudioArchitectEspecificacaoHarnessExigeAsTresEntradas(t *testing.T) {
 		t.Fatalf("spec mestre sumiu: %d", code)
 	}
 }
+
+// O n02 usa modelo e nenhum humano responde nele: o aprovo do operador entra no n03 por --aprovado-por.
+func TestStudioArchitectFundacaoComAprovadoPorGravaOAprovoEFunda(t *testing.T) {
+	dest := t.TempDir()
+	escreverSA(t, dest, "especificacao.md", especCLI)
+	escreverSA(t, dest, "especificacao.json", `{"aprovado": false}`)
+	code, _, errOut := rodarSA(t, nil, "fundacao", "--slug", "agenda", "--dest", dest, "--aprovado-por", "operador", "--json")
+	if code != 0 {
+		t.Fatalf("code=%d err=%s", code, errOut)
+	}
+	raw, _ := os.ReadFile(filepath.Join(dest, "especificacao.json"))
+	if !strings.Contains(string(raw), `"aprovado_por": "operador"`) || !strings.Contains(string(raw), `"aprovado": true`) {
+		t.Fatalf("aprovo do operador não gravado: %s", raw)
+	}
+}
+
+func TestStudioArchitectFundacaoSemAprovadoPorNaoAprovaSozinha(t *testing.T) {
+	dest := t.TempDir()
+	escreverSA(t, dest, "especificacao.md", especCLI)
+	escreverSA(t, dest, "especificacao.json", `{"aprovado": false}`)
+	if code, _, errOut := rodarSA(t, nil, "fundacao", "--slug", "agenda", "--dest", dest, "--aprovado-por", ""); code != 1 || !strings.Contains(errOut, "sem aprova") {
+		t.Fatalf("sem operador não funda: code=%d err=%s", code, errOut)
+	}
+}
+
+func TestStudioArchitectFundacaoComAprovadoPorExigeEspecificacaoValida(t *testing.T) {
+	dest := t.TempDir()
+	escreverSA(t, dest, "especificacao.md", "# vazio\n")
+	if code, _, _ := rodarSA(t, nil, "fundacao", "--slug", "agenda", "--dest", dest, "--aprovado-por", "operador"); code != 1 {
+		t.Fatalf("aprovar não dispensa a especificação válida: %d", code)
+	}
+	if _, err := os.Stat(filepath.Join(dest, "especificacao.json")); err == nil {
+		t.Fatal("não grava o aprovo de especificação inválida")
+	}
+}
+
+// O n02 verifica so a estrutura da especificacao: o aprovo do operador so entra no n03.
+func TestStudioArchitectEspecificacaoSemAprovoValidaSoAEstrutura(t *testing.T) {
+	dest := t.TempDir()
+	escreverSA(t, dest, "especificacao.md", especCLI)
+	if code, _, errOut := rodarSA(t, nil, "especificacao", "--sem-aprovo", "--dest", dest); code != 0 {
+		t.Fatalf("estrutura valida sem aprovo deve passar: code=%d err=%s", code, errOut)
+	}
+	escreverSA(t, dest, "especificacao.md", "# vazio\n")
+	if code, _, errOut := rodarSA(t, nil, "especificacao", "--sem-aprovo", "--dest", dest); code != 1 || !strings.Contains(errOut, "incompleta") {
+		t.Fatalf("estrutura incompleta reprova mesmo sem aprovo: code=%d err=%s", code, errOut)
+	}
+}
