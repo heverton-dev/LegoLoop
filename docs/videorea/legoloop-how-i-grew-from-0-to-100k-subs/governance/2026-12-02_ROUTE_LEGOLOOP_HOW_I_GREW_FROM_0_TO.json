@@ -12,61 +12,56 @@
       "type": "script"
     },
     {
-      "id": "n02_step-1-is-setting-your",
+      "id": "n02_1-definir-dire-o-do-ca",
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       },
       "status": "PENDING",
       "type": "skill"
     },
     {
-      "id": "n03_step-2-is-all-about",
+      "id": "n03_2-perfil-do-espectador",
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       },
       "status": "PENDING",
       "type": "skill"
     },
     {
-      "id": "n04_step-2-is-scripting-yo",
+      "id": "n04_3-roteirizar-para-rete",
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       },
       "status": "PENDING",
       "type": "skill"
     },
     {
-      "id": "n05_rule-number-one-before",
+      "id": "n05_4-criar-empacotamento",
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       },
       "status": "PENDING",
       "type": "skill"
     },
     {
-      "id": "n06_rule-number-two-kill-e",
+      "id": "n06_5-testar-miniaturas-us",
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
-      },
-      "status": "PENDING",
-      "type": "skill"
-    },
-    {
-      "id": "n07_rule-number-three-cut",
-      "routing": {
-        "effort": "medium",
-        "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       },
       "status": "PENDING",
       "type": "skill"

@@ -148,6 +148,7 @@ legoloop studio-apps encerrar --onda onda-despesas --confirmar            # só 
 O architect tem um só Stop-Gate: a aprovação da especificação (n02). Quem aprova é o operador, no terminal onde o comando roda.
 
 - No terminal: `legoloop studio-apps harness --onda NOME --bastao ARQ` pergunta uma vez "Aprovar as especificações de todos os apps da onda de uma vez? [S/n]". S aprova o lote e o harness segue sozinho. `n` pede a aprovação app por app, com o aviso "digite S e Enter neste terminal".
-- Pelo agente (sem teclado): o comando sai com 3 e imprime o comando exato para o operador colar no terminal. O agente nunca aprova por ele.
+- Pelo agente (sem teclado): o comando sai com 3 e imprime o comando exato. O agente pergunta ao operador no chat e, com o sim dele, roda de novo com `--aprovar-specs`. Se o operador preferir, cola o comando no terminal. O agente nunca aprova por ele.
+- Se o agente rodar `legoloop exec` na mão, o Stop-Gate imprime "Agente sem teclado" com a mesma orientação (`--yes` depois do sim no chat). Entrada fechada sem resposta nunca aprova.
 - Com `--aprovar-specs`: aceite explícito do lote, sem pergunta. Vale só depois da autorização do operador.
 - A retomada continua igual: app aprovado com o zip intacto não volta ao architect.

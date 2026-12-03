@@ -27,9 +27,10 @@ Agente roda `legoloop studio-apps iniciar --json`. Sem `--modo`, `--chat` ou `--
 
 ## Regra para agentes: aprovação das especificações no harness (exit 3)
 O `studio-apps harness` precisa da aprovação do operador para a especificação de cada app. Agente não tem teclado, então o comando sai com **3** e imprime o comando exato. Isso não é erro.
-1. Diga ao operador, em uma frase: rode o comando impresso no seu terminal. O harness pergunta **uma vez** "Aprovar as especificações de todos os apps?" e segue sozinho. Responda S só se aprovar o lote.
-2. Se o operador já autorizou o lote na conversa, rode o mesmo comando com `--aprovar-specs`. Nunca use essa flag sem a autorização dele.
-3. Com `n` na pergunta, cada app pede a sua aprovação (`digite S e Enter neste terminal`).
+1. **Caminho padrão: aprovação no chat.** Pergunte ao operador, em uma frase, se aprova as especificações do lote. Com o sim dele, rode o mesmo comando com `--aprovar-specs`. Nunca use essa flag sem o sim dele.
+2. Nunca mande o operador digitar S no terminal dentro de um comando `legoloop exec` seu: o seu terminal não tem teclado. Nunca rode `legoloop exec legoloop-studio-architect` na mão; use sempre o `studio-apps harness`.
+3. Se o operador preferir, ele roda o comando impresso no terminal dele. O harness pergunta **uma vez** e segue sozinho. Com `n`, cada app pede a sua aprovação.
+4. Se um Stop-Gate aparecer num `legoloop exec` qualquer, o aviso "Agente sem teclado" diz o mesmo: mostre o `especificacao.md` no chat e, com o sim do operador, rode de novo com `--yes`.
 
 ## Pasta única de artefatos (regra inegociável)
 Tudo que o macroprocesso gera fica em **uma pasta só**: `projetos/studio-apps/<onda>/<nó>/` (ignorada pelo git). Nunca grave na raiz do repositório, nem em `harness_out`, `onda_*`, `research`, `pacotes` ou `saida-gemini`.

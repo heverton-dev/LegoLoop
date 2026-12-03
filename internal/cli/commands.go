@@ -226,14 +226,20 @@ func parseRunFlags(nome string, args []string, d Deps) (runFlags, error) {
 	return f, fs.Parse(args)
 }
 
+// avisoAoAgente orienta o agente que não tem teclado: a aprovação é do operador e acontece no chat.
+const avisoAoAgente = "Agente sem teclado: não espere e não aprove por ele. Mostre o especificacao.md ao operador no chat, pergunte se aprova e, com o sim dele, rode o mesmo comando de novo com --yes."
+
 type terminalPrompter struct {
 	reader *bufio.Reader
 	out    io.Writer
 }
 
 func (tp *terminalPrompter) Prompt(msg string) (bool, error) {
-	fmt.Fprintf(tp.out, "\n🛑 [STOP-GATE INTERATIVO] %s\nAprovação sua necessária: digite S e Enter neste terminal.\nConfirmar execução? [S/n]: ", msg)
+	fmt.Fprintf(tp.out, "\n🛑 [STOP-GATE INTERATIVO] %s\nAprovação sua necessária: digite S e Enter neste terminal.\n%s\nConfirmar execução? [S/n]: ", msg, avisoAoAgente)
 	ans, err := tp.reader.ReadString('\n')
+	if errors.Is(err, io.EOF) && ans == "" {
+		return false, errors.New("sem resposta do operador: " + avisoAoAgente)
+	}
 	if err != nil && !errors.Is(err, io.EOF) {
 		return false, err
 	}

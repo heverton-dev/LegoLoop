@@ -17,7 +17,7 @@ type opcoesHarness struct {
 const orientacaoSemTerminal = `studio-apps harness: a aprovação das especificações é do operador e não há terminal aqui.
 Agente: não aprove por ele. Peça ao operador rodar o comando abaixo no seu terminal (Git Bash ou PowerShell) na pasta do repositório.
 O harness pergunta uma vez se aprova as especificações de todos os apps e segue sozinho.
-Se o operador já autorizou o lote nesta conversa, rode o mesmo comando com --aprovar-specs.
+Mais simples: pergunte ao operador no chat se aprova as especificações do lote. Com o sim dele, rode o mesmo comando com --aprovar-specs.
 `
 
 // aprovacaoDoLote decide se o architect roda com --yes. A flag --aprovar-specs vale como aceite do operador.
@@ -30,6 +30,7 @@ func aprovacaoDoLote(d Deps, flag, interativo bool) (bool, int) {
 		fmt.Fprint(d.Stderr, orientacaoSemTerminal)
 		return false, 3
 	}
+	fmt.Fprintln(d.Stdout, "Agente sem teclado: não espere e não aprove por ele. Pergunte ao operador no chat e, com o sim dele, rode o mesmo comando com --aprovar-specs.")
 	fmt.Fprint(d.Stdout, "Aprovar as especificações de todos os apps da onda de uma vez? [S/n] (n = aprovar app por app): ")
 	linha, leu := lerLinhaSemBuffer(d.Stdin)
 	if !leu {

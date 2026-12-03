@@ -350,3 +350,49 @@ Diretrizes técnicas para operar **%s** sem dependência comercial:
 %s
 %s`, slug, promptsSec, diagSec)
 }
+
+func buildNodeSubSkillMD(slug string, n dynamicNode, r *CurationReport, in bundleInsight) string {
+	toolsSec := formatBulletSection("## Ferramentas Soberanas Aplicáveis", formatToolSummaryLines(r), "Usar peças nativas do LegoLoop.")
+	ctxIn := strings.Join(n.ContextIn, ", ")
+	return fmt.Sprintf(`---
+name: %s
+description: Etapa executável %q do Processo %s.
+consumes: %s
+produces: %s
+---
+# Executor de Etapa: %s
+
+## Papel desta Etapa
+Você NÃO está resumindo um vídeo — você está **EXECUTANDO** esta etapa para produzir o entregável final pronto para uso, seguindo o método de **%s** (%s).
+Caso nenhum tema específico tenha sido fornecido em variáveis, aplique o método para um projeto real de demonstração no nicho principal identificado no briefing (ex.: canal de criação audiovisual e automação com IA soberana).
+
+## Etapa Alvo
+* **Etapa:** %s
+* **Peça do Cofre Associada:** %s
+* **Entradas em Contexto:** %s
+
+%s
+## Regras Obrigatórias da Entrega
+1. Escreva **exclusivamente em português (PT-BR)**, direto para o arquivo `+"`%s`"+`.
+2. Produza **material prático completo e pronto para execução** (ex.: blueprint com nicho, persona e formatos; ou roteiro completo com gancho de 15s e pontes; ou 3 títulos pesquisáveis + prompts detalhados de imagem 3D e SVG procedural de thumbnail; ou plano estruturado de Teste A/B).
+3. Mínimo de **150 palavras** em seções estruturadas com Markdown limpo, sem nenhum TODO ou placeholder.
+`, n.ID, n.Name, slug, ctxIn, n.Output["artifact"], n.Name,
+		in.VideoTitle, in.VideoURL, n.Name, n.Peca, ctxIn, toolsSec, n.Output["artifact"])
+}
+
+func buildMethodBriefingMD(slug string, r *CurationReport, in bundleInsight) string {
+	stepsSec := formatBulletSection("## Etapas Sequenciais do Método", in.Steps, "Executar método principal do vídeo.")
+	promptsSec := formatBulletSection("## Prompts e Regras Ocultas Extraídas", in.Prompts, "Aplicar boas práticas descritas na síntese.")
+	toolsSec := formatBulletSection("## Stack Soberana Disponível (R$ 0,00/mes)", formatToolSummaryLines(r), "Usar peças locais LegoLoop.")
+	return fmt.Sprintf(`# Briefing Técnico do Método: %s
+
+* **Vídeo de Origem:** %s (%s)
+* **Processo:** %s
+
+## Síntese Executiva do Método
+%s
+
+%s
+%s
+%s`, in.VideoTitle, in.VideoTitle, in.VideoURL, slug, fallbackSummary(in), stepsSec, promptsSec, toolsSec)
+}

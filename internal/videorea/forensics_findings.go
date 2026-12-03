@@ -41,9 +41,13 @@ func appendUnique(list []string, item string) []string {
 	return append(list, item)
 }
 
-// applyBrainFindings lê as linhas CONCEITO, PROCESSO e REPOSITORIO da resposta do cérebro.
-func applyBrainFindings(d *ForensicsDossier, clean string) {
+// applyBrainFindings lê as linhas PASSO, CONCEITO, PROCESSO e REPOSITORIO da resposta do cérebro.
+func applyBrainFindings(d *ForensicsDossier, clean string, brainSteps *[]string) {
 	switch {
+	case strings.HasPrefix(clean, "PASSO:"):
+		if val := strings.TrimSpace(strings.TrimPrefix(clean, "PASSO:")); val != "" {
+			*brainSteps = appendUnique(*brainSteps, val)
+		}
 	case strings.HasPrefix(clean, "CONCEITO:"):
 		d.Concepts = appendUnique(d.Concepts, strings.TrimSpace(strings.TrimPrefix(clean, "CONCEITO:")))
 	case strings.HasPrefix(clean, "PROCESSO:"):

@@ -1,11 +1,12 @@
 {
-  "timestamp": "2026-12-03T00:17:57Z",
+  "timestamp": "2026-12-03T00:39:12Z",
   "pipeline_name": "legoloop-how-i-grew-from-0-to-100k-subs",
   "total_tokens": {
-    "input": 0,
-    "output": 0
+    "input": 10,
+    "output": 9521,
+    "cost_usd": 0.30491290000000004
   },
-  "nodes_passed": 0,
-  "nodes_failed": 1,
-  "first_pass_yield": 0
+  "nodes_passed": 7,
+  "nodes_failed": 0,
+  "first_pass_yield": 1
 }

@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/brain"
+	"github.com/heverton-dev/LegoLoop/internal/provider"
 	"github.com/heverton-dev/LegoLoop/internal/videorea"
 )
 
@@ -63,8 +64,22 @@ func resolveBrain(ctx context.Context, modelFlag, effortFlag string, d Deps) (br
 	if effortFlag != "" {
 		opts = append(opts, brain.WithEffort(brain.Effort(effortFlag)))
 	}
-	b, _, err := brain.Pick(inv, modelFlag, opts...)
+	chosen := modelFlag
+	if chosen == "" {
+		chosen = pickPreferredVideoReaModel(inv)
+	}
+	b, _, err := brain.Pick(inv, chosen, opts...)
 	return b, err
+}
+
+func pickPreferredVideoReaModel(inv provider.Inventory) string {
+	preferred := []string{"t-raciocinio-128k", "t-chat-128k", "free-chat-L", "sonnet", "gemini-4-hydrogen"}
+	for _, id := range preferred {
+		if _, ok := inv.Source(id); ok {
+			return id
+		}
+	}
+	return ""
 }
 
 func runIngest(ctx context.Context, args []string, d Deps) int {

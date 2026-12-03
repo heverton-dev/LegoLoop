@@ -196,46 +196,60 @@
       "how": "Ferramenta gratuita nativa do YouTube; publicar e configurar Test \u0026 Compare via Stop-Gate ou legoloop video-distribuicao."
     },
     {
+      "kind": "ferramenta",
+      "name": "Claude | Gerar prompts e imagens para miniaturas customizadas em 3D.",
+      "class": "PODE",
+      "why": "Custo e licença desconhecidos: nenhuma matriz cobre esta ferramenta.",
+      "how": "Verificar a licença e o custo antes de integrar; só então abrir o ticket de adoção."
+    },
+    {
+      "kind": "conceito",
+      "name": "Bolha do canal | Focar em um único mundo de interesse para manter a consistência perante o algoritmo.",
+      "class": "PODE",
+      "why": "Ideia citada no vídeo, sem prova de encaixe no LegoLoop.",
+      "how": "Registrar no INTENT de um processo novo por entrevista socrática."
+    },
+    {
       "kind": "processo",
-      "name": "Step 1 is setting your direction and knowing exactly who you're talking to",
+      "name": "1. Definir direção do canal | Escolher um nicho principal (bolha) para focar.",
       "class": "PODE",
       "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
       "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
     },
     {
       "kind": "processo",
-      "name": "Step 2 is all about",
+      "name": "2. Perfil do espectador | Responder três perguntas sobre a frustração, sonho e dúvida secreta do público-alvo.",
       "class": "PODE",
       "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
       "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
     },
     {
       "kind": "processo",
-      "name": "Step 2 is scripting your video for retention because on YouTube, watch time is the number one metric that decides whether your video dies at 200 v",
+      "name": "3. Roteirizar para retenção | Evitar introduções longas, nomear erros comuns, usar analogias e eliminar enrolação.",
       "class": "PODE",
       "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
       "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
     },
     {
       "kind": "processo",
-      "name": "Rule number one, before you teach any step, name the mistake 90% of people make and why skipping that step ruins their result",
+      "name": "4. Criar empacotamento e miniaturas | Projetar títulos pesquisáveis e miniaturas com zero poluição visual e lacuna de curiosidade.",
       "class": "PODE",
       "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
       "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
     },
     {
       "kind": "processo",
-      "name": "Rule number two, kill every piece of advanced terminology the second it appears and swap it in for a real-life analogy, like calling reference images, ingr",
+      "name": "5. Testar miniaturas | Usar o recurso de teste A/B do YouTube Studio para comparar variações.",
       "class": "PODE",
       "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
       "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
     },
     {
-      "kind": "processo",
-      "name": "rule number three, cut all the filler",
+      "kind": "repositorio",
+      "name": "https://higgsfield.ai/ab/kmvzfz | Guia gratuito com prompts e habilidade de miniatura em IA.",
       "class": "PODE",
-      "why": "Processo descrito no vídeo, ainda sem DAG nem gate.",
-      "how": "Fabricar o processo com legoloop fabricar e validar com legoloop validate."
+      "why": "Código externo ainda sem auditoria de licença e de dependências.",
+      "how": "Auditar a licença e as dependências; copiar só o método, pois o projeto usa só a stdlib."
     }
   ],
   "original_matrix": {

@@ -51,19 +51,23 @@ func MaterializeAndProjectWithBrain(ctx context.Context, report *CurationReport,
 
 func writeBundleArtifactsWithBrain(ctx context.Context, b *TargetBundle, r *CurationReport, repoRoot string, brain brain.Brain) error {
 	insight := extractBundleInsight(ctx, brain, r)
+	if err := os.WriteFile(filepath.Join(b.ScratchDir, "briefing_metodo.md"), []byte(buildMethodBriefingMD(b.Slug, r, insight)), 0o644); err != nil {
+		return err
+	}
 	if err := writeLocalGovernance(b, r, insight); err != nil {
 		return err
 	}
 	if err := writeLocalBook(b, r, repoRoot, insight); err != nil {
 		return err
 	}
-	if err := writeLocalProcesso(b, r, insight); err != nil {
+	nodes, err := writeLocalProcesso(b, r, insight)
+	if err != nil {
 		return err
 	}
 	if err := writeLocalOriginalMatrix(b, r); err != nil {
 		return err
 	}
-	return writeLocalSkill(b, r, insight)
+	return writeLocalSkill(b, r, insight, nodes)
 }
 
 func writeLocalOriginalMatrix(b *TargetBundle, r *CurationReport) error {
@@ -257,24 +261,40 @@ A telemetria de cada execução é gravada no formato padrão ISO com rastreabil
 `, slug, caminhos.DirProcessos, slug, caminhos.ArquivoDAG, slug)
 }
 
-func writeLocalProcesso(b *TargetBundle, r *CurationReport, in bundleInsight) error {
-	dagJSON, nodeIDs, err := buildDynamicDAG(b.Slug, r.SuggestedName, r, in)
+func writeLocalProcesso(b *TargetBundle, r *CurationReport, in bundleInsight) ([]dynamicNode, error) {
+	dagJSON, nodes, err := buildDynamicDAG(b.Slug, r.SuggestedName, r, in)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	if err := os.WriteFile(caminhos.CaminhoDAG(b.ProcessoDir()), dagJSON, 0o644); err != nil {
-		return err
+		return nil, err
 	}
-	if err := writeProcessoAuxFiles(b.ProcessoDir(), b.Slug, nodeIDs); err != nil {
-		return err
+	if err := writeProcessoAuxFiles(b.ProcessoDir(), b.Slug, nodes); err != nil {
+		return nil, err
 	}
 	_, err = SynthesizeGoldenFixture(3.0, b.ProcessoDir())
-	return err
+	return nodes, err
 }
 
-func writeLocalSkill(b *TargetBundle, r *CurationReport, in bundleInsight) error {
+func writeLocalSkill(b *TargetBundle, r *CurationReport, in bundleInsight, nodes []dynamicNode) error {
 	skillMD := buildSkillMD(b.Slug, r, in)
-	return os.WriteFile(filepath.Join(b.SkillDir, "SKILL.md"), []byte(skillMD), 0o644)
+	if err := os.WriteFile(filepath.Join(b.SkillDir, "SKILL.md"), []byte(skillMD), 0o644); err != nil {
+		return err
+	}
+	for _, n := range nodes {
+		if n.Type != "skill" || n.Ref == "" {
+			continue
+		}
+		dir := filepath.Join(b.SkillDir, n.Ref)
+		if err := os.MkdirAll(dir, 0o755); err != nil {
+			return err
+		}
+		content := buildNodeSubSkillMD(b.Slug, n, r, in)
+		if err := os.WriteFile(filepath.Join(dir, "SKILL.md"), []byte(content), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func projectCanonical(b *TargetBundle, repoRoot string) error {

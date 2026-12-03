@@ -104,3 +104,35 @@ func TestAprovacaoDoLoteComEntradaFechadaSaiComExit3(t *testing.T) {
 		t.Fatalf("EOF sem resposta: code=%d err=%s", code, errBuf.String())
 	}
 }
+
+func TestPromptDoStopGateOrientaOAgenteSemTeclado(t *testing.T) {
+	var out bytes.Buffer
+	tp := &terminalPrompter{reader: bufio.NewReader(strings.NewReader("s\n")), out: &out}
+	if _, err := tp.Prompt("especificacao.md pronto. Aprovar?"); err != nil {
+		t.Fatal(err)
+	}
+	for _, quer := range []string{"Agente sem teclado", "no chat", "--yes"} {
+		if !strings.Contains(out.String(), quer) {
+			t.Fatalf("o aviso ao agente deve citar %q: %q", quer, out.String())
+		}
+	}
+}
+
+func TestPromptDoStopGateNaoAprovaQuandoAEntradaFechaSemResposta(t *testing.T) {
+	var out bytes.Buffer
+	tp := &terminalPrompter{reader: bufio.NewReader(strings.NewReader("")), out: &out}
+	ok, err := tp.Prompt("especificacao.md pronto. Aprovar?")
+	if ok || err == nil || !strings.Contains(err.Error(), "--yes") {
+		t.Fatalf("EOF sem resposta nunca aprova: ok=%v err=%v", ok, err)
+	}
+}
+
+func TestPerguntaDoLoteOrientaOAgenteSemTeclado(t *testing.T) {
+	var out bytes.Buffer
+	_, _ = aprovacaoDoLote(Deps{Stdin: strings.NewReader("s\n"), Stdout: &out, Stderr: &bytes.Buffer{}}, false, true)
+	for _, quer := range []string{"Agente sem teclado", "no chat", "--aprovar-specs"} {
+		if !strings.Contains(out.String(), quer) {
+			t.Fatalf("a pergunta deve citar %q: %q", quer, out.String())
+		}
+	}
+}

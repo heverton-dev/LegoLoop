@@ -82,7 +82,7 @@ func ExtractForensicsWithBrain(ctx context.Context, input VideoInput, transcript
 	return dossier, nil
 }
 
-var stepSentencePattern = regexp.MustCompile(`(?i)\b(?:step\s+\d+|passo\s+\d+|rule\s+number\s+\w+|regra\s+\d+)\b[^.!?\n]{8,140}`)
+var stepSentencePattern = regexp.MustCompile(`(?i)\b(?:step\s+(?:\d+|one|two|three|four|five)|passo\s+\d+|rule\s+number\s+\w+|regra\s+\d+)\b[^.!?\n]{8,140}`)
 
 func extractStepsFromText(text string) []string {
 	var out []string
@@ -93,21 +93,45 @@ func extractStepsFromText(text string) []string {
 }
 
 func enrichWithBrain(ctx context.Context, d *ForensicsDossier, text string, b brain.Brain) {
-	prompt := fmt.Sprintf("Analise a transcrição e descrição e deduza prompts ocultos, ferramentas, conceitos, processos e repositórios (linhas PROMPT_OCULTO:, FERRAMENTA_OCULTA:, CONCEITO:, PROCESSO:, REPOSITORIO:):\n\n%s", text)
-	resp, err := b.Infer(ctx, prompt)
-	if err != nil || strings.TrimSpace(resp) == "" {
+	resp := inferForensicsWithFallback(ctx, text, b)
+	if strings.TrimSpace(resp) == "" {
 		return
 	}
+	var brainSteps []string
 	for line := range strings.SplitSeq(resp, "\n") {
-		clean := strings.TrimSpace(line)
-		if strings.HasPrefix(clean, "PROMPT_OCULTO:") {
-			d.HiddenPrompts = append(d.HiddenPrompts, strings.TrimSpace(strings.TrimPrefix(clean, "PROMPT_OCULTO:")))
-		} else if strings.HasPrefix(clean, "FERRAMENTA_OCULTA:") {
-			d.HiddenTools = append(d.HiddenTools, strings.TrimSpace(strings.TrimPrefix(clean, "FERRAMENTA_OCULTA:")))
-		} else {
-			applyBrainFindings(d, clean)
+		clean := stripBulletAndBold(line)
+		switch {
+		case strings.HasPrefix(clean, "PROMPT_OCULTO:"):
+			d.HiddenPrompts = appendUnique(d.HiddenPrompts, strings.TrimSpace(strings.TrimPrefix(clean, "PROMPT_OCULTO:")))
+		case strings.HasPrefix(clean, "FERRAMENTA_OCULTA:"):
+			d.HiddenTools = appendUnique(d.HiddenTools, strings.TrimSpace(strings.TrimPrefix(clean, "FERRAMENTA_OCULTA:")))
+		default:
+			applyBrainFindings(d, clean, &brainSteps)
 		}
 	}
+	if len(brainSteps) > 0 {
+		d.Processes = brainSteps
+	}
+}
+
+func inferForensicsWithFallback(ctx context.Context, text string, b brain.Brain) string {
+	for _, limit := range []int{14000, 6000} {
+		prompt := fmt.Sprintf("Analise a transcrição e descrição abaixo e extraia em português os achados exatos sem inventar fatos "+
+			"(uma linha por item começando EXATAMENTE com PASSO:, PROMPT_OCULTO:, FERRAMENTA_OCULTA:, CONCEITO:, REPOSITORIO:). "+
+			"Em PASSO: liste todas as etapas sequenciais completas do método do autor (do início ao fim do vídeo) no formato 'N. Título | Ação e entregável concreto':\n\n%s",
+			summarizeTranscript(text, limit))
+		if resp, err := b.Infer(ctx, prompt); err == nil && strings.TrimSpace(resp) != "" {
+			return resp
+		}
+	}
+	return ""
+}
+
+func stripBulletAndBold(line string) string {
+	s := strings.TrimSpace(line)
+	s = strings.TrimLeft(s, "-*• ")
+	s = strings.ReplaceAll(s, "**", "")
+	return strings.TrimSpace(s)
 }
 
 // EnrichWithOCR adiciona texto capturado via OCR de frames e infere ferramentas ocultas.

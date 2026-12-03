@@ -4,15 +4,21 @@
   "nodes": [
     {
       "id": "n01_coleta_ativos",
-      "name": "Coleta de materiais gratuitos e peças do Cofre",
+      "name": "Curadoria de ativos e peças do Cofre",
       "type": "script",
       "command": [
         "legoloop",
         "video-rea",
         "curate",
         "--dossier",
-        "scratch/dossier.json",
+        "dossier.json",
         "--out",
+        "scratch/curation.json"
+      ],
+      "context_in": [
+        "dossier.json"
+      ],
+      "context_out": [
         "scratch/curation.json"
       ],
       "timeout_sec": 300,
@@ -27,131 +33,163 @@
       }
     },
     {
-      "id": "n02_step-1-is-setting-your",
-      "name": "Step 1 is setting your direction and knowing exactly who you're talking to",
+      "id": "n02_1-definir-dire-o-do-ca",
+      "name": "1. Definir direção do canal | Escolher um nicho principal (bolha) para focar.",
       "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
       "type": "skill",
-      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "ref": "n02_1-definir-dire-o-do-ca",
       "depends_on": [
         "n01_coleta_ativos"
       ],
-      "timeout_sec": 300,
-      "output": {
-        "artifact": "scratch/n02_step-1-is-setting-your.md",
-        "gate": "exit_code == 0"
-      },
-      "routing": {
-        "effort": "medium",
-        "mode": "suggested",
-        "model": "claude-3-5-sonnet"
-      }
-    },
-    {
-      "id": "n03_step-2-is-all-about",
-      "name": "Step 2 is all about",
-      "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
-      "type": "skill",
-      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
-      "depends_on": [
-        "n02_step-1-is-setting-your"
+      "context_in": [
+        "scratch/briefing_metodo.md",
+        "curation.json"
+      ],
+      "context_out": [
+        "scratch/n02_1-definir-dire-o-do-ca.md"
       ],
       "timeout_sec": 300,
       "output": {
-        "artifact": "scratch/n03_step-2-is-all-about.md",
-        "gate": "exit_code == 0"
+        "artifact": "scratch/n02_1-definir-dire-o-do-ca.md",
+        "gate": "file_exists('scratch/n02_1-definir-dire-o-do-ca.md') \u0026\u0026 word_count('scratch/n02_1-definir-dire-o-do-ca.md') \u003e= 60 \u0026\u0026 !has_pattern('scratch/n02_1-definir-dire-o-do-ca.md', '\\{\\{')"
       },
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       }
     },
     {
-      "id": "n04_step-2-is-scripting-yo",
-      "name": "Step 2 is scripting your video for retention because on YouTube, watch time is the number one metric that decides whether your video dies at 200 v",
+      "id": "n03_2-perfil-do-espectador",
+      "name": "2. Perfil do espectador | Responder três perguntas sobre a frustração, sonho e dúvida secreta do público-alvo.",
       "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
       "type": "skill",
-      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "ref": "n03_2-perfil-do-espectador",
       "depends_on": [
-        "n03_step-2-is-all-about"
+        "n02_1-definir-dire-o-do-ca"
+      ],
+      "context_in": [
+        "scratch/briefing_metodo.md",
+        "curation.json",
+        "scratch/n02_1-definir-dire-o-do-ca.md"
+      ],
+      "context_out": [
+        "scratch/n03_2-perfil-do-espectador.md"
       ],
       "timeout_sec": 300,
       "output": {
-        "artifact": "scratch/n04_step-2-is-scripting-yo.md",
-        "gate": "exit_code == 0"
+        "artifact": "scratch/n03_2-perfil-do-espectador.md",
+        "gate": "file_exists('scratch/n03_2-perfil-do-espectador.md') \u0026\u0026 word_count('scratch/n03_2-perfil-do-espectador.md') \u003e= 60 \u0026\u0026 !has_pattern('scratch/n03_2-perfil-do-espectador.md', '\\{\\{')"
       },
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       }
     },
     {
-      "id": "n05_rule-number-one-before",
-      "name": "Rule number one, before you teach any step, name the mistake 90% of people make and why skipping that step ruins their result",
+      "id": "n04_3-roteirizar-para-rete",
+      "name": "3. Roteirizar para retenção | Evitar introduções longas, nomear erros comuns, usar analogias e eliminar enrolação.",
       "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
       "type": "skill",
-      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "ref": "n04_3-roteirizar-para-rete",
       "depends_on": [
-        "n04_step-2-is-scripting-yo"
+        "n03_2-perfil-do-espectador"
+      ],
+      "context_in": [
+        "scratch/briefing_metodo.md",
+        "curation.json",
+        "scratch/n03_2-perfil-do-espectador.md"
+      ],
+      "context_out": [
+        "scratch/n04_3-roteirizar-para-rete.md"
       ],
       "timeout_sec": 300,
       "output": {
-        "artifact": "scratch/n05_rule-number-one-before.md",
-        "gate": "exit_code == 0"
+        "artifact": "scratch/n04_3-roteirizar-para-rete.md",
+        "gate": "file_exists('scratch/n04_3-roteirizar-para-rete.md') \u0026\u0026 word_count('scratch/n04_3-roteirizar-para-rete.md') \u003e= 60 \u0026\u0026 !has_pattern('scratch/n04_3-roteirizar-para-rete.md', '\\{\\{')"
       },
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       }
     },
     {
-      "id": "n06_rule-number-two-kill-e",
-      "name": "Rule number two, kill every piece of advanced terminology the second it appears and swap it in for a real-life analogy, like calling reference images, ingr",
+      "id": "n05_4-criar-empacotamento",
+      "name": "4. Criar empacotamento e miniaturas | Projetar títulos pesquisáveis e miniaturas com zero poluição visual e lacuna de curiosidade.",
       "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
       "type": "skill",
-      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "ref": "n05_4-criar-empacotamento",
       "depends_on": [
-        "n05_rule-number-one-before"
+        "n04_3-roteirizar-para-rete"
+      ],
+      "context_in": [
+        "scratch/briefing_metodo.md",
+        "curation.json",
+        "scratch/n04_3-roteirizar-para-rete.md"
+      ],
+      "context_out": [
+        "scratch/n05_4-criar-empacotamento.md"
       ],
       "timeout_sec": 300,
       "output": {
-        "artifact": "scratch/n06_rule-number-two-kill-e.md",
-        "gate": "exit_code == 0"
+        "artifact": "scratch/n05_4-criar-empacotamento.md",
+        "gate": "file_exists('scratch/n05_4-criar-empacotamento.md') \u0026\u0026 word_count('scratch/n05_4-criar-empacotamento.md') \u003e= 60 \u0026\u0026 !has_pattern('scratch/n05_4-criar-empacotamento.md', '\\{\\{')"
       },
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       }
     },
     {
-      "id": "n07_rule-number-three-cut",
-      "name": "rule number three, cut all the filler",
+      "id": "n06_5-testar-miniaturas-us",
+      "name": "5. Testar miniaturas | Usar o recurso de teste A/B do YouTube Studio para comparar variações.",
       "peca": "legoloop-how-i-grew-from-0-to-100k-subs",
       "type": "skill",
-      "ref": "legoloop-how-i-grew-from-0-to-100k-subs",
+      "ref": "n06_5-testar-miniaturas-us",
       "depends_on": [
-        "n06_rule-number-two-kill-e"
+        "n05_4-criar-empacotamento"
+      ],
+      "context_in": [
+        "scratch/briefing_metodo.md",
+        "curation.json",
+        "scratch/n05_4-criar-empacotamento.md"
+      ],
+      "context_out": [
+        "scratch/n06_5-testar-miniaturas-us.md"
       ],
       "timeout_sec": 300,
       "output": {
-        "artifact": "scratch/n07_rule-number-three-cut.md",
-        "gate": "exit_code == 0"
+        "artifact": "scratch/n06_5-testar-miniaturas-us.md",
+        "gate": "file_exists('scratch/n06_5-testar-miniaturas-us.md') \u0026\u0026 word_count('scratch/n06_5-testar-miniaturas-us.md') \u003e= 60 \u0026\u0026 !has_pattern('scratch/n06_5-testar-miniaturas-us.md', '\\{\\{')"
       },
       "routing": {
-        "effort": "medium",
+        "effort": "high",
+        "fallback": "sonnet",
         "mode": "suggested",
-        "model": "claude-3-5-sonnet"
+        "model": "t-chat-128k"
       }
     },
     {
       "id": "gate_aprovacao",
-      "name": "Aprovação final do operador",
+      "name": "Revisão e aprovação final das entregas",
       "type": "stop_gate",
       "depends_on": [
-        "n07_rule-number-three-cut"
+        "n06_5-testar-miniaturas-us"
+      ],
+      "context_in": [
+        "scratch/briefing_metodo.md",
+        "curation.json",
+        "scratch/n06_5-testar-miniaturas-us.md"
+      ],
+      "context_out": [
+        "scratch/gate_aprovacao.json"
       ],
       "output": {
         "artifact": "scratch/gate_aprovacao.json",

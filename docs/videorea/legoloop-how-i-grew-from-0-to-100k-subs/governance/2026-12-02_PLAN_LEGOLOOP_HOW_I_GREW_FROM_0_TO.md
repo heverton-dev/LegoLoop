@@ -20,11 +20,10 @@
 * **T-03:** Configurar substituto `9Router Local / Modelos Abertos Gratuitos` no lugar de `Gemini` (FIT_FROUXO_DEFASADO).
 * **T-04:** Configurar substituto `GIMP / Inkscape + SVG/CSS Procedural` no lugar de `Photoshop` (MISSING_AQUISICAO).
 * **T-05:** Validar peça gratuita `YouTube Studio` no host (FIT_OURO).
-* **T-06:** Automatizar etapa do método: Step 1 is setting your direction and knowing exactly who you're talking to.
-* **T-07:** Automatizar etapa do método: Step 2 is all about.
-* **T-08:** Automatizar etapa do método: Step 2 is scripting your video for retention because on YouTube, watch time is the number one metric that decides whether your video dies at 200 v.
-* **T-09:** Automatizar etapa do método: Rule number one, before you teach any step, name the mistake 90% of people make and why skipping that step ruins their result.
-* **T-10:** Automatizar etapa do método: Rule number two, kill every piece of advanced terminology the second it appears and swap it in for a real-life analogy, like calling reference images, ingr.
-* **T-11:** Automatizar etapa do método: rule number three, cut all the filler.
-* **T-12:** Validar DAG `processos/legoloop-how-i-grew-from-0-to-100k-subs/pipeline.dag.json` e Golden Fixture `fixture_3s.mp4`.
-* **T-13:** Compilar e auditar livro LegoPress `docs/videorea/legoloop-how-i-grew-from-0-to-100k-subs/book/legoloop-how-i-grew-from-0-to-100k-subs.pdf`.
+* **T-06:** Automatizar etapa do método: 1. Definir direção do canal | Escolher um nicho principal (bolha) para focar..
+* **T-07:** Automatizar etapa do método: 2. Perfil do espectador | Responder três perguntas sobre a frustração, sonho e dúvida secreta do público-alvo..
+* **T-08:** Automatizar etapa do método: 3. Roteirizar para retenção | Evitar introduções longas, nomear erros comuns, usar analogias e eliminar enrolação..
+* **T-09:** Automatizar etapa do método: 4. Criar empacotamento e miniaturas | Projetar títulos pesquisáveis e miniaturas com zero poluição visual e lacuna de curiosidade..
+* **T-10:** Automatizar etapa do método: 5. Testar miniaturas | Usar o recurso de teste A/B do YouTube Studio para comparar variações..
+* **T-11:** Validar DAG `processos/legoloop-how-i-grew-from-0-to-100k-subs/pipeline.dag.json` e Golden Fixture `fixture_3s.mp4`.
+* **T-12:** Compilar e auditar livro LegoPress `docs/videorea/legoloop-how-i-grew-from-0-to-100k-subs/book/legoloop-how-i-grew-from-0-to-100k-subs.pdf`.

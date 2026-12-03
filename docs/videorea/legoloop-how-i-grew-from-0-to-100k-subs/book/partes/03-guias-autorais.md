@@ -3,7 +3,7 @@
 Diretrizes técnicas para operar **legoloop-how-i-grew-from-0-to-100k-subs** sem dependência comercial:
 
 ## Prompts e Regras Extraídas
-* Nenhum prompt literal explícito; regras aplicadas via workflow determinístico.
+* [Tópico bruto] | Usar Claude ou Gemini para gerar o plano do canal, público ideal e formatos de vídeo.
 
 ## Diagnóstico de Instalação no Host
 * `Google AI Studio + Texturas Procedurais Locais`: `FIT_OURO` — Encaixe perfeito: script autoral extraido e funcional no scratch local para consumo do Processo.
