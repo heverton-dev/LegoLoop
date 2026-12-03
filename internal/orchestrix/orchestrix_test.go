@@ -30,6 +30,9 @@ func TestMain(m *testing.M) {
 		helperClaudeTools()
 	case "script":
 		helperScript()
+	case "script-stderr":
+		os.Stderr.WriteString("motivo-real-da-falha")
+		os.Exit(2)
 	case "substep":
 		helperSubstep()
 	case "agy", "agy-error", "omp", "omp-error", "mimo", "mimo-error":

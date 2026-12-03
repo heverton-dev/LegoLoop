@@ -36,3 +36,25 @@ func TestJaulaDeDentroDaPastaDeArtefatosAindaRecusaAFuga(t *testing.T) {
 		t.Fatal("a propria raiz de artefatos sem subpasta deve continuar recusada pela regra antiga")
 	}
 }
+
+// Os nos rodam num worktree temporario (legoloop-wt-*): la o "." e a propria pasta de trabalho do no.
+func TestJaulaAceitaORelativoDentroDoWorktreeDoNo(t *testing.T) {
+	wt, err := os.MkdirTemp("", "legoloop-wt-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(wt)
+	sub := filepath.Join(wt, "sub")
+	if err := os.MkdirAll(sub, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(sub)
+	for _, ok := range []string{".", "saida", filepath.Join("..", "irmao")} {
+		if _, err := destinoNaJaula(ok); err != nil {
+			t.Fatalf("%q dentro do worktree do no deve valer: %v", ok, err)
+		}
+	}
+	if _, err := destinoNaJaula(filepath.Join("..", "..", "fora")); err == nil {
+		t.Fatal("sair do worktree deve ser recusado")
+	}
+}

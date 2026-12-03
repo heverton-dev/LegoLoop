@@ -249,9 +249,9 @@ func (o *Orchestrix) runScript(ctx context.Context, n dag.Node, workdir string) 
 		return runner.Result{}, fmt.Errorf("orchestrix: nó %q: %w", n.ID, err)
 	}
 	args := o.expandArgs(n.Command[1:])
-	out, code, err := o.spawn(ctx, bin, args, workdir, nil)
+	out, stderrOut, code, err := o.spawnEnvCaptured(ctx, bin, args, workdir, nil, nil)
 	if err != nil {
-		return runner.Result{}, fmt.Errorf("orchestrix: nó %q: %w", n.ID, err)
+		return runner.Result{}, fmt.Errorf("orchestrix: nó %q: %w", n.ID, appendStderr(err, stderrOut))
 	}
 	root, err := os.OpenRoot(workdir)
 	if err != nil {
@@ -261,7 +261,15 @@ func (o *Orchestrix) runScript(ctx context.Context, n dag.Node, workdir string) 
 	if !artifactExists(root, n.Output.Artifact) {
 		err = writeArtifact(root, n.Output.Artifact, out)
 	}
-	return runner.Result{ExitCode: code, Model: "script/" + n.Command[0]}, err
+	return runner.Result{ExitCode: code, Model: "script/" + n.Command[0], Notes: notaDoStderr(code, stderrOut)}, err
+}
+
+// notaDoStderr devolve o stderr do script como nota quando ele sai com código diferente de zero.
+func notaDoStderr(code int, stderrOut []byte) []string {
+	if msg := trimStderr(stderrOut); code != 0 && msg != "" {
+		return []string{fmt.Sprintf("stderr (exit %d): %s", code, msg)}
+	}
+	return nil
 }
 
 func resolveExecutable(name string) (string, error) {

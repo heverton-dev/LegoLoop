@@ -260,3 +260,21 @@ func TestExtractForensicsWithBrain_LePrefixosNovos(t *testing.T) {
 		t.Errorf("cérebro: conceitos=%v processos=%v repositórios=%v", d.Concepts, d.Processes, d.Repositories)
 	}
 }
+
+func TestExtractForensicsWithBrain_PriorizaPassosEstruturados(t *testing.T) {
+	resp := "PASSO: 1. Direção e Nicho | Definir canal e persona com prompt 30s\n" +
+		"PASSO: 2. Roteiro de Retenção | Gancho 15s e 3 regras sem filler\n" +
+		"PASSO: 3. Título e Thumbnail 3D | 3 variações para Test & Compare"
+	transcript := "Step 1 is random text. Step two is scripting. Step three is packaging."
+	d, err := videorea.ExtractForensicsWithBrain(context.Background(),
+		videorea.VideoInput{URL: "https://youtu.be/abc"}, transcript, "", &fakeBrain{response: resp})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(d.Processes) != 3 {
+		t.Fatalf("esperava 3 PASSOs estruturados do cérebro, obteve %d: %v", len(d.Processes), d.Processes)
+	}
+	if !strings.Contains(d.Processes[2], "Thumbnail 3D") {
+		t.Errorf("esperava Passo 3 de Thumbnail preservado, obteve %q", d.Processes[2])
+	}
+}

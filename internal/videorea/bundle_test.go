@@ -369,6 +369,23 @@ func TestTargetBundle_DAGDinamicoETriagemValida(t *testing.T) {
 			t.Errorf("arquivo obrigatório para legoloop validate ausente: %s (%v)", aux, err)
 		}
 	}
+	if strings.Contains(dagText, "scratch/dossier.json") {
+		t.Errorf("DAG não pode referenciar scratch/dossier.json inexistente")
+	}
+	if strings.Contains(dagText, "claude-3-5-sonnet") {
+		t.Errorf("DAG não pode usar modelo legado inexistente claude-3-5-sonnet")
+	}
+	for _, n := range parsed.Nodes {
+		if n.Type == dag.TypeSkill {
+			if len(n.ContextIn) == 0 {
+				t.Errorf("nó skill %s precisa de context_in encadeado", n.ID)
+			}
+			subSkill := filepath.Join(bundle.SkillDir, n.Ref, "SKILL.md")
+			if _, err := os.Stat(subSkill); err != nil {
+				t.Errorf("esperava sub-skill especializada do nó %s em %s: %v", n.ID, subSkill, err)
+			}
+		}
+	}
 }
 
 func TestTargetBundle_SeparadorHorizontalNoBrainNaoQuebraPandoc(t *testing.T) {

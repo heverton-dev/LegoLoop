@@ -25,6 +25,9 @@ func destinoNaJaula(alvo string) (string, error) {
 		raizes = append(raizes, os.TempDir()) // a pasta temporária só vale para caminho absoluto
 	} else {
 		alvo = filepath.Join(cwd, alvo) // relativo vale a partir do diretório atual, nunca da pasta de artefatos
+		if wt, ok := raizDoWorktree(cwd); ok {
+			raizes = append(raizes, wt) // o nó de Processo roda num worktree temporário: lá, "." é a pasta do nó
+		}
 	}
 	for _, raiz := range raizes {
 		if abs, errJaula := jail.DentroDaRaiz(raiz, alvo); errJaula == nil {
@@ -45,6 +48,26 @@ func raizDeArtefatos(cwd string) string {
 	return filepath.Join(cwd, filepath.FromSlash(raizArtefatos))
 }
 
+// raizDoWorktree devolve a pasta legoloop-wt-* (filha direta da pasta temporária) que contém o cwd.
+func raizDoWorktree(cwd string) (string, bool) {
+	temp := filepath.Clean(os.TempDir())
+	for p := cwd; filepath.Dir(p) != p; p = filepath.Dir(p) {
+		if strings.HasPrefix(filepath.Base(p), "legoloop-wt-") && strings.EqualFold(filepath.Dir(p), temp) {
+			return p, true
+		}
+	}
+	return "", false
+}
+
+// pastaAtual devolve o diretório atual para as mensagens de erro da jaula.
+func pastaAtual() string {
+	cwd, err := os.Getwd()
+	if err != nil {
+		return "desconhecida"
+	}
+	return cwd
+}
+
 // jaulaFlags confere as pastas dos comandos que gravam (AC-NF.2). Valor vazio fica de fora.
 // Devolve false e escreve o motivo no stderr quando alguma pasta sai da pasta única de artefatos.
 func jaulaFlags(rotulo string, d Deps, alvos map[string]string) bool {
@@ -53,7 +76,7 @@ func jaulaFlags(rotulo string, d Deps, alvos map[string]string) bool {
 			continue
 		}
 		if _, err := destinoNaJaula(valor); err != nil {
-			fmt.Fprintf(d.Stderr, "%s: --%s fora da raiz de artefatos (%s) e da pasta temporária: %q. Use --onda NOME\n", rotulo, flag, raizArtefatos, valor)
+			fmt.Fprintf(d.Stderr, "%s: --%s fora da raiz de artefatos (%s) e da pasta temporária: %q (pasta atual: %s). Use --onda NOME\n", rotulo, flag, raizArtefatos, valor, pastaAtual())
 			return false
 		}
 	}
