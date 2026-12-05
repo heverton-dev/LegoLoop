@@ -11,7 +11,7 @@ A suíte Go atual passa nos 13 pacotes existentes (`go test -count=1 ./...`, exi
 
 | Ticket | Estado Real | Evidência e Defeitos Encontrados | Ação na Revisão |
 |---|---|---|---|
-| `TICK-SB-01` | **Parcial** | Tem `database.go`, `migrations/0001_init.sql`, `arch_test.go`, `cmd/server/main.go`; faltam `platform/{config,errs,uuid,eventbus,audit,svckit}`, falta tabela `audit_log` no SQL, e existe pacote intruso `internal/browser/cardapio.go` quebrando `govulncheck` (`undefined: Par`). | Dividido: `TICK-SB-01` + novo `TICK-SB-24` (saneamento, platform completo e `migrations/0002_expansao.sql`). |
+| `TICK-SB-01` | **Parcial** | Tem `database.go`, `migrations/0001_init.sql` (já inclui `audit_log`), `arch_test.go`, `cmd/server/main.go`; faltam `platform/{config,errs,uuid,eventbus,audit,svckit}`, e existe pacote intruso `internal/browser/cardapio.go` quebrando `govulncheck` (`undefined: Par`). | Dividido: `TICK-SB-01` + novo `TICK-SB-24` (saneamento, platform completo e `migrations/0002_expansao.sql`). |
 | `TICK-SB-02` | **Feito** | `internal/platform/httpkit` e `auth` implementados e testados (loopback, cookie, CSP, CSRF, `/health`, `/ready`, `/api/backup`). | Mantido e validado com `go -C ... test`. |
 | `TICK-SB-03` | **Feito (revisar)** | `ingestao/model.go` e `projeto.go` testados; `Harness` e SQLite `CHECK` limitados a 6 harnesses. | Expandido para 8 harnesses (`orca`, `legoloop`). |
 | `TICK-SB-04` | **Feito (revisar)** | `fonte_claude.go` e `fonte_omp.go` implementados; precisam extrair `Tokens` de uso. | Revisado para preencher `Lote.Tokens`. |

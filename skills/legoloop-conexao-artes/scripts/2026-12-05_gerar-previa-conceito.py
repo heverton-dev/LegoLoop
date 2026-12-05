@@ -137,54 +137,188 @@ def _metricas_visuais(arq: Path, max_w_vis: int, max_h_vis: int, centro_vis: lis
     }
 
 
-def _gerar_luz_e_sombra_individuais(
-    conceito_dir: Path,
-    rid: str,
+def _hex_rgb(rgb: list[int]) -> str:
+    return "#{:02X}{:02X}{:02X}".format(rgb[0], rgb[1], rgb[2])
+
+
+def _medir_geometria_produto(p: dict[str, Any]) -> dict[str, Any]:
+    with Image.open(p["arq"]) as im:
+        a = im.convert("RGBA").resize((p["w_s"], p["h_s"]), Image.LANCZOS).getchannel("A")
+    bb = a.getbbox() or (0, 0, p["w_s"], p["h_s"])
+    cx_p, cy_p = p["center_place"]
+    x0, y0 = cx_p - p["w_s"] // 2, cy_p - p["h_s"] // 2
+    bx0, by0, bx1, by1 = x0 + bb[0], y0 + bb[1], x0 + bb[2], y0 + bb[3]
+    bw, bh = max(1, bx1 - bx0), max(1, by1 - by0)
+    eh_vertical = bh > bw * 1.25
+
+    xs_base: list[float] = []
+    ys_base: list[float] = []
+    if not eh_vertical:
+        x_ini = bb[0] + int((bb[2] - bb[0]) * 0.14)
+        x_fim = bb[0] + int((bb[2] - bb[0]) * 0.82)
+        passo = max(2, (x_fim - x_ini) // 18)
+        for x in range(x_ini, x_fim + 1, passo):
+            col_ys = [y for y in range(bb[1], bb[3]) if a.getpixel((x, y)) > 128]
+            if col_ys:
+                xs_base.append(float(x0 + x))
+                ys_base.append(float(y0 + col_ys[-1]))
+    angulo_base = 0.0
+    base_cx, base_cy = float((bx0 + bx1) / 2.0), float(by1)
+    base_w = float(bw)
+    if len(xs_base) >= 3:
+        import math
+        mx = sum(xs_base) / len(xs_base)
+        my = sum(ys_base) / len(ys_base)
+        num = sum((x - mx) * (y - my) for x, y in zip(xs_base, ys_base))
+        den = sum((x - mx) ** 2 for x in xs_base)
+        slope = (num / den) if den > 1e-3 else 0.0
+        angulo_base = max(-22.0, min(22.0, math.degrees(math.atan(slope))))
+        base_cx, base_cy = mx, my
+        base_w = max(80.0, xs_base[-1] - xs_base[0])
+
+    apoio_x, apoio_y, apoio_w = int((bx0 + bx1) // 2), int(by1), max(40, int(bw * 0.52))
+    if eh_vertical:
+        y_lim = bb[3] - max(4, int((bb[3] - bb[1]) * 0.06))
+        xs_ap = [x0 + x for y in range(y_lim, bb[3]) for x in range(bb[0], bb[2]) if a.getpixel((x, y)) > 128]
+        if xs_ap:
+            apoio_x = (min(xs_ap) + max(xs_ap)) // 2
+            apoio_w = max(44, max(xs_ap) - min(xs_ap))
+
+    return {
+        "bx0": bx0, "by0": by0, "bx1": bx1, "by1": by1,
+        "bw": bw, "bh": bh,
+        "cx": (bx0 + bx1) // 2, "cy": (by0 + by1) // 2,
+        "eh_vertical": eh_vertical,
+        "angulo_base": round(angulo_base, 1),
+        "base_cx": int(round(base_cx)), "base_cy": int(round(base_cy)), "base_w": int(round(base_w)),
+        "apoio_x": apoio_x, "apoio_y": apoio_y, "apoio_w": apoio_w,
+    }
+
+
+def _camadas_luz_sombra_nativas(
     rota: dict[str, Any],
     posicoes: list[dict[str, Any]],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    conceito_dir.mkdir(parents=True, exist_ok=True)
-    lr, lg, lb = rota["luz_rgb"]
-    rr, rg, rb = rota["rim_rgb"]
+    hex_luz = _hex_rgb(rota["luz_rgb"])
+    op_key = round(max(0.32, min(0.50, rota["luz_alfa"] / 255.0 * 1.55)), 2)
     luzes: list[dict[str, Any]] = []
     sombras: list[dict[str, Any]] = []
 
-    for p in posicoes:
+    if not posicoes:
+        return luzes, sombras
+
+    geos = [p["geo"] for p in posicoes]
+    min_x = min(g["bx0"] for g in geos)
+    max_x = max(g["bx1"] for g in geos)
+    min_y = min(g["by0"] for g in geos)
+    max_y = max(g["by1"] for g in geos)
+    gx, gy = (min_x + max_x) // 2, (min_y + max_y) // 2
+
+    luzes.append(
+        {
+            "nome": "LUZ-KEY-CENA",
+            "cmd": "shape.create",
+            "props": {"name": "LUZ-KEY-CENA", "blend": "Screen", "opacity": op_key},
+            "params": {"kind": "ellipse", "rect": [gx - 420, gy - 310, 740, 560], "fill": hex_luz, "stroke": None},
+            "depois": [
+                {"cmd": "edit.transform", "params": {"rotate": -10.0, "reference": "center"}},
+                {"cmd": "layer.rasterize.shape", "params": {}},
+                {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 145}},
+            ],
+        }
+    )
+
+    for idx, p in enumerate(posicoes):
         slug = p["slug"]
-        cx, cy, w_v, h_v = p["vis_cx"], p["vis_cy"], p["vis_w"], p["vis_h"]
+        g = p["geo"]
+        if g["eh_vertical"]:
+            lw, lh = max(240, int(g["bw"] * 2.4)), max(340, int(g["bh"] * 1.15))
+            lx = g["cx"] - int(g["bw"] * 0.65) - lw // 2
+            ly = g["cy"] - int(g["bh"] * 0.10) - lh // 2
+            op_l = round(op_key * 0.72, 2)
+            blur_l = 115
+            rot_l = 0.0
+        else:
+            lw, lh = max(360, int(g["bw"] * 1.15)), max(220, int(g["bh"] * 0.95))
+            lx = g["cx"] - int(g["bw"] * 0.08) - lw // 2
+            ly = g["cy"] - int(g["bh"] * 0.14) - lh // 2
+            op_l = round(op_key * (0.68 if idx == 0 else 0.56), 2)
+            blur_l = 120
+            rot_l = g["angulo_base"]
 
-        # Camada individual de luz / halo do produto
-        rx, ry = int(w_v * 0.78), int(h_v * 0.78)
-        pad_l = 160
-        lw, lh = rx * 2 + pad_l * 2, ry * 2 + pad_l * 2
-        im_l = Image.new("RGBA", (lw, lh), (0, 0, 0, 0))
-        dl = ImageDraw.Draw(im_l)
-        lcx, lcy = lw // 2, lh // 2
-        dl.ellipse((lcx - rx, lcy - ry, lcx + rx, lcy + ry), fill=(lr, lg, lb, rota["luz_alfa"]))
-        dl.ellipse(
-            (lcx - int(rx * 0.62), lcy - int(ry * 0.58), lcx + int(rx * 0.62), lcy + int(ry * 0.48)),
-            fill=(rr, rg, rb, rota["rim_alfa"]),
-        )
-        im_l = im_l.filter(ImageFilter.GaussianBlur(70))
-        luz_p = conceito_dir / f"luz_{rid}_{slug}.png"
-        im_l.save(luz_p, format="PNG")
-        luzes.append({"nome": f"LUZ-{slug}", "path": str(luz_p), "center": [cx, cy]})
+        luz_item: dict[str, Any] = {
+            "nome": f"LUZ-{slug}",
+            "cmd": "shape.create",
+            "props": {"name": f"LUZ-{slug}", "blend": "Screen", "opacity": op_l},
+            "params": {"kind": "ellipse", "rect": [lx, ly, lw, lh], "fill": hex_luz, "stroke": None},
+            "depois": [],
+        }
+        if abs(rot_l) > 0.5:
+            luz_item["depois"].append({"cmd": "edit.transform", "params": {"rotate": rot_l, "reference": "center"}})
+        luz_item["depois"].extend([
+            {"cmd": "layer.rasterize.shape", "params": {}},
+            {"cmd": "filter.blur.gaussianBlur", "params": {"radius": blur_l}},
+        ])
+        luzes.append(luz_item)
 
-        # Camada individual de sombra de contato + penumbra sob a base do produto
-        sx = int(w_v * 0.46)
-        sy_pen = max(12, int(h_v * 0.085))
-        sy_con = max(7, int(h_v * 0.04))
-        pad_s = 60
-        sw, sh = sx * 2 + pad_s * 2, sy_pen * 2 + pad_s * 2
-        im_s = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
-        ds = ImageDraw.Draw(im_s)
-        scx, scy = sw // 2, sh // 2
-        ds.ellipse((scx - sx, scy - sy_pen, scx + sx, scy + sy_pen), fill=(4, 7, 14, 110))
-        ds.ellipse((scx - int(sx * 0.72), scy - sy_con, scx + int(sx * 0.72), scy + sy_con), fill=(2, 4, 10, 175))
-        im_s = im_s.filter(ImageFilter.GaussianBlur(20))
-        sombra_p = conceito_dir / f"sombra_{rid}_{slug}.png"
-        im_s.save(sombra_p, format="PNG")
-        sombras.append({"nome": f"SOMBRA-{slug}", "path": str(sombra_p), "center": [cx, cy + int(h_v * 0.48)]})
+        if g["eh_vertical"]:
+            cw, ch = max(68, int(g["apoio_w"] * 1.32)), 22
+            sombras.append(
+                {
+                    "nome": f"SOMBRA-CONTATO-{slug}",
+                    "cmd": "shape.create",
+                    "props": {"name": f"SOMBRA-CONTATO-{slug}", "blend": "Multiply", "opacity": 0.86},
+                    "params": {"kind": "ellipse", "rect": [g["apoio_x"] - cw // 2, g["apoio_y"] - ch // 2 + 2, cw, ch], "fill": "#010308", "stroke": None},
+                    "depois": [
+                        {"cmd": "layer.rasterize.shape", "params": {}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 7}},
+                    ],
+                }
+            )
+            pw, ph = max(135, int(g["bw"] * 1.32)), 44
+            px, py = g["apoio_x"] + 58 - pw // 2, g["apoio_y"] + 16 - ph // 2
+            sombras.append(
+                {
+                    "nome": f"SOMBRA-PROJ-{slug}",
+                    "cmd": "shape.create",
+                    "props": {"name": f"SOMBRA-PROJ-{slug}", "blend": "Multiply", "opacity": 0.58},
+                    "params": {"kind": "ellipse", "rect": [px, py, pw, ph], "fill": "#010308", "stroke": None},
+                    "depois": [
+                        {"cmd": "edit.transform", "params": {"rotate": 18.0, "reference": "center"}},
+                        {"cmd": "layer.rasterize.shape", "params": {}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 22}},
+                    ],
+                }
+            )
+        else:
+            cw, ch = max(220, int(g["base_w"] * 0.96)), max(48, int(g["bh"] * 0.19))
+            sombras.append(
+                {
+                    "nome": f"SOMBRA-CONTATO-{slug}",
+                    "cmd": "shape.create",
+                    "props": {"name": f"SOMBRA-CONTATO-{slug}", "blend": "Multiply", "opacity": 0.84},
+                    "params": {"kind": "ellipse", "rect": [g["base_cx"] - cw // 2, g["base_cy"] - ch // 2 - 4, cw, ch], "fill": "#010308", "stroke": None},
+                    "depois": [
+                        {"cmd": "edit.transform", "params": {"rotate": g["angulo_base"], "reference": "center"}},
+                        {"cmd": "layer.rasterize.shape", "params": {}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 14}},
+                    ],
+                }
+            )
+            pw, ph = max(280, int(g["base_w"] * 1.15)), max(95, int(g["bh"] * 0.38))
+            sombras.append(
+                {
+                    "nome": f"SOMBRA-PROJ-{slug}",
+                    "cmd": "shape.create",
+                    "props": {"name": f"SOMBRA-PROJ-{slug}", "blend": "Multiply", "opacity": 0.62},
+                    "params": {"kind": "ellipse", "rect": [g["base_cx"] + 22 - pw // 2, g["base_cy"] + 16 - ph // 2, pw, ph], "fill": "#010308", "stroke": None},
+                    "depois": [
+                        {"cmd": "edit.transform", "params": {"rotate": g["angulo_base"], "reference": "center"}},
+                        {"cmd": "layer.rasterize.shape", "params": {}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 38}},
+                    ],
+                }
+            )
 
     return luzes, sombras
 
@@ -315,24 +449,24 @@ def _quebrar_titulo_sem_orfa(
     return linhas
 
 
-def _configs_plano_por_estrutura(estrutura: str, planos: list[dict[str, Any]]) -> list[tuple[str, dict[str, Any], list[int], int, int]]:
+def _configs_plano_por_estrutura(estrutura: str, planos: list[dict[str, Any]]) -> list[tuple[str, str, dict[str, Any], list[int], int, int]]:
     p_heroi = planos[0]
     p_esq = planos[1] if len(planos) > 1 else planos[0]
     p_imp1 = planos[2] if len(planos) > 2 else planos[0]
     p_imp2 = planos[3] if len(planos) > 3 else p_imp1
-    # Perspectiva 3D real: Protetico recuado (~74% do Start Flex) + par de implantes descido e equilibrado nas margens
+    # (nome_camada, slug_limpo, ativo, centro_visual, max_w_vis, max_h_vis)
     if estrutura == "assimetrica-destaque":
         return [
-            ("03_KEY-VISUAL-SEC-ESQ", p_esq, [320, 290], 435, 285),
-            ("03_KEY-VISUAL-IMP-DIR-2", p_imp2, [920, 425], 112, 290),
-            ("03_KEY-VISUAL-HEROI", p_heroi, [440, 565], 590, 350),
-            ("03_KEY-VISUAL-IMP-DIR-1", p_imp1, [825, 500], 134, 355),
+            ("PRODUTO-KIT-PROTETICO", "KIT-PROTETICO", p_esq, [320, 290], 435, 285),
+            ("PRODUTO-IMPLANTE-HE", "IMPLANTE-HE", p_imp2, [920, 425], 112, 290),
+            ("PRODUTO-KIT-START-FLEX", "KIT-START-FLEX", p_heroi, [440, 565], 590, 350),
+            ("PRODUTO-IMPLANTE-CM", "IMPLANTE-CM", p_imp1, [825, 500], 134, 355),
         ]
     return [
-        ("03_KEY-VISUAL-SEC-ESQ", p_esq, [325, 290], 435, 285),
-        ("03_KEY-VISUAL-IMP-DIR-2", p_imp2, [925, 425], 112, 290),
-        ("03_KEY-VISUAL-HEROI", p_heroi, [445, 560], 590, 350),
-        ("03_KEY-VISUAL-IMP-DIR-1", p_imp1, [830, 500], 134, 355),
+        ("PRODUTO-KIT-PROTETICO", "KIT-PROTETICO", p_esq, [325, 290], 435, 285),
+        ("PRODUTO-IMPLANTE-HE", "IMPLANTE-HE", p_imp2, [925, 425], 112, 290),
+        ("PRODUTO-KIT-START-FLEX", "KIT-START-FLEX", p_heroi, [445, 560], 590, 350),
+        ("PRODUTO-IMPLANTE-CM", "IMPLANTE-CM", p_imp1, [830, 500], 134, 355),
     ]
 
 
@@ -352,9 +486,10 @@ def _construir_spec_rota(
     briefing: dict[str, Any],
     selecao: dict[str, Any],
     piloto: dict[str, Any],
-    luz_png: Path,
+    conceito_dir: Path,
 ) -> dict[str, Any]:
     W, H = 1080, 1920
+    rid = rota["id"]
     validade = briefing.get("validade", "nov • 2026")
     legal = briefing.get("capa", {}).get("legal", "© Todos os direitos reservados a Conexão Sistema de Próteses LTDA.")
     estrutura = rota.get("estrutura", "vitrine-arco")
@@ -362,38 +497,102 @@ def _construir_spec_rota(
 
     camadas: list[dict[str, Any]] = [
         {
-            "nome": "01_FUNDO",
+            "nome": "FUNDO-GRADIENTE",
             "cmd": "gradient.fill.create",
             "params": {"from": [540, 0], "to": [540, H], "style": "linear", "stops": rota["gradiente"], "dither": True},
         },
-        {
-            "nome": "02_LUZ-SOMBRA",
-            "cmd": "file.placeEmbedded",
-            "params": {"path": str(luz_png), "scale": 100.0, "fit": False, "smartObject": True, "center": [540, 960]},
-        },
     ]
+    grupos_nomes: dict[str, list[str]] = {
+        "01_FUNDO": ["FUNDO-GRADIENTE"],
+        "02_ILUMINACAO": [],
+        "03_SOMBRAS": [],
+        "04_PRODUTOS": [],
+        "05_TIPOGRAFIA": [],
+        "06_CARD-OFERTA": [],
+        "07_CTA": [],
+        "08_ACABAMENTO-LEGAL": [],
+    }
 
     planos = _selecionar_ativos_planos(proj, selecao)
     posicoes_luz: list[dict[str, Any]] = []
+    camadas_produtos: list[dict[str, Any]] = []
     if planos:
-        for nome_cam, ativo, centro_vis, max_w_vis, max_h_vis in _configs_plano_por_estrutura(estrutura, planos):
+        for nome_cam, slug, ativo, centro_vis, max_w_vis, max_h_vis in _configs_plano_por_estrutura(estrutura, planos):
             arq = Path(ativo["arquivo"])
             if not arq.is_absolute():
                 arq = proj / arq
             if arq.is_file():
                 m = _metricas_visuais(arq, max_w_vis, max_h_vis, centro_vis)
                 m["nome_cam"] = nome_cam
+                m["slug"] = slug
                 m["arq"] = arq
+                g = _medir_geometria_produto(m)
+                m["geo"] = g
                 posicoes_luz.append(m)
-                camadas.append(
+
+                r_l, g_l, b_l = rota["luz_rgb"]
+                hex_luz_clip = _hex_rgb([min(255, int(r_l * 0.7 + 75)), min(255, int(g_l * 0.7 + 75)), min(255, int(b_l * 0.7 + 75))])
+                depois_prod: list[dict[str, Any]] = []
+                if slug == "KIT-START-FLEX":
+                    depois_prod.append(
+                        {
+                            "cmd": "layer.layerStyle.dropShadow",
+                            "params": {"color": "#010308", "opacity": 38, "blend": "multiply", "angle": 132, "useGlobalLight": False, "distance": 16, "spread": 4, "size": 28, "add": True},
+                        }
+                    )
+                camadas_produtos.append(
                     {
                         "nome": nome_cam,
                         "cmd": "file.placeEmbedded",
                         "params": {"path": str(arq), "scale": m["scale_pct"], "fit": False, "smartObject": True, "center": m["center_place"]},
+                        "depois": depois_prod,
+                    }
+                )
+                op_s_clip = 52 if g["eh_vertical"] or slug == "KIT-PROTETICO" else 44
+                op_l_clip = 28 if g["eh_vertical"] else 22
+                camadas_produtos.append(
+                    {
+                        "nome": f"CLIP-SOMBRA-{slug}",
+                        "cmd": "gradient.fill.create",
+                        "props": {"name": f"CLIP-SOMBRA-{slug}", "blend": "Multiply", "opacity": round(op_s_clip / 100.0, 2), "clipped": True},
+                        "params": {
+                            "from": [g["bx1"], g["by1"]],
+                            "to": [g["cx"] - int(g["bw"] * 0.14), g["cy"] - int(g["bh"] * 0.14)],
+                            "style": "linear",
+                            "stops": [[0, "#040A18"], [1, "#040A18"]],
+                            "transparency": [[0, 76], [0.55, 22], [1, 0]],
+                            "mode": "multiply",
+                            "opacity": op_s_clip,
+                        },
+                    }
+                )
+                camadas_produtos.append(
+                    {
+                        "nome": f"CLIP-LUZ-{slug}",
+                        "cmd": "gradient.fill.create",
+                        "props": {"name": f"CLIP-LUZ-{slug}", "blend": "Screen", "opacity": round(op_l_clip / 100.0, 2), "clipped": True},
+                        "params": {
+                            "from": [g["bx0"], g["by0"]],
+                            "to": [g["cx"] + int(g["bw"] * 0.08), g["cy"] + int(g["bh"] * 0.08)],
+                            "style": "linear",
+                            "stops": [[0, hex_luz_clip], [1, hex_luz_clip]],
+                            "transparency": [[0, 72], [0.45, 20], [1, 0]],
+                            "mode": "screen",
+                            "opacity": op_l_clip,
+                        },
                     }
                 )
     if posicoes_luz:
-        _gerar_luz_sombra_rota(luz_png, rota, posicoes_luz)
+        luzes, sombras = _camadas_luz_sombra_nativas(rota, posicoes_luz)
+        for lz in luzes:
+            camadas.append(lz)
+            grupos_nomes["02_ILUMINACAO"].append(lz["nome"])
+        for sb in sombras:
+            camadas.append(sb)
+            grupos_nomes["03_SOMBRAS"].append(sb["nome"])
+        for cp in camadas_produtos:
+            camadas.append(cp)
+            grupos_nomes["04_PRODUTOS"].append(cp["nome"])
         visib = _calcular_visibilidade_produtos(posicoes_luz)
         simetria = _calcular_simetria_grupo(posicoes_luz, W)
     else:
@@ -404,50 +603,52 @@ def _construir_spec_rota(
     tmp_draw = ImageDraw.Draw(tmp_img)
     f_tit = ImageFont.truetype(C._fonte_path("r"), 44)
     linhas_tit = _quebrar_titulo_sem_orfa(tmp_draw, copy_piloto["headline"], f_tit, 888)[:2]
+    headline_unico = "\n".join(linhas_tit)
     align_tit = "center" if estrutura == "editorial-minimalista" else "left"
     x_tit = 540 if align_tit == "center" else 96
     y_tit_base = 885
+    camadas.append(
+        {
+            "nome": "TITULO",
+            "cmd": "type.create",
+            "props": {"name": "TITULO"},
+            "params": {
+                "x": x_tit,
+                "y": y_tit_base,
+                "text": headline_unico,
+                "font": "Roboto",
+                "weight": rota["titulo_peso"],
+                "size": 44,
+                "leading": 54,
+                "color": "#FFFFFF",
+                "align": align_tit,
+            },
+        }
+    )
+    grupos_nomes["05_TIPOGRAFIA"].append("TITULO")
     pos_texto: list[dict[str, Any]] = []
     palavra_destaque = next(
-        (p for p in ["IMPLANTE À PRÓTESE", "PRECISÃO", "PERFORMANCE", "MARGEM PROGRESSIVA", "CADA CONEXÃO", "CADA INTERFACE", "SEU CONSULTÓRIO"] if p in copy_piloto["headline"]),
+        (p for p in ["IMPLANTE À PRÓTESE", "PRECISÃO", "PERFORMANCE", "MARGEM PROGRESSIVA", "CADA CONEXÃO", "CADA INTERFACE", "SEU CONSULTÓRIO"] if p in headline_unico),
         "",
     )
-    for idx_l, linha_t in enumerate(linhas_tit):
-        nome_cam_tit = f"04_TITULO-{idx_l + 1}" if idx_l > 0 else "04_TITULO"
-        camadas.append(
+    if palavra_destaque:
+        ini = headline_unico.index(palavra_destaque)
+        fim = ini + len(palavra_destaque)
+        pos_texto.append(
             {
-                "nome": nome_cam_tit,
-                "cmd": "type.create",
-                "props": {"name": nome_cam_tit},
-                "params": {
-                    "x": x_tit,
-                    "y": y_tit_base + idx_l * 54,
-                    "text": linha_t,
-                    "font": "Roboto",
-                    "weight": rota["titulo_peso"],
-                    "size": 44,
-                    "color": "#FFFFFF",
-                    "align": align_tit,
-                },
+                "camada": "TITULO",
+                "runs": [
+                    {"range": [0, len(headline_unico)], "weight": rota["titulo_peso"], "color": "#FFFFFF"},
+                    {"range": [ini, fim], "weight": 900, "color": "#D9BC6E"},
+                ],
             }
         )
-        if palavra_destaque and palavra_destaque in linha_t:
-            ini = linha_t.index(palavra_destaque)
-            fim = ini + len(palavra_destaque)
-            pos_texto.append(
-                {
-                    "camada": nome_cam_tit,
-                    "runs": [
-                        {"range": [0, len(linha_t)], "weight": rota["titulo_peso"], "color": "#FFFFFF"},
-                        {"range": [ini, fim], "weight": 900, "color": "#D9BC6E"},
-                    ],
-                }
-            )
     y_sub = y_tit_base + len(linhas_tit) * 54 + 10
     camadas.append(
         {
-            "nome": "05_SUBTITULO",
+            "nome": "SUBTITULO",
             "cmd": "type.create",
+            "props": {"name": "SUBTITULO"},
             "params": {
                 "x": x_tit,
                 "y": y_sub,
@@ -460,6 +661,7 @@ def _construir_spec_rota(
             },
         }
     )
+    grupos_nomes["05_TIPOGRAFIA"].append("SUBTITULO")
 
     itens = piloto.get("itens") or []
     if estrutura == "assimetrica-destaque":
@@ -532,16 +734,27 @@ def _construir_spec_rota(
                 {"nome": "05_BRUTO-TOTAL", "cmd": "type.create", "params": {"x": 182, "y": 1358, "text": f"DE {piloto['bruto_total']}", "font": "JetBrains Mono", "weight": 400, "size": 22, "color": "#94A3B8", "align": "left"}}
             )
 
+    grupos_nomes["06_CARD-OFERTA"] = [c["nome"] for c in camadas if c["nome"] not in (
+        grupos_nomes["01_FUNDO"] + grupos_nomes["02_ILUMINACAO"] + grupos_nomes["03_SOMBRAS"] + grupos_nomes["04_PRODUTOS"] + grupos_nomes["05_TIPOGRAFIA"]
+    )]
+
     camadas.extend(
         [
-            {"nome": "07_CTA-PILULA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [265, 1576, 550, 78], "fill": "#D9BC6E", "radii": 39}},
-            {"nome": "05_CTA-TEXTO", "cmd": "type.create", "params": {"x": 540, "y": 1625, "text": copy_piloto["cta"][:24], "font": "Roboto", "weight": 800, "size": 29, "color": "#0B1B3A", "align": "center"}},
-            {"nome": "07_FILETE-TOPO", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, 0, W, 9], "fill": "#C9A655"}},
-            {"nome": "07_FILETE", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, H - 19, W, 19], "fill": "#C9A655"}},
-            {"nome": "08_LEGAL-DATA", "cmd": "type.create", "params": {"x": 540, "y": 1825, "text": validade, "font": "JetBrains Mono", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
-            {"nome": "08_LEGAL-COPYRIGHT", "cmd": "type.create", "params": {"x": 540, "y": 1855, "text": legal, "font": "Roboto", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
+            {"nome": "CTA-PILULA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [265, 1576, 550, 78], "fill": "#D9BC6E", "radii": 39}},
+            {"nome": "CTA-TEXTO", "cmd": "type.create", "props": {"name": "CTA-TEXTO"}, "params": {"x": 540, "y": 1625, "text": copy_piloto["cta"][:24], "font": "Roboto", "weight": 800, "size": 29, "color": "#0B1B3A", "align": "center"}},
+            {"nome": "FILETE-TOPO", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, 0, W, 9], "fill": "#C9A655"}},
+            {"nome": "FILETE-BASE", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, H - 19, W, 19], "fill": "#C9A655"}},
+            {"nome": "LEGAL-DATA", "cmd": "type.create", "props": {"name": "LEGAL-DATA"}, "params": {"x": 540, "y": 1825, "text": validade, "font": "JetBrains Mono", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
+            {"nome": "LEGAL-COPYRIGHT", "cmd": "type.create", "props": {"name": "LEGAL-COPYRIGHT"}, "params": {"x": 540, "y": 1855, "text": legal, "font": "Roboto", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
         ]
     )
+    for c in camadas:
+        if c.get("cmd") == "type.create" and not c.get("props"):
+            c["props"] = {"name": c["nome"]}
+
+    grupos_nomes["07_CTA"] = ["CTA-PILULA", "CTA-TEXTO"]
+    grupos_nomes["08_ACABAMENTO-LEGAL"] = ["FILETE-TOPO", "FILETE-BASE", "LEGAL-DATA", "LEGAL-COPYRIGHT"]
+    grupos = [{"nome": g, "camadas": cs} for g, cs in grupos_nomes.items() if cs]
 
     return {
         "documento": {"width": W, "height": H, "name": rota["id"], "background": "transparent"},
@@ -551,6 +764,7 @@ def _construir_spec_rota(
         "simetria_grupo_heroi": simetria,
         "camadas": camadas,
         "pos_texto": pos_texto,
+        "grupos": grupos,
     }
 
 
@@ -578,6 +792,52 @@ def _renderizar_comparativo(rotas_png: list[tuple[str, Path]], out_png: Path) ->
     quadro.save(out_png)
 
 
+def _montar_psd_3rotas_conceito(conceito_dir: Path, data: str, specs_lista: list[tuple[str, dict[str, Any]]], cli: str) -> Path:
+    psd_3 = conceito_dir / f"{data}_conceito-3-rotas.psd"
+    logs: list[str] = []
+
+    for idx, (rid, spec) in enumerate(specs_lista):
+        dx = idx * 1160
+        if idx == 0:
+            args = [cli, "run", "--new", json.dumps({"width": 1080, "height": 1920, "name": "rota-A", "artboard": True, "background": "transparent"})]
+            args += ["--cmd", "layer.artboard.set", "--params", json.dumps({"name": rid})]
+        else:
+            args = [cli, "run", str(psd_3)]
+            args += ["--cmd", "layer.new.artboard", "--params", json.dumps({"rect": [dx, 0, 1080, 1920], "name": rid, "background": "transparent"})]
+        for cam in spec["camadas"]:
+            p = C.deslocar_params_artboard(cam["cmd"], dict(cam["params"]), dx)
+            args += ["--cmd", cam["cmd"], "--params", json.dumps(p, ensure_ascii=False)]
+            for d in cam.get("depois", []):
+                dp = C.deslocar_params_artboard(d["cmd"], dict(d["params"]), dx)
+                args += ["--cmd", d["cmd"], "--params", json.dumps(dp, ensure_ascii=False)]
+            props_art = dict(cam.get("props") or {})
+            props_art["name"] = f"{rid}_{cam['nome']}"
+            args += ["--cmd", "layer.setProps", "--params", json.dumps(props_art, ensure_ascii=False)]
+        for t in spec.get("pos_texto", []):
+            args += ["--cmd", "layer.select", "--params", json.dumps({"name": f"{rid}_{t['camada']}"})]
+            for run in t["runs"]:
+                args += ["--cmd", "type.setStyle", "--params", json.dumps(dict(run), ensure_ascii=False)]
+        for g in spec.get("grupos", []):
+            for i, n in enumerate(g["camadas"]):
+                args += ["--cmd", "layer.select", "--params", json.dumps({"name": f"{rid}_{n}", "mode": "replace" if i == 0 else "add"})]
+            args += ["--cmd", "layer.groupLayers", "--params", json.dumps({"name": g["nome"]})]
+
+        psd_tmp = conceito_dir / f".tmp_{data}_3r.psd"
+        args += ["--out", str(psd_3 if idx == 0 else psd_tmp)]
+        res = subprocess.run(args, capture_output=True, text=True)
+        logs.append(f"=== {rid} (rc={res.returncode}) ===\n{res.stdout}{res.stderr}")
+        if res.returncode != 0:
+            if psd_tmp.is_file():
+                psd_tmp.unlink(missing_ok=True)
+            (conceito_dir / f"{data}_conceito-3-rotas.log").write_text("\n".join(logs), encoding="utf-8")
+            raise RuntimeError(f"Falha ao montar PSD 3 pranchetas ({rid}): {res.stdout}\n{res.stderr}")
+        if idx > 0 and psd_tmp.is_file():
+            psd_tmp.replace(psd_3)
+
+    (conceito_dir / f"{data}_conceito-3-rotas.log").write_text("\n".join(logs), encoding="utf-8")
+    return psd_3
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print("Uso: 2026-12-05_gerar-previa-conceito.py <pasta-do-projeto>", file=sys.stderr)
@@ -586,6 +846,7 @@ def main() -> int:
     proj = C.garantir_scaffold(sys.argv[1])
     data = C.resolver_data_projeto(proj)
     montar = SCRIPT_DIR / "2026-12-04_montar-psd.py"
+    cli = C.achar_cli()
     briefing = json.loads((proj / "00-briefing" / "briefing.json").read_text(encoding="utf-8"))
     selecao = json.loads((proj / "01-selecao-ativos" / "selecao-produtos.json").read_text(encoding="utf-8"))
 
@@ -596,11 +857,11 @@ def main() -> int:
 
     rotas_png = []
     specs_geradas = {}
+    specs_lista: list[tuple[str, dict[str, Any]]] = []
     visib_resumo = {}
     for rota in ROTAS_BASE:
         rid = rota["id"]
-        luz_png = conceito_dir / f"luz_sombra_{rid}.png"
-        spec = _construir_spec_rota(proj, rota, briefing, selecao, piloto, luz_png)
+        spec = _construir_spec_rota(proj, rota, briefing, selecao, piloto, conceito_dir)
         visib_resumo[rid] = spec.get("visibilidade_produtos_pct", {})
         for nome_cam, pct in visib_resumo[rid].items():
             if pct < 85.0:
@@ -616,18 +877,21 @@ def main() -> int:
             return res.returncode
         rotas_png.append((f"{rid} · {rota['nome']}", png_p))
         specs_geradas[rid] = str(spec_p.relative_to(proj))
+        specs_lista.append((rid, spec))
 
+    psd_3 = _montar_psd_3rotas_conceito(conceito_dir, data, specs_lista, cli)
     comp_png = conceito_dir / f"{data}_rotas-comparativo.png"
     _renderizar_comparativo(rotas_png, comp_png)
 
     rota_esc_p = conceito_dir / "rota-escolhida.json"
     if not rota_esc_p.is_file():
         rota_esc = {
-            "esquema": "legoloop-conexao-artes/conceito/v2",
+            "esquema": "legoloop-conexao-artes/conceito/v3",
             "status": "aguardando_h2",
             "rota_recomendada": "rota-C",
             "rota_aprovada": None,
             "gradiente_aprovado": ROTAS_BASE[2]["gradiente"],
+            "psd_3_rotas": str(psd_3.relative_to(proj)),
             "specs_rotas": specs_geradas,
             "comparativo_png": str(comp_png.relative_to(proj)),
             "ajustes_h2": [],
@@ -639,10 +903,10 @@ def main() -> int:
         proj,
         "n03_conceito",
         "aguardando_h2",
-        "Escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) usando os ativos já selecionados e avançar para n04_arte_final.",
-        artefatos={"comparativo_rotas": str(comp_png.relative_to(proj)), "rota_escolhida": "02-conceito/rota-escolhida.json"},
+        "Abrir 02-conceito/<data>_conceito-3-rotas.psd ou escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) para avançar a n04_arte_final.",
+        artefatos={"psd_3_rotas": str(psd_3.relative_to(proj)), "comparativo_rotas": str(comp_png.relative_to(proj)), "rota_escolhida": "02-conceito/rota-escolhida.json"},
     )
-    print(json.dumps({"ok": True, "comparativo": str(comp_png), "rotas": list(specs_geradas.keys())}, ensure_ascii=False))
+    print(json.dumps({"ok": True, "psd_3_rotas": str(psd_3), "comparativo": str(comp_png), "rotas": list(specs_geradas.keys())}, ensure_ascii=False))
     return 0
 
 

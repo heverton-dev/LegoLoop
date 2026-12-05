@@ -13,9 +13,9 @@
       "projeto": "black-friday-esteira",
       "etapa_atual": "n03_conceito",
       "status": "aguardando_h2",
-      "proximo_passo": "Escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) usando os ativos já selecionados e avançar para n04_arte_final.",
-      "atualizado_em": "2026-12-05T13:59:15Z"
+      "proximo_passo": "Abrir 02-conceito/<data>_conceito-3-rotas.psd ou escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) para avançar a n04_arte_final.",
+      "atualizado_em": "2026-12-05T17:09:50Z"
     }
   },
-  "atualizado_em": "2026-12-05T13:59:15Z"
+  "atualizado_em": "2026-12-05T17:09:50Z"
 }

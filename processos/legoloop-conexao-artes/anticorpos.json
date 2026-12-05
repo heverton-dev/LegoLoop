@@ -276,6 +276,15 @@
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "Loop criava 04_TITULO e 04_TITULO-2 por linha quebrada dificultando edicao no Photoshop",
       "timestamp": "2026-12-05T14:09:52Z"
+    },
+    {
+      "assinatura": "sha256:1ef9363307a3ae7db51f267aa25f0ccdc64e90300f86410ee018d2fdd1e977fd",
+      "erro": "Geracao de dezenas de PNGs temporarios de luz e sombra inflando o projeto em vez de usar camadas nativas do PhotoCraft",
+      "antidoto": "Criar luzes e sombras nativamente no PhotoCraft com shape.create (gradient radial + opacityStops + blend) sem gerar PNGs auxiliares",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Script gerava bitmaps PNG no disco com Pillow e os embedava via file.placeEmbedded em vez de usar shape.create radial",
+      "timestamp": "2026-12-05T16:43:28Z"
     }
   ]
 }

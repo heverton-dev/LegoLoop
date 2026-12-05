@@ -1,9 +1,9 @@
 ---
 schema: anticorpos.v1
 processo: legoloop-conexao-artes
-total_anticorpos: 34
+total_anticorpos: 35
 globais: 2
-dominio: 32
+dominio: 33
 regras_inviolaveis:
   - pacote: ""
     antidoto: ""
@@ -69,6 +69,8 @@ regras_inviolaveis:
     antidoto: "Gerar 1 camada individual por luz e por sombra em grupos organizados e consolidar rotas em 1 PSD de 3 pranchetas"
   - pacote: "legoloop-conexao-artes"
     antidoto: "Emitir 1 unica camada de texto com quebra \\n para a headline inteira mantendo range seletivo"
+  - pacote: "legoloop-conexao-artes"
+    antidoto: "Criar luzes e sombras nativamente no PhotoCraft com shape.create (gradient radial + opacityStops + blend) sem gerar P..."
   - pacote: ""
     antidoto: ""
   - pacote: ""
@@ -79,7 +81,7 @@ regras_inviolaveis:
 
 > Espelho executivo para leitura de agentes. O banco estruturado vive em `anticorpos.json`.
 
-## Regras de Domínio (32)
+## Regras de Domínio (33)
 
 ### ``
 - **Antídoto:** 
@@ -263,6 +265,12 @@ regras_inviolaveis:
 - **Erro Evitado:** Headline dividida em duas camadas separadas de texto no PSD
 - **Causa Raiz:** Loop criava 04_TITULO e 04_TITULO-2 por linha quebrada dificultando edicao no Photoshop
 - **Assinatura:** `sha256:82f9aaf71c2105e419e4b17cd2d5a7c8642a11bda5f4bd35e8575dc9a861dcf9`
+
+### `legoloop-conexao-artes`
+- **Antídoto:** Criar luzes e sombras nativamente no PhotoCraft com shape.create (gradient radial + opacityStops + blend) sem gerar PNGs auxiliares
+- **Erro Evitado:** Geracao de dezenas de PNGs temporarios de luz e sombra inflando o projeto em vez de usar camadas nativas do PhotoCraft
+- **Causa Raiz:** Script gerava bitmaps PNG no disco com Pillow e os embedava via file.placeEmbedded em vez de usar shape.create radial
+- **Assinatura:** `sha256:1ef9363307a3ae7db51f267aa25f0ccdc64e90300f86410ee018d2fdd1e977fd`
 
 ## Regras Globais (2)
 

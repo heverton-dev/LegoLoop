@@ -51,7 +51,7 @@ covers: [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10, R11, R12, R13, R14, R15, R16, 
   - `custo_estimado_usd REAL NOT NULL DEFAULT 0`
   - `max_tokens_turno INTEGER NOT NULL DEFAULT 0` (maior consumo de entrada em um turno da sessão).
 - Amplia `alerta.tipo` para aceitar `'contexto_alto'` além de `'retencao'`, `'fonte_apagada'`, `'disco'`, `'gatilho_mudo'`, `'redacao'`.
-- Cria a tabela `audit_log` da fatia `platform/audit` e tabela `tarifa_modelo` / configuração local de preços por milhão de tokens.
+- Utiliza a tabela `audit_log` existente em `migrations/0001_init.sql` na fatia `platform/audit` e cria a tabela `tarifa_modelo` / configuração local de preços por milhão de tokens em `migrations/0002_expansao.sql`.
 
 ---
 
