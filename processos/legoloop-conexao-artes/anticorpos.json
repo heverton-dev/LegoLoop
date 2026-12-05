@@ -1,74 +1,281 @@
 {
-  "dominio": [
-    {
-      "id": "AC-059",
-      "etapa": "n01_briefing",
-      "sintoma": "Texto de imagem de referência gerada por IA continha erros ortográficos e copyright alterado",
-      "vacina": "Etapa 0R descarta todo texto gerado em referências e aplica apenas o copyright e textos oficiais de 00-briefing/textos/"
-    },
-    {
-      "id": "AC-060",
-      "etapa": "n01_briefing",
-      "sintoma": "Fontes variáveis não instaladas no Windows fizeram o PhotoCraft renderizar peso 300 e 900 como 400",
-      "vacina": "Pré-voo de n01_briefing verifica e instala Roboto[wdth,wght].ttf, JetBrainsMono[wght].ttf e estáticas em %LOCALAPPDATA%\\Microsoft\\Windows\\Fonts"
-    },
-    {
-      "id": "AC-061",
-      "etapa": "n02_selecao_ativos",
-      "sintoma": "Conceito visual rodava antes da escolha dos ativos oficiais e exigia retrabalho ao trocar produtos",
-      "vacina": "n02_selecao_ativos sempre antecede n03_conceito e entrega folha visual com sugestão, borda e etiqueta verde nos escolhidos sobre fundo #0E1522"
-    },
-    {
-      "id": "AC-062",
-      "etapa": "n03_conceito",
-      "sintoma": "Rotas iniciais tinham painéis de tamanhos irregulares, título tímido e produto sobrepondo legenda",
-      "vacina": "Todas as 3 rotas do conceito nascem pelo PhotoCraft com ativos escolhidos, gradiente 3 paradas, contraste >= 8:1, título destaque >= 72 px e painéis uniformes com borda <= 1 px"
-    },
-    {
-      "id": "AC-063",
-      "etapa": "n04_arte_final",
-      "sintoma": "Etapa 4 desviou escala e posição de produtos aprovados no Stop-Gate H2 e G13 rejeitou o gradiente escolhido",
-      "vacina": "n04_arte_final herda a rota H2 com Gate de Preservação de Composição e G13 aceita o perfil de gradiente aprovado no H2"
-    },
-    {
-      "id": "AC-064",
-      "etapa": "n04_arte_final",
-      "sintoma": "Apenas um promocional foi produzido sem a capa da campanha e em PSDs separados por formato",
-      "vacina": "1 Projeto = 1 Campanha = 1 Capa obrigatória (00_capa) mais todos os promocionais da planilha, com 1 PSD de 3 pranchetas (9:16, 4:5, 1:1) por peça em 03-producao/"
-    },
-    {
-      "id": "AC-065",
-      "etapa": "n06_exportacao_entrega",
-      "sintoma": "Desdobramento uniforme diminuiu o herói em 4:5 e 1:1 e desalinhou o texto do botão à esquerda",
-      "vacina": "Manter herói dominante (>= 86% no 4:5 e >= 78% no 1:1), painéis compactos (175 px e 148 px), botão com align center e margem superior >= 84 px"
-    },
-    {
-      "id": "AC-066",
-      "etapa": "n06_exportacao_entrega",
-      "sintoma": "Apresentação para diretoria continha jargões internos, storyboard ilegível e espaço insuficiente para revisão",
-      "vacina": "Entrega separada em com-preco/ e sem-preco/ com subpastas 9x16, 4x5, 1x1 (PNG + JPG Q90), storyboard ampliado, manifesto único datado e PDF 7 páginas 100% executivo com folha pautada inteira na pág. 7"
-    },
-    {
-      "id": "AC-067",
-      "etapa": "n07_retrospectiva_processo",
-      "sintoma": "Pasta de processo ficava no meio do projeto causando dispersão na busca por entregas",
-      "vacina": "05-processo é sempre a última pasta e n07_retrospectiva_processo absorve diffs, atualiza memória e promove peças validadas ao inventário FTS5"
-    }
-  ],
+  "schema_version": "anticorpos.v1",
+  "processo": "legoloop-conexao-artes",
   "globais": [
     {
-      "id": "AC-068",
-      "etapa": "geral",
-      "sintoma": "Scripts continham caminhos Linux, datas fixas e nomes de campanhas anteriores",
-      "vacina": "Todos os scripts aceitam o diretório do projeto por argumento, detectam PhotoCraft e fontes no Windows/Linux e leem textos e produtos dinamicamente do briefing"
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
     },
     {
-      "id": "AC-069",
-      "etapa": "geral",
-      "sintoma": "Perda de contexto ao pausar execução longa entre CLI, agente e Studio",
-      "vacina": "Cada nó atualiza memoria_execucao.json no projeto e no Processo e executa gerar-leia-me.py para manter documentação viva por pasta"
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
     }
   ],
-  "processo": "legoloop-conexao-artes",
-  "schema_version": "anticorpos.v1"
+  "dominio": [
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "erro": "",
+      "antidoto": "",
+      "recorrencias": 0
+    },
+    {
+      "assinatura": "sha256:59862e8aefba4e716e3fd31794b4bcf67414914bb5f6c49a037e39a3df629331",
+      "erro": "scaffold criado na raiz projetos/legoloop-conexao-artes sem subpasta da campanha",
+      "antidoto": "sempre criar subpasta nomeada da campanha dentro de projetos/\u003cprocesso\u003e/\u003cslug-campanha\u003e antes de rodar preparar-briefing.py",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "agente confundiu pasta-base de projetos do processo com a pasta da campanha",
+      "timestamp": "2026-12-05T11:22:29Z"
+    },
+    {
+      "assinatura": "sha256:407731b48bbd6025bc1da63c36b029a175cb6db150322c2e8a40a0db490f54bd",
+      "erro": "pasta de projeto anterior novembro-2026 movida para dentro de black-friday-esteira",
+      "antidoto": "listar diretorio antes de mover e mover apenas os artefatos da campanha atual (00-briefing a 05-processo e memoria)",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Move-Item com Exclude generico arrastou pasta irma pre-existente para dentro da campanha nova",
+      "timestamp": "2026-12-05T11:23:22Z"
+    },
+    {
+      "assinatura": "sha256:327a4a41a04b7f91b7f35f231da21b09195306a7741614cce697628320eca735",
+      "erro": "gerar-folha-ativos retornava 0 candidatos por path e schema errados do catalogo sqlite",
+      "antidoto": "usar 00--catalogo/2026-12-04_catalogo-produtos.sqlite com tabelas busca e arquivo resolvendo caminho relativo contra parent.parent",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "CATALOGO_PROD_DEFAULT apontava para raiz sem 00--catalogo e SQL consultava tabela produtos inexistente",
+      "timestamp": "2026-12-05T11:27:04Z"
+    },
+    {
+      "assinatura": "sha256:43afd5df69b1b67ae1f2033faea71c9ed909ef7df6fec04041b7b9aebefc0e0b",
+      "erro": "folha de selecao exibia composicoes agrupadas em vez de produtos unitarios recortados",
+      "antidoto": "usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha H3",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "faltava motor de desmembramento de componentes conexos no canal alpha em n02_selecao_ativos",
+      "timestamp": "2026-12-05T11:41:38Z"
+    },
+    {
+      "assinatura": "sha256:9f160c07d2ce67a58091ac43631dc70e886f9fdf56a7e32367d71c1326846f0e",
+      "erro": "ativos compostos, retangulo cinza grafico ou imagens com fundo entraram na folha H3",
+      "antidoto": "exigir eh_unitario_valido (std RGB \u003e= 12, min dim \u003e= 130, 4 cantos alpha \u003c 15) e desmembrar qualquer composicao antes da folha",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "faltava filtro de desvio RGB minimo, transparencia nos 4 cantos e desmembramento de todos os grupos",
+      "timestamp": "2026-12-05T11:47:00Z"
+    },
+    {
+      "assinatura": "sha256:6b7961e968b434a4335e598c7e285179f1a8d433a265556b9c5f70d4e29c1e92",
+      "erro": "desmembrar-ativos engolia erro SQLite por nomes de colunas errados e nao indexava FTS5",
+      "antidoto": "usar schema real arquivo/busca do catalogo e nunca silenciar sqlite3.Error",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "except sqlite3.Error: pass mascarou mismatch de colunas (bytes/tags vs tamanho_bytes/texto)",
+      "timestamp": "2026-12-05T11:51:35Z"
+    },
+    {
+      "assinatura": "sha256:4a10f4481f7f332a88fa485a920bc65f41cd2b44fe4178b372994f01aa861029",
+      "erro": "gerar-previa-conceito produzia wireframe sem luz, perspectiva, espacamento justo ou textos reais",
+      "antidoto": "desmembrar direcao de arte em 3A arquitetura da peca mais complexa, 3B luz/profundidade/rotas reais, 3C heranca e desdobramento",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "script misturava esboco de layout com conceito final usando placeholders OPCAO 01 e ativo unico",
+      "timestamp": "2026-12-05T12:01:37Z"
+    },
+    {
+      "assinatura": "sha256:87d980fd131e5bc1806a0aca3a508a35aa3ccc7ff00e4dffd3dfd9a41deff4f4",
+      "erro": "Rotulos das zonas 04 e 05 transbordavam as caixas delimitadas na planta piloto",
+      "antidoto": "Quebrar texto por largura util da zona e medir textbbox antes de gravar piloto-arquitetura.json com overflow=0",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Desenho de texto sem quebra de linha por largura util nem verificacao de bounding box via textbbox",
+      "timestamp": "2026-12-05T12:13:30Z"
+    },
+    {
+      "assinatura": "sha256:5b1e18931a69f18f35495a8132f91c3d40bdc8843b636bf7c5d851fcaee5d8dd",
+      "erro": "Produto secundario (Kit Protetico) ficou escondido atras do heroi no comparativo H2",
+      "antidoto": "Garantir area_visivel \u003e= 85 por cento por produto via mascara alpha antes de renderizar rotas (n03b)",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Posicionamento de camadas sem calculo de oclusao alpha permitiu sobreposicao acima de 70 por cento",
+      "timestamp": "2026-12-05T12:28:09Z"
+    },
+    {
+      "assinatura": "sha256:bb33ad3a0fcfe778dcb38f369a72554ce25bfc54a02e4d27bda9bea340db7c7d",
+      "erro": "Iluminacao e sombra genericas identicas e desconectadas nas tres rotas H2",
+      "antidoto": "Gerar camada 02_LUZ-SOMBRA propria por rota com rim-light e sombra calibrada para cada produto",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Uso de PNG estatico unico em _gerar_luz_sombra_piloto sem aderencia as bases e paleta de cada rota",
+      "timestamp": "2026-12-05T12:28:09Z"
+    },
+    {
+      "assinatura": "sha256:63cc150711235750af9a7e5924f45e374d65bb2c98c6bb1f1b8687e2f7d8c650",
+      "erro": "Titulo duplicou a lista tecnica do card em vez de trazer copy criativa em prosa",
+      "antidoto": "Criar copy-aprovada.json na etapa n01c separando headline editorial em prosa de especificacoes tecnicas",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Falta de subetapa n01c_copy_criativa para redigir headlines distintas dos dados tabulares",
+      "timestamp": "2026-12-05T12:28:09Z"
+    },
+    {
+      "assinatura": "sha256:1f4d68c3492129347a89950e18a9062c1a16da01d0b38a3e2ffb2f7ec0f3f9a5",
+      "erro": "Briefing e conceito nao previam 1 pergunta por vez com planilha primeiro nem OCR reverso de referencia",
+      "antidoto": "Aplicar n00a guiado com planilha em 1o lugar e n03a com engenharia reversa OCR/background persistida no inventario",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Monolito n00/n03 ignorava arquitetura estrutural de referencias e persistencia de estruturas em FTS5",
+      "timestamp": "2026-12-05T12:28:09Z"
+    },
+    {
+      "assinatura": "sha256:e56560ae0f0c08310315936f9a8460fca38488cb4800a433e7db1cc7358a75bc",
+      "erro": "Produtos dispersos e pequenos demais para evitar oclusao no heroi",
+      "antidoto": "Agrupar heroi e secundarios proximos em bloco compacto proporcional (\u003e= 85% visivel com sobreposicao sutil de borda)",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Afastamento excessivo das coordenadas sec_esq/sec_dir reduziu a presenca e coesao visual do conjunto",
+      "timestamp": "2026-12-05T12:48:40Z"
+    },
+    {
+      "assinatura": "sha256:17d338330c46340d0cfa68d82f93351a3c23206a6d2eb2d66c44a0e581723054",
+      "erro": "Card inteiro preenchido em dourado violando cota cromatica da marca",
+      "antidoto": "Limitar dourado a palavra de destaque 900, selo de desconto, bordas finas, filetes e CTA",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Rota assimetrica aplicou #D9BC6E como fundo de bloco inteiro 310x415 em vez de detalhe/borda",
+      "timestamp": "2026-12-05T12:48:40Z"
+    },
+    {
+      "assinatura": "sha256:b5c83d4bff9ef4fd7be7aa4752019827c1fa5f94e21a99cdf0d4dedf94edd562",
+      "erro": "Titulo com quebra de linha orfa (1 palavra) e sem palavra destacada peso 900 dourado",
+      "antidoto": "Aplicar _quebrar_titulo_sem_orfa (\u003e= 2 palavras por linha) e pos_texto peso 900 #D9BC6E na palavra-chave",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Quebra simples sem regra sem_viuva e ausencia de runs pos_texto na camada 04_TITULO",
+      "timestamp": "2026-12-05T12:48:40Z"
+    },
+    {
+      "assinatura": "sha256:7200c052ba48958e92e9ac80d5af0892e84d809adbf25d27bf7300fa6dfb2332",
+      "erro": "CTA pequeno e colado ao painel de oferta fora do ponto medio vertical",
+      "antidoto": "Centralizar CTA (500x68) exatamente no meio vertical entre fim do painel e inicio do rodape legal",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Posicionamento fixo y=1550 e dimensao 412x56 abaixo do rodape do painel em 1480",
+      "timestamp": "2026-12-05T12:48:40Z"
+    },
+    {
+      "assinatura": "sha256:9151fb7331f0b960907a07708fc2d2fe4f8b93759cce544c4025eb86d76ec0f2",
+      "erro": "type.setStyle pintou linha inteira do titulo em dourado 900 ignorando destaque seletivo",
+      "antidoto": "Enviar range:[ini,fim] em type.setStyle para destacar apenas a frase-foco em peso 900 dourado",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Spec usava chaves start/end em vez de range:[ini,fim] exigido pelo photocraft-cli",
+      "timestamp": "2026-12-05T13:17:48Z"
+    },
+    {
+      "assinatura": "sha256:7a958e10dba0adceff057d665f0ba977d06190c8da3a3bf9519dbbd3649a223a",
+      "erro": "Implante desproporcionalmente grande frente aos kits e kit protetico ilegivel em mobile",
+      "antidoto": "Reduzir implantes para escala realista, incluir par HE+CM em perspectiva e ampliar kit protetico",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Escala maxima do implante (240x435) maior que a altura visual dos kits sem par em perspectiva",
+      "timestamp": "2026-12-05T13:17:48Z"
+    },
+    {
+      "assinatura": "sha256:89371e8c058993612ae20d4a3715312a275a0114840046fb9c429b00cb29e494",
+      "erro": "Fonte interna do botao CTA pequena demais para a altura da pilula",
+      "antidoto": "Aplicar fonte_cta \u003e= 0.36 * altura_cta em 9x16, 4x5 e 1x1 para leitura proporcional",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Botao ampliado de 56 para 68 px sem escalar size proporcional da fonte (ficou 22 px)",
+      "timestamp": "2026-12-05T13:17:48Z"
+    },
+    {
+      "assinatura": "sha256:5298657f5c75c932deabc9ce48d27aa5504eca9ef50e04dff231c260760d9618",
+      "erro": "Escala calculada pelo canvas bruto do PNG encolhia kits com grande margem transparente",
+      "antidoto": "Medir proporcao e centro visual real via Image.getbbox() para escalar e posicionar sombra pelo objeto opaco",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Calculo min(max_w/w0, max_h/h0) sobre tamanho bruto (3840x4972 no kit protetico com apenas 2448px uteis)",
+      "timestamp": "2026-12-05T13:21:17Z"
+    },
+    {
+      "assinatura": "sha256:c498f4bba4f9822f0c843842f204bfc87e5cd9f2a7aadfeb5dee0f8c46f6696d",
+      "erro": "Kits no mesmo tamanho geravam empilhamento 2D sem perspectiva nem simetria e painel tinha coluna vazia",
+      "antidoto": "Exigir escala plano_recuado 0.72-0.80x heroi, simetria |esq-dir|\u003c=25px e dimensionamento justo do painel pela largura real dos textos",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Falta de escala hierarquica de profundidade (72-80%), balanco de margens laterais do grupo e ajuste conteudo-fonte no painel",
+      "timestamp": "2026-12-05T13:56:58Z"
+    },
+    {
+      "assinatura": "sha256:c840b1118826df39a3ce4d06f94deef041c55b6f2918e62b90cacfb666a558f1",
+      "erro": "Sombras e luzes estavam achatadas em um unico PNG e PSDs de conceito vinham avulsos",
+      "antidoto": "Gerar 1 camada individual por luz e por sombra em grupos organizados e consolidar rotas em 1 PSD de 3 pranchetas",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Geracao de luz_sombra unico impedia mover sombra por produto e separava rotas em 3 PSDs",
+      "timestamp": "2026-12-05T14:09:52Z"
+    },
+    {
+      "assinatura": "sha256:82f9aaf71c2105e419e4b17cd2d5a7c8642a11bda5f4bd35e8575dc9a861dcf9",
+      "erro": "Headline dividida em duas camadas separadas de texto no PSD",
+      "antidoto": "Emitir 1 unica camada de texto com quebra \\\\n para a headline inteira mantendo range seletivo",
+      "recorrencias": 1,
+      "pacote": "legoloop-conexao-artes",
+      "causa_raiz": "Loop criava 04_TITULO e 04_TITULO-2 por linha quebrada dificultando edicao no Photoshop",
+      "timestamp": "2026-12-05T14:09:52Z"
+    }
+  ]
 }

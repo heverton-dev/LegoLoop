@@ -1,0 +1,27 @@
+{
+  "esquema": "legoloop-conexao-artes/memoria/v2",
+  "projeto": "--projeto",
+  "campanha": {
+    "nome": "",
+    "slug": "",
+    "slogan": "",
+    "validade": ""
+  },
+  "iniciado_em": "2026-12-05",
+  "atualizado_em": "2026-12-05",
+  "estado": "em_andamento",
+  "etapa_atual": "n00_entrevista",
+  "proximo_passo": "Coletar inputs iniciais em 00-briefing/inputs-entrevista.json e validar pré-voo de fontes.",
+  "recursos": {},
+  "etapas": [
+    {"id": "n00_entrevista", "status": "pendente"},
+    {"id": "n01_briefing", "status": "pendente"},
+    {"id": "n02_selecao_ativos", "status": "pendente"},
+    {"id": "n03_conceito", "status": "pendente"},
+    {"id": "n04_arte_final", "status": "pendente"},
+    {"id": "n05_refinamento", "status": "pendente"},
+    {"id": "n06_exportacao_entrega", "status": "pendente"},
+    {"id": "n07_retrospectiva_processo", "status": "pendente"}
+  ],
+  "decisoes": []
+}

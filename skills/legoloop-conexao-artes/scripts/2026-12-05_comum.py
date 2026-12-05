@@ -20,7 +20,7 @@ from PIL import Image, ImageFont
 Image.MAX_IMAGE_PIXELS = None
 
 RAIZ_BIB_DEFAULT = r"F:\02--imagens-de-produtos\00--biblioteca-design"
-CATALOGO_PROD_DEFAULT = r"F:\02--imagens-de-produtos\2026-12-04_catalogo-produtos.sqlite"
+CATALOGO_PROD_DEFAULT = r"F:\02--imagens-de-produtos\00--catalogo\2026-12-04_catalogo-produtos.sqlite"
 CATEGORIAS_BIB = (
     "cards",
     "botoes",

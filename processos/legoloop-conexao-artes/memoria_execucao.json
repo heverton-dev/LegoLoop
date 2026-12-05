@@ -1,6 +1,21 @@
 {
   "schema_version": "memoria_execucao.v1",
   "processo": "legoloop-conexao-artes",
-  "sessoes": {},
-  "atualizado_em": "2026-12-05T11:10:02.9894601Z"
+  "sessoes": {
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\projetos\\legoloop-conexao-artes": {
+      "projeto": "legoloop-conexao-artes",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/briefing.json e 00-briefing/textos/capa.json (Stop-Gate H1) e seguir para n02_selecao_ativos.",
+      "atualizado_em": "2026-12-05T11:20:39Z"
+    },
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\projetos\\legoloop-conexao-artes\\black-friday-esteira": {
+      "projeto": "black-friday-esteira",
+      "etapa_atual": "n03_conceito",
+      "status": "aguardando_h2",
+      "proximo_passo": "Escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) usando os ativos já selecionados e avançar para n04_arte_final.",
+      "atualizado_em": "2026-12-05T13:59:15Z"
+    }
+  },
+  "atualizado_em": "2026-12-05T13:59:15Z"
 }

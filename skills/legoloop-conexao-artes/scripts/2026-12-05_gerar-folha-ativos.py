@@ -48,19 +48,50 @@ def _listar_candidatos(proj: Path) -> list[dict[str, Any]]:
                 }
             )
     if not cands and Path(C.CATALOGO_PROD_DEFAULT).is_file():
+        raiz_acervo = Path(C.CATALOGO_PROD_DEFAULT).parent.parent
         conn = sqlite3.connect(C.CATALOGO_PROD_DEFAULT)
         try:
-            rows = conn.execute(
-                "SELECT nome, caminho, categoria FROM produtos LIMIT 20"
-            ).fetchall()
-            for i, (nome, caminho, cat) in enumerate(rows, 1):
+            termos_busca = ['"start" "flex"', '"master" "flex"', '"protetico"', '"implantes"', '"componentes"']
+            vistos: set[str] = set()
+            rows: list[tuple[str, int, int, int]] = []
+            for q in termos_busca:
+                try:
+                    achados = conn.execute(
+                        "SELECT a.caminho, coalesce(a.largura,0), coalesce(a.altura,0), coalesce(a.recortado,0) "
+                        "FROM busca b JOIN arquivo a ON a.caminho=b.caminho "
+                        "WHERE busca MATCH ? AND a.recortado=1 AND lower(a.caminho) LIKE '%.png' "
+                        "ORDER BY rank, a.largura*a.altura DESC LIMIT 4",
+                        (q,),
+                    ).fetchall()
+                    for r in achados:
+                        if r[0] not in vistos:
+                            vistos.add(r[0])
+                            rows.append(r)
+                except sqlite3.Error:
+                    pass
+            if len(rows) < 12:
+                extras = conn.execute(
+                    "SELECT caminho, coalesce(largura,0), coalesce(altura,0), coalesce(recortado,0) "
+                    "FROM arquivo WHERE recortado=1 AND lower(caminho) LIKE '%.png' "
+                    "ORDER BY largura*altura DESC LIMIT ?",
+                    (16 - len(rows),),
+                ).fetchall()
+                for r in extras:
+                    if r[0] not in vistos:
+                        vistos.add(r[0])
+                        rows.append(r)
+            for i, (caminho, w, h, rec) in enumerate(rows[:16], 1):
+                arq_abs = raiz_acervo / caminho
+                if not arq_abs.is_file():
+                    continue
                 cands.append(
                     {
                         "codigo": f"C{i:02d}",
-                        "arquivo": caminho,
-                        "nome": nome or Path(caminho).stem,
-                        "categoria": cat,
-                        "recomendado": False,
+                        "arquivo": str(arq_abs),
+                        "nome": arq_abs.stem,
+                        "dimensoes": f"{w}x{h}",
+                        "recortado": bool(rec),
+                        "recomendado": i <= 6,
                     }
                 )
         except sqlite3.Error:
@@ -78,7 +109,7 @@ def _renderizar_folha(
     out_png: Path,
     titulo: str,
 ) -> None:
-    cols = 4
+    cols = 6 if len(cands) > 20 else 4
     cw, ch, gap, pad = 340, 320, 28, 60
     rows = max(1, (len(cands) + cols - 1) // cols)
     W = pad * 2 + cols * cw + (cols - 1) * gap
