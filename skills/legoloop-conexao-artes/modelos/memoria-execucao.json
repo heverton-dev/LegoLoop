@@ -1,18 +1,27 @@
 {
-  "esquema": "esteira-artes/memoria/v1",
+  "esquema": "legoloop-conexao-artes/memoria/v2",
   "projeto": "__PROJETO__",
-  "campanha": {"nome": "", "assinatura": ""},
+  "campanha": {
+    "nome": "",
+    "slug": "",
+    "slogan": "",
+    "validade": ""
+  },
   "iniciado_em": "__DATA__",
   "atualizado_em": "__DATA__",
   "estado": "em_andamento",
-  "etapa_atual": "1-briefing",
-  "proximo_passo": "Mover tudo que chegou para 00-briefing (renomeado no padrão) e preencher a ficha de campanha.",
+  "etapa_atual": "n00_entrevista",
+  "proximo_passo": "Coletar inputs iniciais em 00-briefing/inputs-entrevista.json e validar pré-voo de fontes.",
   "recursos": {},
   "etapas": [
-    {"id": "1-briefing", "status": "pendente"}, {"id": "2-conceito", "status": "pendente"},
-    {"id": "3-key-visual", "status": "pendente"}, {"id": "4-arte-final", "status": "pendente"},
-    {"id": "5-refinamento", "status": "pendente"}, {"id": "6-desdobramento", "status": "pendente"},
-    {"id": "7-entrega", "status": "pendente"}, {"id": "8-aprovacao-diretoria", "status": "pendente"}
+    {"id": "n00_entrevista", "status": "pendente"},
+    {"id": "n01_briefing", "status": "pendente"},
+    {"id": "n02_selecao_ativos", "status": "pendente"},
+    {"id": "n03_conceito", "status": "pendente"},
+    {"id": "n04_arte_final", "status": "pendente"},
+    {"id": "n05_refinamento", "status": "pendente"},
+    {"id": "n06_exportacao_entrega", "status": "pendente"},
+    {"id": "n07_retrospectiva_processo", "status": "pendente"}
   ],
   "decisoes": []
 }

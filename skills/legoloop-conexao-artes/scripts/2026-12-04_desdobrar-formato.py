@@ -2,8 +2,8 @@
 """Desdobra uma spec 9:16 de combo para 4:5 ou 1:1 (determinístico). Uso: python desdobrar-formato.py <spec-story.json> <feed|quadrado> <saida.json>"""
 import json, sys, copy
 src, fmt, out = sys.argv[1:4]
-F = {'feed': dict(H=1350, k=0.72, yg=180, t=0.74, yt=780, M=80, logo=240, top=64, num=60),
-     'quadrado': dict(H=1080, k=0.47, yg=128, t=0.66, yt=560, M=72, logo=210, top=54, num=52)}[fmt]
+F = {'feed': dict(H=1350, k=0.86, yg=370, t=0.82, yt=736, M=96, logo=230, top=64, num=60, card_h=175),
+     'quadrado': dict(H=1080, k=0.78, yg=302, t=0.72, yt=612, M=96, logo=205, top=54, num=52, card_h=148)}[fmt]
 H, k, t, M = F['H'], F['k'], F['t'], F['M']; W = 1080
 s = json.load(open(src, encoding='utf-8')); s = copy.deepcopy(s)
 s['documento'].update(height=H, name=s['documento']['name'].replace('-story', f'-{fmt}')); s['peca'] = s['peca'].replace('1080×1920', f'1080×{H}')

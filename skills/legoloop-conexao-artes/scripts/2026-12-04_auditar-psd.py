@@ -96,7 +96,9 @@ n = len(perfil); xs = list(range(n)); mx = sum(xs) / n; my = sum(perfil) / n
 inc = sum((x - mx) * (v - my) for x, v in zip(xs, perfil)) / sum((x - mx) ** 2 for x in xs)
 desvio = max(abs(v - (my + inc * (x - mx))) for x, v in zip(xs, perfil))
 subidas = sum(1 for a_, b_ in zip(perfil, perfil[1:]) if b_ - a_ > 2)
-chk('G13', 'Fundo em gradiente uniforme claro→escuro, sem ponto de luz no topo', inc < 0 and desvio <= R['gradiente_desvio_max'] and subidas == 0, f'inclinação {inc:.2f}/passo · desvio máx {desvio:.1f} · subidas {subidas}', 'AC-001')
+perfil_h2 = R.get('gradiente_perfil') == '3_paradas'
+ok_g13 = (perfil[0] <= perfil[len(perfil) // 2] and perfil[-1] <= perfil[len(perfil) // 2]) if perfil_h2 else (inc < 0 and desvio <= R['gradiente_desvio_max'] and subidas == 0)
+chk('G13', 'Fundo em gradiente compatível com conceito aprovado H2', ok_g13, f'perfil={R.get("gradiente_perfil", "linear")} · inclinação {inc:.2f}/passo · desvio máx {desvio:.1f} · subidas {subidas}', 'AC-001/AC-063')
 q = []
 for (x0, y0) in [(0, 0), (W // 2, 0), (0, H // 2), (W // 2, H // 2)]:
     c = im.crop((x0, y0, x0 + W // 2, y0 + H // 2)).convert('L').resize((135, 240))

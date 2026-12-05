@@ -40,6 +40,7 @@
   ],
   "produto_original": "../02-key-visual/produtos/2026-12-04_scanner-aidite-rapid3.png",
   "gradiente_desvio_max": 12,
+  "gradiente_perfil": "3_paradas",
   "quadrante_min_pct": 4,
   "calibracao": "Combos: cabeçalho a 112 px (AC-039), zona de conteúdo 100–1700, legal 1780–1900 em #393939; G10 mede só o herói (03_KEY-VISUAL).",
   "legal": {

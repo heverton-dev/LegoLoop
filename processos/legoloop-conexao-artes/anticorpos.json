@@ -1,6 +1,74 @@
 {
-  "dominio": [],
-  "globais": [],
+  "dominio": [
+    {
+      "id": "AC-059",
+      "etapa": "n01_briefing",
+      "sintoma": "Texto de imagem de referência gerada por IA continha erros ortográficos e copyright alterado",
+      "vacina": "Etapa 0R descarta todo texto gerado em referências e aplica apenas o copyright e textos oficiais de 00-briefing/textos/"
+    },
+    {
+      "id": "AC-060",
+      "etapa": "n01_briefing",
+      "sintoma": "Fontes variáveis não instaladas no Windows fizeram o PhotoCraft renderizar peso 300 e 900 como 400",
+      "vacina": "Pré-voo de n01_briefing verifica e instala Roboto[wdth,wght].ttf, JetBrainsMono[wght].ttf e estáticas em %LOCALAPPDATA%\\Microsoft\\Windows\\Fonts"
+    },
+    {
+      "id": "AC-061",
+      "etapa": "n02_selecao_ativos",
+      "sintoma": "Conceito visual rodava antes da escolha dos ativos oficiais e exigia retrabalho ao trocar produtos",
+      "vacina": "n02_selecao_ativos sempre antecede n03_conceito e entrega folha visual com sugestão, borda e etiqueta verde nos escolhidos sobre fundo #0E1522"
+    },
+    {
+      "id": "AC-062",
+      "etapa": "n03_conceito",
+      "sintoma": "Rotas iniciais tinham painéis de tamanhos irregulares, título tímido e produto sobrepondo legenda",
+      "vacina": "Todas as 3 rotas do conceito nascem pelo PhotoCraft com ativos escolhidos, gradiente 3 paradas, contraste >= 8:1, título destaque >= 72 px e painéis uniformes com borda <= 1 px"
+    },
+    {
+      "id": "AC-063",
+      "etapa": "n04_arte_final",
+      "sintoma": "Etapa 4 desviou escala e posição de produtos aprovados no Stop-Gate H2 e G13 rejeitou o gradiente escolhido",
+      "vacina": "n04_arte_final herda a rota H2 com Gate de Preservação de Composição e G13 aceita o perfil de gradiente aprovado no H2"
+    },
+    {
+      "id": "AC-064",
+      "etapa": "n04_arte_final",
+      "sintoma": "Apenas um promocional foi produzido sem a capa da campanha e em PSDs separados por formato",
+      "vacina": "1 Projeto = 1 Campanha = 1 Capa obrigatória (00_capa) mais todos os promocionais da planilha, com 1 PSD de 3 pranchetas (9:16, 4:5, 1:1) por peça em 03-producao/"
+    },
+    {
+      "id": "AC-065",
+      "etapa": "n06_exportacao_entrega",
+      "sintoma": "Desdobramento uniforme diminuiu o herói em 4:5 e 1:1 e desalinhou o texto do botão à esquerda",
+      "vacina": "Manter herói dominante (>= 86% no 4:5 e >= 78% no 1:1), painéis compactos (175 px e 148 px), botão com align center e margem superior >= 84 px"
+    },
+    {
+      "id": "AC-066",
+      "etapa": "n06_exportacao_entrega",
+      "sintoma": "Apresentação para diretoria continha jargões internos, storyboard ilegível e espaço insuficiente para revisão",
+      "vacina": "Entrega separada em com-preco/ e sem-preco/ com subpastas 9x16, 4x5, 1x1 (PNG + JPG Q90), storyboard ampliado, manifesto único datado e PDF 7 páginas 100% executivo com folha pautada inteira na pág. 7"
+    },
+    {
+      "id": "AC-067",
+      "etapa": "n07_retrospectiva_processo",
+      "sintoma": "Pasta de processo ficava no meio do projeto causando dispersão na busca por entregas",
+      "vacina": "05-processo é sempre a última pasta e n07_retrospectiva_processo absorve diffs, atualiza memória e promove peças validadas ao inventário FTS5"
+    }
+  ],
+  "globais": [
+    {
+      "id": "AC-068",
+      "etapa": "geral",
+      "sintoma": "Scripts continham caminhos Linux, datas fixas e nomes de campanhas anteriores",
+      "vacina": "Todos os scripts aceitam o diretório do projeto por argumento, detectam PhotoCraft e fontes no Windows/Linux e leem textos e produtos dinamicamente do briefing"
+    },
+    {
+      "id": "AC-069",
+      "etapa": "geral",
+      "sintoma": "Perda de contexto ao pausar execução longa entre CLI, agente e Studio",
+      "vacina": "Cada nó atualiza memoria_execucao.json no projeto e no Processo e executa gerar-leia-me.py para manter documentação viva por pasta"
+    }
+  ],
   "processo": "legoloop-conexao-artes",
   "schema_version": "anticorpos.v1"
 }

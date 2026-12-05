@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Compara a arte gerada (referência) com a versão editada por uma pessoa e lista cada mudança por camada.
 Uso: python comparar-psd.py <gerado.psd> <editado.psd> <saida.json>  (as mudanças viram anticorpos)"""
-import json, sys, os, subprocess, tempfile, hashlib, warnings
+import json, sys, os, subprocess, tempfile, hashlib, warnings, shutil
 from PIL import Image, ImageChops
 warnings.filterwarnings('ignore')
-CLI = os.environ.get('PHOTOCRAFT_CLI', os.path.expanduser('~/pc/x/photocraft-0.23.1-linux-x86_64/bin/photocraft-cli'))
+def achar_cli():
+    if os.environ.get('PHOTOCRAFT_CLI'): return os.environ['PHOTOCRAFT_CLI']
+    w = shutil.which('photocraft-cli') or shutil.which('photocraft-cli.exe')
+    if w: return w
+    win = r'C:\Program Files\ArtCraft\PhotoCraft\photocraft-cli.exe'
+    return win if os.path.exists(win) else os.path.expanduser('~/pc/x/photocraft-0.23.1-linux-x86_64/bin/photocraft-cli')
+CLI = achar_cli()
 run = lambda a: subprocess.run([CLI] + a, capture_output=True, text=True)
 def carrega(psd):
     info = json.loads(run(['info', psd]).stdout); camadas = {}

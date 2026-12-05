@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Troca as cores de texto pelos tokens de alto contraste (≥ 8:1 em fundo escuro), só nas camadas de texto, no próprio PSD e na spec.
 Uso: python aplicar-contraste.py <arte.psd> [spec.json]"""
-import json, sys, os, subprocess
-CLI = os.environ.get('PHOTOCRAFT_CLI', os.path.expanduser('~/pc/x/photocraft-0.23.1-linux-x86_64/bin/photocraft-cli'))
+import json, sys, os, subprocess, shutil
+def achar_cli():
+    if os.environ.get('PHOTOCRAFT_CLI'): return os.environ['PHOTOCRAFT_CLI']
+    w = shutil.which('photocraft-cli') or shutil.which('photocraft-cli.exe')
+    if w: return w
+    win = r'C:\Program Files\ArtCraft\PhotoCraft\photocraft-cli.exe'
+    return win if os.path.exists(win) else os.path.expanduser('~/pc/x/photocraft-0.23.1-linux-x86_64/bin/photocraft-cli')
+CLI = achar_cli()
 MAPA = {'#94A3B8': '#DCE3EC', '#C9A655': '#D9BC6E', '#393939': '#B4BCC8'}
 psd = sys.argv[1]
 info = json.loads(subprocess.run([CLI, 'info', psd], capture_output=True, text=True).stdout)

@@ -806,3 +806,9 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
 * **Processo Canonizado `legoloop-refatoracao-studio-apps` (2026-12-03):** `skills/legoloop-refatoracao-studio-apps/SKILL.md` · `docs/reports/`
 
 * **Processo Canonizado `legoloop-conexao-artes` (2026-12-04):** `skills/legoloop-conexao-artes/SKILL.md` · `docs/reports/`
+
+* **Auditoria Passo a Passo & Refatoração `legoloop-conexao-artes` v2 + `legoloop-auditoria-processos` (2026-12-05) — ENTREGUE:**
+  - **Caderno vivo:** `docs/sessions/2026-12-04_CADERNO_AUDITORIA_PROCESSOS.md` consolidou achados reais dos 8 nós sobre a campanha piloto de novembro (`novembro-2026`).
+  - **DAG v2 & Anticorpos (`processos/legoloop-conexao-artes/`):** reordenada para `n00_entrevista` → `n01_briefing` (pré-voo fontes + 0R) → `n02_selecao_ativos` (H3 verde `#22C55E` sobre `#0E1522`) → `n03_conceito` (3 rotas via `photocraft-cli.exe` já com ativos escolhidos, H2) → `n04_arte_final` (`1 Campanha = 1 Capa` + todos promocionais em 1 PSD com 3 pranchetas `9x16`/`4x5`/`1x1`, herança e gradiente H2 aceito no G13) → `n05_refinamento` (prancha comparativa H4 obrigatória) → `n06_exportacao_entrega` (`com-preco/` e `sem-preco/` -> `9x16`/`4x5`/`1x1` PNG+JPG Q90, storyboard ampliado, manifesto único datado, PDF executivo 7 págs com checklist pág. 6 e folha pautada inteira pág. 7) → `n07_retrospectiva_processo` (`05-processo/` no fim + promoção no inventário SQLite FTS5 `F:\02--imagens-de-produtos\00--biblioteca-design\biblioteca-design.sqlite`). `AC-059` a `AC-069` promovidos.
+  - **Nova Skill Canonizada (`skills/legoloop-auditoria-processos/SKILL.md`):** formaliza o rito de auditoria nó a nó, sistema de tags (`[CORRECAO]`, `[APRENDIZADO]`, `[ANTICORPO]`, `[DECISAO]`, `[BLOQUEANTE]`), modelo de caderno e fechamento em lote.
+  - **Teste E2E real v2:** os 7 scripts v2 passaram via `uv run --with pillow --with openpyxl python` gerando PSDs multi-prancheta, PDF executivo 7 págs e inventário FTS5.

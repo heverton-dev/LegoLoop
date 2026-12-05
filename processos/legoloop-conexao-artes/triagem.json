@@ -15,30 +15,53 @@
   "criterio_ambiguidade": {
     "descricao": "Classificação para o Processo legoloop-conexao-artes",
     "etapas": [
+      "n00_entrevista",
       "n01_briefing",
-      "n02_conceito",
-      "n03_key_visual",
+      "n02_selecao_ativos",
+      "n03_conceito",
       "n04_arte_final",
       "n05_refinamento",
-      "n06_desdobramento",
-      "n07_pacote",
-      "n08_aprovacao_diretoria"
+      "n06_exportacao_entrega",
+      "n07_retrospectiva_processo"
     ]
   },
   "etapas": [
+    {
+      "id": "n00_entrevista",
+      "palavras_chave": [
+        "entrevista campanha",
+        "nova campanha conexao",
+        "iniciar artes"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "entrevista"
+    },
     {
       "id": "n01_briefing",
       "palavras_chave": [
         "artes conexao",
         "conexao implantes",
         "briefing arte",
-        "campanha promocional"
+        "campanha promocional",
+        "pre-voo fontes",
+        "reinterpretacao 0r"
       ],
       "slash_command": "/legoloop-conexao-artes",
       "flag_cli": "briefing"
     },
     {
-      "id": "n02_conceito",
+      "id": "n02_selecao_ativos",
+      "palavras_chave": [
+        "selecao ativos",
+        "folha visual",
+        "selecionar produto",
+        "catalogo fts5"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "selecao-ativos"
+    },
+    {
+      "id": "n03_conceito",
       "palavras_chave": [
         "conceito visual",
         "rotas 1080x1920",
@@ -48,22 +71,14 @@
       "flag_cli": "conceito"
     },
     {
-      "id": "n03_key_visual",
-      "palavras_chave": [
-        "key visual",
-        "selecionar produto",
-        "catalogo fts5"
-      ],
-      "slash_command": "/legoloop-conexao-artes",
-      "flag_cli": "key-visual"
-    },
-    {
       "id": "n04_arte_final",
       "palavras_chave": [
         "montar psd",
+        "pranchetas",
         "photocraft",
         "auditar psd",
-        "arte 9:16"
+        "capa campanha",
+        "produzir campanha"
       ],
       "slash_command": "/legoloop-conexao-artes",
       "flag_cli": "arte-final"
@@ -73,39 +88,35 @@
       "palavras_chave": [
         "refinamento psd",
         "comparar psd",
-        "absorver edicao"
+        "absorver edicao",
+        "prancha comparativa"
       ],
       "slash_command": "/legoloop-conexao-artes",
       "flag_cli": "refinamento"
     },
     {
-      "id": "n06_desdobramento",
-      "palavras_chave": [
-        "desdobrar formato",
-        "feed 4:5",
-        "quadrado 1:1",
-        "exportar canais"
-      ],
-      "slash_command": "/legoloop-conexao-artes",
-      "flag_cli": "desdobramento"
-    },
-    {
-      "id": "n07_pacote",
+      "id": "n06_exportacao_entrega",
       "palavras_chave": [
         "empacotar entrega",
-        "07-entrega"
+        "04-entrega",
+        "exportar pranchetas",
+        "storyboard",
+        "apresentacao diretoria",
+        "pdf 7 paginas"
       ],
       "slash_command": "/legoloop-conexao-artes",
-      "flag_cli": "pacote"
+      "flag_cli": "entrega"
     },
     {
-      "id": "n08_aprovacao_diretoria",
+      "id": "n07_retrospectiva_processo",
       "palavras_chave": [
-        "apresentacao diretoria",
-        "pdf 6 paginas"
+        "retrospectiva",
+        "05-processo",
+        "inventario design",
+        "promover peca"
       ],
       "slash_command": "/legoloop-conexao-artes",
-      "flag_cli": "diretoria"
+      "flag_cli": "retrospectiva"
     }
   ],
   "pontos_entrada": [
