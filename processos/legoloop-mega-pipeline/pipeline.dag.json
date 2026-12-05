@@ -238,10 +238,10 @@
       "rollback_strategy": "git_reset",
       "routing": {
         "effort": "low",
-        "fallback": "llama3.1:8b",
+        "fallback": "code-free",
         "harness": "claude",
         "mode": "suggested",
-        "model": "gemini-4-hydrogen-low",
+        "model": "code-fast",
         "via": "9router"
       },
       "spec_ref": "AC-l3b-swarm",

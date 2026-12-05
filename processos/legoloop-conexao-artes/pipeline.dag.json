@@ -1,0 +1,471 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "schema_version": 2,
+  "id": "legoloop-conexao-artes",
+  "name": "legoloop-conexao-artes",
+  "version": "1.0.0",
+  "date": "2026-12-04",
+  "description": "Processo determinístico de artes promocionais premium da Conexão Implantes (PSD em camadas via PhotoCraft CLI, gates G01-G22, anticorpos, pacote de entrega e PDF para a diretoria).",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "docs/intents/2026-12-04_INTENT_CONEXAO_ARTES.md",
+    "spec": "docs/specs/2026-12-04_SPEC_CONEXAO_ARTES.md"
+  },
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 0,
+      "mode": "sequential"
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 300,
+    "max_parallel_workers": 1,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "commit_on_node_pass": false,
+      "git_strategy": "none",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": false
+  },
+  "nodes": [
+    {
+      "id": "n01_briefing",
+      "name": "Briefing e ficha de campanha com aprovação humana H1",
+      "type": "stop_gate",
+      "nature": "macro",
+      "spec_ref": "ETAPA-01",
+      "depends_on": [],
+      "context_in": [],
+      "context_out": [
+        "00-briefing/briefing.json"
+      ],
+      "stop_gate": true,
+      "output": {
+        "artifact": "00-briefing/briefing.json",
+        "gate": "prompt('Aprova n01_briefing para avançar?')"
+      },
+      "verification": {
+        "gate": "prompt('Aprova n01_briefing para avançar?')"
+      },
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "human"
+      },
+      "routing": {
+        "effort": "medium",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "inherit",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n02_conceito",
+      "name": "Conceito visual com 3 rotas 1080x1920 e gate humano H2",
+      "type": "stop_gate",
+      "nature": "macro",
+      "spec_ref": "ETAPA-02",
+      "depends_on": [
+        "n01_briefing"
+      ],
+      "context_in": [
+        "00-briefing/briefing.json"
+      ],
+      "context_out": [
+        "01-conceito/rota-escolhida.json"
+      ],
+      "stop_gate": true,
+      "output": {
+        "artifact": "01-conceito/rota-escolhida.json",
+        "gate": "prompt('Aprova n02_conceito para avançar?')"
+      },
+      "verification": {
+        "gate": "prompt('Aprova n02_conceito para avançar?')"
+      },
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "human"
+      },
+      "routing": {
+        "effort": "medium",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "inherit",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n03_key_visual",
+      "name": "Key visual e seleção de produtos oficiais com gate humano H3",
+      "type": "stop_gate",
+      "nature": "macro",
+      "spec_ref": "ETAPA-03",
+      "depends_on": [
+        "n02_conceito"
+      ],
+      "context_in": [
+        "01-conceito/rota-escolhida.json"
+      ],
+      "context_out": [
+        "02-key-visual/selecao-produtos.json"
+      ],
+      "stop_gate": true,
+      "output": {
+        "artifact": "02-key-visual/selecao-produtos.json",
+        "gate": "prompt('Aprova n03_key_visual para avançar?')"
+      },
+      "verification": {
+        "gate": "prompt('Aprova n03_key_visual para avançar?')"
+      },
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "human"
+      },
+      "routing": {
+        "effort": "medium",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "inherit",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n04_arte_final",
+      "name": "Geração de spec, montagem de PSD 9:16 via PhotoCraft e auditoria G01-G22",
+      "type": "script",
+      "nature": "micro",
+      "spec_ref": "ETAPA-04",
+      "depends_on": [
+        "n03_key_visual"
+      ],
+      "context_in": [
+        "02-key-visual/selecao-produtos.json"
+      ],
+      "context_out": [
+        "03-arte-final/auditoria-9-16.json"
+      ],
+      "command": [
+        "bash",
+        "skills/legoloop-conexao-artes/scripts/2026-12-04_lote-combos.sh",
+        "${COMBOS}"
+      ],
+      "ref": "skills/legoloop-conexao-artes/scripts/2026-12-04_lote-combos.sh",
+      "output": {
+        "artifact": "03-arte-final/auditoria-9-16.json",
+        "gate": "exit_code == 0"
+      },
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 600
+      },
+      "timeout_sec": 600,
+      "tooling": {
+        "runtime": "bash"
+      },
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n05_refinamento",
+      "name": "Refinamento camada por camada e absorção de edições com gate humano H4",
+      "type": "stop_gate",
+      "nature": "macro",
+      "spec_ref": "ETAPA-05",
+      "depends_on": [
+        "n04_arte_final"
+      ],
+      "context_in": [
+        "03-arte-final/auditoria-9-16.json"
+      ],
+      "context_out": [
+        "04-refinamento/psd-revisado.json"
+      ],
+      "stop_gate": true,
+      "output": {
+        "artifact": "04-refinamento/psd-revisado.json",
+        "gate": "prompt('Aprova n05_refinamento para avançar?')"
+      },
+      "verification": {
+        "gate": "prompt('Aprova n05_refinamento para avançar?')"
+      },
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "human"
+      },
+      "routing": {
+        "effort": "medium",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "inherit",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n06_desdobramento",
+      "name": "Desdobramento para 4:5 e 1:1 com exportação por canal e auditoria G01-G22",
+      "type": "script",
+      "nature": "micro",
+      "spec_ref": "ETAPA-06",
+      "depends_on": [
+        "n05_refinamento"
+      ],
+      "context_in": [
+        "04-refinamento/psd-revisado.json"
+      ],
+      "context_out": [
+        "05-desdobramento/canais-exportados.json"
+      ],
+      "command": [
+        "bash",
+        "skills/legoloop-conexao-artes/scripts/2026-12-04_exportar-canais.sh",
+        "${PROJETO}"
+      ],
+      "ref": "skills/legoloop-conexao-artes/scripts/2026-12-04_exportar-canais.sh",
+      "output": {
+        "artifact": "05-desdobramento/canais-exportados.json",
+        "gate": "exit_code == 0"
+      },
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 600
+      },
+      "timeout_sec": 600,
+      "tooling": {
+        "runtime": "bash"
+      },
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n07_pacote",
+      "name": "Empacotamento final da entrega em 07-entrega com manifesto e leia-me",
+      "type": "script",
+      "nature": "micro",
+      "spec_ref": "ETAPA-07",
+      "depends_on": [
+        "n06_desdobramento"
+      ],
+      "context_in": [
+        "05-desdobramento/canais-exportados.json"
+      ],
+      "context_out": [
+        "07-entrega/manifesto.json"
+      ],
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "skills/legoloop-conexao-artes/scripts/2026-12-04_empacotar-entrega.py",
+        "${PROJETO}"
+      ],
+      "ref": "skills/legoloop-conexao-artes/scripts/2026-12-04_empacotar-entrega.py",
+      "output": {
+        "artifact": "07-entrega/manifesto.json",
+        "gate": "exit_code == 0"
+      },
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "uv"
+      },
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n08_aprovacao_diretoria",
+      "name": "Geração do PDF de 6 páginas para aprovação da diretoria e gate H8",
+      "type": "script",
+      "nature": "micro",
+      "spec_ref": "ETAPA-08",
+      "depends_on": [
+        "n07_pacote"
+      ],
+      "context_in": [
+        "07-entrega/manifesto.json"
+      ],
+      "context_out": [
+        "07-entrega/apresentacao-diretoria.pdf"
+      ],
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "skills/legoloop-conexao-artes/scripts/2026-12-04_montar-apresentacao.py",
+        "${PROJETO}"
+      ],
+      "ref": "skills/legoloop-conexao-artes/scripts/2026-12-04_montar-apresentacao.py",
+      "stop_gate": true,
+      "output": {
+        "artifact": "07-entrega/apresentacao-diretoria.pdf",
+        "gate": "exit_code == 0"
+      },
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "uv"
+      },
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    }
+  ]
+}

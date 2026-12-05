@@ -1,0 +1,13 @@
+{
+  "versao_manifesto": "1.0",
+  "titulo": "Conexão Artes: Processo de Artes Promocionais Premium",
+  "nome_base": "CONEXAO-ARTES-PROCESSO",
+  "pasta_partes": "partes",
+  "template": "ativos/livro.typst",
+  "partes": [
+    "00-visao-geral.md"
+  ],
+  "revisoes": [],
+  "hash_fonte": "",
+  "ultima_compilacao": ""
+}

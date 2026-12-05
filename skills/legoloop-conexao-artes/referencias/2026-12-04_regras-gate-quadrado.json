@@ -1,0 +1,63 @@
+{
+  "padrao_nome_camada": "^\\d{2}_[A-Z0-9][A-Z0-9_-]*$",
+  "camadas_obrigatorias": [
+    "01_FUNDO",
+    "03_KEY-VISUAL",
+    "04_TITULO",
+    "06_LOGO-CONEXAO",
+    "07_FILETE",
+    "08_LEGAL",
+    "07_CTA"
+  ],
+  "fontes": [
+    "Roboto",
+    "JetBrains Mono",
+    "Poppins"
+  ],
+  "cores_texto": [
+    "#FFFFFF",
+    "#DCE3EC",
+    "#D9BC6E",
+    "#0B1B3A"
+  ],
+  "viuvas": {
+    "titulo": 2,
+    "texto": 3
+  },
+  "margem_pct": 0.06,
+  "margem_aplica_a": [
+    "04_",
+    "05_",
+    "06_"
+  ],
+  "zona_segura_y": [
+    40,
+    1040
+  ],
+  "dourado_pct": [
+    5,
+    8
+  ],
+  "produto_original": "../02-key-visual/produtos/2026-12-04_scanner-aidite-rapid3.png",
+  "gradiente_desvio_max": 12,
+  "quadrante_min_pct": 2.5,
+  "calibracao": "Combos: cabeçalho a 112 px (AC-039), zona de conteúdo 100–1700, legal 1780–1900 em #393939; G10 mede só o herói (03_KEY-VISUAL). | quadrado: grupo de produtos reduzido; herói ≥ 0.55 da largura útil (vários produtos). | quadrado: peso por quadrante ≥ 3% (calibrado na peça aprovada combo02 1:1). | quadrado: G14 ajustado para 2,5% — versão sem preço tem texto alinhado à esquerda e deixa o quadrante inferior direito com 2,9% (respiro intencional). PROVISÓRIO: rever com o usuário.",
+  "legal": {
+    "copyright": "© Todos os direitos reservados a Conexão Sistema de Próteses LTDA.",
+    "data_regex": "^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez) • \\d{4}$",
+    "tamanho_min_pt": 16,
+    "faixa_y": [
+      980,
+      1080
+    ],
+    "cores": [
+      "#393939"
+    ],
+    "centralizado": true
+  },
+  "contraste_min": 8.0,
+  "contraste_isentas": [
+    "08_LEGAL"
+  ],
+  "produto_min_frac": 0.55
+}

@@ -1,0 +1,18 @@
+{
+  "esquema": "esteira-artes/memoria/v1",
+  "projeto": "__PROJETO__",
+  "campanha": {"nome": "", "assinatura": ""},
+  "iniciado_em": "__DATA__",
+  "atualizado_em": "__DATA__",
+  "estado": "em_andamento",
+  "etapa_atual": "1-briefing",
+  "proximo_passo": "Mover tudo que chegou para 00-briefing (renomeado no padrão) e preencher a ficha de campanha.",
+  "recursos": {},
+  "etapas": [
+    {"id": "1-briefing", "status": "pendente"}, {"id": "2-conceito", "status": "pendente"},
+    {"id": "3-key-visual", "status": "pendente"}, {"id": "4-arte-final", "status": "pendente"},
+    {"id": "5-refinamento", "status": "pendente"}, {"id": "6-desdobramento", "status": "pendente"},
+    {"id": "7-entrega", "status": "pendente"}, {"id": "8-aprovacao-diretoria", "status": "pendente"}
+  ],
+  "decisoes": []
+}

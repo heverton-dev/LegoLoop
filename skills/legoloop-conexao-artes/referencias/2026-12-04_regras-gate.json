@@ -1,0 +1,62 @@
+{
+  "padrao_nome_camada": "^\\d{2}_[A-Z0-9][A-Z0-9_-]*$",
+  "camadas_obrigatorias": [
+    "01_FUNDO",
+    "03_KEY-VISUAL",
+    "04_TITULO",
+    "06_LOGO-CONEXAO",
+    "07_FILETE",
+    "08_LEGAL",
+    "07_CTA"
+  ],
+  "fontes": [
+    "Roboto",
+    "JetBrains Mono",
+    "Poppins"
+  ],
+  "cores_texto": [
+    "#FFFFFF",
+    "#DCE3EC",
+    "#D9BC6E",
+    "#0B1B3A"
+  ],
+  "viuvas": {
+    "titulo": 2,
+    "texto": 3
+  },
+  "margem_pct": 0.06,
+  "margem_aplica_a": [
+    "04_",
+    "05_",
+    "06_"
+  ],
+  "zona_segura_y": [
+    100,
+    1700
+  ],
+  "dourado_pct": [
+    5,
+    8
+  ],
+  "produto_original": "../02-key-visual/produtos/2026-12-04_scanner-aidite-rapid3.png",
+  "gradiente_desvio_max": 12,
+  "quadrante_min_pct": 4,
+  "calibracao": "Combos: cabeçalho a 112 px (AC-039), zona de conteúdo 100–1700, legal 1780–1900 em #393939; G10 mede só o herói (03_KEY-VISUAL).",
+  "legal": {
+    "copyright": "© Todos os direitos reservados a Conexão Sistema de Próteses LTDA.",
+    "data_regex": "^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez) • \\d{4}$",
+    "tamanho_min_pt": 16,
+    "faixa_y": [
+      1780,
+      1900
+    ],
+    "cores": [
+      "#393939"
+    ],
+    "centralizado": true
+  },
+  "contraste_min": 8.0,
+  "contraste_isentas": [
+    "08_LEGAL"
+  ]
+}

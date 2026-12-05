@@ -1,11 +1,11 @@
 {
     "schema_version": 2,
-    "commit": "ea2099cba23b2fa85a2875321f269b12961304d3",
-    "indexed_at": "2026-12-03T00:40:19Z",
+    "commit": "2baa9e522853ee5014aaeadedd27a057b58d4529",
+    "indexed_at": "2026-12-04T21:08:20Z",
     "project": "C-Users-trcnologia-Desktop-LegoLoop",
-    "nodes": 74365,
-    "edges": 177919,
-    "original_size": 268828672,
-    "compressed_size": 33500721,
+    "nodes": 76483,
+    "edges": 183755,
+    "original_size": 275972096,
+    "compressed_size": 34463509,
     "compression_level": 3
 }

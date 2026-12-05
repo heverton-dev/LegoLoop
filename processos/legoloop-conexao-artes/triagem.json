@@ -1,0 +1,115 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-conexao-artes",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-conexao-artes",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-conexao-artes/pipeline.dag.json",
+        "/legoloop-conexao-artes"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-conexao-artes",
+    "etapas": [
+      "n01_briefing",
+      "n02_conceito",
+      "n03_key_visual",
+      "n04_arte_final",
+      "n05_refinamento",
+      "n06_desdobramento",
+      "n07_pacote",
+      "n08_aprovacao_diretoria"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_briefing",
+      "palavras_chave": [
+        "artes conexao",
+        "conexao implantes",
+        "briefing arte",
+        "campanha promocional"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "briefing"
+    },
+    {
+      "id": "n02_conceito",
+      "palavras_chave": [
+        "conceito visual",
+        "rotas 1080x1920",
+        "piloto arte"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "conceito"
+    },
+    {
+      "id": "n03_key_visual",
+      "palavras_chave": [
+        "key visual",
+        "selecionar produto",
+        "catalogo fts5"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "key-visual"
+    },
+    {
+      "id": "n04_arte_final",
+      "palavras_chave": [
+        "montar psd",
+        "photocraft",
+        "auditar psd",
+        "arte 9:16"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "arte-final"
+    },
+    {
+      "id": "n05_refinamento",
+      "palavras_chave": [
+        "refinamento psd",
+        "comparar psd",
+        "absorver edicao"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "refinamento"
+    },
+    {
+      "id": "n06_desdobramento",
+      "palavras_chave": [
+        "desdobrar formato",
+        "feed 4:5",
+        "quadrado 1:1",
+        "exportar canais"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "desdobramento"
+    },
+    {
+      "id": "n07_pacote",
+      "palavras_chave": [
+        "empacotar entrega",
+        "07-entrega"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "pacote"
+    },
+    {
+      "id": "n08_aprovacao_diretoria",
+      "palavras_chave": [
+        "apresentacao diretoria",
+        "pdf 6 paginas"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "diretoria"
+    }
+  ],
+  "pontos_entrada": [
+    "chat:/legoloop-conexao-artes",
+    "studio:Conexao Artes"
+  ]
+}
