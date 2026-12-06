@@ -10,7 +10,7 @@ import (
 // harnessesConhecidos são os harnesses com pasta de skills própria. O padrão é ~/.<nome>/skills;
 // os que fogem dele estão em layoutsEspeciais.
 var harnessesConhecidos = []string{
-	"claude", "codex", "gemini", "antigravity", "opencode", "cursor", "kiro",
+	"claude", "codex", "gemini", "antigravity", "antigravity-cli", "antigravity-ide", "opencode", "cursor", "kiro",
 	"windsurf", "copilot", "trae", "roo", "continue", "qwen", "cline", "hermes",
 	"mimocode", "augment", "junie", "grok", "crush", "devin", "goose", "pi",
 }
@@ -19,13 +19,15 @@ var harnessesConhecidos = []string{
 type layoutEspecial struct{ raiz, skills []string }
 
 var layoutsEspeciais = map[string]layoutEspecial{
-	"antigravity": {[]string{".gemini", "config"}, []string{".gemini", "config", "skills"}},
-	"opencode":    {[]string{".config", "opencode"}, []string{".config", "opencode", "skills"}},
-	"windsurf":    {[]string{".codeium", "windsurf"}, []string{".codeium", "windsurf", "skills"}},
-	"crush":       {[]string{".config", "crush"}, []string{".config", "crush", "skills"}},
-	"devin":       {[]string{".config", "devin"}, []string{".config", "devin", "skills"}},
-	"goose":       {[]string{".config", "goose"}, []string{".config", "goose", "skills"}},
-	"pi":          {[]string{".pi", "agent"}, []string{".pi", "agent", "skills"}},
+	"antigravity":     {[]string{".gemini", "config"}, []string{".gemini", "config", "skills"}},
+	"antigravity-cli": {[]string{".gemini", "antigravity-cli"}, []string{".gemini", "antigravity-cli", "skills"}},
+	"antigravity-ide": {[]string{".gemini", "antigravity-ide"}, []string{".gemini", "antigravity-ide", "skills"}},
+	"opencode":        {[]string{".config", "opencode"}, []string{".config", "opencode", "skills"}},
+	"windsurf":        {[]string{".codeium", "windsurf"}, []string{".codeium", "windsurf", "skills"}},
+	"crush":           {[]string{".config", "crush"}, []string{".config", "crush", "skills"}},
+	"devin":           {[]string{".config", "devin"}, []string{".config", "devin", "skills"}},
+	"goose":           {[]string{".config", "goose"}, []string{".config", "goose", "skills"}},
+	"pi":              {[]string{".pi", "agent"}, []string{".pi", "agent", "skills"}},
 }
 
 // NomesHarnesses devolve os harnesses conhecidos, na ordem de detecção.

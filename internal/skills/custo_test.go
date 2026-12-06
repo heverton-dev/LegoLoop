@@ -63,3 +63,14 @@ func TestCustoPastaAusente(t *testing.T) {
 		t.Fatalf("pasta ausente deve custar zero, veio %+v", c)
 	}
 }
+
+// TestCustoContaAninhadas prova que skills aninhadas (ex.: repo/.claude/skills/foo) também são medidas.
+func TestCustoContaAninhadas(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "skills")
+	gravaSkill(t, filepath.Join(p, "rtk", ".claude", "skills"), "cargo-help", fm("cargo-help"))
+	gravaSkill(t, filepath.Join(p, ".vault_terceiros"), "escondida", fm("escondida"))
+	c := CustoGrupo("agy-cli", []string{p})
+	if c.Skills != 1 || c.Tokens <= 0 {
+		t.Fatalf("esperava 1 skill aninhada medida (ignorando .vault_terceiros), veio %+v", c)
+	}
+}

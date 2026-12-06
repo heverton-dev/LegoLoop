@@ -119,4 +119,32 @@ func TestMigrarNaoMoveRepositorioDeFerramenta(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(pasta, "pacote-puro")); err == nil {
 		t.Error("pacote só de skills deveria ter sido migrado")
 	}
+	if _, err := os.Stat(filepath.Join(vault, "skills", "util", "SKILL.md")); err != nil {
+		t.Errorf("skill aninhada util deve ir ao Cofre: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(pasta, "ferramenta", "skills", "util", "SKILL.md")); err == nil {
+		t.Error("skill aninhada util nao deve permanecer exposta no harness")
+	}
+}
+
+// TestMigrarCobreAntigravityCLI prova que ~/.gemini/antigravity-cli/skills é migrado como os demais harnesses.
+func TestMigrarCobreAntigravityCLI(t *testing.T) {
+	home := t.TempDir()
+	vault := filepath.Join(home, ".aidd", "canonical")
+	pasta := filepath.Join(home, ".gemini", "antigravity-cli", "skills")
+	gravaSkill(t, pasta, "solta", fm("solta"))
+	rel, err := Migrar(MigrarOpcao{Home: home, Vault: vault, Data: "t", Aplicar: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(vault, "skills", "solta", "SKILL.md")); err != nil {
+		t.Fatalf("solta deve ir ao Cofre: %v", err)
+	}
+	if _, err := os.Stat(filepath.Join(pasta, "solta")); err == nil {
+		t.Fatalf("solta deveria ter saído de %s", pasta)
+	}
+	if _, err := os.Stat(filepath.Join(pasta, "legoloop-skills", "SKILL.md")); err != nil {
+		t.Fatalf("índice deve permanecer em antigravity-cli/skills: %v", err)
+	}
+	_ = rel
 }

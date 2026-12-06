@@ -156,4 +156,19 @@ func TestVinculo(t *testing.T) {
 			t.Fatalf("esperava detectar %s em DetectarHarnesses, obteve %+v", wantSkills, hs)
 		}
 	})
+
+	t.Run("inclui ~/.gemini/antigravity-cli/skills para antigravity-cli", func(t *testing.T) {
+		home := t.TempDir()
+		if err := os.MkdirAll(filepath.Join(home, ".gemini", "antigravity-cli"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		hs := processo.DetectarHarnesses(processo.OSFS(), home)
+		wantSkills := filepath.Join(home, ".gemini", "antigravity-cli", "skills")
+		for _, h := range hs {
+			if h.Nome == "antigravity-cli" && h.Skills == wantSkills {
+				return
+			}
+		}
+		t.Fatalf("esperava detectar antigravity-cli (%s), obteve %+v", wantSkills, hs)
+	})
 }

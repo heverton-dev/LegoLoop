@@ -1,0 +1,158 @@
+[
+  {
+    "id": "TICK-CA3-01",
+    "title": "n00/n01: Entrevista planilha-primeiro, fio condutor, gatilhos, copy dupla (com-preco/sem-preco) e preservacao de faixas",
+    "epic_id": "E01",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_preparar-briefing.py",
+      "skills/legoloop-conexao-artes/SKILL.md"
+    ],
+    "spec_criteria": [
+      "EARS-R1"
+    ],
+    "validation_cmd": "uv run --with pytest python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_briefing_copy_e_faixas",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-02",
+    "title": "n02: Desmembramento unitario estrito, FTS5 sem silencio de erro e matriz peca->codigos em selecao-produtos.json",
+    "epic_id": "E02",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-01"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_desmembrar-ativos.py",
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-folha-ativos.py"
+    ],
+    "spec_criteria": [
+      "EARS-R2"
+    ],
+    "validation_cmd": "uv run --with pytest --with pillow --with numpy python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_selecao_mapa_pecas",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-03",
+    "title": "n03: Engenharia reversa OCR/fundo, separacao DNA da Rota vs catalogo de arquetipos de grid e absorcao PSD multi-prancheta",
+    "epic_id": "E03",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-02"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-previa-conceito.py",
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_absorver-conceito-psd.py"
+    ],
+    "spec_criteria": [
+      "EARS-R3"
+    ],
+    "validation_cmd": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_conceito_dna_e_arquetipos",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-04",
+    "title": "n04: Filtro estrito de herois por peca via selecao-produtos.json, catalogo de grids sem repeticao consecutiva, suporte a faixas e copy de objetivo em sem-preco",
+    "epic_id": "E04",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-03"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_produzir-campanha.py",
+      "skills/legoloop-conexao-artes/scripts/2026-12-04_auditar-psd.py"
+    ],
+    "spec_criteria": [
+      "EARS-R4"
+    ],
+    "validation_cmd": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_producao_herois_e_grids",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-05",
+    "title": "n05: Suporte a grupos heterogeneos por arquetipo no diff H4 e validacao ativo<->copy",
+    "epic_id": "E05",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-04"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_refinar-e-comparar.py"
+    ],
+    "spec_criteria": [
+      "EARS-R5"
+    ],
+    "validation_cmd": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_refinamento_heterogeneo",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-06",
+    "title": "n06: Manifesto com arquetipo/ativos, storyboard e PDF 7 pags com fio condutor, diversidade estrutural e comparativo com-preco vs sem-preco",
+    "epic_id": "E06",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-05"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_empacotar-entrega.py"
+    ],
+    "spec_criteria": [
+      "EARS-R6"
+    ],
+    "validation_cmd": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_entrega_e_manifesto",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-07",
+    "title": "n07 e DAG: Promocao de todos arquetipos aprovados ao FTS5, atualizacao de pipeline.dag.json e documentacao viva",
+    "epic_id": "E07",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-06"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/2026-12-05_retrospectiva-processo.py",
+      "processos/legoloop-conexao-artes/pipeline.dag.json",
+      "docs/manuals/2026-12-04_MANUAL_CONEXAO_ARTES.md"
+    ],
+    "spec_criteria": [
+      "EARS-R7"
+    ],
+    "validation_cmd": "legoloop validate processos/legoloop-conexao-artes/pipeline.dag.json",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-CA3-08",
+    "title": "Suite unitaria completa e Teste E2E limpo com fixtures_black_friday apos as correcoes",
+    "epic_id": "E08",
+    "initiative_id": "CA3",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [
+      "TICK-CA3-07"
+    ],
+    "target_files": [
+      "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py"
+    ],
+    "spec_criteria": [
+      "EARS-R8"
+    ],
+    "validation_cmd": "uv run --with pytest --with pillow --with openpyxl --with numpy python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+    "human_gate_after": true
+  }
+]

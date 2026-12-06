@@ -83,7 +83,7 @@ def dourado(p):
     h, s, v = colorsys.rgb_to_hsv(*(c / 255 for c in p)); return 0.08 <= h <= 0.15 and s >= 0.35 and v >= 0.45
 g = 100 * sum(dourado(p) for p in px) / len(px)
 lim = R['dourado_pct']
-chk('G12', f'Dourado ≤ {lim[0]}% (≤ {lim[1]}% com justificativa)', g <= lim[1], f'{g:.2f}%' + (' — exige justificativa' if g > lim[0] else ''), 'AC-003')
+chk('G12', f'Dourado ≤ {lim[0]}% (≤ {lim[1]}% com justificativa)', g <= lim[1], f'{g:.2f}%' + (' • exige justificativa' if g > lim[0] else ''), 'AC-003')
 # G13: fundo em gradiente uniforme (sem ponto de luz no topo): perfil vertical das bordas laterais
 col = im.convert('L')
 perfil = []

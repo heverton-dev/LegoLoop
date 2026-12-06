@@ -25,6 +25,7 @@ func cmdMcpRouter(_ context.Context, args []string, d Deps) int {
 	vaultFlag := fs.String("vault", "", "cofre canônico (padrão ~/.aidd/canonical)")
 	projectFlag := fs.String("project", ".", "diretório do projeto")
 	gatewayFlag := fs.Bool("gateway", false, "expõe só as 4 ferramentas de gateway (piso de contexto); ws e swarm_* seguem por call_mcp_tool")
+	slimFlag := fs.Bool("slim", false, "expõe só busca e execução de MCPs e skills (4 ferramentas); sessao_* e swarm_* seguem por call_mcp_tool")
 	if err := fs.Parse(args); err != nil {
 		if errors.Is(err, flag.ErrHelp) {
 			return 0
@@ -37,6 +38,9 @@ func cmdMcpRouter(_ context.Context, args []string, d Deps) int {
 	defer attachEmbeddedA2UI(router, *projectFlag, d.Stderr)()
 	if *gatewayFlag {
 		router.EnableGateway()
+	}
+	if *slimFlag {
+		router.EnableSlim()
 	}
 	if err := router.CarregarToolsDeProcessos(*projectFlag); err != nil {
 		fmt.Fprintf(d.Stderr, "mcp-router: %v\n", err)

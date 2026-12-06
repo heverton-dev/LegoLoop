@@ -23,13 +23,55 @@ func gruposSkillsCusto(home string) (map[string][]string, []string) {
 	}
 	ordem := []string{"agy-cli", "agy-ide", "agents"}
 	for _, nome := range processo.NomesHarnesses() {
-		if nome == "gemini" || nome == "antigravity" {
-			continue // já somados em agy-cli
+		if nome == "gemini" || nome == "antigravity" || nome == "antigravity-cli" || nome == "antigravity-ide" {
+			continue // já somados em agy-cli ou agy-ide
 		}
 		grupos[nome] = []string{processo.PastaSkills(home, nome)}
 		ordem = append(ordem, nome)
 	}
+	if plugins := pastasPluginsAgy(home); len(plugins) > 0 {
+		grupos["agy-plugins"] = plugins
+		ordem = append(ordem, "agy-plugins")
+	}
 	return grupos, ordem
+}
+
+func pastasPluginsAgy(home string) []string {
+	dir := filepath.Join(home, ".gemini", "config", "plugins")
+	ents, err := os.ReadDir(dir)
+	if err != nil {
+		return nil
+	}
+	desligados := pluginsDesligadosAgy(filepath.Join(home, ".gemini", "config", "config.json"))
+	var pastas []string
+	for _, e := range ents {
+		if e.IsDir() && !desligados[e.Name()] {
+			pastas = append(pastas, filepath.Join(dir, e.Name(), "skills"))
+		}
+	}
+	return pastas
+}
+
+func pluginsDesligadosAgy(cfgPath string) map[string]bool {
+	out := map[string]bool{}
+	raw, err := os.ReadFile(cfgPath)
+	if err != nil {
+		return out
+	}
+	var cfg struct {
+		Plugins map[string]struct {
+			Enabled *bool `json:"enabled"`
+		} `json:"plugins"`
+	}
+	if json.Unmarshal(raw, &cfg) != nil {
+		return out
+	}
+	for nome, p := range cfg.Plugins {
+		if p.Enabled != nil && !*p.Enabled {
+			out[nome] = true
+		}
+	}
+	return out
 }
 
 type skillsCustoRel struct {

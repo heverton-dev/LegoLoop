@@ -54,22 +54,46 @@ def main() -> int:
     if idx_script.is_file():
         subprocess.run([sys.executable, str(idx_script), str(proj), str(db_local)], capture_output=True)
 
-    # Promover ativos aprovados (ex.: capa piloto) para o inventário SQLite FTS5
+    # Promover ativos e arquétipos de grid aprovados para o inventário SQLite FTS5
     briefing = json.loads((proj / "00-briefing" / "briefing.json").read_text(encoding="utf-8"))
     campanha = briefing.get("campanha", proj.name)
     promovidos = []
-    capas_aprovadas = sorted((proj / "04-entrega" / "com-preco" / "9x16").glob("*00_capa*.png"))
-    for c_png in capas_aprovadas[:1]:
-        promovidos.append(
-            C.promover_componente_fts5(
-                "composicoes",
-                f"Capa {campanha}",
-                c_png,
-                campanha,
-                descricao="Capa aprovada 9:16 com preço no padrão editorial escuro",
-                metadados={"formato": "9x16", "versao": "com-preco"},
+    arqs_promovidos: set[str] = set()
+    ent_9x16 = proj / "04-entrega" / "com-preco" / "9x16"
+    prod_cp = proj / "03-producao" / "com-preco"
+    if prod_cp.is_dir():
+        for pdir in sorted(p for p in prod_cp.iterdir() if p.is_dir()):
+            aud_p = pdir / "auditoria.json"
+            aud_d = json.loads(aud_p.read_text(encoding="utf-8")) if aud_p.is_file() else {}
+            arq_grid = aud_d.get("arquetipo_grid") or pdir.name
+            if arq_grid in arqs_promovidos:
+                continue
+            pngs = sorted(ent_9x16.glob(f"*{pdir.name}*.png")) if ent_9x16.is_dir() else []
+            if not pngs:
+                continue
+            arqs_promovidos.add(arq_grid)
+            promovidos.append(
+                C.promover_componente_fts5(
+                    "composicoes",
+                    f"{campanha} · {arq_grid}",
+                    pngs[0],
+                    campanha,
+                    descricao=f"Arquétipo {arq_grid} validado para {pdir.name} (9:16)",
+                    metadados={"formato": "9x16", "versao": "com-preco", "arquetipo_grid": arq_grid},
+                )
             )
-        )
+    if not promovidos and ent_9x16.is_dir():
+        for c_png in sorted(ent_9x16.glob("*00_capa*.png"))[:1]:
+            promovidos.append(
+                C.promover_componente_fts5(
+                    "composicoes",
+                    f"Capa {campanha}",
+                    c_png,
+                    campanha,
+                    descricao="Capa aprovada 9:16 com preço no padrão editorial escuro",
+                    metadados={"formato": "9x16", "versao": "com-preco"},
+                )
+            )
 
     retro = {
         "esquema": "legoloop-conexao-artes/retrospectiva/v2",

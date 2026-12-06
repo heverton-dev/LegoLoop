@@ -212,17 +212,82 @@
       "status": "pending"
     },
     {
-      "id": "n03_conceito",
-      "name": "Conceito visual com 3 rotas via PhotoCraft e prancha comparativa H2",
+      "id": "n03a_anatomia_arte",
+      "name": "Engenharia reversa da anatomia da arte (plantas 9:16 + FTS5) com gate H2a",
       "type": "script",
       "nature": "micro",
-      "spec_ref": "ETAPA-03",
+      "spec_ref": "ETAPA-03A",
       "depends_on": [
         "n02_selecao_ativos"
       ],
       "context_in": [
         "00-briefing/briefing.json",
         "01-selecao-ativos/selecao-produtos.json"
+      ],
+      "context_out": [
+        "02-conceito/anatomia-aprovada.json"
+      ],
+      "command": [
+        "uv",
+        "run",
+        "--with",
+        "pillow",
+        "--with",
+        "numpy",
+        "python",
+        "skills/legoloop-conexao-artes/scripts/2026-12-06_anatomia-arte.py",
+        "${PROJETO}"
+      ],
+      "ref": "skills/legoloop-conexao-artes/scripts/2026-12-06_anatomia-arte.py",
+      "stop_gate": true,
+      "output": {
+        "artifact": "02-conceito/anatomia-aprovada.json",
+        "gate": "exit_code == 0"
+      },
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "timeout_sec": 300,
+      "tooling": {
+        "runtime": "uv"
+      },
+      "routing": {
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "mode": "manual",
+        "model": "none",
+        "via": "oficial"
+      },
+      "rollback_strategy": "abort_and_pause",
+      "status": "pending"
+    },
+    {
+      "id": "n03_conceito",
+      "name": "Conceito visual com 3 rotas via PhotoCraft e prancha comparativa H2",
+      "type": "script",
+      "nature": "micro",
+      "spec_ref": "ETAPA-03",
+      "depends_on": [
+        "n03a_anatomia_arte"
+      ],
+      "context_in": [
+        "00-briefing/briefing.json",
+        "01-selecao-ativos/selecao-produtos.json",
+        "02-conceito/anatomia-aprovada.json"
       ],
       "context_out": [
         "02-conceito/rota-escolhida.json"

@@ -1,0 +1,158 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "CA3",
+  "plano": "docs/plans/2026-12-06_PLAN_CONEXAO_ARTES_V3_COMPLETA.md",
+  "atualizado_em": "2026-12-06T00:00:00Z",
+  "resumo": {
+    "total": 8,
+    "aprovados": 0,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 8
+  },
+  "tickets": [
+    {
+      "id": "TICK-CA3-01",
+      "epico": "E01",
+      "titulo": "n00/n01: Entrevista planilha-primeiro, fio condutor, gatilhos, copy dupla (com-preco/sem-preco) e preservacao de faixas",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_briefing_copy_e_faixas",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_preparar-briefing.py",
+        "skills/legoloop-conexao-artes/SKILL.md"
+      ],
+      "criterios": [
+        "EARS-R1"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-02",
+      "epico": "E02",
+      "titulo": "n02: Desmembramento unitario estrito, FTS5 sem silencio de erro e matriz peca-\u003ecodigos em selecao-produtos.json",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest --with pillow --with numpy python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_selecao_mapa_pecas",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_desmembrar-ativos.py",
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-folha-ativos.py"
+      ],
+      "criterios": [
+        "EARS-R2"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-03",
+      "epico": "E03",
+      "titulo": "n03: Engenharia reversa OCR/fundo, separacao DNA da Rota vs catalogo de arquetipos de grid e absorcao PSD multi-prancheta",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_conceito_dna_e_arquetipos",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-previa-conceito.py",
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_absorver-conceito-psd.py"
+      ],
+      "criterios": [
+        "EARS-R3"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-04",
+      "epico": "E04",
+      "titulo": "n04: Filtro estrito de herois por peca via selecao-produtos.json, catalogo de grids sem repeticao consecutiva, suporte a faixas e copy de objetivo em sem-preco",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_producao_herois_e_grids",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_produzir-campanha.py",
+        "skills/legoloop-conexao-artes/scripts/2026-12-04_auditar-psd.py"
+      ],
+      "criterios": [
+        "EARS-R4"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-05",
+      "epico": "E05",
+      "titulo": "n05: Suporte a grupos heterogeneos por arquetipo no diff H4 e validacao ativo\u003c-\u003ecopy",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_refinamento_heterogeneo",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_refinar-e-comparar.py"
+      ],
+      "criterios": [
+        "EARS-R5"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-06",
+      "epico": "E06",
+      "titulo": "n06: Manifesto com arquetipo/ativos, storyboard e PDF 7 pags com fio condutor, diversidade estrutural e comparativo com-preco vs sem-preco",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest --with pillow python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py -k test_entrega_e_manifesto",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_empacotar-entrega.py"
+      ],
+      "criterios": [
+        "EARS-R6"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-07",
+      "epico": "E07",
+      "titulo": "n07 e DAG: Promocao de todos arquetipos aprovados ao FTS5, atualizacao de pipeline.dag.json e documentacao viva",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "legoloop validate processos/legoloop-conexao-artes/pipeline.dag.json",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/2026-12-05_retrospectiva-processo.py",
+        "processos/legoloop-conexao-artes/pipeline.dag.json",
+        "docs/manuals/2026-12-04_MANUAL_CONEXAO_ARTES.md"
+      ],
+      "criterios": [
+        "EARS-R7"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    },
+    {
+      "id": "TICK-CA3-08",
+      "epico": "E08",
+      "titulo": "Suite unitaria completa e Teste E2E limpo com fixtures_black_friday apos as correcoes",
+      "estado": "PENDING",
+      "responsavel": "",
+      "comando": "uv run --with pytest --with pillow --with openpyxl --with numpy python -m pytest skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+      "exit_code": -1,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py"
+      ],
+      "criterios": [
+        "EARS-R8"
+      ],
+      "atualizado_em": "2026-12-06T00:00:00Z"
+    }
+  ]
+}

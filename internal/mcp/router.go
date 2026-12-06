@@ -83,6 +83,7 @@ type Router struct {
 	projectDir    string
 	swarm         bool
 	gateway       bool
+	slim          bool
 	proxy         *Proxy
 	toolsProcesso map[string]toolRegistrada
 	sessaoHub     *a2ui.Hub
@@ -114,6 +115,11 @@ func (r *Router) EnableSwarm() {
 // swarm_* e shell/arquivos seguem acessíveis por ele (servidores embutidos legoloop e ws).
 func (r *Router) EnableGateway() {
 	r.gateway = true
+}
+
+// EnableSlim ativa o modo enxuto: tools/list expõe só mcp_search, call_mcp_tool, skill_search e call_skill.
+func (r *Router) EnableSlim() {
+	r.slim = true
 }
 
 // NewConfiguredRouter instancia um Router conectado ao cofre, skills reais e ferramentas Swarm.
@@ -329,7 +335,7 @@ func (r *Router) toolCallError(id any, msg string) JSONRPCResponse {
 
 func (r *Router) minimalTools() []map[string]any {
 	tools := r.toolsInternas()
-	if r.gateway {
+	if r.gateway || r.slim {
 		return tools
 	}
 	nomes := make([]string, 0, len(r.toolsProcesso))
@@ -354,6 +360,9 @@ func (r *Router) toolsInternas() []map[string]any {
 		return gatewayToolDefs()
 	}
 	tools := r.baseTools()
+	if r.slim {
+		return append(tools, skillToolDefs()...)
+	}
 	if r.skills != nil {
 		tools = append(tools, skillToolDefs()...)
 	}

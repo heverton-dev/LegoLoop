@@ -60,7 +60,9 @@ def _coletar_entregas(proj: Path, data: str) -> dict[str, Any]:
                 dest_psd = ent / "02-psd" / f"{versao}_{peca_dir.name}_{psd.name}"
                 shutil.copy2(psd, dest_psd)
             aud = peca_dir / "auditoria.json"
+            aud_data: dict[str, Any] = {}
             if aud.is_file():
+                aud_data = json.loads(aud.read_text(encoding="utf-8"))
                 shutil.copy2(aud, ent / "04-auditoria" / f"{versao}_{peca_dir.name}_auditoria.json")
             for png in sorted(peca_dir.glob("*.png")):
                 if "comparativo-h4" in png.name:
@@ -79,6 +81,8 @@ def _coletar_entregas(proj: Path, data: str) -> dict[str, Any]:
                         "peca": peca_dir.name,
                         "versao": versao,
                         "formato": fmt,
+                        "arquetipo_grid": aud_data.get("arquetipo_grid", ""),
+                        "ativos_usados": aud_data.get("ativos_usados", []),
                         "png": str(png_out.relative_to(proj)).replace("\\", "/"),
                         "jpg": str(jpg_out.relative_to(proj)).replace("\\", "/"),
                         "png_bytes": png_out.stat().st_size,
@@ -345,10 +349,14 @@ def main() -> int:
     sb_arqs = _gerar_storyboard_ampliado(proj, data, dados_ent["itens"])
     pdf_path = _gerar_pdf_7paginas(proj, data, briefing, dados_ent["itens"])
 
+    arquetipos_distintos = sorted({it["arquetipo_grid"] for it in dados_ent["itens"] if it.get("arquetipo_grid")})
     manifesto = {
-        "esquema": "legoloop-conexao-artes/manifesto-entrega/v2",
+        "esquema": "legoloop-conexao-artes/entrega/v3",
         "data": data,
         "campanha": briefing.get("campanha"),
+        "fio_condutor": briefing.get("fio_condutor", ""),
+        "gatilhos_mentais": briefing.get("gatilhos_mentais", []),
+        "arquetipos_distintos": arquetipos_distintos,
         "organizacao": "com-preco/{9x16,4x5,1x1} e sem-preco/{9x16,4x5,1x1} (PNG + JPG Q90)",
         "total_arquivos_arte": len(dados_ent["itens"]) * 2,
         "storyboard": sb_arqs,

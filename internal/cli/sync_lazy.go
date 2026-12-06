@@ -44,7 +44,7 @@ func entryDisabled(raw any) bool {
 	return m["disabled"] == true || m["enabled"] == false
 }
 
-// toServerSpec converte uma entrada de harness (formato padrao ou OpenCode/Mimo) em ServerSpec.
+// toServerSpec converte uma entrada de harness (formato padrao, remoto ou OpenCode/Mimo) em ServerSpec.
 func toServerSpec(raw any) (mcp.ServerSpec, bool) {
 	m, ok := raw.(map[string]any)
 	if !ok {
@@ -59,6 +59,11 @@ func toServerSpec(raw any) (mcp.ServerSpec, bool) {
 			return mcp.ServerSpec{}, false
 		}
 		return mcp.ServerSpec{Command: parts[0], Args: parts[1:], Env: toEnv(m["environment"])}, true
+	}
+	for _, k := range []string{"serverUrl", "url"} {
+		if u, ok := m[k].(string); ok && u != "" {
+			return mcp.ServerSpec{URL: u}, true
+		}
 	}
 	return mcp.ServerSpec{}, false
 }

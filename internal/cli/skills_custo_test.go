@@ -93,3 +93,30 @@ func TestSkillsCustoCobreTodosOsHarnesses(t *testing.T) {
 		}
 	}
 }
+
+func TestSkillsCustoMedePluginsAtivosDoAgy(t *testing.T) {
+	d, out, errb := deps(t)
+	cfgDir := filepath.Join(d.Home, ".gemini", "config")
+	skillCusto(t, filepath.Join(cfgDir, "plugins", "ativo", "skills"), "s1")
+	skillCusto(t, filepath.Join(cfgDir, "plugins", "desligado", "skills"), "s2")
+	_ = os.WriteFile(filepath.Join(cfgDir, "config.json"), []byte(`{"plugins":{"ativo":{"enabled":true},"desligado":{"enabled":false}}}`), 0o644)
+
+	if code := run(t, d, "skills-custo", "--json"); code != 0 {
+		t.Fatalf("exit %d stderr=%q", code, errb.String())
+	}
+	var rel struct {
+		Harnesses []skills.CustoHarness `json:"harnesses"`
+	}
+	if err := json.Unmarshal(out.Bytes(), &rel); err != nil {
+		t.Fatal(err)
+	}
+	for _, h := range rel.Harnesses {
+		if h.Harness == "agy-plugins" {
+			if h.Skills != 1 {
+				t.Fatalf("agy-plugins = %+v, quer 1 skill (só ativo)", h)
+			}
+			return
+		}
+	}
+	t.Fatal("faltou agy-plugins na saída de skills-custo")
+}

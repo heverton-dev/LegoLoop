@@ -32,6 +32,14 @@ CATEGORIAS_BIB = (
     "tabelas",
 )
 
+FILL_FILETE_DOURADO = {
+    "gradient": {
+        "stops": [[0, "#A8873A"], [0.4, "#E8D48B"], [0.7, "#A8873A"], [1, "#C9A655"]],
+        "angle": 0,
+        "style": "linear",
+    }
+}
+
 SCAFFOLD_PASTAS = (
     "00-briefing/dados",
     "00-briefing/referencias",

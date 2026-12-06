@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 )
 
 // gravarRegraAtomica grava o conteúdo da regra de forma atômica no destino.
@@ -51,6 +52,9 @@ func sincronizarHarness(info HarnessInfo, perfil ConfigPerfil, createDirs bool) 
 	}
 
 	prompt := PromptRegra(perfil)
+	if info.ID == HarnessGemini && !strings.HasPrefix(prompt, "---\n") {
+		prompt = "---\ntrigger: always_on\n---\n" + prompt
+	}
 	if err := gravarRegraAtomica(info.CaminhoRegras, prompt); err != nil {
 		return status, err
 	}

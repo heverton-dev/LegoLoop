@@ -171,6 +171,70 @@ def _renderizar_folha(
     img.save(out_png)
 
 
+def _inferir_familia_ativo(nome: str, arquivo: str) -> str:
+    txt = f"{nome} {arquivo}".lower()
+    if "start" in txt:
+        return "kit_start_flex"
+    if "master" in txt:
+        return "kit_master_flex"
+    if "protetico" in txt or "protético" in txt:
+        return "kit_protetico"
+    if "componente" in txt or "pilar" in txt or "munhao" in txt or "ucla" in txt or "analogo" in txt:
+        return "componentes"
+    if "implante" in txt or "familia-flex" in txt or "he" in txt or "cm" in txt or "fit" in txt or "gmf" in txt:
+        return "implantes"
+    return "outros"
+
+
+def _familias_da_peca(pid: str, pdata: dict[str, Any]) -> list[str]:
+    if pid == "00_capa":
+        return ["implantes", "kit_start_flex", "kit_master_flex", "kit_protetico", "componentes"]
+    partes = [pid, str(pdata.get("titulo_oferta", "")), str(pdata.get("grupo", ""))]
+    for it in (pdata.get("itens") or []) + (pdata.get("faixas") or []):
+        if isinstance(it, dict):
+            partes.append(str(it.get("item") or ""))
+        else:
+            partes.append(str(it))
+    txt = " ".join(partes).lower()
+    fams: list[str] = []
+    if "implante" in txt or "conjunto" in txt:
+        fams.append("implantes")
+    if "start" in txt:
+        fams.append("kit_start_flex")
+    if "master" in txt:
+        fams.append("kit_master_flex")
+    if "protetico" in txt or "protético" in txt:
+        fams.append("kit_protetico")
+    if "componente" in txt or "comp." in txt or "conjunto" in txt:
+        fams.append("componentes")
+    return fams or ["implantes"]
+
+
+def _construir_mapa_pecas(proj: Path, ativos_base: list[dict[str, Any]]) -> dict[str, list[str]]:
+    copy_p = proj / "00-briefing" / "copy-aprovada.json"
+    pecas_cfg: dict[str, Any] = {}
+    if copy_p.is_file():
+        pecas_cfg = json.loads(copy_p.read_text(encoding="utf-8")).get("pecas") or {}
+    if not pecas_cfg:
+        pecas_cfg = {"00_capa": {"tipo": "capa"}}
+
+    for a in ativos_base:
+        a.setdefault("familia", _inferir_familia_ativo(a.get("nome", ""), a.get("arquivo", "")))
+
+    mapa: dict[str, list[str]] = {}
+    for pid, pdata in pecas_cfg.items():
+        fams = _familias_da_peca(pid, pdata if isinstance(pdata, dict) else {})
+        cods: list[str] = []
+        for fam in fams:
+            match = [a["codigo"] for a in ativos_base if a.get("familia") == fam]
+            if match:
+                cods.extend(match[:2] if pid != "00_capa" else match[:1])
+        if not cods and ativos_base:
+            cods = [ativos_base[0]["codigo"]]
+        mapa[pid] = list(dict.fromkeys(cods))
+    return mapa
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print("Uso: 2026-12-05_gerar-folha-ativos.py <pasta-do-projeto>", file=sys.stderr)
@@ -179,6 +243,8 @@ def main() -> int:
     proj = C.garantir_scaffold(sys.argv[1])
     data = C.resolver_data_projeto(proj)
     cands = _listar_candidatos(proj)
+    for c in cands:
+        c.setdefault("familia", _inferir_familia_ativo(c.get("nome", ""), c.get("arquivo", "")))
     sugeridos = {c["codigo"] for c in cands if c.get("recomendado")}
     if not sugeridos and cands:
         sugeridos = {c["codigo"] for c in cands[:6]}
@@ -189,21 +255,25 @@ def main() -> int:
     sel_p = proj / "01-selecao-ativos" / "selecao-produtos.json"
     if sel_p.is_file():
         sel = json.loads(sel_p.read_text(encoding="utf-8"))
+        ativos_base = sel.get("ativos") or cands
     else:
-        ativos_sug = [c for c in cands if c["codigo"] in sugeridos]
+        ativos_base = [c for c in cands if c["codigo"] in sugeridos] or cands
         sel = {
-            "esquema": "legoloop-conexao-artes/selecao/v2",
+            "esquema": "legoloop-conexao-artes/selecao/v3",
             "status": "aguardando_h3",
             "sugestao_tecnica": {
                 "codigos": sorted(sugeridos),
                 "justificativa": "Preferir ativos individuais recortados para preservar planos, sombra individual e pixel-hash G11.",
             },
             "escolhidos_codigos": [],
-            "ativos": ativos_sug,
+            "ativos": ativos_base,
         }
-        sel_p.write_text(json.dumps(sel, ensure_ascii=False, indent=2), encoding="utf-8")
 
     escolhidos = set(sel.get("escolhidos_codigos") or [])
+    ativos_mapa = [c for c in cands if c["codigo"] in escolhidos] if escolhidos else ativos_base
+    sel["esquema"] = "legoloop-conexao-artes/selecao/v3"
+    sel["mapa_pecas"] = _construir_mapa_pecas(proj, ativos_mapa)
+    sel_p.write_text(json.dumps(sel, ensure_ascii=False, indent=2), encoding="utf-8")
     if escolhidos:
         folha_ok = proj / "01-selecao-ativos" / f"{data}_folha-selecao-aprovada.png"
         _renderizar_folha(proj, cands, escolhidos, sugeridos, folha_ok, "Folha de Seleção de Ativos · Aprovada")

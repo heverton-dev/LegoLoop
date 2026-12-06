@@ -70,6 +70,9 @@ func validarCSSV8(raiz string) []string {
 	if !strings.Contains(txt, "--kf-scroll-thumb") || !strings.Contains(txt, "3px") {
 		errs = append(errs, "AC-SCROLL-001: regra de scrollbar 3px com --kf-scroll-thumb ausente")
 	}
+	if !strings.Contains(txt, "flex-shrink: 0") && !strings.Contains(txt, "flex-shrink:0") {
+		errs = append(errs, "AC-FLEX-SHRINK-001: flex-shrink: 0 obrigatorio para evitar esmagamento em gavetas/modais")
+	}
 	return errs
 }
 

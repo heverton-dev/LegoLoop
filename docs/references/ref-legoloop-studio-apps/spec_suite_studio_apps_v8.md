@@ -352,6 +352,7 @@ Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a 
 | **AC-REA-001 / 002 / 003 / 004** | REA bit-a-bit com `FILE_INVENTORY.json` 100% SHA-256, zero contaminação visual do legado, zero casca/placeholder, execução local e *Strangler Fig*. |
 | **AC-DB-SCHEMA-001 / PAYLOAD-001** | Inspecionar schemas externos via `PRAGMA table_info` com `?mode=ro`; proibido `fmt.Sprint` cru em `map` na UI e prever `--forcar` para reprocessamento. |
 | **AC-DESKTOP-WIN-001 / GATE-V8** | Binário desktop Windows compilado com `-H=windowsgui`, `icon.ico`, `CREATE_NO_WINDOW` e abertura em janela `--app=<url>`; `gate_v8` obrigatório no scaffold. |
+| **AC-FLEX-SHRINK-001 / LANCADOR-PATH-001** | Filhos de `.drawer-body`/`.modal-box` exigem `flex-shrink: 0` contra esmagamento; processos GUI leem `HKCU\Environment\Path` e nunca bloqueiam o construtor de comando. |
 
 ---
 

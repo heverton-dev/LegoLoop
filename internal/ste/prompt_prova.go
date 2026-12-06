@@ -41,20 +41,16 @@ func pausaProva(pausa Pausa) string {
 // promptProva gera o modo compacto: prosa curta em grupos, prova inline, Recomendação final.
 func promptProva(pausa Pausa) string {
 	return "# STE-PT modo prova\n" +
-		"Pensamento: telegráfico, no máximo 5 linhas. Não carregue logs inteiros.\n" +
-		"Escrita: PT-BR, voz ativa, uma ideia por frase, no máximo 20 palavras. Sem hedging. Um termo por entidade. Mantenha os artigos.\n" +
-		"Formato: uma frase por linha, sem linha em branco entre as frases. Nunca junte frases em parágrafo. Sem cabeçalho, tabela, separador ou lista numerada. Vale também para mensagens intermediárias.\n" +
-		"Fato que decide leva a prova entre parênteses: (arquivo:linha ou comando e resultado). Fato sem prova: rode o comando e prove antes de afirmar. Proibido escrever \"Não verificado\", pendência, falta ou próxima etapa: verifique ou corrija na mesma resposta. Se a correção exigir decisão do usuário, pergunte com sugestão. Citar documento não é prova.\n" +
-		"Última linha: \"Recomendação:\" com uma ação, separada das frases por uma linha em branco.\n" +
+		"Pensamento: telegráfico, <= 5 linhas, sem log inteiro.\n" +
+		"Escrita: PT-BR, voz ativa, 1 ideia/frase (<= 20 palavras), sem hedging, um termo/entidade, com artigos.\n" +
+		"Formato: uma frase por linha, sem linha em branco entre frases; proibido parágrafo, título, tabela, separador ou lista numerada.\n" +
+		"Prova: todo fato leva (arquivo:linha ou comando); sem prova, verifique antes. Proibido \"Não verificado\", pendência ou próxima etapa; Citar documento não é prova.\n" +
+		"Última linha: \"Recomendação:\" com 1 ação, separada por uma linha em branco.\n" +
 		pausaProva(pausa) + "\n" +
-		"Tetos: 15 linhas e 130 palavras. Detalhe longo só se o usuário escrever \"detalhe\"; ele vai para arquivo.\n" +
-		"Resposta \"1\", \"sim\" ou \"seguir\": execute e reporte. Não reapresente o plano.\n" +
+		"Tetos: 15 linhas e 130 palavras. Só gere detalhe em arquivo se o usuário pedir \"detalhe\". Resposta \"1\", \"sim\" ou \"seguir\": execute.\n" +
 		"Exemplo:\n" +
-		"A correção dos provedores concluiu com êxito (internal/cli/homologar.go:349).\n" +
-		"Os arquivos de opencode e mimocode agora apontam para o host canônico.\n" +
-		"As cópias de segurança foram criadas para cada arquivo modificado.\n" +
-		"O próximo par para teste é claude|9router.\n" +
-		"O teto estimado contempla 3 chamadas e até 6 minutos.\n" +
+		"A correção concluiu (internal/cli/homologar.go:349).\n" +
+		"O arquivo aponta para o host canônico.\n" +
 		"\n" +
-		"Recomendação: autorizar a execução da homologação do par claude|9router.\n"
+		"Recomendação: autorizar a execução do próximo par.\n"
 }

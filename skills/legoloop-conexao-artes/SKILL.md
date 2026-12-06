@@ -38,8 +38,9 @@ Funciona em CLI, Chat e Studio (`uv run python` + Pillow + openpyxl + PhotoCraft
 | `n00_entrevista` | Coleta CLI / Chat / Studio em `00-briefing/inputs-entrevista.json` | Confirmação inicial |
 | `n01_briefing` | `2026-12-05_preparar-briefing.py` (fontes, 0R, planilha, capa) | H1 |
 | `n02_selecao_ativos` | `2026-12-05_gerar-folha-ativos.py` (FTS5, folha visual + verde `#22C55E`) | H3 |
+| `n03a_anatomia_arte` | `2026-12-06_anatomia-arte.py` (anatomia da arte 9:16, plantas e inventário FTS5) | H2a |
 | `n03_conceito` | `2026-12-05_gerar-previa-conceito.py` (3 rotas via PhotoCraft + comparativo) | H2 |
-| `n04_arte_final` | `2026-12-05_produzir-campanha.py` (herança, capa + todos combos, 3 pranchetas, G01-G22) | — |
+| `n04_arte_final` | `2026-12-05_produzir-campanha.py` (herança, capa + todos combos, 3 pranchetas, G01-G22) | • |
 | `n05_refinamento` | `2026-12-05_refinar-e-comparar.py` (diffs + prancha antes/depois obrigatória) | H4 |
 | `n06_exportacao_entrega` | `2026-12-05_empacotar-entrega.py` (PNG+JPG, storyboard ampliado, manifesto, PDF 7 págs) | H8 |
-| `n07_retrospectiva_processo` | `2026-12-05_retrospectiva-processo.py` (`05-processo/` + promoção FTS5 + leia-me) | — |
+| `n07_retrospectiva_processo` | `2026-12-05_retrospectiva-processo.py` (`05-processo/` + promoção FTS5 + leia-me) | • |

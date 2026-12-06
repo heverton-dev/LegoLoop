@@ -75,6 +75,24 @@
       "pacote": "internal/studioapps",
       "causa_raiz": "regras mantidas apenas em markdown sem gate mecanico no scaffold",
       "timestamp": "2026-12-06T12:47:27Z"
+    },
+    {
+      "assinatura": "sha256:daeb0063bd0e9365187b65708f9b03b36a88f72097c3c81eef6946113ea8f948",
+      "erro": "badges e cards cortados ou esmagados dentro da gaveta lateral",
+      "antidoto": "aplicar flex-shrink: 0 nos filhos diretos de .drawer-body e .modal-box (AC-FLEX-SHRINK-001)",
+      "recorrencias": 1,
+      "pacote": "web",
+      "causa_raiz": "container flex-direction column com overflow-y auto sem flex-shrink: 0 nos filhos diretos",
+      "timestamp": "2026-12-06T13:24:53Z"
+    },
+    {
+      "assinatura": "sha256:0a0c69703a3115bb66b841334bcb90538d34b4975072146917c42c38e0538282",
+      "erro": "binario instalado reportado como ausente no PATH em processo Windows GUI e botao Retomar desabilitado",
+      "antidoto": "ler Path do Registro HKCU/HKLM + pastas padrao no Windows e manter o construtor de comando sempre ativo (AC-LANCADOR-PATH-001)",
+      "recorrencias": 1,
+      "pacote": "internal/lancador",
+      "causa_raiz": "exec.LookPath nao le HKCU\\\\Environment\\\\Path em processos GUI e UI bloqueava o construtor de comando",
+      "timestamp": "2026-12-06T13:24:53Z"
     }
   ]
 }

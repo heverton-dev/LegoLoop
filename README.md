@@ -165,7 +165,7 @@ legoloop upgrade <arquivo> --diagnose             # diagnóstico para o Padrão 
 # Governança Lazy Universal de MCPs e Alternador STE-PT
 legoloop sync-harnesses --dry-run                 # simula alinhamento dos harnesses ao Meta-MCP Router
 legoloop sync-harnesses --apply                   # conecta Claude, MIMO, Cursor e Windsurf com backup
-legoloop mcp-router                               # servidor STDIO com Lazy discovery (mcp_search, call_mcp_tool)
+legoloop mcp-router [--gateway|--slim]             # servidor STDIO com Lazy discovery (suporta stdio e URL/SSE; --slim: 4 tools)
 legoloop stept [status|set|on|off|scan|manual]   # auditoria e alternância de governança STE-PT nos harnesses
 ```
 

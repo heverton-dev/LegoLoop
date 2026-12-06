@@ -766,8 +766,8 @@ def _construir_spec_rota(
         [
             {"nome": "CTA-PILULA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [265, 1576, 550, 78], "fill": "#D9BC6E", "radii": 39}},
             {"nome": "CTA-TEXTO", "cmd": "type.create", "props": {"name": "CTA-TEXTO"}, "params": {"x": 540, "y": 1625, "text": copy_piloto["cta"][:24], "font": "Roboto", "weight": 800, "size": 29, "color": "#0B1B3A", "align": "center"}},
-            {"nome": "FILETE-TOPO", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, 0, W, 9], "fill": "#C9A655"}},
-            {"nome": "FILETE-BASE", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, H - 19, W, 19], "fill": "#C9A655"}},
+            {"nome": "FILETE-TOPO", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, 0, W, 9], "fill": C.FILL_FILETE_DOURADO}},
+            {"nome": "FILETE-BASE", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, H - 19, W, 19], "fill": C.FILL_FILETE_DOURADO}},
             {"nome": "LEGAL-DATA", "cmd": "type.create", "props": {"name": "LEGAL-DATA"}, "params": {"x": 540, "y": 1825, "text": validade, "font": "JetBrains Mono", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
             {"nome": "LEGAL-COPYRIGHT", "cmd": "type.create", "props": {"name": "LEGAL-COPYRIGHT"}, "params": {"x": 540, "y": 1855, "text": legal, "font": "Roboto", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
             {"nome": "ROTA-LABEL", "cmd": "type.create", "props": {"name": "ROTA-LABEL"}, "params": {"x": 984, "y": 152, "text": rota["id"].upper().replace("-", " "), "font": "JetBrains Mono", "weight": 500, "size": 18, "color": "#D9BC6E", "align": "right", "tracking": 240}},
@@ -873,6 +873,75 @@ def _montar_psd_3rotas_conceito(conceito_dir: Path, data: str, specs_lista: list
     return psd_3
 
 
+CATALOGO_ARQUETIPOS_V3 = {
+    "capa_heroica": {"descricao": "Heróis centrais em 3 planos + bloco resumo inferior", "grupo_layout": "hero_central"},
+    "split_assimetrico": {"descricao": "Heróis à esquerda + painel de oferta vertical à direita", "grupo_layout": "split_lateral"},
+    "destaque_lateral": {"descricao": "Produto principal ampliado + faixa de economia e CTA alinhado", "grupo_layout": "destaque_lateral"},
+    "combo_modular": {"descricao": "Módulos horizontais empilhados com selo de desconto superior", "grupo_layout": "modulos_horizontais"},
+    "tabela_faixas": {"descricao": "Grade escalonada por faixas de quantidade/desconto", "grupo_layout": "tabela_escalonada"},
+    "badge_economia": {"descricao": "Selo circular/pílula dominante no topo + lista compacta", "grupo_layout": "badge_topo"},
+    "grade_interfaces": {"descricao": "Cartões por interface/plataforma (HE, FIT, GMF, NP)", "grupo_layout": "cards_grade"},
+}
+
+
+def extrair_dna_e_arquetipos(specs_lista: list[tuple[str, dict[str, Any]]], rota_id: str) -> dict[str, Any]:
+    rota_cfg = next((sp.get("rota") or {} for rid, sp in specs_lista if rid == rota_id), {})
+    if not rota_cfg:
+        rota_cfg = ROTAS_BASE[2]
+    dna_visual = {
+        "rota_base": rota_id,
+        "gradiente": rota_cfg.get("gradiente", ROTAS_BASE[2]["gradiente"]),
+        "painel_fill": rota_cfg.get("painel_fill", "#0D1420"),
+        "painel_borda": rota_cfg.get("painel_borda", "#253652"),
+        "titulo_peso": rota_cfg.get("titulo_peso", 300),
+        "cor_destaque": "#D9BC6E",
+        "cor_cta_fill": "#D9BC6E",
+        "cor_cta_texto": "#0B1B3A",
+        "estilo_luz": {"blend": "Screen", "opacidade_key": 0.34},
+        "estilo_sombra": {"blend": "Multiply", "cor": "#030816", "opacidade_contato": 0.45},
+    }
+    return {"dna_visual": dna_visual, "catalogo_arquetipos": CATALOGO_ARQUETIPOS_V3}
+
+
+def _carregar_anatomia():
+    spec = importlib.util.spec_from_file_location("anatomia_arte", SCRIPT_DIR / "2026-12-06_anatomia-arte.py")
+    mod = importlib.util.module_from_spec(spec)
+    assert spec and spec.loader
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _processar_anatomia_conceito(
+    proj: Path,
+    data: str,
+    briefing: dict[str, Any],
+    conceito_dir: Path,
+    raiz_bib: str | Path | None = None,
+) -> dict[str, Any]:
+    h2a_p = conceito_dir / "anatomia-aprovada.json"
+    if h2a_p.is_file():
+        return json.loads(h2a_p.read_text(encoding="utf-8"))
+    ana = _carregar_anatomia()
+    ref_dir = proj / "00-briefing" / "referencias"
+    exts = {".jpg", ".jpeg", ".png", ".webp"}
+    refs = sorted(p for p in ref_dir.iterdir() if p.is_file() and p.suffix.lower() in exts) if ref_dir.is_dir() else []
+    camp = str(briefing.get("campanha", proj.name))
+    anatomias, comps_novos, invent_reuso = [], [], []
+    if refs:
+        for idx, rf in enumerate(refs[:3]):
+            aid = "pilha_diagonal_arco_s" if idx == 0 else None
+            anat = ana.analisar_anatomia_referencia(rf, arquetipo_id=aid)
+            planta = conceito_dir / f"{data}_anatomia-{anat['arquetipo_id']}-planta.png"
+            ana.gerar_planta_anatomia(anat, planta)
+            (conceito_dir / f"{data}_anatomia-{anat['arquetipo_id']}.json").write_text(json.dumps(anat, ensure_ascii=False, indent=2), encoding="utf-8")
+            ana.catalogar_anatomia_no_inventario(anat, planta, camp, raiz_bib=raiz_bib)
+            anatomias.append(anat)
+            comps_novos.extend(anat["componentes_novos"])
+    else:
+        invent_reuso = ana.C.buscar_biblioteca_fts5("anatomia OR composicoes", limite=8, raiz_bib=raiz_bib)
+    return {"anatomias": anatomias, "componentes_novos": comps_novos, "inventario_reutilizado": invent_reuso}
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print("Uso: 2026-12-05_gerar-previa-conceito.py <pasta-do-projeto>", file=sys.stderr)
@@ -886,6 +955,7 @@ def main() -> int:
     selecao = json.loads((proj / "01-selecao-ativos" / "selecao-produtos.json").read_text(encoding="utf-8"))
 
     conceito_dir = proj / "02-conceito"
+    anat_info = _processar_anatomia_conceito(proj, data, briefing, conceito_dir)
     piloto = _eleger_oferta_piloto(briefing)
     planta_png = conceito_dir / f"{data}_piloto-arquitetura.png"
     _gerar_arquitetura_piloto(proj, data, piloto, planta_png)
@@ -919,6 +989,9 @@ def main() -> int:
     _renderizar_comparativo(rotas_png, comp_png)
 
     rota_esc_p = conceito_dir / "rota-escolhida.json"
+    dna_info = extrair_dna_e_arquetipos(specs_lista, "rota-C")
+    for anat in anat_info["anatomias"]:
+        dna_info["catalogo_arquetipos"][anat["arquetipo_id"]] = {"descricao": f"Anatomia extraída ({anat['herois']['disposicao']}, sombra {anat['luz_sombra']['tipo_sombra']})", "grupo_layout": anat["herois"]["disposicao"]}
     if not rota_esc_p.is_file():
         rota_esc = {
             "esquema": "legoloop-conexao-artes/conceito/v3",
@@ -926,6 +999,9 @@ def main() -> int:
             "rota_recomendada": "rota-C",
             "rota_aprovada": None,
             "gradiente_aprovado": ROTAS_BASE[2]["gradiente"],
+            "dna_visual": dna_info["dna_visual"],
+            "catalogo_arquetipos": dna_info["catalogo_arquetipos"],
+            "componentes_inventario": anat_info["componentes_novos"] or anat_info["inventario_reutilizado"],
             "psd_3_rotas": str(psd_3.relative_to(proj)),
             "specs_rotas": specs_geradas,
             "comparativo_png": str(comp_png.relative_to(proj)),

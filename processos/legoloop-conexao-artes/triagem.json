@@ -18,6 +18,7 @@
       "n00_entrevista",
       "n01_briefing",
       "n02_selecao_ativos",
+      "n03a_anatomia_arte",
       "n03_conceito",
       "n04_arte_final",
       "n05_refinamento",
@@ -59,6 +60,17 @@
       ],
       "slash_command": "/legoloop-conexao-artes",
       "flag_cli": "selecao-ativos"
+    },
+    {
+      "id": "n03a_anatomia_arte",
+      "palavras_chave": [
+        "anatomia arte",
+        "engenharia reversa",
+        "ocr referencia",
+        "planta arte"
+      ],
+      "slash_command": "/legoloop-conexao-artes",
+      "flag_cli": "anatomia-arte"
     },
     {
       "id": "n03_conceito",

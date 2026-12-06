@@ -120,7 +120,8 @@ func injectMimoConfig(obj map[string]any) {
 }
 
 func injectStandardConfig(obj map[string]any) {
-	key, entry := "mcpServers", map[string]any{"command": "legoloop", "args": []string{"mcp-router"}}
+	args := []string{"mcp-router"}
+	key, entry := "mcpServers", map[string]any{"command": "legoloop", "args": args}
 	if _, hasStd := obj["mcpServers"].(map[string]any); !hasStd {
 		if _, hasVS := obj["servers"].(map[string]any); hasVS {
 			key, entry["type"] = "servers", "stdio"
@@ -130,8 +131,20 @@ func injectStandardConfig(obj map[string]any) {
 	if servers == nil {
 		servers = make(map[string]any)
 	}
+	if existing, ok := servers["legoloop"].(map[string]any); ok {
+		entry["args"] = preserveRouterFlags(args, toStrings(existing["args"]))
+	}
 	servers["legoloop"] = entry
 	obj[key] = servers
+}
+
+func preserveRouterFlags(base, existing []string) []string {
+	for _, a := range existing {
+		if a == "--slim" || a == "--gateway" {
+			base = append(base, a)
+		}
+	}
+	return base
 }
 
 func isMimoOrOpencode(path string) bool {

@@ -54,6 +54,7 @@ func criarAppV8Valido(t *testing.T, raiz string) {
 <nav class="app-botnav"><button><svg></svg><span>Painel</span></button></nav>
 </body></html>`,
 		filepath.Join(raiz, "web", "styles.css"): `.app-shell { height: 100dvh; overflow: hidden; }
+.drawer-body > * { flex-shrink: 0; }
 ::-webkit-scrollbar { width: 3px; height: 3px; }
 ::-webkit-scrollbar-thumb { background: var(--kf-scroll-thumb); }`,
 		filepath.Join(raiz, "internal", "platform", "auth", "auth.go"): `package auth

@@ -3,6 +3,9 @@ package mcp
 import (
 	"bufio"
 	"encoding/json"
+	"io"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"strings"
@@ -138,5 +141,67 @@ func TestStartStdioUsaCwdDoSpec(t *testing.T) {
 	spec.Cwd = filepath.Join(t.TempDir(), "nao-existe")
 	if _, err := startStdio(spec); err == nil {
 		t.Fatal("cwd inexistente deve falhar, provando que o Dir foi aplicado")
+	}
+}
+
+func TestProxySuportaServidorRemotoHTTPeSSE(t *testing.T) {
+	handler := func(sse bool) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			raw, _ := io.ReadAll(r.Body)
+			var req struct {
+				ID     any             `json:"id"`
+				Method string          `json:"method"`
+				Params json.RawMessage `json:"params"`
+			}
+			_ = json.Unmarshal(raw, &req)
+			if req.ID == nil {
+				w.WriteHeader(http.StatusAccepted)
+				return
+			}
+			w.Header().Set("Mcp-Session-Id", "sess-123")
+			var res any
+			switch req.Method {
+			case "initialize":
+				res = map[string]any{"protocolVersion": "2024-11-05", "capabilities": map[string]any{}}
+			case "tools/list":
+				res = map[string]any{"tools": []map[string]any{{"name": "ping", "description": "ecoa ping remoto"}}}
+			case "tools/call":
+				var p struct {
+					Arguments map[string]any `json:"arguments"`
+				}
+				_ = json.Unmarshal(req.Params, &p)
+				msg, _ := p.Arguments["msg"].(string)
+				res = map[string]any{"content": []map[string]any{{"type": "text", "text": "pong:" + msg}}}
+			}
+			payload, _ := json.Marshal(map[string]any{"jsonrpc": "2.0", "id": req.ID, "result": res})
+			if sse {
+				w.Header().Set("Content-Type", "text/event-stream")
+				_, _ = w.Write([]byte("event: message\ndata: " + string(payload) + "\n\n"))
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			_, _ = w.Write(payload)
+		}
+	}
+	srvJSON := httptest.NewServer(handler(false))
+	defer srvJSON.Close()
+	srvSSE := httptest.NewServer(handler(true))
+	defer srvSSE.Close()
+
+	p := NewProxy(map[string]ServerSpec{
+		"rjson": {URL: srvJSON.URL},
+		"rsse":  {URL: srvSSE.URL},
+	}, time.Minute)
+	defer p.Close()
+
+	cat, errs := p.Refresh()
+	if len(errs) != 0 || len(cat["rjson"]) != 1 || len(cat["rsse"]) != 1 {
+		t.Fatalf("refresh remoto falhou: cat=%v errs=%v", cat, errs)
+	}
+	for _, nome := range []string{"rjson", "rsse"} {
+		out, err := p.CallTool(nome, "ping", map[string]any{"msg": nome})
+		if err != nil || out != "pong:"+nome {
+			t.Fatalf("CallTool(%s) = %q err=%v", nome, out, err)
+		}
 	}
 }

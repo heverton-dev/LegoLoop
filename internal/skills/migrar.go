@@ -42,9 +42,10 @@ type MigrarRelatorio struct {
 }
 
 type planoMigracao struct {
-	mover     []string          // entradas da pasta do harness que saem dela
-	copiar    map[string]string // nome da skill -> pasta de origem, para quem ainda não está no Cofre
-	invalidas int
+	mover          []string          // entradas da pasta do harness que saem dela
+	moverAninhadas []string          // caminhos relativos de skills dentro de repositórios de ferramenta
+	copiar         map[string]string // nome da skill -> pasta de origem, para quem ainda não está no Cofre
+	invalidas      int
 }
 
 // Migrar tira as skills eager de cada harness detectado: copia ao Cofre as que faltam, move o resto
@@ -58,7 +59,8 @@ func Migrar(op MigrarOpcao) (MigrarRelatorio, error) {
 			continue
 		}
 		plano := planejarMigracao(h.Skills, existentes)
-		rel.Harnesses = append(rel.Harnesses, MigrarHarness{Nome: h.Nome, Pasta: h.Skills, Mover: len(plano.mover), Copiar: len(plano.copiar), Invalidas: plano.invalidas})
+		totalMover := len(plano.mover) + len(plano.moverAninhadas)
+		rel.Harnesses = append(rel.Harnesses, MigrarHarness{Nome: h.Nome, Pasta: h.Skills, Mover: totalMover, Copiar: len(plano.copiar), Invalidas: plano.invalidas})
 		if !op.Aplicar {
 			continue
 		}
@@ -87,17 +89,38 @@ func planejarMigracao(pasta string, existentes map[string]bool) planoMigracao {
 		if nome == processo.IndiceSkills || strings.HasPrefix(nome, ".") || !dirOuLinkParaDir(dir) {
 			continue
 		}
-		fontes := skillsDe(dir)
-		if len(fontes) == 0 {
+		if _, err := os.Stat(filepath.Join(dir, "SKILL.md")); err == nil {
+			planejarEntrada(&plano, nome, []string{dir}, existentes)
 			continue
 		}
-		plano.mover = append(plano.mover, nome)
-		if strings.HasSuffix(nome, ".disabled") || strings.Contains(nome, ".backup") {
+		aninhadas := skillsAninhadas(dir)
+		if len(aninhadas) == 0 {
 			continue
 		}
-		classificarFontes(&plano, fontes, existentes)
+		if pareceFerramenta(dir) {
+			planejarAninhadas(&plano, pasta, aninhadas, existentes)
+			continue
+		}
+		planejarEntrada(&plano, nome, aninhadas, existentes)
 	}
 	return plano
+}
+
+func planejarEntrada(plano *planoMigracao, nome string, fontes []string, existentes map[string]bool) {
+	plano.mover = append(plano.mover, nome)
+	if strings.HasSuffix(nome, ".disabled") || strings.Contains(nome, ".backup") {
+		return
+	}
+	classificarFontes(plano, fontes, existentes)
+}
+
+func planejarAninhadas(plano *planoMigracao, base string, fontes []string, existentes map[string]bool) {
+	for _, src := range fontes {
+		if rel, err := filepath.Rel(base, src); err == nil {
+			plano.moverAninhadas = append(plano.moverAninhadas, rel)
+		}
+	}
+	classificarFontes(plano, fontes, existentes)
 }
 
 func classificarFontes(plano *planoMigracao, fontes []string, existentes map[string]bool) {
@@ -130,29 +153,26 @@ func pareceFerramenta(dir string) bool {
 	return false
 }
 
-// skillsDe devolve a própria pasta se tiver SKILL.md; senão, as skills aninhadas até 3 níveis (pacote).
-// Repositórios de ferramenta sem SKILL.md no topo não são pacotes: ficam onde estão.
-func skillsDe(dir string) []string {
-	if _, err := os.Stat(filepath.Join(dir, "SKILL.md")); err == nil {
-		return []string{dir}
-	}
-	if pareceFerramenta(dir) {
-		return nil
-	}
+// skillsAninhadas devolve as skills aninhadas até 4 níveis dentro de dir.
+func skillsAninhadas(dir string) []string {
 	var out []string
 	base := strings.Count(dir, string(os.PathSeparator))
-	_ = filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+	if err := filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
 		if err != nil || !d.IsDir() {
 			return nil
 		}
-		if strings.Count(p, string(os.PathSeparator))-base > 3 {
+		if d.Name() == ".git" || d.Name() == "node_modules" || strings.Count(p, string(os.PathSeparator))-base > 4 {
 			return filepath.SkipDir
 		}
-		if _, e := os.Stat(filepath.Join(p, "SKILL.md")); e == nil {
-			out = append(out, p)
+		if p != dir {
+			if _, e := os.Stat(filepath.Join(p, "SKILL.md")); e == nil {
+				out = append(out, p)
+			}
 		}
 		return nil
-	})
+	}); err != nil {
+		return nil
+	}
 	sort.Strings(out)
 	return out
 }
@@ -173,22 +193,35 @@ func aplicarMigracao(op MigrarOpcao, h processo.Harness, cofre, backup string, p
 		existentes[nome] = true
 	}
 	bk := filepath.Join(backup, h.Nome)
-	if err := os.MkdirAll(bk, 0o755); err != nil {
+	var manifesto strings.Builder
+	if err := moverParaBackup(h.Skills, bk, plano.mover, &manifesto); err != nil {
 		return err
 	}
-	var manifesto strings.Builder
-	for _, nome := range plano.mover {
-		de, para := filepath.Join(h.Skills, nome), filepath.Join(bk, nome)
+	if err := moverParaBackup(h.Skills, filepath.Join(bk, "__aninhadas"), plano.moverAninhadas, &manifesto); err != nil {
+		return err
+	}
+	if manifesto.Len() > 0 {
+		if err := os.WriteFile(filepath.Join(bk, "MANIFESTO.tsv"), []byte(manifesto.String()), 0o644); err != nil {
+			return err
+		}
+	}
+	_, err := garantirIndice(Opcao{Home: op.Home}, []processo.Harness{h})
+	return err
+}
+
+func moverParaBackup(raiz, bk string, itens []string, manifesto *strings.Builder) error {
+	for i := len(itens) - 1; i >= 0; i-- {
+		rel := itens[i]
+		de, para := filepath.Join(raiz, rel), filepath.Join(bk, rel)
+		if err := os.MkdirAll(filepath.Dir(para), 0o755); err != nil {
+			return err
+		}
 		if err := os.Rename(de, para); err != nil {
 			return err
 		}
 		manifesto.WriteString(para + "\t" + de + "\n")
 	}
-	if err := os.WriteFile(filepath.Join(bk, "MANIFESTO.tsv"), []byte(manifesto.String()), 0o644); err != nil {
-		return err
-	}
-	_, err := garantirIndice(Opcao{Home: op.Home}, []processo.Harness{h})
-	return err
+	return nil
 }
 
 func copiarSkillAoCofre(src, dest string) error {

@@ -78,7 +78,7 @@ func somarUnica(c *CustoHarness, vistos map[string]bool, s lidaSkill) {
 	c.Tokens += s.tokens
 }
 
-// lerPasta lê cada SKILL.md de primeiro nível. Pasta ausente devolve lista vazia.
+// lerPasta lê cada SKILL.md de primeiro nível e também skills aninhadas em subpastas.
 func lerPasta(pasta string) []lidaSkill {
 	ents, err := os.ReadDir(pasta)
 	if err != nil {
@@ -86,14 +86,39 @@ func lerPasta(pasta string) []lidaSkill {
 	}
 	var out []lidaSkill
 	for _, e := range ents {
-		arq := filepath.Join(pasta, e.Name(), "SKILL.md")
-		raw, err := os.ReadFile(arq)
-		if err != nil {
+		if strings.HasPrefix(e.Name(), ".") || e.Name() == "node_modules" {
 			continue
 		}
-		out = append(out, medirSkill(e.Name(), arq, string(raw)))
+		sub := filepath.Join(pasta, e.Name())
+		arq := filepath.Join(sub, "SKILL.md")
+		if raw, err := os.ReadFile(arq); err == nil {
+			out = append(out, medirSkill(e.Name(), arq, string(raw)))
+			continue
+		}
+		out = append(out, lerAninhadas(sub)...)
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].nome < out[j].nome })
+	return out
+}
+
+func lerAninhadas(dir string) []lidaSkill {
+	var out []lidaSkill
+	base := strings.Count(dir, string(os.PathSeparator))
+	if err := filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+		if err != nil || !d.IsDir() {
+			return nil
+		}
+		if d.Name() == ".git" || d.Name() == "node_modules" || strings.Count(p, string(os.PathSeparator))-base > 4 {
+			return filepath.SkipDir
+		}
+		arq := filepath.Join(p, "SKILL.md")
+		if raw, e := os.ReadFile(arq); e == nil {
+			out = append(out, medirSkill(filepath.Base(p), arq, string(raw)))
+		}
+		return nil
+	}); err != nil {
+		return nil
+	}
 	return out
 }
 

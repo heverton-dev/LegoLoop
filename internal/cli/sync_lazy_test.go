@@ -45,7 +45,7 @@ func lerJSON(t *testing.T, path string) map[string]any {
 	return obj
 }
 
-func TestSyncMoveMcpStdioParaRegistroEMantemRemoto(t *testing.T) {
+func TestSyncMoveMcpStdioERemotoParaRegistro(t *testing.T) {
 	home := t.TempDir()
 	cfg := filepath.Join(home, ".gemini", "config", "mcp_config.json")
 	escrever(t, cfg, `{"mcpServers":{
@@ -55,18 +55,18 @@ func TestSyncMoveMcpStdioParaRegistroEMantemRemoto(t *testing.T) {
 	rodarSync(t, home, "--apply")
 
 	servers := lerJSON(t, cfg)["mcpServers"].(map[string]any)
-	if servers["legoloop"] == nil || servers["cloudflare"] == nil {
-		t.Fatalf("deve manter legoloop e o remoto: %v", servers)
+	if servers["legoloop"] == nil {
+		t.Fatalf("deve manter legoloop: %v", servers)
 	}
-	if servers["context7"] != nil || servers["github"] != nil {
-		t.Fatalf("stdio eager deve sair do harness: %v", servers)
+	if servers["context7"] != nil || servers["github"] != nil || servers["cloudflare"] != nil {
+		t.Fatalf("stdio e remoto eager devem sair do harness: %v", servers)
 	}
 	reg, _ := mcp.LoadRegistry(mcp.RegistryPath(home))
 	if reg["context7"].Command != "npx" || reg["github"].Env["TOKEN"] != "abc" {
-		t.Fatalf("registro nao recebeu os servidores: %v", reg)
+		t.Fatalf("registro nao recebeu os servidores stdio: %v", reg)
 	}
-	if reg["cloudflare"].Command != "" {
-		t.Fatalf("remoto nao deve ir ao registro stdio: %v", reg["cloudflare"])
+	if reg["cloudflare"].URL != "https://mcp.cloudflare.com/mcp" {
+		t.Fatalf("remoto deve ir ao registro com URL: %+v", reg["cloudflare"])
 	}
 }
 
@@ -140,6 +140,19 @@ func TestSyncVSCodeUsaChaveServersComTypeStdio(t *testing.T) {
 	lego, _ := obj["servers"].(map[string]any)["legoloop"].(map[string]any)
 	if lego == nil || lego["type"] != "stdio" || lego["command"] != "legoloop" {
 		t.Fatalf("legoloop deve entrar em servers com type stdio: %v", obj["servers"])
+	}
+}
+
+func TestSyncPreservaFlagSlimOuGatewayDoLegoloop(t *testing.T) {
+	home := t.TempDir()
+	cfg := filepath.Join(home, ".gemini", "config", "mcp_config.json")
+	escrever(t, cfg, `{"mcpServers":{"legoloop":{"command":"legoloop","args":["mcp-router","--slim"]},"extra":{"command":"node"}}}`)
+	rodarSync(t, home, "--apply")
+
+	lego := lerJSON(t, cfg)["mcpServers"].(map[string]any)["legoloop"].(map[string]any)
+	args, _ := lego["args"].([]any)
+	if len(args) != 2 || args[0] != "mcp-router" || args[1] != "--slim" {
+		t.Fatalf("sync-harnesses removeu --slim: %v", lego)
 	}
 }
 

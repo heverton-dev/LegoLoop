@@ -82,17 +82,21 @@ def main() -> int:
             prevs = [p for p in prevs if "comparativo-h4" not in p.name]
             prancha = peca_dir / f"{data}_comparativo-h4.png"
             _montar_prancha_comparativa(peca_dir, prevs, prancha, diff_ok)
+            aud_p = peca_dir / "auditoria.json"
+            aud_data = json.loads(aud_p.read_text(encoding="utf-8")) if aud_p.is_file() else {}
             resultados.append(
                 {
                     "versao": versao,
                     "peca": peca_dir.name,
+                    "arquetipo_grid": aud_data.get("arquetipo_grid", ""),
+                    "ativos_usados": aud_data.get("ativos_usados", []),
                     "edicao_manual": diff_ok,
                     "prancha_h4": str(prancha.relative_to(proj)),
                 }
             )
 
     out = prod_dir / "psd-revisado.json"
-    out.write_text(json.dumps({"esquema": "legoloop-conexao-artes/refinamento/v2", "data": data, "pecas": resultados}, ensure_ascii=False, indent=2), encoding="utf-8")
+    out.write_text(json.dumps({"esquema": "legoloop-conexao-artes/refinamento/v3", "data": data, "pecas": resultados}, ensure_ascii=False, indent=2), encoding="utf-8")
 
     C.rodar_leia_me(proj, data)
     C.atualizar_memoria(

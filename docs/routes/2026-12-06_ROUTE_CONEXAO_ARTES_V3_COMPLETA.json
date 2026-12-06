@@ -1,0 +1,1205 @@
+{
+  "$schema": "https://legoloop.dev/schemas/route.v2.json",
+  "schema_version": 2,
+  "template_version": "2.2.0",
+  "name": "2026-12-06_ROUTE_CONEXAO_ARTES_V3_COMPLETA",
+  "version": "1.0.0",
+  "date": "2026-12-06",
+  "session_id": null,
+  "intent_ref": "docs/intents/2026-12-04_INTENT_CONEXAO_ARTES.md",
+  "spec_ref": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md",
+  "plan_ref": "docs/plans/2026-12-06_PLAN_CONEXAO_ARTES_V3_COMPLETA.md",
+  "initiative_ref": null,
+  "upstream_signatures": {
+    "intent": {
+      "path": "docs/intents/2026-12-04_INTENT_CONEXAO_ARTES.md",
+      "sha256": "68a6ceafca72d8f5b685df5f18bc33029b3d839f9465d6ebdd121c577a39836d"
+    },
+    "spec": {
+      "path": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md",
+      "sha256": "4a9c2525de1a08db1b6bd70da9244d1061aa8b85e08e93265cc2633cd56244fc"
+    },
+    "plan": {
+      "path": "docs/plans/2026-12-06_PLAN_CONEXAO_ARTES_V3_COMPLETA.md",
+      "sha256": "815d0de96701f4f4b5c4c5298f2ab58db0faaddb354b31f8418cb245bf1c17dd"
+    }
+  },
+  "execution_strategy": {
+    "supervision_level": "epic",
+    "concurrency": {
+      "mode": "hybrid",
+      "max_parallel_subagents": 2,
+      "harness_capability": "subagent_cli_isolated",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "write_boundary": "strict"
+    },
+    "max_parallel_workers": 2,
+    "tdd_enforced": true,
+    "default_timeout_sec": 180,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    }
+  },
+  "nodes": [
+    {
+      "id": "TICK-CA3-01",
+      "initiative_id": "CA3",
+      "epic_id": "E01",
+      "label": "n00/n01: Entrevista planilha-primeiro, fio condutor, gatilhos, copy dupla (com-preco/sem-preco) e preservacao de faixas",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_preparar-briefing.py",
+          "skills/legoloop-conexao-artes/SKILL.md"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R1",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R1",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_preparar-briefing.py",
+          "skills/legoloop-conexao-artes/SKILL.md"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+            "-k",
+            "test_briefing_copy_e_faixas"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_preparar-briefing.py') \u0026\u0026 file_exists('skills/legoloop-conexao-artes/SKILL.md')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E01",
+      "initiative_id": null,
+      "epic_id": "E01",
+      "label": "Stop-Gate Humano: SG-E01",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-01"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-02",
+      "initiative_id": "CA3",
+      "epic_id": "E02",
+      "label": "n02: Desmembramento unitario estrito, FTS5 sem silencio de erro e matriz peca-\u003ecodigos em selecao-produtos.json",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-01",
+        "SG-E01"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_desmembrar-ativos.py",
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-folha-ativos.py"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R2",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R2",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_desmembrar-ativos.py",
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-folha-ativos.py"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "--with",
+            "pillow",
+            "--with",
+            "numpy",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+            "-k",
+            "test_selecao_mapa_pecas"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_desmembrar-ativos.py') \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-folha-ativos.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E02",
+      "initiative_id": null,
+      "epic_id": "E02",
+      "label": "Stop-Gate Humano: SG-E02",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-02"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-03",
+      "initiative_id": "CA3",
+      "epic_id": "E03",
+      "label": "n03: Engenharia reversa OCR/fundo, separacao DNA da Rota vs catalogo de arquetipos de grid e absorcao PSD multi-prancheta",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-02",
+        "SG-E02"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-previa-conceito.py",
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_absorver-conceito-psd.py"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R3",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R3",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-previa-conceito.py",
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_absorver-conceito-psd.py"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "--with",
+            "pillow",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+            "-k",
+            "test_conceito_dna_e_arquetipos"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-previa-conceito.py') \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_absorver-conceito-psd.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E03",
+      "initiative_id": null,
+      "epic_id": "E03",
+      "label": "Stop-Gate Humano: SG-E03",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-03"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-04",
+      "initiative_id": "CA3",
+      "epic_id": "E04",
+      "label": "n04: Filtro estrito de herois por peca via selecao-produtos.json, catalogo de grids sem repeticao consecutiva, suporte a faixas e copy de objetivo em sem-preco",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-03",
+        "SG-E03"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_produzir-campanha.py",
+          "skills/legoloop-conexao-artes/scripts/2026-12-04_auditar-psd.py"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R4",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R4",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_produzir-campanha.py",
+          "skills/legoloop-conexao-artes/scripts/2026-12-04_auditar-psd.py"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "--with",
+            "pillow",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+            "-k",
+            "test_producao_herois_e_grids"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_produzir-campanha.py') \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-04_auditar-psd.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E04",
+      "initiative_id": null,
+      "epic_id": "E04",
+      "label": "Stop-Gate Humano: SG-E04",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-04"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-05",
+      "initiative_id": "CA3",
+      "epic_id": "E05",
+      "label": "n05: Suporte a grupos heterogeneos por arquetipo no diff H4 e validacao ativo\u003c-\u003ecopy",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-04",
+        "SG-E04"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_refinar-e-comparar.py"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R5",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R5",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_refinar-e-comparar.py"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "--with",
+            "pillow",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+            "-k",
+            "test_refinamento_heterogeneo"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_refinar-e-comparar.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E05",
+      "initiative_id": null,
+      "epic_id": "E05",
+      "label": "Stop-Gate Humano: SG-E05",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-05"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 05 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-06",
+      "initiative_id": "CA3",
+      "epic_id": "E06",
+      "label": "n06: Manifesto com arquetipo/ativos, storyboard e PDF 7 pags com fio condutor, diversidade estrutural e comparativo com-preco vs sem-preco",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-05",
+        "SG-E05"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_empacotar-entrega.py"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R6",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R6",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_empacotar-entrega.py"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "--with",
+            "pillow",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py",
+            "-k",
+            "test_entrega_e_manifesto"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_empacotar-entrega.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E06",
+      "initiative_id": null,
+      "epic_id": "E06",
+      "label": "Stop-Gate Humano: SG-E06",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-06"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 06 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-07",
+      "initiative_id": "CA3",
+      "epic_id": "E07",
+      "label": "n07 e DAG: Promocao de todos arquetipos aprovados ao FTS5, atualizacao de pipeline.dag.json e documentacao viva",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-06",
+        "SG-E06"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_retrospectiva-processo.py",
+          "processos/legoloop-conexao-artes/pipeline.dag.json",
+          "docs/manuals/2026-12-04_MANUAL_CONEXAO_ARTES.md"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R7",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R7",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/2026-12-05_retrospectiva-processo.py",
+          "processos/legoloop-conexao-artes/pipeline.dag.json",
+          "docs/manuals/2026-12-04_MANUAL_CONEXAO_ARTES.md"
+        ],
+        "verify": [
+          [
+            "legoloop",
+            "validate",
+            "processos/legoloop-conexao-artes/pipeline.dag.json"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/2026-12-05_retrospectiva-processo.py') \u0026\u0026 file_exists('processos/legoloop-conexao-artes/pipeline.dag.json') \u0026\u0026 file_exists('docs/manuals/2026-12-04_MANUAL_CONEXAO_ARTES.md')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-E07",
+      "initiative_id": null,
+      "epic_id": "E07",
+      "label": "Stop-Gate Humano: SG-E07",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "none"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-07"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "human/operator",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [],
+        "verify": [],
+        "gate": "prompt('Evidências do Épico 07 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-CA3-08",
+      "initiative_id": "CA3",
+      "epic_id": "E08",
+      "label": "Suite unitaria completa e Teste E2E limpo com fixtures_black_friday apos as correcoes",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [
+        "TICK-CA3-07",
+        "SG-E07"
+      ],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "code-pro",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py"
+        ],
+        "spec_anchor": "docs/specs/2026-12-06_SPEC_CONEXAO_ARTES_V3_COMPLETA.md#EARS-R8",
+        "context_artifacts": []
+      },
+      "spec_ref": "EARS-R8",
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py"
+        ],
+        "verify": [
+          [
+            "uv",
+            "run",
+            "--with",
+            "pytest",
+            "--with",
+            "pillow",
+            "--with",
+            "openpyxl",
+            "--with",
+            "numpy",
+            "python",
+            "-m",
+            "pytest",
+            "skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/legoloop-conexao-artes/scripts/test_conexao_artes_v3.py')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "SG-FINAL",
+      "initiative_id": null,
+      "epic_id": null,
+      "label": "Homologação Final (Regressão Global \u0026 Recompilação Fresca)",
+      "nature": "nano",
+      "extreme": false,
+      "class_rule": "stop_gate",
+      "type": "stop_gate",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 0,
+        "backoff_ms": 0,
+        "fallback_model_on_retry": false
+      },
+      "token_budget": {
+        "max_input_tokens": 0,
+        "max_output_tokens": 0
+      },
+      "depends_on": [
+        "TICK-CA3-08"
+      ],
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "model": "script/local",
+        "effort": null,
+        "fallback": null
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "cmd/legoloop/main.go"
+        ],
+        "spec_anchor": null,
+        "context_artifacts": []
+      },
+      "spec_ref": null,
+      "test_target": null,
+      "defects": [],
+      "rollback_strategy": "abort_processo",
+      "output": {
+        "artifacts": [
+          "bin/legoloop.exe"
+        ],
+        "verify": [
+          [
+            "go",
+            "test",
+            "./..."
+          ],
+          [
+            "go",
+            "vet",
+            "./..."
+          ],
+          [
+            "go",
+            "build",
+            "-o",
+            "bin/legoloop.exe",
+            "./cmd/legoloop"
+          ]
+        ],
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "telemetry": null
+    }
+  ]
+}

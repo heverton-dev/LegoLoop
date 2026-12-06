@@ -39,8 +39,12 @@ func registryList(home string, d Deps) int {
 	cat, _ := mcp.LoadCatalog(mcp.CatalogPath(home))
 	for _, name := range sortedSpecNames(specs) {
 		s := specs[name]
+		alvo := s.Command
+		if alvo == "" {
+			alvo = s.URL
+		}
 		fmt.Fprintf(d.Stdout, "%s  %s %s  (%d args, %d vars de ambiente, %d ferramentas indexadas)\n",
-			name, s.Command, strings.Join(s.Args[:min(len(s.Args), 2)], " "), len(s.Args), len(s.Env), len(cat[name]))
+			name, alvo, strings.Join(s.Args[:min(len(s.Args), 2)], " "), len(s.Args), len(s.Env), len(cat[name]))
 	}
 	return 0
 }

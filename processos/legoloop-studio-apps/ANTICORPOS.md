@@ -1,9 +1,9 @@
 ---
 schema: anticorpos.v1
 processo: legoloop-studio-apps
-total_anticorpos: 8
+total_anticorpos: 10
 globais: 3
-dominio: 5
+dominio: 7
 regras_inviolaveis:
   - pacote: "processos/legoloop-studio-apps"
     antidoto: "sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome"
@@ -15,6 +15,10 @@ regras_inviolaveis:
     antidoto: "compilar App.exe com -H=windowsgui, icon.ico, CREATE_NO_WINDOW e abrir em janela --app=<url>"
   - pacote: "internal/studioapps"
     antidoto: "exigir ValidarContratoV8 e gate_v8_test.go desde o scaffold inicial"
+  - pacote: "web"
+    antidoto: "aplicar flex-shrink: 0 nos filhos diretos de .drawer-body e .modal-box (AC-FLEX-SHRINK-001)"
+  - pacote: "internal/lancador"
+    antidoto: "ler Path do Registro HKCU/HKLM + pastas padrao no Windows e manter o construtor de comando sempre ativo (AC-LANCADOR-..."
   - pacote: "studio-apps"
     antidoto: "Logo do cabecalho sempre nasce na cor foco (--kf-app-brand); Lei 6 vale apenas para cards de catalogos"
   - pacote: "studio-apps"
@@ -27,7 +31,7 @@ regras_inviolaveis:
 
 > Espelho executivo para leitura de agentes. O banco estruturado vive em `anticorpos.json`.
 
-## Regras de Domínio (5)
+## Regras de Domínio (7)
 
 ### `processos/legoloop-studio-apps`
 - **Antídoto:** sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome
@@ -58,6 +62,18 @@ regras_inviolaveis:
 - **Erro Evitado:** agente ou harness ignora regras da spec v8 (100dvh, scrollbar 3px, header sem input, HMAC)
 - **Causa Raiz:** regras mantidas apenas em markdown sem gate mecanico no scaffold
 - **Assinatura:** `sha256:a0d61c57b6d77ee6350cf76d85ff404dff119e44fe33dbc8f132a345343a35a5`
+
+### `web`
+- **Antídoto:** aplicar flex-shrink: 0 nos filhos diretos de .drawer-body e .modal-box (AC-FLEX-SHRINK-001)
+- **Erro Evitado:** badges e cards cortados ou esmagados dentro da gaveta lateral
+- **Causa Raiz:** container flex-direction column com overflow-y auto sem flex-shrink: 0 nos filhos diretos
+- **Assinatura:** `sha256:daeb0063bd0e9365187b65708f9b03b36a88f72097c3c81eef6946113ea8f948`
+
+### `internal/lancador`
+- **Antídoto:** ler Path do Registro HKCU/HKLM + pastas padrao no Windows e manter o construtor de comando sempre ativo (AC-LANCADOR-PATH-001)
+- **Erro Evitado:** binario instalado reportado como ausente no PATH em processo Windows GUI e botao Retomar desabilitado
+- **Causa Raiz:** exec.LookPath nao le HKCU\\Environment\\Path em processos GUI e UI bloqueava o construtor de comando
+- **Assinatura:** `sha256:0a0c69703a3115bb66b841334bcb90538d34b4975072146917c42c38e0538282`
 
 ## Regras Globais (3)
 

@@ -1,0 +1,17 @@
+{
+  "regra": "1 Projeto = 1 Campanha = 1 Capa",
+  "titulo_principal": "BLACK FRIDAY NOVEMBRO",
+  "slogan": "Condições especiais em implantes, kits cirúrgicos e componentes",
+  "validade": "nov • 2026",
+  "versoes": {
+    "com_preco": {
+      "destaque": "CONDIÇÕES ESPECIAIS",
+      "subtitulo": "Condições especiais e combos promocionais"
+    },
+    "sem_preco": {
+      "destaque": "INTEGRAÇÃO CLÍNICA",
+      "subtitulo": "Previsibilidade cirúrgica do implante à prótese"
+    }
+  },
+  "legal": "© Todos os direitos reservados a Conexão Sistema de Próteses LTDA."
+}

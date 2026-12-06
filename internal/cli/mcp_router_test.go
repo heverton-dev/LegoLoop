@@ -107,7 +107,10 @@ func TestMcpRouterGatewayExpoeUmaFerramenta(t *testing.T) {
 	if n := contar("--gateway"); n != 1 {
 		t.Errorf("--gateway expõe %d ferramentas, quer 1", n)
 	}
-	if n := contar(); n <= 1 {
-		t.Errorf("sem --gateway o router deve expor mais de 1 ferramenta, expôs %d", n)
+	if n := contar("--slim"); n != 4 {
+		t.Errorf("--slim expõe %d ferramentas, quer 4 (mcp_search, call_mcp_tool, skill_search, call_skill)", n)
+	}
+	if n := contar(); n <= 4 {
+		t.Errorf("sem --gateway/--slim o router deve expor mais de 4 ferramentas, expôs %d", n)
 	}
 }

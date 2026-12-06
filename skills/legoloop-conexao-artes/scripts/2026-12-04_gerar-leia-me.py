@@ -39,8 +39,11 @@ def resumo(pasta):
     for f in (destaque or fs)[:8]: linhas.append(f'- `{f}`')
     if not destaque and len(fs) > 8: linhas.append(f'- … e mais {len(fs)-8}')
     return '\n'.join(linhas)
+ESTRATEGIAS = {'.', '00-briefing', '01-selecao-ativos', '02-conceito', '03-producao', '04-entrega', '05-processo'}
 for atual, dirs, _ in os.walk(RAIZ):
     dirs.sort(); rel = os.path.relpath(atual, RAIZ).replace(os.sep, '/')
+    if rel not in ESTRATEGIAS:
+        continue
     tit, txt = D.get(rel, (os.path.basename(atual), 'Pasta do projeto.'))
     subs = [d for d in dirs]
     corpo = [MARCA, f'# {tit}', '', txt, '']
@@ -54,10 +57,10 @@ for atual, dirs, _ in os.walk(RAIZ):
           '| mudar preço ou texto | `00-briefing/dados/` e `00-briefing/textos/`; depois o Processo regera |',
           '| retomar o trabalho de onde parou | `…memoria-execucao.json` (campo `proximo_passo`) |', '',
           '## As pastas, na ordem do trabalho', '']
-        for d in subs: corpo.append(f'- **{d}/** — {D.get(d, (d, ""))[0]}')
+        for d in subs: corpo.append(f'- **{d}/** • {D.get(d, (d, ""))[0]}')
         corpo.append('')
     elif subs:
-        corpo += ['## Subpastas', ''] + [f'- **{d}/** — {D.get(rel + "/" + d, (d, ""))[0]}' for d in subs] + ['']
+        corpo += ['## Subpastas', ''] + [f'- **{d}/** • {D.get(rel + "/" + d, (d, ""))[0]}' for d in subs] + ['']
     corpo += ['## O que tem aqui agora', '', resumo(atual), '', '_Nomes de arquivo: `AAAA-MM-DD_nome-do-arquivo.ext`, até 4 palavras._', '']
     texto = '\n'.join(corpo)
     destino = os.path.join(atual, NOME)

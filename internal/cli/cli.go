@@ -116,7 +116,7 @@ Comandos:
   bootstrap       [--vault DIR] [--dry-run] [--json]  orquestra skills, mcp-router e ambiente sem config manual
   stept      [status|set|on|off|scan] [--harness H] [--modo M] [--pausa P] [--json]  alternador de governança STE-PT
   sync-harnesses (--dry-run|--apply) [--json]         conecta harnesses ao legoloop mcp-router
-  mcp-router [--gateway]                     inicia servidor MCP STDIO com Lazy discovery (--gateway: só call_mcp_tool)
+  mcp-router [--gateway|--slim]              inicia servidor MCP STDIO (--gateway: só call_mcp_tool; --slim: busca e execução)
   mcp-registry (list|refresh)                lista ou indexa os MCPs externos que o router sobe sob demanda
   legopress  [doctor|auditar|criar|editar|atualizar|adequar|preview]  processo industrial de livros técnicos
   video-motion <subcomando> [opções]          processo determinístico de edição e motion vídeo

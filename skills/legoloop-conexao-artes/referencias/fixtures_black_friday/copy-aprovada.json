@@ -1,0 +1,49 @@
+{
+  "esquema": "legoloop-conexao-artes/copy-aprovada/v1",
+  "campanha": "BLACK FRIDAY NOVEMBRO",
+  "validade": "nov • 2026",
+  "pecas": {
+    "00_capa": {
+      "headline": "PRECISÃO QUE ELEVA O SEU CONSULTÓRIO",
+      "subtitulo": "CONDIÇÕES EXCLUSIVAS DE NOVEMBRO EM TODA A LINHA",
+      "cta": "CONHECER AS CONDIÇÕES",
+      "hook_sem_preco": "TECNOLOGIA PROTÉTICA DE ALTA PREVISIBILIDADE CLÍNICA"
+    },
+    "01_combo_start_flex": {
+      "headline": "COMECE COM PRECISÃO DESDE O PRIMEIRO CASO",
+      "subtitulo": "BLACK FRIDAY NOVEMBRO · CLIENTES NOVOS",
+      "cta": "GARANTIR CONDIÇÃO",
+      "hook_sem_preco": "INTEGRAÇÃO CIRÚRGICA COMPLETA PARA NOVOS PARCEIROS"
+    },
+    "02_combo_master_flex": {
+      "headline": "ALTA PERFORMANCE CIRÚRGICA EM UM SÓ CONJUNTO",
+      "subtitulo": "BLACK FRIDAY NOVEMBRO · CLIENTES NOVOS",
+      "cta": "GARANTIR CONDIÇÃO",
+      "hook_sem_preco": "FLUXO AVANÇADO COM INSTRUMENTAL MASTER FLEX"
+    },
+    "03_combo_start_protetico": {
+      "headline": "DO IMPLANTE À PRÓTESE SEM ETAPAS SOLTAS",
+      "subtitulo": "BLACK FRIDAY NOVEMBRO · CLIENTES NOVOS",
+      "cta": "GARANTIR CONDIÇÃO",
+      "hook_sem_preco": "SOLUÇÃO INTEGRADA DA CIRURGIA À REABILITAÇÃO"
+    },
+    "04_recompra_implantes": {
+      "headline": "ESCALA CLÍNICA COM MARGEM PROGRESSIVA",
+      "subtitulo": "BLACK FRIDAY NOVEMBRO · RECOMPRA",
+      "cta": "SOLICITAR TABELA",
+      "hook_sem_preco": "REPOSIÇÃO PROGRAMADA PARA SUA ROTINA CIRÚRGICA"
+    },
+    "05_componentes": {
+      "headline": "CONFIANÇA PROTÉTICA EM CADA CONEXÃO",
+      "subtitulo": "BLACK FRIDAY NOVEMBRO · COMPONENTES",
+      "cta": "MONTAR PEDIDO",
+      "hook_sem_preco": "PRECISÃO DE ASSENTAMENTO E ESTABILIDADE BIOLÓGICA"
+    },
+    "06_conjuntos_implante_comp": {
+      "headline": "UNIDADE COMPLETA PARA CADA INTERFACE",
+      "subtitulo": "BLACK FRIDAY NOVEMBRO · CONJUNTOS",
+      "cta": "ESCOLHER INTERFACES",
+      "hook_sem_preco": "COMPATIBILIDADE PLENA NAS PRINCIPAIS PLATAFORMAS"
+    }
+  }
+}

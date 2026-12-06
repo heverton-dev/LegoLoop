@@ -3,10 +3,15 @@ package ste_test
 import (
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/heverton-dev/LegoLoop/internal/ste"
 )
+
+func containsTriggerAlwaysOn(s string) bool {
+	return strings.HasPrefix(s, "---\ntrigger: always_on\n---\n")
+}
 
 func TestSyncHarnesses(t *testing.T) {
 	t.Parallel()
@@ -43,8 +48,11 @@ func TestSyncHarnesses(t *testing.T) {
 	}
 
 	geminiSteptRule := filepath.Join(geminiRulesDir, "stept-rules.md")
-	if _, err := os.Stat(geminiSteptRule); os.IsNotExist(err) {
+	rawGemini, err := os.ReadFile(geminiSteptRule)
+	if err != nil {
 		t.Errorf("arquivo de regras stept nao foi gerado para gemini: %s", geminiSteptRule)
+	} else if !containsTriggerAlwaysOn(string(rawGemini)) {
+		t.Errorf("stept-rules.md do gemini deve incluir trigger: always_on, veio:\n%s", string(rawGemini))
 	}
 
 	// Prova não-invasividade: o outro arquivo do usuário continua intacto

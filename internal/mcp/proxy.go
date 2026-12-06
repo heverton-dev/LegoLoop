@@ -12,7 +12,7 @@ import (
 type Proxy struct {
 	mu      sync.Mutex
 	specs   map[string]ServerSpec
-	clients map[string]*stdioClient
+	clients map[string]mcpClient
 	timers  map[string]*time.Timer
 	idle    time.Duration
 	// recarregar relê o registro antes de subir um servidor; sem ele vale o mapa inicial.
@@ -32,7 +32,7 @@ func (p *Proxy) spec(name string) (ServerSpec, bool) {
 
 // NewProxy cria o proxy; idle <= 0 desliga o encerramento por ociosidade.
 func NewProxy(specs map[string]ServerSpec, idle time.Duration) *Proxy {
-	return &Proxy{specs: specs, clients: map[string]*stdioClient{}, timers: map[string]*time.Timer{}, idle: idle}
+	return &Proxy{specs: specs, clients: map[string]mcpClient{}, timers: map[string]*time.Timer{}, idle: idle}
 }
 
 func (p *Proxy) ativos() int {
@@ -42,7 +42,7 @@ func (p *Proxy) ativos() int {
 }
 
 // client devolve o cliente do servidor, subindo-o se ainda nao estiver ativo.
-func (p *Proxy) client(name string) (*stdioClient, error) {
+func (p *Proxy) client(name string) (mcpClient, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	if c, ok := p.clients[name]; ok {
@@ -52,12 +52,19 @@ func (p *Proxy) client(name string) (*stdioClient, error) {
 	if !ok {
 		return nil, fmt.Errorf("servidor MCP %q nao esta no registro", name)
 	}
-	c, err := startStdio(spec)
+	c, err := startClient(spec)
 	if err != nil {
 		return nil, fmt.Errorf("falha ao subir %q: %w", name, err)
 	}
 	p.clients[name] = c
 	return c, nil
+}
+
+func startClient(spec ServerSpec) (mcpClient, error) {
+	if spec.Command == "" && spec.URL != "" {
+		return startHTTP(spec)
+	}
+	return startStdio(spec)
 }
 
 func (p *Proxy) touch(name string) {
@@ -165,7 +172,7 @@ func (p *Proxy) Refresh() (map[string][]CatalogEntry, map[string]error) {
 	cat := map[string][]CatalogEntry{}
 	errs := map[string]error{}
 	for name, spec := range p.specs {
-		if spec.Command == "" {
+		if spec.Command == "" && spec.URL == "" {
 			continue
 		}
 		tools, err := p.listTools(name)
