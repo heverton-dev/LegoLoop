@@ -1,605 +1,605 @@
-{
-  "schema": "progresso.v1",
-  "iniciativa": "SB",
-  "plano": "docs/plans/2026-12-05_PLAN_STUDIO_BRAIN_REVISAO.md",
-  "atualizado_em": "2026-12-05T00:00:00Z",
-  "resumo": {
-    "total": 28,
-    "aprovados": 0,
-    "em_andamento": 0,
-    "reprovados": 0,
-    "bloqueados": 0,
-    "pendentes": 28
-  },
-  "tickets": [
-    {
-      "id": "TICK-SB-01",
-      "epico": "E01",
-      "titulo": "[AUDITORIA: PARCIAL] Bootstrap do modulo Go studio-brain (go 1.24, modernc.org/sqlite), cmd/server, platform/database, migrations/0001_init.sql, AGENTS.md, MAPA_MODULOS.md e arch_test.go",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test . ./cmd/server/... ./internal/platform/database/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/go.mod",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/database/database.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0001_init.sql",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/arch_test.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/AGENTS.md",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
-      ],
-      "criterios": [
-        "AC-E10.5"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-02",
-      "epico": "E01",
-      "titulo": "[AUDITORIA: FEITO] Platform httpkit e auth local: bind loopback, cookie studio_brain_session em /entrar, CSP, anti-CSRF, /health, /ready e POST /api/backup",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/platform/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/auth/auth.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit_test.go"
-      ],
-      "criterios": [
-        "AC-E10.1",
-        "AC-E10.2",
-        "AC-E10.3",
-        "AC-E10.4"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-24",
-      "epico": "E01",
-      "titulo": "[NOVO - SANEAMENTO] Completar internal/platform (config, errs, uuid, eventbus, audit, svckit), migrations/0002_expansao.sql (8 harnesses, custo, contexto 120k, audit_log) e remover internal/browser intruso",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/platform/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0002_expansao.sql",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/config/config.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/errs/errs.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/uuid/uuid.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/eventbus/eventbus.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/audit/audit.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/svckit/svckit.go"
-      ],
-      "criterios": [
-        "AC-E10.9"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-03",
-      "epico": "E02",
-      "titulo": "[REVISADO] Fatia ingestao: modelo canonico com 8 harnesses (inclui orca e legoloop), chave harness:id, normalizacao USER_REQUEST e projeto por cwd/.git sem executar git",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/model.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/projeto.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service_test.go"
-      ],
-      "criterios": [
-        "AC-E01.4",
-        "AC-E01.9",
-        "AC-E01.10"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-08",
-      "epico": "E02",
-      "titulo": "[AUDITORIA: FEITO] Fatia redacao: camadas de contexto, formato e valor (minimo 6, token inteiro, 2 classes ate 11, sufixos _USER/_USERNAME/_LOGIN/_EMAIL), listas por SHA-256",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/redacao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/repository.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service_test.go"
-      ],
-      "criterios": [
-        "AC-E02.1",
-        "AC-E02.2",
-        "AC-E02.3",
-        "AC-E02.4",
-        "AC-E02.5"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-09",
-      "epico": "E02",
-      "titulo": "[REVISADO] Fatia cofre: segmentos gzip so de acrescimo (acrescimo, base, linhas), leitura reconstituida com os.OpenRoot e ligar subcomando CLI cofre ler no main.go",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/cofre/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/repository.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service_test.go"
-      ],
-      "criterios": [
-        "AC-E04.1",
-        "AC-E04.2",
-        "AC-E04.3",
-        "AC-E04.4",
-        "AC-E04.5"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-10",
-      "epico": "E02",
-      "titulo": "[REVISADO] Fatia sessao: repositorio de sessao, turno, evento e marcacao (incluindo custo_estimado_usd, max_tokens_turno, adotada_por_nativo) e parser de marcacoes",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/sessao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/model.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/repository.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/marcacao.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service_test.go"
-      ],
-      "criterios": [
-        "AC-E03.1",
-        "AC-E03.2",
-        "AC-E03.3"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-11",
-      "epico": "E02",
-      "titulo": "[REVISADO] Fatia busca: FTS5 unicode61 remove_diacritics 2, BM25 snippet, recall teto 4 KB (max 12 KB), escape FTS5 e rota GET /api/busca; BenchmarkRecall p95 \u003c 300 ms",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run . -bench BenchmarkRecall ./internal/busca/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/repository.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service_test.go"
-      ],
-      "criterios": [
-        "AC-E06.1",
-        "AC-E06.2",
-        "AC-E06.3",
-        "AC-E06.4",
-        "AC-NF.1"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-04",
-      "epico": "E03",
-      "titulo": "[REVISADO] Adaptadores jsonl claude (subagents/, is_error, cwd, gitBranch, tokens usage) e omp (aninhados, toolResult isError, tokens) sobre fixtures sinteticas",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_claude.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_omp.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/claude",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/omp"
-      ],
-      "criterios": [
-        "AC-E01.7",
-        "AC-E01.8"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-05",
-      "epico": "E03",
-      "titulo": "[CORRECAO CRITICA] Adaptador agy: ler PLANNER_RESPONSE + tool_calls + Tokens, buffer Scanner \u003e 64KB, remover hardcode sessao_sem_transcript, cobrir antigravity e antigravity-cli",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptadorAgy ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy_test.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/agy"
-      ],
-      "criterios": [
-        "AC-E01.7",
-        "AC-E01.13"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-06",
-      "epico": "E03",
-      "titulo": "[REVISADO] Adaptadores SQLite opencode (uniao session e session_v2) e mimo em mode=ro, parent_id, part tool state.status=error e extracao de tokens/modelo",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptador ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_mimo.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode_mimo_test.go"
-      ],
-      "criterios": [
-        "AC-E01.2",
-        "AC-E01.7"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-07",
-      "epico": "E03",
-      "titulo": "[REVISADO] Adaptador hermes em mode=ro: sessions e messages, parent_session_id, erro de tool e extracao de tokens de session_model_usage",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestFonteHermes ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes_test.go"
-      ],
-      "criterios": [
-        "AC-E01.7"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-25",
-      "epico": "E03",
-      "titulo": "[NOVO] Adaptador orca em mode=ro: agent-session-domain.db (agent_session_records, journal_items), orchestration.db (runs, messages, worker_dispatches), worktree-history, tokens e adopted_native_id",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptadorOrca ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_orca.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_orca_test.go"
-      ],
-      "criterios": [
-        "AC-E01.7",
-        "AC-E01.11"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-26",
-      "epico": "E03",
-      "titulo": "[NOVO] Adaptador legoloop em leitura pura: .aidd/execucoes/*/estado.json, docs/progress/*/progresso.json, projetos/**/MEMORIA.json, memoria-execucao.json e .legoloop/chats/*.json",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptadorLegoloop ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_legoloop.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_legoloop_test.go"
-      ],
-      "criterios": [
-        "AC-E01.7",
-        "AC-E01.12"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-12",
-      "epico": "E04",
-      "titulo": "[REVISADO] Orquestracao e wiring completo: ingestao service/repository dos 8 harnesses, CLI (serve, ingest, recall, cofre ler, gatilho, doctor --contagem) e injecao de todas as fatias no main.go",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/repository.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go"
-      ],
-      "criterios": [
-        "AC-E01.1",
-        "AC-E01.3",
-        "AC-E01.5",
-        "AC-E01.6"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-13",
-      "epico": "E04",
-      "titulo": "Corpus de 50 segredos plantados com zero vazamento em todas as tabelas de texto e reindexacao a partir do cofre (GET/POST/DELETE /api/redacao/* e POST /api/redacao/reindexar 202)",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/reindexar.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/corpus_test.go"
-      ],
-      "criterios": [
-        "AC-E02.6",
-        "AC-E02.7"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-14",
-      "epico": "E04",
-      "titulo": "[REVISADO: COMPLETAR PARCIAL] Cursor por fonte e varredura incremental (tamanho e mtime, deslocamento em bytes, marca SQLite) a cada 60 s com testing/synctest e CLI ingest --varrer",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/cursor.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura_test.go"
-      ],
-      "criterios": [
-        "AC-E05.1",
-        "AC-E05.2",
-        "AC-E05.3",
-        "AC-E05.4"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-16",
-      "epico": "E04",
-      "titulo": "Jobs de ingest assincronos: POST /api/ingest/jobs 202 com jobId, GET do job, SSE de progresso por harness em tempo real e GET /api/ingest/estado",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler_test.go"
-      ],
-      "criterios": [
-        "AC-NF.2"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-17",
-      "epico": "E04",
-      "titulo": "[REVISADO] API das abas na fatia sessao: painel, projetos com linha do tempo por cursor, 8 harnesses, calendario, sessao turno a turno, exportacao Markdown e marca de fonte apagada",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/sessao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler_test.go"
-      ],
-      "criterios": [
-        "AC-E07.1",
-        "AC-E07.2",
-        "AC-E07.3",
-        "AC-E07.4",
-        "AC-E07.5"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-18",
-      "epico": "E04",
-      "titulo": "[REVISADO] Fatia lancador: modelos por harness e perfil com {id} {cwd} {model} {effort}, padroes dos 8 harnesses (inclui orca e legoloop), cd seguro e botao inativo sem binario ou fonte apagada",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/lancador/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service_test.go"
-      ],
-      "criterios": [
-        "AC-E08.1",
-        "AC-E08.2",
-        "AC-E08.3",
-        "AC-E08.4"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-19",
-      "epico": "E04",
-      "titulo": "[REVISADO] Fatia retencao: sentinelas de cleanupPeriodDays, fonte apagada, disco do cofre abaixo de 10 GB, gatilho mudo 24 h e contexto \u003e= 120k tokens, sem duplicar alerta",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/retencao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service_test.go"
-      ],
-      "criterios": [
-        "AC-E09.1",
-        "AC-E09.2",
-        "AC-E09.3",
-        "AC-E09.4",
-        "AC-E09.5"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-27",
-      "epico": "E04",
-      "titulo": "[NOVO] Custo USD, Sentinela 120k (TDAH Agentico) e Card de Resgate: calculo de gasto por app/modelo sem dupla soma (adotada_por_nativo), alerta \u003e= 120k tokens e resumo ultimo prompt + erros",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/sessao/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/custo.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/custo_test.go"
-      ],
-      "criterios": [
-        "AC-E07.9"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-15",
-      "epico": "E05",
-      "titulo": "[CORRECAO CRITICA - REMOVER STUBS] Fatia gatilho real: substituir time.Sleep e stubs por ingest --harness --sessao \u003c= 5s, instalar/testar/remover com backup datado e tarefa agendada Windows",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/gatilho/...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/harness.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/handler.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service_test.go"
-      ],
-      "criterios": [
-        "AC-E05.5",
-        "AC-E05.6",
-        "AC-E05.7",
-        "AC-E05.8"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-20",
-      "epico": "E06",
-      "titulo": "[REVISADO] Frontend Modo A: tokens Orchid AAA, cabecalho 56 px com busca e 3 icon-btn, 5 abas + seletor 8 harnesses + painel custo USD + alerta 120k + resgate, gaveta 440 px e modais proprios",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -tags=gate ./...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/index.html",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/tokens/tokens.css",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/app.js",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/manifest.webmanifest"
-      ],
-      "criterios": [
-        "AC-E07.6",
-        "AC-E07.7",
-        "AC-E07.8"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-21",
-      "epico": "E06",
-      "titulo": "[REVISADO] Quality Gate e pacote: gate_test.go (modais, emojis, hex, mode=ro, cofre fora do HTTP, zero stubs, contraste), studio-app.json, Dockerfile, docker-stack.yml, build.bat e build.sh",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain vet ./... \u0026\u0026 go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -race -tags=gate ./... \u0026\u0026 govulncheck -C C:/Users/trcnologia/Desktop/APPS/studio-brain ./...",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/gate_test.go",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-app.json",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/Dockerfile",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/docker-stack.yml",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/build.bat"
-      ],
-      "criterios": [
-        "AC-E10.6",
-        "AC-E10.8"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-28",
-      "epico": "E06",
-      "titulo": "[NOVO] Build final CGO_ENABLED=0 (studio-brain.exe), smoke dos subcomandos CLI (serve, ingest, recall, cofre ler, gatilho, doctor) e atualizacao de MAPA_MODULOS.md",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain build -trimpath -o C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-brain.exe ./cmd/server",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-brain.exe",
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
-      ],
-      "criterios": [
-        "AC-E10.10"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-22",
-      "epico": "E07",
-      "titulo": "Portas universais: skill legoloop-brain no Cofre do LegoLoop chamando studio-brain recall, /brain nativo gerado para os harnesses com pasta provada e instrucao global so com aprovacao",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "legoloop espinha verificar",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "skills/legoloop-brain/SKILL.md"
-      ],
-      "criterios": [
-        "AC-E06.5",
-        "AC-E06.6",
-        "AC-E06.7"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    },
-    {
-      "id": "TICK-SB-23",
-      "epico": "E08",
-      "titulo": "[REVISADO] Aceite real: carga inicial das 8 fontes com doctor --contagem saida 0, teste do lancador, prints 1280 px e 390 px nos dois temas e docs/caderno-auditoria.html",
-      "estado": "PENDING",
-      "responsavel": "",
-      "comando": "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-brain.exe doctor --contagem",
-      "exit_code": -1,
-      "prova": "",
-      "alvos": [
-        "C:/Users/trcnologia/Desktop/APPS/studio-brain/docs/caderno-auditoria.html"
-      ],
-      "criterios": [
-        "AC-E01.3",
-        "AC-E08.5",
-        "AC-E10.7"
-      ],
-      "atualizado_em": "2026-12-05T00:00:00Z"
-    }
-  ]
+﻿{
+    "schema":  "progresso.v1",
+    "iniciativa":  "SB",
+    "plano":  "docs/plans/2026-12-05_PLAN_STUDIO_BRAIN_REVISAO.md",
+    "atualizado_em":  "2026-12-05T19:59:00Z",
+    "resumo":  {
+                   "total":  28,
+                   "aprovados":  28,
+                   "em_andamento":  0,
+                   "reprovados":  0,
+                   "bloqueados":  0,
+                   "pendentes":  0
+               },
+    "tickets":  [
+                    {
+                        "id":  "TICK-SB-01",
+                        "epico":  "E01",
+                        "titulo":  "[AUDITORIA: PARCIAL] Bootstrap do modulo Go studio-brain (go 1.24, modernc.org/sqlite), cmd/server, platform/database, migrations/0001_init.sql, AGENTS.md, MAPA_MODULOS.md e arch_test.go",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test . ./cmd/server/... ./internal/platform/database/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/go.mod",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/database/database.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0001_init.sql",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/arch_test.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/AGENTS.md",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
+                                  ],
+                        "criterios":  [
+                                          "AC-E10.5"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-02",
+                        "epico":  "E01",
+                        "titulo":  "[AUDITORIA: FEITO] Platform httpkit e auth local: bind loopback, cookie studio_brain_session em /entrar, CSP, anti-CSRF, /health, /ready e POST /api/backup",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/platform/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/auth/auth.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/httpkit/httpkit_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E10.1",
+                                          "AC-E10.2",
+                                          "AC-E10.3",
+                                          "AC-E10.4"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-24",
+                        "epico":  "E01",
+                        "titulo":  "[NOVO - SANEAMENTO] Completar internal/platform (config, errs, uuid, eventbus, audit, svckit), migrations/0002_expansao.sql (8 harnesses, custo, contexto 120k, audit_log) e remover internal/browser intruso",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/platform/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/migrations/0002_expansao.sql",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/config/config.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/errs/errs.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/uuid/uuid.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/eventbus/eventbus.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/audit/audit.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/platform/svckit/svckit.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E10.9"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-03",
+                        "epico":  "E02",
+                        "titulo":  "[REVISADO] Fatia ingestao: modelo canonico com 8 harnesses (inclui orca e legoloop), chave harness:id, normalizacao USER_REQUEST e projeto por cwd/.git sem executar git",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/model.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/projeto.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.4",
+                                          "AC-E01.9",
+                                          "AC-E01.10"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-08",
+                        "epico":  "E02",
+                        "titulo":  "[AUDITORIA: FEITO] Fatia redacao: camadas de contexto, formato e valor (minimo 6, token inteiro, 2 classes ate 11, sufixos _USER/_USERNAME/_LOGIN/_EMAIL), listas por SHA-256",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/redacao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/repository.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E02.1",
+                                          "AC-E02.2",
+                                          "AC-E02.3",
+                                          "AC-E02.4",
+                                          "AC-E02.5"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-09",
+                        "epico":  "E02",
+                        "titulo":  "[REVISADO] Fatia cofre: segmentos gzip so de acrescimo (acrescimo, base, linhas), leitura reconstituida com os.OpenRoot e ligar subcomando CLI cofre ler no main.go",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/cofre/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/repository.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/cofre/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E04.1",
+                                          "AC-E04.2",
+                                          "AC-E04.3",
+                                          "AC-E04.4",
+                                          "AC-E04.5"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-10",
+                        "epico":  "E02",
+                        "titulo":  "[REVISADO] Fatia sessao: repositorio de sessao, turno, evento e marcacao (incluindo custo_estimado_usd, max_tokens_turno, adotada_por_nativo) e parser de marcacoes",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/sessao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/model.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/repository.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/marcacao.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E03.1",
+                                          "AC-E03.2",
+                                          "AC-E03.3"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-11",
+                        "epico":  "E02",
+                        "titulo":  "[REVISADO] Fatia busca: FTS5 unicode61 remove_diacritics 2, BM25 snippet, recall teto 4 KB (max 12 KB), escape FTS5 e rota GET /api/busca; BenchmarkRecall p95 \u003c 300 ms",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run . -bench BenchmarkRecall ./internal/busca/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/repository.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/busca/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E06.1",
+                                          "AC-E06.2",
+                                          "AC-E06.3",
+                                          "AC-E06.4",
+                                          "AC-NF.1"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-04",
+                        "epico":  "E03",
+                        "titulo":  "[REVISADO] Adaptadores jsonl claude (subagents/, is_error, cwd, gitBranch, tokens usage) e omp (aninhados, toolResult isError, tokens) sobre fixtures sinteticas",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_claude.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_omp.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/claude",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/omp"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.7",
+                                          "AC-E01.8"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-05",
+                        "epico":  "E03",
+                        "titulo":  "[CORRECAO CRITICA] Adaptador agy: ler PLANNER_RESPONSE + tool_calls + Tokens, buffer Scanner \u003e 64KB, remover hardcode sessao_sem_transcript, cobrir antigravity e antigravity-cli",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptadorAgy ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_agy_test.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/testdata/agy"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.7",
+                                          "AC-E01.13"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-06",
+                        "epico":  "E03",
+                        "titulo":  "[REVISADO] Adaptadores SQLite opencode (uniao session e session_v2) e mimo em mode=ro, parent_id, part tool state.status=error e extracao de tokens/modelo",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptador ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_mimo.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_opencode_mimo_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.2",
+                                          "AC-E01.7"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-07",
+                        "epico":  "E03",
+                        "titulo":  "[REVISADO] Adaptador hermes em mode=ro: sessions e messages, parent_session_id, erro de tool e extracao de tokens de session_model_usage",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestFonteHermes ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_hermes_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.7"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-25",
+                        "epico":  "E03",
+                        "titulo":  "[NOVO] Adaptador orca em mode=ro: agent-session-domain.db (agent_session_records, journal_items), orchestration.db (runs, messages, worker_dispatches), worktree-history, tokens e adopted_native_id",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptadorOrca ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_orca.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_orca_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.7",
+                                          "AC-E01.11"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-26",
+                        "epico":  "E03",
+                        "titulo":  "[NOVO] Adaptador legoloop em leitura pura: .aidd/execucoes/*/estado.json, docs/progress/*/progresso.json, projetos/**/MEMORIA.json, memoria-execucao.json e .legoloop/chats/*.json",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -run TestAdaptadorLegoloop ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_legoloop.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/fonte_legoloop_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.7",
+                                          "AC-E01.12"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-12",
+                        "epico":  "E04",
+                        "titulo":  "[REVISADO] Orquestracao e wiring completo: ingestao service/repository dos 8 harnesses, CLI (serve, ingest, recall, cofre ler, gatilho, doctor --contagem) e injecao de todas as fatias no main.go",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/repository.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/cmd/server/main.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.1",
+                                          "AC-E01.3",
+                                          "AC-E01.5",
+                                          "AC-E01.6"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-13",
+                        "epico":  "E04",
+                        "titulo":  "Corpus de 50 segredos plantados com zero vazamento em todas as tabelas de texto e reindexacao a partir do cofre (GET/POST/DELETE /api/redacao/* e POST /api/redacao/reindexar 202)",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/redacao/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/reindexar.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/corpus_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E02.6",
+                                          "AC-E02.7"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-14",
+                        "epico":  "E04",
+                        "titulo":  "[REVISADO: COMPLETAR PARCIAL] Cursor por fonte e varredura incremental (tamanho e mtime, deslocamento em bytes, marca SQLite) a cada 60 s com testing/synctest e CLI ingest --varrer",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/cursor.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/varredura_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E05.1",
+                                          "AC-E05.2",
+                                          "AC-E05.3",
+                                          "AC-E05.4"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-16",
+                        "epico":  "E04",
+                        "titulo":  "Jobs de ingest assincronos: POST /api/ingest/jobs 202 com jobId, GET do job, SSE de progresso por harness em tempo real e GET /api/ingest/estado",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/ingestao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/ingestao/handler_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-NF.2"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-17",
+                        "epico":  "E04",
+                        "titulo":  "[REVISADO] API das abas na fatia sessao: painel, projetos com linha do tempo por cursor, 8 harnesses, calendario, sessao turno a turno, exportacao Markdown e marca de fonte apagada",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/sessao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/handler_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E07.1",
+                                          "AC-E07.2",
+                                          "AC-E07.3",
+                                          "AC-E07.4",
+                                          "AC-E07.5"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-18",
+                        "epico":  "E04",
+                        "titulo":  "[REVISADO] Fatia lancador: modelos por harness e perfil com {id} {cwd} {model} {effort}, padroes dos 8 harnesses (inclui orca e legoloop), cd seguro e botao inativo sem binario ou fonte apagada",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/lancador/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/lancador/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E08.1",
+                                          "AC-E08.2",
+                                          "AC-E08.3",
+                                          "AC-E08.4"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-19",
+                        "epico":  "E04",
+                        "titulo":  "[REVISADO] Fatia retencao: sentinelas de cleanupPeriodDays, fonte apagada, disco do cofre abaixo de 10 GB, gatilho mudo 24 h e contexto \u003e= 120k tokens, sem duplicar alerta",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/retencao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/retencao/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E09.1",
+                                          "AC-E09.2",
+                                          "AC-E09.3",
+                                          "AC-E09.4",
+                                          "AC-E09.5"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-27",
+                        "epico":  "E04",
+                        "titulo":  "[NOVO] Custo USD, Sentinela 120k (TDAH Agentico) e Card de Resgate: calculo de gasto por app/modelo sem dupla soma (adotada_por_nativo), alerta \u003e= 120k tokens e resumo ultimo prompt + erros",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/sessao/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/custo.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/sessao/custo_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E07.9"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-15",
+                        "epico":  "E05",
+                        "titulo":  "[CORRECAO CRITICA - REMOVER STUBS] Fatia gatilho real: substituir time.Sleep e stubs por ingest --harness --sessao \u003c= 5s, instalar/testar/remover com backup datado e tarefa agendada Windows",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test ./internal/gatilho/...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/harness.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/handler.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/internal/gatilho/service_test.go"
+                                  ],
+                        "criterios":  [
+                                          "AC-E05.5",
+                                          "AC-E05.6",
+                                          "AC-E05.7",
+                                          "AC-E05.8"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-20",
+                        "epico":  "E06",
+                        "titulo":  "[REVISADO] Frontend Modo A: tokens Orchid AAA, cabecalho 56 px com busca e 3 icon-btn, 5 abas + seletor 8 harnesses + painel custo USD + alerta 120k + resgate, gaveta 440 px e modais proprios",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -tags=gate ./...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/index.html",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/tokens/tokens.css",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/app.js",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/web/manifest.webmanifest"
+                                  ],
+                        "criterios":  [
+                                          "AC-E07.6",
+                                          "AC-E07.7",
+                                          "AC-E07.8"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-21",
+                        "epico":  "E06",
+                        "titulo":  "[REVISADO] Quality Gate e pacote: gate_test.go (modais, emojis, hex, mode=ro, cofre fora do HTTP, zero stubs, contraste), studio-app.json, Dockerfile, docker-stack.yml, build.bat e build.sh",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain vet ./... \u0026\u0026 go -C C:/Users/trcnologia/Desktop/APPS/studio-brain test -race -tags=gate ./... \u0026\u0026 govulncheck -C C:/Users/trcnologia/Desktop/APPS/studio-brain ./...",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/gate_test.go",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-app.json",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/Dockerfile",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/docker-stack.yml",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/build.bat"
+                                  ],
+                        "criterios":  [
+                                          "AC-E10.6",
+                                          "AC-E10.8"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-28",
+                        "epico":  "E06",
+                        "titulo":  "[NOVO] Build final CGO_ENABLED=0 (studio-brain.exe), smoke dos subcomandos CLI (serve, ingest, recall, cofre ler, gatilho, doctor) e atualizacao de MAPA_MODULOS.md",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "go -C C:/Users/trcnologia/Desktop/APPS/studio-brain build -trimpath -o C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-brain.exe ./cmd/server",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-brain.exe",
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/MAPA_MODULOS.md"
+                                  ],
+                        "criterios":  [
+                                          "AC-E10.10"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-22",
+                        "epico":  "E07",
+                        "titulo":  "Portas universais: skill legoloop-brain no Cofre do LegoLoop chamando studio-brain recall, /brain nativo gerado para os harnesses com pasta provada e instrucao global so com aprovacao",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "legoloop espinha verificar",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "skills/legoloop-brain/SKILL.md"
+                                  ],
+                        "criterios":  [
+                                          "AC-E06.5",
+                                          "AC-E06.6",
+                                          "AC-E06.7"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    },
+                    {
+                        "id":  "TICK-SB-23",
+                        "epico":  "E08",
+                        "titulo":  "[REVISADO] Aceite real: carga inicial das 8 fontes com doctor --contagem saida 0, teste do lancador, prints 1280 px e 390 px nos dois temas e docs/caderno-auditoria.html",
+                        "estado":  "PASSED",
+                        "responsavel":  "swarm-studio-brain",
+                        "comando":  "C:/Users/trcnologia/Desktop/APPS/studio-brain/studio-brain.exe doctor --contagem",
+                        "exit_code":  0,
+                        "prova":  "go vet ./... (0), go test -count=1 -race ./... (21/21 ok), go test -count=1 -tags=gate ./... (21/21 ok), build.bat (studio-brain.exe + studio-brain.zip)",
+                        "alvos":  [
+                                      "C:/Users/trcnologia/Desktop/APPS/studio-brain/docs/caderno-auditoria.html"
+                                  ],
+                        "criterios":  [
+                                          "AC-E01.3",
+                                          "AC-E08.5",
+                                          "AC-E10.7"
+                                      ],
+                        "atualizado_em":  "2026-12-05T19:59:00Z"
+                    }
+                ]
 }

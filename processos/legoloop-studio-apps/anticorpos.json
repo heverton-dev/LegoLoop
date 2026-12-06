@@ -48,6 +48,33 @@
       "pacote": "processos/legoloop-studio-apps",
       "causa_raiz": "passagem de especificacoes sem auditoria de paleta, taxonomia ou contagem N+1 para a etapa de criacao",
       "timestamp": "2026-12-01T20:20:00Z"
+    },
+    {
+      "assinatura": "sha256:f10b709349e884b0caadf2ef2b5c691d47ece5c6377e62cac48dee023459583a",
+      "erro": "falha de schema em bancos externos SQLite (no such column ou unable to open)",
+      "antidoto": "descobrir colunas dinamicamente via PRAGMA table_info mantendo ?mode=ro e evitar fmt.Sprint cru em payloads",
+      "recorrencias": 1,
+      "pacote": "internal/ingestao",
+      "causa_raiz": "queries fixas sem inspecionar PRAGMA table_info nem fallback de caminho em mode=ro",
+      "timestamp": "2026-12-06T12:47:27Z"
+    },
+    {
+      "assinatura": "sha256:ea969703ae2c0d820325d731e937f75a8c918bce571ccde361c1038d2a886527",
+      "erro": "janela preta de terminal aberta e app abrindo em aba comum do navegador",
+      "antidoto": "compilar App.exe com -H=windowsgui, icon.ico, CREATE_NO_WINDOW e abrir em janela --app=\u003curl\u003e",
+      "recorrencias": 1,
+      "pacote": "cmd/server",
+      "causa_raiz": "binario Windows compilado sem -H=windowsgui e abertura via URL simples sem --app=",
+      "timestamp": "2026-12-06T12:47:27Z"
+    },
+    {
+      "assinatura": "sha256:a0d61c57b6d77ee6350cf76d85ff404dff119e44fe33dbc8f132a345343a35a5",
+      "erro": "agente ou harness ignora regras da spec v8 (100dvh, scrollbar 3px, header sem input, HMAC)",
+      "antidoto": "exigir ValidarContratoV8 e gate_v8_test.go desde o scaffold inicial",
+      "recorrencias": 1,
+      "pacote": "internal/studioapps",
+      "causa_raiz": "regras mantidas apenas em markdown sem gate mecanico no scaffold",
+      "timestamp": "2026-12-06T12:47:27Z"
     }
   ]
 }

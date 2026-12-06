@@ -31,7 +31,7 @@ ROTAS_BASE = [
     {
         "id": "rota-A",
         "nome": "Clássico Vitrine",
-        "estrutura": "vitrine-arco",
+        "estrutura": "editorial-minimalista",
         "titulo_peso": 400,
         "painel_fill": "#121E33",
         "painel_borda": "#2A4365",
@@ -44,7 +44,7 @@ ROTAS_BASE = [
     {
         "id": "rota-B",
         "nome": "Assimétrico Destaque",
-        "estrutura": "assimetrica-destaque",
+        "estrutura": "editorial-minimalista",
         "titulo_peso": 700,
         "painel_fill": "#111A2B",
         "painel_borda": "#508BBF",
@@ -267,11 +267,11 @@ def _camadas_luz_sombra_nativas(
                 {
                     "nome": f"SOMBRA-CONTATO-{slug}",
                     "cmd": "shape.create",
-                    "props": {"name": f"SOMBRA-CONTATO-{slug}", "blend": "Multiply", "opacity": 0.86},
-                    "params": {"kind": "ellipse", "rect": [g["apoio_x"] - cw // 2, g["apoio_y"] - ch // 2 + 2, cw, ch], "fill": "#010308", "stroke": None},
+                    "props": {"name": f"SOMBRA-CONTATO-{slug}", "blend": "Multiply", "opacity": 0.48},
+                    "params": {"kind": "ellipse", "rect": [g["apoio_x"] - cw // 2, g["apoio_y"] - ch // 2 + 2, cw, ch], "fill": "#030816", "stroke": None},
                     "depois": [
                         {"cmd": "layer.rasterize.shape", "params": {}},
-                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 7}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 10}},
                     ],
                 }
             )
@@ -281,12 +281,12 @@ def _camadas_luz_sombra_nativas(
                 {
                     "nome": f"SOMBRA-PROJ-{slug}",
                     "cmd": "shape.create",
-                    "props": {"name": f"SOMBRA-PROJ-{slug}", "blend": "Multiply", "opacity": 0.58},
-                    "params": {"kind": "ellipse", "rect": [px, py, pw, ph], "fill": "#010308", "stroke": None},
+                    "props": {"name": f"SOMBRA-PROJ-{slug}", "blend": "Multiply", "opacity": 0.26},
+                    "params": {"kind": "ellipse", "rect": [px, py, pw, ph], "fill": "#030816", "stroke": None},
                     "depois": [
                         {"cmd": "edit.transform", "params": {"rotate": 18.0, "reference": "center"}},
                         {"cmd": "layer.rasterize.shape", "params": {}},
-                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 22}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 26}},
                     ],
                 }
             )
@@ -296,12 +296,12 @@ def _camadas_luz_sombra_nativas(
                 {
                     "nome": f"SOMBRA-CONTATO-{slug}",
                     "cmd": "shape.create",
-                    "props": {"name": f"SOMBRA-CONTATO-{slug}", "blend": "Multiply", "opacity": 0.84},
-                    "params": {"kind": "ellipse", "rect": [g["base_cx"] - cw // 2, g["base_cy"] - ch // 2 - 4, cw, ch], "fill": "#010308", "stroke": None},
+                    "props": {"name": f"SOMBRA-CONTATO-{slug}", "blend": "Multiply", "opacity": 0.46},
+                    "params": {"kind": "ellipse", "rect": [g["base_cx"] - cw // 2, g["base_cy"] - ch // 2 - 4, cw, ch], "fill": "#030816", "stroke": None},
                     "depois": [
                         {"cmd": "edit.transform", "params": {"rotate": g["angulo_base"], "reference": "center"}},
                         {"cmd": "layer.rasterize.shape", "params": {}},
-                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 14}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 16}},
                     ],
                 }
             )
@@ -310,12 +310,12 @@ def _camadas_luz_sombra_nativas(
                 {
                     "nome": f"SOMBRA-PROJ-{slug}",
                     "cmd": "shape.create",
-                    "props": {"name": f"SOMBRA-PROJ-{slug}", "blend": "Multiply", "opacity": 0.62},
-                    "params": {"kind": "ellipse", "rect": [g["base_cx"] + 22 - pw // 2, g["base_cy"] + 16 - ph // 2, pw, ph], "fill": "#010308", "stroke": None},
+                    "props": {"name": f"SOMBRA-PROJ-{slug}", "blend": "Multiply", "opacity": 0.28},
+                    "params": {"kind": "ellipse", "rect": [g["base_cx"] + 22 - pw // 2, g["base_cy"] + 16 - ph // 2, pw, ph], "fill": "#030816", "stroke": None},
                     "depois": [
                         {"cmd": "edit.transform", "params": {"rotate": g["angulo_base"], "reference": "center"}},
                         {"cmd": "layer.rasterize.shape", "params": {}},
-                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 38}},
+                        {"cmd": "filter.blur.gaussianBlur", "params": {"radius": 42}},
                     ],
                 }
             )
@@ -429,8 +429,12 @@ def _selecionar_ativos_planos(proj: Path, selecao: dict[str, Any]) -> list[dict[
     ativos = [a for a in (selecao.get("ativos") or []) if not escolhidos or a.get("codigo") in escolhidos]
     if not ativos:
         return []
-    heroi = next((a for a in ativos if "kit-startflex-02" in a.get("nome", "")), ativos[0])
+    heroi = next((a for a in ativos if "start-flex-frontal" in a.get("nome", "")), next((a for a in ativos if "kit-startflex-02" in a.get("nome", "")), ativos[0]))
     sec_esq = next((a for a in ativos if "kit-protetico" in a.get("nome", "")), ativos[min(1, len(ativos) - 1)])
+    if "kit-protetico" in sec_esq.get("nome", ""):
+        frontal_prot = Path(sec_esq["arquivo"]).with_name("kit-protetico-01.png")
+        if frontal_prot.is_file():
+            sec_esq = dict(sec_esq, arquivo=str(frontal_prot), nome="kit-protetico-01")
     flex_1 = next((a for a in ativos if "familia-flex_u01" in a.get("nome", "")), next((a for a in ativos if "familia-flex" in a.get("nome", "")), ativos[min(2, len(ativos) - 1)]))
     flex_2 = next((a for a in ativos if "familia-flex_u04" in a.get("nome", "")), flex_1)
     return [heroi, sec_esq, flex_1, flex_2]
@@ -455,18 +459,19 @@ def _configs_plano_por_estrutura(estrutura: str, planos: list[dict[str, Any]]) -
     p_imp1 = planos[2] if len(planos) > 2 else planos[0]
     p_imp2 = planos[3] if len(planos) > 3 else p_imp1
     # (nome_camada, slug_limpo, ativo, centro_visual, max_w_vis, max_h_vis)
+    # Composicao de palco em profundidade: kit secundario atras-esq, heroi frente-dir, implantes ancorando frente-esq
     if estrutura == "assimetrica-destaque":
         return [
-            ("PRODUTO-KIT-PROTETICO", "KIT-PROTETICO", p_esq, [320, 290], 435, 285),
-            ("PRODUTO-IMPLANTE-HE", "IMPLANTE-HE", p_imp2, [920, 425], 112, 290),
-            ("PRODUTO-KIT-START-FLEX", "KIT-START-FLEX", p_heroi, [440, 565], 590, 350),
-            ("PRODUTO-IMPLANTE-CM", "IMPLANTE-CM", p_imp1, [825, 500], 134, 355),
+            ("PRODUTO-KIT-PROTETICO", "KIT-PROTETICO", p_esq, [335, 350], 435, 275),
+            ("PRODUTO-KIT-START-FLEX", "KIT-START-FLEX", p_heroi, [645, 560], 585, 345),
+            ("PRODUTO-IMPLANTE-HE", "IMPLANTE-HE", p_imp2, [275, 595], 105, 255),
+            ("PRODUTO-IMPLANTE-CM", "IMPLANTE-CM", p_imp1, [180, 635], 132, 325),
         ]
     return [
-        ("PRODUTO-KIT-PROTETICO", "KIT-PROTETICO", p_esq, [325, 290], 435, 285),
-        ("PRODUTO-IMPLANTE-HE", "IMPLANTE-HE", p_imp2, [925, 425], 112, 290),
-        ("PRODUTO-KIT-START-FLEX", "KIT-START-FLEX", p_heroi, [445, 560], 590, 350),
-        ("PRODUTO-IMPLANTE-CM", "IMPLANTE-CM", p_imp1, [830, 500], 134, 355),
+        ("PRODUTO-KIT-PROTETICO", "KIT-PROTETICO", p_esq, [335, 350], 435, 275),
+        ("PRODUTO-KIT-START-FLEX", "KIT-START-FLEX", p_heroi, [645, 560], 585, 345),
+        ("PRODUTO-IMPLANTE-HE", "IMPLANTE-HE", p_imp2, [275, 595], 105, 255),
+        ("PRODUTO-IMPLANTE-CM", "IMPLANTE-CM", p_imp1, [180, 635], 132, 325),
     ]
 
 
@@ -495,6 +500,9 @@ def _construir_spec_rota(
     estrutura = rota.get("estrutura", "vitrine-arco")
     copy_piloto = _obter_copy_piloto(proj, piloto, briefing)
 
+    simbolo_oficial = Path(r"F:\02--imagens-de-produtos\00--biblioteca-oficial\logos\2026-12-04_simbolo-conexao.png")
+    logo_oficial = Path(r"F:\02--imagens-de-produtos\00--biblioteca-oficial\logos\2026-12-04_logo-horizontal-negativo.png")
+
     camadas: list[dict[str, Any]] = [
         {
             "nome": "FUNDO-GRADIENTE",
@@ -502,8 +510,21 @@ def _construir_spec_rota(
             "params": {"from": [540, 0], "to": [540, H], "style": "linear", "stops": rota["gradiente"], "dither": True},
         },
     ]
+    fundo_nomes = ["FUNDO-GRADIENTE"]
+    if simbolo_oficial.is_file():
+        camadas.append(
+            {
+                "nome": "01_MARCA-DAGUA",
+                "cmd": "file.placeEmbedded",
+                "params": {"path": str(simbolo_oficial), "scale": 591.6, "fit": False, "smartObject": True, "center": [1180.5, 825.5]},
+                "depois": [{"cmd": "edit.transform", "params": {"rotate": -9.1, "reference": "center"}}],
+                "props": {"name": "01_MARCA-DAGUA", "opacity": 0.039},
+            }
+        )
+        fundo_nomes.append("01_MARCA-DAGUA")
+
     grupos_nomes: dict[str, list[str]] = {
-        "01_FUNDO": ["FUNDO-GRADIENTE"],
+        "01_FUNDO": fundo_nomes,
         "02_ILUMINACAO": [],
         "03_SOMBRAS": [],
         "04_PRODUTOS": [],
@@ -564,6 +585,7 @@ def _construir_spec_rota(
                             "mode": "multiply",
                             "opacity": op_s_clip,
                         },
+                        "depois": [{"cmd": "layer.rasterize.fillContent", "params": {}}],
                     }
                 )
                 camadas_produtos.append(
@@ -580,6 +602,7 @@ def _construir_spec_rota(
                             "mode": "screen",
                             "opacity": op_l_clip,
                         },
+                        "depois": [{"cmd": "layer.rasterize.fillContent", "params": {}}],
                     }
                 )
     if posicoes_luz:
@@ -738,6 +761,7 @@ def _construir_spec_rota(
         grupos_nomes["01_FUNDO"] + grupos_nomes["02_ILUMINACAO"] + grupos_nomes["03_SOMBRAS"] + grupos_nomes["04_PRODUTOS"] + grupos_nomes["05_TIPOGRAFIA"]
     )]
 
+    acabamento_nomes = ["FILETE-TOPO", "FILETE-BASE", "LEGAL-DATA", "LEGAL-COPYRIGHT", "ROTA-LABEL"]
     camadas.extend(
         [
             {"nome": "CTA-PILULA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [265, 1576, 550, 78], "fill": "#D9BC6E", "radii": 39}},
@@ -746,14 +770,24 @@ def _construir_spec_rota(
             {"nome": "FILETE-BASE", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, H - 19, W, 19], "fill": "#C9A655"}},
             {"nome": "LEGAL-DATA", "cmd": "type.create", "props": {"name": "LEGAL-DATA"}, "params": {"x": 540, "y": 1825, "text": validade, "font": "JetBrains Mono", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
             {"nome": "LEGAL-COPYRIGHT", "cmd": "type.create", "props": {"name": "LEGAL-COPYRIGHT"}, "params": {"x": 540, "y": 1855, "text": legal, "font": "Roboto", "weight": 400, "size": 16, "color": "#94A3B8", "align": "center"}},
+            {"nome": "ROTA-LABEL", "cmd": "type.create", "props": {"name": "ROTA-LABEL"}, "params": {"x": 984, "y": 152, "text": rota["id"].upper().replace("-", " "), "font": "JetBrains Mono", "weight": 500, "size": 18, "color": "#D9BC6E", "align": "right", "tracking": 240}},
         ]
     )
+    if logo_oficial.is_file():
+        camadas.append(
+            {
+                "nome": "06_LOGO-CONEXAO",
+                "cmd": "file.placeEmbedded",
+                "params": {"path": str(logo_oficial), "scale": round(280 / 3344 * 100, 4), "fit": False, "smartObject": True, "center": [236, 146]},
+            }
+        )
+        acabamento_nomes.append("06_LOGO-CONEXAO")
     for c in camadas:
         if c.get("cmd") == "type.create" and not c.get("props"):
             c["props"] = {"name": c["nome"]}
 
     grupos_nomes["07_CTA"] = ["CTA-PILULA", "CTA-TEXTO"]
-    grupos_nomes["08_ACABAMENTO-LEGAL"] = ["FILETE-TOPO", "FILETE-BASE", "LEGAL-DATA", "LEGAL-COPYRIGHT"]
+    grupos_nomes["08_ACABAMENTO-LEGAL"] = acabamento_nomes
     grupos = [{"nome": g, "camadas": cs} for g, cs in grupos_nomes.items() if cs]
 
     return {
@@ -821,6 +855,7 @@ def _montar_psd_3rotas_conceito(conceito_dir: Path, data: str, specs_lista: list
             for i, n in enumerate(g["camadas"]):
                 args += ["--cmd", "layer.select", "--params", json.dumps({"name": f"{rid}_{n}", "mode": "replace" if i == 0 else "add"})]
             args += ["--cmd", "layer.groupLayers", "--params", json.dumps({"name": g["nome"]})]
+            args += ["--cmd", "layer.moveTo", "--params", json.dumps({"target": rid, "position": "into"})]
 
         psd_tmp = conceito_dir / f".tmp_{data}_3r.psd"
         args += ["--out", str(psd_3 if idx == 0 else psd_tmp)]
@@ -899,6 +934,9 @@ def main() -> int:
         rota_esc_p.write_text(json.dumps(rota_esc, ensure_ascii=False, indent=2), encoding="utf-8")
 
     C.rodar_leia_me(proj, data)
+    abs_mod = importlib.import_module("2026-12-05_absorver-conceito-psd")
+    for r_id, _ in specs_lista:
+        abs_mod.absorver_conceito_psd(proj, r_id, psd_3)
     C.atualizar_memoria(
         proj,
         "n03_conceito",

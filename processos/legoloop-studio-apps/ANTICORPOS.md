@@ -1,14 +1,20 @@
 ---
 schema: anticorpos.v1
 processo: legoloop-studio-apps
-total_anticorpos: 5
+total_anticorpos: 8
 globais: 3
-dominio: 2
+dominio: 5
 regras_inviolaveis:
   - pacote: "processos/legoloop-studio-apps"
     antidoto: "sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome"
   - pacote: "processos/legoloop-studio-apps"
     antidoto: "exigir DISCOVERY_RECEIPT.json aprovado (exit_code == 0) como pre-condicao antes de iniciar studio-creator"
+  - pacote: "internal/ingestao"
+    antidoto: "descobrir colunas dinamicamente via PRAGMA table_info mantendo ?mode=ro e evitar fmt.Sprint cru em payloads"
+  - pacote: "cmd/server"
+    antidoto: "compilar App.exe com -H=windowsgui, icon.ico, CREATE_NO_WINDOW e abrir em janela --app=<url>"
+  - pacote: "internal/studioapps"
+    antidoto: "exigir ValidarContratoV8 e gate_v8_test.go desde o scaffold inicial"
   - pacote: "studio-apps"
     antidoto: "Logo do cabecalho sempre nasce na cor foco (--kf-app-brand); Lei 6 vale apenas para cards de catalogos"
   - pacote: "studio-apps"
@@ -21,7 +27,7 @@ regras_inviolaveis:
 
 > Espelho executivo para leitura de agentes. O banco estruturado vive em `anticorpos.json`.
 
-## Regras de Domínio (2)
+## Regras de Domínio (5)
 
 ### `processos/legoloop-studio-apps`
 - **Antídoto:** sempre validar BROWSER_SESSION.json antes de acionar studio-discovery ou studio-creator no modo chrome
@@ -34,6 +40,24 @@ regras_inviolaveis:
 - **Erro Evitado:** especificacoes nao auditadas enviadas ao legoloop-studio-creator
 - **Causa Raiz:** passagem de especificacoes sem auditoria de paleta, taxonomia ou contagem N+1 para a etapa de criacao
 - **Assinatura:** `sha256:f2b3fa80ce79f9a57731fefe03ff7643dbf5e72621898916a788a5a20405e8b0`
+
+### `internal/ingestao`
+- **Antídoto:** descobrir colunas dinamicamente via PRAGMA table_info mantendo ?mode=ro e evitar fmt.Sprint cru em payloads
+- **Erro Evitado:** falha de schema em bancos externos SQLite (no such column ou unable to open)
+- **Causa Raiz:** queries fixas sem inspecionar PRAGMA table_info nem fallback de caminho em mode=ro
+- **Assinatura:** `sha256:f10b709349e884b0caadf2ef2b5c691d47ece5c6377e62cac48dee023459583a`
+
+### `cmd/server`
+- **Antídoto:** compilar App.exe com -H=windowsgui, icon.ico, CREATE_NO_WINDOW e abrir em janela --app=<url>
+- **Erro Evitado:** janela preta de terminal aberta e app abrindo em aba comum do navegador
+- **Causa Raiz:** binario Windows compilado sem -H=windowsgui e abertura via URL simples sem --app=
+- **Assinatura:** `sha256:ea969703ae2c0d820325d731e937f75a8c918bce571ccde361c1038d2a886527`
+
+### `internal/studioapps`
+- **Antídoto:** exigir ValidarContratoV8 e gate_v8_test.go desde o scaffold inicial
+- **Erro Evitado:** agente ou harness ignora regras da spec v8 (100dvh, scrollbar 3px, header sem input, HMAC)
+- **Causa Raiz:** regras mantidas apenas em markdown sem gate mecanico no scaffold
+- **Assinatura:** `sha256:a0d61c57b6d77ee6350cf76d85ff404dff119e44fe33dbc8f132a345343a35a5`
 
 ## Regras Globais (3)
 

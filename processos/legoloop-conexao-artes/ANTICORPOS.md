@@ -1,9 +1,9 @@
 ---
 schema: anticorpos.v1
 processo: legoloop-conexao-artes
-total_anticorpos: 35
+total_anticorpos: 41
 globais: 2
-dominio: 33
+dominio: 39
 regras_inviolaveis:
   - pacote: ""
     antidoto: ""
@@ -71,6 +71,18 @@ regras_inviolaveis:
     antidoto: "Emitir 1 unica camada de texto com quebra \\n para a headline inteira mantendo range seletivo"
   - pacote: "legoloop-conexao-artes"
     antidoto: "Criar luzes e sombras nativamente no PhotoCraft com shape.create (gradient radial + opacityStops + blend) sem gerar P..."
+  - pacote: "n03_conceito"
+    antidoto: "Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_h2 e diff-..."
+  - pacote: "n03_conceito"
+    antidoto: "Mover grupos com layer.moveTo position=into, rasterizar CLIP-* com layer.rasterize.fillContent e propagar ajustes ent..."
+  - pacote: "n04_arte_final"
+    antidoto: "Vincular peca a ativos em selecao-produtos.json e filtrar 04_PRODUTOS, 02_ILUMINACAO e 03_SOMBRAS por peca"
+  - pacote: "n04_arte_final"
+    antidoto: "Herdar apenas DNA visual de n03_conceito e aplicar arquetipo de grid unico por arte sem repeticao consecutiva"
+  - pacote: "n01_briefing"
+    antidoto: "Coletar fio condutor e gatilhos em n00/n01 com copy_com_preco e copy_sem_preco por peca"
+  - pacote: "n04_arte_final"
+    antidoto: "Suportar faixas e tabelas escalonadas com componente visual dedicado em n04_arte_final"
   - pacote: ""
     antidoto: ""
   - pacote: ""
@@ -81,7 +93,7 @@ regras_inviolaveis:
 
 > Espelho executivo para leitura de agentes. O banco estruturado vive em `anticorpos.json`.
 
-## Regras de Domínio (33)
+## Regras de Domínio (39)
 
 ### ``
 - **Antídoto:** 
@@ -271,6 +283,42 @@ regras_inviolaveis:
 - **Erro Evitado:** Geracao de dezenas de PNGs temporarios de luz e sombra inflando o projeto em vez de usar camadas nativas do PhotoCraft
 - **Causa Raiz:** Script gerava bitmaps PNG no disco com Pillow e os embedava via file.placeEmbedded em vez de usar shape.create radial
 - **Assinatura:** `sha256:1ef9363307a3ae7db51f267aa25f0ccdc64e90300f86410ee018d2fdd1e977fd`
+
+### `n03_conceito`
+- **Antídoto:** Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_h2 e diff-conceito-h2.json
+- **Erro Evitado:** Edicoes manuais no PSD de 3 rotas de n03_conceito eram ignoradas por n04_arte_final
+- **Causa Raiz:** n04_arte_final lia apenas rota-escolhida.json e *-spec.json sem comparar o PSD editado
+- **Assinatura:** `sha256:06f46b0a73073fab6a90a5125f22885637cc0b74daacee9c2448803ec4743da4`
+
+### `n03_conceito`
+- **Antídoto:** Mover grupos com layer.moveTo position=into, rasterizar CLIP-* com layer.rasterize.fillContent e propagar ajustes entre rotas
+- **Erro Evitado:** Grupos fora da prancheta e camadas Fill clipadas bloqueando edicao humana no Photoshop
+- **Causa Raiz:** layer.groupLayers deixava grupos na raiz do documento e gradient.fill.create mantinha tipo Fill
+- **Assinatura:** `sha256:fc8a058b66e106f7e7dbbd4c870b6a5dc62935a7a6f78f9c436012a9dbd95f94`
+
+### `n04_arte_final`
+- **Antídoto:** Vincular peca a ativos em selecao-produtos.json e filtrar 04_PRODUTOS, 02_ILUMINACAO e 03_SOMBRAS por peca
+- **Erro Evitado:** Todas as artes clonam os mesmos herois do conceito piloto ignorando os produtos reais da oferta
+- **Causa Raiz:** 2026-12-05_produzir-campanha.py nao le selecao-produtos.json e copia 04_PRODUTOS de spec_conceito
+- **Assinatura:** `sha256:28a8e053d10694b76fcceaeba5f5a33e803121bf9eb994016ae983d62c407857`
+
+### `n04_arte_final`
+- **Antídoto:** Herdar apenas DNA visual de n03_conceito e aplicar arquetipo de grid unico por arte sem repeticao consecutiva
+- **Erro Evitado:** Todas as artes usam o mesmo grid e componentes visuais gerando monotonia
+- **Causa Raiz:** LAYOUT_FMT e _camadas_prancheta usam estrutura unica hardcoded para toda a campanha
+- **Assinatura:** `sha256:1e8bcd42517e8cf3bc9234764716002b015b4bb87e1f122875cdb011bee8c0ab`
+
+### `n01_briefing`
+- **Antídoto:** Coletar fio condutor e gatilhos em n00/n01 com copy_com_preco e copy_sem_preco por peca
+- **Erro Evitado:** Versao sem-preco apenas troca rotulos genericos sem fio condutor e gatilhos mentais
+- **Causa Raiz:** Briefing e n04 nao distinguem narrativa com-preco de copy orientada a objetivo clinico
+- **Assinatura:** `sha256:12b14bf8830b1a2a7961167b44b3bb5fd4fb18978e9543e2a1f63d7f6e5984aa`
+
+### `n04_arte_final`
+- **Antídoto:** Suportar faixas e tabelas escalonadas com componente visual dedicado em n04_arte_final
+- **Erro Evitado:** Pecas com faixas de quantidade caem em itens fallback genericos
+- **Causa Raiz:** _coletar_pecas_briefing le apenas chave itens ignorando chave faixas
+- **Assinatura:** `sha256:2ea0be14fa0d3873ab06f3b80b9adb692270d04dad7b9c18d2d821c319693560`
 
 ## Regras Globais (2)
 

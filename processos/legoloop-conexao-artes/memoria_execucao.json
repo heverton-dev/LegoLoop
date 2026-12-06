@@ -11,11 +11,25 @@
     },
     "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\projetos\\legoloop-conexao-artes\\black-friday-esteira": {
       "projeto": "black-friday-esteira",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-06T12:04:09Z"
+    },
+    "C:\\Users\\trcnologia\\.gemini\\antigravity\\brain\\10fcec42-d9aa-4a04-b7e6-1131c957e51a\\scratch\\test_proj_abs": {
+      "projeto": "test_proj_abs",
       "etapa_atual": "n03_conceito",
       "status": "aguardando_h2",
-      "proximo_passo": "Abrir 02-conceito/<data>_conceito-3-rotas.psd ou escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) para avançar a n04_arte_final.",
-      "atualizado_em": "2026-12-05T17:09:50Z"
+      "proximo_passo": "Validar rota e avancar a n04_arte_final.",
+      "atualizado_em": "2026-12-05T20:59:13Z"
+    },
+    "C:\\Users\\trcnologia\\.gemini\\antigravity\\brain\\10fcec42-d9aa-4a04-b7e6-1131c957e51a\\scratch\\test_proj_prop": {
+      "projeto": "test_proj_prop",
+      "etapa_atual": "n03_conceito",
+      "status": "aguardando_h2",
+      "proximo_passo": "Validar rota e avancar a n04_arte_final.",
+      "atualizado_em": "2026-12-05T21:34:26Z"
     }
   },
-  "atualizado_em": "2026-12-05T17:09:50Z"
+  "atualizado_em": "2026-12-06T12:04:09Z"
 }

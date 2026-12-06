@@ -350,6 +350,8 @@ Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a 
 | **AC-TAXONOMY-001 / CAT-001 / AUTH-001** | `Studio <Palavra>`, `studio-<palavra>.zip`, categoria em 1 palavra, login universal (`email`/`username`/`identifier`). |
 | **AC-MANIFEST-001 / STACK-001 / PHONE-001** | `studio-app.json` estrito, Swarm `deploy.labels` + `network_conexao`, celular BR `(00) 00000-0000` sem duplicar dígito `9`. |
 | **AC-REA-001 / 002 / 003 / 004** | REA bit-a-bit com `FILE_INVENTORY.json` 100% SHA-256, zero contaminação visual do legado, zero casca/placeholder, execução local e *Strangler Fig*. |
+| **AC-DB-SCHEMA-001 / PAYLOAD-001** | Inspecionar schemas externos via `PRAGMA table_info` com `?mode=ro`; proibido `fmt.Sprint` cru em `map` na UI e prever `--forcar` para reprocessamento. |
+| **AC-DESKTOP-WIN-001 / GATE-V8** | Binário desktop Windows compilado com `-H=windowsgui`, `icon.ico`, `CREATE_NO_WINDOW` e abertura em janela `--app=<url>`; `gate_v8` obrigatório no scaffold. |
 
 ---
 
@@ -363,6 +365,7 @@ Pontos de quebra: mobile até `480px`, tablet de `481px` a `1023px` e desktop a 
 - [ ] **UI, Acessibilidade & Edge (`Leis 1–14` / `AC-MODAL-001` / `AC-EDGE-001` / `AC-A11Y-001` / `AC-PRINT-001`):** Tokens `--kf-*`, claro padrão, 85/15, zero emojis, zero `alert/confirm/prompt`, `100dvh`, olho em senhas, teclado/`aria-live`, `@media print`, validado em `1280px` e `390px`, rodapé MIT fixo.
 - [ ] **Paridade, Caderno & Execução Local (`AC-REA-003` / `AC-REA-004` / `AC-REA-005` / `AC-SEP-001`):** Todo app criado na suíte (novo ou refatorado) gera como **última etapa obrigatória** (após todas as auditorias e gates) o `docs/caderno-auditoria.html` (arquitetura v2 paginada, prints reais 1280px/390px, passo a passo para inicialização local, separador `•`, `ROUND_ID` limpo por rodada e prompt dinâmico bloqueado quando vazio). Em refatorações, exige também `studio-forge validate-evidence` (100% SHA-256), `studio-forge validate-parity` (zero placeholder) e `studio-gate` com `exit 0`.
 - [ ] **Swarm & Pacote (`AC-STACK-001`):** `Dockerfile` e `docker-stack.yml` na raiz do `.zip`, labels Traefik em `deploy.labels`, `network_conexao`, `tls=true`, 1 `Host(...)` literal, `PORT=8080`, `.env.example` limpo e zero segredos.
+- [ ] **Desktop Windows & Gate V8 (`AC-DESKTOP-WIN-001` / `AC-GATE-V8`):** Executável Windows GUI (`-H=windowsgui`) com `icon.ico` e abertura em janela `--app=<url>` sem terminal aberto, `PRAGMA table_info` com `?mode=ro` para bancos externos e `ValidarContratoV8` verde.
 
 ---
 
