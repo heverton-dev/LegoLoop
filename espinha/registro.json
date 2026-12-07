@@ -604,6 +604,24 @@
     },
     {
       "slug": "legoloop-video-feature"
+    },
+    {
+      "slug": "legoloop-fabricar-pecas"
+    },
+    {
+      "slug": "legoloop-fabricar-processos"
+    },
+    {
+      "slug": "legoloop-fabricar-apps"
+    },
+    {
+      "slug": "legoloop-cadeia-fabricacao"
+    },
+    {
+      "slug": "legoloop-piece-upgrader"
+    },
+    {
+      "slug": "legoloop-auditoria-processos"
     }
   ],
   "requisitos": [

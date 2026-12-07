@@ -82,7 +82,7 @@ func TestStudioAppsComOndaGravaNaPastaUnica(t *testing.T) {
 		t.Fatal(err)
 	}
 	var out, errBuf bytes.Buffer
-	code := Run(context.Background(), []string{"studio-apps", "iniciar", "--modo", "harness", "--onda", "onda-x", "--mestre", mestre}, Deps{Stdout: &out, Stderr: &errBuf, Home: t.TempDir()})
+	code := Run(context.Background(), []string{"studio-apps", "iniciar", "--origem", "descoberta", "--modo", "harness", "--onda", "onda-x", "--mestre", mestre}, Deps{Stdout: &out, Stderr: &errBuf, Home: t.TempDir()})
 	if code != 0 {
 		t.Fatalf("code=%d stderr=%q", code, errBuf.String())
 	}

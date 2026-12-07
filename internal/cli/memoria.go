@@ -123,7 +123,11 @@ func escreverJSONEstado(d Deps, e studioapps.Estado) int {
 }
 
 func imprimirEstado(d Deps, e studioapps.Estado) {
-	fmt.Fprintf(d.Stdout, "onda %s (modo %s)\n", e.Onda, ouTraco(e.Modo))
+	if e.Origem != "" {
+		fmt.Fprintf(d.Stdout, "onda %s (modo %s, origem %s, processo %s)\n", e.Onda, ouTraco(e.Modo), e.Origem, ouTraco(e.Processo))
+	} else {
+		fmt.Fprintf(d.Stdout, "onda %s (modo %s)\n", e.Onda, ouTraco(e.Modo))
+	}
 	if e.Memoria == nil {
 		fmt.Fprintln(d.Stdout, "memória: ainda não existe (nasce no primeiro comando com --onda)")
 	} else {

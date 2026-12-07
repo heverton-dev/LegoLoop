@@ -1,0 +1,70 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-auditoria-processos",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-auditoria-processos",
+      "comandos_cli": [
+        "legoloop auditoria-processos",
+        "/legoloop-auditoria-processos"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-auditoria-processos",
+    "etapas": [
+      "n01_visao_geral",
+      "n02_auditoria_nos",
+      "n03_refatoracao_lote",
+      "n04_gates_validacao"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_visao_geral",
+      "palavras_chave": [
+        "visao geral",
+        "abrir caderno",
+        "auditar processo"
+      ],
+      "slash_command": "/legoloop-auditoria-processos-visao",
+      "flag_cli": "--etapa n01_visao_geral"
+    },
+    {
+      "id": "n02_auditoria_nos",
+      "palavras_chave": [
+        "auditar nos",
+        "inspecao no a no",
+        "registrar achados"
+      ],
+      "slash_command": "/legoloop-auditoria-processos-nos",
+      "flag_cli": "--etapa n02_auditoria_nos"
+    },
+    {
+      "id": "n03_refatoracao_lote",
+      "palavras_chave": [
+        "aplicar lote",
+        "refatorar processo",
+        "corrigir processo"
+      ],
+      "slash_command": "/legoloop-auditoria-processos-lote",
+      "flag_cli": "--etapa n03_refatoracao_lote"
+    },
+    {
+      "id": "n04_gates_validacao",
+      "palavras_chave": [
+        "validar processo",
+        "espinha verificar",
+        "veredito"
+      ],
+      "slash_command": "/legoloop-auditoria-processos-validar",
+      "flag_cli": "--etapa n04_gates_validacao"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop auditoria-processos",
+    "chat:/legoloop-auditoria-processos"
+  ]
+}

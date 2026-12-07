@@ -1,0 +1,78 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-cadeia-fabricacao",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-cadeia-fabricacao",
+      "comandos_cli": [
+        "legoloop cadeia-fabricacao",
+        "/legoloop-cadeia-fabricacao"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Hiperprocesso legoloop-cadeia-fabricacao",
+    "etapas": [
+      "n01_ciclo",
+      "n02_fabricar_pecas",
+      "n03_fabricar_processos",
+      "n04_fabricar_apps",
+      "n05_homologacao"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_ciclo",
+      "palavras_chave": [
+        "ciclo",
+        "concepcao",
+        "especificacao",
+        "planejamento"
+      ],
+      "slash_command": "/legoloop-cadeia-fabricacao-ciclo",
+      "flag_cli": "--etapa n01_ciclo"
+    },
+    {
+      "id": "n02_fabricar_pecas",
+      "palavras_chave": [
+        "fabricar pecas",
+        "pecas"
+      ],
+      "slash_command": "/legoloop-cadeia-fabricacao-pecas",
+      "flag_cli": "--etapa n02_fabricar_pecas"
+    },
+    {
+      "id": "n03_fabricar_processos",
+      "palavras_chave": [
+        "fabricar processos",
+        "processos"
+      ],
+      "slash_command": "/legoloop-cadeia-fabricacao-processos",
+      "flag_cli": "--etapa n03_fabricar_processos"
+    },
+    {
+      "id": "n04_fabricar_apps",
+      "palavras_chave": [
+        "fabricar apps",
+        "aplicativos"
+      ],
+      "slash_command": "/legoloop-cadeia-fabricacao-apps",
+      "flag_cli": "--etapa n04_fabricar_apps"
+    },
+    {
+      "id": "n05_homologacao",
+      "palavras_chave": [
+        "homologacao",
+        "homologar cadeia"
+      ],
+      "slash_command": "/legoloop-cadeia-fabricacao-homologar",
+      "flag_cli": "--etapa n05_homologacao"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop cadeia-fabricacao",
+    "chat:/legoloop-cadeia-fabricacao"
+  ]
+}

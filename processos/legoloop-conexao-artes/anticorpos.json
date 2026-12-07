@@ -100,7 +100,7 @@
     {
       "assinatura": "sha256:43afd5df69b1b67ae1f2033faea71c9ed909ef7df6fec04041b7b9aebefc0e0b",
       "erro": "folha de selecao exibia composicoes agrupadas em vez de produtos unitarios recortados",
-      "antidoto": "usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha H3",
+      "antidoto": "usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha P3 Ativos",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "faltava motor de desmembramento de componentes conexos no canal alpha em n02_selecao_ativos",
@@ -108,7 +108,7 @@
     },
     {
       "assinatura": "sha256:9f160c07d2ce67a58091ac43631dc70e886f9fdf56a7e32367d71c1326846f0e",
-      "erro": "ativos compostos, retangulo cinza grafico ou imagens com fundo entraram na folha H3",
+      "erro": "ativos compostos, retangulo cinza grafico ou imagens com fundo entraram na folha P3 Ativos",
       "antidoto": "exigir eh_unitario_valido (std RGB \u003e= 12, min dim \u003e= 130, 4 cantos alpha \u003c 15) e desmembrar qualquer composicao antes da folha",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
@@ -144,7 +144,7 @@
     },
     {
       "assinatura": "sha256:5b1e18931a69f18f35495a8132f91c3d40bdc8843b636bf7c5d851fcaee5d8dd",
-      "erro": "Produto secundario (Kit Protetico) ficou escondido atras do heroi no comparativo H2",
+      "erro": "Produto secundario (Kit Protetico) ficou escondido atras do heroi no comparativo P5 Conceito",
       "antidoto": "Garantir area_visivel \u003e= 85 por cento por produto via mascara alpha antes de renderizar rotas (n03b)",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
@@ -153,7 +153,7 @@
     },
     {
       "assinatura": "sha256:bb33ad3a0fcfe778dcb38f369a72554ce25bfc54a02e4d27bda9bea340db7c7d",
-      "erro": "Iluminacao e sombra genericas identicas e desconectadas nas tres rotas H2",
+      "erro": "Iluminacao e sombra genericas identicas e desconectadas nas tres rotas P5 Conceito",
       "antidoto": "Gerar camada 02_LUZ-SOMBRA propria por rota com rim-light e sombra calibrada para cada produto",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
@@ -289,7 +289,7 @@
     {
       "assinatura": "sha256:06f46b0a73073fab6a90a5125f22885637cc0b74daacee9c2448803ec4743da4",
       "erro": "Edicoes manuais no PSD de 3 rotas de n03_conceito eram ignoradas por n04_arte_final",
-      "antidoto": "Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_h2 e diff-conceito-h2.json",
+      "antidoto": "Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_p5 e diff-conceito-p5.json",
       "recorrencias": 1,
       "pacote": "n03_conceito",
       "causa_raiz": "n04_arte_final lia apenas rota-escolhida.json e *-spec.json sem comparar o PSD editado",
@@ -339,6 +339,15 @@
       "pacote": "n04_arte_final",
       "causa_raiz": "_coletar_pecas_briefing le apenas chave itens ignorando chave faixas",
       "timestamp": "2026-12-06T12:58:28Z"
+    },
+    {
+      "assinatura": "sha256:8f2e4c9a1d73b05e9a4b7f12d83e56c04b117a29e3d5f802c4e1a9d63f7b2014",
+      "erro": "P3 Ativos exibiu compostos agrupados (ti-base-s-e-l-juntos), fundo opaco (mu) e linhas fora da promocao (Ptery NP, Fast)",
+      "antidoto": "Exigir especificacao positiva por termo/oferta em P2 (briefing.json), recortar todos os compostos via desmembrar_e_persistir e rejeitar borda_opaca > 0.05 ou qtd_caixas > 1 no gate P3",
+      "recorrencias": 1,
+      "pacote": "n02_selecao_ativos",
+      "causa_raiz": "_garantir_unitarios_necessarios abortava se ja_desm > 0, briefing sem whitelist positiva e ausencia de validacao fisica borda_opaca/qtd_caixas na folha P3",
+      "timestamp": "2026-12-07T12:00:00Z"
     }
   ]
 }

@@ -66,7 +66,7 @@ func depsDeTeste(t *testing.T, p Perguntador) Deps {
 func configDeTeste(t *testing.T, modo, chat, conta string) Config {
 	t.Helper()
 	mestre, _ := mestreDeTeste(t)
-	return Config{Modo: modo, Chat: chat, Conta: conta, Via: ViaCLI, Dest: t.TempDir(), Mestre: mestre}
+	return Config{Origem: string(OrigemDescoberta), Modo: modo, Chat: chat, Conta: conta, Via: ViaCLI, Dest: t.TempDir(), Mestre: mestre}
 }
 
 func lerModo(t *testing.T, dest string) Escolha {

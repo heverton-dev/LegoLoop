@@ -51,26 +51,27 @@ def _coletar_entregas(proj: Path, data: str) -> dict[str, Any]:
     prod = proj / "03-producao"
     manifesto_itens = []
 
-    for versao in ("com-preco", "sem-preco"):
+    for versao in C.descobrir_versoes_producao(prod):
+        slug_v = C.versao_slug(versao)
         vdir = prod / versao
         if not vdir.is_dir():
             continue
         for peca_dir in sorted(p for p in vdir.iterdir() if p.is_dir()):
             for psd in sorted(peca_dir.glob("*.psd")):
-                dest_psd = ent / "02-psd" / f"{versao}_{peca_dir.name}_{psd.name}"
+                dest_psd = ent / "02-psd" / f"{slug_v}_{peca_dir.name}_{psd.name}"
                 shutil.copy2(psd, dest_psd)
             aud = peca_dir / "auditoria.json"
             aud_data: dict[str, Any] = {}
             if aud.is_file():
                 aud_data = json.loads(aud.read_text(encoding="utf-8"))
-                shutil.copy2(aud, ent / "04-auditoria" / f"{versao}_{peca_dir.name}_auditoria.json")
+                shutil.copy2(aud, ent / "04-auditoria" / f"{slug_v}_{peca_dir.name}_auditoria.json")
             for png in sorted(peca_dir.glob("*.png")):
-                if "comparativo-h4" in png.name:
+                if "comparativo-p6" in png.name or "comparativo-h4" in png.name:
                     continue
                 fmt = _identificar_formato(png)
                 alvo_dir = ent / versao / fmt
                 alvo_dir.mkdir(parents=True, exist_ok=True)
-                base = f"{data}_{peca_dir.name}-{versao}-{fmt}"
+                base = f"{data}_{peca_dir.name}-{slug_v}-{fmt}"
                 png_out = alvo_dir / f"{base}.png"
                 jpg_out = alvo_dir / f"{base}.jpg"
                 shutil.copy2(png, png_out)
@@ -80,6 +81,7 @@ def _coletar_entregas(proj: Path, data: str) -> dict[str, Any]:
                     {
                         "peca": peca_dir.name,
                         "versao": versao,
+                        "versao_slug": slug_v,
                         "formato": fmt,
                         "arquetipo_grid": aud_data.get("arquetipo_grid", ""),
                         "ativos_usados": aud_data.get("ativos_usados", []),
@@ -123,7 +125,7 @@ def _gerar_storyboard_ampliado(proj: Path, data: str, itens: list[dict[str, Any]
             r, c = divmod(idx, cols)
             x = pad + c * (cell_w + gap)
             y = 130 + r * (cell_h + 60)
-            draw.text((x, y), f"{it['versao']} · {it['peca']} ({it['formato']})"[:38], font=f_lab, fill=SEC)
+            draw.text((x, y), f"{C.versao_slug(it['versao'])} · {it['peca']} ({it['formato']})"[:38], font=f_lab, fill=SEC)
             with Image.open(proj / it["png"]) as im:
                 rgb = im.convert("RGB")
                 rgb.thumbnail((cell_w, cell_h), Image.LANCZOS)
@@ -189,18 +191,26 @@ def _gerar_pdf_7paginas(proj: Path, data: str, briefing: dict[str, Any], itens: 
     validade = briefing.get("validade", "")
     cab = f"{campanha} · APRESENTAÇÃO PARA DIRETORIA"
 
-    def achar_peca(versao: str, fmt: str, prefixo: str = "") -> Path | None:
-        cands = [proj / i["png"] for i in itens if i["versao"] == versao and i["formato"] == fmt and (not prefixo or i["peca"].startswith(prefixo))]
+    def achar_peca(versao_alvos: tuple[str, ...], fmt: str, prefixo: str = "") -> Path | None:
+        cands = [
+            proj / i["png"]
+            for i in itens
+            if i["versao"] in versao_alvos and i["formato"] == fmt and (not prefixo or i["peca"].startswith(prefixo))
+        ]
         return cands[0] if cands else None
 
-    capa_p_st = achar_peca("com-preco", "9x16", "00_capa")
-    capa_s_st = achar_peca("sem-preco", "9x16", "00_capa")
-    capa_p_fd = achar_peca("com-preco", "4x5", "00_capa")
-    capa_p_qd = achar_peca("com-preco", "1x1", "00_capa")
-    promo_p_st = next((proj / i["png"] for i in itens if i["versao"] == "com-preco" and i["formato"] == "9x16" and not i["peca"].startswith("00_capa")), capa_p_st)
-    promo_s_st = next((proj / i["png"] for i in itens if i["versao"] == "sem-preco" and i["formato"] == "9x16" and not i["peca"].startswith("00_capa")), capa_s_st)
-    promo_p_fd = next((proj / i["png"] for i in itens if i["versao"] == "com-preco" and i["formato"] == "4x5" and not i["peca"].startswith("00_capa")), capa_p_fd)
-    promo_p_qd = next((proj / i["png"] for i in itens if i["versao"] == "com-preco" and i["formato"] == "1x1" and not i["peca"].startswith("00_capa")), capa_p_qd)
+    v_cheio = ("com-preco/com-preco-cheio", "com-preco")
+    v_parc = ("com-preco/com-preco-parcelado",)
+    v_sem = ("sem-preco",)
+    capa_p_st = achar_peca(v_cheio, "9x16", "00_capa") or achar_peca(v_parc, "9x16", "00_capa") or achar_peca(v_sem, "9x16", "00_capa")
+    capa_s_st = achar_peca(v_sem, "9x16", "00_capa") or achar_peca(v_parc, "9x16", "00_capa")
+    capa_p_fd = achar_peca(v_cheio, "4x5", "00_capa") or achar_peca(v_parc, "4x5", "00_capa") or achar_peca(v_sem, "4x5", "00_capa")
+    capa_p_qd = achar_peca(v_cheio, "1x1", "00_capa") or achar_peca(v_parc, "1x1", "00_capa") or achar_peca(v_sem, "1x1", "00_capa")
+    promo_p_st = next((proj / i["png"] for i in itens if i["versao"] in v_cheio and i["formato"] == "9x16" and not i["peca"].startswith("00_capa")), capa_p_st)
+    promo_parc_st = next((proj / i["png"] for i in itens if i["versao"] in v_parc and i["formato"] == "9x16" and not i["peca"].startswith("00_capa")), None)
+    promo_s_st = next((proj / i["png"] for i in itens if i["versao"] in v_sem and i["formato"] == "9x16" and not i["peca"].startswith("00_capa")), capa_s_st)
+    promo_p_fd = next((proj / i["png"] for i in itens if i["versao"] in v_cheio and i["formato"] == "4x5" and not i["peca"].startswith("00_capa")), capa_p_fd)
+    promo_p_qd = next((proj / i["png"] for i in itens if i["versao"] in v_cheio and i["formato"] == "1x1" and not i["peca"].startswith("00_capa")), capa_p_qd)
     folhas = sorted((ent / "01-folha-selecao").glob("*.png"))
     folha_ok = folhas[-1] if folhas else None
 
@@ -226,7 +236,8 @@ def _gerar_pdf_7paginas(proj: Path, data: str, briefing: dict[str, Any], itens: 
     y = _bloco_txt(d2, 140, y, "Slogan / Copy-mãe", slogan)
     y = _bloco_txt(d2, 140, y, "Direção visual", "Editorial Minimalista Escuro · fundo azul profundo de alto contraste e dourado restrito a destaques.")
     _bloco_txt(d2, 140, y, "Formatos", "9:16 (WhatsApp e Stories) · 4:5 (Instagram Feed) · 1:1 (Feed e LinkedIn)")
-    y2 = _bloco_txt(d2, 1300, 340, "Versão com preço", "Foco direto nos valores e descontos oficiais da planilha comercial.", 1040)
+    y2 = _bloco_txt(d2, 1300, 340, "Versão com preço cheio", "Foco direto nos valores à vista e descontos oficiais da planilha comercial.", 1040)
+    y2 = _bloco_txt(d2, 1300, y2, "Versão com preço parcelado", "Destaque tipográfico nas parcelas calculadas conforme condições do briefing.", 1040)
     y2 = _bloco_txt(d2, 1300, y2, "Versão sem preço (benefício)", "Foco clínico e institucional para geração de conversas qualificadas.", 1040)
     _bloco_txt(d2, 1300, y2, "Volume entregue", f"{len(itens)} artes exportadas (PNG e JPG) organizadas por versão e formato.", 1040)
     pags.append(p2)
@@ -249,11 +260,11 @@ def _gerar_pdf_7paginas(proj: Path, data: str, briefing: dict[str, Any], itens: 
 
     # Pag 4: Peças promocionais piloto
     p4, d4 = _pagina_exec(cab, "Peças promocionais da campanha", 4)
-    pares = [("9:16 PREÇO", promo_p_st, 140), ("9:16 BENEFÍCIO", promo_s_st, 720), ("4:5 PREÇO", promo_p_fd, 1300), ("1:1 PREÇO", promo_p_qd, 1860)]
+    pares = [("9:16 CHEIO", promo_p_st, 140), ("9:16 PARCELADO", promo_parc_st or promo_p_fd, 720), ("9:16 BENEFÍCIO", promo_s_st, 1300), ("1:1 / 4:5", promo_p_qd or promo_p_fd, 1860)]
     for lab, arq, xx in pares:
         if arq and arq.is_file():
             d4.text((xx, 345), lab, font=_f(22, 500, "m"), fill=SEC)
-            p4.paste(_st_altura(arq, 860 if "9:16" in lab else 660), (xx, 390))
+            p4.paste(_st_altura(arq, 860 if "9:16" in lab and arq == promo_p_st or "9:16" in lab and (arq == promo_parc_st or arq == promo_s_st) else 660), (xx, 390))
     pags.append(p4)
 
     # Pag 5: Formatos 9:16, 4:5 e 1:1
@@ -350,14 +361,22 @@ def main() -> int:
     pdf_path = _gerar_pdf_7paginas(proj, data, briefing, dados_ent["itens"])
 
     arquetipos_distintos = sorted({it["arquetipo_grid"] for it in dados_ent["itens"] if it.get("arquetipo_grid")})
+    versoes_entregues = sorted({it["versao"] for it in dados_ent["itens"] if it.get("versao")})
+    tem_elegivel_parc = bool(briefing.get("pecas_parcelado_elegiveis"))
+    versoes_possiveis = [v for v in C.VERSOES_OFICIAIS if not C.eh_versao_parcelada(v) or tem_elegivel_parc]
+    versoes_pendentes = [v for v in versoes_possiveis if v not in versoes_entregues]
+    versoes_nao_aplicaveis = [v for v in C.VERSOES_OFICIAIS if v not in versoes_possiveis]
     manifesto = {
         "esquema": "legoloop-conexao-artes/entrega/v3",
         "data": data,
         "campanha": briefing.get("campanha"),
         "fio_condutor": briefing.get("fio_condutor", ""),
         "gatilhos_mentais": briefing.get("gatilhos_mentais", []),
+        "versoes_entregues": versoes_entregues,
+        "versoes_pendentes": versoes_pendentes,
+        "versoes_nao_aplicaveis": versoes_nao_aplicaveis,
         "arquetipos_distintos": arquetipos_distintos,
-        "organizacao": "com-preco/{9x16,4x5,1x1} e sem-preco/{9x16,4x5,1x1} (PNG + JPG Q90)",
+        "organizacao": "com-preco/{com-preco-cheio,com-preco-parcelado}/{9x16,4x5,1x1} e sem-preco/{9x16,4x5,1x1} (PNG + JPG Q90)",
         "total_arquivos_arte": len(dados_ent["itens"]) * 2,
         "storyboard": sb_arqs,
         "apresentacao_pdf": str(pdf_path.relative_to(proj)).replace("\\", "/"),
@@ -370,8 +389,8 @@ def main() -> int:
     C.atualizar_memoria(
         proj,
         "n06_exportacao_entrega",
-        "aguardando_h8",
-        "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+        "aguardando_p7",
+        "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
         artefatos={"manifesto": str(man_path.relative_to(proj)), "apresentacao_pdf": str(pdf_path.relative_to(proj))},
     )
     print(json.dumps({"ok": True, "manifesto": str(man_path), "pdf": str(pdf_path), "itens": len(dados_ent["itens"])}, ensure_ascii=False))

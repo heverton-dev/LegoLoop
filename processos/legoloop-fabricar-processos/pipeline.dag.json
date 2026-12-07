@@ -1,0 +1,192 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-fabricar-processos",
+  "name": "legoloop-fabricar-processos",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-07",
+  "description": "Processo composto de fabricação de Processos: compõe grafo e matriz, canoniza e executa auditoria de Processos.",
+  "upstream_signatures": {
+    "intencao": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+    "template_dag": "docs/templates/TEMPLATE_DAG.json"
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 1,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 1800,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_fabricar",
+      "name": "Fabricação e projeção do Processo no cofre",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-fabricar",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "docs/intents/${DATA}_INTENT_${TEMA}.md"
+      ],
+      "context_out": [
+        "processos/legoloop-fabricar/dag.json"
+      ],
+      "output": {
+        "artifact": "processos/legoloop-fabricar/dag.json",
+        "gate": "file_exists('processos/legoloop-fabricar/dag.json')"
+      },
+      "spec_ref": "AC-FPR-01",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('processos/legoloop-fabricar/dag.json')"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "n02_canonizar",
+      "name": "Canonização e fechamento do Processo fabricado",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-canonizar",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "processos/legoloop-fabricar/dag.json"
+      ],
+      "context_out": [
+        "out/fechamento_result.json"
+      ],
+      "output": {
+        "artifact": "out/fechamento_result.json",
+        "gate": "file_exists('out/fechamento_result.json')"
+      },
+      "spec_ref": "AC-FPR-02",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/fechamento_result.json')"
+      },
+      "depends_on": [
+        "n01_fabricar"
+      ]
+    },
+    {
+      "id": "n03_auditoria_processos",
+      "name": "Auditoria assistida e veredito do Processo fabricado",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-auditoria-processos",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/fechamento_result.json"
+      ],
+      "context_out": [
+        "out/04_auditoria_processo_veredito.json"
+      ],
+      "output": {
+        "artifact": "out/04_auditoria_processo_veredito.json",
+        "gate": "file_exists('out/04_auditoria_processo_veredito.json')"
+      },
+      "spec_ref": "AC-FPR-03",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/04_auditoria_processo_veredito.json')"
+      },
+      "depends_on": [
+        "n02_canonizar"
+      ]
+    }
+  ]
+}

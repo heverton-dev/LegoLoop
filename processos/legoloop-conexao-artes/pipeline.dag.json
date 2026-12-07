@@ -5,7 +5,7 @@
   "name": "legoloop-conexao-artes",
   "version": "2.0.0",
   "date": "2026-12-05",
-  "description": "Processo determinístico de artes promocionais da Conexão Implantes (pré-voo de fontes, seleção visual H3, conceito 3 rotas H2, 1 PSD com 3 pranchetas por peça, gates G01-G22, entrega por preço/formato, PDF executivo 7 páginas H8 e inventário FTS5).",
+  "description": "Processo determinístico de artes promocionais da Conexão Implantes (pré-voo de fontes, paradas humanas P1 a P7 em ordem cronológica, 1 PSD com 3 pranchetas por peça, gates G01-G22, entrega por versão/formato, PDF executivo 7 páginas e inventário FTS5).",
   "trigger": {
     "type": "manual"
   },
@@ -47,7 +47,9 @@
       "depends_on": [],
       "context_in": [],
       "context_out": [
-        "00-briefing/inputs-entrevista.json"
+        "00-briefing/inputs-entrevista.json",
+        "05-processo/${DATA}_metricas-auditoria.json",
+        "05-processo/${DATA}_METRICAS_AUDITORIA.md"
       ],
       "stop_gate": true,
       "output": {
@@ -87,7 +89,7 @@
     },
     {
       "id": "n01_briefing",
-      "name": "Pré-voo de fontes, reinterpretação 0R, planilha e capa com gate humano H1",
+      "name": "Pré-voo de fontes, reinterpretação 0R, planilha e capa (P2 · Briefing)",
       "type": "script",
       "nature": "micro",
       "spec_ref": "ETAPA-01",
@@ -150,7 +152,7 @@
     },
     {
       "id": "n02_selecao_ativos",
-      "name": "Folha visual de seleção com sugestão técnica e destaque verde H3",
+      "name": "Folha visual de seleção com sugestão técnica e destaque verde (P3 · Ativos)",
       "type": "script",
       "nature": "micro",
       "spec_ref": "ETAPA-02",
@@ -213,7 +215,7 @@
     },
     {
       "id": "n03a_anatomia_arte",
-      "name": "Engenharia reversa da anatomia da arte (plantas 9:16 + FTS5) com gate H2a",
+      "name": "Engenharia reversa da anatomia da arte (plantas 9:16 + FTS5) · P4 · Anatomia",
       "type": "script",
       "nature": "micro",
       "spec_ref": "ETAPA-03A",
@@ -277,7 +279,7 @@
     },
     {
       "id": "n03_conceito",
-      "name": "Conceito visual com 3 rotas via PhotoCraft e prancha comparativa H2",
+      "name": "Conceito visual com 3 rotas via PhotoCraft e prancha comparativa (P5 · Conceito)",
       "type": "script",
       "nature": "micro",
       "spec_ref": "ETAPA-03",
@@ -406,7 +408,7 @@
     },
     {
       "id": "n05_refinamento",
-      "name": "Refinamento camada por camada, prancha antes/depois e gate humano H4",
+      "name": "Refinamento camada por camada e prancha antes/depois (P6 · Refinamento)",
       "type": "script",
       "nature": "micro",
       "spec_ref": "ETAPA-05",
@@ -469,7 +471,7 @@
     },
     {
       "id": "n06_exportacao_entrega",
-      "name": "Exportação de pranchetas (PNG+JPG Q90), storyboard ampliado e PDF executivo 7 págs H8",
+      "name": "Exportação de pranchetas (PNG+JPG Q90), storyboard ampliado e PDF 7 págs (P7 · Entrega)",
       "type": "script",
       "nature": "micro",
       "spec_ref": "ETAPA-06",
@@ -544,7 +546,9 @@
         "04-entrega/${DATA}_manifesto-entrega.json"
       ],
       "context_out": [
-        "05-processo/${DATA}_retrospectiva.json"
+        "05-processo/${DATA}_retrospectiva.json",
+        "05-processo/${DATA}_metricas-auditoria.json",
+        "05-processo/${DATA}_METRICAS_AUDITORIA.md"
       ],
       "command": [
         "uv",

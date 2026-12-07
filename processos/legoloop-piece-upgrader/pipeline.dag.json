@@ -1,0 +1,207 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-piece-upgrader",
+  "name": "legoloop-piece-upgrader",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-07",
+  "description": "Processo canônico de elevação de peça para o Padrão Ouro com diagnóstico mecânico, reescrita e gate final.",
+  "upstream_signatures": {
+    "template_peca": "docs/templates/TEMPLATE_PIECE_UNIT.json",
+    "skill": "skills/legoloop-piece-upgrader/SKILL.md"
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 1,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 900,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_diagnostico",
+      "name": "Diagnóstico mecânico de lacunas e nota atual da peça",
+      "nature": "micro",
+      "type": "script",
+      "command": [
+        "legoloop",
+        "upgrade",
+        "$ALVO",
+        "--diagnose",
+        "--json"
+      ],
+      "ref": "legoloop upgrade --diagnose",
+      "routing": {
+        "mode": "manual",
+        "harness": "legoloop",
+        "via": "oficial",
+        "model": "none",
+        "effort": "low",
+        "fallback": "none"
+      },
+      "timeout_sec": 180,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "docs/templates/TEMPLATE_PIECE_UNIT.json"
+      ],
+      "context_out": [
+        "out/01_diagnostico_upgrade.json"
+      ],
+      "output": {
+        "artifact": "out/01_diagnostico_upgrade.json",
+        "gate": "exit_code == 0"
+      },
+      "spec_ref": "AC-PU-01",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 2,
+        "timeout_seconds": 180
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "n02_elevar_peca",
+      "name": "Reescrita e elevação da peça para o Padrão Ouro",
+      "nature": "micro",
+      "type": "skill",
+      "ref": "skills/legoloop-piece-upgrader",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 600,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/01_diagnostico_upgrade.json",
+        "docs/templates/TEMPLATE_PIECE_UNIT.json"
+      ],
+      "context_out": [
+        "out/02_peca_elevada.md"
+      ],
+      "output": {
+        "artifact": "out/02_peca_elevada.md",
+        "gate": "file_exists('out/02_peca_elevada.md')"
+      },
+      "spec_ref": "AC-PU-02",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 600
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/02_peca_elevada.md')"
+      },
+      "depends_on": [
+        "n01_diagnostico"
+      ]
+    },
+    {
+      "id": "n03_aplicar_gate",
+      "name": "Aplicação do gate mecânico de aprovação Padrão Ouro",
+      "nature": "micro",
+      "type": "script",
+      "command": [
+        "legoloop",
+        "upgrade",
+        "$ALVO",
+        "--apply",
+        "--json"
+      ],
+      "ref": "legoloop upgrade --apply",
+      "routing": {
+        "mode": "manual",
+        "harness": "legoloop",
+        "via": "oficial",
+        "model": "none",
+        "effort": "low",
+        "fallback": "none"
+      },
+      "timeout_sec": 180,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/02_peca_elevada.md"
+      ],
+      "context_out": [
+        "out/upgrade_result.json"
+      ],
+      "output": {
+        "artifact": "out/upgrade_result.json",
+        "gate": "file_exists('out/upgrade_result.json') && exit_code == 0"
+      },
+      "spec_ref": "AC-PU-03",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 2,
+        "timeout_seconds": 180
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/upgrade_result.json') && exit_code == 0"
+      },
+      "depends_on": [
+        "n02_elevar_peca"
+      ]
+    }
+  ]
+}

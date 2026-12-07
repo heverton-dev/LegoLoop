@@ -112,7 +112,7 @@ func TestConfirmarModoResolveCaminhoRelativoPelaRaiz(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(raiz, filepath.FromSlash(rel)), []byte("# spec v8\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	cfg := Config{Modo: "harness", Via: ViaCLI, Dest: t.TempDir(), Mestre: filepath.Join(raiz, filepath.FromSlash(rel))}
+	cfg := Config{Origem: string(OrigemDescoberta), Modo: "harness", Via: ViaCLI, Dest: t.TempDir(), Mestre: filepath.Join(raiz, filepath.FromSlash(rel))}
 	if _, err := Iniciar(context.Background(), cfg, depsDeTeste(t, &roteiro{})); err != nil {
 		t.Fatal(err)
 	}

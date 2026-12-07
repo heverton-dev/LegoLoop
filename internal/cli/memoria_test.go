@@ -27,7 +27,7 @@ func iniciarHarness(t *testing.T, onda string) int {
 	if err := os.WriteFile(mestre, []byte("# v8\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	code, _, _ := rodarOnda(t, "studio-apps", "iniciar", "--modo", "harness", "--onda", onda, "--mestre", mestre)
+	code, _, _ := rodarOnda(t, "studio-apps", "iniciar", "--origem", "descoberta", "--modo", "harness", "--onda", onda, "--mestre", mestre)
 	return code
 }
 

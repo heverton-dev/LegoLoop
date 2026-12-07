@@ -59,8 +59,10 @@ def main() -> int:
     campanha = briefing.get("campanha", proj.name)
     promovidos = []
     arqs_promovidos: set[str] = set()
-    ent_9x16 = proj / "04-entrega" / "com-preco" / "9x16"
-    prod_cp = proj / "03-producao" / "com-preco"
+    versoes_ok = C.descobrir_versoes_producao(proj / "03-producao") or ["com-preco/com-preco-cheio", "com-preco"]
+    versao_ref = next((v for v in versoes_ok if C.eh_versao_com_preco(v)), versoes_ok[0])
+    ent_9x16 = proj / "04-entrega" / versao_ref / "9x16"
+    prod_cp = proj / "03-producao" / versao_ref
     if prod_cp.is_dir():
         for pdir in sorted(p for p in prod_cp.iterdir() if p.is_dir()):
             aud_p = pdir / "auditoria.json"
@@ -79,7 +81,7 @@ def main() -> int:
                     pngs[0],
                     campanha,
                     descricao=f"Arquétipo {arq_grid} validado para {pdir.name} (9:16)",
-                    metadados={"formato": "9x16", "versao": "com-preco", "arquetipo_grid": arq_grid},
+                    metadados={"formato": "9x16", "versao": versao_ref, "arquetipo_grid": arq_grid},
                 )
             )
     if not promovidos and ent_9x16.is_dir():
@@ -90,8 +92,8 @@ def main() -> int:
                     f"Capa {campanha}",
                     c_png,
                     campanha,
-                    descricao="Capa aprovada 9:16 com preço no padrão editorial escuro",
-                    metadados={"formato": "9x16", "versao": "com-preco"},
+                    descricao="Capa aprovada 9:16 no padrão editorial escuro",
+                    metadados={"formato": "9x16", "versao": versao_ref},
                 )
             )
 
@@ -115,7 +117,14 @@ def main() -> int:
         artefatos={"retrospectiva": str(out.relative_to(proj))},
         decisao="Retrospectiva final concluída e componentes promovidos.",
     )
-    print(json.dumps({"ok": True, "retrospectiva": str(out), "promovidos": len(promovidos)}, ensure_ascii=False))
+    res_metricas = C._metricas_mod().consolidar_metricas(proj)
+    retro["metricas_auditoria"] = {
+        "json": str(Path(res_metricas["json"]).relative_to(proj)).replace("\\", "/"),
+        "markdown": str(Path(res_metricas["markdown"]).relative_to(proj)).replace("\\", "/"),
+        "resumo": res_metricas["resumo"],
+    }
+    out.write_text(json.dumps(retro, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(json.dumps({"ok": True, "retrospectiva": str(out), "promovidos": len(promovidos), "metricas": res_metricas["resumo"]}, ensure_ascii=False))
     return 0
 
 

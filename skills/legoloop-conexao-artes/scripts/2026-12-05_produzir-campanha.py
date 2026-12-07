@@ -117,6 +117,97 @@ def _resolver_caminho_ativo(proj: Path, arq_str: str) -> Path | None:
     return None
 
 
+def _buscar_planta_biblioteca(aid: str) -> dict[str, Any] | None:
+    if not aid.startswith("anatomia_"):
+        return None
+    try:
+        achados = C.buscar_biblioteca_fts5(f"composicoes {aid}", limite=25)
+    except Exception:
+        return None
+    for item in achados:
+        meta = item.get("metadados") or {}
+        if meta.get("arquetipo_id") == aid and isinstance(meta.get("planta_formatos"), dict):
+            return {
+                "arquetipo_id": aid,
+                "formatos": meta["planta_formatos"],
+                "ui_detectada": meta.get("ui_detectada") or {},
+                "luz_sombra": meta.get("luz_sombra") or {},
+                "paleta": meta.get("paleta") or {},
+            }
+    return None
+
+
+def _carregar_plantas_anatomia(proj: Path, anat_ap: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Indexa plantas 9:16/4:5/1:1 em 02-conceito/anatomia/json e anatomia-aprovada.json."""
+    plantas: dict[str, dict[str, Any]] = {}
+    json_dir = proj / "02-conceito" / "anatomia" / "json"
+    if json_dir.is_dir():
+        for jp in sorted(json_dir.glob("*.json")):
+            try:
+                doc = json.loads(jp.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError):
+                continue
+            aid = str(doc.get("arquetipo_id") or "")
+            if aid and isinstance(doc.get("formatos"), dict):
+                plantas[aid] = doc
+    for doc in anat_ap.get("anatomias") or []:
+        if not isinstance(doc, dict):
+            continue
+        aid = str(doc.get("arquetipo_id") or "")
+        if aid and isinstance(doc.get("formatos"), dict):
+            plantas.setdefault(aid, doc)
+    return plantas
+
+
+def _resolver_metricas_planta(fmt_id: str, m_base: dict[str, Any], peca: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """Combina métricas base com caixas/planos medidos da planta anatômica, se houver."""
+    m = dict(m_base)
+    m.update({
+        "planta_ativa": False, "oferta_aberta": False,
+        "tit_cx": 540, "card_x": None, "card_w": 814,
+        "cta_x": 265, "cta_w": 550, "logo_x": 540, "logo_w": 240, "legal_x": 540,
+    })
+    planta = peca.get("planta_anatomia")
+    pf = (planta.get("formatos") or {}).get(fmt_id) if isinstance(planta, dict) else None
+    if not isinstance(pf, dict):
+        return m, None
+
+    W, H = int(pf.get("largura") or 1080), int(pf.get("altura") or m["h"])
+    tx0, ty0, tx1, ty1 = pf.get("titulo") or [96, m["tit_y"] - 40, W - 96, m["sub_y"] + 24]
+    tit_h = max(80, int(ty1) - int(ty0))
+    if tit_h < 130:
+        m["tit_sz"] = min(m["tit_sz"], 32)
+        m["tit_lead"] = min(m["tit_lead"], 38)
+        m["sub_sz"] = min(m["sub_sz"], 18)
+    m["tit_cx"] = (int(tx0) + int(tx1)) // 2
+    m["tit_y"] = max(int(ty0) + m["tit_sz"], min(int(ty1) - 46, int(ty0) + round(tit_h * 0.38)))
+    m["sub_y"] = min(int(ty1) - 12, m["tit_y"] + m["tit_lead"] + 34)
+
+    ox0, oy0, ox1, oy1 = pf.get("oferta") or [133, m["card_y"], 947, m["card_y"] + m["card_h"]]
+    m["card_x"] = int(ox0)
+    m["card_w"] = max(360, int(ox1) - int(ox0))
+    m["card_y"] = int(oy0)
+    m["card_h"] = max(170, int(oy1) - int(oy0))
+
+    cx0, cy0, cx1, cy1 = pf.get("cta") or [265, m["cta_y"], 815, m["cta_y"] + m["cta_h"]]
+    m["cta_x"] = int(cx0)
+    m["cta_w"] = max(320, int(cx1) - int(cx0))
+    m["cta_y"] = int(cy0)
+    m["cta_h"] = max(52, min(96, int(cy1) - int(cy0)))
+
+    lx, ly, lw = pf.get("logo") or [540, m["logo_y"], 240]
+    m["logo_x"], m["logo_y"], m["logo_w"] = int(lx), int(ly), max(140, int(lw))
+
+    gx0, gy0, gx1, _ = pf.get("legal") or [96, m["leg_y"] - 18, W - 96, H - m["fb"] - 10]
+    m["legal_x"] = (int(gx0) + int(gx1)) // 2
+    m["leg_y"] = max(m["cta_y"] + m["cta_h"] + 22, min(H - m["fb"] - 42, int(gy0) + 18))
+
+    ui = planta.get("ui_detectada") or {}
+    m["planta_ativa"] = True
+    m["oferta_aberta"] = bool(ui.get("oferta_aberta_sem_card"))
+    return m, pf
+
+
 def _coletar_pecas_briefing(
     proj: Path,
     briefing: dict[str, Any],
@@ -142,12 +233,37 @@ def _coletar_pecas_briefing(
         return res
 
     capa_cp = copy_pecas.get("00_capa") or {}
+    anat_p = proj / "02-conceito" / "anatomia-aprovada.json"
+    cardapio_idx: dict[str, str] = {}
+    anat_ap: dict[str, Any] = {}
+    if anat_p.is_file():
+        anat_ap = json.loads(anat_p.read_text(encoding="utf-8"))
+        for item in anat_ap.get("cardapio_ofertas") or []:
+            cod = str(item.get("codigo") or "")
+            arq_rec = str(item.get("aprovado") or item.get("recomendado") or "")
+            if cod and arq_rec:
+                cardapio_idx[cod] = arq_rec
+    plantas_idx = _carregar_plantas_anatomia(proj, anat_ap)
+    ent_p = proj / "00-briefing" / "inputs-entrevista.json"
+    ent = json.loads(ent_p.read_text(encoding="utf-8")) if ent_p.is_file() else {}
+
+    def _planta_para(aid: str) -> dict[str, Any] | None:
+        if aid not in plantas_idx:
+            ach = _buscar_planta_biblioteca(aid)
+            if ach:
+                plantas_idx[aid] = ach
+        return plantas_idx.get(aid)
+
+    arq_capa = str(cardapio_idx.get("00_capa") or capa_cp.get("arquetipo_grid") or "capa_heroica")
+    capa_parc = capa_cp.get("parcelamento") or C.calcular_parcelamento(None, ent.get("capa_parcelamento") if isinstance(ent.get("capa_parcelamento"), dict) else None, ent)
     pecas: list[dict[str, Any]] = [
         {
             "codigo": "00_capa",
             "tipo": "capa",
-            "arquetipo_grid": capa_cp.get("arquetipo_grid", "capa_heroica"),
+            "arquetipo_grid": arq_capa,
+            "planta_anatomia": _planta_para(arq_capa),
             "copy_com_preco": capa_cp.get("copy_com_preco") or {"headline": campanha, "subtitulo": slogan, "cta": "CONHECER AS CONDIÇÕES"},
+            "copy_com_preco_parcelado": capa_cp.get("copy_com_preco_parcelado"),
             "copy_sem_preco": capa_cp.get("copy_sem_preco") or {"headline": "INTEGRAÇÃO CIRÚRGICA COMPLETA", "subtitulo": slogan, "cta": "CONHECER A LINHA", "objetivo_clinico": "Previsibilidade clínica"},
             "linhas": capa_cp.get("itens") or ["Implantes Linha Completa", "Kits Cirúrgicos", "Componentes Protéticos"],
             "tem_faixas": False,
@@ -155,13 +271,15 @@ def _coletar_pecas_briefing(
             "por_label": "CONDIÇÕES ESPECIAIS",
             "preco": "CONSULTE",
             "bruto": "",
+            "elegivel_parcelado": bool(capa_parc.get("elegivel")),
+            "parcelamento": capa_parc,
             "ativos_peca": _ativos_da_peca("00_capa"),
         }
     ]
 
     conteudo = (briefing.get("dados") or {}).get("conteudo") or {}
     idx = 0
-    anterior = "capa_heroica"
+    anterior = arq_capa
     if isinstance(conteudo, dict):
         for chave, val in conteudo.items():
             if not isinstance(val, list):
@@ -177,22 +295,26 @@ def _coletar_pecas_briefing(
                 linhas = _formatar_linhas_oferta(itens, faixas)
                 if not linhas:
                     linhas = [str(reg.get("titulo") or pid)]
-                arq = str(cp.get("arquetipo_grid") or "")
+                arq = str(cardapio_idx.get(pid) or cp.get("arquetipo_grid") or "")
                 if not arq or arq == anterior:
                     pool = ["tabela_faixas", "badge_economia", "grade_interfaces"] if faixas else ["split_assimetrico", "destaque_lateral", "combo_modular"]
                     arq = next((c for c in pool if c != anterior), ARQUETIPOS_ORDEM[(idx + 1) % len(ARQUETIPOS_ORDEM)])
                 anterior = arq
                 tit = str(reg.get("titulo") or reg.get("nome") or pid).upper()
                 desc = str(reg.get("desconto") or "OFERTA").upper()
-                preco = _formatar_moeda(reg.get("preco") or reg.get("valor") or reg.get("preco_combo") or "CONSULTE")
+                preco_raw = reg.get("preco") or reg.get("valor") or reg.get("preco_combo") or "CONSULTE"
+                preco = _formatar_moeda(preco_raw)
                 bruto = _formatar_moeda(reg.get("bruto_total") or reg.get("valor_bruto") or "")
                 grupo = str(reg.get("grupo") or "CONDIÇÃO ESPECIAL").upper()
+                parc = cp.get("parcelamento") or C.calcular_parcelamento(preco_raw, reg, ent)
                 pecas.append(
                     {
                         "codigo": pid,
                         "tipo": "promocional",
                         "arquetipo_grid": arq,
+                        "planta_anatomia": _planta_para(arq),
                         "copy_com_preco": cp.get("copy_com_preco") or {"headline": tit, "subtitulo": f"{campanha} · {grupo}", "cta": "GARANTIR CONDIÇÃO"},
+                        "copy_com_preco_parcelado": cp.get("copy_com_preco_parcelado") or ({"headline": tit, "subtitulo": str(parc.get("condicao") or grupo), "cta": "GARANTIR PARCELAMENTO"} if parc.get("elegivel") else None),
                         "copy_sem_preco": cp.get("copy_sem_preco") or {"headline": f"SOLUÇÃO CLÍNICA · {tit}", "subtitulo": f"{grupo} · {slogan}", "cta": "CONHECER DETALHES", "objetivo_clinico": f"Integração clínica em {tit.lower()}"},
                         "linhas": linhas,
                         "tem_faixas": bool(faixas),
@@ -200,6 +322,8 @@ def _coletar_pecas_briefing(
                         "por_label": "POR APENAS" if not faixas else "CONDIÇÃO",
                         "preco": preco,
                         "bruto": f"DE {bruto}" if bruto else "",
+                        "elegivel_parcelado": bool(parc.get("elegivel")),
+                        "parcelamento": parc,
                         "ativos_peca": _ativos_da_peca(pid),
                     }
                 )
@@ -229,6 +353,8 @@ def _compor_herois_peca(
     m: dict[str, Any],
     arquetipo: str,
     dx: int,
+    planta: dict[str, Any] | None = None,
+    pf: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, list[str]]]:
     cams: list[dict[str, Any]] = []
     grupos: dict[str, list[str]] = {"02_ILUMINACAO": [], "03_SOMBRAS": [], "04_PRODUTOS": []}
@@ -244,13 +370,32 @@ def _compor_herois_peca(
     else:
         cx_base, alvo_base = 540, 420 * k
 
+    planos_pf = (pf or {}).get("herois") or []
+    luz = (planta or {}).get("luz_sombra") or {}
+    dx_som = int((luz.get("deslocamento_sombra_px") or [0, 14])[0]) if planos_pf else 0
+    op_som = min(0.75, max(0.30, float(luz.get("opacidade_sombra", 0.45)))) if planos_pf else 0.45
+
     n = min(len(ativos_peca), 3)
     offsets_x = [0] if n == 1 else ([-115, 115] if n == 2 else [0, -165, 165])
+    offsets_rel = [0.0] if n == 1 else ([-0.36, 0.36] if n == 2 else [0.0, -0.44, 0.44])
     for i, at in enumerate(ativos_peca[:3]):
         escala_fator = 1.0 if i == 0 else 0.76
-        cx = cx_base + round(offsets_x[i] * k)
-        cy = cy_base + (0 if i == 0 else round(24 * k))
-        alvo = alvo_base * escala_fator
+        op_heroi = 1.0
+        if i < len(planos_pf):
+            p = planos_pf[i]
+            cx, cy = int(p["cx"]), int(p["cy"])
+            alvo = max(180.0, float(p["larg_w"]))
+            escala_fator = max(0.55, alvo / max(180.0, float(planos_pf[0]["larg_w"])))
+            op_heroi = float(p.get("opacidade", 1.0))
+        elif planos_pf:
+            p0 = planos_pf[0]
+            alvo = max(180.0, float(p0["larg_w"]) * escala_fator)
+            cx = max(140, min(940, int(p0["cx"]) + round(offsets_rel[i] * float(p0["larg_w"]))))
+            cy = int(p0["cy"]) + (0 if i == 0 else round(24 * k))
+        else:
+            cx = cx_base + round(offsets_x[i] * k)
+            cy = cy_base + (0 if i == 0 else round(24 * k))
+            alvo = alvo_base * escala_fator
         scale = _escala_para_alvo(at["path_abs"], alvo)
 
         luz_nm = f"LUZ-ATIVO-0{i+1}"
@@ -277,21 +422,24 @@ def _compor_herois_peca(
             {
                 "nome": som_nm,
                 "cmd": "shape.create",
-                "props": {"name": som_nm, "blend": "Multiply", "opacity": 0.45},
+                "props": {"name": som_nm, "blend": "Multiply", "opacity": op_som},
                 "params": C.deslocar_params_artboard(
                     "shape.create",
-                    {"kind": "ellipse", "rect": [cx - rw_s, cy + round(155 * k), rw_s * 2, rh_s], "fill": "#030816"},
+                    {"kind": "ellipse", "rect": [cx - rw_s + dx_som, cy + round(155 * k * escala_fator), rw_s * 2, rh_s], "fill": "#030816"},
                     dx,
                 ),
             }
         )
         grupos["03_SOMBRAS"].append(som_nm)
 
+        prod_props: dict[str, Any] = {"name": prod_nm}
+        if op_heroi < 0.99:
+            prod_props["opacity"] = op_heroi
         cams.append(
             {
                 "nome": prod_nm,
                 "cmd": "file.placeEmbedded",
-                "props": {"name": prod_nm},
+                "props": prod_props,
                 "params": C.deslocar_params_artboard(
                     "file.placeEmbedded",
                     {"path": at["path_abs"], "scale": scale, "fit": False, "smartObject": True, "center": [cx, cy]},
@@ -315,8 +463,16 @@ def _compor_grid_arquetipo(
     painel_fill = dna.get("painel_fill", "#0D1420")
     painel_borda = dna.get("painel_borda", "#253652")
     card_cams: list[dict[str, Any]] = []
+    x_preco = 760
 
-    if arq == "pilha_diagonal_arco_s":
+    if m.get("planta_ativa"):
+        ox0, cw = int(m["card_x"]), int(m["card_w"])
+        x_txt = ox0 + 34
+        x_preco = min(ox0 + cw - 92, ox0 + int(cw * 0.72))
+        if arq != "pilha_diagonal_arco_s" and not m.get("oferta_aberta"):
+            card_cams.append({"nome": "07_PAINEL-UNICO", "cmd": "shape.create", "params": {"kind": "rect", "rect": [ox0, cy, cw, ch], "fill": painel_fill, "stroke": {"color": painel_borda, "width": 1}, "radii": 18}})
+            card_cams.append({"nome": "07_DIVISORIA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [ox0 + int(cw * 0.50), cy + 34, 2, max(24, ch - 68)], "fill": "#253652"}})
+    elif arq == "pilha_diagonal_arco_s":
         x_txt = 130
     elif arq == "split_assimetrico":
         card_cams.append({"nome": "07_PAINEL-SPLIT-ESQ", "cmd": "shape.create", "params": {"kind": "rect", "rect": [100, cy, 420, ch], "fill": painel_fill, "stroke": {"color": painel_borda, "width": 1}, "radii": 20}})
@@ -337,32 +493,49 @@ def _compor_grid_arquetipo(
         card_cams.append({"nome": "07_DIVISORIA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [556, cy + 38, 2, ch - 76], "fill": "#253652"}})
         x_txt = 179
 
+    passo_item = min(m["item_gap"], 54, max(28, (ch - 72) // max(1, min(4, len(peca["linhas"])))))
     for i, it_txt in enumerate(peca["linhas"][:4]):
         card_cams.append(
             {
                 "nome": f"05_ITEM-0{i+1}",
                 "cmd": "type.create",
                 "props": {"name": f"05_ITEM-0{i+1}"},
-                "params": {"x": x_txt, "y": cy + 52 + i * min(m["item_gap"], 54), "text": it_txt[:34], "font": "Roboto", "weight": 500, "size": max(18, m["item_sz"] - 2), "color": "#FFFFFF", "align": "left"},
+                "params": {"x": x_txt, "y": cy + 52 + i * passo_item, "text": it_txt[:34], "font": "Roboto", "weight": 500, "size": max(18, m["item_sz"] - 2), "color": "#FFFFFF", "align": "left"},
             }
         )
 
-    if versao == "com-preco":
-        card_cams.extend(
-            [
-                {"nome": "05_DESCONTO-TAG", "cmd": "type.create", "props": {"name": "05_DESCONTO-TAG"}, "params": {"x": 760, "y": cy + int(ch * 0.28), "text": peca["desconto"][:18], "font": "JetBrains Mono", "weight": 700, "size": m["desc_sz"], "color": "#D9BC6E", "align": "center"}},
-                {"nome": "05_POR-LABEL", "cmd": "type.create", "props": {"name": "05_POR-LABEL"}, "params": {"x": 760, "y": cy + int(ch * 0.48), "text": peca["por_label"], "font": "Roboto", "weight": 400, "size": 17, "color": "#DCE3EC", "align": "center"}},
-                {"nome": "05_PRECO-LIQUIDO", "cmd": "type.create", "props": {"name": "05_PRECO-LIQUIDO"}, "params": {"x": 760, "y": cy + int(ch * 0.69), "text": peca["preco"], "font": "Roboto", "weight": 900, "size": m["preco_sz"], "color": "#FFFFFF", "align": "center"}},
-            ]
-        )
-        if peca.get("bruto"):
-            card_cams.append({"nome": "05_BRUTO-TOTAL", "cmd": "type.create", "props": {"name": "05_BRUTO-TOTAL"}, "params": {"x": x_txt, "y": cy + ch - 40, "text": peca["bruto"], "font": "JetBrains Mono", "weight": 400, "size": 20, "color": "#94A3B8", "align": "left"}})
+    if C.eh_versao_com_preco(versao):
+        if C.eh_versao_parcelada(versao):
+            parc = peca.get("parcelamento") or C.calcular_parcelamento(peca.get("preco"), peca, {})
+            tag_topo = str(peca.get("desconto") or "PARCELADO")[:18]
+            por_lbl = str(parc.get("por_label") or "PARCELAMENTO")[:22]
+            dest_parc = str(parc.get("destaque") or peca.get("preco") or "CONSULTE")[:20]
+            sub_parc = str(parc.get("sub_parcela") or peca.get("bruto") or "")[:36]
+            card_cams.extend(
+                [
+                    {"nome": "05_DESCONTO-TAG", "cmd": "type.create", "props": {"name": "05_DESCONTO-TAG"}, "params": {"x": x_preco, "y": cy + int(ch * 0.28), "text": tag_topo, "font": "JetBrains Mono", "weight": 700, "size": m["desc_sz"], "color": "#D9BC6E", "align": "center"}},
+                    {"nome": "05_POR-LABEL", "cmd": "type.create", "props": {"name": "05_POR-LABEL"}, "params": {"x": x_preco, "y": cy + int(ch * 0.48), "text": por_lbl, "font": "Roboto", "weight": 400, "size": 17, "color": "#DCE3EC", "align": "center"}},
+                    {"nome": "05_PRECO-LIQUIDO", "cmd": "type.create", "props": {"name": "05_PRECO-LIQUIDO"}, "params": {"x": x_preco, "y": cy + int(ch * 0.69), "text": dest_parc, "font": "Roboto", "weight": 900, "size": max(28, m["preco_sz"] - 6), "color": "#FFFFFF", "align": "center"}},
+                ]
+            )
+            if sub_parc:
+                card_cams.append({"nome": "05_BRUTO-TOTAL", "cmd": "type.create", "props": {"name": "05_BRUTO-TOTAL"}, "params": {"x": x_txt, "y": cy + ch - 40, "text": sub_parc, "font": "JetBrains Mono", "weight": 400, "size": 18, "color": "#94A3B8", "align": "left"}})
+        else:
+            card_cams.extend(
+                [
+                    {"nome": "05_DESCONTO-TAG", "cmd": "type.create", "props": {"name": "05_DESCONTO-TAG"}, "params": {"x": x_preco, "y": cy + int(ch * 0.28), "text": peca["desconto"][:18], "font": "JetBrains Mono", "weight": 700, "size": m["desc_sz"], "color": "#D9BC6E", "align": "center"}},
+                    {"nome": "05_POR-LABEL", "cmd": "type.create", "props": {"name": "05_POR-LABEL"}, "params": {"x": x_preco, "y": cy + int(ch * 0.48), "text": peca["por_label"], "font": "Roboto", "weight": 400, "size": 17, "color": "#DCE3EC", "align": "center"}},
+                    {"nome": "05_PRECO-LIQUIDO", "cmd": "type.create", "props": {"name": "05_PRECO-LIQUIDO"}, "params": {"x": x_preco, "y": cy + int(ch * 0.69), "text": peca["preco"], "font": "Roboto", "weight": 900, "size": m["preco_sz"], "color": "#FFFFFF", "align": "center"}},
+                ]
+            )
+            if peca.get("bruto"):
+                card_cams.append({"nome": "05_BRUTO-TOTAL", "cmd": "type.create", "props": {"name": "05_BRUTO-TOTAL"}, "params": {"x": x_txt, "y": cy + ch - 40, "text": peca["bruto"], "font": "JetBrains Mono", "weight": 400, "size": 20, "color": "#94A3B8", "align": "left"}})
     else:
         obj = str((peca.get("copy_sem_preco") or {}).get("objetivo_clinico") or "INTEGRAÇÃO CLÍNICA").upper()
         card_cams.extend(
             [
-                {"nome": "05_OBJETIVO-TAG", "cmd": "type.create", "props": {"name": "05_OBJETIVO-TAG"}, "params": {"x": 760, "y": cy + int(ch * 0.34), "text": "OBJETIVO CLÍNICO", "font": "JetBrains Mono", "weight": 700, "size": 22, "color": "#D9BC6E", "align": "center"}},
-                {"nome": "05_OBJETIVO-DESC", "cmd": "type.create", "props": {"name": "05_OBJETIVO-DESC"}, "params": {"x": 760, "y": cy + int(ch * 0.60), "text": _quebrar_2_linhas(obj[:42], 20), "font": "Roboto", "weight": 700, "size": 22, "color": "#FFFFFF", "align": "center"}},
+                {"nome": "05_OBJETIVO-TAG", "cmd": "type.create", "props": {"name": "05_OBJETIVO-TAG"}, "params": {"x": x_preco, "y": cy + int(ch * 0.34), "text": "OBJETIVO CLÍNICO", "font": "JetBrains Mono", "weight": 700, "size": 22, "color": "#D9BC6E", "align": "center"}},
+                {"nome": "05_OBJETIVO-DESC", "cmd": "type.create", "props": {"name": "05_OBJETIVO-DESC"}, "params": {"x": x_preco, "y": cy + int(ch * 0.60), "text": _quebrar_2_linhas(obj[:42], 20), "font": "Roboto", "weight": 700, "size": 22, "color": "#FFFFFF", "align": "center"}},
             ]
         )
 
@@ -379,7 +552,7 @@ def _camadas_prancheta(
     briefing: dict[str, Any],
     dna: dict[str, Any],
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
-    m = LAYOUT_FMT[fmt_id]
+    m, pf = _resolver_metricas_planta(fmt_id, LAYOUT_FMT[fmt_id], peca)
     W, H = 1080, m["h"]
     peso_tit = dna.get("titulo_peso", 300)
     legal = briefing.get("capa", {}).get("legal", "© Todos os direitos reservados a Conexão Sistema de Próteses LTDA.")
@@ -395,15 +568,20 @@ def _camadas_prancheta(
     ]
     grupos_map: dict[str, list[str]] = {"01_FUNDO": ["FUNDO-GRADIENTE"]}
 
-    herois_cams, herois_grps = _compor_herois_peca(peca["ativos_peca"], m, peca["arquetipo_grid"], dx)
+    herois_cams, herois_grps = _compor_herois_peca(peca["ativos_peca"], m, peca["arquetipo_grid"], dx, peca.get("planta_anatomia"), pf)
     camadas.extend(herois_cams)
     grupos_map.update(herois_grps)
 
-    cp = peca["copy_com_preco"] if versao == "com-preco" else peca["copy_sem_preco"]
+    if C.eh_versao_parcelada(versao):
+        cp = peca.get("copy_com_preco_parcelado") or peca["copy_com_preco"]
+    elif C.eh_versao_com_preco(versao):
+        cp = peca["copy_com_preco"]
+    else:
+        cp = peca["copy_sem_preco"]
     tit_txt = _quebrar_2_linhas(str(cp.get("headline", peca["codigo"])).upper())
     sub_txt = str(cp.get("subtitulo", ""))[:64]
     align_tit = "left" if peca["arquetipo_grid"] == "destaque_lateral" else "center"
-    x_tit = 110 if align_tit == "left" else 540
+    x_tit = 110 if align_tit == "left" else m["tit_cx"]
 
     camadas.append(
         {
@@ -442,11 +620,12 @@ def _camadas_prancheta(
     camadas.extend(card_cams)
     grupos_map["06_CARD-OFERTA"] = card_nomes
 
-    cta_y, cta_h = m["cta_y"], m["cta_h"]
-    cta_txt = str(cp.get("cta") or ("GARANTIR CONDIÇÃO" if versao == "com-preco" else "CONHECER DETALHES"))
+    cta_y, cta_h, cta_x, cta_w = m["cta_y"], m["cta_h"], m["cta_x"], m["cta_w"]
+    cta_default = "GARANTIR CONDIÇÃO" if C.eh_versao_com_preco(versao) else "CONHECER DETALHES"
+    cta_txt = str(cp.get("cta") or cta_default)
     cta_cams = [
-        {"nome": "CTA-PILULA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [265, cta_y, 550, cta_h], "fill": "#D9BC6E", "radii": cta_h // 2}},
-        {"nome": "CTA-TEXTO", "cmd": "type.create", "props": {"name": "CTA-TEXTO"}, "params": {"x": 540, "y": cta_y + round(cta_h * 0.63), "text": cta_txt, "font": "Roboto", "weight": 800, "size": m["cta_sz"], "color": "#0B1B3A", "align": "center"}},
+        {"nome": "CTA-PILULA", "cmd": "shape.create", "params": {"kind": "rect", "rect": [cta_x, cta_y, cta_w, cta_h], "fill": "#D9BC6E", "radii": cta_h // 2}},
+        {"nome": "CTA-TEXTO", "cmd": "type.create", "props": {"name": "CTA-TEXTO"}, "params": {"x": cta_x + cta_w // 2, "y": cta_y + round(cta_h * 0.63), "text": cta_txt, "font": "Roboto", "weight": 800, "size": m["cta_sz"], "color": "#0B1B3A", "align": "center"}},
     ]
     for cc in cta_cams:
         cc["params"] = C.deslocar_params_artboard(cc["cmd"], cc["params"], dx)
@@ -456,8 +635,8 @@ def _camadas_prancheta(
     acab_cams = [
         {"nome": "FILETE-TOPO", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, 0, W, m["ft"]], "fill": C.FILL_FILETE_DOURADO}},
         {"nome": "FILETE-BASE", "cmd": "shape.create", "params": {"kind": "rect", "rect": [0, H - m["fb"], W, m["fb"]], "fill": C.FILL_FILETE_DOURADO}},
-        {"nome": "LEGAL-DATA", "cmd": "type.create", "props": {"name": "LEGAL-DATA"}, "params": {"x": 540, "y": m["leg_y"], "text": validade, "font": "JetBrains Mono", "weight": 400, "size": 15 if fmt_id != "9x16" else 16, "color": "#94A3B8", "align": "center"}},
-        {"nome": "LEGAL-COPYRIGHT", "cmd": "type.create", "props": {"name": "LEGAL-COPYRIGHT"}, "params": {"x": 540, "y": m["leg_y"] + 28, "text": legal, "font": "Roboto", "weight": 400, "size": 14 if fmt_id != "9x16" else 16, "color": "#94A3B8", "align": "center"}},
+        {"nome": "LEGAL-DATA", "cmd": "type.create", "props": {"name": "LEGAL-DATA"}, "params": {"x": m["legal_x"], "y": m["leg_y"], "text": validade, "font": "JetBrains Mono", "weight": 400, "size": 15 if fmt_id != "9x16" else 16, "color": "#94A3B8", "align": "center"}},
+        {"nome": "LEGAL-COPYRIGHT", "cmd": "type.create", "props": {"name": "LEGAL-COPYRIGHT"}, "params": {"x": m["legal_x"], "y": m["leg_y"] + 28, "text": legal, "font": "Roboto", "weight": 400, "size": 14 if fmt_id != "9x16" else 16, "color": "#94A3B8", "align": "center"}},
     ]
     for ac in acab_cams:
         ac["params"] = C.deslocar_params_artboard(ac["cmd"], ac["params"], dx)
@@ -465,7 +644,7 @@ def _camadas_prancheta(
     acab_nomes = ["FILETE-TOPO", "FILETE-BASE", "LEGAL-DATA", "LEGAL-COPYRIGHT"]
     logo_oficial = Path(r"F:\02--imagens-de-produtos\00--biblioteca-oficial\logos\2026-12-04_logo-horizontal-negativo.png")
     if logo_oficial.is_file():
-        lg_pos = C.deslocar_params_artboard("file.placeEmbedded", {"path": str(logo_oficial), "scale": round(240 / 3344 * 100, 4), "fit": False, "smartObject": True, "center": [540, m["logo_y"]]}, dx)
+        lg_pos = C.deslocar_params_artboard("file.placeEmbedded", {"path": str(logo_oficial), "scale": round(m["logo_w"] / 3344 * 100, 4), "fit": False, "smartObject": True, "center": [m["logo_x"], m["logo_y"]]}, dx)
         camadas.append({"nome": "06_LOGO-CONEXAO", "cmd": "file.placeEmbedded", "props": {"name": "06_LOGO-CONEXAO"}, "params": lg_pos})
         acab_nomes.append("06_LOGO-CONEXAO")
     grupos_map["08_ACABAMENTO-LEGAL"] = acab_nomes
@@ -539,6 +718,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("projeto")
     ap.add_argument("--filtro", default=None)
+    ap.add_argument("--versoes", default=None, help="todas, sem-preco, com-preco-cheio, com-preco-parcelado ou lista separada por vírgula")
     args_cli = ap.parse_args()
 
     proj = C.garantir_scaffold(args_cli.projeto)
@@ -562,16 +742,22 @@ def main() -> int:
     if args_cli.filtro:
         pecas_planejadas = [p for p in pecas_planejadas if args_cli.filtro in p["codigo"]]
 
-    relatorios = []
-    herois_intrusos_total = 0
+    versoes_alvo = C.resolver_versoes_solicitadas(args_cli.versoes or briefing.get("versoes_solicitadas"))
+    if args_cli.filtro and not args_cli.versoes:
+        versoes_alvo = versoes_alvo[:1]
+
+    relatorios_novos = []
+    herois_intrusos_novos = 0
     repeticao_consecutiva = False
     mapa_pecas = selecao.get("mapa_pecas") or {}
 
-    for versao in ("com-preco", "sem-preco"):
-        if args_cli.filtro and versao != "com-preco":
-            continue
+    for versao in versoes_alvo:
+        slug_v = C.versao_slug(versao)
         arq_anterior = None
+        eh_parc = C.eh_versao_parcelada(versao)
         for peca in pecas_planejadas:
+            if eh_parc and not peca.get("elegivel_parcelado"):
+                continue
             if peca["arquetipo_grid"] == arq_anterior:
                 repeticao_consecutiva = True
             arq_anterior = peca["arquetipo_grid"]
@@ -582,11 +768,12 @@ def main() -> int:
             for f in FORMATOS:
                 cams, pos_t, grps = _camadas_prancheta(f["id"], f["dx"], peca, versao, briefing, dna)
                 pranchetas[f["id"]] = {"camadas": cams, "pos_texto": pos_t, "grupos": grps}
-            nome_base = f"{data}_{peca['codigo']}-{versao}"
+            nome_base = f"{data}_{peca['codigo']}-{slug_v}"
             spec_multi = {
                 "esquema": "legoloop-conexao-artes/spec-artboards/v4",
                 "peca": peca["codigo"],
                 "versao": versao,
+                "versao_slug": slug_v,
                 "arquetipo_grid": peca["arquetipo_grid"],
                 "ativos_usados": [a["codigo"] for a in peca["ativos_peca"]],
                 "heranca_h2": rota_id,
@@ -598,31 +785,55 @@ def main() -> int:
 
             permitidos = set(mapa_pecas.get(peca["codigo"]) or [a["codigo"] for a in peca["ativos_peca"]])
             intrusos = [a["codigo"] for a in peca["ativos_peca"] if a["codigo"] not in permitidos]
-            herois_intrusos_total += len(intrusos)
+            herois_intrusos_novos += len(intrusos)
 
             auditoria = {
                 "peca": peca["codigo"],
                 "versao": versao,
+                "versao_slug": slug_v,
                 "arquetipo_grid": peca["arquetipo_grid"],
+                "planta_parametrica": bool(peca.get("planta_anatomia")),
                 "ativos_usados": [a["codigo"] for a in peca["ativos_peca"]],
                 "herois_intrusos": len(intrusos),
                 "psd": f"{nome_base}.psd",
                 "pranchetas": [f["id"] for f in FORMATOS],
                 "previews": prevs,
-                "preservacao_h2": True,
-                "gradiente_h2_aprovado": True,
+                "preservacao_p5": True,
+                "gradiente_p5_aprovado": True,
                 "aprovado": rc == 0 and len(prevs) == 3 and len(intrusos) == 0,
             }
             (peca_dir / "auditoria.json").write_text(json.dumps(auditoria, ensure_ascii=False, indent=2), encoding="utf-8")
-            relatorios.append(auditoria)
+            relatorios_novos.append(auditoria)
             if rc != 0:
                 return rc
+
+    out_aud = proj / "03-producao" / "auditoria-campanha.json"
+    itens_mesclados: dict[tuple[str, str], dict[str, Any]] = {}
+    if out_aud.is_file() and not args_cli.filtro:
+        try:
+            ant = json.loads(out_aud.read_text(encoding="utf-8"))
+            for r in ant.get("itens") or []:
+                itens_mesclados[(str(r.get("versao", "")), str(r.get("peca", "")))] = r
+        except (OSError, json.JSONDecodeError):
+            pass
+    for r in relatorios_novos:
+        itens_mesclados[(str(r["versao"]), str(r["peca"]))] = r
+    relatorios = list(itens_mesclados.values()) if itens_mesclados else relatorios_novos
+    herois_intrusos_total = sum(int(r.get("herois_intrusos", 0)) for r in relatorios)
+    versoes_geradas = C.descobrir_versoes_producao(proj / "03-producao") or sorted({r["versao"] for r in relatorios})
+    tem_elegivel_parc = any(p.get("elegivel_parcelado") for p in pecas_planejadas)
+    versoes_possiveis = [v for v in C.VERSOES_OFICIAIS if not C.eh_versao_parcelada(v) or tem_elegivel_parc]
+    versoes_pendentes = [v for v in versoes_possiveis if v not in versoes_geradas]
+    versoes_nao_aplicaveis = [v for v in C.VERSOES_OFICIAIS if v not in versoes_possiveis]
 
     consolidado = {
         "esquema": "legoloop-conexao-artes/auditoria-campanha/v4",
         "data": data,
         "rota_herdada": rota_id,
         "fio_condutor": briefing.get("fio_condutor", ""),
+        "versoes_geradas": versoes_geradas,
+        "versoes_pendentes": versoes_pendentes,
+        "versoes_nao_aplicaveis": versoes_nao_aplicaveis,
         "total_psds": len(relatorios),
         "total_pranchetas": len(relatorios) * 3,
         "herois_intrusos": herois_intrusos_total,
@@ -630,7 +841,6 @@ def main() -> int:
         "aprovado": all(r["aprovado"] for r in relatorios) and herois_intrusos_total == 0 and not repeticao_consecutiva,
         "itens": relatorios,
     }
-    out_aud = proj / "03-producao" / "auditoria-campanha.json"
     out_aud.write_text(json.dumps(consolidado, ensure_ascii=False, indent=2), encoding="utf-8")
 
     C.rodar_leia_me(proj, data)
@@ -638,10 +848,11 @@ def main() -> int:
         proj,
         "n04_arte_final",
         "concluido",
-        "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+        "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
         artefatos={"auditoria_campanha": "03-producao/auditoria-campanha.json"},
+        campanha={"versoes_geradas": versoes_geradas, "versoes_pendentes": versoes_pendentes},
     )
-    print(json.dumps({"ok": True, "total_psds": len(relatorios), "total_pranchetas": len(relatorios) * 3, "herois_intrusos": herois_intrusos_total}, ensure_ascii=False))
+    print(json.dumps({"ok": True, "versoes_geradas": versoes_geradas, "versoes_pendentes": versoes_pendentes, "total_psds": len(relatorios), "total_pranchetas": len(relatorios) * 3, "herois_intrusos": herois_intrusos_total}, ensure_ascii=False))
     return 0
 
 

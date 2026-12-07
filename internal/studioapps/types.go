@@ -15,6 +15,10 @@ import (
 var (
 	// ErrModoInvalido indica modo fora de automacao e harness.
 	ErrModoInvalido = errors.New("studioapps: modo deve ser automacao ou harness")
+	// ErrOrigemInvalida indica origem fora de descoberta e processo.
+	ErrOrigemInvalida = errors.New("studioapps: origem deve ser descoberta ou processo")
+	// ErrProcessoDesconhecido indica Processo ausente ou sem DAG e SPEC válidos.
+	ErrProcessoDesconhecido = errors.New("studioapps: Processo ausente ou sem DAG e SPEC validos")
 	// ErrChatDesconhecido indica chat fora do cardápio.
 	ErrChatDesconhecido = errors.New("studioapps: chat fora do cardapio; rode chat-perfil mapear")
 	// ErrContaSemLogin indica conta sem login confirmado no chat.
@@ -44,6 +48,23 @@ const (
 	ModoHarness   Modo = "harness"
 )
 
+// Origem define se o aplicativo nasce de descoberta do zero ou de um Processo canonizado.
+type Origem string
+
+// Origens aceitas.
+const (
+	OrigemDescoberta Origem = "descoberta"
+	OrigemProcesso   Origem = "processo"
+)
+
+// ProcessoCanonico descreve um Processo disponível com DAG e SPEC válidos.
+type ProcessoCanonico struct {
+	Slug      string `json:"slug"`
+	Descricao string `json:"descricao,omitempty"`
+	Spec      string `json:"spec"`
+	DAG       string `json:"dag"`
+}
+
 // Via diz por onde a pergunta chegou ao operador.
 type Via string
 
@@ -63,6 +84,10 @@ type Ref struct {
 // Escolha é o conteúdo de MODO.json (schema studio_modo.v1).
 type Escolha struct {
 	SchemaVersion string `json:"schema_version"`
+	Origem        Origem `json:"origem,omitempty"` // descoberta ou processo
+	Processo      string `json:"processo,omitempty"`
+	SpecOrigem    *Ref   `json:"spec_origem,omitempty"`
+	DAGOrigem     *Ref   `json:"dag_origem,omitempty"`
 	Modo          Modo   `json:"modo"`
 	Via           Via    `json:"via"`
 	ChatID        string `json:"chat_id,omitempty"`         // só no modo automacao
@@ -106,15 +131,19 @@ type Resultado struct {
 	Cancelado bool      `json:"cancelado,omitempty"`
 }
 
-// Config reune a entrada de Iniciar. Modo, Chat e Conta vazios viram perguntas.
+// Config reune a entrada de Iniciar. Origem, Processo, Modo, Chat e Conta vazios viram perguntas.
 type Config struct {
-	Modo   string
-	Chat   string
-	Conta  string
-	Via    Via
-	Dest   string // pasta que recebe MODO.json
-	Mestre string // caminho da spec v8
-	URL    string // url https de um chat sem perfil (vazio pergunta)
+	Origem       string
+	Processo     string
+	SpecProcesso string
+	DAGProcesso  string
+	Modo         string
+	Chat         string
+	Conta        string
+	Via          Via
+	Dest         string // pasta que recebe MODO.json
+	Mestre       string // caminho da spec v8
+	URL          string // url https de um chat sem perfil (vazio pergunta)
 }
 
 // Deps reune as bordas de Iniciar. Campos nulos usam o padrão (agente, cardápio vazio e relógio real).
@@ -124,6 +153,7 @@ type Deps struct {
 	Agora       func() time.Time
 	// Contas lista as contas da pasta de automação. NovoChat mapeia, testa e registra o par de um chat
 	// sem perfil. Com NovoChat nulo, chat fora do cardápio dá ErrChatDesconhecido.
-	Contas   func() ([]browser.PerfilConta, error)
-	NovoChat func(ctx context.Context, chatID, url string, conta browser.PerfilConta) error
+	Contas    func() ([]browser.PerfilConta, error)
+	NovoChat  func(ctx context.Context, chatID, url string, conta browser.PerfilConta) error
+	Processos func() ([]ProcessoCanonico, error)
 }

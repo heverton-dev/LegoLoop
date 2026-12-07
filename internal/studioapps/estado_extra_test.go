@@ -8,18 +8,19 @@ import (
 
 func TestComandosSugeridosParaCadaEtapaEPassoDoApp(t *testing.T) {
 	casos := map[string]string{
-		comandoDaEtapa("o", "modo", ""):                  "studio-apps iniciar --onda o",
-		comandoDaEtapa("o", "sessao-navegador", ""):      "browser-automation verificar --onda o",
-		comandoDaEtapa("o", "discovery", ""):             "studio-discovery executar --onda o",
-		comandoDaEtapa("o", "fabricacao", "harness"):     "studio-apps harness --onda o",
-		comandoDaEtapa("o", "fabricacao", "automacao"):   "studio-creator --onda o",
-		comandoDoApp("o", "agenda", "faltam: uiux"):      "studio-audit uiux --onda o --slug agenda",
-		comandoDoApp("o", "agenda", "faltam: estresse"):  "studio-audit estresse --onda o --slug agenda",
-		comandoDoApp("o", "agenda", "faltam: deploy"):    "studio-deploy --onda o --zip studio-agenda.zip",
-		comandoDoApp("o", "agenda", "faltam: smoke"):     "studio-deploy smoke --onda o --slug agenda",
-		comandoDoApp("o", "agenda", "faltam: catalogo"):  "studio-catalogo registrar --onda o --slug agenda",
-		comandoDoApp("o", "agenda", "faltam: caderno"):   "studio-caderno gerar --onda o --slug agenda",
-		comandoDoApp("o", "agenda", "faltam: aprovacao"): "studio-caderno aprovar --onda o --slug agenda --por OPERADOR",
+		comandoDaEtapa("o", "modo", "", ""):                "studio-apps iniciar --onda o",
+		comandoDaEtapa("o", "sessao-navegador", "", ""):    "browser-automation verificar --onda o",
+		comandoDaEtapa("o", "discovery", "", ""):           "studio-discovery executar --onda o",
+		comandoDaEtapa("o", "discovery", "", "processo"):   "studio-apps preparar-onda --onda o",
+		comandoDaEtapa("o", "fabricacao", "harness", ""):   "studio-apps harness --onda o",
+		comandoDaEtapa("o", "fabricacao", "automacao", ""): "studio-creator --onda o",
+		comandoDoApp("o", "agenda", "faltam: uiux"):        "studio-audit uiux --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: estresse"):    "studio-audit estresse --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: deploy"):      "studio-deploy --onda o --zip studio-agenda.zip",
+		comandoDoApp("o", "agenda", "faltam: smoke"):       "studio-deploy smoke --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: catalogo"):    "studio-catalogo registrar --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: caderno"):     "studio-caderno gerar --onda o --slug agenda",
+		comandoDoApp("o", "agenda", "faltam: aprovacao"):   "studio-caderno aprovar --onda o --slug agenda --por OPERADOR",
 	}
 	for got, quer := range casos {
 		if !strings.Contains(got, quer) {

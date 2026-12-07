@@ -28,8 +28,16 @@ func ConfirmarModo(dest string, esperado Modo, raiz string) (Escolha, error) {
 	if err := e.validar(esperado); err != nil {
 		return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
 	}
-	if err := conferirMestre(e.Mestre, raiz); err != nil {
+	if err := conferirRef(e.Mestre, raiz, "spec mestre"); err != nil {
 		return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+	}
+	if e.Origem == OrigemProcesso {
+		if err := conferirRef(*e.SpecOrigem, raiz, "spec de origem"); err != nil {
+			return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+		}
+		if err := conferirRef(*e.DAGOrigem, raiz, "dag de origem"); err != nil {
+			return Escolha{}, fmt.Errorf("%w: %v", ErrModoAusente, err)
+		}
 	}
 	return e, nil
 }
@@ -37,6 +45,9 @@ func ConfirmarModo(dest string, esperado Modo, raiz string) (Escolha, error) {
 func (e Escolha) validar(esperado Modo) error {
 	if e.SchemaVersion != SchemaModo {
 		return fmt.Errorf("schema_version deve ser %s", SchemaModo)
+	}
+	if err := e.validarOrigem(); err != nil {
+		return err
 	}
 	if e.Modo != ModoAutomacao && e.Modo != ModoHarness {
 		return fmt.Errorf("modo %q desconhecido", e.Modo)
@@ -54,7 +65,24 @@ func (e Escolha) validar(esperado Modo) error {
 	return nil
 }
 
-func conferirMestre(r Ref, raiz string) error {
+func (e Escolha) validarOrigem() error {
+	if e.Origem != "" && e.Origem != OrigemDescoberta && e.Origem != OrigemProcesso {
+		return fmt.Errorf("origem %q desconhecida", e.Origem)
+	}
+	temProc := e.Processo != "" || e.SpecOrigem != nil || e.DAGOrigem != nil
+	if e.Origem == OrigemProcesso {
+		if e.Processo == "" || e.SpecOrigem == nil || e.DAGOrigem == nil {
+			return fmt.Errorf("origem processo exige processo, spec_origem e dag_origem")
+		}
+		return nil
+	}
+	if temProc {
+		return fmt.Errorf("origem descoberta não traz processo, spec_origem nem dag_origem")
+	}
+	return nil
+}
+
+func conferirRef(r Ref, raiz, rotulo string) error {
 	caminho := filepath.FromSlash(r.Caminho)
 	if !filepath.IsAbs(caminho) && raiz != "" {
 		caminho = filepath.Join(raiz, caminho)
@@ -64,7 +92,7 @@ func conferirMestre(r Ref, raiz string) error {
 		return err
 	}
 	if atual.SHA256 != r.SHA256 {
-		return fmt.Errorf("sha256 da spec mestre não confere com o registrado em MODO.json")
+		return fmt.Errorf("sha256 de %s não confere com o registrado em MODO.json", rotulo)
 	}
 	return nil
 }

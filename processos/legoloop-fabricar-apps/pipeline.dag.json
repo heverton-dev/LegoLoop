@@ -1,0 +1,192 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-fabricar-apps",
+  "name": "legoloop-fabricar-apps",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-07",
+  "description": "Processo composto de fabricação de aplicativos: executa o estúdio de aplicativos, canoniza e realiza auditoria atômica.",
+  "upstream_signatures": {
+    "spec": "docs/specs/${DATA}_SPEC_${TEMA}.md",
+    "template_spec": "docs/templates/TEMPLATE_SPEC.md"
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 1,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 3600,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_studio_apps",
+      "name": "Construção ou adaptação de Processo em aplicativo no estúdio",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-studio-apps",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 1800,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "docs/specs/${DATA}_SPEC_${TEMA}.md"
+      ],
+      "context_out": [
+        "CATALOGO_SUITE.json"
+      ],
+      "output": {
+        "artifact": "CATALOGO_SUITE.json",
+        "gate": "file_exists('CATALOGO_SUITE.json')"
+      },
+      "spec_ref": "AC-FA-01",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 1800
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('CATALOGO_SUITE.json')"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "n02_canonizar",
+      "name": "Canonização e fechamento do aplicativo fabricado",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-canonizar",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "CATALOGO_SUITE.json"
+      ],
+      "context_out": [
+        "out/fechamento_result.json"
+      ],
+      "output": {
+        "artifact": "out/fechamento_result.json",
+        "gate": "file_exists('out/fechamento_result.json')"
+      },
+      "spec_ref": "AC-FA-02",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/fechamento_result.json')"
+      },
+      "depends_on": [
+        "n01_studio_apps"
+      ]
+    },
+    {
+      "id": "n03_auditoria_atomica",
+      "name": "Auditoria atômica e veredito do aplicativo",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-auditoria-atomica",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/fechamento_result.json"
+      ],
+      "context_out": [
+        "out/05_veredito.md"
+      ],
+      "output": {
+        "artifact": "out/05_veredito.md",
+        "gate": "file_exists('out/05_veredito.md')"
+      },
+      "spec_ref": "AC-FA-03",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/05_veredito.md')"
+      },
+      "depends_on": [
+        "n02_canonizar"
+      ]
+    }
+  ]
+}

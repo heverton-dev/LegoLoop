@@ -1,0 +1,59 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-piece-upgrader",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-piece-upgrader",
+      "comandos_cli": [
+        "legoloop upgrade",
+        "/legoloop-upgrade"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-piece-upgrader",
+    "etapas": [
+      "n01_diagnostico",
+      "n02_elevar_peca",
+      "n03_aplicar_gate"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_diagnostico",
+      "palavras_chave": [
+        "diagnosticar peca",
+        "diagnostico",
+        "upgrade diagnose"
+      ],
+      "slash_command": "/legoloop-upgrade-diagnostico",
+      "flag_cli": "--etapa n01_diagnostico"
+    },
+    {
+      "id": "n02_elevar_peca",
+      "palavras_chave": [
+        "elevar peca",
+        "padrao ouro",
+        "reescrever peca"
+      ],
+      "slash_command": "/legoloop-upgrade-elevar",
+      "flag_cli": "--etapa n02_elevar_peca"
+    },
+    {
+      "id": "n03_aplicar_gate",
+      "palavras_chave": [
+        "aplicar upgrade",
+        "validar nota",
+        "upgrade apply"
+      ],
+      "slash_command": "/legoloop-upgrade-aplicar",
+      "flag_cli": "--etapa n03_aplicar_gate"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop upgrade",
+    "chat:/legoloop-upgrade"
+  ]
+}

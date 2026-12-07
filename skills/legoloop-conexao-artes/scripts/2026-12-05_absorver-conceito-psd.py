@@ -329,7 +329,7 @@ def absorver_conceito_psd(
     shutil.copyfile(spec_p, spec_p.with_suffix(".json.bak"))
     spec_p.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    diff_p = conceito_dir / f"{data}_diff-conceito-h2.json"
+    diff_p = conceito_dir / f"{data}_diff-conceito-p5.json"
     diff_reg = {
         "esquema": "legoloop-conexao-artes/diff-conceito/v1",
         "rota": rid,
@@ -342,7 +342,7 @@ def absorver_conceito_psd(
 
     propagadas: list[str] = []
     if ajustes:
-        rota_esc["ajustes_h2"] = ajustes
+        rota_esc["ajustes_p5"] = ajustes
         rota_esc["psd_absorvido_em"] = diff_reg["registrado_em"]
         if propagar:
             propagadas = _propagar_ajustes_psd(proj, psd, cli, rid, ajustes, rota_esc, data)
@@ -351,7 +351,7 @@ def absorver_conceito_psd(
         C.atualizar_memoria(
             proj,
             "n03_conceito",
-            rota_esc.get("status", "aguardando_h2"),
+            rota_esc.get("status", "aguardando_p5"),
             rota_esc.get("proximo_passo") or "Validar rota e avancar a n04_arte_final.",
             decisao={"tipo": "absorcao_psd_conceito", "rota": rid, "total_ajustes": len(ajustes), "propagadas": propagadas, "diff": str(diff_p.relative_to(proj))},
         )

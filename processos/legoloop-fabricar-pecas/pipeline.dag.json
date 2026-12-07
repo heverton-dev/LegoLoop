@@ -1,0 +1,192 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-fabricar-pecas",
+  "name": "legoloop-fabricar-pecas",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-07",
+  "description": "Processo composto de fabricação de peças únicas: cria peça atômica, canoniza e executa auditoria atômica.",
+  "upstream_signatures": {
+    "plano": "docs/plans/${DATA}_PLAN_${TEMA}.md",
+    "template_peca": "docs/templates/TEMPLATE_PIECE_UNIT.json"
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 1,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 1800,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_fabricar_peca",
+      "name": "Fabricação de peça única atômica",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-fabricar-peca-unica",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 600,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "docs/plans/${DATA}_PLAN_${TEMA}.md"
+      ],
+      "context_out": [
+        "out/01_processo.md"
+      ],
+      "output": {
+        "artifact": "out/01_processo.md",
+        "gate": "file_exists('out/01_processo.md')"
+      },
+      "spec_ref": "AC-FP-01",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 600
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/01_processo.md')"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "n02_canonizar",
+      "name": "Canonização e fechamento da peça fabricada",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-canonizar",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/01_processo.md"
+      ],
+      "context_out": [
+        "out/fechamento_result.json"
+      ],
+      "output": {
+        "artifact": "out/fechamento_result.json",
+        "gate": "file_exists('out/fechamento_result.json')"
+      },
+      "spec_ref": "AC-FP-02",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/fechamento_result.json')"
+      },
+      "depends_on": [
+        "n01_fabricar_peca"
+      ]
+    },
+    {
+      "id": "n03_auditoria_atomica",
+      "name": "Auditoria atômica e veredito binário da peça",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-auditoria-atomica",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/fechamento_result.json"
+      ],
+      "context_out": [
+        "out/05_veredito.md"
+      ],
+      "output": {
+        "artifact": "out/05_veredito.md",
+        "gate": "file_exists('out/05_veredito.md')"
+      },
+      "spec_ref": "AC-FP-03",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/05_veredito.md')"
+      },
+      "depends_on": [
+        "n02_canonizar"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Etapa n03_conceito (após Seleção de Ativos H3): renderiza 3 rotas via PhotoCraft CLI
-usando os ativos escolhidos, prancha comparativa H2 e versão ajustada caso aprovada com ressalvas.
+"""Etapa n03_conceito (após P3 · Ativos): renderiza 3 rotas via PhotoCraft CLI
+usando os ativos escolhidos, prancha comparativa P5 · Conceito e versão ajustada caso aprovada com ressalvas.
 Uso: uv run python 2026-12-05_gerar-previa-conceito.py <pasta-do-projeto>
 """
 from __future__ import annotations
@@ -922,24 +922,7 @@ def _processar_anatomia_conceito(
     if h2a_p.is_file():
         return json.loads(h2a_p.read_text(encoding="utf-8"))
     ana = _carregar_anatomia()
-    ref_dir = proj / "00-briefing" / "referencias"
-    exts = {".jpg", ".jpeg", ".png", ".webp"}
-    refs = sorted(p for p in ref_dir.iterdir() if p.is_file() and p.suffix.lower() in exts) if ref_dir.is_dir() else []
-    camp = str(briefing.get("campanha", proj.name))
-    anatomias, comps_novos, invent_reuso = [], [], []
-    if refs:
-        for idx, rf in enumerate(refs[:3]):
-            aid = "pilha_diagonal_arco_s" if idx == 0 else None
-            anat = ana.analisar_anatomia_referencia(rf, arquetipo_id=aid)
-            planta = conceito_dir / f"{data}_anatomia-{anat['arquetipo_id']}-planta.png"
-            ana.gerar_planta_anatomia(anat, planta)
-            (conceito_dir / f"{data}_anatomia-{anat['arquetipo_id']}.json").write_text(json.dumps(anat, ensure_ascii=False, indent=2), encoding="utf-8")
-            ana.catalogar_anatomia_no_inventario(anat, planta, camp, raiz_bib=raiz_bib)
-            anatomias.append(anat)
-            comps_novos.extend(anat["componentes_novos"])
-    else:
-        invent_reuso = ana.C.buscar_biblioteca_fts5("anatomia OR composicoes", limite=8, raiz_bib=raiz_bib)
-    return {"anatomias": anatomias, "componentes_novos": comps_novos, "inventario_reutilizado": invent_reuso}
+    return ana.executar_etapa_anatomia(proj, raiz_bib=raiz_bib, gravar_h2a=False, data_override=data)
 
 
 def main() -> int:
@@ -992,10 +975,18 @@ def main() -> int:
     dna_info = extrair_dna_e_arquetipos(specs_lista, "rota-C")
     for anat in anat_info["anatomias"]:
         dna_info["catalogo_arquetipos"][anat["arquetipo_id"]] = {"descricao": f"Anatomia extraída ({anat['herois']['disposicao']}, sombra {anat['luz_sombra']['tipo_sombra']})", "grupo_layout": anat["herois"]["disposicao"]}
-    if not rota_esc_p.is_file():
+    if rota_esc_p.is_file():
+        rota_esc = json.loads(rota_esc_p.read_text(encoding="utf-8"))
+        cat_atual = rota_esc.get("catalogo_arquetipos") or {}
+        cat_atual.update(dna_info["catalogo_arquetipos"])
+        rota_esc["catalogo_arquetipos"] = cat_atual
+        if anat_info["componentes_novos"] or anat_info["inventario_reutilizado"]:
+            rota_esc["componentes_inventario"] = anat_info["componentes_novos"] or anat_info["inventario_reutilizado"]
+        rota_esc_p.write_text(json.dumps(rota_esc, ensure_ascii=False, indent=2), encoding="utf-8")
+    else:
         rota_esc = {
             "esquema": "legoloop-conexao-artes/conceito/v3",
-            "status": "aguardando_h2",
+            "status": "aguardando_p5",
             "rota_recomendada": "rota-C",
             "rota_aprovada": None,
             "gradiente_aprovado": ROTAS_BASE[2]["gradiente"],
@@ -1005,7 +996,7 @@ def main() -> int:
             "psd_3_rotas": str(psd_3.relative_to(proj)),
             "specs_rotas": specs_geradas,
             "comparativo_png": str(comp_png.relative_to(proj)),
-            "ajustes_h2": [],
+            "ajustes_p5": [],
         }
         rota_esc_p.write_text(json.dumps(rota_esc, ensure_ascii=False, indent=2), encoding="utf-8")
 
@@ -1016,8 +1007,8 @@ def main() -> int:
     C.atualizar_memoria(
         proj,
         "n03_conceito",
-        "aguardando_h2",
-        "Abrir 02-conceito/<data>_conceito-3-rotas.psd ou escolher a rota em 02-conceito/rota-escolhida.json (Stop-Gate H2) para avançar a n04_arte_final.",
+        "aguardando_p5",
+        "Abrir 02-conceito/<data>_conceito-3-rotas.psd ou escolher a rota em 02-conceito/rota-escolhida.json (P5 · Conceito) para avançar a n04_arte_final.",
         artefatos={"psd_3_rotas": str(psd_3.relative_to(proj)), "comparativo_rotas": str(comp_png.relative_to(proj)), "rota_escolhida": "02-conceito/rota-escolhida.json"},
     )
     print(json.dumps({"ok": True, "psd_3_rotas": str(psd_3), "comparativo": str(comp_png), "rotas": list(specs_geradas.keys())}, ensure_ascii=False))

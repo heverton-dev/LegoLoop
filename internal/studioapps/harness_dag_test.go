@@ -52,12 +52,12 @@ func TestHarnessDAGTemOsTresNosEmOrdem(t *testing.T) {
 	if n00.Type != "script" || !slices.Equal(n00.Command[:4], []string{"legoloop", "studio-apps", "confirmar", "--modo"}) || !slices.Contains(n00.Command, "harness") {
 		t.Fatalf("n00 deve rodar studio-apps confirmar --modo harness: %+v", n00.Command)
 	}
-	if n01.Type != "script" || !slices.Contains(n01.Command, "studio-discovery") || !slices.Contains(n01.Command, "executar") {
-		t.Fatalf("n01 roda o discovery: %+v", n01.Command)
+	if n01.Type != "script" || !slices.Contains(n01.Command, "studio-apps") || !slices.Contains(n01.Command, "preparar-onda") {
+		t.Fatalf("n01 roda o despachante preparar-onda: %+v", n01.Command)
 	}
 	i := slices.Index(n01.Command, "--alvo")
 	if i < 0 || n01.Command[i+1] != "local" {
-		t.Fatalf("o discovery do modo harness usa --alvo local: %+v", n01.Command)
+		t.Fatalf("o preparar-onda do modo harness usa --alvo local: %+v", n01.Command)
 	}
 	if n02.Type != "subprocesso" || n02.Ref != "legoloop-studio-architect" {
 		t.Fatalf("n02 é o subprocesso do architect: %s %s", n02.Type, n02.Ref)

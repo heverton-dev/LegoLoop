@@ -26,11 +26,13 @@ type EtapaEstado struct {
 
 // Estado junta a memória da onda com o que existe em disco e aponta o próximo comando.
 type Estado struct {
-	Onda    string        `json:"onda"`
-	Modo    string        `json:"modo,omitempty"`
-	Memoria *Memoria      `json:"memoria,omitempty"`
-	Etapas  []EtapaEstado `json:"etapas"`
-	Proximo string        `json:"proximo"`
+	Onda     string        `json:"onda"`
+	Origem   string        `json:"origem,omitempty"`
+	Processo string        `json:"processo,omitempty"`
+	Modo     string        `json:"modo,omitempty"`
+	Memoria  *Memoria      `json:"memoria,omitempty"`
+	Etapas   []EtapaEstado `json:"etapas"`
+	Proximo  string        `json:"proximo"`
 }
 
 // passosDoApp são os recibos de um app, na ordem do macroprocesso.
@@ -51,24 +53,26 @@ func EstadoDaOnda(dirOnda, onda string) (Estado, error) {
 	case !errors.Is(err, ErrMemoriaAusente):
 		return e, err
 	}
-	e.Modo = modoDaOnda(dirOnda)
+	e.Modo, e.Origem, e.Processo = resumoModoDaOnda(dirOnda)
 	e.Etapas = append(etapasGerais(dirOnda, e.Modo), etapasDosApps(dirOnda)...)
 	e.Proximo = proximoComando(onda, e)
 	return e, nil
 }
 
-func modoDaOnda(dirOnda string) string {
+func resumoModoDaOnda(dirOnda string) (modo, origem, proc string) {
 	raw, err := os.ReadFile(filepath.Join(dirOnda, "n00_confirmar_modo", ArquivoModo))
 	if err != nil {
-		return ""
+		return "", "", ""
 	}
 	var m struct {
-		Modo string `json:"modo"`
+		Modo     string `json:"modo"`
+		Origem   string `json:"origem"`
+		Processo string `json:"processo"`
 	}
 	if json.Unmarshal(raw, &m) != nil {
-		return ""
+		return "", "", ""
 	}
-	return m.Modo
+	return m.Modo, m.Origem, m.Processo
 }
 
 func existeArquivo(partes ...string) bool {
@@ -216,18 +220,21 @@ func proximoComando(onda string, e Estado) string {
 		if slug, ok := strings.CutPrefix(et.ID, "app:"); ok {
 			return comandoDoApp(onda, slug, et.Detalhe)
 		}
-		return comandoDaEtapa(onda, et.ID, e.Modo)
+		return comandoDaEtapa(onda, et.ID, e.Modo, e.Origem)
 	}
 	return fmt.Sprintf("tudo concluído; se o operador disser que encerrou: legoloop studio-apps encerrar --onda %s --confirmar", onda)
 }
 
-func comandoDaEtapa(onda, id, modo string) string {
+func comandoDaEtapa(onda, id, modo, origem string) string {
 	switch id {
 	case "modo":
 		return "legoloop studio-apps iniciar --onda " + onda
 	case "sessao-navegador":
 		return "legoloop browser-automation verificar --onda " + onda
 	case "discovery":
+		if origem == string(OrigemProcesso) {
+			return "legoloop studio-apps preparar-onda --onda " + onda
+		}
 		return "legoloop studio-discovery executar --onda " + onda + " --categoria CAT"
 	}
 	if modo == string(ModoHarness) {

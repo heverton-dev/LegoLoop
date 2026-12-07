@@ -122,6 +122,44 @@ def eh_unitario_valido(rgba: Image.Image) -> bool:
     return True
 
 
+def inspecionar_ativo_unitario(
+    img_path: Path,
+    alpha_limiar: int = 20,
+    borda_px: int = 4,
+    mesclar_colunas: bool = False,
+) -> dict[str, Any]:
+    """Mede transparência das bordas, cantos e quantidade de objetos conexos na imagem."""
+    with Image.open(img_path) as raw:
+        rgba = raw.convert("RGBA")
+        w, h = rgba.size
+        alpha = np.array(rgba)[:, :, 3]
+        bp = min(borda_px, max(1, min(w, h) // 4))
+        borda_mask = np.zeros_like(alpha, dtype=bool)
+        borda_mask[:bp, :] = True
+        borda_mask[-bp:, :] = True
+        borda_mask[:, :bp] = True
+        borda_mask[:, -bp:] = True
+        borda_opaca = float((alpha[borda_mask] >= alpha_limiar).mean())
+        fracao_nevoa = float(((alpha >= 1) & (alpha <= 80)).mean())
+        max_cantos = max(int(alpha[0, 0]), int(alpha[0, -1]), int(alpha[-1, 0]), int(alpha[-1, -1]))
+        eh_retangulo = eh_unitario_valido(rgba)
+
+    fundo_opaco = borda_opaca > 0.05 or max_cantos >= 15 or fracao_nevoa > 0.10
+    caixas = [] if borda_opaca > 0.25 else detectar_caixas_unitarias(img_path, alpha_limiar=alpha_limiar, mesclar_colunas=mesclar_colunas)
+    return {
+        "largura": w,
+        "altura": h,
+        "borda_opaca": round(borda_opaca, 4),
+        "fracao_nevoa": round(fracao_nevoa, 4),
+        "max_cantos": max_cantos,
+        "fundo_opaco": fundo_opaco,
+        "unitario_valido": eh_retangulo,
+        "qtd_caixas": len(caixas),
+        "composto": len(caixas) > 1,
+        "caixas": caixas,
+    }
+
+
 def desmembrar_e_persistir(
     img_path: Path,
     dest_proj: Path,

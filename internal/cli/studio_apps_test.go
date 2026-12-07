@@ -66,17 +66,17 @@ func modoGravado(t *testing.T, dest string) (studioapps.Escolha, bool) {
 }
 
 func TestStudioAppsIniciarModoHarnessPorFlag(t *testing.T) {
-	code, out, errOut, dest := rodarIniciar(t, homeComCardapio(t), "", "--modo", "harness")
+	code, out, errOut, dest := rodarIniciar(t, homeComCardapio(t), "", "--origem", "descoberta", "--modo", "harness")
 	e, ok := modoGravado(t, dest)
-	if code != 0 || !ok || e.Modo != studioapps.ModoHarness || e.Via != studioapps.ViaCLI || !strings.Contains(out, "harness") {
+	if code != 0 || !ok || e.Origem != studioapps.OrigemDescoberta || e.Modo != studioapps.ModoHarness || e.Via != studioapps.ViaCLI || !strings.Contains(out, "harness") {
 		t.Fatalf("harness: code=%d out=%s err=%s %+v", code, out, errOut, e)
 	}
 }
 
 func TestStudioAppsIniciarPerguntaNoTerminal(t *testing.T) {
-	code, out, _, dest := rodarIniciar(t, homeComCardapio(t), "1\n1\n2\n")
+	code, out, _, dest := rodarIniciar(t, homeComCardapio(t), "1\n1\n1\n2\n")
 	e, ok := modoGravado(t, dest)
-	if code != 0 || !ok || e.Modo != studioapps.ModoAutomacao || e.ChatID != "chatgpt" || e.ContaDir != "Profile 1" {
+	if code != 0 || !ok || e.Origem != studioapps.OrigemDescoberta || e.Modo != studioapps.ModoAutomacao || e.ChatID != "chatgpt" || e.ContaDir != "Profile 1" {
 		t.Fatalf("perguntas no terminal: code=%d %+v", code, e)
 	}
 	if !strings.Contains(out, "[1] automação externa (Chrome 9222) | [2] dentro do harness | [0] cancelar") || !strings.Contains(out, "Claudia (Pro)") {
@@ -97,7 +97,10 @@ func TestStudioAppsIniciarJSONDevolvePendenteComExit3(t *testing.T) {
 		args     []string
 		pendente string
 	}{
-		{[]string{"--json"}, "modo"}, {[]string{"--json", "--modo", "automacao"}, "chat"}, {[]string{"--json", "--modo", "automacao", "--chat", "chatgpt"}, "conta"},
+		{[]string{"--json"}, "origem"},
+		{[]string{"--json", "--origem", "descoberta"}, "modo"},
+		{[]string{"--json", "--origem", "descoberta", "--modo", "automacao"}, "chat"},
+		{[]string{"--json", "--origem", "descoberta", "--modo", "automacao", "--chat", "chatgpt"}, "conta"},
 	}
 	for _, c := range casos {
 		code, out, _, dest := rodarIniciar(t, homeComCardapio(t), "", c.args...)
@@ -109,7 +112,7 @@ func TestStudioAppsIniciarJSONDevolvePendenteComExit3(t *testing.T) {
 			t.Fatal("pendente não grava MODO.json")
 		}
 	}
-	code, out, _, dest := rodarIniciar(t, homeComCardapio(t), "", "--json", "--modo", "automacao", "--chat", "chatgpt", "--conta", "Claudia")
+	code, out, _, dest := rodarIniciar(t, homeComCardapio(t), "", "--json", "--origem", "descoberta", "--modo", "automacao", "--chat", "chatgpt", "--conta", "Claudia")
 	e, ok := modoGravado(t, dest)
 	if code != 0 || !ok || e.Via != studioapps.ViaAgente || !strings.Contains(out, "escolha") {
 		t.Fatalf("flags completas via agente: code=%d out=%s %+v", code, out, e)
@@ -122,9 +125,10 @@ func TestStudioAppsIniciarEntradasInvalidasSaemCom2(t *testing.T) {
 		args []string
 		msg  string
 	}{
-		{[]string{"--modo", "xyz"}, "automacao ou harness"},
-		{[]string{"--modo", "automacao", "--chat", "inexistente"}, "chat-perfil mapear"},
-		{[]string{"--modo", "automacao", "--chat", "claude", "--conta", "Claudia"}, "sem login"},
+		{[]string{"--origem", "invalida"}, "descoberta ou processo"},
+		{[]string{"--origem", "descoberta", "--modo", "xyz"}, "automacao ou harness"},
+		{[]string{"--origem", "descoberta", "--modo", "automacao", "--chat", "inexistente"}, "chat-perfil mapear"},
+		{[]string{"--origem", "descoberta", "--modo", "automacao", "--chat", "claude", "--conta", "Claudia"}, "sem login"},
 	}
 	for _, c := range casos {
 		code, _, errOut, dest := rodarIniciar(t, homeComCardapio(t), "", c.args...)
@@ -140,7 +144,7 @@ func TestStudioAppsIniciarFalhasEUso(t *testing.T) {
 	if err := os.WriteFile(cam, []byte("{nao json"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if code, _, errOut, _ := rodarIniciar(t, home, "", "--modo", "automacao"); code != 1 || !strings.Contains(errOut, cam) {
+	if code, _, errOut, _ := rodarIniciar(t, home, "", "--origem", "descoberta", "--modo", "automacao"); code != 1 || !strings.Contains(errOut, cam) {
 		t.Fatalf("cardápio corrompido: code=%d err=%s", code, errOut)
 	}
 	var out, errBuf bytes.Buffer
@@ -148,10 +152,10 @@ func TestStudioAppsIniciarFalhasEUso(t *testing.T) {
 	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--flag-x"}, d); code != 2 {
 		t.Fatalf("flag desconhecida: %d", code)
 	}
-	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--modo", "harness", "--mestre", filepath.Join(t.TempDir(), "nao-existe.md"), "--dest", t.TempDir()}, d); code != 1 {
+	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--origem", "descoberta", "--modo", "harness", "--mestre", filepath.Join(t.TempDir(), "nao-existe.md"), "--dest", t.TempDir()}, d); code != 1 {
 		t.Fatalf("mestre ausente: %d", code)
 	}
-	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--modo", "automacao", "--dest", t.TempDir()}, Deps{Home: homeComCardapio(t), Stdin: strings.NewReader("x\n"), Stdout: &out, Stderr: &errBuf}); code != 1 {
+	if code := cmdStudioApps(context.Background(), []string{"iniciar", "--origem", "descoberta", "--modo", "automacao", "--dest", t.TempDir()}, Deps{Home: homeComCardapio(t), Stdin: strings.NewReader("x\n"), Stdout: &out, Stderr: &errBuf}); code != 1 {
 		t.Fatalf("resposta inválida do terminal: %d", code)
 	}
 }
@@ -163,7 +167,7 @@ func TestStudioAppsIniciarChatNovoPassaPeloMapaViaAgente(t *testing.T) {
 	mestre := filepath.Join(t.TempDir(), "spec_v8.md")
 	_ = os.WriteFile(mestre, []byte("# v8\n"), 0o600)
 	d, out, errOut := depsChat(t, home, &sessaoChatFalsa{dom: dom("")}, "")
-	args := []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--modo", "automacao", "--chat", "meu-chat", "--url", "https://chat.site.org/", "--conta", "Claudia"}
+	args := []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--origem", "descoberta", "--modo", "automacao", "--chat", "meu-chat", "--url", "https://chat.site.org/", "--conta", "Claudia"}
 	if code := cmdStudioApps(context.Background(), args, d); code != 0 {
 		t.Fatalf("chat novo: code=%d out=%s err=%s", code, out, errErr(errOut))
 	}
@@ -193,7 +197,7 @@ func TestStudioAppsIniciarChatNovoSemUrlDevolvePendenteDaUrl(t *testing.T) {
 	mestre := filepath.Join(t.TempDir(), "spec_v8.md")
 	_ = os.WriteFile(mestre, []byte("# v8\n"), 0o600)
 	d, out, _ := depsChat(t, home, &sessaoChatFalsa{dom: dom("")}, "")
-	code := cmdStudioApps(context.Background(), []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--modo", "automacao", "--chat", "meu-chat"}, d)
+	code := cmdStudioApps(context.Background(), []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--origem", "descoberta", "--modo", "automacao", "--chat", "meu-chat"}, d)
 	var r studioapps.Resultado
 	if err := json.Unmarshal(out.Bytes(), &r); err != nil || code != 3 || r.Pendente == nil || r.Pendente.ID != "url" {
 		t.Fatalf("pendente da URL: code=%d out=%s", code, out)
@@ -207,7 +211,7 @@ func TestStudioAppsIniciarChatNovoComMapaReprovadoFalha(t *testing.T) {
 	_ = os.WriteFile(mestre, []byte("# v8\n"), 0o600)
 	semLogado := `[{"seletor":"#caixa","tag":"textarea","visivel":true},{"seletor":"#enviar","tag":"button","aria":"Send","visivel":true}]`
 	d, _, _ := depsChat(t, home, &sessaoChatFalsa{dom: semLogado}, "")
-	args := []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--modo", "automacao", "--chat", "meu-chat", "--url", "https://chat.site.org/", "--conta", "Claudia"}
+	args := []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--origem", "descoberta", "--modo", "automacao", "--chat", "meu-chat", "--url", "https://chat.site.org/", "--conta", "Claudia"}
 	if code := cmdStudioApps(context.Background(), args, d); code != 1 {
 		t.Fatalf("mapa reprovado deve sair com 1, obteve %d", code)
 	}
@@ -215,7 +219,7 @@ func TestStudioAppsIniciarChatNovoComMapaReprovadoFalha(t *testing.T) {
 		t.Fatal("nada é gravado quando o mapa falha")
 	}
 	d2, _, _ := depsChat(t, home, &sessaoChatFalsa{dom: dom("")}, "")
-	args2 := []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--modo", "automacao", "--chat", "ChatInvalido", "--url", "https://chat.site.org/", "--conta", "Claudia"}
+	args2 := []string{"iniciar", "--json", "--dest", dest, "--mestre", mestre, "--origem", "descoberta", "--modo", "automacao", "--chat", "ChatInvalido", "--url", "https://chat.site.org/", "--conta", "Claudia"}
 	if code := cmdStudioApps(context.Background(), args2, d2); code == 0 {
 		t.Fatal("id de chat inválido não pode passar")
 	}
@@ -244,7 +248,8 @@ func TestStdinInterativoSoParaTerminal(t *testing.T) {
 
 func iniciarModo(t *testing.T, home string, args ...string) string {
 	t.Helper()
-	code, _, errOut, dest := rodarIniciar(t, home, "", args...)
+	completo := append([]string{"--origem", "descoberta"}, args...)
+	code, _, errOut, dest := rodarIniciar(t, home, "", completo...)
 	if code != 0 {
 		t.Fatalf("iniciar %v: %d %s", args, code, errOut)
 	}

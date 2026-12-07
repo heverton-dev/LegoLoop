@@ -30,7 +30,7 @@ regras_inviolaveis:
   - pacote: "legoloop-conexao-artes"
     antidoto: "usar 00--catalogo/2026-12-04_catalogo-produtos.sqlite com tabelas busca e arquivo resolvendo caminho relativo contra ..."
   - pacote: "legoloop-conexao-artes"
-    antidoto: "usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha H3"
+    antidoto: "usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha P3 Ativos"
   - pacote: "legoloop-conexao-artes"
     antidoto: "exigir eh_unitario_valido (std RGB >= 12, min dim >= 130, 4 cantos alpha < 15) e desmembrar qualquer composicao antes..."
   - pacote: "legoloop-conexao-artes"
@@ -72,7 +72,7 @@ regras_inviolaveis:
   - pacote: "legoloop-conexao-artes"
     antidoto: "Criar luzes e sombras nativamente no PhotoCraft com shape.create (gradient radial + opacityStops + blend) sem gerar P..."
   - pacote: "n03_conceito"
-    antidoto: "Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_h2 e diff-..."
+    antidoto: "Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_p5 e diff-..."
   - pacote: "n03_conceito"
     antidoto: "Mover grupos com layer.moveTo position=into, rasterizar CLIP-* com layer.rasterize.fillContent e propagar ajustes ent..."
   - pacote: "n04_arte_final"
@@ -159,14 +159,14 @@ regras_inviolaveis:
 - **Assinatura:** `sha256:327a4a41a04b7f91b7f35f231da21b09195306a7741614cce697628320eca735`
 
 ### `legoloop-conexao-artes`
-- **Antídoto:** usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha H3
+- **Antídoto:** usar 2026-12-05_desmembrar-ativos.py para recortar unitarios, persistir no acervo/FTS5 e exibir todos na folha P3 Ativos
 - **Erro Evitado:** folha de selecao exibia composicoes agrupadas em vez de produtos unitarios recortados
 - **Causa Raiz:** faltava motor de desmembramento de componentes conexos no canal alpha em n02_selecao_ativos
 - **Assinatura:** `sha256:43afd5df69b1b67ae1f2033faea71c9ed909ef7df6fec04041b7b9aebefc0e0b`
 
 ### `legoloop-conexao-artes`
 - **Antídoto:** exigir eh_unitario_valido (std RGB >= 12, min dim >= 130, 4 cantos alpha < 15) e desmembrar qualquer composicao antes da folha
-- **Erro Evitado:** ativos compostos, retangulo cinza grafico ou imagens com fundo entraram na folha H3
+- **Erro Evitado:** ativos compostos, retangulo cinza grafico ou imagens com fundo entraram na folha P3 Ativos
 - **Causa Raiz:** faltava filtro de desvio RGB minimo, transparencia nos 4 cantos e desmembramento de todos os grupos
 - **Assinatura:** `sha256:9f160c07d2ce67a58091ac43631dc70e886f9fdf56a7e32367d71c1326846f0e`
 
@@ -190,13 +190,13 @@ regras_inviolaveis:
 
 ### `legoloop-conexao-artes`
 - **Antídoto:** Garantir area_visivel >= 85 por cento por produto via mascara alpha antes de renderizar rotas (n03b)
-- **Erro Evitado:** Produto secundario (Kit Protetico) ficou escondido atras do heroi no comparativo H2
+- **Erro Evitado:** Produto secundario (Kit Protetico) ficou escondido atras do heroi no comparativo P5 Conceito
 - **Causa Raiz:** Posicionamento de camadas sem calculo de oclusao alpha permitiu sobreposicao acima de 70 por cento
 - **Assinatura:** `sha256:5b1e18931a69f18f35495a8132f91c3d40bdc8843b636bf7c5d851fcaee5d8dd`
 
 ### `legoloop-conexao-artes`
 - **Antídoto:** Gerar camada 02_LUZ-SOMBRA propria por rota com rim-light e sombra calibrada para cada produto
-- **Erro Evitado:** Iluminacao e sombra genericas identicas e desconectadas nas tres rotas H2
+- **Erro Evitado:** Iluminacao e sombra genericas identicas e desconectadas nas tres rotas P5 Conceito
 - **Causa Raiz:** Uso de PNG estatico unico em _gerar_luz_sombra_piloto sem aderencia as bases e paleta de cada rota
 - **Assinatura:** `sha256:bb33ad3a0fcfe778dcb38f369a72554ce25bfc54a02e4d27bda9bea340db7c7d`
 
@@ -285,7 +285,7 @@ regras_inviolaveis:
 - **Assinatura:** `sha256:1ef9363307a3ae7db51f267aa25f0ccdc64e90300f86410ee018d2fdd1e977fd`
 
 ### `n03_conceito`
-- **Antídoto:** Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_h2 e diff-conceito-h2.json
+- **Antídoto:** Rodar 2026-12-05_absorver-conceito-psd.py na passagem de n03_conceito para n04_arte_final gravando ajustes_p5 e diff-conceito-p5.json
 - **Erro Evitado:** Edicoes manuais no PSD de 3 rotas de n03_conceito eram ignoradas por n04_arte_final
 - **Causa Raiz:** n04_arte_final lia apenas rota-escolhida.json e *-spec.json sem comparar o PSD editado
 - **Assinatura:** `sha256:06f46b0a73073fab6a90a5125f22885637cc0b74daacee9c2448803ec4743da4`
@@ -319,6 +319,12 @@ regras_inviolaveis:
 - **Erro Evitado:** Pecas com faixas de quantidade caem em itens fallback genericos
 - **Causa Raiz:** _coletar_pecas_briefing le apenas chave itens ignorando chave faixas
 - **Assinatura:** `sha256:2ea0be14fa0d3873ab06f3b80b9adb692270d04dad7b9c18d2d821c319693560`
+
+### `n02_selecao_ativos`
+- **Antídoto:** Exigir especificacao positiva por termo ou oferta em P2, desmembrar compostos pendentes via 2026-12-05_desmembrar-ativos.py e bloquear borda_opaca > 0.05 ou qtd_caixas > 1 com exit_code != 0 em P3
+- **Erro Evitado:** Folha P3 exibia produtos agrupados (ti-base-s-e-l-juntos, mu com fundo escuro) e implantes nao incluidos no briefing (Ptery NP, Fast)
+- **Causa Raiz:** _garantir_unitarios_necessarios parava cedo em count(*) > 0, faltava whitelist positiva por oferta no briefing e faltava gate fisico antes da folha
+- **Assinatura:** `sha256:8f2e4c9a1d73b05e9a4b7f12d83e56c04b117a29e3d5f802c4e1a9d63f7b2014`
 
 ## Regras Globais (2)
 

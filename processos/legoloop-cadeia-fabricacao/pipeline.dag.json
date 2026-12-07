@@ -1,0 +1,292 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-cadeia-fabricacao",
+  "name": "legoloop-cadeia-fabricacao",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-07",
+  "description": "Hiperprocesso completo da cadeia de fabricação: ciclo inicial, peças, Processos, aplicativos e homologação final.",
+  "upstream_signatures": {
+    "ideia": "entrada em linguagem natural do usuário",
+    "template_plan": "docs/templates/TEMPLATE_PLAN.md"
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 1,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 3600,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_ciclo",
+      "name": "Ciclo completo de concepção, especificação e planejamento",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-ciclo",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [],
+      "context_out": [
+        "docs/plans/${DATA}_PLAN_${TEMA}.md"
+      ],
+      "output": {
+        "artifact": "docs/plans/${DATA}_PLAN_${TEMA}.md",
+        "gate": "file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')"
+      },
+      "spec_ref": "AC-CF-01",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "n02_fabricar_pecas",
+      "name": "Macroprocesso de fabricação, canonização e auditoria de peças",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-fabricar-pecas",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 1800,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "docs/plans/${DATA}_PLAN_${TEMA}.md"
+      ],
+      "context_out": [
+        "out/01_pecas_veredito.md"
+      ],
+      "output": {
+        "artifact": "out/01_pecas_veredito.md",
+        "gate": "file_exists('out/01_pecas_veredito.md')"
+      },
+      "spec_ref": "AC-CF-02",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 1800
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/01_pecas_veredito.md')"
+      },
+      "depends_on": [
+        "n01_ciclo"
+      ]
+    },
+    {
+      "id": "n03_fabricar_processos",
+      "name": "Macroprocesso de fabricação, canonização e auditoria de Processos",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-fabricar-processos",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 1800,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/01_pecas_veredito.md"
+      ],
+      "context_out": [
+        "out/02_processos_veredito.md"
+      ],
+      "output": {
+        "artifact": "out/02_processos_veredito.md",
+        "gate": "file_exists('out/02_processos_veredito.md')"
+      },
+      "spec_ref": "AC-CF-03",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 1800
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/02_processos_veredito.md')"
+      },
+      "depends_on": [
+        "n02_fabricar_pecas"
+      ]
+    },
+    {
+      "id": "n04_fabricar_apps",
+      "name": "Macroprocesso de fabricação, canonização e auditoria de aplicativos",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-fabricar-apps",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 3600,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/02_processos_veredito.md"
+      ],
+      "context_out": [
+        "out/03_apps_veredito.md"
+      ],
+      "output": {
+        "artifact": "out/03_apps_veredito.md",
+        "gate": "file_exists('out/03_apps_veredito.md')"
+      },
+      "spec_ref": "AC-CF-04",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 3600
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('out/03_apps_veredito.md')"
+      },
+      "depends_on": [
+        "n03_fabricar_processos"
+      ]
+    },
+    {
+      "id": "n05_homologacao",
+      "name": "Homologação final e relatório do ecossistema fabricado",
+      "nature": "micro",
+      "type": "subprocesso",
+      "ref": "legoloop-homologacao",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 1800,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/03_apps_veredito.md"
+      ],
+      "context_out": [
+        "docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md"
+      ],
+      "output": {
+        "artifact": "docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md",
+        "gate": "file_exists('docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md')"
+      },
+      "spec_ref": "AC-CF-05",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 3,
+        "timeout_seconds": 1800
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md')"
+      },
+      "depends_on": [
+        "n04_fabricar_apps"
+      ]
+    }
+  ]
+}

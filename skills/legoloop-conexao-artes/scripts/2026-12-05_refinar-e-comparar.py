@@ -44,7 +44,7 @@ def _montar_prancha_comparativa(peca_dir: Path, previews: list[Path], out_png: P
     bg = Image.new("RGB", (W, H), (14, 21, 34))
     draw = ImageDraw.Draw(bg)
     f_tit = ImageFont.truetype(C._fonte_path("r"), 26)
-    status = "REFINADO (antes vs depois conferido)" if editado else "ESPELHO VALIDADO SEM EDIÇÃO MANUAL (H4)"
+    status = "REFINADO (antes vs depois conferido)" if editado else "ESPELHO VALIDADO SEM EDIÇÃO MANUAL (P6 · Refinamento)"
     draw.text((pad, 28), f"{peca_dir.name} · {status}", font=f_tit, fill=(217, 188, 110))
     x = pad
     for lab, t in thumbs:
@@ -65,7 +65,7 @@ def main() -> int:
 
     resultados = []
     prod_dir = proj / "03-producao"
-    for versao in ("com-preco", "sem-preco"):
+    for versao in C.descobrir_versoes_producao(prod_dir):
         vdir = prod_dir / versao
         if not vdir.is_dir():
             continue
@@ -75,12 +75,12 @@ def main() -> int:
             base_psd = next((p for p in psds if "editado" not in p.stem.lower()), None)
             diff_ok = False
             if base_psd and editado_psd and comparar.is_file():
-                diff_json = peca_dir / f"{data}_diff-h4.json"
+                diff_json = peca_dir / f"{data}_diff-p6.json"
                 subprocess.run([sys.executable, str(comparar), str(base_psd), str(editado_psd), str(diff_json)], capture_output=True)
                 diff_ok = True
             prevs = sorted(peca_dir.glob("*.png"))
-            prevs = [p for p in prevs if "comparativo-h4" not in p.name]
-            prancha = peca_dir / f"{data}_comparativo-h4.png"
+            prevs = [p for p in prevs if "comparativo-p6" not in p.name and "comparativo-h4" not in p.name]
+            prancha = peca_dir / f"{data}_comparativo-p6.png"
             _montar_prancha_comparativa(peca_dir, prevs, prancha, diff_ok)
             aud_p = peca_dir / "auditoria.json"
             aud_data = json.loads(aud_p.read_text(encoding="utf-8")) if aud_p.is_file() else {}
@@ -91,7 +91,7 @@ def main() -> int:
                     "arquetipo_grid": aud_data.get("arquetipo_grid", ""),
                     "ativos_usados": aud_data.get("ativos_usados", []),
                     "edicao_manual": diff_ok,
-                    "prancha_h4": str(prancha.relative_to(proj)),
+                    "prancha_p6": str(prancha.relative_to(proj)),
                 }
             )
 
@@ -106,7 +106,7 @@ def main() -> int:
         "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
         artefatos={"psd_revisado": "03-producao/psd-revisado.json"},
     )
-    print(json.dumps({"ok": True, "pranchas_h4": len(resultados)}, ensure_ascii=False))
+    print(json.dumps({"ok": True, "pranchas_p6": len(resultados)}, ensure_ascii=False))
     return 0
 
 

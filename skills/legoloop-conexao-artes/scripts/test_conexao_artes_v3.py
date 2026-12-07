@@ -184,19 +184,23 @@ def test_producao_herois_e_grids(tmp_path: Path, monkeypatch) -> None:
     assert aud["herois_intrusos"] == 0
     assert aud["repeticao_consecutiva_grid"] is False
 
+    data_p = prod_mod.C.resolver_data_projeto(proj)
     spec_start = json.loads(
-        (proj / "03-producao" / "com-preco" / "01_combo_start_flex" / "2026-12-06_01_combo_start_flex-com-preco_spec.json").read_text(encoding="utf-8")
+        (proj / "03-producao" / "com-preco" / "com-preco-cheio" / "01_combo_start_flex" / f"{data_p}_01_combo_start_flex-com-preco-cheio_spec.json").read_text(encoding="utf-8")
     )
     cams_9x16 = spec_start["pranchetas"]["9x16"]["camadas"]
     prod_paths = [c["params"]["path"] for c in cams_9x16 if c.get("cmd") == "file.placeEmbedded" and "04_PROD" in c.get("nome", "")]
     assert prod_paths
     assert all("master-flex" not in p and "protetico" not in p for p in prod_paths)
 
+    spec_start_parc = proj / "03-producao" / "com-preco" / "com-preco-parcelado" / "01_combo_start_flex"
+    assert not spec_start_parc.exists()
+
     spec_recompra_preco = json.loads(
-        (proj / "03-producao" / "com-preco" / "04_recompra_implantes" / "2026-12-06_04_recompra_implantes-com-preco_spec.json").read_text(encoding="utf-8")
+        (proj / "03-producao" / "com-preco" / "com-preco-cheio" / "04_recompra_implantes" / f"{data_p}_04_recompra_implantes-com-preco-cheio_spec.json").read_text(encoding="utf-8")
     )
     spec_recompra_sem = json.loads(
-        (proj / "03-producao" / "sem-preco" / "04_recompra_implantes" / "2026-12-06_04_recompra_implantes-sem-preco_spec.json").read_text(encoding="utf-8")
+        (proj / "03-producao" / "sem-preco" / "04_recompra_implantes" / f"{data_p}_04_recompra_implantes-sem-preco_spec.json").read_text(encoding="utf-8")
     )
     txt_preco = " ".join(str(c.get("params", {}).get("text", "")) for c in spec_recompra_preco["pranchetas"]["9x16"]["camadas"])
     txt_sem = " ".join(str(c.get("params", {}).get("text", "")) for c in spec_recompra_sem["pranchetas"]["9x16"]["camadas"])
@@ -372,6 +376,8 @@ def test_e2e_pipeline_limpo_com_fixtures(tmp_path: Path, monkeypatch) -> None:
     assert aud["aprovado"] is True
     assert aud["total_psds"] == 14
     assert aud["total_pranchetas"] == 42
+    assert aud["versoes_pendentes"] == []
+    assert aud["versoes_nao_aplicaveis"] == ["com-preco/com-preco-parcelado"]
     assert aud["herois_intrusos"] == 0
     assert aud["repeticao_consecutiva_grid"] is False
     assert (proj / "04-entrega" / "apresentacao-diretoria.pdf").is_file()
@@ -453,7 +459,7 @@ def test_preparar_briefing_gera_espelho_humano_markdown(tmp_path, monkeypatch):
     assert "77% OFF" in conteudo
     assert "30x Implantes" in conteudo
     assert "100x Implantes" in conteudo
-    assert "Aprovação H1" in conteudo
+    assert "Aprovação · P2 · Briefing" in conteudo
     assert "—" not in conteudo
     assert "•" in conteudo
 
@@ -557,7 +563,8 @@ def test_conceito_processa_anatomia_com_e_sem_referencias(tmp_path, monkeypatch)
     monkeypatch.setattr(conc.C, "biblioteca_dir", lambda _r=None: bib_dir)
     info_com = conc._processar_anatomia_conceito(proj, "2026-12-06", briefing, conceito_dir, raiz_bib=bib_dir)
     assert len(info_com["anatomias"]) == 1
-    assert (conceito_dir / f"2026-12-06_anatomia-{info_com['anatomias'][0]['arquetipo_id']}-planta.png").is_file()
+    assert (proj / info_com["plantas"][0]).is_file()
+    assert "02-conceito/anatomia/plantas/" in info_com["plantas"][0]
     assert len(info_com["componentes_novos"]) >= 1
 
     # Agora remove referencias e verifica reuso do inventario FTS5
@@ -612,9 +619,123 @@ def test_cli_n03a_anatomia_arte_gera_anatomia_aprovada_h2a(tmp_path, monkeypatch
     out = proj / "02-conceito" / "anatomia-aprovada.json"
     assert out.is_file()
     dados = json.loads(out.read_text(encoding="utf-8"))
-    assert dados["status"] == "aguardando_h2a"
+    assert dados["status"] == "aguardando_p4"
     assert len(dados["plantas"]) >= 1
+    assert len(dados["mapas_luz"]) >= 1
+    assert len(dados["comparativos_p4"]) >= 1
+    assert (proj / dados["mapas_luz"][0]).is_file()
+    assert (proj / dados["comparativos_p4"][0]).is_file()
     assert len(dados["rotas_planejadas"]) == 3
+
+
+def test_anatomia_motores_reais_paleta_ocr_e_artefatos_visuais(tmp_path):
+    from PIL import Image, ImageDraw, ImageFont
+
+    ref = tmp_path / "ref_motores.png"
+    im = Image.new("RGB", (900, 900), (195, 85, 15))
+    dr = ImageDraw.Draw(im)
+    dr.ellipse([-120, -120, 420, 420], fill=(245, 195, 90))
+    f_big = ImageFont.load_default(size=44)
+    f_med = ImageFont.load_default(size=28)
+    dr.text((220, 60), "OFERTA BLACK", font=f_big, fill=(255, 255, 255))
+    dr.ellipse([140, 260, 400, 440], fill=(235, 235, 240))
+    dr.ellipse([80, 460, 350, 650], fill=(215, 215, 225))
+    dr.ellipse([190, 640, 450, 810], fill=(195, 195, 210))
+    dr.text((530, 430), "30x IMPLANTES", font=f_med, fill=(255, 255, 255))
+    dr.text((530, 510), "R$ 3.900", font=f_big, fill=(255, 225, 90))
+    dr.rounded_rectangle([240, 825, 660, 875], radius=20, fill=(245, 200, 55))
+    dr.text((370, 835), "CONFERIR", font=f_med, fill=(25, 25, 25))
+    im.save(ref)
+
+    ana_mod = _carregar_modulo("2026-12-06_anatomia-arte.py", "ana_real")
+    anat = ana_mod.analisar_anatomia_referencia(ref)
+    assert anat["motores"]["opencv"] is True
+    assert anat["motores"]["rapidocr"] is True
+    assert anat["motores"]["rembg"] is True
+    assert anat["paleta"]["fundo_hex"].startswith("#")
+    assert len(anat["paleta"]["cores_hex"]) >= 2
+    assert anat["ocr_blocos_qtd"] >= 2
+    assert isinstance(anat["ocr_blocos"], list) and len(anat["ocr_blocos"]) == anat["ocr_blocos_qtd"]
+    assert len(anat["luz_sombra"]["hotspot_xy_pct"]) == 2
+    assert len(anat["formatos"]["9x16"]["titulo"]) == 4
+    fmt9 = anat["formatos"]["9x16"]
+    p0 = fmt9["herois"][0]
+    assert fmt9["titulo"][3] < (p0["cy"] - int(p0["larg_w"] * 0.36))
+
+    # Garante segmentacao tambem quando o ativo principal fica a direita (x > 0.65)
+    ref_dir = tmp_path / "ref_dir.png"
+    imd = Image.new("RGB", (800, 900), (35, 35, 38))
+    drd = ImageDraw.Draw(imd)
+    drd.text((160, 60), "BLACK FRIDAY", font=f_big, fill=(235, 220, 175))
+    drd.rectangle([570, 290, 740, 680], fill=(215, 218, 225))
+    drd.text((80, 440), "40 COMPONENTES", font=f_med, fill=(255, 255, 255))
+    imd.save(ref_dir)
+    anat_dir = ana_mod.analisar_anatomia_referencia(ref_dir)
+    assert any(p["cx_pct"] >= 0.65 for p in anat_dir["herois"]["planos"])
+    p_dir0 = anat_dir["formatos"]["9x16"]["herois"][0]
+    assert (p_dir0["cx"] + p_dir0["larg_w"] // 2) <= 1040
+
+    planta_png = tmp_path / "planta.png"
+    mapa_png = tmp_path / "mapa-luz.png"
+    comp_png = tmp_path / "comparativo-p4.png"
+    ana_mod.gerar_planta_anatomia(anat, planta_png)
+    ana_mod.gerar_mapa_luz_anatomia(anat, ref, mapa_png)
+    ana_mod.gerar_comparativo_h2a(anat, ref, planta_png, mapa_png, comp_png)
+    assert mapa_png.is_file() and comp_png.is_file()
+    with Image.open(comp_png) as cim:
+        assert cim.width > cim.height
+
+
+def test_anatomia_analisa_todas_refs_deduplica_e_gera_triagem_h2a(tmp_path, monkeypatch):
+    from PIL import Image, ImageDraw, ImageFont
+
+    proj = _preparar_projeto_teste(tmp_path)
+    (proj / "00-briefing" / "briefing.json").write_text(json.dumps({"campanha": "BLACK N REFS", "data": "2026-12-07"}), encoding="utf-8")
+    rdir = proj / "00-briefing" / "referencias"
+    f_med = ImageFont.load_default(size=28)
+
+    # 01 e 02: duplicadas estruturalmente (arco esquerda + oferta direita)
+    for nm in ("01_dup_a.png", "02_dup_b.png"):
+        im = Image.new("RGB", (600, 600), (190, 80, 15))
+        dr = ImageDraw.Draw(im)
+        dr.text((170, 35), "BLACK FRIDAY", font=f_med, fill=(255, 255, 255))
+        dr.ellipse([80, 160, 250, 290], fill=(235, 235, 240))
+        dr.ellipse([50, 300, 220, 420], fill=(220, 220, 225))
+        dr.ellipse([110, 420, 270, 530], fill=(205, 205, 215))
+        dr.text((340, 290), "30x IMPLANTES", font=f_med, fill=(255, 220, 90))
+        im.save(rdir / nm)
+
+    # 03: estrutura distinta (produto unico a direita)
+    im3 = Image.new("RGB", (600, 600), (25, 32, 48))
+    dr3 = ImageDraw.Draw(im3)
+    dr3.text((170, 35), "COMPONENTES", font=f_med, fill=(255, 255, 255))
+    dr3.rectangle([410, 180, 540, 460], fill=(220, 225, 230))
+    dr3.text((60, 290), "100x UNIDADES", font=f_med, fill=(255, 255, 255))
+    im3.save(rdir / "03_direita.png")
+
+    # 04: estrutura central simetrica
+    im4 = Image.new("RGB", (600, 600), (18, 22, 30))
+    dr4 = ImageDraw.Draw(im4)
+    dr4.text((180, 40), "LINHA PREMIUM", font=f_med, fill=(245, 215, 110))
+    dr4.ellipse([210, 210, 390, 440], fill=(230, 235, 240))
+    im4.save(rdir / "04_centro.png")
+
+    # 05: terceira variacao extra
+    im5 = Image.new("RGB", (600, 600), (40, 25, 60))
+    dr5 = ImageDraw.Draw(im5)
+    dr5.ellipse([90, 190, 260, 350], fill=(240, 240, 240))
+    dr5.ellipse([330, 230, 500, 410], fill=(210, 210, 220))
+    im5.save(rdir / "05_dupla.png")
+
+    ana_mod = _carregar_modulo("2026-12-06_anatomia-arte.py", "ana_multi")
+    bib_dir = tmp_path / "bib_multi"
+    resumo = ana_mod.executar_etapa_anatomia(proj, raiz_bib=bib_dir)
+    assert resumo["total_referencias"] == 5
+    assert resumo["referencias_analisadas"] == 5
+    assert len(resumo["eleitas"]) == 3
+    # Nao deve eleger as duas duplicadas identicas ao mesmo tempo
+    assert not ({"01_dup_a.png", "02_dup_b.png"}.issubset(set(resumo["eleitas"])))
+    assert (proj / resumo["triagem_p4"]).is_file()
 
 
 def test_filetes_dourados_usam_gradiente_metalico_oficial(tmp_path):
@@ -637,6 +758,513 @@ def test_filetes_dourados_usam_gradiente_metalico_oficial(tmp_path):
         fill = cam["params"]["fill"]
         assert isinstance(fill, dict) and "gradient" in fill
         assert len(fill["gradient"]["stops"]) >= 3
+
+
+def test_anatomia_estratificada_capa_vs_promos_e_cardapio_ofertas(tmp_path):
+    from PIL import Image, ImageDraw, ImageFont
+
+    proj = _preparar_projeto_teste(tmp_path)
+    brief = {
+        "campanha": "BLACK ESTRATIFICADA",
+        "data": "2026-12-07",
+        "dados": {
+            "conteudo": {
+                "promocionais": [
+                    {"id": "01_combo_a", "titulo": "COMBO A", "itens": [{"qtd": 10, "item": "Implantes"}, {"qtd": 1, "item": "Kit"}], "preco": "R$ 3.900,00", "desconto": "70% OFF"},
+                    {"id": "02_combo_b", "titulo": "COMBO B", "itens": [{"qtd": 20, "item": "Implantes"}, {"qtd": 1, "item": "Kit Master"}], "preco": "R$ 4.980,00", "desconto": "74% OFF"},
+                    {"id": "03_faixa_imp", "titulo": "RECOMPRA", "faixas": [{"qtd": 30, "item": "Implantes", "desconto": "68%"}, {"qtd": 100, "item": "Implantes", "desconto": "76%"}], "preco": "ATÉ 76% OFF"},
+                    {"id": "04_conj_plat", "titulo": "CONJUNTOS", "faixas": [{"item": "Conjunto HE", "preco": "R$ 150,00"}, {"item": "Conjunto GMF", "preco": "R$ 180,00"}], "preco": "R$ 150,00"},
+                ]
+            }
+        },
+    }
+    (proj / "00-briefing" / "briefing.json").write_text(json.dumps(brief), encoding="utf-8")
+
+    rdir = proj / "00-briefing" / "referencias"
+    f_big = ImageFont.load_default(size=42)
+    f_med = ImageFont.load_default(size=24)
+
+    # 1 capa na raiz (deve ser classificada como capa e eleita fora da disputa comercial)
+    imc = Image.new("RGB", (600, 900), (22, 24, 30))
+    drc = ImageDraw.Draw(imc)
+    drc.text((150, 120), "BLACK FRIDAY", font=f_big, fill=(235, 220, 175))
+    drc.text((140, 520), "20 A 30 DE NOVEMBRO", font=f_med, fill=(255, 255, 255))
+    imc.save(rdir / "00_capa-campanha.jpg")
+
+    # 3 promocionais distintas
+    for nm, x0, txt in [
+        ("01_promo_esq.png", 90, "30 IMPLANTES"),
+        ("02_promo_dir.png", 390, "40 COMPONENTES"),
+        ("03_promo_ctr.png", 230, "77% OFF COMBO"),
+    ]:
+        imp = Image.new("RGB", (600, 900), (28, 30, 38))
+        drp = ImageDraw.Draw(imp)
+        drp.text((140, 60), "BLACK FRIDAY", font=f_big, fill=(235, 220, 175))
+        drp.rectangle([x0, 290, x0 + 140, 620], fill=(215, 220, 230))
+        drp.text((60, 700), txt, font=f_med, fill=(255, 255, 255))
+        imp.save(rdir / nm)
+
+    ana_mod = _carregar_modulo("2026-12-06_anatomia-arte.py", "ana_estrat")
+    resumo = ana_mod.executar_etapa_anatomia(proj, raiz_bib=tmp_path / "bib_estrat")
+
+    assert resumo["capa_eleita"] == "00_capa-campanha.jpg"
+    assert "00_capa-campanha.jpg" in resumo["eleitas"]
+    assert len(resumo["promocionais_eleitas"]) >= 2
+    assert any(p.startswith("02-conceito/anatomia/comparativos/") and (proj / p).is_file() for p in resumo["comparativos_p4"])
+    assert any(p.startswith("02-conceito/anatomia/plantas/") and (proj / p).is_file() for p in resumo["plantas"])
+    assert any(p.startswith("02-conceito/anatomia/mapas-luz/") and (proj / p).is_file() for p in resumo["mapas_luz"])
+    assert len(resumo["cardapio_arquetipos"]) >= 6
+    ofertas = {c["codigo"]: c for c in resumo["cardapio_ofertas"]}
+    assert set(ofertas) == {"00_capa", "01_combo_a", "02_combo_b", "03_faixa_imp", "04_conj_plat"}
+    assert ofertas["00_capa"]["papel"] == "capa"
+    assert ofertas["01_combo_a"]["recomendado"] != ofertas["02_combo_b"]["recomendado"]
+    assert ofertas["04_conj_plat"]["mecanica"] == "grade_plataformas"
+    assert ofertas["04_conj_plat"]["recomendado"] == "grade_interfaces"
+
+    # Roteador de producao respeita cardapio aprovado sem monotonia
+    prod_mod = _carregar_modulo("2026-12-05_produzir-campanha.py", "prod_estrat")
+    pecas = prod_mod._coletar_pecas_briefing(proj, brief, {"pecas": {}}, {"ativos": [], "mapa_pecas": {}})
+    pecas_idx = {p["codigo"]: p for p in pecas}
+    assert pecas_idx["00_capa"]["arquetipo_grid"] == ofertas["00_capa"]["recomendado"]
+    assert pecas_idx["01_combo_a"]["arquetipo_grid"] == ofertas["01_combo_a"]["recomendado"]
+    assert pecas_idx["04_conj_plat"]["arquetipo_grid"] == "grade_interfaces"
+
+
+def test_producao_leitura_parametrica_planta_anatomia_e_biblioteca(tmp_path, monkeypatch):
+    from PIL import Image
+
+    proj = _preparar_projeto_teste(tmp_path)
+    ativo_png = proj / "01-selecao-ativos" / "produtos" / "A01.png"
+    ativo_png.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGBA", (200, 200), (200, 200, 200, 255)).save(ativo_png)
+
+    planta_doc = {
+        "arquetipo_id": "anatomia_2026_12_07_param",
+        "referencia": "ref.jpg",
+        "formatos": {
+            "9x16": {
+                "largura": 1080,
+                "altura": 1920,
+                "logo": [540, 118, 250],
+                "titulo": [120, 200, 960, 480],
+                "herois": [{"cx": 312, "cy": 765, "larg_w": 390, "angulo": -9.0, "opacidade": 0.92}],
+                "oferta": [180, 920, 920, 1340],
+                "cta": [190, 1590, 890, 1672],
+                "legal": [96, 1755, 984, 1870],
+            },
+            "4x5": {
+                "largura": 1080,
+                "altura": 1350,
+                "logo": [165, 65, 210],
+                "titulo": [120, 140, 960, 350],
+                "herois": [{"cx": 312, "cy": 540, "larg_w": 340, "angulo": -9.0, "opacidade": 0.92}],
+                "oferta": [180, 650, 920, 960],
+                "cta": [190, 1110, 890, 1180],
+                "legal": [96, 1245, 984, 1310],
+            },
+            "1x1": {
+                "largura": 1080,
+                "altura": 1080,
+                "logo": [145, 58, 185],
+                "titulo": [120, 110, 960, 270],
+                "herois": [{"cx": 312, "cy": 430, "larg_w": 310, "angulo": -9.0, "opacidade": 0.92}],
+                "oferta": [180, 500, 920, 760],
+                "cta": [190, 885, 890, 950],
+                "legal": [96, 975, 984, 1040],
+            },
+        },
+        "herois": {"disposicao": "hero_central", "qtd_planos": 1, "planos": [{"plano": 1, "cx_pct": 0.29, "cy_pct": 0.4, "larg_pct": 0.36, "escala_rel": 1.0, "angulo": -9.0, "opacidade": 0.92}]},
+        "ui_detectada": {"oferta_aberta_sem_card": True},
+        "luz_sombra": {"tipo_sombra": "oclusao_colada_alfa", "opacidade_sombra": 0.65, "deslocamento_sombra_px": [-12, 8]},
+        "paleta": {"cores_hex": ["#111111"]},
+        "componentes_novos": [],
+    }
+    jdir = proj / "02-conceito" / "anatomia" / "json"
+    jdir.mkdir(parents=True, exist_ok=True)
+    (jdir / "2026-12-07_promo_anatomia_2026_12_07_param.json").write_text(json.dumps(planta_doc), encoding="utf-8")
+    (proj / "02-conceito" / "anatomia-aprovada.json").write_text(
+        json.dumps({"cardapio_ofertas": [{"codigo": "01_combo_a", "recomendado": "anatomia_2026_12_07_param"}]}),
+        encoding="utf-8",
+    )
+
+    prod = _carregar_modulo("2026-12-05_produzir-campanha.py", "prod_param")
+    brief = {"campanha": "TESTE PARAM", "dados": {"conteudo": {"combos": [{"id": "01_combo_a", "titulo": "COMBO A", "preco": 990}]}}}
+    sel = {"ativos": [{"codigo": "A01", "arquivo": "01-selecao-ativos/produtos/A01.png"}], "mapa_pecas": {"01_combo_a": ["A01"]}}
+    pecas = prod._coletar_pecas_briefing(
+        proj,
+        brief,
+        {"pecas": {"01_combo_a": {"arquetipo_grid": "split_assimetrico"}}},
+        sel,
+    )
+    p_promo = next(p for p in pecas if p["codigo"] == "01_combo_a")
+    assert p_promo["arquetipo_grid"] == "anatomia_2026_12_07_param"
+    assert p_promo["planta_anatomia"]["arquetipo_id"] == "anatomia_2026_12_07_param"
+
+    cams, _, _ = prod._camadas_prancheta("9x16", 0, p_promo, "com-preco", {"validade": "nov", "capa": {}}, {})
+    by_name = {c["nome"]: c for c in cams}
+    assert by_name["04_PRODUTO-A01"]["params"]["center"] == [312, 765]
+    assert by_name["04_PRODUTO-A01"]["props"]["opacity"] == 0.92
+    assert by_name["SOMBRA-ATIVO-01"]["props"]["opacity"] == 0.65
+    assert by_name["CTA-PILULA"]["params"]["rect"] == [190, 1590, 700, 82]
+    assert "07_PAINEL-UNICO" not in by_name
+    assert by_name["05_ITEM-01"]["params"]["x"] == 214
+
+    p_fechado = {**p_promo, "planta_anatomia": {**planta_doc, "ui_detectada": {"oferta_aberta_sem_card": False}}}
+    cams_f, _, _ = prod._camadas_prancheta("9x16", 0, p_fechado, "com-preco", {"validade": "nov", "capa": {}}, {})
+    by_name_f = {c["nome"]: c for c in cams_f}
+    assert by_name_f["07_PAINEL-UNICO"]["params"]["rect"] == [180, 920, 740, 420]
+
+    # Persistencia em biblioteca FTS5 e reuso em campanha sem JSON local
+    ana_mod = _carregar_modulo("2026-12-06_anatomia-arte.py", "ana_bib_param")
+    bib_dir = tmp_path / "bib_param"
+    monkeypatch.setenv("ESTEIRA_BIBLIOTECA_DESIGN", str(bib_dir))
+    planta_png = proj / "02-conceito" / "anatomia" / "plantas" / "param.png"
+    planta_png.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (100, 100), (10, 20, 30)).save(planta_png)
+    ana_mod.catalogar_anatomia_no_inventario(planta_doc, planta_png, "CAMP PARAM", raiz_bib=bib_dir)
+
+    recuperada = prod._buscar_planta_biblioteca("anatomia_2026_12_07_param")
+    assert recuperada is not None
+    assert recuperada["formatos"]["9x16"]["herois"][0]["cx"] == 312
+    assert recuperada["ui_detectada"]["oferta_aberta_sem_card"] is True
+
+
+def test_metricas_auditoria_macroprocesso(tmp_path: Path) -> None:
+    comum = _carregar_modulo("2026-12-05_comum.py", "comum_metricas_test")
+    met = _carregar_modulo("2026-12-07_metricas-auditoria.py", "metricas_test")
+
+    proj = tmp_path / "campanha-metricas"
+    comum.garantir_scaffold(proj, data_iso="2026-12-07")
+
+    json_p = proj / "05-processo" / "2026-12-07_metricas-auditoria.json"
+    md_p = proj / "05-processo" / "2026-12-07_METRICAS_AUDITORIA.md"
+    assert json_p.is_file() and md_p.is_file()
+
+    # Registrar etapa probabilística (entrevista) com tokens exatos e 1 erro
+    met.registrar_evento_etapa(
+        proj,
+        "n00_entrevista",
+        status="concluido",
+        tokens_entrada=2000,
+        tokens_saida=500,
+        fonte_tokens="exato",
+        op_probabilisticas=2,
+        erro="Faltou validade no primeiro prompt",
+        campanha="CAMPANHA METRICAS",
+    )
+    # Registrar etapa determinística sem consumo de LLM (0 tokens, 1 op determinística)
+    comum.atualizar_memoria(proj, "n01_briefing", "concluido", "Seguir para P3 · Ativos")
+
+    res = met.consolidar_metricas(proj)["resumo"]
+    assert res["etapas_concluidas"] == 2
+    assert res["etapas_total"] == 9
+    assert res["percentual_macroprocesso"] == 22.2
+    assert res["quantidade_erros"] == 1
+    assert res["tokens_entrada"] == 2000
+    assert res["tokens_saida"] == 500
+    assert res["tokens_total"] == 2500
+    # Custo padrão: (2000/1M)*1.25 + (500/1M)*10.0 = 0.0025 + 0.005 = 0.0075 USD; * 5.80 = 0.0435 BRL
+    assert res["previsao_gasto_usd"] == 0.0075
+    assert res["previsao_gasto_brl"] == 0.0435
+    # 1 op det / (1 det + 2 prob) = 33.3% determinismo e 66.7% probabilismo
+    assert res["percentual_determinismo"] == 33.3
+    assert res["percentual_probabilismo"] == 66.7
+
+    md_txt = md_p.read_text(encoding="utf-8")
+    assert "CAMPANHA METRICAS" in md_txt
+    assert "Faltou validade no primeiro prompt" in md_txt
+
+
+def test_tres_versoes_selecao_parcial_e_incremental(tmp_path: Path, monkeypatch) -> None:
+    from PIL import Image
+
+    proj = _preparar_projeto_teste(tmp_path)
+    dados_p = sorted((proj / "00-briefing" / "dados").glob("*.json"))[-1]
+    dados = json.loads(dados_p.read_text(encoding="utf-8"))
+    dados["promocionais"][0]["parcelas"] = 10
+    dados_p.write_text(json.dumps(dados, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    ent_p = proj / "00-briefing" / "inputs-entrevista.json"
+    ent = json.loads(ent_p.read_text(encoding="utf-8"))
+    ent["versoes_solicitadas"] = ["sem-preco"]
+    ent_p.write_text(json.dumps(ent, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    prep = _carregar_modulo("2026-12-05_preparar-briefing.py", "prep_inc")
+    monkeypatch.setattr(prep.C, "preflight_fontes", lambda: {"ok": True, "encontradas": {}, "ausentes_obrigatorias": []})
+    monkeypatch.setattr(prep.C, "inicializar_biblioteca_fts5", lambda: tmp_path / "bib.sqlite")
+    monkeypatch.setattr(prep.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_preparar-briefing.py", str(proj)])
+    assert prep.main() == 0
+
+    prod_dir = proj / "01-selecao-ativos" / "produtos"
+    prod_dir.mkdir(parents=True, exist_ok=True)
+    for nm in ["implante-he-unit.png", "kit-start-flex-unit.png", "kit-master-flex-unit.png", "kit-protetico-unit.png", "componente-pilar-unit.png"]:
+        Image.new("RGBA", (180, 180), (200, 200, 200, 255)).save(prod_dir / nm)
+
+    folha = _carregar_modulo("2026-12-05_gerar-folha-ativos.py", "folha_inc")
+    monkeypatch.setattr(folha.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_gerar-folha-ativos.py", str(proj)])
+    assert folha.main() == 0
+
+    (proj / "02-conceito").mkdir(parents=True, exist_ok=True)
+    (proj / "02-conceito" / "rota-escolhida.json").write_text(
+        json.dumps({"status": "aprovado_h2", "rota_aprovada": "rota-C", "dna_visual": {"rota_base": "rota-C"}}),
+        encoding="utf-8",
+    )
+
+    prod = _carregar_modulo("2026-12-05_produzir-campanha.py", "prod_inc")
+    monkeypatch.setattr(prod.C, "achar_cli", lambda: "photocraft-cli")
+    monkeypatch.setattr(prod.C, "rodar_leia_me", lambda *a, **kw: None)
+
+    def _fake_psd(peca_dir: Path, nome_psd: str, spec_multi: dict, cli: str):
+        (peca_dir / f"{nome_psd}.psd").write_bytes(b"PSD")
+        prevs = []
+        for fmt, sz in [("1x1", (1080, 1080)), ("4x5", (1080, 1350)), ("9x16", (1080, 1920))]:
+            fn = f"{nome_psd}__{fmt}.png"
+            Image.new("RGB", sz, (14, 21, 34)).save(peca_dir / fn)
+            prevs.append(fn)
+        return 0, prevs
+
+    monkeypatch.setattr(prod, "_montar_psd_3pranchetas", _fake_psd)
+    abs_mod = _carregar_modulo("2026-12-05_absorver-conceito-psd.py", "abs_inc")
+    monkeypatch.setattr(abs_mod, "absorver_conceito_psd", lambda *a, **kw: None)
+    sys.modules["2026-12-05_absorver-conceito-psd"] = abs_mod
+
+    # Rodada 1: apenas sem-preco
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_produzir-campanha.py", str(proj)])
+    assert prod.main() == 0
+    aud1 = json.loads((proj / "03-producao" / "auditoria-campanha.json").read_text(encoding="utf-8"))
+    assert aud1["total_psds"] == 7
+    assert aud1["versoes_geradas"] == ["sem-preco"]
+    assert aud1["versoes_pendentes"] == ["com-preco/com-preco-cheio", "com-preco/com-preco-parcelado"]
+
+    # Rodada 2 (incremental): gera com-preco-parcelado apenas para o único promocional elegível
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_produzir-campanha.py", str(proj), "--versoes", "com-preco-parcelado"])
+    assert prod.main() == 0
+    aud2 = json.loads((proj / "03-producao" / "auditoria-campanha.json").read_text(encoding="utf-8"))
+    assert aud2["total_psds"] == 8
+    parc_dir = proj / "03-producao" / "com-preco" / "com-preco-parcelado"
+    pecas_parc = sorted(p.name for p in parc_dir.iterdir() if p.is_dir())
+    assert pecas_parc == ["01_combo_start_flex"]
+    spec_parc = json.loads(sorted((parc_dir / "01_combo_start_flex").glob("*_spec.json"))[-1].read_text(encoding="utf-8"))
+    txt_parc = " ".join(str(c.get("params", {}).get("text", "")) for c in spec_parc["pranchetas"]["9x16"]["camadas"])
+    assert "10x R$ 390,00" in txt_parc
+    assert set(aud2["versoes_geradas"]) == {"com-preco/com-preco-parcelado", "sem-preco"}
+    assert aud2["versoes_pendentes"] == ["com-preco/com-preco-cheio"]
+
+    emp = _carregar_modulo("2026-12-05_empacotar-entrega.py", "emp_inc")
+    monkeypatch.setattr(emp.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_empacotar-entrega.py", str(proj)])
+    assert emp.main() == 0
+    man = json.loads(sorted((proj / "04-entrega").glob("*manifesto-entrega.json"))[-1].read_text(encoding="utf-8"))
+    assert set(man["versoes_entregues"]) == {"com-preco/com-preco-parcelado", "sem-preco"}
+    assert man["versoes_pendentes"] == ["com-preco/com-preco-cheio"]
+    assert (proj / "04-entrega" / "apresentacao-diretoria.pdf").is_file()
+
+
+def test_folha_ativos_sem_duplicata_sem_mapa_cobre_briefing(tmp_path: Path, monkeypatch) -> None:
+    import sqlite3
+    from PIL import Image, ImageDraw
+
+    proj = _preparar_projeto_teste(tmp_path)
+    ent_p = proj / "00-briefing" / "inputs-entrevista.json"
+    ent_cfg = json.loads(ent_p.read_text(encoding="utf-8"))
+    ent_cfg["especificacao_ofertas"] = {"modo": "por_termo", "por_termo": {"implantes": "todos", "componentes": "todos"}}
+    ent_p.write_text(json.dumps(ent_cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    prep = _carregar_modulo("2026-12-05_preparar-briefing.py", "prep_dedup")
+    monkeypatch.setattr(prep.C, "preflight_fontes", lambda: {"ok": True, "encontradas": {}, "ausentes_obrigatorias": []})
+    monkeypatch.setattr(prep.C, "inicializar_biblioteca_fts5", lambda: tmp_path / "bib.sqlite")
+    monkeypatch.setattr(prep.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_preparar-briefing.py", str(proj)])
+    assert prep.main() == 0
+
+    acervo = tmp_path / "acervo"
+    cat_dir = acervo / "00--catalogo"
+    cat_dir.mkdir(parents=True, exist_ok=True)
+    db_p = cat_dir / "catalogo.sqlite"
+
+    def _salvar_forma(rel: str, sz: tuple[int, int], cor: tuple[int, int, int, int], forma: str) -> Path:
+        out = acervo / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.new("RGBA", sz, (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        if forma == "caixa":
+            d.rectangle((20, 20, sz[0] - 20, sz[1] - 20), fill=cor)
+        elif forma == "circulo":
+            d.ellipse((20, 20, sz[0] - 20, sz[1] - 20), fill=cor)
+        elif forma == "tri":
+            d.polygon([(sz[0] // 2, 20), (sz[0] - 20, sz[1] - 20), (20, sz[1] - 20)], fill=cor)
+        elif forma == "multi_comp":
+            d.rectangle((40, 40, 260, 260), fill=(40, 120, 220, 255))
+            d.ellipse((340, 40, 560, 260), fill=(220, 120, 40, 255))
+        im.save(out, format="PNG")
+        return out
+
+    # 1. Start Flex oficial + cópia exata em A--drive + mapa diagramado + fresa isolada
+    p_sf = _salvar_forma("classificadas/00--produtos-conexao/03-kits/02--start-flex/start-flex-frontal.png", (300, 300), (20, 80, 160, 255), "caixa")
+    p_sf_dup = acervo / "classificadas/00--produtos-conexao/A--drive-produtos-engenharia/start-flex-frontal.png"
+    p_sf_dup.parent.mkdir(parents=True, exist_ok=True)
+    p_sf_dup.write_bytes(p_sf.read_bytes())
+    _salvar_forma("classificadas/00--produtos-conexao/03-kits/02--start-flex/kit-start-desmenbrado/mapa-kit-cirurgico-start-flex.png", (600, 400), (250, 250, 250, 255), "caixa")
+    _salvar_forma("classificadas/00--produtos-conexao/03-kits/02--start-flex/kit-start-desmenbrado/fresa-lanca-ou-start.png", (140, 1488), (120, 120, 120, 255), "caixa")
+
+    # 2. Master Flex + Protético + Implantes + Componentes (composto p/ desmembramento)
+    _salvar_forma("classificadas/00--produtos-conexao/03-kits/01--master-flex/master-flex-frontal.png", (300, 300), (160, 60, 40, 255), "circulo")
+    _salvar_forma("classificadas/00--produtos-conexao/03-kits/07--protetico/kit-protetico-01.png", (300, 300), (40, 160, 80, 255), "tri")
+    _salvar_forma("classificadas/00--produtos-conexao/01-implantes/familia-implantes-001.png", (320, 420), (180, 180, 50, 255), "circulo")
+    _salvar_forma("classificadas/00--produtos-conexao/02-componentes/02--componentes/completos-componentes.png", (620, 300), (80, 80, 80, 255), "multi_comp")
+
+    conn = sqlite3.connect(str(db_p))
+    conn.execute("CREATE TABLE arquivo (caminho TEXT PRIMARY KEY, nome TEXT, ext TEXT, bytes INT, mtime REAL, sha256 TEXT, largura INT, altura INT, modo TEXT, transparente INT, recortado INT, area_util REAL, tags TEXT, erro TEXT)")
+    conn.execute("CREATE VIRTUAL TABLE busca USING fts5(caminho, tags)")
+    import hashlib
+    for arq in acervo.rglob("*.png"):
+        rel = str(arq.relative_to(acervo)).replace("\\", "/")
+        sha = hashlib.sha256(arq.read_bytes()).hexdigest()
+        with Image.open(arq) as im:
+            w, h = im.size
+        conn.execute("INSERT INTO arquivo VALUES (?, ?, 'png', 100, 0, ?, ?, ?, 'RGBA', 1, 1, 1.0, ?, NULL)", (rel, arq.name, sha, w, h, rel))
+        conn.execute("INSERT INTO busca VALUES (?, ?)", (rel, rel))
+    conn.commit()
+    conn.close()
+
+    folha_mod = _carregar_modulo("2026-12-05_gerar-folha-ativos.py", "gerar_folha_dedup")
+    monkeypatch.setattr(folha_mod.C, "CATALOGO_PROD_DEFAULT", str(db_p))
+    monkeypatch.setattr(folha_mod.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_gerar-folha-ativos.py", str(proj)])
+    assert folha_mod.main() == 0
+
+    sel = json.loads((proj / "01-selecao-ativos" / "selecao-produtos.json").read_text(encoding="utf-8"))
+    arqs = [a["arquivo"].replace("\\", "/") for a in sel["ativos"]]
+    nomes = [a["nome"] for a in sel["ativos"]]
+    assert not any("mapa-kit" in n for n in nomes)
+    assert not any("fresa-" in n for n in nomes)
+    assert not any("A--drive-produtos-engenharia" in p for p in arqs)
+    assert nomes.count("start-flex-frontal") == 1
+    fams = {a["familia"] for a in sel["ativos"]}
+    assert {"kit_start_flex", "kit_master_flex", "kit_protetico", "implantes", "componentes"}.issubset(fams)
+    fam_por_cod = {a["codigo"]: a["familia"] for a in sel["ativos"]}
+    if "05_componentes" in sel["mapa_pecas"]:
+        assert all(fam_por_cod[c] == "componentes" for c in sel["mapa_pecas"]["05_componentes"])
+
+
+def test_especificacao_positiva_lote_ou_oferta_e_blindagem_p3(tmp_path: Path, monkeypatch) -> None:
+    import hashlib
+    import sqlite3
+    from PIL import Image, ImageDraw
+
+    proj = _preparar_projeto_teste(tmp_path)
+    # Remove especificacao_ofertas para simular entrevista inicial com termos vagos (Implantes e Componentes)
+    ent_p = proj / "00-briefing" / "inputs-entrevista.json"
+    ent = json.loads(ent_p.read_text(encoding="utf-8"))
+    ent.pop("especificacao_ofertas", None)
+    ent_p.write_text(json.dumps(ent, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    prep = _carregar_modulo("2026-12-05_preparar-briefing.py", "prep_pos")
+    monkeypatch.setattr(prep.C, "preflight_fontes", lambda: {"ok": True, "encontradas": {}, "ausentes_obrigatorias": []})
+    monkeypatch.setattr(prep.C, "inicializar_biblioteca_fts5", lambda: tmp_path / "bib.sqlite")
+    monkeypatch.setattr(prep.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_preparar-briefing.py", str(proj)])
+    assert prep.main() == 0
+
+    espec = json.loads((proj / "00-briefing" / "especificacao-ofertas.json").read_text(encoding="utf-8"))
+    assert espec["completa"] is False
+    assert espec["total_ofertas_com_genericos"] == 5
+    assert "01_combo_start_flex" in espec["ofertas_pendentes"]
+    assert "05_componentes" in espec["ofertas_pendentes"]
+    assert "06_conjuntos_implante_comp" not in espec["ofertas_pendentes"]
+    assert {g["termo"] for g in espec["resumo_genericos"]} == {"implantes", "componentes"}
+
+    # Gate P3 deve bloquear com exit code 3 enquanto houver termos genericos sem definicao positiva
+    folha_mod = _carregar_modulo("2026-12-05_gerar-folha-ativos.py", "folha_gate")
+    monkeypatch.setattr(folha_mod.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_gerar-folha-ativos.py", str(proj)])
+    assert folha_mod.main() == 3
+
+    # Preenche especificacao em modo misto: por_termo em lote + override na 04_recompra_implantes
+    ent["especificacao_ofertas"] = {
+        "modo": "misto",
+        "por_termo": {"implantes": ["flex_gold"], "componentes": ["ti_base", "esteticone"]},
+        "por_oferta": {"04_recompra_implantes": {"implantes": ["flex_gold"]}},
+    }
+    ent_p.write_text(json.dumps(ent, ensure_ascii=False, indent=2), encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_preparar-briefing.py", str(proj)])
+    assert prep.main() == 0
+    espec_ok = json.loads((proj / "00-briefing" / "especificacao-ofertas.json").read_text(encoding="utf-8"))
+    assert espec_ok["completa"] is True
+    assert espec_ok["ofertas_pendentes"] == []
+
+    # Monta catalogo SQLite com: Flex Gold unitario, Ptery NP fora da whitelist, mu com fundo opaco e ti-base composto (2 caixas)
+    acervo = tmp_path / "acervo"
+    cat_dir = acervo / "00--catalogo"
+    cat_dir.mkdir(parents=True, exist_ok=True)
+    db_p = cat_dir / "catalogo.sqlite"
+
+    def _mk_img(rel: str, modo_des: str) -> Path:
+        out = acervo / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        sz = (640, 320) if modo_des == "composto_tibase" else (320, 320)
+        bg = (10, 30, 80, 255) if modo_des == "fundo_opaco" else (0, 0, 0, 0)
+        im = Image.new("RGBA", sz, bg)
+        d = ImageDraw.Draw(im)
+        if modo_des == "flex":
+            d.ellipse((50, 40, 270, 280), fill=(210, 175, 70, 255))
+            d.rectangle((110, 90, 210, 230), fill=(120, 90, 20, 255))
+        elif modo_des == "ptery":
+            d.polygon([(160, 30), (280, 280), (40, 280)], fill=(180, 40, 40, 255))
+        elif modo_des == "fundo_opaco":
+            d.rectangle((60, 60, 260, 260), fill=(220, 220, 220, 255))
+        elif modo_des == "composto_tibase":
+            d.rectangle((40, 40, 260, 260), fill=(40, 120, 220, 255))
+            d.rectangle((90, 90, 210, 210), fill=(210, 210, 220, 255))
+            d.ellipse((360, 40, 580, 260), fill=(210, 170, 80, 255))
+        elif modo_des == "kit":
+            d.rectangle((30, 30, 290, 290), fill=(40, 80, 140, 255))
+        im.save(out, format="PNG")
+        return out
+
+    _mk_img("classificadas/00--produtos-conexao/03-kits/02--start-flex/start-flex-ok.png", "kit")
+    _mk_img("classificadas/00--produtos-conexao/03-kits/01--master-flex/master-flex-ok.png", "kit")
+    _mk_img("classificadas/00--produtos-conexao/03-kits/07--protetico/protetico-ok.png", "kit")
+    _mk_img("classificadas/00--produtos-conexao/01-implantes/01--flex/flex-gold-ok.png", "flex")
+    _mk_img("classificadas/00--produtos-conexao/01-implantes/04--ptery-np/ptery-np-proibido.png", "ptery")
+    _mk_img("classificadas/00--produtos-conexao/02-componentes/02--componentes/mu-esteticone-opaco.png", "fundo_opaco")
+    _mk_img("classificadas/00--produtos-conexao/02-componentes/02--componentes/ti-base-s-e-l-juntos.png", "composto_tibase")
+
+    conn = sqlite3.connect(str(db_p))
+    conn.execute("CREATE TABLE arquivo (caminho TEXT PRIMARY KEY, nome TEXT, ext TEXT, bytes INT, mtime REAL, sha256 TEXT, largura INT, altura INT, modo TEXT, transparente INT, recortado INT, area_util REAL, tags TEXT, erro TEXT)")
+    conn.execute("CREATE VIRTUAL TABLE busca USING fts5(caminho, tags)")
+    for arq in acervo.rglob("*.png"):
+        rel = str(arq.relative_to(acervo)).replace("\\", "/")
+        sha = hashlib.sha256(arq.read_bytes()).hexdigest()
+        with Image.open(arq) as im:
+            w, h = im.size
+        conn.execute("INSERT INTO arquivo VALUES (?, ?, 'png', 100, 0, ?, ?, ?, 'RGBA', 1, 1, 1.0, ?, NULL)", (rel, arq.name, sha, w, h, rel))
+        conn.execute("INSERT INTO busca VALUES (?, ?)", (rel, rel))
+    conn.commit()
+    conn.close()
+
+    folha_ok_mod = _carregar_modulo("2026-12-05_gerar-folha-ativos.py", "folha_blindada")
+    monkeypatch.setattr(folha_ok_mod.C, "CATALOGO_PROD_DEFAULT", str(db_p))
+    monkeypatch.setattr(folha_ok_mod.C, "rodar_leia_me", lambda *a, **kw: None)
+    monkeypatch.setattr(sys, "argv", ["2026-12-05_gerar-folha-ativos.py", str(proj)])
+    assert folha_ok_mod.main() == 0
+
+    sel = json.loads((proj / "01-selecao-ativos" / "selecao-produtos.json").read_text(encoding="utf-8"))
+    nomes = [a["nome"] for a in sel["ativos"]]
+    assert "flex-gold-ok" in nomes
+    assert "ptery-np-proibido" not in nomes
+    assert "mu-esteticone-opaco" not in nomes
+    assert "ti-base-s-e-l-juntos" not in nomes
+    assert any(n.startswith("ti-base-s-e-l-juntos_u") for n in nomes)
+    for a in sel["ativos"]:
+        if not str(a.get("familia", "")).startswith("kit_"):
+            assert int(a.get("qtd_caixas") or 1) == 1
+            assert float(a.get("borda_opaca") or 0.0) <= 0.05
+
+
+
+
 
 
 

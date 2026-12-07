@@ -16,8 +16,10 @@ import (
 const usoStudioApps = `uso: legoloop studio-apps <subcomando> [opções]
 
 Subcomandos:
-  iniciar [--modo automacao|harness] [--chat ID] [--conta NOME] [--url URL] [--dest DIR] [--mestre ARQ] [--json]
-                                        escolhe o modo, o chat e a conta e grava MODO.json
+  iniciar [--origem descoberta|processo] [--processo SLUG] [--spec ARQ] [--dag ARQ] [--modo automacao|harness] [--chat ID] [--conta NOME] [--url URL] [--dest DIR] [--onda NOME] [--mestre ARQ] [--json]
+                                        escolhe origem, Processo, modo, chat e conta e grava MODO.json
+  preparar-onda --onda NOME [--categoria PALAVRA] [--vertical TEXTO] [--ancora TEXTO] [--alvo local|chrome] [--catalogo ARQ] [--json]
+                                        n01 do Processo: lê MODO.json e despacha adaptação de Processo ou discovery
   harness --bastao ARQ [--onda NOME] [--manifesto ARQ] [--mestre ARQ] [--specs DIR] [--porte P] [--aprovar-specs] [--refazer]
                                         modo harness: um app por vez no architect; grava HARNESS_RECEIPT.json
                                         no terminal, pergunta uma vez se aprova as especificações de todos os apps
@@ -28,6 +30,8 @@ Subcomandos:
   estado --onda NOME [--json]           onde a onda parou: memória, etapas prontas e o próximo comando (só lê)
   encerrar --onda NOME --confirmar      apaga a memória da onda; só depois que o operador disser que a demanda terminou
   cardapio <listar|registrar|remover>   pares conta e chat  [--conta NOME --chat ID --plano TEXTO] [--json]
+  adaptar-spec [--processo SLUG | --spec ARQ --dag ARQ] [--nome NOME] [--categoria PALAVRA] [--catalogo ARQ] [--dest DIR | --onda NOME] [--json]
+                                        converte SPEC e DAG de um Processo em pacote Studio auditado
 
 Saída 0 = ok, 1 = reprovado ou falha, 2 = uso incorreto, 3 = pergunta ou aprovação pendente do operador.
 `
@@ -56,6 +60,10 @@ func cmdStudioApps(ctx context.Context, args []string, d Deps) int {
 		return studioAppsEstado(args[1:], d)
 	case "encerrar":
 		return studioAppsEncerrar(args[1:], d)
+	case "adaptar-spec":
+		return studioAppsAdaptarSpec(args[1:], d)
+	case "preparar-onda":
+		return studioAppsPrepararOnda(ctx, args[1:], d)
 	}
 	fmt.Fprintf(d.Stderr, "studio-apps: subcomando desconhecido %q\n\n%s", args[0], usoStudioApps)
 	return 2
@@ -63,6 +71,11 @@ func cmdStudioApps(ctx context.Context, args []string, d Deps) int {
 
 func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 	fs := newFlags("studio-apps iniciar", d)
+	origem := fs.String("origem", "", "descoberta ou processo (vazio pergunta)")
+	processo := fs.String("processo", "", "slug do Processo canonizado quando --origem processo")
+	specProc := fs.String("spec", "", "caminho da SPEC do Processo (opcional com --processo)")
+	dagProc := fs.String("dag", "", "caminho do DAG do Processo (opcional com --processo)")
+	raizProc := fs.String("raiz", ".", "raiz do repositório para listar Processos canonizados")
 	modo := fs.String("modo", "", "automacao ou harness (vazio pergunta)")
 	chat := fs.String("chat", "", "id do chat do cardápio (vazio pergunta)")
 	conta := fs.String("conta", "", "conta com login no chat (vazio pergunta)")
@@ -78,12 +91,15 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 	if !ok {
 		return 2
 	}
-	cfg := studioapps.Config{Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: destino, Mestre: *mestre, URL: *url}
-	deps := depsDoIniciar(d, &cfg, *comoJSON)
+	cfg := studioapps.Config{
+		Origem: *origem, Processo: *processo, SpecProcesso: *specProc, DAGProcesso: *dagProc,
+		Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: destino, Mestre: *mestre, URL: *url,
+	}
+	deps := depsDoIniciar(d, &cfg, *comoJSON, *raizProc)
 	res, err := studioapps.Iniciar(ctx, cfg, deps)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-apps iniciar: %v\n", err)
-		if errors.Is(err, studioapps.ErrModoInvalido) || errors.Is(err, studioapps.ErrChatDesconhecido) || errors.Is(err, studioapps.ErrContaSemLogin) {
+		if erroEntradaIniciar(err) {
 			return 2
 		}
 		return 1
@@ -91,11 +107,20 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 	return emitirResultadoIniciar(d, res, *comoJSON, destino)
 }
 
+func erroEntradaIniciar(err error) bool {
+	return errors.Is(err, studioapps.ErrOrigemInvalida) ||
+		errors.Is(err, studioapps.ErrProcessoDesconhecido) ||
+		errors.Is(err, studioapps.ErrModoInvalido) ||
+		errors.Is(err, studioapps.ErrChatDesconhecido) ||
+		errors.Is(err, studioapps.ErrContaSemLogin)
+}
+
 // depsDoIniciar monta as bordas do iniciar: terminal, ou agente (pergunta pendente com --json).
-func depsDoIniciar(d Deps, cfg *studioapps.Config, comoJSON bool) studioapps.Deps {
+func depsDoIniciar(d Deps, cfg *studioapps.Config, comoJSON bool, raizProc string) studioapps.Deps {
 	deps := studioapps.Deps{
 		Perguntador: studioapps.NovoPerguntadorTTY(d.Stdin, d.Stdout),
 		Cardapio:    func() (browser.Cardapio, error) { return browser.CarregarCardapio(d.Home) },
+		Processos:   func() ([]studioapps.ProcessoCanonico, error) { return listarProcessosStudioCLI(raizProc) },
 	}
 	if comoJSON {
 		cfg.Via, deps.Perguntador = studioapps.ViaAgente, studioapps.PerguntadorPendente{}
@@ -105,6 +130,14 @@ func depsDoIniciar(d Deps, cfg *studioapps.Config, comoJSON bool) studioapps.Dep
 		deps.NovoChat = novoChatPeloMapa(d)
 	}
 	return deps
+}
+
+func listarProcessosStudioCLI(raiz string) ([]studioapps.ProcessoCanonico, error) {
+	vault, err := resolveVault("")
+	if err != nil {
+		vault = ""
+	}
+	return studioapps.ListarProcessosCanonicos(raiz, vault)
 }
 
 func emitirResultadoIniciar(d Deps, res studioapps.Resultado, comoJSON bool, dest string) int {
@@ -124,7 +157,7 @@ func emitirResultadoIniciar(d Deps, res studioapps.Resultado, comoJSON bool, des
 		fmt.Fprintln(d.Stdout, "cancelado: nada foi gravado")
 	case res.Escolha != nil:
 		e := res.Escolha
-		fmt.Fprintf(d.Stdout, "%s gravado em %s: modo=%s chat=%s conta=%s\n", studioapps.ArquivoModo, dest, e.Modo, e.ChatID, e.ContaNome)
+		fmt.Fprintf(d.Stdout, "%s gravado em %s: origem=%s processo=%s modo=%s chat=%s conta=%s\n", studioapps.ArquivoModo, dest, e.Origem, ouTraco(e.Processo), e.Modo, e.ChatID, e.ContaNome)
 	}
 	return codigo
 }

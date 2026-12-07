@@ -1,0 +1,59 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-fabricar-processos",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-fabricar-processos",
+      "comandos_cli": [
+        "legoloop fabricar-processos",
+        "/legoloop-fabricar-processos"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-fabricar-processos",
+    "etapas": [
+      "n01_fabricar",
+      "n02_canonizar",
+      "n03_auditoria_processos"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_fabricar",
+      "palavras_chave": [
+        "fabricar processo",
+        "compor processo",
+        "estruturar processo"
+      ],
+      "slash_command": "/legoloop-fabricar-processos-fabricar",
+      "flag_cli": "--etapa n01_fabricar"
+    },
+    {
+      "id": "n02_canonizar",
+      "palavras_chave": [
+        "canonizar processo",
+        "fechar processo",
+        "padronizar processo"
+      ],
+      "slash_command": "/legoloop-fabricar-processos-canonizar",
+      "flag_cli": "--etapa n02_canonizar"
+    },
+    {
+      "id": "n03_auditoria_processos",
+      "palavras_chave": [
+        "auditar processo",
+        "auditoria de processos",
+        "veredito"
+      ],
+      "slash_command": "/legoloop-fabricar-processos-auditar",
+      "flag_cli": "--etapa n03_auditoria_processos"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop fabricar-processos",
+    "chat:/legoloop-fabricar-processos"
+  ]
+}

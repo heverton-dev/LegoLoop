@@ -26,6 +26,16 @@ func Iniciar(ctx context.Context, cfg Config, d Deps) (Resultado, error) {
 		d.Agora = time.Now
 	}
 	e := Escolha{SchemaVersion: SchemaModo, Via: cfg.Via}
+	origem, fim, err := obterOrigem(ctx, cfg, d)
+	if err != nil || fim != nil {
+		return resultadoDe(fim), err
+	}
+	e.Origem = origem
+	if origem == OrigemProcesso {
+		if fim, err = obterProcessoEHashes(ctx, cfg, d, &e); err != nil || fim != nil {
+			return resultadoDe(fim), err
+		}
+	}
 	modo, fim, err := obterModo(ctx, cfg, d)
 	if err != nil || fim != nil {
 		return resultadoDe(fim), err
@@ -73,6 +83,110 @@ func perguntar(ctx context.Context, d Deps, p Pergunta) (string, *Resultado, err
 		}
 	}
 	return "", nil, fmt.Errorf("%w: %q em %s", ErrRespostaInvalida, valor, p.ID)
+}
+
+func obterOrigem(ctx context.Context, cfg Config, d Deps) (Origem, *Resultado, error) {
+	if strings.TrimSpace(cfg.Origem) == "" && (strings.TrimSpace(cfg.Processo) != "" || (strings.TrimSpace(cfg.SpecProcesso) != "" && strings.TrimSpace(cfg.DAGProcesso) != "")) {
+		return OrigemProcesso, nil, nil
+	}
+	if o := strings.TrimSpace(cfg.Origem); o != "" {
+		if orig := Origem(o); orig == OrigemDescoberta || orig == OrigemProcesso {
+			return orig, nil, nil
+		}
+		return "", nil, fmt.Errorf("%w: %q", ErrOrigemInvalida, cfg.Origem)
+	}
+	valor, fim, err := perguntar(ctx, d, Pergunta{
+		ID:    "origem",
+		Texto: "Qual a origem do aplicativo no legoloop-studio-apps?",
+		Opcoes: []Opcao{
+			{Valor: string(OrigemDescoberta), Rotulo: "criar aplicativo do zero (studio-discovery)"},
+			{Valor: string(OrigemProcesso), Rotulo: "transformar um Processo canonizado do LegoLoop"},
+		},
+		Sugestao: string(OrigemDescoberta),
+	})
+	return Origem(valor), fim, err
+}
+
+func obterProcessoEHashes(ctx context.Context, cfg Config, d Deps, e *Escolha) (*Resultado, error) {
+	if strings.TrimSpace(cfg.SpecProcesso) != "" && strings.TrimSpace(cfg.DAGProcesso) != "" {
+		slug := strings.TrimSpace(cfg.Processo)
+		if slug == "" {
+			slug = strings.TrimSuffix(filepath.Base(cfg.DAGProcesso), filepath.Ext(cfg.DAGProcesso))
+		}
+		return preencherRefsProcesso(e, slug, cfg.SpecProcesso, cfg.DAGProcesso)
+	}
+	if d.Processos == nil {
+		return nil, fmt.Errorf("%w: fonte de Processos não configurada", ErrProcessoDesconhecido)
+	}
+	lista, err := d.Processos()
+	if err != nil {
+		return nil, err
+	}
+	if len(lista) == 0 {
+		return nil, fmt.Errorf("%w: nenhum Processo com DAG e SPEC válidos encontrado", ErrProcessoDesconhecido)
+	}
+	proc, fim, err := escolherProcesso(ctx, cfg.Processo, d, lista)
+	if err != nil || fim != nil {
+		return fim, err
+	}
+	return preencherRefsProcesso(e, proc.Slug, proc.Spec, proc.DAG)
+}
+
+func escolherProcesso(ctx context.Context, informado string, d Deps, lista []ProcessoCanonico) (ProcessoCanonico, *Resultado, error) {
+	if slug := strings.TrimSpace(informado); slug != "" {
+		for _, p := range lista {
+			if strings.EqualFold(p.Slug, slug) {
+				return p, nil, nil
+			}
+		}
+		return ProcessoCanonico{}, nil, fmt.Errorf("%w: %q", ErrProcessoDesconhecido, informado)
+	}
+	opcoes := make([]Opcao, len(lista))
+	for i, p := range lista {
+		rotulo := p.Slug
+		if p.Descricao != "" {
+			rotulo += " — " + truncarTexto(p.Descricao, 60)
+		}
+		opcoes[i] = Opcao{Valor: p.Slug, Rotulo: rotulo}
+	}
+	valor, fim, err := perguntar(ctx, d, Pergunta{
+		ID:       "processo",
+		Texto:    "Qual Processo canonizado transformar em aplicativo Studio?",
+		Opcoes:   opcoes,
+		Sugestao: opcoes[0].Valor,
+	})
+	if err != nil || fim != nil {
+		return ProcessoCanonico{}, fim, err
+	}
+	for _, p := range lista {
+		if p.Slug == valor {
+			return p, nil, nil
+		}
+	}
+	return ProcessoCanonico{}, nil, fmt.Errorf("%w: %q", ErrProcessoDesconhecido, valor)
+}
+
+func preencherRefsProcesso(e *Escolha, slug, specPath, dagPath string) (*Resultado, error) {
+	refSpec, err := refDoArquivo(specPath)
+	if err != nil {
+		return nil, fmt.Errorf("%w: spec de origem: %w", ErrProcessoDesconhecido, err)
+	}
+	refDAG, err := refDoArquivo(dagPath)
+	if err != nil {
+		return nil, fmt.Errorf("%w: dag de origem: %w", ErrProcessoDesconhecido, err)
+	}
+	e.Processo = slug
+	e.SpecOrigem = &refSpec
+	e.DAGOrigem = &refDAG
+	return nil, nil
+}
+
+func truncarTexto(s string, max int) string {
+	runas := []rune(strings.TrimSpace(s))
+	if len(runas) <= max {
+		return string(runas)
+	}
+	return string(runas[:max-1]) + "…"
 }
 
 func obterModo(ctx context.Context, cfg Config, d Deps) (Modo, *Resultado, error) {

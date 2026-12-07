@@ -34,8 +34,8 @@
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
       "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/briefing.json e 00-briefing/textos/capa.json (Stop-Gate H1) e seguir para n02_selecao_ativos.",
-      "atualizado_em": "2026-12-06T13:50:35Z"
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:10:52Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-3\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
@@ -49,140 +49,140 @@
       "etapa_atual": "n02_selecao_ativos",
       "status": "aguardando_h3",
       "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T13:51:20Z"
+      "atualizado_em": "2026-12-07T11:41:23Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
       "status": "aguardando_h3",
       "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T13:51:39Z"
+      "atualizado_em": "2026-12-07T11:42:12Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
       "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T13:52:49Z"
+      "atualizado_em": "2026-12-07T11:52:45Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
       "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T13:53:52Z"
+      "atualizado_em": "2026-12-07T12:24:40Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T13:54:07Z"
+      "atualizado_em": "2026-12-07T12:25:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
       "status": "aguardando_h8",
       "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T13:54:08Z"
+      "atualizado_em": "2026-12-07T12:25:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T13:54:08Z"
+      "atualizado_em": "2026-12-07T12:25:28Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
       "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/briefing.json e 00-briefing/textos/capa.json (Stop-Gate H1) e seguir para n02_selecao_ativos.",
-      "atualizado_em": "2026-12-06T13:54:41Z"
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:05:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
       "status": "aguardando_h3",
       "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T13:54:41Z"
+      "atualizado_em": "2026-12-07T13:05:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
       "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T13:54:41Z"
+      "atualizado_em": "2026-12-07T13:05:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T13:54:41Z"
+      "atualizado_em": "2026-12-07T13:05:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
       "status": "aguardando_h8",
       "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T13:54:42Z"
+      "atualizado_em": "2026-12-07T13:05:28Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T13:54:42Z"
+      "atualizado_em": "2026-12-07T13:05:28Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
       "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/briefing.json e 00-briefing/textos/capa.json (Stop-Gate H1) e seguir para n02_selecao_ativos.",
-      "atualizado_em": "2026-12-06T13:54:59Z"
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:10:29Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
       "status": "aguardando_h3",
       "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T13:55:00Z"
+      "atualizado_em": "2026-12-07T13:10:29Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
       "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T13:55:00Z"
+      "atualizado_em": "2026-12-07T13:10:29Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T13:55:00Z"
+      "atualizado_em": "2026-12-07T13:10:29Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
       "status": "aguardando_h8",
       "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T13:55:01Z"
+      "atualizado_em": "2026-12-07T13:10:29Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T13:55:01Z"
+      "atualizado_em": "2026-12-07T13:10:30Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T13:55:09Z"
+      "atualizado_em": "2026-12-07T13:10:33Z"
     },
     "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\--help": {
       "projeto": "--help",
@@ -193,199 +193,199 @@
     },
     "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\projetos\\legoloop-conexao-artes\\black-friday-v3-e2e": {
       "projeto": "black-friday-v3-e2e",
-      "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T15:07:59Z"
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T13:15:39Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
       "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/briefing.json e 00-briefing/textos/capa.json (Stop-Gate H1) e seguir para n02_selecao_ativos.",
-      "atualizado_em": "2026-12-06T14:16:21Z"
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:15:41Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
       "status": "aguardando_h3",
       "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T14:16:21Z"
+      "atualizado_em": "2026-12-07T13:15:41Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
       "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T14:16:21Z"
+      "atualizado_em": "2026-12-07T13:15:41Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T14:16:21Z"
+      "atualizado_em": "2026-12-07T13:15:41Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
       "status": "aguardando_h8",
       "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T14:16:22Z"
+      "atualizado_em": "2026-12-07T13:15:42Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T14:16:22Z"
+      "atualizado_em": "2026-12-07T13:15:42Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T14:16:27Z"
+      "atualizado_em": "2026-12-07T13:15:45Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
       "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/briefing.json e 00-briefing/textos/capa.json (Stop-Gate H1) e seguir para n02_selecao_ativos.",
-      "atualizado_em": "2026-12-06T14:40:02Z"
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T14:03:41Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T14:40:36Z"
+      "atualizado_em": "2026-12-07T14:12:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T14:40:54Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-07_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:13:12Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
-      "status": "aguardando_h3",
-      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T14:40:54Z"
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:13:12Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
-      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T14:40:54Z"
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T14:13:12Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T14:40:54Z"
+      "atualizado_em": "2026-12-07T14:13:12Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
-      "status": "aguardando_h8",
-      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T14:40:55Z"
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:13:13Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T14:40:55Z"
+      "atualizado_em": "2026-12-07T14:13:13Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T14:41:02Z"
+      "atualizado_em": "2026-12-07T14:13:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T14:41:02Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:13:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T15:01:44Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:26:27Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T15:02:19Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-07_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:28:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
-      "status": "aguardando_h3",
-      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T15:02:19Z"
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:28:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
-      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T15:02:19Z"
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T14:28:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T15:02:19Z"
+      "atualizado_em": "2026-12-07T14:28:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
-      "status": "aguardando_h8",
-      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T15:02:20Z"
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:28:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T15:02:20Z"
+      "atualizado_em": "2026-12-07T14:28:01Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T15:02:25Z"
+      "atualizado_em": "2026-12-07T14:28:04Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T15:02:25Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:28:04Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T15:07:14Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T14:59:50Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-20\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
@@ -439,121 +439,121 @@
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-20\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T15:07:49Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:00:05Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T21:01:51Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:03:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
-      "status": "aguardando_h3",
-      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T21:01:51Z"
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:03:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
-      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T21:01:51Z"
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T15:03:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T21:01:51Z"
+      "atualizado_em": "2026-12-07T15:03:16Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
-      "status": "aguardando_h8",
-      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T21:01:52Z"
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:03:17Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T21:01:52Z"
+      "atualizado_em": "2026-12-07T15:03:17Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T21:01:57Z"
+      "atualizado_em": "2026-12-07T15:03:22Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T21:01:57Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:03:22Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T21:03:14Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:24:56Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_selecao_mapa_pecas0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n02_selecao_ativos",
-      "status": "aguardando_h3",
-      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
-      "atualizado_em": "2026-12-06T21:03:14Z"
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:24:56Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_producao_herois_e_grids0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n04_arte_final",
       "status": "concluido",
-      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
-      "atualizado_em": "2026-12-06T21:03:14Z"
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T15:24:56Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_refinamento_heterogeneo0\\proj-ref": {
       "projeto": "proj-ref",
       "etapa_atual": "n05_refinamento",
       "status": "concluido",
       "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
-      "atualizado_em": "2026-12-06T21:03:14Z"
+      "atualizado_em": "2026-12-07T15:24:56Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_entrega_e_manifesto0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n06_exportacao_entrega",
-      "status": "aguardando_h8",
-      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
-      "atualizado_em": "2026-12-06T21:03:15Z"
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:24:57Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_retrospectiva_arquetipos0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T21:03:15Z"
+      "atualizado_em": "2026-12-07T15:24:57Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n07_retrospectiva_processo",
       "status": "concluido",
       "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
-      "atualizado_em": "2026-12-06T21:03:20Z"
+      "atualizado_em": "2026-12-07T15:25:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_preparar_briefing_gera_es0\\campanha-teste": {
       "projeto": "campanha-teste",
       "etapa_atual": "n01_briefing",
-      "status": "aguardando_h1",
-      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
-      "atualizado_em": "2026-12-06T21:03:20Z"
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:25:00Z"
     },
     "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-27\\test_briefing_copy_e_faixas0\\campanha-teste": {
       "projeto": "campanha-teste",
@@ -736,7 +736,1421 @@
       "status": "aguardando_h2a",
       "proximo_passo": "Validar plantas em 02-conceito/anatomia-aprovada.json (Stop-Gate H2a) e seguir para n03_conceito.",
       "atualizado_em": "2026-12-06T21:22:03Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-31\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar plantas em 02-conceito/anatomia-aprovada.json (Stop-Gate H2a) e seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:40:04Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T10:41:05Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:41:05Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T10:41:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T10:41:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T10:41:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T10:41:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T10:41:14Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T10:41:14Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-32\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:41:57Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T10:42:35Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:42:35Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T10:42:35Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T10:42:35Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T10:42:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T10:42:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T10:42:42Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T10:42:42Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-33\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:43:09Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T10:44:49Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:44:49Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T10:44:49Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T10:44:49Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T10:44:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T10:44:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T10:44:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T10:44:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-34\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T10:45:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:09:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:09:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T11:09:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T11:09:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T11:09:51Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:09:51Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:09:54Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:09:54Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-1\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:10:01Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:10:52Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T11:10:52Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T11:10:52Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T11:10:53Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:10:53Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:10:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:10:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-2\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:11:02Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:41:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T11:41:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T11:41:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T11:41:24Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:41:24Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:41:27Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:41:27Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-4\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:41:34Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:42:12Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T11:42:12Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T11:42:12Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T11:42:13Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:42:13Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:42:16Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:42:16Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-5\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:42:22Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:52:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:52:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T11:52:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T11:52:46Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:52:46Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T11:52:51Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T11:52:51Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-6\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T11:53:14Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T12:24:40Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T12:24:40Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T12:24:40Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T12:24:41Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T12:24:41Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T12:24:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T12:24:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-7\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T12:24:53Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T12:25:26Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T12:25:26Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T12:25:26Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T12:25:31Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T12:25:31Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-8\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T12:25:38Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T13:05:31Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:05:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-9\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:05:39Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:10:33Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-10\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:10:39Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:15:46Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-11\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:15:53Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:30:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:30:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T13:30:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T13:30:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T13:30:38Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T13:30:38Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T13:30:42Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:30:42Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:30:48Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-12\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para H3",
+      "atualizado_em": "2026-12-07T13:31:05Z"
+    },
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\projetos\\legoloop-conexao-artes\\black-friday-guiada": {
+      "projeto": "black-friday-guiada",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:24:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-07_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:58:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:58:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T13:58:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T13:58:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T13:58:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T13:58:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T13:58:11Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T13:58:11Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T13:58:18Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para H3",
+      "atualizado_em": "2026-12-07T13:58:35Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-13\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T13:58:38Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_h1",
+      "proximo_passo": "Validar 00-briefing/2026-12-07_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (Stop-Gate H1).",
+      "atualizado_em": "2026-12-07T14:03:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_h3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (H3) e avançar para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:03:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes no Stop-Gate H4 (n05_refinamento).",
+      "atualizado_em": "2026-12-07T14:03:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T14:03:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:03:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:03:37Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:03:41Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_h2a",
+      "proximo_passo": "Validar comparativos H2a e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:03:47Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para H3",
+      "atualizado_em": "2026-12-07T14:04:05Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-14\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_h8",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (Stop-Gate H8) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:04:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-07_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:12:16Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:12:16Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T14:12:16Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:12:17Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:12:17Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:12:21Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-06_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:12:21Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:12:28Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T14:12:47Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-15\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:12:49Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:13:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T14:13:42Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-16\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:13:44Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Validar 00-briefing/2026-12-07_BRIEFING_CONFERENCIA.md, briefing.json e textos/capa.json (P2 · Briefing).",
+      "atualizado_em": "2026-12-07T14:26:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:26:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T14:26:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T14:26:23Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:26:24Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:26:24Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:26:27Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:26:34Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T14:26:54Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:26:55Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-17\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:26:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:28:11Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T14:28:31Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:28:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-18\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:28:33Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T14:59:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:59:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T14:59:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T14:59:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:59:46Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:59:46Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T14:59:49Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T14:59:51Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T14:59:53Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T14:59:54Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:59:55Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-19\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T14:59:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-20\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:00:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-20\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:00:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:00:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:00:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T15:00:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T15:00:32Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:00:33Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T15:00:33Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T15:00:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:00:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T15:00:43Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T15:01:03Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:01:05Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:01:06Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-21\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:01:07Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_briefing_copy_e_faixas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:01:25Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_selecao_mapa_pecas0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:01:25Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_producao_herois_e_grids0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n04_arte_final",
+      "status": "concluido",
+      "proximo_passo": "Revisar prévias em 03-producao/ ou abrir PSDs em camadas para ajustes na parada P6 · Refinamento (n05_refinamento).",
+      "atualizado_em": "2026-12-07T15:01:25Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_refinamento_heterogeneo0\\proj-ref": {
+      "projeto": "proj-ref",
+      "etapa_atual": "n05_refinamento",
+      "status": "concluido",
+      "proximo_passo": "Seguir para n06_exportacao_entrega para exportar PNG + JPG Q90 por formato, storyboard ampliado e PDF executivo de 7 páginas.",
+      "atualizado_em": "2026-12-07T15:01:25Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_entrega_e_manifesto0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:01:26Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_retrospectiva_arquetipos0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T15:01:26Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_e2e_pipeline_limpo_com_fi0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n07_retrospectiva_processo",
+      "status": "concluido",
+      "proximo_passo": "Campanha concluída, entregue e registrada no inventário FTS5 (05-processo).",
+      "atualizado_em": "2026-12-07T15:01:30Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_preparar_briefing_gera_es0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n01_briefing",
+      "status": "aguardando_p2",
+      "proximo_passo": "Aguardando conferência humana dos textos, fio condutor, especificações positivas e validade.",
+      "atualizado_em": "2026-12-07T15:01:30Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T15:01:36Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T15:02:21Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:02:24Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:02:27Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-22\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:02:29Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-23\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:02:44Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-23\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:02:45Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T15:03:50Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T15:04:52Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:04:56Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:04:59Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-24\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:05:01Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_cli_n03a_anatomia_arte_ge0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n03a_anatomia_arte",
+      "status": "aguardando_p4",
+      "proximo_passo": "Validar comparativos P4 · Anatomia e plantas em 02-conceito/anatomia-aprovada.json antes de seguir para n03_conceito.",
+      "atualizado_em": "2026-12-07T15:25:08Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_metricas_auditoria_macrop0\\campanha-metricas": {
+      "projeto": "campanha-metricas",
+      "etapa_atual": "n01_briefing",
+      "status": "concluido",
+      "proximo_passo": "Seguir para P3 · Ativos",
+      "atualizado_em": "2026-12-07T15:25:26Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_tres_versoes_selecao_parc0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n06_exportacao_entrega",
+      "status": "aguardando_p7",
+      "proximo_passo": "Apresentar 04-entrega/apresentacao-diretoria.pdf (P7 · Entrega) e após aprovação rodar n07_retrospectiva_processo.",
+      "atualizado_em": "2026-12-07T15:25:29Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_folha_ativos_sem_duplicat0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:25:31Z"
+    },
+    "C:\\Users\\trcnologia\\AppData\\Local\\Temp\\pytest-of-tecnologia\\pytest-25\\test_especificacao_positiva_lo0\\campanha-teste": {
+      "projeto": "campanha-teste",
+      "etapa_atual": "n02_selecao_ativos",
+      "status": "aguardando_p3",
+      "proximo_passo": "Validar códigos em 01-selecao-ativos/selecao-produtos.json (P3 · Ativos) e avançar para n03a_anatomia_arte.",
+      "atualizado_em": "2026-12-07T15:25:33Z"
     }
   },
-  "atualizado_em": "2026-12-06T21:22:03Z"
+  "atualizado_em": "2026-12-07T15:25:33Z"
 }

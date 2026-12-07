@@ -5,5 +5,12 @@
   "validade": "nov • 2026",
   "capa_sub_preco": "Condições especiais e combos promocionais",
   "capa_sub_beneficio": "Previsibilidade cirúrgica do implante à prótese",
-  "origem_ofertas": "imagem_tabela_black_novembro"
+  "origem_ofertas": "imagem_tabela_black_novembro",
+  "especificacao_ofertas": {
+    "modo": "por_termo",
+    "por_termo": {
+      "implantes": ["flex_gold"],
+      "componentes": ["ti_base", "mini_pilar", "esteticone", "scan_body", "parafuso"]
+    }
+  }
 }

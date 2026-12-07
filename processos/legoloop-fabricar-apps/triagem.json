@@ -1,0 +1,59 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-fabricar-apps",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-fabricar-apps",
+      "comandos_cli": [
+        "legoloop fabricar-apps",
+        "/legoloop-fabricar-apps"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-fabricar-apps",
+    "etapas": [
+      "n01_studio_apps",
+      "n02_canonizar",
+      "n03_auditoria_atomica"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_studio_apps",
+      "palavras_chave": [
+        "fabricar app",
+        "criar aplicativo",
+        "adaptar processo para app"
+      ],
+      "slash_command": "/legoloop-fabricar-apps-construir",
+      "flag_cli": "--etapa n01_studio_apps"
+    },
+    {
+      "id": "n02_canonizar",
+      "palavras_chave": [
+        "canonizar app",
+        "fechar app",
+        "padronizar app"
+      ],
+      "slash_command": "/legoloop-fabricar-apps-canonizar",
+      "flag_cli": "--etapa n02_canonizar"
+    },
+    {
+      "id": "n03_auditoria_atomica",
+      "palavras_chave": [
+        "auditar app",
+        "auditoria atomica",
+        "veredito"
+      ],
+      "slash_command": "/legoloop-fabricar-apps-auditar",
+      "flag_cli": "--etapa n03_auditoria_atomica"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop fabricar-apps",
+    "chat:/legoloop-fabricar-apps"
+  ]
+}
