@@ -87,6 +87,20 @@ regras_inviolaveis:
     antidoto: ""
   - pacote: ""
     antidoto: ""
+  - pacote: "n03_conceito"
+    antidoto: "Unificar palco dos heróis em vitrine horizontal ampla (x≈70..986) com kit ~1.63x (74% da largura), componentes ancorados à direita em planos Z1..ZN distintos e 02_LUZ-AZUL ampla (~1216x904, opacidade ~0.95)"
+  - pacote: "n03_conceito"
+    antidoto: "Aplicar dourado #D9BC6E (text-gold-on-dark) em 05_EYEBROW-TOPO e escalar 04_TITULO e 05_SUBTITULO em ~1.20x (62 pt e 26 pt no 3:4; 74 pt e 31 pt no 9:16) centralizados"
+  - pacote: "n03_conceito"
+    antidoto: "Organizar faixa editorial inferior em 2 colunas equilibradas abaixo da vitrine: 05_OFERTA-TAG centralizada exatamente acima da 05_PILULA-BENEFICIO à esquerda, e 05_OFERTA-IMPACTO (~67 pt no 3:4, percentual em #D9BC6E) + 05_OFERTA-APOIO (~25 pt) à direita"
+  - pacote: "n03_conceito"
+    antidoto: "Ampliar respiro vertical acima do rodapé, escalar 07_CTA-PILULA em ~1.29x (373x67 px no 3:4, texto ~19 pt) ancorada à direita e alinhar exatamente ao centro Y de 06_LOGO-CONEXAO"
+  - pacote: "n03_conceito"
+    antidoto: "Detectar modo split_assim_esq_dir automaticamente em _detectar_topologia, travar coluna editorial à esquerda (x=96, align=left, max_w=400.0), isolar vitrine à direita (vis_box[0]>=524) e emitir CTA único no rodapé"
+  - pacote: "n03_conceito"
+    antidoto: "Medir ink_box real via getchannel('A').getbbox() após renderização com tracking e compensar dx/dy para centralização ótica real"
+  - pacote: "n03_conceito"
+    antidoto: "Renderizar faixa de oferta bipartida horizontal em 2 card_surface sóbrios (05_CARD-OFERTA-ESQ + 05_CARD-OFERTA-DIR) com #D9BC6E restrito a impacto e preço final respeitando G12 <= 5.0%"
 ---
 
 # 🛡️ Banco de Anticorpos — legoloop-conexao-artes
@@ -325,6 +339,55 @@ regras_inviolaveis:
 - **Erro Evitado:** Folha P3 exibia produtos agrupados (ti-base-s-e-l-juntos, mu com fundo escuro) e implantes nao incluidos no briefing (Ptery NP, Fast)
 - **Causa Raiz:** _garantir_unitarios_necessarios parava cedo em count(*) > 0, faltava whitelist positiva por oferta no briefing e faltava gate fisico antes da folha
 - **Assinatura:** `sha256:8f2e4c9a1d73b05e9a4b7f12d83e56c04b117a29e3d5f802c4e1a9d63f7b2014`
+
+### `n03_conceito` (AC-077)
+- **Antídoto:** Unificar palco dos heróis em vitrine horizontal ampla (x≈70..986) com kit ~1.63x (74% da largura), componentes ancorados à direita em planos Z1..ZN distintos e 02_LUZ-AZUL ampla (~1216x904, opacidade ~0.95)
+- **Erro Evitado:** Heróis empilhados estreitos à esquerda (x=95..612) comprimiam a coluna editorial lateral e geravam vazio vertical, com 02_LUZ-AZUL tímida
+- **Causa Raiz:** layout v6 comprimia herois a esquerda e subdimensionava luz azul frente a vitrine horizontal
+- **Gate:** `deterministico: planos_profundidade + escala_fisica + zero_colisoes`
+- **Assinatura:** `sha256:77e32b24587c698507b65a1a59a5ef8e4154d84fc6ffff5b0b823fb68f884287`
+
+### `n03_conceito` (AC-078)
+- **Antídoto:** Aplicar dourado #D9BC6E (text-gold-on-dark) em 05_EYEBROW-TOPO e escalar 04_TITULO e 05_SUBTITULO em ~1.20x (62 pt e 26 pt no 3:4; 74 pt e 31 pt no 9:16) centralizados
+- **Erro Evitado:** Topo com eyebrow branco neutro sem hierarquia de campanha e título/subtítulo tímidos frente à vitrine ampliada
+- **Causa Raiz:** topo sem destaque dourado no eyebrow e titulo/subtitulo subdimensionados
+- **Gate:** `deterministico: G22 >= 8.0 + G12 <= 5.0%`
+- **Assinatura:** `sha256:c6f59f65da4ab4fd1f47676ee799cefad65694b62f7d5182b9942c4656f6fae8`
+
+### `n03_conceito` (AC-079)
+- **Antídoto:** Organizar faixa editorial inferior em 2 colunas equilibradas abaixo da vitrine: 05_OFERTA-TAG centralizada exatamente acima da 05_PILULA-BENEFICIO à esquerda, e 05_OFERTA-IMPACTO (~67 pt no 3:4, percentual em #D9BC6E) + 05_OFERTA-APOIO (~25 pt) à direita
+- **Erro Evitado:** Bloco editorial comprimido ao lado do herói e 05_OFERTA-IMPACTO sem destaque cromático nem hierarquia de escala
+- **Causa Raiz:** faixa editorial sem divisao em 2 colunas nem dual-run dourado em 05_OFERTA-IMPACTO
+- **Gate:** `deterministico: centro_x_tag_pilula <= 2.0 px + dual_run_dourado_psd`
+- **Assinatura:** `sha256:568eac1a078fe1d6410826a0d0ecba494339022d0d1983c3241a51fe2110f35c`
+
+### `n03_conceito` (AC-080)
+- **Antídoto:** Ampliar respiro vertical acima do rodapé, escalar 07_CTA-PILULA em ~1.29x (373x67 px no 3:4, texto ~19 pt) ancorada à direita e alinhar exatamente ao centro Y de 06_LOGO-CONEXAO
+- **Erro Evitado:** Rodapé próximo demais da faixa editorial e 07_CTA-PILULA menor que o peso visual do bloco inferior
+- **Causa Raiz:** rodape sem alinhamento vertical exato entre logo e CTA nem escala proporcional
+- **Gate:** `deterministico: abs(centroY_logo - centroY_cta) <= 2.0 px`
+- **Assinatura:** `sha256:d74c54786cb4f64a6efdcf6b853b5c18efc26456ab3bd243933891a3688b12a4`
+
+### `n03_conceito` (AC-081)
+- **Antídoto:** Detectar modo split_assim_esq_dir automaticamente em _detectar_topologia, travar coluna editorial à esquerda (x=96, align=left, max_w=400.0), isolar vitrine à direita (vis_box[0]>=524) e emitir CTA único no rodapé
+- **Erro Evitado:** Topologia split assimétrica corria risco de colisão entre título à esquerda e herói à direita, além de duplicar CTA no rodapé
+- **Causa Raiz:** transpilador sem separacao estrita de coluna esquerda vs vitrine direita e controle de CTA unico
+- **Gate:** `deterministico: colisoes_texto_heroi == 0 + len(ctas) == 1`
+- **Assinatura:** `sha256:303ad9c3f2da114765e36d849d9f3cef25ba595417065448cca724bf4cb89eab`
+
+### `n03_conceito` (AC-082)
+- **Antídoto:** Medir ink_box real via getchannel('A').getbbox() após renderização com tracking e compensar dx/dy para centralização ótica real
+- **Erro Evitado:** Centralização geométrica por metrics de fonte deixava texto de pílulas (07_CTA-PILULA, 05_PILULA-BENEFICIO) deslocado visualmente
+- **Causa Raiz:** centralizacao apenas por metricas nominais da fonte ignorando ink_box real com tracking
+- **Gate:** `deterministico: erro_centro_x_px <= 1.0 e erro_centro_y_px <= 1.0`
+- **Assinatura:** `sha256:d3f157d31d997083a6ecb7fe22216e9b014b7aca15df67a97a482c25f9606444`
+
+### `n03_conceito` (AC-083)
+- **Antídoto:** Renderizar faixa de oferta bipartida horizontal em 2 card_surface sóbrios (05_CARD-OFERTA-ESQ + 05_CARD-OFERTA-DIR) com #D9BC6E restrito a impacto e preço final respeitando G12 <= 5.0%
+- **Erro Evitado:** Bloco de oferta único em peça promocional split perdia clareza entre benefício/desconto e preço De/Por
+- **Causa Raiz:** peca split sem componente bipartido horizontal para desconto e preco De/Por
+- **Gate:** `deterministico: G12 <= 5.0% + G22 >= 8.0`
+- **Assinatura:** `sha256:395a26a0e03d805e5f305e7b7d729b6549a19b73703ca7a54a9a8f78a5782ce3`
 
 ## Regras Globais (2)
 

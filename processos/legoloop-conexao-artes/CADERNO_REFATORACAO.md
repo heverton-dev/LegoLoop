@@ -51,3 +51,51 @@
 - **Solução definitiva:**
   1. `auditar_especificacao_ofertas` em `2026-12-05_comum.py` + `2026-12-05_preparar-briefing.py` identifica termos vagos por oferta, gera `00-briefing/especificacao-ofertas.json` com opções reais do catálogo SQLite e habilita sessão interativa em **dois modos**: definição em **lote por termo** ou **oferta a oferta**.
   2. **Stop Gate Rígido em `2026-12-05_gerar-folha-ativos.py`:** aborta com `exit_code = 3` se restarem ofertas genéricas em aberto, busca estritamente pela whitelist positiva aprovada, recorta e persiste todos os compostos pendentes via `2026-12-05_desmembrar-ativos.py` e bloqueia (`exit_code = 4`) qualquer ativo não-kit com fundo opaco (`borda_opaca > 0.05`) ou `qtd_caixas > 1`.
+
+## R-07 · Arquitetura IR Generativa (Capa IR v1..v7 + Rota A IR v1)
+
+- **Evolução completa (`2026-12-08`):**
+  1. **v1/v2 (Protótipo VLM+CV+Solver):** extração inicial VLM+CV e solver heurístico (`2026-12-08_solver_capa_vlm.py` + `test_capa_vlm_v2.py`), sem separação formal entre anatomia, constituição de marca e blueprint.
+  2. **v3 (Contratos IR iniciais):** introdução dos 3 contratos IR separados (`2026-12-08_contratos_ir.py` + `2026-12-08_compilador_ir.py` + `test_capa_ir_v3.py`), ainda acoplado a helpers pontuais de compilação.
+  3. **v4 (Pipeline IR v4 modular):** separação limpa em 3 camadas tipadas (`2026-12-08_contratos_ir_v4.py`), transpilador com decisões explícitas de Filtro 0R (`2026-12-08_transpilador_0r.py`), compilador com auditoria pixel-a-pixel (`2026-12-08_compilador_ir_v4.py`) e suíte `test_capa_ir_v4.py`.
+  4. **v5 (Anatomia VLM+CV auto-ativadora + kit 3D angulado):** `2026-12-08_anatomia_vlm.py` passa a exigir extração ao vivo (sem fallback CV cego quando VLM falha), com `protocolo_ativacao_direcao_arte`, overlay validado e `test_capa_ir_v5.py`.
+  5. **v6 (Topologia fiel + N planos Z dinâmicos + PSD editável):** `compute_depth_planes` calcula N planos de profundidade crescentes sem hardcode (`1_de_N`..`N_de_N`) e `2026-12-08_exportar_psd_ir.py` gera PSDs nativos editáveis via `photocraft-cli.exe` (`04_capa_v6_nativo_3x4.psd` com 33.344.057 bytes validado em `test_capa_ir_v6.py`).
+  6. **Diff humano em `04_capa_v6_nativo_3x4.psd` -> Capa IR v7 (`AC-077..AC-080`):** a edição humana sobre o PSD da v6 revelou 4 melhorias absorvidas no transpilador e registradas como anticorpos:
+     - `AC-077` (vitrine horizontal ampla): unificação do palco dos heróis (`x=70..986`, kit `03_KIT-STARTFLEX` amplo, `03_IMPLANTE-FLEX` e `03_COMPONENTE-TIBASE` ancorados à direita em planos Z1..Z3 distintos) e `02_LUZ-AZUL` ampliada.
+     - `AC-078` (topo dourado e escalado): `05_EYEBROW-TOPO` em `#D9BC6E` e escalonamento de `04_TITULO` (`>= 62 pt` no 3:4) e `05_SUBTITULO` (`>= 26 pt` no 3:4) centralizados em `x=540`.
+     - `AC-079` (faixa editorial inferior em 2 colunas): `05_OFERTA-TAG` centralizada exatamente acima de `05_PILULA-BENEFICIO` à esquerda (`abs(x_tag - x_pilula) <= 2 px`), e `05_OFERTA-IMPACTO` (`>= 67 pt`, percentual `77% OFF` em `#D9BC6E` via dual-run no PSD) + `05_OFERTA-APOIO` (`>= 25 pt`) à direita (`x=609`).
+     - `AC-080` (rodapé e CTA): maior respiro vertical, `07_CTA-PILULA` ampliada à direita e alinhamento vertical exato ao centro Y de `06_LOGO-CONEXAO` (`<= 2.0 px`), validado em `test_capa_ir_v7.py`.
+  7. **Rota A IR v1 (`AC-081..AC-083`):** generalização do mesmo pipeline para peça promocional (`01_combo_start_flex`, ref `2026-12-07_promo-ref-04-14071000.jpg`) com detecção automática da topologia `split_assim_esq_dir`, coluna editorial à esquerda (`x=96`, `align=left`, `max_w=400.0`), vitrine à direita (`vis_box[0] >= 524` com 2 planos Z), faixa de oferta bipartida horizontal em 2 `card_surface` (`05_CARD-OFERTA-ESQ` + `05_CARD-OFERTA-DIR`) e CTA único no rodapé (`test_rota_a_ir_v1.py`).
+
+- **Motores oficiais ativos (`skills/legoloop-conexao-artes/scripts/`):**
+  - `2026-12-08_anatomia_vlm.py`: extração VLM+CV com `construir_protocolo_ativacao_direcao_arte`, `_chamar_vlm_com_retry`, `_refinar_cv_nas_zonas`, `renderizar_overlay_anatomia` e `extrair_anatomia_vlm_cv`.
+  - `2026-12-08_contratos_ir_v4.py`: contratos formais das 3 camadas (`AnatomiaNodeIR`, `AnatomiaIR`, `BrandConstitutionIR`, `Filtro0RDecision`, `TextRunIR`, `SceneLayerIR`, `SceneBlueprintIR`) e `build_brand_constitution_v02`.
+  - `2026-12-08_transpilador_0r.py`: Filtro 0R e transpilação genérica (`_detectar_topologia` entre `capa_centrada` e `split_assim_esq_dir`, `compute_depth_planes`, `_build_split_assim_body`, `_append_footer_layers`, `transpile_anatomy_to_blueprint`).
+  - `2026-12-08_compilador_ir_v4.py`: compilação determinística para PNG (`compile_blueprint`, `_wrap_text_no_widows`, `_render_pill_layer` com `ink_box`, `_run_pixel_audit`, `build_comparative_board`) e runners `run_pipeline_capa_v4..v7` e `run_pipeline_rota_a_v1`.
+  - `2026-12-08_exportar_psd_ir.py`: tradução para spec PhotoCraft (`blueprint_to_photocraft_spec`) e exportação PSD nativo editável via `photocraft-cli.exe` (`exportar_blueprint_para_psd`) com SmartObjects, `_export_text_2runs` (dual-run dourado) e `_export_pill_pair`.
+
+- **Protótipos intermediários superados (mantidos para rastreabilidade histórica):**
+  - `2026-12-08_solver_capa_vlm.py` e `test_capa_vlm_v2.py` (substituídos por `transpilador_0r.py` + `compilador_ir_v4.py`).
+  - `2026-12-08_contratos_ir.py`, `2026-12-08_compilador_ir.py` e `test_capa_ir_v3.py` (substituídos por `contratos_ir_v4.py` + `compilador_ir_v4.py`).
+
+- **Métodos implementados e invariantes:**
+  - Extração VLM+CV com fail-fast (zero fallback CV cego) e overlay visual validado.
+  - Detecção automática de topologia (`capa_centrada` vs `split_assim_esq_dir`) em `_detectar_topologia` pelas coordenadas normalizadas reais.
+  - Planos Z dinâmicos crescentes sem hardcode (`compute_depth_planes`: `z_order` e `y_piso` estritamente crescentes, N ativos = N planos distintos).
+  - Sombra colada pelo contorno alfa real (sem elipse genérica desconectada).
+  - Wrapping tipográfico sem viúvas (`_wrap_text_no_widows`).
+  - Centralização ótica de texto em pílulas por `ink_box` real (`getchannel("A").getbbox()`).
+  - Auditoria pixel-a-pixel (`_run_pixel_audit`) e exportação PSD nativo via `photocraft-cli.exe` com dual-run dourado (`pos_texto`) e validação de fidelidade preview vs PNG nativo (`MAE < 18.0`).
+
+- **Leis e gates verificados:**
+  - `G12`: percentual de pixels dourados `<= 5.0%`.
+  - `G22`: contraste WCAG mínimo `>= 8.0` para camadas não-legais, com exceção documentada para `05_EYEBROW-TOPO` em `#D9BC6E` na Capa v7 (`>= 5.0` na suíte `test_capa_ir_v7.py`; nota `>= 6.0` no código de auditoria).
+  - Colisões: `colisoes_qtd == 0` (`colisoes_texto_texto == 0` e `colisoes_texto_heroi == 0`; sobreposição intra-cluster de heróis permitida `<= 25%`).
+  - `AC-076`: zero travessão `—` (usar `•`).
+  - `AC-074`: filetes metálicos dourados com gradiente linear 4 stops (`#A8873A` -> `#E8D48B` -> `#A8873A` -> `#C9A655`).
+  - Margem e respiro: `margem_min_px >= 96` e `respiro_pct >= 40.0`.
+  - Alinhamentos: `alinhamento_logo_cta_y_px <= 2.0` (`<= 1.0` na Rota A) e `alinhamento_tag_pilula_x_px <= 2.0` (Capa v7); erro de centro da pílula CTA `<= 1.0 px` na Rota A (limite `1.5 px` na Constituição v0.2).
+  - Proporção física real: `kit_width / implante_width > 2.2` e `area_kit > area_implante > area_componente`.
+
+- **Suítes de teste determinísticas:**
+  - `test_capa_ir_v4.py` (5 testes), `test_capa_ir_v5.py` (5 testes), `test_capa_ir_v6.py` (6 testes), `test_capa_ir_v7.py` (5 testes) e `test_rota_a_ir_v1.py` (4 testes), totalizando 25 testes automatizados.

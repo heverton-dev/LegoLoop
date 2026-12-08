@@ -73,7 +73,7 @@
     {
       "assinatura": "sha256:59862e8aefba4e716e3fd31794b4bcf67414914bb5f6c49a037e39a3df629331",
       "erro": "scaffold criado na raiz projetos/legoloop-conexao-artes sem subpasta da campanha",
-      "antidoto": "sempre criar subpasta nomeada da campanha dentro de projetos/\u003cprocesso\u003e/\u003cslug-campanha\u003e antes de rodar preparar-briefing.py",
+      "antidoto": "sempre criar subpasta nomeada da campanha dentro de projetos/<processo>/<slug-campanha> antes de rodar preparar-briefing.py",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "agente confundiu pasta-base de projetos do processo com a pasta da campanha",
@@ -109,7 +109,7 @@
     {
       "assinatura": "sha256:9f160c07d2ce67a58091ac43631dc70e886f9fdf56a7e32367d71c1326846f0e",
       "erro": "ativos compostos, retangulo cinza grafico ou imagens com fundo entraram na folha P3 Ativos",
-      "antidoto": "exigir eh_unitario_valido (std RGB \u003e= 12, min dim \u003e= 130, 4 cantos alpha \u003c 15) e desmembrar qualquer composicao antes da folha",
+      "antidoto": "exigir eh_unitario_valido (std RGB >= 12, min dim >= 130, 4 cantos alpha < 15) e desmembrar qualquer composicao antes da folha",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "faltava filtro de desvio RGB minimo, transparencia nos 4 cantos e desmembramento de todos os grupos",
@@ -145,7 +145,7 @@
     {
       "assinatura": "sha256:5b1e18931a69f18f35495a8132f91c3d40bdc8843b636bf7c5d851fcaee5d8dd",
       "erro": "Produto secundario (Kit Protetico) ficou escondido atras do heroi no comparativo P5 Conceito",
-      "antidoto": "Garantir area_visivel \u003e= 85 por cento por produto via mascara alpha antes de renderizar rotas (n03b)",
+      "antidoto": "Garantir area_visivel >= 85 por cento por produto via mascara alpha antes de renderizar rotas (n03b)",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "Posicionamento de camadas sem calculo de oclusao alpha permitiu sobreposicao acima de 70 por cento",
@@ -181,7 +181,7 @@
     {
       "assinatura": "sha256:e56560ae0f0c08310315936f9a8460fca38488cb4800a433e7db1cc7358a75bc",
       "erro": "Produtos dispersos e pequenos demais para evitar oclusao no heroi",
-      "antidoto": "Agrupar heroi e secundarios proximos em bloco compacto proporcional (\u003e= 85% visivel com sobreposicao sutil de borda)",
+      "antidoto": "Agrupar heroi e secundarios proximos em bloco compacto proporcional (>= 85% visivel com sobreposicao sutil de borda)",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "Afastamento excessivo das coordenadas sec_esq/sec_dir reduziu a presenca e coesao visual do conjunto",
@@ -199,7 +199,7 @@
     {
       "assinatura": "sha256:b5c83d4bff9ef4fd7be7aa4752019827c1fa5f94e21a99cdf0d4dedf94edd562",
       "erro": "Titulo com quebra de linha orfa (1 palavra) e sem palavra destacada peso 900 dourado",
-      "antidoto": "Aplicar _quebrar_titulo_sem_orfa (\u003e= 2 palavras por linha) e pos_texto peso 900 #D9BC6E na palavra-chave",
+      "antidoto": "Aplicar _quebrar_titulo_sem_orfa (>= 2 palavras por linha) e pos_texto peso 900 #D9BC6E na palavra-chave",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "Quebra simples sem regra sem_viuva e ausencia de runs pos_texto na camada 04_TITULO",
@@ -235,7 +235,7 @@
     {
       "assinatura": "sha256:89371e8c058993612ae20d4a3715312a275a0114840046fb9c429b00cb29e494",
       "erro": "Fonte interna do botao CTA pequena demais para a altura da pilula",
-      "antidoto": "Aplicar fonte_cta \u003e= 0.36 * altura_cta em 9x16, 4x5 e 1x1 para leitura proporcional",
+      "antidoto": "Aplicar fonte_cta >= 0.36 * altura_cta em 9x16, 4x5 e 1x1 para leitura proporcional",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "Botao ampliado de 56 para 68 px sem escalar size proporcional da fonte (ficou 22 px)",
@@ -253,7 +253,7 @@
     {
       "assinatura": "sha256:c498f4bba4f9822f0c843842f204bfc87e5cd9f2a7aadfeb5dee0f8c46f6696d",
       "erro": "Kits no mesmo tamanho geravam empilhamento 2D sem perspectiva nem simetria e painel tinha coluna vazia",
-      "antidoto": "Exigir escala plano_recuado 0.72-0.80x heroi, simetria |esq-dir|\u003c=25px e dimensionamento justo do painel pela largura real dos textos",
+      "antidoto": "Exigir escala plano_recuado 0.72-0.80x heroi, simetria |esq-dir|<=25px e dimensionamento justo do painel pela largura real dos textos",
       "recorrencias": 1,
       "pacote": "legoloop-conexao-artes",
       "causa_raiz": "Falta de escala hierarquica de profundidade (72-80%), balanco de margens laterais do grupo e ajuste conteudo-fonte no painel",
@@ -348,6 +348,83 @@
       "pacote": "n02_selecao_ativos",
       "causa_raiz": "_garantir_unitarios_necessarios abortava se ja_desm > 0, briefing sem whitelist positiva e ausencia de validacao fisica borda_opaca/qtd_caixas na folha P3",
       "timestamp": "2026-12-07T12:00:00Z"
+    },
+    {
+      "id": "AC-077",
+      "assinatura": "sha256:77e32b24587c698507b65a1a59a5ef8e4154d84fc6ffff5b0b823fb68f884287",
+      "erro": "Heróis empilhados estreitos à esquerda (x=95..612) comprimiam a coluna editorial lateral e geravam vazio vertical, com 02_LUZ-AZUL tímida",
+      "antidoto": "Unificar palco dos heróis em vitrine horizontal ampla (x≈70..986) com kit ~1.63x (74% da largura), componentes ancorados à direita em planos Z1..ZN distintos e 02_LUZ-AZUL ampla (~1216x904, opacidade ~0.95)",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "layout v6 comprimia herois a esquerda e subdimensionava luz azul frente a vitrine horizontal",
+      "gate": "deterministico: planos_profundidade + escala_fisica + zero_colisoes",
+      "timestamp": "2026-12-08T16:15:00Z"
+    },
+    {
+      "id": "AC-078",
+      "assinatura": "sha256:c6f59f65da4ab4fd1f47676ee799cefad65694b62f7d5182b9942c4656f6fae8",
+      "erro": "Topo com eyebrow branco neutro sem hierarquia de campanha e título/subtítulo tímidos frente à vitrine ampliada",
+      "antidoto": "Aplicar dourado #D9BC6E (text-gold-on-dark) em 05_EYEBROW-TOPO e escalar 04_TITULO e 05_SUBTITULO em ~1.20x (62 pt e 26 pt no 3:4; 74 pt e 31 pt no 9:16) centralizados",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "topo sem destaque dourado no eyebrow e titulo/subtitulo subdimensionados",
+      "gate": "deterministico: G22 >= 8.0 + G12 <= 5.0%",
+      "timestamp": "2026-12-08T16:15:00Z"
+    },
+    {
+      "id": "AC-079",
+      "assinatura": "sha256:568eac1a078fe1d6410826a0d0ecba494339022d0d1983c3241a51fe2110f35c",
+      "erro": "Bloco editorial comprimido ao lado do herói e 05_OFERTA-IMPACTO sem destaque cromático nem hierarquia de escala",
+      "antidoto": "Organizar faixa editorial inferior em 2 colunas equilibradas abaixo da vitrine: 05_OFERTA-TAG centralizada exatamente acima da 05_PILULA-BENEFICIO à esquerda, e 05_OFERTA-IMPACTO (~67 pt no 3:4, percentual em #D9BC6E) + 05_OFERTA-APOIO (~25 pt) à direita",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "faixa editorial sem divisao em 2 colunas nem dual-run dourado em 05_OFERTA-IMPACTO",
+      "gate": "deterministico: centro_x_tag_pilula <= 2.0 px + dual_run_dourado_psd",
+      "timestamp": "2026-12-08T16:15:00Z"
+    },
+    {
+      "id": "AC-080",
+      "assinatura": "sha256:d74c54786cb4f64a6efdcf6b853b5c18efc26456ab3bd243933891a3688b12a4",
+      "erro": "Rodapé próximo demais da faixa editorial e 07_CTA-PILULA menor que o peso visual do bloco inferior",
+      "antidoto": "Ampliar respiro vertical acima do rodapé, escalar 07_CTA-PILULA em ~1.29x (373x67 px no 3:4, texto ~19 pt) ancorada à direita e alinhar exatamente ao centro Y de 06_LOGO-CONEXAO",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "rodape sem alinhamento vertical exato entre logo e CTA nem escala proporcional",
+      "gate": "deterministico: abs(centroY_logo - centroY_cta) <= 2.0 px",
+      "timestamp": "2026-12-08T16:15:00Z"
+    },
+    {
+      "id": "AC-081",
+      "assinatura": "sha256:303ad9c3f2da114765e36d849d9f3cef25ba595417065448cca724bf4cb89eab",
+      "erro": "Topologia split assimétrica corria risco de colisão entre título à esquerda e herói à direita, além de duplicar CTA no rodapé",
+      "antidoto": "Detectar modo split_assim_esq_dir automaticamente em _detectar_topologia, travar coluna editorial à esquerda (x=96, align=left, max_w=400.0), isolar vitrine à direita (vis_box[0]>=524) e emitir CTA único no rodapé",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "transpilador sem separacao estrita de coluna esquerda vs vitrine direita e controle de CTA unico",
+      "gate": "deterministico: colisoes_texto_heroi == 0 + len(ctas) == 1",
+      "timestamp": "2026-12-08T16:15:00Z"
+    },
+    {
+      "id": "AC-082",
+      "assinatura": "sha256:d3f157d31d997083a6ecb7fe22216e9b014b7aca15df67a97a482c25f9606444",
+      "erro": "Centralização geométrica por metrics de fonte deixava texto de pílulas (07_CTA-PILULA, 05_PILULA-BENEFICIO) deslocado visualmente",
+      "antidoto": "Medir ink_box real via getchannel('A').getbbox() após renderização com tracking e compensar dx/dy para centralização ótica real",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "centralizacao apenas por metricas nominais da fonte ignorando ink_box real com tracking",
+      "gate": "deterministico: erro_centro_x_px <= 1.0 e erro_centro_y_px <= 1.0",
+      "timestamp": "2026-12-08T16:15:00Z"
+    },
+    {
+      "id": "AC-083",
+      "assinatura": "sha256:395a26a0e03d805e5f305e7b7d729b6549a19b73703ca7a54a9a8f78a5782ce3",
+      "erro": "Bloco de oferta único em peça promocional split perdia clareza entre benefício/desconto e preço De/Por",
+      "antidoto": "Renderizar faixa de oferta bipartida horizontal em 2 card_surface sóbrios (05_CARD-OFERTA-ESQ + 05_CARD-OFERTA-DIR) com #D9BC6E restrito a impacto e preço final respeitando G12 <= 5.0%",
+      "recorrencias": 1,
+      "pacote": "n03_conceito",
+      "causa_raiz": "peca split sem componente bipartido horizontal para desconto e preco De/Por",
+      "gate": "deterministico: G12 <= 5.0% + G22 >= 8.0",
+      "timestamp": "2026-12-08T16:15:00Z"
     }
   ]
 }
