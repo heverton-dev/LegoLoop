@@ -20,6 +20,10 @@ func reDataRota() *regexp.Regexp {
 	return regexp.MustCompile(`(?i)\bdata-route\s*=\s*["']#?/?([A-Za-z0-9][A-Za-z0-9_/-]*)["']`)
 }
 
+func reRotaHistorySPA() *regexp.Regexp {
+	return regexp.MustCompile(`(?i)(?:navigate\s*\(\s*|pushState\s*\([^,]*,\s*[^,]*,\s*|path\s*===\s*)["'](/[A-Za-z0-9][A-Za-z0-9_/-]*)["']`)
+}
+
 func reTituloHTML() *regexp.Regexp {
 	return regexp.MustCompile(`(?is)<title[^>]*>(.*?)</title>`)
 }
@@ -48,8 +52,14 @@ func DescobrirRotas(dest string) ([]Rota, error) {
 			rotas = append(rotas, Rota{Caminho: "/" + a.rel, Titulo: tituloDaPagina(a)})
 		}
 	}
-	for _, nome := range hashesDosArquivos(arqs) {
+	spa := usaHistorySPA(arqs)
+	for _, nome := range hashesDosArquivos(arqs, !spa) {
 		rotas = append(rotas, Rota{Caminho: "/#/" + nome, Titulo: humanizar(nome)})
+	}
+	if spa {
+		for _, p := range rotasHistorySPA(arqs) {
+			rotas = append(rotas, Rota{Caminho: p, Titulo: humanizar(p)})
+		}
 	}
 	return rotas, nil
 }
@@ -86,7 +96,7 @@ func lerWeb(web string) ([]arquivoWeb, error) {
 }
 
 // hashesDosArquivos devolve os nomes únicos das rotas de hash, na ordem em que aparecem.
-func hashesDosArquivos(arqs []arquivoWeb) []string {
+func hashesDosArquivos(arqs []arquivoWeb, incluirDataRoute bool) []string {
 	var nomes []string
 	vistos := map[string]bool{}
 	add := func(nome string) {
@@ -102,11 +112,44 @@ func hashesDosArquivos(arqs []arquivoWeb) []string {
 				add(m[2])
 			}
 		}
-		for _, m := range reDataRota().FindAllStringSubmatch(a.texto, -1) {
-			add(m[1])
+		if incluirDataRoute {
+			for _, m := range reDataRota().FindAllStringSubmatch(a.texto, -1) {
+				add(m[1])
+			}
 		}
 	}
 	return nomes
+}
+
+func usaHistorySPA(arqs []arquivoWeb) bool {
+	for _, a := range arqs {
+		if strings.Contains(a.texto, "pushState") || strings.Contains(a.texto, "location.pathname") {
+			return true
+		}
+	}
+	return false
+}
+
+func rotasHistorySPA(arqs []arquivoWeb) []string {
+	var caminhos []string
+	vistos := map[string]bool{}
+	add := func(p string) {
+		p = "/" + strings.Trim(p, "/")
+		if p == "/" || vistos[p] || strings.HasPrefix(p, "/api/") || strings.HasPrefix(p, "/web/") || p == "/health" || p == "/ready" {
+			return
+		}
+		vistos[p] = true
+		caminhos = append(caminhos, p)
+	}
+	for _, a := range arqs {
+		for _, m := range reDataRota().FindAllStringSubmatch(a.texto, -1) {
+			add(m[1])
+		}
+		for _, m := range reRotaHistorySPA().FindAllStringSubmatch(a.texto, -1) {
+			add(m[1])
+		}
+	}
+	return caminhos
 }
 
 // idExiste diz se algum arquivo declara id="nome": a âncora #nome então só rola a página.

@@ -15,8 +15,10 @@ import (
 var (
 	// ErrModoInvalido indica modo fora de automacao e harness.
 	ErrModoInvalido = errors.New("studioapps: modo deve ser automacao ou harness")
-	// ErrOrigemInvalida indica origem fora de descoberta e processo.
-	ErrOrigemInvalida = errors.New("studioapps: origem deve ser descoberta ou processo")
+	// ErrOrigemInvalida indica origem fora de descoberta, processo e reversa.
+	ErrOrigemInvalida = errors.New("studioapps: origem deve ser descoberta, processo ou reversa")
+	// ErrAlvoReversaInvalido indica alvo ou base legal ausente na origem reversa.
+	ErrAlvoReversaInvalido = errors.New("studioapps: origem reversa exige alvo_reversa e base_legal validos")
 	// ErrProcessoDesconhecido indica Processo ausente ou sem DAG e SPEC válidos.
 	ErrProcessoDesconhecido = errors.New("studioapps: Processo ausente ou sem DAG e SPEC validos")
 	// ErrChatDesconhecido indica chat fora do cardápio.
@@ -55,6 +57,7 @@ type Origem string
 const (
 	OrigemDescoberta Origem = "descoberta"
 	OrigemProcesso   Origem = "processo"
+	OrigemReversa    Origem = "reversa"
 )
 
 // ProcessoCanonico descreve um Processo disponível com DAG e SPEC válidos.
@@ -83,18 +86,22 @@ type Ref struct {
 
 // Escolha é o conteúdo de MODO.json (schema studio_modo.v1).
 type Escolha struct {
-	SchemaVersion string `json:"schema_version"`
-	Origem        Origem `json:"origem,omitempty"` // descoberta ou processo
-	Processo      string `json:"processo,omitempty"`
-	SpecOrigem    *Ref   `json:"spec_origem,omitempty"`
-	DAGOrigem     *Ref   `json:"dag_origem,omitempty"`
-	Modo          Modo   `json:"modo"`
-	Via           Via    `json:"via"`
-	ChatID        string `json:"chat_id,omitempty"`         // só no modo automacao
-	ContaDir      string `json:"conta_diretorio,omitempty"` // só no modo automacao
-	ContaNome     string `json:"conta_nome,omitempty"`
-	Mestre        Ref    `json:"spec_mestre"` // caminho e sha256 da spec v8
-	CriadoEm      string `json:"criado_em"`   // UTC RFC 3339
+	SchemaVersion     string `json:"schema_version"`
+	Origem            Origem `json:"origem,omitempty"` // descoberta, processo ou reversa
+	Processo          string `json:"processo,omitempty"`
+	SpecOrigem        *Ref   `json:"spec_origem,omitempty"`
+	DAGOrigem         *Ref   `json:"dag_origem,omitempty"`
+	AlvoReversa       string `json:"alvo_reversa,omitempty"`
+	TipoAlvoReversa   string `json:"tipo_alvo_reversa,omitempty"`
+	BaseLegalReversa  string `json:"base_legal_reversa,omitempty"`
+	QuebrarVendorLock bool   `json:"quebrar_vendor_lock,omitempty"`
+	Modo              Modo   `json:"modo"`
+	Via               Via    `json:"via"`
+	ChatID            string `json:"chat_id,omitempty"`         // só no modo automacao
+	ContaDir          string `json:"conta_diretorio,omitempty"` // só no modo automacao
+	ContaNome         string `json:"conta_nome,omitempty"`
+	Mestre            Ref    `json:"spec_mestre"` // caminho e sha256 da spec v8
+	CriadoEm          string `json:"criado_em"`   // UTC RFC 3339
 }
 
 // Pergunta é a única forma de interação. Três Perguntadores a renderizam.
@@ -133,17 +140,21 @@ type Resultado struct {
 
 // Config reune a entrada de Iniciar. Origem, Processo, Modo, Chat e Conta vazios viram perguntas.
 type Config struct {
-	Origem       string
-	Processo     string
-	SpecProcesso string
-	DAGProcesso  string
-	Modo         string
-	Chat         string
-	Conta        string
-	Via          Via
-	Dest         string // pasta que recebe MODO.json
-	Mestre       string // caminho da spec v8
-	URL          string // url https de um chat sem perfil (vazio pergunta)
+	Origem            string
+	Processo          string
+	SpecProcesso      string
+	DAGProcesso       string
+	AlvoReversa       string
+	TipoAlvoReversa   string
+	BaseLegalReversa  string
+	QuebrarVendorLock bool
+	Modo              string
+	Chat              string
+	Conta             string
+	Via               Via
+	Dest              string // pasta que recebe MODO.json
+	Mestre            string // caminho da spec v8
+	URL               string // url https de um chat sem perfil (vazio pergunta)
 }
 
 // Deps reune as bordas de Iniciar. Campos nulos usam o padrão (agente, cardápio vazio e relógio real).

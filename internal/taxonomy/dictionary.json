@@ -29,7 +29,7 @@
       "approved_term": "Skill",
       "grammatical_class": "substantivo",
       "strict_definition": "Instrução canônica estruturada (SKILL.md) consumida por agentes nos harnesses.",
-      "forbidden_synonyms": ["habilidade", "capacidade", "macro", "prompt de agente"],
+      "forbidden_synonyms": ["habilidade", "capacidade", "prompt de agente"],
       "context_domain": "agent_instruction"
     },
     {
@@ -38,6 +38,13 @@
       "strict_definition": "Vértice de execução unitária em uma rota ou DAG.",
       "forbidden_synonyms": ["etapa de grafo", "passo de grafo", "task"],
       "context_domain": "graph_node"
+    },
+    {
+      "approved_term": "Nível",
+      "grammatical_class": "substantivo",
+      "strict_definition": "Classe de um Processo pela composição: NANO faz uma única coisa; MICRO junta nanos; MACRO junta micros; HIPER junta macros; MEGA junta hipers.",
+      "forbidden_synonyms": [],
+      "context_domain": "process_taxonomy"
     },
     {
       "approved_term": "Ticket",

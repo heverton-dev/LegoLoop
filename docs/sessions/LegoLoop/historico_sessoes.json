@@ -1,0 +1,27 @@
+{
+  "projeto": "LegoLoop",
+  "atualizado_em": "2026-12-08T19:10:38Z",
+  "total_sessoes": 1,
+  "total_turnos": 114,
+  "total_tokens_input": 10305892,
+  "total_tokens_thinking": 68551,
+  "total_tokens_output": 1199618,
+  "sessoes": [
+    {
+      "id_sessao": "116dc99e-6d30-4376-b663-7360920ae2d1",
+      "harness": "antigravity-cli",
+      "data": "06/12/2026",
+      "ano_mes": "2026-12",
+      "atualizado_em": "2026-12-08T19:10:38Z",
+      "turnos": 114,
+      "tokens_input": 10305892,
+      "tokens_thinking": 68551,
+      "tokens_output": 1199618,
+      "tokens_cache_read": 93551304,
+      "primeiro_prompt": "preciso que resgate a sessao abaixo para continuarmos os trabalhos por aqui:\n\nO ID desta sessão (/btw) é 4b09dd8f-45fa-48e1-9d77-fc814dd127e5 (diretório de artefatos ativo).\n\nEsta sessão foi ramificada da conversa principal 10fcec42-d9aa-4a04-b7e6-1131c957e51a (contexto do ramo).\n\nRecomendação: usar 10fcec42-d9aa-4a04-b7e6-1131c957e51a para retomar o fluxo principal ou 4b09dd8f-45fa-48e1-9d77-fc814dd127e5 para esta ramificação.",
+      "arquivo_md": "2026-12/2026-12-06_agy_116dc99e-6d30-4376-b663-7360920ae2d1.md",
+      "arquivo_json": "",
+      "arquivo": "2026-12/2026-12-06_agy_116dc99e-6d30-4376-b663-7360920ae2d1.md"
+    }
+  ]
+}

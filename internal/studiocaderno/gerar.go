@@ -123,8 +123,9 @@ func fotografar(ctx context.Context, dest string, deps Deps, rotas []Rota, c Con
 	if err := aguardarApp(ctx, base, tentativasSonda, intervaloSonda); err != nil {
 		return nil, nil, err
 	}
+	loteOK := tentarCapturaComSessao(ctx, dest, base, tmp, rotas)
 	for i, r := range rotas {
-		f, pend, err := fotografarRota(ctx, deps, dest, base, tmp, i, r, c)
+		f, pend, err := fotografarRota(ctx, deps, dest, base, tmp, i, r, c, loteOK)
 		if err != nil {
 			return nil, nil, err
 		}
@@ -136,15 +137,15 @@ func fotografar(ctx context.Context, dest string, deps Deps, rotas []Rota, c Con
 	return folhas, falhas, nil
 }
 
-func fotografarRota(ctx context.Context, deps Deps, dest, base, tmp string, i int, r Rota, c Contraste) (Folha, []Pendencia, error) {
+func fotografarRota(ctx context.Context, deps Deps, dest, base, tmp string, i int, r Rota, c Contraste, loteOK bool) (Folha, []Pendencia, error) {
 	peso, err := PesoKB(dest, r)
 	if err != nil {
 		return Folha{}, nil, err
 	}
 	f := Folha{ID: fmt.Sprintf("f%d", i+1), Rota: r, PesoKB: peso, Contraste: c}
 	var errD, errM error
-	f.Desktop, errD = foto(ctx, deps, base+r.Caminho, LarguraDesktop, AlturaDesktop, filepath.Join(tmp, f.ID+"-desktop.png"))
-	f.Mobile, errM = foto(ctx, deps, base+r.Caminho, LarguraMobile, AlturaMobile, filepath.Join(tmp, f.ID+"-mobile.png"))
+	f.Desktop, errD = foto(ctx, deps, base+r.Caminho, LarguraDesktop, AlturaDesktop, filepath.Join(tmp, f.ID+"-desktop.png"), loteOK)
+	f.Mobile, errM = foto(ctx, deps, base+r.Caminho, LarguraMobile, AlturaMobile, filepath.Join(tmp, f.ID+"-mobile.png"), loteOK)
 	var pend []Pendencia
 	for _, e := range []struct {
 		vp  string
@@ -157,7 +158,12 @@ func fotografarRota(ctx context.Context, deps Deps, dest, base, tmp string, i in
 	return f, pend, nil
 }
 
-func foto(ctx context.Context, deps Deps, url string, largura, altura int, destino string) (string, error) {
+func foto(ctx context.Context, deps Deps, url string, largura, altura int, destino string, loteOK bool) (string, error) {
+	if loteOK {
+		if _, err := os.Stat(destino); err == nil {
+			return pngComoURI(destino)
+		}
+	}
 	if err := deps.Capturar(ctx, url, largura, altura, destino); err != nil {
 		return "", err
 	}

@@ -74,3 +74,8 @@ cofre/
 
 
 motor-local/__pycache__/
+
+# Dados locais do SiYuan Note e caches Python
+siyuan/
+__pycache__/
+*.pyc

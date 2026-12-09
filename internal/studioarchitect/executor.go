@@ -58,7 +58,11 @@ func ExecutorGo(ctx context.Context, dir, nome string, args ...string) (Saida, e
 	var buf bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &buf, &buf
 	err := cmd.Run()
-	s := Saida{Texto: cortar(buf.String())}
+	texto := buf.String()
+	if !(nome == "go" && len(args) > 0 && args[0] == "list") {
+		texto = cortar(texto)
+	}
+	s := Saida{Texto: texto}
 	if ctx.Err() != nil {
 		return s, ctx.Err()
 	}

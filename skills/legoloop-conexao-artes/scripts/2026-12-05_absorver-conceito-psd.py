@@ -18,7 +18,7 @@ import importlib
 
 C = importlib.import_module("2026-12-05_comum")
 
-DX_POR_ROTA = {"rota-A": 0, "rota-B": 1160, "rota-C": 2320}
+DX_POR_ROTA = {"capa": 0, "rota-A": 1160, "rota-B": 2320, "rota-C": 3480}
 
 
 def _achatar_camadas(nos: list[dict[str, Any]], grupo: str | None = None) -> list[dict[str, Any]]:
@@ -44,7 +44,7 @@ def _extrair_detalhes_prancheta(psd: Path, cli: str, camadas_ab: list[dict[str, 
             cmds += ["--cmd", "layer.select", "--params", json.dumps({"layer": lid}), "--cmd", "gradient.fill.get", "--params", "{}"]
     if not cmds:
         return {}
-    proc = subprocess.run([cli, "run", str(psd), *cmds], capture_output=True, text=True)
+    proc = subprocess.run([cli, "run", "--approve-high-memory", str(psd), *cmds], capture_output=True, text=True)
     extra: dict[int, dict[str, Any]] = {}
     atual: int | None = None
     for ln in proc.stdout.splitlines():
@@ -189,7 +189,7 @@ def _propagar_ajustes_psd(
 
     if cmds:
         tmp_psd = psd.with_name(f".tmp_prop_{psd.name}")
-        proc = subprocess.run([cli, "run", str(psd), *cmds, "--out", str(tmp_psd)], capture_output=True, text=True)
+        proc = subprocess.run([cli, "run", "--approve-high-memory", str(psd), *cmds, "--out", str(tmp_psd)], capture_output=True, text=True)
         if proc.returncode == 0 and tmp_psd.is_file():
             tmp_psd.replace(psd)
         else:
@@ -223,7 +223,7 @@ def absorver_conceito_psd(
         return {"ok": False, "motivo": f"Spec ausente: {spec_p}"}
 
     cli = C.achar_cli()
-    info = json.loads(subprocess.check_output([cli, "info", str(psd)]).decode("utf-8-sig"))
+    info = json.loads(subprocess.check_output([cli, "info", "--approve-high-memory", str(psd)]).decode("utf-8-sig"))
     artboard = next((l for l in info.get("layers", []) if l.get("artboard") and l.get("name") == rid), None)
     if not artboard:
         return {"ok": False, "motivo": f"Prancheta {rid} nao encontrada em {psd.name}"}

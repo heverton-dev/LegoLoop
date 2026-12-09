@@ -31,6 +31,7 @@ type Processo struct {
 	Version            string         `json:"version,omitempty"`
 	SchemaVersion      int            `json:"schema_version,omitempty"`
 	Date               string         `json:"date,omitempty"`
+	Nivel              dag.Nivel      `json:"nivel,omitempty"`
 	UpstreamSignatures map[string]any `json:"upstream_signatures,omitempty"`
 	ExecutionStrategy  map[string]any `json:"execution_strategy,omitempty"`
 	Trigger            *dag.Trigger   `json:"trigger,omitempty"`

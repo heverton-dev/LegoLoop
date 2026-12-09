@@ -7,6 +7,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import math
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,29 @@ def _carregar_comum():
 
 
 C = _carregar_comum()
+
+
+def _carregar_extrator_nano():
+    spec = importlib.util.spec_from_file_location("extrator_nano_v2", SCRIPT_DIR / "2026-12-07_extrator_nano.py")
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["extrator_nano_v2"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _carregar_flow3d():
+    spec = importlib.util.spec_from_file_location("ativo_3d_flow", SCRIPT_DIR / "2026-12-07_ativo_3d_flow.py")
+    if not spec or not spec.loader:
+        return None
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["ativo_3d_flow"] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+NANO = _carregar_extrator_nano()
+FLOW3D = _carregar_flow3d()
 
 
 def _motores_disponiveis() -> dict[str, bool]:
@@ -263,61 +287,200 @@ def _angulo_contorno(sub_masc: np.ndarray, idx: int) -> float:
     return -6.0 if idx % 2 == 0 else 7.0
 
 
-def _segmentar_planos_herois(masc_herois: np.ndarray) -> dict[str, Any]:
+def _classificar_semantica_planos(
+    planos: list[dict[str, Any]],
+    ocr: list[dict[str, Any]] | None = None,
+) -> dict[str, int]:
+    """Rotula cada plano como produto_heroi, selo_ou_emblema ou adorno_secundario com base em escala e geometria."""
+    if not planos:
+        return {"produtos": 0, "adornos": 0, "selos": 0}
+    max_area = max(float(p.get("area_pct", 0.01)) for p in planos)
+    ocr_ofe = [b for b in (ocr or []) if b.get("zona") in ("oferta", "titulo")]
+    resumo = {"produtos": 0, "adornos": 0, "selos": 0}
+
+    def _score_heroi(p: dict[str, Any]) -> float:
+        na = float(p.get("area_pct", 0.01)) / max(1e-4, max_area)
+        centro_y = 1.0 - min(1.0, abs(float(p.get("cy_pct", 0.5)) - 0.5) * 1.4)
+        centro_x = 1.0 - min(1.0, abs(float(p.get("cx_pct", 0.5)) - 0.5) * 0.8)
+        return 0.65 * na + 0.25 * centro_y + 0.10 * centro_x
+
+    melhor_idx = max(range(len(planos)), key=lambda i: _score_heroi(planos[i]))
+    for idx, p in enumerate(planos):
+        area = float(p.get("area_pct", 0.05))
+        larg = float(p.get("larg_pct", 0.25))
+        rel_area = area / max(1e-4, max_area)
+        cx, cy = float(p.get("cx_pct", 0.5)), float(p.get("cy_pct", 0.5))
+        periferico = cx < 0.24 or cx > 0.76 or cy < 0.27 or cy > 0.78
+        perto_texto = any(abs(cx - (b["x_pct"] + b["w_pct"] * 0.5)) < 0.22 and abs(cy - (b["y_pct"] + b["h_pct"] * 0.5)) < 0.20 for b in ocr_ofe)
+
+        if idx == melhor_idx or (rel_area >= 0.48 and not periferico):
+            papel = "produto_heroi"
+            conf = min(0.96, 0.74 + 0.20 * rel_area)
+            resumo["produtos"] += 1
+        elif (area < 0.035 or larg < 0.22) and (periferico or perto_texto):
+            papel = "selo_ou_emblema"
+            conf = min(0.90, 0.68 + (0.14 if perto_texto else 0.08))
+            resumo["selos"] += 1
+        else:
+            papel = "adorno_secundario"
+            conf = min(0.88, 0.66 + (0.12 if periferico else 0.04))
+            resumo["adornos"] += 1
+        p["papel_semantico"] = papel
+        p["confianca_semantica"] = round(float(conf), 2)
+    return resumo
+
+
+def _segmentar_planos_herois(
+    masc_herois: np.ndarray,
+    ocr: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
     h, w = masc_herois.shape
     planos: list[dict[str, Any]] = []
     y_off = int(h * 0.22)
     zona = masc_herois[y_off : int(h * 0.88), :]
+    area_img = max(1, h * w)
 
     if _motores_disponiveis()["opencv"]:
         import cv2  # type: ignore
         num, labels, stats, _ = cv2.connectedComponentsWithStats(zona.astype(np.uint8), connectivity=8)
         comps = []
-        area_min = max(30, int(zona.size * 0.012))
+        area_min = max(30, int(zona.size * 0.008))
         for cid in range(1, num):
             x, y, bw, bh, area = (int(v) for v in stats[cid])
             if area < area_min:
                 continue
             comps.append((cid, x, y, bw, bh, area))
         comps.sort(key=lambda c: c[2])
-        if 1 <= len(comps) <= 4:
+        if 1 <= len(comps) <= 5:
             max_w = max(c[3] for c in comps)
-            for idx, (cid, x, y, bw, bh, _) in enumerate(comps[:3]):
+            for idx, (cid, x, y, bw, bh, area) in enumerate(comps[:4]):
                 sub = (labels == cid).astype(np.uint8)
+                x0_p = round(x / max(1, w), 3)
+                y0_p = round((y_off + y) / max(1, h), 3)
+                x1_p = round((x + bw) / max(1, w), 3)
+                y1_p = round((y_off + y + bh) / max(1, h), 3)
                 planos.append({
                     "plano": idx + 1,
                     "cx_pct": round((x + bw * 0.5) / max(1, w), 3),
                     "cy_pct": round((y_off + y + bh * 0.5) / max(1, h), 3),
                     "larg_pct": round(bw / max(1, w), 3),
-                    "escala_rel": round(max(0.65, min(1.15, bw / max(1.0, max_w))), 2),
+                    "bbox_pct": [x0_p, y0_p, x1_p, y1_p],
+                    "area_pct": round(area / area_img, 4),
+                    "escala_rel": round(max(0.55, min(1.15, bw / max(1.0, max_w))), 2),
                     "angulo": _angulo_contorno(sub, idx),
                     "opacidade": round(1.0 - idx * 0.07, 2),
                 })
 
     if not planos:
         faixas = [(0.24, 0.48), (0.46, 0.68), (0.65, 0.88)]
-        for idx, (f0, f1) in enumerate(faixas):
+        for f0, f1 in faixas:
             sub = masc_herois[int(h * f0) : int(h * f1), :]
             ys, xs = np.where(sub)
             if xs.size < max(12, sub.size * 0.02):
                 continue
+            x0_p = round(float(np.min(xs)) / max(1, w), 3)
+            x1_p = round(float(np.max(xs)) / max(1, w), 3)
+            y0_p = round(float(f0 + (float(np.min(ys)) / max(1, sub.shape[0])) * (f1 - f0)), 3)
+            y1_p = round(float(f0 + (float(np.max(ys)) / max(1, sub.shape[0])) * (f1 - f0)), 3)
             planos.append({
                 "plano": len(planos) + 1,
                 "cx_pct": round(float(np.mean(xs)) / max(1, w), 3),
                 "cy_pct": round(float(f0 + (np.mean(ys) / max(1, sub.shape[0])) * (f1 - f0)), 3),
                 "larg_pct": round(float(np.max(xs) - np.min(xs)) / max(1, w), 3),
+                "bbox_pct": [x0_p, y0_p, x1_p, y1_p],
+                "area_pct": round(float(xs.size) / area_img, 4),
                 "escala_rel": round(1.0 - len(planos) * 0.12, 2),
                 "angulo": _angulo_contorno(sub, len(planos)),
                 "opacidade": round(1.0 - len(planos) * 0.07, 2),
             })
 
     if not planos:
-        planos = [{"plano": 1, "cx_pct": 0.5, "cy_pct": 0.48, "larg_pct": 0.42, "escala_rel": 1.0, "angulo": 0.0, "opacidade": 1.0}]
+        planos = [{
+            "plano": 1, "cx_pct": 0.5, "cy_pct": 0.48, "larg_pct": 0.42,
+            "bbox_pct": [0.29, 0.28, 0.71, 0.68], "area_pct": 0.168,
+            "escala_rel": 1.0, "angulo": 0.0, "opacidade": 1.0,
+        }]
 
-    xs_c = [p["cx_pct"] for p in planos]
+    resumo_sem = _classificar_semantica_planos(planos, ocr=ocr)
+    xs_c = [p["cx_pct"] for p in planos if p.get("papel_semantico") == "produto_heroi"] or [p["cx_pct"] for p in planos]
     em_arco = len(planos) >= 2 and (max(xs_c) - min(xs_c) >= 0.03 or len(planos) >= 3)
     disposicao = "pilha_diagonal_arco_s" if em_arco else "hero_central"
-    return {"disposicao": disposicao, "qtd_planos": len(planos), "planos": planos}
+    return {"disposicao": disposicao, "qtd_planos": len(planos), "resumo_semantico": resumo_sem, "planos": planos}
+
+
+def _intersecao_pct(a: tuple[float, float, float, float], b: tuple[float, float, float, float]) -> float:
+    ix0, iy0 = max(a[0], b[0]), max(a[1], b[1])
+    ix1, iy1 = min(a[2], b[2]), min(a[3], b[3])
+    if ix1 <= ix0 or iy1 <= iy0:
+        return 0.0
+    inter = (ix1 - ix0) * (iy1 - iy0)
+    area_min = max(1e-5, min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])))
+    return round(min(1.0, inter / area_min), 3)
+
+
+def _relacao_direcional(orig: str, a: tuple[float, float, float, float], alvo: str, b: tuple[float, float, float, float]) -> dict[str, Any]:
+    sobre = _intersecao_pct(a, b)
+    dx = round(((a[0] + a[2]) - (b[0] + b[2])) * 0.5, 3)
+    dy = round(((a[1] + a[3]) - (b[1] + b[3])) * 0.5, 3)
+    if sobre >= 0.08:
+        rel = "sobreposto_a"
+    elif abs(dy) >= abs(dx):
+        rel = "acima_de" if dy < 0 else "abaixo_de"
+    else:
+        rel = "a_esquerda_de" if dx < 0 else "a_direita_de"
+    return {"origem": orig, "relacao": rel, "alvo": alvo, "sobreposicao_pct": round(sobre * 100, 1), "dx_pct": dx, "dy_pct": dy}
+
+
+def _extrair_relacoes_espaciais(
+    herois: dict[str, Any],
+    ocr: list[dict[str, Any]],
+    ui: dict[str, Any],
+) -> dict[str, Any]:
+    """Extrai grafo deterministico de relacoes espaciais, fluxo de leitura e zonas livres."""
+    ancoras: list[tuple[str, tuple[float, float, float, float]]] = []
+    for zona, padrao in (("titulo", (0.10, 0.06, 0.90, 0.22)), ("oferta", (0.54, 0.44, 0.92, 0.72)), ("cta", (0.20, 0.82, 0.80, 0.90))):
+        if any(b.get("zona") == zona for b in ocr) or (zona == "oferta" and ui.get("oferta_aberta_sem_card")) or (zona == "cta" and ui.get("pilula_cta_rodape")):
+            ancoras.append((zona, _caixa_zona_medida(ocr, zona, padrao)))
+
+    planos_caixas: list[tuple[str, tuple[float, float, float, float]]] = []
+    for idx, p in enumerate(herois.get("planos", [])):
+        bb = p.get("bbox_pct") or [max(0.0, p["cx_pct"] - p["larg_pct"] * 0.5), max(0.0, p["cy_pct"] - 0.14), min(1.0, p["cx_pct"] + p["larg_pct"] * 0.5), min(1.0, p["cy_pct"] + 0.14)]
+        tag = str(p.get("papel_semantico") or f"plano_{idx + 1}")
+        planos_caixas.append((tag, (float(bb[0]), float(bb[1]), float(bb[2]), float(bb[3]))))
+
+    heroi_princ = next((x for x in planos_caixas if x[0] == "produto_heroi"), planos_caixas[0])
+    relacoes: list[dict[str, Any]] = []
+    for nome_z, box_z in ancoras:
+        relacoes.append(_relacao_direcional(nome_z, box_z, heroi_princ[0], heroi_princ[1]))
+    for item_p in planos_caixas:
+        if item_p is heroi_princ:
+            continue
+        relacoes.append(_relacao_direcional(item_p[0], item_p[1], heroi_princ[0], heroi_princ[1]))
+
+    todas = ancoras + planos_caixas
+    ordenadas = sorted(todas, key=lambda item: ((item[1][1] + item[1][3]) * 0.5, (item[1][0] + item[1][2]) * 0.5))
+    fluxo: list[str] = []
+    for nome, _ in ordenadas:
+        if nome not in fluxo:
+            fluxo.append(nome)
+
+    quadrantes = {
+        "topo_esq": (0.04, 0.08, 0.46, 0.28),
+        "topo_dir": (0.54, 0.08, 0.96, 0.28),
+        "meio_esq": (0.04, 0.30, 0.46, 0.72),
+        "meio_dir": (0.54, 0.30, 0.96, 0.72),
+        "base_esq": (0.04, 0.74, 0.46, 0.92),
+        "base_dir": (0.54, 0.74, 0.96, 0.92),
+    }
+    ocupadas = [box for _, box in todas]
+    zonas_livres = [q for q, qb in quadrantes.items() if all(_intersecao_pct(qb, ob) < 0.08 for ob in ocupadas)]
+    tem_sobre = any(r["sobreposicao_pct"] >= 8.0 for r in relacoes if r["alvo"] == heroi_princ[0])
+    return {
+        "composicao_semantica": "integrada_com_sobreposicao" if tem_sobre else "respiro_separado",
+        "fluxo_leitura": fluxo,
+        "zonas_livres": zonas_livres,
+        "relacoes": relacoes[:10],
+    }
 
 
 def _detectar_blobs_ui(arr_rgb: np.ndarray, masc_cor: np.ndarray, ocr: list[dict[str, Any]]) -> dict[str, Any]:
@@ -427,15 +590,24 @@ def normalizar_para_formatos(anat: dict[str, Any]) -> dict[str, dict[str, Any]]:
     }
 
 
+def _slug_arquetipo_referencia(p: Path) -> str:
+    sem_data = re.sub(r"^\d{4}-\d{2}-\d{2}_", "", p.stem)
+    slug = re.sub(r"[^a-zA-Z0-9]+", "_", sem_data).strip("_").lower()
+    return f"anatomia_{slug[:24]}" if slug else "anatomia_ref"
+
+
 def analisar_anatomia_referencia(img_path: str | Path, arquetipo_id: str | None = None) -> dict[str, Any]:
     p = Path(img_path)
-    with Image.open(p) as im:
-        w0, h0 = im.size
-        trab_w = min(540, max(270, w0))
-        trab_h = max(160, round(trab_w * h0 / max(1, w0)))
-        im_trab = im.convert("RGB").resize((trab_w, trab_h), Image.BILINEAR)
+    p_analise = FLOW3D.preparar_referencia_alta_definicao(p, largura_minima=1200) if FLOW3D is not None else p
+    with Image.open(p) as im_orig:
+        w0, h0 = im_orig.size
+    with Image.open(p_analise) as im:
+        wa, ha = im.size
+        trab_w = min(960, max(540, wa))
+        trab_h = max(200, round(trab_w * ha / max(1, wa)))
+        im_trab = im.convert("RGB").resize((trab_w, trab_h), Image.Resampling.LANCZOS)
     arr_rgb = np.asarray(im_trab)
-    ocr = _extrair_ocr(p, w0, h0)
+    ocr = _extrair_ocr(p_analise, wa, ha)
     masc_texto = _mascara_textos(arr_rgb.shape[:2], ocr)
     masc_herois = _segmentar_foreground(im_trab, arr_rgb, masc_texto)
     bg_rgb = _cor_fundo_dominante(arr_rgb)
@@ -443,22 +615,27 @@ def analisar_anatomia_referencia(img_path: str | Path, arquetipo_id: str | None 
 
     paleta = _extrair_paleta(arr_rgb, masc_herois)
     luz = _analisar_luz_sombra_px(arr_rgb, masc_herois)
-    herois = _segmentar_planos_herois(masc_herois)
+    herois = _segmentar_planos_herois(masc_herois, ocr=ocr)
     ui = _detectar_blobs_ui(arr_rgb, masc_cor, ocr)
+    relacoes = _extrair_relacoes_espaciais(herois, ocr, ui)
     comps = _identificar_componentes_novos(ui, luz)
-    aid = arquetipo_id or (herois["disposicao"] if herois["disposicao"] != "hero_central" else f"anatomia_{p.stem[:18].replace('-', '_')}")
+    aid = arquetipo_id or (herois["disposicao"] if herois["disposicao"] != "hero_central" else _slug_arquetipo_referencia(p))
+    dna_nano = NANO.extrair_dna_nano_referencia(p_analise, papel=aid, ocr_itens=ocr, masc_fg=masc_herois)
     anat: dict[str, Any] = {
         "esquema": "legoloop-conexao-artes/anatomia/v1",
         "arquetipo_id": aid,
         "referencia": p.name,
         "dimensoes_origem": [w0, h0],
+        "dimensoes_analise": [wa, ha],
         "motores": _motores_disponiveis(),
         "paleta": paleta,
         "ocr_blocos_qtd": len(ocr),
         "ocr_blocos": ocr,
         "herois": herois,
+        "relacoes_espaciais": relacoes,
         "luz_sombra": luz,
         "ui_detectada": ui,
+        "dna_nano": dna_nano,
         "componentes_novos": comps,
         "regras_marca": {
             "logo_obrigatorio": True,
@@ -539,7 +716,9 @@ def gerar_planta_anatomia(anat: dict[str, Any], out_png: str | Path) -> Path:
         hw = h_p["larg_w"] // 2
         hh = int(hw * 0.72)
         dr.rectangle([h_p["cx"] - hw, h_p["cy"] - hh, h_p["cx"] + hw, h_p["cy"] + hh], outline=(59, 130, 246), width=3)
-        dr.text((h_p["cx"] - hw + 10, h_p["cy"] - 10), f"PLANO {idx+1} ({h_p['angulo']}°)", font=f_lbl, fill=(147, 197, 253))
+        p_orig = anat["herois"]["planos"][idx] if idx < len(anat["herois"]["planos"]) else {}
+        papel_tag = {"produto_heroi": "PRODUTO", "adorno_secundario": "ADORNO", "selo_ou_emblema": "SELO"}.get(str(p_orig.get("papel_semantico", "")), "PLANO")
+        dr.text((h_p["cx"] - hw + 10, h_p["cy"] - 10), f"PLANO {idx+1} · {papel_tag} ({h_p['angulo']}°)", font=f_lbl, fill=(147, 197, 253))
     out = Path(out_png)
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out)
@@ -599,9 +778,17 @@ def gerar_comparativo_h2a(
     r_dr = ImageDraw.Draw(r_red)
     for b in anat.get("ocr_blocos", []):
         r_dr.rectangle([round(b["x_pct"] * col_w), round(b["y_pct"] * nh), round((b["x_pct"] + b["w_pct"]) * col_w), round((b["y_pct"] + b["h_pct"]) * nh)], outline=(34, 197, 94), width=2)
+    cores_sem = {"produto_heroi": (56, 189, 248), "adorno_secundario": (251, 146, 60), "selo_ou_emblema": (192, 132, 252)}
+    tags_sem = {"produto_heroi": "PROD", "adorno_secundario": "ADORNO", "selo_ou_emblema": "SELO"}
     for p_h in anat["herois"]["planos"]:
+        papel_s = str(p_h.get("papel_semantico", "produto_heroi"))
+        cor_s = cores_sem.get(papel_s, (56, 189, 248))
+        bb = p_h.get("bbox_pct")
+        if bb and len(bb) == 4:
+            r_dr.rectangle([round(bb[0] * col_w), round(bb[1] * nh), round(bb[2] * col_w), round(bb[3] * nh)], outline=cor_s, width=2)
+            r_dr.text((round(bb[0] * col_w) + 4, max(2, round(bb[1] * nh) + 2)), tags_sem.get(papel_s, "P"), font=f_lbl, fill=cor_s)
         cx, cy = round(p_h["cx_pct"] * col_w), round(p_h["cy_pct"] * nh)
-        r_dr.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], outline=(56, 189, 248), width=3)
+        r_dr.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], outline=cor_s, width=3)
 
     with Image.open(mapa_png) as m_im, Image.open(planta_png) as p_im:
         m_red = m_im.convert("RGB").resize((col_w, nh), Image.LANCZOS)
@@ -616,7 +803,9 @@ def gerar_comparativo_h2a(
     for i, t in enumerate(titulos):
         dr.text((16 + i * (col_w + 12), 24), t, font=f_tit, fill=(232, 212, 139))
     mot = anat.get("motores", {})
-    dr.text((16, col_h + 82), f"Motores: OCR={mot.get('rapidocr')} • rembg={mot.get('rembg')} • cv2={mot.get('opencv')} | OCR={anat.get('ocr_blocos_qtd', 0)} | Planos={anat['herois']['qtd_planos']} | Paleta={', '.join(anat.get('paleta', {}).get('cores_hex', []))}", font=f_lbl, fill=(203, 213, 225))
+    rel_qtd = len(anat.get("relacoes_espaciais", {}).get("relacoes", []))
+    sem = anat["herois"].get("resumo_semantico", {})
+    dr.text((16, col_h + 82), f"Motores: OCR={mot.get('rapidocr')} • rembg={mot.get('rembg')} • cv2={mot.get('opencv')} | OCR={anat.get('ocr_blocos_qtd', 0)} | Planos={anat['herois']['qtd_planos']} (P={sem.get('produtos',0)} A={sem.get('adornos',0)} S={sem.get('selos',0)}) | Rel={rel_qtd} | Paleta={', '.join(anat.get('paleta', {}).get('cores_hex', []))}", font=f_lbl, fill=(203, 213, 225))
     out = Path(out_png)
     out.parent.mkdir(parents=True, exist_ok=True)
     tela.save(out)
@@ -643,6 +832,7 @@ def catalogar_anatomia_no_inventario(
                 "formatos": list(anat["formatos"].keys()),
                 "planta_formatos": anat["formatos"],
                 "ui_detectada": anat.get("ui_detectada", {}),
+                "relacoes_espaciais": anat.get("relacoes_espaciais", {}),
                 "luz_sombra": anat["luz_sombra"],
                 "paleta": anat.get("paleta", {}),
             },
@@ -948,7 +1138,13 @@ def executar_etapa_anatomia(
         anat["papel"] = papel
         base_id = anat["arquetipo_id"]
         if base_id in ids_usados:
-            base_id = f"{base_id}_{rf.stem[:12].replace('-', '_')}"
+            suf = re.sub(r"[^a-zA-Z0-9]+", "_", re.sub(r"^\d{4}-\d{2}-\d{2}_", "", rf.stem)).strip("_").lower()[:16] or "ref"
+            cand_id = f"{base_id}_{suf}"
+            idx_dup = 2
+            while cand_id in ids_usados:
+                cand_id = f"{base_id}_{suf}_{idx_dup}"
+                idx_dup += 1
+            base_id = cand_id
             anat["arquetipo_id"] = base_id
         ids_usados.add(base_id)
         analises.append((rf, anat))

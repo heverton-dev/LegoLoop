@@ -423,6 +423,8 @@ func licencaDoModulo(dir string) string {
 		switch {
 		case strings.Contains(texto, "Apache License") && strings.Contains(texto, "Version 2.0"):
 			return "Apache-2.0"
+		case strings.Contains(texto, "Mozilla Public License") && strings.Contains(texto, "2.0"):
+			return "MPL-2.0"
 		case strings.Contains(texto, "Permission is hereby granted, free of charge"):
 			return "MIT"
 		case strings.Contains(texto, "Redistribution and use in source and binary forms"):

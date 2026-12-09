@@ -80,6 +80,7 @@ type Router struct {
 	runner        ProcessRunner
 	skills        *SkillEngine
 	skillRoot     string
+	processoRoots []string
 	projectDir    string
 	swarm         bool
 	gateway       bool
@@ -94,10 +95,15 @@ type Router struct {
 // idleMcp e o tempo sem uso apos o qual um MCP externo e encerrado.
 const idleMcp = 2 * time.Minute
 
-// Close encerra os servidores MCP externos que o proxy subiu sob demanda.
+// Close encerra os servidores MCP externos e libera o índice FTS5.
 func (r *Router) Close() {
 	if r.proxy != nil {
 		r.proxy.Close()
+	}
+	if r.skills != nil {
+		if err := r.skills.Close(); err != nil {
+			return
+		}
 	}
 }
 
@@ -124,37 +130,61 @@ func (r *Router) EnableSlim() {
 
 // NewConfiguredRouter instancia um Router conectado ao cofre, skills reais e ferramentas Swarm.
 func NewConfiguredRouter(home, vault, projectDir string) *Router {
-	engine, skillRoot := loadRealSkillEngine(vault, projectDir)
+	engine, skillRoot, procRoots := loadRealSkillEngine(vault, projectDir)
 	specs, _ := LoadRegistry(RegistryPath(home))
 	catalog, _ := LoadCatalog(CatalogPath(home))
 	lv := &localVault{home: home, vault: vault, projectDir: projectDir, skills: engine, specs: specs, catalog: catalog}
-	r := &Router{vault: lv, skills: engine, skillRoot: skillRoot, projectDir: projectDir, swarm: true}
+	r := &Router{vault: lv, skills: engine, skillRoot: skillRoot, processoRoots: procRoots, projectDir: projectDir, swarm: true}
 	r.proxy = NewProxy(specs, idleMcp)
 	r.proxy.recarregar = func() (map[string]ServerSpec, error) { return LoadRegistry(RegistryPath(home)) }
 	r.runner = &localRunner{router: r}
 	return r
 }
 
-func loadRealSkillEngine(vault, projectDir string) (*SkillEngine, string) {
+func loadRealSkillEngine(vault, projectDir string) (*SkillEngine, string, []string) {
 	engine := NewSkillEngine()
+	skillRoot := carregarDiretorioSkills(engine, vault, projectDir)
+	procRoots := carregarDiretoriosProcessos(engine, vault, projectDir)
+	return engine, skillRoot, procRoots
+}
+
+func carregarDiretorioSkills(engine *SkillEngine, vault, projectDir string) string {
 	vaultSkills := filepath.Join(vault, "skills")
 	if info, err := os.Stat(vaultSkills); err == nil && info.IsDir() {
-		_ = engine.IndexDirectory(vaultSkills)
-		if len(engine.List()) > 0 {
-			return engine, vault
+		if err := engine.IndexDirectory(vaultSkills); err == nil && len(engine.List()) > 0 {
+			return vault
 		}
 	}
 	projSkills := filepath.Join(projectDir, "skills")
 	if abs, err := filepath.Abs(projSkills); err == nil {
 		if info, stErr := os.Stat(abs); stErr == nil && info.IsDir() {
-			_ = engine.IndexDirectory(abs)
-			return engine, abs
+			if err := engine.IndexDirectory(abs); err == nil {
+				return abs
+			}
 		}
 	}
 	if vault != "" {
-		return engine, vault
+		return vault
 	}
-	return engine, projectDir
+	return projectDir
+}
+
+func carregarDiretoriosProcessos(engine *SkillEngine, vault, projectDir string) []string {
+	var roots []string
+	for _, base := range []string{vault, projectDir} {
+		if strings.TrimSpace(base) == "" {
+			continue
+		}
+		dir := filepath.Join(base, "processos")
+		if abs, err := filepath.Abs(dir); err == nil {
+			if info, stErr := os.Stat(abs); stErr == nil && info.IsDir() {
+				if err := engine.IndexProcessosDirectory(abs); err == nil {
+					roots = adicionarDirUnico(roots, abs)
+				}
+			}
+		}
+	}
+	return roots
 }
 
 // Serve processa as mensagens de entrada linha a linha via STDIO sem limite de 64KiB.

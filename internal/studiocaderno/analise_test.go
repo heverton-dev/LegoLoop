@@ -49,6 +49,20 @@ func TestRotasIgnoramNodeModulesEMinificados(t *testing.T) {
 	}
 }
 
+func TestDescobrirRotasSPAHistory(t *testing.T) {
+	dir := t.TempDir()
+	escrever(t, dir, "web/index.html", "<a data-route=\"/dashboard\">d</a>")
+	escrever(t, dir, "web/app.js", `function navigate(p){history.pushState({},"",p)} if(path==="/login"){} navigate("/relatorios"); api("/api/v1/x");`)
+	rotas, err := DescobrirRotas(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	quer := []string{"/", "/login", "/relatorios", "/dashboard"}
+	if !slices.Equal(caminhos(rotas), quer) {
+		t.Fatalf("rotas SPA: %v, quer %v", caminhos(rotas), quer)
+	}
+}
+
 func TestHumanizar(t *testing.T) {
 	for entrada, quer := range map[string]string{"nova-despesa": "Nova despesa", "a_b/c": "A b c", "": "Tela", "  ": "Tela"} {
 		if got := humanizar(entrada); got != quer {

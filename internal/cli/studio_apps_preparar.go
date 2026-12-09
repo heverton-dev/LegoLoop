@@ -45,6 +45,11 @@ func studioAppsPrepararOnda(ctx context.Context, args []string, d Deps) int {
 	if f.comoJSON {
 		return escreverJSONBrowser(d, res)
 	}
+	if res.Reversa != nil {
+		rv := res.Reversa
+		fmt.Fprintf(d.Stdout, "onda preparada via engenharia reversa (%s): %s (%d arquivos, craft=%v)\n", rv.Classificacao.ClasseAlvo, rv.CaminhoEnvelope, rv.ArquivosLidos, rv.CraftUtilizado)
+		return 0
+	}
 	ad := res.Adaptacao
 	fmt.Fprintf(d.Stdout, "onda preparada via processo %s: %s (%s, porte=%s tier=%d)\n", res.Escolha.Processo, ad.ArquivoSpec, ad.App.Slug, ad.Porte, ad.Tier)
 	return 0

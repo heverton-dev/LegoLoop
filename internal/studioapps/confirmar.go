@@ -66,20 +66,34 @@ func (e Escolha) validar(esperado Modo) error {
 }
 
 func (e Escolha) validarOrigem() error {
-	if e.Origem != "" && e.Origem != OrigemDescoberta && e.Origem != OrigemProcesso {
+	if e.Origem != "" && e.Origem != OrigemDescoberta && e.Origem != OrigemProcesso && e.Origem != OrigemReversa {
 		return fmt.Errorf("origem %q desconhecida", e.Origem)
 	}
 	temProc := e.Processo != "" || e.SpecOrigem != nil || e.DAGOrigem != nil
-	if e.Origem == OrigemProcesso {
+	temRev := e.AlvoReversa != "" || e.TipoAlvoReversa != "" || e.BaseLegalReversa != "" || e.QuebrarVendorLock
+	switch e.Origem {
+	case OrigemProcesso:
 		if e.Processo == "" || e.SpecOrigem == nil || e.DAGOrigem == nil {
 			return fmt.Errorf("origem processo exige processo, spec_origem e dag_origem")
 		}
+		if temRev {
+			return fmt.Errorf("origem processo não traz campos de engenharia reversa")
+		}
+		return nil
+	case OrigemReversa:
+		if e.AlvoReversa == "" || e.BaseLegalReversa == "" {
+			return fmt.Errorf("origem reversa exige alvo_reversa e base_legal_reversa")
+		}
+		if temProc {
+			return fmt.Errorf("origem reversa não traz processo, spec_origem nem dag_origem")
+		}
+		return nil
+	default:
+		if temProc || temRev {
+			return fmt.Errorf("origem descoberta não traz campos de processo nem de reversa")
+		}
 		return nil
 	}
-	if temProc {
-		return fmt.Errorf("origem descoberta não traz processo, spec_origem nem dag_origem")
-	}
-	return nil
 }
 
 func conferirRef(r Ref, raiz, rotulo string) error {

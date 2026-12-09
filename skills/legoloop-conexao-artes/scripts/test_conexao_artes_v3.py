@@ -1193,6 +1193,8 @@ def test_especificacao_positiva_lote_ou_oferta_e_blindagem_p3(tmp_path: Path, mo
     espec_ok = json.loads((proj / "00-briefing" / "especificacao-ofertas.json").read_text(encoding="utf-8"))
     assert espec_ok["completa"] is True
     assert espec_ok["ofertas_pendentes"] == []
+    wl_imp = espec_ok["whitelist_campanha_patterns"]["implantes"]
+    assert "he-rd" not in wl_imp and "fit-01" not in wl_imp and "familia-implantes-gmf" not in wl_imp
 
     # Monta catalogo SQLite com: Flex Gold unitario, Ptery NP fora da whitelist, mu com fundo opaco e ti-base composto (2 caixas)
     acervo = tmp_path / "acervo"
@@ -1227,6 +1229,7 @@ def test_especificacao_positiva_lote_ou_oferta_e_blindagem_p3(tmp_path: Path, mo
     _mk_img("classificadas/00--produtos-conexao/03-kits/01--master-flex/master-flex-ok.png", "kit")
     _mk_img("classificadas/00--produtos-conexao/03-kits/07--protetico/protetico-ok.png", "kit")
     _mk_img("classificadas/00--produtos-conexao/01-implantes/01--flex/flex-gold-ok.png", "flex")
+    _mk_img("classificadas/00--produtos-conexao/02-componentes/01--biblioteca-digital/he-rd.png", "ptery")
     _mk_img("classificadas/00--produtos-conexao/01-implantes/04--ptery-np/ptery-np-proibido.png", "ptery")
     _mk_img("classificadas/00--produtos-conexao/02-componentes/02--componentes/mu-esteticone-opaco.png", "fundo_opaco")
     _mk_img("classificadas/00--produtos-conexao/02-componentes/02--componentes/ti-base-s-e-l-juntos.png", "composto_tibase")
@@ -1253,6 +1256,7 @@ def test_especificacao_positiva_lote_ou_oferta_e_blindagem_p3(tmp_path: Path, mo
     sel = json.loads((proj / "01-selecao-ativos" / "selecao-produtos.json").read_text(encoding="utf-8"))
     nomes = [a["nome"] for a in sel["ativos"]]
     assert "flex-gold-ok" in nomes
+    assert "he-rd" not in nomes
     assert "ptery-np-proibido" not in nomes
     assert "mu-esteticone-opaco" not in nomes
     assert "ti-base-s-e-l-juntos" not in nomes
@@ -1261,6 +1265,461 @@ def test_especificacao_positiva_lote_ou_oferta_e_blindagem_p3(tmp_path: Path, mo
         if not str(a.get("familia", "")).startswith("kit_"):
             assert int(a.get("qtd_caixas") or 1) == 1
             assert float(a.get("borda_opaca") or 0.0) <= 0.05
+
+
+def test_anatomia_semantica_planos_relacoes_espaciais_e_slug_unico(tmp_path):
+    from PIL import Image, ImageDraw, ImageFont
+
+    proj = _preparar_projeto_teste(tmp_path)
+    (proj / "00-briefing" / "briefing.json").write_text(
+        json.dumps({"campanha": "BLACK SEMANTICA", "data": "2026-12-07"}),
+        encoding="utf-8",
+    )
+    rdir = proj / "00-briefing" / "referencias"
+    f_big = ImageFont.load_default(size=40)
+    f_med = ImageFont.load_default(size=24)
+
+    # Ref com 1 produto grande a esquerda, 1 adorno pequeno no canto superior direito e textos top/dir/rodape
+    ref_sem = rdir / "2026-12-07_promo-ref-03-14071643.png"
+    im1 = Image.new("RGB", (600, 900), (22, 26, 38))
+    dr1 = ImageDraw.Draw(im1)
+    dr1.text((120, 45), "BLACK FRIDAY", font=f_big, fill=(235, 220, 175))
+    dr1.rectangle([70, 260, 320, 660], fill=(225, 230, 238))  # produto grande (lado esquerdo)
+    dr1.ellipse([440, 215, 530, 305], fill=(235, 80, 65))     # adorno/selo pequeno no canto superior direito
+    dr1.text((345, 420), "30x IMPLANTES", font=f_med, fill=(255, 255, 255))
+    dr1.text((345, 480), "R$ 3.900", font=f_big, fill=(255, 225, 90))
+    dr1.rounded_rectangle([140, 790, 460, 845], radius=16, fill=(235, 200, 75))
+    dr1.text((220, 802), "COMPRAR AGORA", font=f_med, fill=(20, 20, 20))
+    im1.save(ref_sem)
+
+    # Segunda ref com mesmo prefixo de data para garantir que arquetipo_id nao colida nem sobrescreva PNGs
+    ref_dir2 = rdir / "2026-12-07_promo-ref-04-14071000.png"
+    im2 = Image.new("RGB", (600, 900), (35, 20, 32))
+    dr2 = ImageDraw.Draw(im2)
+    dr2.text((130, 50), "OFERTA PROTETICA", font=f_big, fill=(255, 255, 255))
+    dr2.rectangle([330, 280, 520, 640], fill=(220, 225, 235))  # heroi na direita
+    dr2.text((60, 430), "50 COMPONENTES", font=f_med, fill=(255, 220, 90))
+    im2.save(ref_dir2)
+
+    ana_mod = _carregar_modulo("2026-12-06_anatomia-arte.py", "ana_sem")
+    anat = ana_mod.analisar_anatomia_referencia(ref_sem)
+
+    planos = anat["herois"]["planos"]
+    assert len(planos) >= 2
+    assert any(p.get("papel_semantico") == "produto_heroi" for p in planos)
+    assert any(p.get("papel_semantico") in ("adorno_secundario", "selo_ou_emblema") for p in planos)
+    for p in planos:
+        assert len(p.get("bbox_pct", [])) == 4
+        assert 0.0 <= float(p.get("confianca_semantica", -1.0)) <= 1.0
+    res_sem = anat["herois"].get("resumo_semantico", {})
+    assert res_sem.get("produtos", 0) >= 1
+
+    rel = anat.get("relacoes_espaciais", {})
+    assert isinstance(rel.get("relacoes"), list) and len(rel["relacoes"]) >= 2
+    assert any(r.get("origem") and r.get("relacao") and r.get("alvo") for r in rel["relacoes"])
+    assert all(not (r["origem"] == r["alvo"] == "produto_heroi") for r in rel["relacoes"])
+    assert isinstance(rel.get("fluxo_leitura"), list) and len(rel["fluxo_leitura"]) >= 2
+    assert rel.get("composicao_semantica") in ("integrada_com_sobreposicao", "respiro_separado")
+
+    resumo = ana_mod.executar_etapa_anatomia(proj, raiz_bib=tmp_path / "bib_sem")
+    ids_promos = [a["arquetipo_id"] for a in resumo["anatomias"]]
+    assert len(ids_promos) == len(set(ids_promos))
+    assert len(set(resumo["comparativos_p4"])) == len(resumo["comparativos_p4"])
+    assert len(set(resumo["plantas"])) == len(resumo["plantas"])
+
+
+def test_conceito_rotas_p5_aplicam_capa_e_promos_da_anatomia(tmp_path):
+    from PIL import Image
+
+    proj = _preparar_projeto_teste(tmp_path)
+    pdir = proj / "01-selecao-ativos" / "produtos"
+    pdir.mkdir(parents=True, exist_ok=True)
+    for nm, cor in [("P01.png", (210, 215, 225, 255)), ("P02.png", (225, 195, 120, 255))]:
+        Image.new("RGBA", (320, 480), cor).save(pdir / nm)
+
+    selecao = {
+        "ativos": [
+            {"codigo": "P01", "arquivo": "01-selecao-ativos/produtos/P01.png", "nome": "Implante Flex", "categoria": "implante"},
+            {"codigo": "P02", "arquivo": "01-selecao-ativos/produtos/P02.png", "nome": "Kit Cirurgico", "categoria": "kit"},
+        ],
+        "mapa_pecas": {"00_capa": ["P01", "P02"], "01_combo": ["P01", "P02"]},
+    }
+    briefing = {
+        "campanha": "BLACK PARAM",
+        "slogan": "Integracao cirurgica e protetica",
+        "validade": "nov · 2026",
+        "fio_condutor": "Precisao do implante a protese.",
+        "capa": {"legal": "© Conexao Sistema de Proteses LTDA."},
+        "dados": {
+            "conteudo": {
+                "combos": [
+                    {
+                        "id": "01_combo",
+                        "titulo": "COMBO START FLEX",
+                        "grupo": "Combos",
+                        "itens": [{"qtd": 30, "item": "Implantes Flex"}, {"qtd": 1, "item": "Kit Start"}],
+                        "desconto": "75% OFF",
+                        "por_label": "POR APENAS",
+                        "preco": "R$ 3.900,00",
+                        "bruto": "DE R$ 15.600,00",
+                    }
+                ]
+            }
+        },
+    }
+    copy_doc = {
+        "pecas": {
+            "00_capa": {
+                "tipo": "capa",
+                "headline": "BLACK PARAM",
+                "subtitulo": "Linha completa de implantes e kits",
+                "cta": "CONHECER A LINHA",
+                "itens": ["Implantes Linha Completa", "Kits Cirurgicos", "Componentes Proteticos"],
+            },
+            "01_combo": {
+                "tipo": "promocional",
+                "headline": "DO IMPLANTE A PROTESE",
+                "subtitulo": "Condicao Black Param · Combos",
+                "cta": "GARANTIR CONDICAO",
+            },
+        }
+    }
+    (proj / "00-briefing" / "briefing.json").write_text(json.dumps(briefing), encoding="utf-8")
+    (proj / "00-briefing" / "copy-aprovada.json").write_text(json.dumps(copy_doc), encoding="utf-8")
+    (proj / "01-selecao-ativos" / "selecao-produtos.json").write_text(json.dumps(selecao), encoding="utf-8")
+
+    anat_capa = {
+        "arquetipo_id": "anatomia_capa_teste",
+        "papel": "capa",
+        "formatos": {
+            "9x16": {
+                "largura": 1080,
+                "altura": 1920,
+                "logo": [540, 128, 260],
+                "titulo": [210, 260, 860, 560],
+                "herois": [
+                    {"cx": 250, "cy": 720, "larg_w": 280, "angulo": -8.0, "opacidade": 1.0},
+                    {"cx": 610, "cy": 780, "larg_w": 320, "angulo": 3.0, "opacidade": 1.0},
+                ],
+                "oferta": [160, 1080, 920, 1490],
+                "cta": [600, 1560, 920, 1635],
+                "legal": [96, 1795, 984, 1885],
+            }
+        },
+        "herois": {"disposicao": "hero_central_2_planos", "qtd_planos": 2, "planos": []},
+        "ui_detectada": {"oferta_aberta_sem_card": True},
+        "luz_sombra": {"tipo_sombra": "suave", "opacidade_sombra": 0.45, "deslocamento_sombra_px": [0, 12]},
+        "paleta": {"cores_hex": ["#0B1B3A", "#D9BC6E"]},
+    }
+    anat_esq = {
+        "arquetipo_id": "anatomia_promo_esq",
+        "papel": "promocional",
+        "formatos": {
+            "9x16": {
+                "largura": 1080,
+                "altura": 1920,
+                "logo": [230, 128, 250],
+                "titulo": [120, 210, 620, 520],
+                "herois": [{"cx": 720, "cy": 740, "larg_w": 360, "angulo": -6.0, "opacidade": 1.0}],
+                "oferta": [150, 1060, 930, 1480],
+                "cta": [160, 1555, 910, 1645],
+                "legal": [96, 1795, 984, 1885],
+            }
+        },
+        "herois": {"disposicao": "hero_direita", "qtd_planos": 1, "planos": []},
+        "ui_detectada": {"oferta_aberta_sem_card": False},
+        "luz_sombra": {"tipo_sombra": "suave", "opacidade_sombra": 0.45, "deslocamento_sombra_px": [-10, 12]},
+        "paleta": {"cores_hex": ["#0E2D63", "#508BBF"]},
+    }
+    anat_dir = {
+        "arquetipo_id": "anatomia_promo_dir",
+        "papel": "promocional",
+        "formatos": {
+            "9x16": {
+                "largura": 1080,
+                "altura": 1920,
+                "logo": [540, 128, 260],
+                "titulo": [140, 210, 940, 480],
+                "herois": [{"cx": 270, "cy": 820, "larg_w": 340, "angulo": -15.0, "opacidade": 1.0}],
+                "oferta": [480, 820, 950, 1420],
+                "cta": [190, 1560, 890, 1650],
+                "legal": [96, 1795, 984, 1885],
+            }
+        },
+        "herois": {"disposicao": "hero_esquerda", "qtd_planos": 1, "planos": []},
+        "ui_detectada": {"oferta_aberta_sem_card": True},
+        "luz_sombra": {"tipo_sombra": "oclusao", "opacidade_sombra": 0.55, "deslocamento_sombra_px": [12, 12]},
+        "paleta": {"cores_hex": ["#071E44", "#38BDF8"]},
+    }
+    anat_info = {
+        "status": "aprovado",
+        "capa_eleita": "capa.jpg",
+        "promocionais_eleitas": ["promo1.jpg", "promo2.jpg"],
+        "anatomias": [anat_capa, anat_esq, anat_dir],
+        "cardapio_ofertas": [{"codigo": "00_capa", "papel": "capa", "recomendado": "anatomia_capa_teste"}],
+        "rotas_planejadas": [
+            {"rota": "rota-A", "arquetipo": "anatomia_promo_esq"},
+            {"rota": "rota-B", "arquetipo": "anatomia_promo_dir"},
+            {"rota": "rota-C", "arquetipo": "pilha_diagonal_arco_s"},
+        ],
+    }
+    conceito_dir = proj / "02-conceito"
+    conceito_dir.mkdir(parents=True, exist_ok=True)
+    (conceito_dir / "anatomia-aprovada.json").write_text(json.dumps(anat_info), encoding="utf-8")
+
+    conc = _carregar_modulo("2026-12-05_gerar-previa-conceito.py", "conc_p5_anat")
+    rotas = conc._resolver_rotas_conceito(anat_info, proj)
+    ids = [r["id"] for r in rotas]
+    assert ids == ["capa", "rota-A", "rota-B", "rota-C"]
+    assert rotas[0]["papel"] == "capa"
+    assert rotas[0]["arquetipo"] == "anatomia_capa_teste"
+    assert [r["arquetipo"] for r in rotas[1:]] == [
+        "anatomia_promo_esq",
+        "anatomia_promo_dir",
+        "pilha_diagonal_arco_s",
+    ]
+
+    piloto = conc._eleger_oferta_piloto(briefing)
+    specs = {
+        r["id"]: conc._construir_spec_rota(proj, r, briefing, selecao, piloto, conceito_dir)
+        for r in rotas
+    }
+
+    # Anti-oclusao preservado em todas as rotas
+    for rid, sp in specs.items():
+        for cam_nm, pct in sp["visibilidade_produtos_pct"].items():
+            assert pct >= 85.0, f"{rid}/{cam_nm}: {pct} < 85%"
+
+    def _by_name(sp):
+        return {c["nome"]: c for c in sp["camadas"]}
+
+    capa_cams = _by_name(specs["capa"])
+    a_cams = _by_name(specs["rota-A"])
+    b_cams = _by_name(specs["rota-B"])
+    c_cams = _by_name(specs["rota-C"])
+
+    # Capa renderiza copy de capa sem bloco de preco comercial de combo
+    assert "BLACK PARAM" in capa_cams["TITULO"]["params"]["text"]
+    assert not any("POR APENAS" in str((c.get("params") or {}).get("text", "")) for c in specs["capa"]["camadas"])
+
+    # Rota-A (titulo a esquerda + painel fechado)
+    assert a_cams["TITULO"]["params"]["align"] == "left"
+    assert "02_PAINEL-OFERTA" in a_cams
+
+    # Rota-B (oferta aberta sem painel + produtos a esquerda diferente de rota-A)
+    assert "02_PAINEL-OFERTA" not in b_cams
+    prod_a = next(c for c in specs["rota-A"]["camadas"] if c["nome"].startswith("04_PRODUTO-"))
+    prod_b = next(c for c in specs["rota-B"]["camadas"] if c["nome"].startswith("04_PRODUTO-"))
+    assert prod_a["params"]["center"][0] > 500
+    assert prod_b["params"]["center"][0] < 450
+
+    # Rota-C (pilha_diagonal_arco_s aberta sem painel fechado)
+    assert "02_PAINEL-OFERTA" not in c_cams
+
+    # Posicoes estruturais distintas entre as rotas (CTA / Titulo)
+    assert capa_cams["CTA-PILULA"]["params"]["rect"] != a_cams["CTA-PILULA"]["params"]["rect"]
+
+
+def test_gemeo_estrutural_capa_geometria_e_overlay_1x1(tmp_path: Path):
+    from PIL import Image
+
+    gemeo_mod = _carregar_modulo("2026-12-07_gemeo_estrutural.py", "gemeo_estrutural")
+    gemeo = gemeo_mod.definir_gemeo_capa()
+    elementos = gemeo["elementos"]
+    assert len(elementos) == 17
+    assert [e["z_order"] for e in elementos] == list(range(1, 18))
+
+    rects = {e["id"]: gemeo_mod.projetar_rect_3x4_para_9x16(e["rect_ref_pct"]) for e in elementos}
+    # Heroi esquerdo e coluna editorial direita não se invadem horizontalmente
+    hx, _, hw, _ = rects["heroi_principal"]
+    sx, _, _, _ = rects["slogan_col_titulo"]
+    assert hx + hw < sx
+
+    # 3 adornos presentes e 3 pilulas horizontais de rodape alinhadas no mesmo Y
+    assert {"adorno_topo_esq", "adorno_topo_dir", "adorno_titulo_dir"} <= set(rects.keys())
+    r_logo = rects["rodape_pilula_logo"]
+    r_leg = rects["rodape_pilula_legal"]
+    r_cta = rects["rodape_pilula_cta"]
+    assert r_logo[1] == r_leg[1] == r_cta[1]
+    assert r_logo[0] + r_logo[2] < r_leg[0]
+    assert r_leg[0] + r_leg[2] < r_cta[0]
+
+    ref_img = tmp_path / "ref.jpg"
+    Image.new("RGB", (300, 400), (20, 40, 80)).save(ref_img)
+    ov_img = tmp_path / "overlay.png"
+    gemeo_mod.renderizar_overlay_referencia(ref_img, gemeo, ov_img)
+    assert ov_img.is_file() and ov_img.stat().st_size > 5000
+
+
+def test_construir_spec_capa_gemeo_hermetico(tmp_path: Path):
+    from PIL import Image, ImageDraw
+
+    gemeo_mod = _carregar_modulo("2026-12-07_gemeo_estrutural.py", "gemeo_estrutural")
+    proj = tmp_path / "proj"
+    (proj / "00-briefing").mkdir(parents=True)
+    (proj / "01-selecao-ativos").mkdir(parents=True)
+    (proj / "02-conceito").mkdir(parents=True)
+
+    im_v = Image.new("RGBA", (300, 900), (0, 0, 0, 0))
+    ImageDraw.Draw(im_v).rectangle([40, 40, 260, 860], fill=(217, 188, 110, 255))
+    p_heroi = tmp_path / "c07.png"
+    im_v.save(p_heroi)
+
+    im_k = Image.new("RGBA", (600, 400), (0, 0, 0, 0))
+    ImageDraw.Draw(im_k).rectangle([30, 30, 570, 370], fill=(220, 230, 245, 255))
+    p_kit = tmp_path / "c03.png"
+    im_k.save(p_kit)
+
+    p_comp = tmp_path / "c13.png"
+    im_v.resize((200, 400)).save(p_comp)
+
+    (proj / "00-briefing" / "briefing.json").write_text(
+        json.dumps({"validade": "nov • 2026", "slogan": "Condicoes especiais"}),
+        encoding="utf-8",
+    )
+    (proj / "00-briefing" / "copy-aprovada.json").write_text(
+        json.dumps(
+            {
+                "pecas": {
+                    "00_capa": {
+                        "copy_sem_preco": {
+                            "subtitulo": "Previsibilidade cirurgica",
+                            "cta": "CONHECER A LINHA",
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+    (proj / "01-selecao-ativos" / "selecao-produtos.json").write_text(
+        json.dumps(
+            {
+                "ativos": [
+                    {"codigo": "C07", "arquivo": str(p_heroi)},
+                    {"codigo": "C03", "arquivo": str(p_kit)},
+                    {"codigo": "C13", "arquivo": str(p_comp)},
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    spec = gemeo_mod.construir_spec_capa_gemeo(proj, indexar_fts5=True, raiz_bib=tmp_path / "bib")
+    por_nome = {c["nome"]: c for c in spec["camadas"]}
+    assert "BLACK" in por_nome["03_TITULO-PRINCIPAL"]["params"]["text"]
+    assert por_nome["03_TITULO-PRINCIPAL"]["params"]["size"] >= 110
+    assert {"02_ADORNO-3D-SUP-ESQ", "03_PLACA-TITULO-3D", "04_HEROI-PRINCIPAL", "04_HEROI-APOIO-BASE"} <= set(por_nome.keys())
+    assert {"05_PILULA-01-TXT", "05_PILULA-02-TXT", "05_SLOGAN-LEAD"} <= set(por_nome.keys())
+    assert {"06_RODAPE-PILULA-LOGO", "06_RODAPE-PILULA-LEGAL", "06_RODAPE-PILULA-CTA"} <= set(por_nome.keys())
+    assert len(spec["grupos"]) >= 5
+
+
+def test_extrator_nano_e_protecao_rotulo(tmp_path):
+    from PIL import Image, ImageDraw
+    nano_mod = _carregar_modulo("2026-12-07_extrator_nano.py", "extrator_nano_test")
+
+    ref_p = tmp_path / "ref_teste.png"
+    im = Image.new("RGB", (300, 400), (14, 34, 88))
+    dr = ImageDraw.Draw(im)
+    dr.rounded_rectangle([30, 220, 170, 255], radius=16, fill=(217, 188, 110), outline=(255, 255, 255), width=2)
+    dr.ellipse([20, 20, 82, 82], fill=(220, 45, 65))
+    im.save(ref_p)
+
+    ocr_sim = [{"texto": "OFERTA ESPECIAL", "x_pct": 0.14, "y_pct": 0.56, "w_pct": 0.38, "h_pct": 0.05, "zona": "oferta"}]
+    dna = nano_mod.extrair_dna_nano_referencia(ref_p, papel="capa", ocr_itens=ocr_sim)
+    assert dna["esquema"].endswith("dna-nano/v2")
+    assert len(dna["tipografia_nano"]) == 1
+    assert dna["tipografia_nano"][0]["font_weight_est"] >= 300
+    assert (len(dna["pilulas_formas_nano"]) + len(dna["adornos_3d_nano"])) >= 1
+    assert any("descricao_prosa" in it for it in dna["pilulas_formas_nano"] + dna["adornos_3d_nano"])
+
+    # Produto RGBA com faixa densa de rotulo simulada no terco inferior
+    prod_p = tmp_path / "prod_rotulo.png"
+    pr = Image.new("RGBA", (240, 280), (0, 0, 0, 0))
+    pdr = ImageDraw.Draw(pr)
+    pdr.rectangle([40, 30, 200, 250], fill=(210, 215, 225, 255))
+    for i in range(12):
+        pdr.rectangle([58 + i * 11, 180, 64 + i * 11, 215], fill=(12, 24, 52, 255))
+    pr.save(prod_p)
+    z = nano_mod.medir_zona_rotulo_produto(prod_p)
+    assert len(z["zonas_rotulo_pct"]) >= 1
+    assert z["altura_segura_pilula_y_rel"] < 0.80
+
+
+def test_motor_3d_pbr_svg_e_multi_formato_rotas(tmp_path):
+    pbr_mod = _carregar_modulo("2026-12-07_motor_3d_pbr.py", "motor_3d_test")
+    gemeo_mod = _carregar_modulo("2026-12-07_gemeo_estrutural.py", "gemeo_v2_test")
+    comum = _carregar_modulo("2026-12-05_comum.py", "comum_v2_test")
+
+    bib = tmp_path / "bib_fts5"
+    out_el = tmp_path / "elementos"
+    res = pbr_mod.renderizar_lote_3d_pbr(
+        [{"id": "moeda_tst", "tipo": "moeda_emblema_3d", "cor_primaria": "#1E4B9A", "cor_destaque": "#C9A655", "largura": 180, "altura": 180, "blur_px": 1.2}],
+        out_el,
+        campanha_slug="camp-hermetica",
+        indexar_fts5=True,
+        raiz_bib=bib,
+    )
+    assert Path(res["moeda_tst"]["png"]).is_file()
+    assert Path(res["moeda_tst"]["svg"]).is_file()
+    achados = comum.buscar_biblioteca_fts5("moeda_tst", raiz_bib=bib)
+    assert len(achados) >= 2
+
+    # Multi-rota (capa, rota-A, rota-B, rota-C) + elasticidade multi-formato (9x16, 4x5, 1x1)
+    for rid in ("capa", "rota-A", "rota-B", "rota-C"):
+        g = gemeo_mod.definir_gemeo_por_rota(rid)
+        assert g["rota_id"] == rid
+        assert len(g["elementos"]) >= 10
+        r_916 = gemeo_mod.solver_elastico_formato([0.1, 0.88, 0.3, 0.93], "9x16", "rodape")
+        r_45 = gemeo_mod.solver_elastico_formato([0.1, 0.88, 0.3, 0.93], "4x5", "rodape")
+        r_11 = gemeo_mod.solver_elastico_formato([0.1, 0.88, 0.3, 0.93], "1x1", "rodape")
+        assert r_916[1] > r_45[1] > r_11[1]
+
+
+def test_upscale_contorno_poligonal_e_flow_despill(tmp_path):
+    from PIL import Image, ImageDraw
+    flow_mod = _carregar_modulo("2026-12-07_ativo_3d_flow.py", "ativo_3d_flow_test")
+    comum = _carregar_modulo("2026-12-05_comum.py", "comum_flow_test")
+
+    # 1) Upscale de referência 300x400 -> >= 1200px mantendo proporção 3:4
+    ref_lo = tmp_path / "ref_300x400.jpg"
+    im_lo = Image.new("RGB", (300, 400), (14, 34, 88))
+    dr = ImageDraw.Draw(im_lo)
+    dr.ellipse([80, 120, 220, 260], fill=(217, 188, 110))
+    im_lo.save(ref_lo, quality=92)
+    ref_hd = flow_mod.preparar_referencia_alta_definicao(ref_lo, cache_dir=tmp_path / "ups", largura_minima=1200)
+    with Image.open(ref_hd) as im_hd:
+        assert im_hd.size == (1200, 1600)
+
+    # 2) Segmentação e extração de contorno poligonal real na região do objeto
+    arr_rgb, masc = flow_mod.segmentar_mascara_global(ref_hd)
+    pts = flow_mod.extrair_contorno_poligonal_regiao(arr_rgb, [0.22, 0.26, 0.78, 0.68], masc_u2net=masc)
+    assert len(pts) >= 4
+    assert all(0.0 <= p[0] <= 1.0 and 0.0 <= p[1] <= 1.0 for p in pts)
+
+    # 3) Recorte Chroma #00FF00 com despill verde e indexação FTS5 hermética
+    bib = tmp_path / "bib_flow"
+    chroma_src = tmp_path / "moeda_chroma.png"
+    im_ch = Image.new("RGB", (260, 260), (0, 255, 0))
+    dch = ImageDraw.Draw(im_ch)
+    dch.ellipse([50, 50, 210, 210], fill=(215, 175, 72))
+    im_ch.save(chroma_src)
+    out_cut = tmp_path / "cut" / "moeda_limpa.png"
+    flow_mod.recortar_chroma_flow_png(
+        chroma_src, out_cut, largura_max=260, campanha_slug="camp-flow", categoria_id="adorno_3d",
+        descricao="Moeda teste chroma", indexar_fts5=True, raiz_bib=bib
+    )
+    assert out_cut.is_file()
+    with Image.open(out_cut) as im_res:
+        rgba = im_res.convert("RGBA")
+        w_r, h_r = rgba.size
+        assert rgba.getpixel((0, 0))[3] == 0
+        assert rgba.getpixel((w_r // 2, h_r // 2))[3] > 200
+    assert len(comum.buscar_biblioteca_fts5("moeda_limpa", raiz_bib=bib)) >= 1
+
+
+
 
 
 

@@ -98,6 +98,14 @@
       "proximo_passo": "fim",
       "atualizado_em": "2026-11-19T18:18:31.237347Z"
     },
+    "bc1e6b514d9792673ace30bd15d5cd43": {
+      "processo": "",
+      "sessao_id": "bc1e6b514d9792673ace30bd15d5cd43",
+      "pid": 24624,
+      "etapa_atual": "n01_classificar",
+      "proximo_passo": "n02_especificar",
+      "atualizado_em": "2026-12-08T10:31:41.7478002Z"
+    },
     "c536a6ed5a1a7099a1b5f786e874e223": {
       "processo": "",
       "sessao_id": "c536a6ed5a1a7099a1b5f786e874e223",
@@ -130,5 +138,6 @@
       "proximo_passo": "e06",
       "atualizado_em": "2026-11-18T23:07:41.0407452Z"
     }
-  }
+  },
+  "atualizado_em": "2026-12-08T10:31:41.7478002Z"
 }

@@ -116,7 +116,22 @@ func trocarBinario(destino, novo string) (string, error) {
 	if err := os.Rename(tmp, destino); err != nil {
 		return "", errors.Join(err, os.Rename(old, destino))
 	}
+	limparOldsAntigos(destino, old)
 	return old, nil
+}
+
+// limparOldsAntigos remove backups .old.* de execuções anteriores que não estejam mais em uso.
+func limparOldsAntigos(destino, manter string) {
+	encontrados, err := filepath.Glob(destino + ".old.*")
+	if err != nil {
+		return
+	}
+	for _, arq := range encontrados {
+		if arq == manter {
+			continue
+		}
+		_ = removerSeExiste(arq)
+	}
 }
 
 func removerSeExiste(cam string) error {

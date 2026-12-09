@@ -1,0 +1,26 @@
+# Historico de Sessoes - Projeto `antigravity_geral`
+
+> **Total de Sessões Registradas:** 17  
+> **Total de Turnos Interativos:** 28  
+> **Tokens Consumidos:** Input: 2.885.226 | Thinking: 25.913 | Output: 543.628  
+> **Última Atualização:** 08/12/2026 16:10:39
+
+| Data | ID Sessão | Turnos | Tokens (In / Th / Out) | Primeiro Prompt / Objetivo | Arquivo |
+| :--- | :--- | :---: | :--- | :--- | :--- |
+| 08/12/2026 | `b02dc148...` | 1 | 17.989 / 0 / 218 | The saved chat history below provides context for the new user message that follows it. Th | [`2026-12/2026-12-08_agy_b02dc148-a470-44bd-a979-e12e24a2adfd.md`](2026-12/2026-12-08_agy_b02dc148-a470-44bd-a979-e12e24a2adfd.md) |
+| 08/12/2026 | `bae2be79...` | 1 | 160.366 / 3.608 / 61.949 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_bae2be79-7278-42f8-b8d6-61fb56e86b6f.md`](2026-12/2026-12-08_agy_bae2be79-7278-42f8-b8d6-61fb56e86b6f.md) |
+| 08/12/2026 | `c223b5e7...` | 2 | 155.182 / 680 / 8.889 | The saved chat history below provides context for the new user message that follows it. Th | [`2026-12/2026-12-08_agy_c223b5e7-7c58-4510-a950-79acfbdc8aca.md`](2026-12/2026-12-08_agy_c223b5e7-7c58-4510-a950-79acfbdc8aca.md) |
+| 08/12/2026 | `eb4b2db1...` | 3 | 161.448 / 1.557 / 11.354 | The saved chat history below provides context for the new user message that follows it. Th | [`2026-12/2026-12-08_agy_eb4b2db1-d18a-4d99-8a39-e37205482be6.md`](2026-12/2026-12-08_agy_eb4b2db1-d18a-4d99-8a39-e37205482be6.md) |
+| 08/12/2026 | `f2db5852...` | 1 | 124.883 / 1.212 / 23.552 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_f2db5852-ee71-4601-a28c-ce763684d68b.md`](2026-12/2026-12-08_agy_f2db5852-ee71-4601-a28c-ce763684d68b.md) |
+| 08/12/2026 | `fa578da6...` | 2 | 117.237 / 1.369 / 21.823 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_fa578da6-09bc-4268-854a-f049d488f8dc.md`](2026-12/2026-12-08_agy_fa578da6-09bc-4268-854a-f049d488f8dc.md) |
+| 08/12/2026 | `0923f354...` | 3 | 33.826 / 194 / 2.715 | The saved chat history below provides context for the new user message that follows it. Th | [`2026-12/2026-12-08_agy_0923f354-c531-4a8a-a9b3-3ce4af374df7.md`](2026-12/2026-12-08_agy_0923f354-c531-4a8a-a9b3-3ce4af374df7.md) |
+| 08/12/2026 | `09efe903...` | 3 | 548.845 / 3.780 / 129.964 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_09efe903-a099-4ce5-827d-ed52adf49b7e.md`](2026-12/2026-12-08_agy_09efe903-a099-4ce5-827d-ed52adf49b7e.md) |
+| 08/12/2026 | `0e225871...` | 1 | 442.246 / 2.370 / 56.560 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_0e225871-d907-4f47-9b4a-d8ca0dbbbd6f.md`](2026-12/2026-12-08_agy_0e225871-d907-4f47-9b4a-d8ca0dbbbd6f.md) |
+| 08/12/2026 | `1819ffa0...` | 2 | 29.261 / 137 / 2.193 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_1819ffa0-9acd-4250-870b-51e0cf43785a.md`](2026-12/2026-12-08_agy_1819ffa0-9acd-4250-870b-51e0cf43785a.md) |
+| 08/12/2026 | `19182719...` | 1 | 132.675 / 3.267 / 34.474 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_19182719-7c04-41f8-943f-9de8feef4339.md`](2026-12/2026-12-08_agy_19182719-7c04-41f8-943f-9de8feef4339.md) |
+| 08/12/2026 | `2a013c6c...` | 2 | 307.193 / 2.649 / 45.716 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_2a013c6c-ad5d-4236-8af2-c26b3ee6b173.md`](2026-12/2026-12-08_agy_2a013c6c-ad5d-4236-8af2-c26b3ee6b173.md) |
+| 08/12/2026 | `2cb1c899...` | 1 | 13.362 / 0 / 163 | Generate a short git branch name that summarizes the coding task described below. Output O | [`2026-12/2026-12-08_agy_2cb1c899-791f-497a-8659-21940dffa6ab.md`](2026-12/2026-12-08_agy_2cb1c899-791f-497a-8659-21940dffa6ab.md) |
+| 08/12/2026 | `2e249205...` | 1 | 159.315 / 2.109 / 52.935 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_2e249205-90c1-4046-901a-2bbc70a3980e.md`](2026-12/2026-12-08_agy_2e249205-90c1-4046-901a-2bbc70a3980e.md) |
+| 08/12/2026 | `4c0b983f...` | 1 | 35.214 / 143 / 12.572 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_4c0b983f-1a25-4288-bf1a-36a67bf66986.md`](2026-12/2026-12-08_agy_4c0b983f-1a25-4288-bf1a-36a67bf66986.md) |
+| 08/12/2026 | `896ff8de...` | 1 | 138.438 / 1.243 / 33.423 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_896ff8de-0f8f-4446-ab0a-6d1ee2a5792f.md`](2026-12/2026-12-08_agy_896ff8de-0f8f-4446-ab0a-6d1ee2a5792f.md) |
+| 08/12/2026 | `940f4855...` | 2 | 307.746 / 1.595 / 45.128 | You are working inside Orca, a multi-agent IDE. You are a dispatched worker. Your coordina | [`2026-12/2026-12-08_agy_940f4855-7612-45fd-be09-7b1a65d8b6e3.md`](2026-12/2026-12-08_agy_940f4855-7612-45fd-be09-7b1a65d8b6e3.md) |

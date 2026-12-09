@@ -31,6 +31,8 @@ CATEGORIAS_BIB = (
     "composicoes",
     "fontes",
     "tabelas",
+    "adornos-3d",
+    "svgs",
 )
 
 FILL_FILETE_DOURADO = {
@@ -656,7 +658,9 @@ def _normalizar_chave_produto(txt: str) -> str:
 
 CATALOGO_SUBFAMILIAS: dict[str, list[dict[str, Any]]] = {
     "implantes": [
-        {"id": "flex_gold", "nome": "Flex Gold", "patterns": ["01--flex", "familia-flex", "flex-gold", "flex_u", "flex-3-5", "flex-01", "he-rd", "fit-01"], "aliases": ["flex", "flex_gold", "flexgold"]},
+        {"id": "flex_gold", "nome": "Flex Gold", "patterns": ["01--flex", "familia-flex", "flex-gold", "flex_u", "flex-3-5", "flex-01", "flex-02", "flex-03", "flex-04", "flex-05", "flex-08", "gm-top"], "aliases": ["flex", "flex_gold", "flexgold"]},
+        {"id": "flex_gold_cm", "nome": "Flex Gold CM", "patterns": ["familia-flex-cm", "flex-cm"], "aliases": ["flex_gold_cm", "flexgold_cm", "flex_cm", "flex-gold-cm"]},
+        {"id": "flex_gold_he", "nome": "Flex Gold HE", "patterns": ["flex-01", "flex-02", "flex-03", "flex-04", "flex-05", "flex-08", "familia-flex_u", "familia-flex.png", "flex_u", "flex-3-5"], "aliases": ["flex_gold_he", "flexgold_he", "flex_he", "flex-gold-he"]},
         {"id": "flash", "nome": "Flash", "patterns": ["02--flash", "flash"], "aliases": ["flash"]},
         {"id": "fast", "nome": "Fast", "patterns": ["00--fast", "fast"], "aliases": ["fast"]},
         {"id": "torq", "nome": "Torq", "patterns": ["03--torq", "torq"], "aliases": ["torq"]},
@@ -856,7 +860,7 @@ def auditar_especificacao_ofertas(
 
         wl_oferta: dict[str, list[str]] = {}
         for e in especs:
-            fam_wl = "implantes" if e["familia"].startswith("conjunto_") else e["familia"]
+            fam_wl = "conjuntos" if e["familia"].startswith("conjunto_") else e["familia"]
             wl_oferta.setdefault(fam_wl, [])
             for pat in e["patterns"]:
                 if pat not in wl_oferta[fam_wl]:

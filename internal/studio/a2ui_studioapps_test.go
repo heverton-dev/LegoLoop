@@ -52,7 +52,7 @@ func TestStudioAppsIniciarPerguntaPeloA2UIEGravaOModo(t *testing.T) {
 	h := s.Handler()
 	feito := make(chan *httptest.ResponseRecorder, 1)
 	go func() { feito <- do(t, h, http.MethodPost, "/api/studio-apps/iniciar", `{}`) }()
-	passos := [][2]string{{"modo", "automacao"}, {"chat", "chatgpt"}, {"conta", "Default"}}
+	passos := [][2]string{{"origem", "descoberta"}, {"modo", "automacao"}, {"chat", "chatgpt"}, {"conta", "Default"}}
 	for _, p := range passos {
 		aguardarSuperficieStudio(t, s, p[0])
 		if err := s.A2UIHub().SubmitAction(a2ui.Action{SessionID: studioAppsSessao, SurfaceID: "studio-apps:" + p[0], Origin: "ui", Name: "escolher", Payload: map[string]any{"valor": p[1]}}); err != nil {
@@ -71,9 +71,34 @@ func TestStudioAppsIniciarPerguntaPeloA2UIEGravaOModo(t *testing.T) {
 	}
 }
 
+func TestStudioAppsIniciarViaReversaPeloA2UI(t *testing.T) {
+	s := servidorStudioApps(t)
+	h := s.Handler()
+	feito := make(chan *httptest.ResponseRecorder, 1)
+	go func() { feito <- do(t, h, http.MethodPost, "/api/studio-apps/iniciar", `{"quebrar_vendor_lock":true}`) }()
+	passos := [][2]string{
+		{"origem", "reversa"},
+		{"alvo_reversa", "https://github.com/org/legado-app"},
+		{"base_legal_reversa", "software_proprio"},
+		{"modo", "harness"},
+	}
+	for _, p := range passos {
+		aguardarSuperficieStudio(t, s, p[0])
+		if err := s.A2UIHub().SubmitAction(a2ui.Action{SessionID: studioAppsSessao, SurfaceID: "studio-apps:" + p[0], Origin: "ui", Name: "escolher", Payload: map[string]any{"valor": p[1]}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	rec := <-feito
+	var res studioapps.Resultado
+	decode(t, rec, &res)
+	if rec.Code != http.StatusOK || res.Escolha == nil || res.Escolha.Origem != studioapps.OrigemReversa || !res.Escolha.QuebrarVendorLock {
+		t.Fatalf("reversa A2UI: %d %s", rec.Code, rec.Body.String())
+	}
+}
+
 func TestStudioAppsIniciarComCorpoCompletoNaoPergunta(t *testing.T) {
 	s := servidorStudioApps(t)
-	rec := do(t, s.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"modo":"harness"}`)
+	rec := do(t, s.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"origem":"descoberta","modo":"harness"}`)
 	var res studioapps.Resultado
 	decode(t, rec, &res)
 	if rec.Code != http.StatusOK || res.Escolha == nil || res.Escolha.Modo != studioapps.ModoHarness {
@@ -90,9 +115,10 @@ func TestStudioAppsIniciarRecusaEntradasInvalidas(t *testing.T) {
 	}{
 		{`{nao json`, http.StatusBadRequest},
 		{`{"dest":"C:/fora"}`, http.StatusBadRequest},
-		{`{"modo":"xyz"}`, http.StatusUnprocessableEntity},
-		{`{"modo":"automacao","chat":"inexistente"}`, http.StatusUnprocessableEntity},
-		{`{"modo":"automacao","chat":"chatgpt","conta":"Fantasma"}`, http.StatusUnprocessableEntity},
+		{`{"origem":"invalida","modo":"harness"}`, http.StatusUnprocessableEntity},
+		{`{"origem":"descoberta","modo":"xyz"}`, http.StatusUnprocessableEntity},
+		{`{"origem":"descoberta","modo":"automacao","chat":"inexistente"}`, http.StatusUnprocessableEntity},
+		{`{"origem":"descoberta","modo":"automacao","chat":"chatgpt","conta":"Fantasma"}`, http.StatusUnprocessableEntity},
 	}
 	for _, c := range casos {
 		if rec := do(t, h, http.MethodPost, "/api/studio-apps/iniciar", c.corpo); rec.Code != c.code {
@@ -107,7 +133,7 @@ func TestStudioAppsIniciarRecusaEntradasInvalidas(t *testing.T) {
 func TestStudioAppsIniciarSemSpecOuCardapioCorrompidoDa500(t *testing.T) {
 	s, _ := newServer(t)
 	s.Home = t.TempDir()
-	if rec := do(t, s.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"modo":"harness"}`); rec.Code != http.StatusInternalServerError {
+	if rec := do(t, s.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"origem":"descoberta","modo":"harness"}`); rec.Code != http.StatusInternalServerError {
 		t.Fatalf("sem a spec v8: %d", rec.Code)
 	}
 	com := servidorStudioApps(t)
@@ -115,7 +141,7 @@ func TestStudioAppsIniciarSemSpecOuCardapioCorrompidoDa500(t *testing.T) {
 	if err := os.WriteFile(cam, []byte("{nao json"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if rec := do(t, com.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"modo":"automacao"}`); rec.Code != http.StatusInternalServerError {
+	if rec := do(t, com.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"origem":"descoberta","modo":"automacao"}`); rec.Code != http.StatusInternalServerError {
 		t.Fatalf("cardápio corrompido: %d", rec.Code)
 	}
 }
@@ -133,7 +159,7 @@ func TestStudioAppsPaginaRedirecionaParaASessao(t *testing.T) {
 
 func TestStudioAppsRespostaTemFormatoJSON(t *testing.T) {
 	s := servidorStudioApps(t)
-	rec := do(t, s.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"modo":"harness"}`)
+	rec := do(t, s.Handler(), http.MethodPost, "/api/studio-apps/iniciar", `{"origem":"descoberta","modo":"harness"}`)
 	var m map[string]any
 	if err := json.Unmarshal(rec.Body.Bytes(), &m); err != nil || m["escolha"] == nil {
 		t.Fatalf("corpo: %v %s", err, rec.Body.String())

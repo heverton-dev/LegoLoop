@@ -7,42 +7,185 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"sync"
 )
 
-// SkillItem representa uma skill indexada pelo motor.
+// SkillItem representa uma skill ou Processo indexado pelo motor.
 type SkillItem struct {
-	ID        string `json:"id"`
-	Nome      string `json:"nome"`
-	Tier      string `json:"tier"`
-	Natureza  string `json:"natureza"`
-	Categoria string `json:"categoria"`
-	Resumo    string `json:"resumo"`
-	CorpoPath string `json:"corpo_path"`
+	ID            string   `json:"id"`
+	Nome          string   `json:"nome"`
+	Tier          string   `json:"tier"`
+	Natureza      string   `json:"natureza"`
+	Categoria     string   `json:"categoria"`
+	Resumo        string   `json:"resumo"`
+	CorpoPath     string   `json:"corpo_path"`
+	DAGPath       string   `json:"dag_path,omitempty"`
+	Etapas        []string `json:"etapas,omitempty"`
+	PalavrasChave []string `json:"palavras_chave,omitempty"`
+	Comandos      []string `json:"comandos,omitempty"`
+	Subprocessos  []string `json:"subprocessos,omitempty"`
+	Artefatos     []string `json:"artefatos,omitempty"`
 }
 
-// SkillMatch retorno enriquecido com score de busca.
+// SkillMatch retorno enriquecido com score de busca BM25.
 type SkillMatch struct {
-	ID        string  `json:"skill_id"`
-	Nome      string  `json:"name"`
-	Score     float64 `json:"score"`
-	Natureza  string  `json:"natureza"`
-	Tier      string  `json:"tier"`
-	Categoria string  `json:"categoria"`
-	Resumo    string  `json:"resumo"`
+	ID           string   `json:"skill_id"`
+	Nome         string   `json:"name"`
+	Score        float64  `json:"score"`
+	Natureza     string   `json:"natureza"`
+	Tier         string   `json:"tier"`
+	Categoria    string   `json:"categoria"`
+	Resumo       string   `json:"resumo"`
+	DAGPath      string   `json:"dag_path,omitempty"`
+	Etapas       []string `json:"etapas,omitempty"`
+	Comandos     []string `json:"comandos,omitempty"`
+	Subprocessos []string `json:"subprocessos,omitempty"`
 }
 
-// SkillEngine gerencia o índice e busca de skills.
+// SkillEngine gerencia o índice FTS5 + BM25 de skills e Processos com recarga automática.
 type SkillEngine struct {
-	skills map[string]SkillItem
+	mu           sync.RWMutex
+	skills       map[string]SkillItem
+	skillDirs    []string
+	processoDirs []string
+	assinatura   string
+	fts          *ftsIndex
 }
 
-// NewSkillEngine instancia um novo motor de skills.
+// NewSkillEngine instancia um novo motor de skills e Processos.
 func NewSkillEngine() *SkillEngine {
 	return &SkillEngine{skills: make(map[string]SkillItem)}
 }
 
+// Close libera o índice SQLite em memória.
+func (e *SkillEngine) Close() error {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.fts == nil {
+		return nil
+	}
+	err := e.fts.fechar()
+	e.fts = nil
+	return err
+}
+
 // IndexDirectory varre recursivamente e indexa skills, ignorando pastas com ponto.
 func (e *SkillEngine) IndexDirectory(root string) error {
+	if _, err := os.Stat(root); err != nil {
+		return err
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	e.skillDirs = adicionarDirUnico(e.skillDirs, root)
+	return e.reconstruirIndiceLocked()
+}
+
+// IndexProcessosDirectory indexa Processos (DAG e triagem) e mescla com skills de mesmo slug.
+func (e *SkillEngine) IndexProcessosDirectory(root string) error {
+	if _, err := os.Stat(root); err != nil {
+		return err
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	e.processoDirs = adicionarDirUnico(e.processoDirs, root)
+	return e.reconstruirIndiceLocked()
+}
+
+// List retorna todas as skills e Processos indexados, recarregando se houve alteração em disco.
+func (e *SkillEngine) List() []SkillItem {
+	e.recarregarSeAlterado()
+	e.mu.RLock()
+	defer e.mu.RUnlock()
+	res := make([]SkillItem, 0, len(e.skills))
+	for _, item := range e.skills {
+		res = append(res, item)
+	}
+	return res
+}
+
+// Get devolve um item pelo identificador, recarregando automaticamente se o disco mudou.
+func (e *SkillEngine) Get(id string) (SkillItem, bool) {
+	e.recarregarSeAlterado()
+	e.mu.RLock()
+	defer e.mu.RUnlock()
+	item, ok := e.skills[id]
+	return item, ok
+}
+
+// Search busca skills e Processos relevantes via SQLite FTS5 + BM25 com recarga automática.
+func (e *SkillEngine) Search(query string, topK int) []SkillMatch {
+	e.recarregarSeAlterado()
+	e.mu.RLock()
+	defer e.mu.RUnlock()
+	if e.fts != nil {
+		return e.fts.buscar(query, e.skills, topK)
+	}
+	return e.buscarFallbackLocked(query, topK)
+}
+
+func (e *SkillEngine) buscarFallbackLocked(query string, topK int) []SkillMatch {
+	terms := tokenize(query)
+	var matches []SkillMatch
+	for _, s := range e.skills {
+		score := calculateScore(terms, s)
+		if score > 0 {
+			matches = append(matches, construirSkillMatch(s, score))
+		}
+	}
+	return topMatches(matches, topK)
+}
+
+func (e *SkillEngine) recarregarSeAlterado() {
+	e.mu.RLock()
+	if len(e.skillDirs) == 0 && len(e.processoDirs) == 0 {
+		e.mu.RUnlock()
+		return
+	}
+	sDirs := append([]string(nil), e.skillDirs...)
+	pDirs := append([]string(nil), e.processoDirs...)
+	atual := e.assinatura
+	e.mu.RUnlock()
+
+	nova := calcularAssinaturaFontes(sDirs, pDirs)
+	if nova == atual {
+		return
+	}
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if calcularAssinaturaFontes(e.skillDirs, e.processoDirs) != e.assinatura {
+		if err := e.reconstruirIndiceLocked(); err != nil {
+			return
+		}
+	}
+}
+
+func (e *SkillEngine) reconstruirIndiceLocked() error {
+	novo := make(map[string]SkillItem)
+	for _, root := range e.skillDirs {
+		if err := varrerSkillsDir(root, novo); err != nil {
+			return err
+		}
+	}
+	for _, root := range e.processoDirs {
+		if err := indexarDiretorioProcessos(root, novo); err != nil {
+			return err
+		}
+	}
+	fts, err := construirFTSIndex(novo)
+	if err != nil {
+		return err
+	}
+	antigo := e.fts
+	e.skills = novo
+	e.fts = fts
+	e.assinatura = calcularAssinaturaFontes(e.skillDirs, e.processoDirs)
+	if antigo != nil {
+		return antigo.fechar()
+	}
+	return nil
+}
+
+func varrerSkillsDir(root string, destino map[string]SkillItem) error {
 	return filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -56,41 +199,21 @@ func (e *SkillEngine) IndexDirectory(root string) error {
 		if strings.EqualFold(d.Name(), "SKILL.md") {
 			item, parseErr := parseSkillFile(path)
 			if parseErr == nil && item.ID != "" {
-				e.skills[item.ID] = item
+				destino[item.ID] = item
 			}
 		}
 		return nil
 	})
 }
 
-// List retorna todas as skills indexadas.
-func (e *SkillEngine) List() []SkillItem {
-	res := make([]SkillItem, 0, len(e.skills))
-	for _, item := range e.skills {
-		res = append(res, item)
-	}
-	return res
-}
-
-// Search busca skills relevantes com base na query.
-func (e *SkillEngine) Search(query string, topK int) []SkillMatch {
-	terms := tokenize(query)
-	var matches []SkillMatch
-	for _, s := range e.skills {
-		score := calculateScore(terms, s)
-		if score > 0 {
-			matches = append(matches, SkillMatch{
-				ID:        s.ID,
-				Nome:      s.Nome,
-				Score:     score,
-				Natureza:  s.Natureza,
-				Tier:      s.Tier,
-				Categoria: s.Categoria,
-				Resumo:    s.Resumo,
-			})
+func adicionarDirUnico(lista []string, dir string) []string {
+	limpo := filepath.Clean(dir)
+	for _, atual := range lista {
+		if filepath.Clean(atual) == limpo {
+			return lista
 		}
 	}
-	return topMatches(matches, topK)
+	return append(lista, limpo)
 }
 
 func parseSkillFile(path string) (SkillItem, error) {

@@ -129,7 +129,7 @@ func dagDe(p Processo, ord []Etapa) dag.DAG {
 		porID[e.ID] = e
 		nodes[i] = noDe(e, porID)
 	}
-	return dag.DAG{Schema: dagSchemaURL, ID: p.Nome, Name: p.Nome, Description: limpo(p.Objetivo), Version: p.Versao,
+	return dag.DAG{Schema: dagSchemaURL, ID: p.Nome, Name: p.Nome, Description: limpo(p.Objetivo), Version: p.Versao, Nivel: p.Nivel,
 		Trigger: &dag.Trigger{Type: dag.TriggerManual}, Nodes: nodes}
 }
 

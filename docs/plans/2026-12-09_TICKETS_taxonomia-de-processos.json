@@ -1,0 +1,170 @@
+[
+  {
+    "id": "TICK-01.1",
+    "title": "Corrigir o dicionario canonico: termo Nivel com os cinco valores e sair de macro da lista proibida de Skill",
+    "epic_id": "E01",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [],
+    "target_files": [
+      "internal/taxonomy/dictionary.json",
+      "internal/taxonomy/taxonomy_test.go"
+    ],
+    "spec_criteria": ["AC-E05.1", "AC-E05.2", "AC-E05.3"],
+    "validation_cmd": "go test ./internal/taxonomy/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-02.1",
+    "title": "Aceitar o campo opcional nivel no DAG e rejeitar valor desconhecido no Parse estrito",
+    "epic_id": "E02",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.1"],
+    "target_files": [
+      "internal/dag/types.go",
+      "internal/dag/nivel.go",
+      "internal/dag/parse.go",
+      "internal/dag/nivel_test.go"
+    ],
+    "spec_criteria": ["AC-E01.1", "AC-E01.2", "AC-E01.3"],
+    "validation_cmd": "go test ./internal/dag/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-02.2",
+    "title": "Propagar o campo nivel pelo parseSubDAG e pelo studiodoc ate o DAG filho",
+    "epic_id": "E02",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-02.1"],
+    "target_files": [
+      "internal/orchestrix/subloop.go",
+      "internal/studiodoc/types.go",
+      "internal/orchestrix/subloop_nivel_test.go"
+    ],
+    "spec_criteria": ["AC-E01.4"],
+    "validation_cmd": "go test ./internal/orchestrix/... ./internal/studiodoc/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-03.1",
+    "title": "Calcular o nivel pela composicao com resolvedor injetado, de NANO ate MEGA",
+    "epic_id": "E03",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-02.1"],
+    "target_files": [
+      "internal/dag/nivel.go",
+      "internal/dag/nivel_calculo_test.go"
+    ],
+    "spec_criteria": ["AC-E02.1", "AC-E02.2", "AC-E02.3", "AC-E02.4", "AC-E02.7"],
+    "validation_cmd": "go test ./internal/dag/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-03.2",
+    "title": "Tratar ref nao resolvida e ciclo de composicao com erro tipado, sem panico",
+    "epic_id": "E03",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-03.1"],
+    "target_files": [
+      "internal/dag/nivel.go",
+      "internal/dag/nivel_erros_test.go"
+    ],
+    "spec_criteria": ["AC-E02.5", "AC-E02.6"],
+    "validation_cmd": "go test ./internal/dag/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-03.3",
+    "title": "Contar etapas folha, mapear faixas e medir o desempenho com 1000 nos",
+    "epic_id": "E03",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-03.2"],
+    "target_files": [
+      "internal/dag/nivel.go",
+      "internal/dag/nivel_etapas_test.go"
+    ],
+    "spec_criteria": ["AC-NF.1"],
+    "validation_cmd": "go test ./internal/dag/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-04.1",
+    "title": "Imprimir nivel e avisos de divergencia e de faixa no legoloop validate, com exit 0",
+    "epic_id": "E04",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-03.3"],
+    "target_files": [
+      "internal/cli/cli.go",
+      "internal/cli/validate_nivel.go",
+      "internal/cli/validate_nivel_test.go"
+    ],
+    "spec_criteria": ["AC-E03.1", "AC-E03.2", "AC-E03.3"],
+    "validation_cmd": "go test ./internal/cli/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-05.1",
+    "title": "Provar que os 75 DAGs legados recebem nivel sem mudar o SHA-256 de nenhum arquivo",
+    "epic_id": "E05",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-04.1"],
+    "target_files": [
+      "internal/cli/legados_nivel_test.go"
+    ],
+    "spec_criteria": ["AC-E04.1", "AC-E04.2"],
+    "validation_cmd": "go test ./internal/cli/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-06.1",
+    "title": "Inferir o nivel proposto na entrevista do fabricar e gravar nivel_proposto no plano",
+    "epic_id": "E06",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-03.3"],
+    "target_files": [
+      "internal/fabricar/nivel.go",
+      "internal/fabricar/natureza.go",
+      "internal/fabricar/nivel_test.go"
+    ],
+    "spec_criteria": ["AC-E06.1"],
+    "validation_cmd": "go test ./internal/fabricar/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-06.2",
+    "title": "Mostrar proposto e calculado no stop-gate e gravar sempre o calculado quando divergem",
+    "epic_id": "E06",
+    "nature": "micro",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-06.1", "TICK-04.1"],
+    "target_files": [
+      "internal/fabricar/nivel_stopgate.go",
+      "internal/fabricar/nivel_stopgate_test.go"
+    ],
+    "spec_criteria": ["AC-E06.2", "AC-E06.3"],
+    "validation_cmd": "go test ./internal/fabricar/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-07.1",
+    "title": "Fechar com build fresco, go vet e suite global verdes",
+    "epic_id": "E07",
+    "nature": "micro",
+    "execution_mode": "sequential",
+    "depends_on": ["TICK-05.1", "TICK-06.2", "TICK-02.2"],
+    "target_files": [
+      "bin/legoloop.exe"
+    ],
+    "spec_criteria": ["AC-E01.1", "AC-E02.1", "AC-E03.1", "AC-E04.1", "AC-E05.1", "AC-E06.1"],
+    "validation_cmd": "go build -o bin/legoloop.exe ./cmd/legoloop && go vet ./... && go test ./...",
+    "human_gate_after": true
+  }
+]

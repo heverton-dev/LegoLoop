@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/heverton-dev/LegoLoop/internal/browser"
+	"github.com/heverton-dev/LegoLoop/internal/reversa"
 )
 
 // Iniciar escolhe o modo e, na automação, o chat e a conta; depois grava MODO.json em cfg.Dest.
@@ -33,6 +34,11 @@ func Iniciar(ctx context.Context, cfg Config, d Deps) (Resultado, error) {
 	e.Origem = origem
 	if origem == OrigemProcesso {
 		if fim, err = obterProcessoEHashes(ctx, cfg, d, &e); err != nil || fim != nil {
+			return resultadoDe(fim), err
+		}
+	}
+	if origem == OrigemReversa {
+		if fim, err = obterDadosReversa(ctx, cfg, d, &e); err != nil || fim != nil {
 			return resultadoDe(fim), err
 		}
 	}
@@ -86,11 +92,14 @@ func perguntar(ctx context.Context, d Deps, p Pergunta) (string, *Resultado, err
 }
 
 func obterOrigem(ctx context.Context, cfg Config, d Deps) (Origem, *Resultado, error) {
+	if strings.TrimSpace(cfg.Origem) == "" && strings.TrimSpace(cfg.AlvoReversa) != "" {
+		return OrigemReversa, nil, nil
+	}
 	if strings.TrimSpace(cfg.Origem) == "" && (strings.TrimSpace(cfg.Processo) != "" || (strings.TrimSpace(cfg.SpecProcesso) != "" && strings.TrimSpace(cfg.DAGProcesso) != "")) {
 		return OrigemProcesso, nil, nil
 	}
 	if o := strings.TrimSpace(cfg.Origem); o != "" {
-		if orig := Origem(o); orig == OrigemDescoberta || orig == OrigemProcesso {
+		if orig := Origem(o); orig == OrigemDescoberta || orig == OrigemProcesso || orig == OrigemReversa {
 			return orig, nil, nil
 		}
 		return "", nil, fmt.Errorf("%w: %q", ErrOrigemInvalida, cfg.Origem)
@@ -101,10 +110,74 @@ func obterOrigem(ctx context.Context, cfg Config, d Deps) (Origem, *Resultado, e
 		Opcoes: []Opcao{
 			{Valor: string(OrigemDescoberta), Rotulo: "criar aplicativo do zero (studio-discovery)"},
 			{Valor: string(OrigemProcesso), Rotulo: "transformar um Processo canonizado do LegoLoop"},
+			{Valor: string(OrigemReversa), Rotulo: "engenharia reversa profunda (legado, repo, binario, Electron, Tauri, APK, IPA ou SaaS)"},
 		},
 		Sugestao: string(OrigemDescoberta),
 	})
 	return Origem(valor), fim, err
+}
+
+func obterDadosReversa(ctx context.Context, cfg Config, d Deps, e *Escolha) (*Resultado, error) {
+	alvo := strings.TrimSpace(cfg.AlvoReversa)
+	if alvo == "" {
+		v, fim, err := perguntar(ctx, d, Pergunta{
+			ID:    "alvo_reversa",
+			Texto: "Informe o caminho local, repositório GitHub ou URL do alvo para engenharia reversa:",
+		})
+		if err != nil || fim != nil {
+			return fim, err
+		}
+		alvo = v
+	}
+	base := strings.TrimSpace(cfg.BaseLegalReversa)
+	if base == "" {
+		v, fim, err := perguntar(ctx, d, Pergunta{
+			ID:    "base_legal_reversa",
+			Texto: "Qual a base legal autorizada para analisar este alvo (Gate 1)?",
+			Opcoes: []Opcao{
+				{Valor: reversa.BaseSoftwareProprio, Rotulo: "software próprio / legado da empresa"},
+				{Valor: reversa.BaseInteroperabilidade, Rotulo: "interoperabilidade / licença autorizada"},
+				{Valor: reversa.BasePesquisaAutorizada, Rotulo: "pesquisa defensiva autorizada"},
+			},
+			Sugestao: reversa.BaseSoftwareProprio,
+		})
+		if err != nil || fim != nil {
+			return fim, err
+		}
+		base = v
+	}
+	tipo := strings.TrimSpace(cfg.TipoAlvoReversa)
+	if tipo == "" {
+		tipo = inferirTipoAlvoReversa(alvo)
+	}
+	e.AlvoReversa = alvo
+	e.TipoAlvoReversa = tipo
+	e.BaseLegalReversa = base
+	e.QuebrarVendorLock = cfg.QuebrarVendorLock
+	return nil, nil
+}
+
+func inferirTipoAlvoReversa(ref string) string {
+	low := strings.ToLower(strings.TrimSpace(ref))
+	ext := strings.ToLower(filepath.Ext(low))
+	switch {
+	case strings.Contains(low, "github.com/"):
+		return reversa.OrigemGitHub
+	case strings.HasPrefix(low, "http://") || strings.HasPrefix(low, "https://"):
+		return reversa.OrigemURL
+	case ext == ".apk" || ext == ".aab":
+		return reversa.OrigemAndroid
+	case ext == ".ipa":
+		return reversa.OrigemIOS
+	case ext == ".asar":
+		return reversa.OrigemElectron
+	case ext == ".zip":
+		return reversa.OrigemZip
+	case ext == ".exe" || ext == ".elf" || ext == ".dll" || ext == ".so":
+		return reversa.OrigemBinario
+	default:
+		return reversa.OrigemPasta
+	}
 }
 
 func obterProcessoEHashes(ctx context.Context, cfg Config, d Deps, e *Escolha) (*Resultado, error) {

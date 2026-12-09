@@ -1,0 +1,199 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-reversa-app",
+  "name": "legoloop-reversa-app",
+  "version": "1.0.0",
+  "schema_version": 2,
+  "date": "2026-12-07",
+  "description": "Processo canônico de Engenharia Reversa Profunda com Craft Anything CLI determinístico, Ghidra e gates binários anti-casca e de quebra de vendor-lock.",
+  "upstream_signatures": {
+    "alvo": "caminho local, repositório GitHub, binário, Electron, Tauri, APK, IPA, imagem ou URL",
+    "base_legal": "software_proprio | interoperabilidade_licenca | pesquisa_autorizada"
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "sequential",
+      "max_parallel_subagents": 1,
+      "harness_capability": "subagent_cli_isolated"
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 1800,
+    "rollback_on_failure": "abort_and_pause",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
+    }
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "n01_classificar_e_inventariar",
+      "name": "Gate 1 e extração determinística via Craft Anything CLI com inventário integral SHA-256",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-apps", "preparar-onda", "--onda", "$ONDA", "--json"],
+      "ref": "legoloop studio-apps preparar-onda",
+      "routing": {
+        "mode": "manual",
+        "model": "none",
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "via": "oficial"
+      },
+      "timeout_sec": 300,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "MODO.json"
+      ],
+      "context_out": [
+        "FILE_INVENTORY.json",
+        "EVIDENCE_ENVELOPE.json",
+        "PARITY_MATRIX.json"
+      ],
+      "output": {
+        "artifact": "EVIDENCE_ENVELOPE.json",
+        "gate": "file_exists('EVIDENCE_ENVELOPE.json')"
+      },
+      "spec_ref": "AC-REV-01",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "depends_on": []
+    },
+    {
+      "id": "n02_aprofundar_evidencias",
+      "name": "Análise profunda com evidências rastreáveis via Craft CLI, Ghidra e MCP REA",
+      "nature": "micro",
+      "type": "skill",
+      "ref": "legoloop-reversa-app",
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "high",
+        "fallback": "opus",
+        "harness": "claude",
+        "via": "9router"
+      },
+      "timeout_sec": 900,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "FILE_INVENTORY.json",
+        "EVIDENCE_ENVELOPE.json"
+      ],
+      "context_out": [
+        "EVIDENCE_ENVELOPE.json",
+        "PARITY_MATRIX.json"
+      ],
+      "output": {
+        "artifact": "PARITY_MATRIX.json",
+        "gate": "file_exists('PARITY_MATRIX.json')"
+      },
+      "spec_ref": "AC-REV-02",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 2,
+        "timeout_seconds": 900
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "file_exists('PARITY_MATRIX.json')"
+      },
+      "depends_on": [
+        "n01_classificar_e_inventariar"
+      ]
+    },
+    {
+      "id": "n03_validar_gates_paridade",
+      "name": "Gate 2 e Gate 3: leitura integral, zero casca e prova de quebra de vendor-lock",
+      "nature": "micro",
+      "type": "script",
+      "command": ["go", "test", "-count=1", "./internal/reversa"],
+      "ref": "internal/reversa",
+      "routing": {
+        "mode": "manual",
+        "model": "none",
+        "effort": "low",
+        "fallback": "none",
+        "harness": "legoloop",
+        "via": "oficial"
+      },
+      "timeout_sec": 300,
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "EVIDENCE_ENVELOPE.json",
+        "PARITY_MATRIX.json"
+      ],
+      "context_out": [
+        "out/reversa_veredito.json"
+      ],
+      "output": {
+        "artifact": "out/reversa_veredito.json",
+        "gate": "exit_code == 0"
+      },
+      "spec_ref": "AC-REV-03",
+      "status": "pending",
+      "execution": {
+        "mode": "isolated"
+      },
+      "limits": {
+        "max_attempts": 1,
+        "timeout_seconds": 300
+      },
+      "rollback_strategy": "abort_and_pause",
+      "verification": {
+        "gate": "exit_code == 0"
+      },
+      "depends_on": [
+        "n02_aprofundar_evidencias"
+      ]
+    }
+  ]
+}

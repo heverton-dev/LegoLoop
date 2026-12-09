@@ -1,0 +1,66 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-reversa-app",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-reversa-app",
+      "comandos_cli": [
+        "legoloop studio-apps iniciar --origem reversa",
+        "/legoloop-reversa-app"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo canônico de Engenharia Reversa Profunda",
+    "etapas": [
+      "n01_classificar_e_inventariar",
+      "n02_aprofundar_evidencias",
+      "n03_validar_gates_paridade"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_classificar_e_inventariar",
+      "palavras_chave": [
+        "engenharia reversa",
+        "craft anything",
+        "vendor lock",
+        "electron",
+        "tauri",
+        "apk",
+        "ipa",
+        "ghidra",
+        "legado"
+      ],
+      "slash_command": "/legoloop-reversa-app",
+      "flag_cli": "--origem reversa"
+    },
+    {
+      "id": "n02_aprofundar_evidencias",
+      "palavras_chave": [
+        "evidencia",
+        "paridade",
+        "rea"
+      ],
+      "slash_command": "/legoloop-reversa-app-evidencias",
+      "flag_cli": "--etapa n02_aprofundar_evidencias"
+    },
+    {
+      "id": "n03_validar_gates_paridade",
+      "palavras_chave": [
+        "gate reversa",
+        "matriz de paridade",
+        "quebrar vendor lock"
+      ],
+      "slash_command": "/legoloop-reversa-app-validar",
+      "flag_cli": "--etapa n03_validar_gates_paridade"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop studio-apps iniciar --origem reversa",
+    "chat:/legoloop-reversa-app",
+    "studio:Studio Apps"
+  ]
+}

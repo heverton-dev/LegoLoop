@@ -18,9 +18,15 @@ const (
 )
 
 type studioAppsIniciarReq struct {
-	Modo  string `json:"modo"`
-	Chat  string `json:"chat"`
-	Conta string `json:"conta"`
+	Origem            string `json:"origem"`
+	Processo          string `json:"processo"`
+	AlvoReversa       string `json:"alvo_reversa"`
+	TipoAlvoReversa   string `json:"tipo_alvo_reversa"`
+	BaseLegalReversa  string `json:"base_legal_reversa"`
+	QuebrarVendorLock bool   `json:"quebrar_vendor_lock"`
+	Modo              string `json:"modo"`
+	Chat              string `json:"chat"`
+	Conta             string `json:"conta"`
 }
 
 func (s *Server) registerStudioAppsRoutes(mux *http.ServeMux) {
@@ -44,20 +50,35 @@ func (s *Server) handleStudioAppsIniciar(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	cfg := studioapps.Config{
-		Modo: req.Modo, Chat: req.Chat, Conta: req.Conta, Via: studioapps.ViaStudio,
-		Dest: s.ProjectDir, Mestre: filepath.Join(s.ProjectDir, filepath.FromSlash(studioAppsMestre)),
+		Origem: req.Origem, Processo: req.Processo, AlvoReversa: req.AlvoReversa,
+		TipoAlvoReversa: req.TipoAlvoReversa, BaseLegalReversa: req.BaseLegalReversa,
+		QuebrarVendorLock: req.QuebrarVendorLock, Modo: req.Modo, Chat: req.Chat,
+		Conta: req.Conta, Via: studioapps.ViaStudio, Dest: s.ProjectDir,
+		Mestre: filepath.Join(s.ProjectDir, filepath.FromSlash(studioAppsMestre)),
 	}
 	deps := studioapps.Deps{
 		Perguntador: studioapps.PerguntadorA2UI{Hub: s.A2UIHub(), SessaoID: studioAppsSessao},
 		Cardapio:    func() (browser.Cardapio, error) { return browser.CarregarCardapio(s.Home) },
+		Processos: func() ([]studioapps.ProcessoCanonico, error) {
+			return studioapps.ListarProcessosCanonicos(s.ProjectDir, "")
+		},
 	}
 	res, err := studioapps.Iniciar(r.Context(), cfg, deps)
 	switch {
-	case errors.Is(err, studioapps.ErrModoInvalido), errors.Is(err, studioapps.ErrChatDesconhecido), errors.Is(err, studioapps.ErrContaSemLogin):
+	case erroValidacaoStudioApps(err):
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 	case err != nil:
 		writeError(w, http.StatusInternalServerError, err.Error())
 	default:
 		writeJSON(w, http.StatusOK, res)
 	}
+}
+
+func erroValidacaoStudioApps(err error) bool {
+	return errors.Is(err, studioapps.ErrModoInvalido) ||
+		errors.Is(err, studioapps.ErrOrigemInvalida) ||
+		errors.Is(err, studioapps.ErrProcessoDesconhecido) ||
+		errors.Is(err, studioapps.ErrAlvoReversaInvalido) ||
+		errors.Is(err, studioapps.ErrChatDesconhecido) ||
+		errors.Is(err, studioapps.ErrContaSemLogin)
 }

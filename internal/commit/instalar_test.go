@@ -129,3 +129,18 @@ func TestInstalarFalhaAoGravarNoDestinoReportaEMantemOAntigo(t *testing.T) {
 		t.Fatal("o binário antigo fica")
 	}
 }
+
+func TestInstalarLimpaOldsOrfaosSemApagarOAtual(t *testing.T) {
+	inst, _, destino, _ := cenario(t)
+	orfao := destino + ".old.12345"
+	gravar(t, orfao, "orfao")
+	if err := inst.Executar(context.Background(), &bytes.Buffer{}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(orfao); !errors.Is(err, os.ErrNotExist) {
+		t.Fatalf("backup antigo órfão deveria ser removido, err=%v", err)
+	}
+	if ler(t, destino+".old") != "velho" {
+		t.Fatal("o backup da troca atual deve permanecer")
+	}
+}

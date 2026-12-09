@@ -109,6 +109,9 @@ func (d *DAG) validate() error {
 	if strings.TrimSpace(d.Name) == "" {
 		return fmt.Errorf("%w: dag: campo name obrigatório", ErrInvalidProcess)
 	}
+	if err := d.validarNivel(); err != nil {
+		return err
+	}
 	if err := d.validarRequisitos(); err != nil {
 		return err
 	}

@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/gate"
 )
 
@@ -68,6 +69,8 @@ type Processo struct {
 	Versao    string    `json:"versao"`           // semver
 	Natureza  string    `json:"natureza"`         // vocabulário; "desconhecida" nos processos da v1
 	Rotulo    string    `json:"rotulo,omitempty"` // antiga categoria, opcional
+	// Nivel é a classe do processo pela composição (nano a mega); vazio = não declarado. O fabricar grava o nível calculado.
+	Nivel     dag.Nivel `json:"nivel,omitempty"`
 	Objetivo  string    `json:"objetivo"`
 	Etapas    []Etapa   `json:"etapas"`
 	CriadoEm  time.Time `json:"criado_em"`
@@ -89,6 +92,8 @@ func (p Processo) Validate() error {
 		return invalido("natureza vazia")
 	case strings.TrimSpace(p.Objetivo) == "":
 		return invalido("objetivo vazio")
+	case p.Nivel != "" && !p.Nivel.Valido():
+		return invalido("nível %q (use NANO, MICRO, MACRO, HIPER ou MEGA)", p.Nivel)
 	case len(p.Etapas) == 0:
 		return invalido("o processo precisa de ao menos uma etapa")
 	}

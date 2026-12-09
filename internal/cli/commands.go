@@ -185,6 +185,7 @@ func cmdValidate(_ context.Context, args []string, d Deps) int {
 	for i, layer := range p.Layers() {
 		fmt.Fprintf(d.Stdout, "  camada %d: %s\n", i+1, strings.Join(layer, ", "))
 	}
+	relatarNivel(d, path, p)
 	return 0
 }
 

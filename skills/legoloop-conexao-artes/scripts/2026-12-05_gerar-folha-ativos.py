@@ -25,6 +25,8 @@ _PREFIXOS_EXCLUIDOS = (
     "protocolo-",
     "marcacoes-",
     "codigos-",
+    "instrumentais-",
+    "instrumentais_",
     "qr_",
     "img-logo",
     "silhueta-",
@@ -227,6 +229,46 @@ def _consultar_candidatos_familia(
     return [r for r in rows if _casa_whitelist(r[0], Path(r[0]).stem, whitelist_patterns)]
 
 
+def _eh_duplicata_visual(
+    dhash: int,
+    thumb: list[tuple[int, int, int]],
+    tronco: str,
+    sigs: list[tuple[int, list[tuple[int, int, int]], str]],
+    limiar_rmse: float,
+) -> bool:
+    for dh0, th0, tr0 in sigs:
+        rmse = _rmse_thumbs(thumb, th0)
+        if rmse <= limiar_rmse:
+            return True
+        if tr0 == tronco and rmse <= limiar_rmse * 1.05 and (dhash ^ dh0).bit_count() <= 6:
+            return True
+    return False
+
+
+def _intercalar_por_tronco(itens: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    grupos: dict[str, list[dict[str, Any]]] = {}
+    for d in itens:
+        tronco = Path(d["rel"]).parent.name.lower()
+        grupos.setdefault(tronco, []).append(d)
+    chaves = sorted(
+        grupos.keys(),
+        key=lambda k: (0 if "flex-01" in k or "he" in k else (1 if "flex-cm" in k else 2), k),
+    )
+    out: list[dict[str, Any]] = []
+    idx = 0
+    while True:
+        adicionou = False
+        for k in chaves:
+            lst = grupos[k]
+            if idx < len(lst):
+                out.append(lst[idx])
+                adicionou = True
+        if not adicionou:
+            break
+        idx += 1
+    return out
+
+
 def _deduplicar_registros_catalogo(
     rows: list[tuple[str, int, int, int, str, str]],
     raiz_acervo: Path,
@@ -234,9 +276,9 @@ def _deduplicar_registros_catalogo(
     fam: str = "",
     whitelist_patterns: list[str] | None = None,
 ) -> list[dict[str, Any]]:
-    ordenados = sorted(rows, key=lambda r: (_prioridade_caminho(r[0]), -(r[1] * r[2])))
+    ordenados = sorted(rows, key=lambda r: (_prioridade_caminho(r[0])[:3], -(r[1] * r[2]), _prioridade_caminho(r[0])[3]))
     shas_vistos: set[str] = set()
-    sigs_aceitas: list[tuple[int, list[tuple[int, int, int]]]] = []
+    sigs_aceitas: list[tuple[int, list[tuple[int, int, int]], str]] = []
     unicos: list[dict[str, Any]] = []
     eh_kit = fam.startswith("kit_")
 
@@ -265,10 +307,11 @@ def _deduplicar_registros_catalogo(
             dhash, thumb = _assinatura_visual(arq_abs)
         except Exception:
             continue
-        if any((dhash ^ dh0).bit_count() <= 8 or _rmse_thumbs(thumb, th0) <= limiar_rmse for dh0, th0 in sigs_aceitas):
+        tronco = arq_abs.parent.name.lower()
+        if _eh_duplicata_visual(dhash, thumb, tronco, sigs_aceitas, limiar_rmse):
             continue
         shas_vistos.add(sha)
-        sigs_aceitas.append((dhash, thumb))
+        sigs_aceitas.append((dhash, thumb, tronco))
         unicos.append(
             {
                 "arquivo": str(arq_abs),
@@ -299,12 +342,11 @@ def _selecionar_por_familia_briefing(
         "kit_start_flex": 2,
         "kit_master_flex": 2,
         "kit_protetico": 2,
-        "implantes": 5,
-        "componentes": 6,
+        "implantes": 6,
+        "componentes": 8,
     }
     selecionados: list[dict[str, Any]] = []
     shas_globais: set[str] = set()
-    sigs_globais: list[tuple[int, list[tuple[int, int, int]]]] = []
     wl = whitelist_fam or {}
 
     for fam in familias_req:
@@ -312,10 +354,10 @@ def _selecionar_por_familia_briefing(
         brutos = _consultar_candidatos_familia(conn, fam, pats_fam)
         limiar = 18.0 if fam in ("implantes", "componentes") else 24.0
         dedup = _deduplicar_registros_catalogo(brutos, raiz_acervo, limiar_rmse=limiar, fam=fam, whitelist_patterns=pats_fam)
-        dedup = [d for d in dedup if d["familia"] == fam or fam not in ("kit_start_flex", "kit_master_flex", "kit_protetico")]
+        dedup = [d for d in dedup if d["familia"] == fam or fam not in ("kit_start_flex", "kit_master_flex", "kit_protetico", "implantes", "componentes")]
 
         if fam == "implantes":
-            unitarios = [d for d in dedup if "00--unitarios-desmembrados" in d["rel"].lower()]
+            unitarios = _intercalar_por_tronco([d for d in dedup if "00--unitarios-desmembrados" in d["rel"].lower()])
             unitarios += [d for d in dedup if d not in unitarios]
             ordered = unitarios
         elif fam == "componentes":
@@ -335,17 +377,18 @@ def _selecionar_por_familia_briefing(
 
         aceitos_fam = 0
         limite_fam = cotas.get(fam, 3)
-        sigs_fam: list[tuple[int, list[tuple[int, int, int]]]] = []
+        sigs_fam: list[tuple[int, list[tuple[int, int, int]], str]] = []
         for item in ordered:
             if aceitos_fam >= limite_fam:
                 break
             if item["sha256"] in shas_globais:
                 continue
             dhash, thumb = _assinatura_visual(Path(item["arquivo"]))
-            if any((dhash ^ dh0).bit_count() <= 8 or _rmse_thumbs(thumb, th0) <= 12.0 for dh0, th0 in sigs_fam):
+            tronco = Path(item["arquivo"]).parent.name.lower()
+            if _eh_duplicata_visual(dhash, thumb, tronco, sigs_fam, 12.0):
                 continue
             shas_globais.add(item["sha256"])
-            sigs_fam.append((dhash, thumb))
+            sigs_fam.append((dhash, thumb, tronco))
             item["recomendado"] = aceitos_fam == 0 or (fam in ("implantes", "componentes") and aceitos_fam < 2)
             selecionados.append(item)
             aceitos_fam += 1
@@ -488,10 +531,12 @@ def _inferir_familia_ativo(nome: str, arquivo: str) -> str:
         "parafuso",
         "esteticone",
         "cicatrizador",
+        "he-rd",
+        "fit-01",
     )
     if any(t in txt for t in termos_comp) or nome.lower() == "mu":
         return "componentes"
-    termos_imp = ("01-implantes", "implante", "familia-flex", "familia-fast", "fast-ptery", "ips-fast", "he", "cm", "fit", "gmf")
+    termos_imp = ("01-implantes", "implante", "01--flex", "flex-gold", "familia-flex", "flex-0", "flex-3", "flex_", "familia-fast", "fast-ptery", "ips-fast", "double-he", "flex-cm")
     if any(t in txt for t in termos_imp):
         return "implantes"
     return "outros"

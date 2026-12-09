@@ -71,10 +71,14 @@ func cmdStudioApps(ctx context.Context, args []string, d Deps) int {
 
 func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 	fs := newFlags("studio-apps iniciar", d)
-	origem := fs.String("origem", "", "descoberta ou processo (vazio pergunta)")
+	origem := fs.String("origem", "", "descoberta, processo ou reversa (vazio pergunta)")
 	processo := fs.String("processo", "", "slug do Processo canonizado quando --origem processo")
 	specProc := fs.String("spec", "", "caminho da SPEC do Processo (opcional com --processo)")
 	dagProc := fs.String("dag", "", "caminho do DAG do Processo (opcional com --processo)")
+	alvoRev := fs.String("alvo-reversa", "", "caminho, repo GitHub ou URL do alvo quando --origem reversa")
+	tipoRev := fs.String("tipo-alvo-reversa", "", "binario|url|github|zip|pasta|electron|tauri|android|ios|imagem")
+	baseLegal := fs.String("base-legal", "", "base legal Gate 1: software_proprio|interoperabilidade_licenca|pesquisa_autorizada")
+	quebrarVL := fs.Bool("quebrar-vendor-lock", false, "ativa exigência de quebra integral de vendor-lock na matriz de paridade")
 	raizProc := fs.String("raiz", ".", "raiz do repositório para listar Processos canonizados")
 	modo := fs.String("modo", "", "automacao ou harness (vazio pergunta)")
 	chat := fs.String("chat", "", "id do chat do cardápio (vazio pergunta)")
@@ -93,6 +97,7 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 	}
 	cfg := studioapps.Config{
 		Origem: *origem, Processo: *processo, SpecProcesso: *specProc, DAGProcesso: *dagProc,
+		AlvoReversa: *alvoRev, TipoAlvoReversa: *tipoRev, BaseLegalReversa: *baseLegal, QuebrarVendorLock: *quebrarVL,
 		Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: destino, Mestre: *mestre, URL: *url,
 	}
 	deps := depsDoIniciar(d, &cfg, *comoJSON, *raizProc)
@@ -109,6 +114,7 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 
 func erroEntradaIniciar(err error) bool {
 	return errors.Is(err, studioapps.ErrOrigemInvalida) ||
+		errors.Is(err, studioapps.ErrAlvoReversaInvalido) ||
 		errors.Is(err, studioapps.ErrProcessoDesconhecido) ||
 		errors.Is(err, studioapps.ErrModoInvalido) ||
 		errors.Is(err, studioapps.ErrChatDesconhecido) ||

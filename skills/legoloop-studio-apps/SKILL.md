@@ -13,21 +13,22 @@ gate: file_exists('DEPLOY_RECEIPT.json')
 Use esta Skill para executar uma onda da Suíte Studio do início ao fim: escolher o modo, descobrir e auditar as especificações, fabricar o pacote `.zip`, auditar, publicar, conferir em produção e registrar no catálogo local.
 
 ## Origens e dois modos (MODO.json)
-- `legoloop studio-apps iniciar [--origem descoberta|processo] [--processo SLUG] [--modo automacao|harness] [--chat ID] [--conta NOME] [--json] [--onda NOME | --dest DIR]` grava `MODO.json`. Sem `--origem` ou `--modo`, o comando pergunta.
+- `legoloop studio-apps iniciar [--origem descoberta|processo|reversa] [--processo SLUG] [--alvo-reversa CAMINHO_OU_URL] [--base-legal software_proprio|interoperabilidade_licenca|pesquisa_autorizada] [--quebrar-vendor-lock] [--modo automacao|harness] [--chat ID] [--conta NOME] [--json] [--onda NOME | --dest DIR]` grava `MODO.json`. Sem `--origem` ou `--modo`, o comando pergunta (também no LegoLoop Studio via A2UI e no agente via exit 3).
 - `origem=descoberta`: cria aplicativo do zero via `studio-discovery`.
 - `origem=processo`: lista Processos canonizados com DAG e SPEC válidos, grava os hashes SHA-256 em `MODO.json` e prepara a SPEC Studio via adaptador.
+- `origem=reversa`: aciona engenharia reversa profunda (`legoloop-reversa-app` com Craft Anything CLI `--deep --json`, inventário SHA-256, gates anti-casca e quebra opcional de vendor-lock) para legado, repositório GitHub, binário, Electron, Tauri, APK, IPA, imagem ou URL.
 - `automacao`: o DAG em `processos/legoloop-studio-apps/` fabrica o app no chat do navegador (Chrome 9222).
 - `harness`: o DAG em `processos/legoloop-studio-apps-harness/` fabrica o app com o `legoloop-studio-architect`, sem navegador.
-- `legoloop studio-apps preparar-onda --onda NOME [--categoria PALAVRA] [--vertical TEXTO] [--ancora TEXTO] [--alvo local|chrome] [--json]` é o nó `n01`: lê `MODO.json`, confere os hashes e despacha adaptação de Processo ou `studio-discovery`.
+- `legoloop studio-apps preparar-onda --onda NOME [--categoria PALAVRA] [--vertical TEXTO] [--ancora TEXTO] [--alvo local|chrome] [--json]` é o nó `n01`: lê `MODO.json`, confere os hashes e despacha adaptação de Processo, extração determinística de Engenharia Reversa ou `studio-discovery`.
 - `legoloop studio-apps harness --onda NOME --bastao ARQ [--manifesto ARQ] [--specs DIR] [--aprovar-specs]` roda o modo harness, um app por vez, e grava `HARNESS_RECEIPT.json`.
 - `legoloop studio-apps confirmar --modo MODO --onda NOME` é o nó `n00`: reprova se `MODO.json` indicar o outro modo ou tiver SPEC/DAG adulterados.
 - `legoloop studio-apps adaptar-spec [--processo SLUG | --spec ARQ --dag ARQ] [--nome NOME] [--categoria PALAVRA] [--catalogo ARQ] [--onda NOME | --dest DIR] [--json]` converte a SPEC e o DAG de um Processo em SPEC Studio, `wave_manifest.json`, handoff e `DISCOVERY_RECEIPT.json` aprovados.
 
 ## Regra para agentes: pergunta pendente (exit 3)
-Agente roda `legoloop studio-apps iniciar --json --onda NOME`. Sem `--origem`, `--processo` (quando `origem=processo`), `--modo`, `--chat` ou `--conta`, o comando devolve `{"pendente": {...}}` e sai com **3**. Isso não é erro.
+Agente roda `legoloop studio-apps iniciar --json --onda NOME`. Sem `--origem`, `--processo` (quando `origem=processo`), `--alvo-reversa` e `--base-legal` (quando `origem=reversa`), `--modo`, `--chat` ou `--conta`, o comando devolve `{"pendente": {...}}` e sai com **3**. Isso não é erro.
 1. Mostre ao operador o `texto` e as `opcoes` do JSON, com a `sugestao`.
 2. Espere a resposta do operador. Nunca escolha por ele.
-3. Rode de novo com a resposta: `--origem descoberta|processo`, depois `--processo SLUG` (se processo), depois `--modo automacao|harness`, depois `--chat ID` e `--conta NOME` (se automação). Repita até sair com 0.
+3. Rode de novo com a resposta: `--origem descoberta|processo|reversa`, depois `--processo SLUG` (se processo) ou `--alvo-reversa ALVO --base-legal BASE [--quebrar-vendor-lock]` (se reversa), depois `--modo automacao|harness`, depois `--chat ID` e `--conta NOME` (se automação). Repita até sair com 0.
 
 ## Regra para agentes: aprovação das especificações no harness (exit 3)
 O `studio-apps harness` precisa da aprovação do operador para a especificação de cada app. Agente não tem teclado, então o comando sai com **3** e imprime o comando exato. Isso não é erro.

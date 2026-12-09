@@ -1,0 +1,30 @@
+{
+  "atualizado_em": "2026-12-08T19:10:39Z",
+  "total_projetos": 2,
+  "total_sessoes": 18,
+  "total_turnos": 142,
+  "total_tokens_input": 13191118,
+  "total_tokens_output": 1743246,
+  "projetos": [
+    {
+      "projeto": "antigravity_geral",
+      "pasta": "antigravity_geral",
+      "total_sessoes": 17,
+      "total_turnos": 28,
+      "total_tokens_input": 2885226,
+      "total_tokens_thinking": 25913,
+      "total_tokens_output": 543628,
+      "ultima_atualizacao": "2026-12-08T19:10:39Z"
+    },
+    {
+      "projeto": "LegoLoop",
+      "pasta": "LegoLoop",
+      "total_sessoes": 1,
+      "total_turnos": 114,
+      "total_tokens_input": 10305892,
+      "total_tokens_thinking": 68551,
+      "total_tokens_output": 1199618,
+      "ultima_atualizacao": "2026-12-08T19:10:38Z"
+    }
+  ]
+}

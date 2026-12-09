@@ -15,6 +15,10 @@ func (r *Router) SetSkills(engine *SkillEngine, root string) {
 	r.skillRoot = root
 }
 
+func (r *Router) SetProcessoRoots(roots []string) {
+	r.processoRoots = append([]string(nil), roots...)
+}
+
 func (r *Router) callSkillSearch(id any, args map[string]any) JSONRPCResponse {
 	if r.skills == nil {
 		return r.toolCallError(id, "Cofre de skills nao configurado.")
@@ -40,18 +44,41 @@ func (r *Router) callSkill(id any, args map[string]any) JSONRPCResponse {
 		return r.toolCallError(id, "Cofre de skills nao configurado.")
 	}
 	skillID, _ := args["skill_id"].(string)
-	item, ok := r.skills.skills[skillID]
+	item, ok := r.skills.Get(skillID)
 	if !ok {
 		return r.toolCallError(id, fmt.Sprintf("skill nao encontrada: %s", skillID))
 	}
-	if !dentroDoCofre(r.skillRoot, item.CorpoPath) {
-		return r.toolCallError(id, "caminho da skill fora do cofre")
+	if item.CorpoPath != "" {
+		if !dentroDoCofre(r.skillRoot, item.CorpoPath) {
+			return r.toolCallError(id, "caminho da skill fora do cofre")
+		}
+		body, err := os.ReadFile(item.CorpoPath)
+		if err != nil {
+			return r.toolCallError(id, fmt.Sprintf("falha ao ler skill %s: %v", skillID, err))
+		}
+		return r.toolCallText(id, string(body))
 	}
-	body, err := os.ReadFile(item.CorpoPath)
-	if err != nil {
-		return r.toolCallError(id, fmt.Sprintf("falha ao ler skill %s: %v", skillID, err))
+	if item.DAGPath != "" && dentroDasRaizes(r.raizesProcessos(), item.DAGPath) {
+		return r.toolCallText(id, renderizarResumoProcesso(item))
 	}
-	return r.toolCallText(id, string(body))
+	return r.toolCallError(id, "caminho da skill fora do cofre")
+}
+
+func (r *Router) raizesProcessos() []string {
+	raizes := make([]string, 0, 1+len(r.processoRoots))
+	if r.skillRoot != "" {
+		raizes = append(raizes, r.skillRoot)
+	}
+	return append(raizes, r.processoRoots...)
+}
+
+func dentroDasRaizes(raizes []string, path string) bool {
+	for _, root := range raizes {
+		if root != "" && dentroDoCofre(root, path) {
+			return true
+		}
+	}
+	return false
 }
 
 func dentroDoCofre(root, path string) bool {
@@ -66,7 +93,7 @@ func skillToolDefs() []map[string]any {
 	return []map[string]any{
 		{
 			"name":        "skill_search",
-			"description": "Busca skills no cofre por pontuacao de relevancia.",
+			"description": "Busca skills e Processos no cofre por FTS5 + BM25 com recarga automatica.",
 			"inputSchema": map[string]any{
 				"type": "object",
 				"properties": map[string]any{

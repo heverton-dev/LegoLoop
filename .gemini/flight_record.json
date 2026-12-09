@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-02T20:51:29Z",
-  "pipeline_name": "legoloop-video-rea",
+  "timestamp": "2026-12-08T10:31:41Z",
+  "pipeline_name": "legoloop-studio-architect",
   "total_tokens": {
     "input": 0,
     "output": 0
   },
-  "nodes_passed": 6,
-  "nodes_failed": 0,
-  "first_pass_yield": 1
+  "nodes_passed": 0,
+  "nodes_failed": 1,
+  "first_pass_yield": 0
 }

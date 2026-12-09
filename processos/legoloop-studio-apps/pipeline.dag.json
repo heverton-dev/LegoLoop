@@ -89,7 +89,7 @@
     },
     {
       "id": "n02_studio_discovery",
-      "name": "P2: Prepara a onda: adapta Processo canonizado ou executa studio-discovery conforme MODO.json",
+      "name": "P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json",
       "nature": "micro",
       "type": "script",
       "command": ["legoloop", "studio-apps", "preparar-onda", "--onda", "$ONDA", "--categoria", "$CATEGORIA", "--vertical", "$VERTICAL", "--ancora", "$ANCORA", "--alvo", "chrome", "--json"],

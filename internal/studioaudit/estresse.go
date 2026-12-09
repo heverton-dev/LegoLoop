@@ -258,6 +258,9 @@ func checarReinicio(ctx context.Context, cfg ConfigEstresse, d DepsEstresse, dad
 	}
 	for i := 1; i <= 3; i++ {
 		if err := reiniciarUmaVez(ctx, cfg, d, dados, tier, base); err != nil {
+			if errors.Is(err, ErrSQLiteAusente) && cfg.SemSQLite != "" {
+				return Check{ID: id, Status: StatusDispensado, Detalhe: "sqlite3 ausente; motivo: " + cfg.SemSQLite}
+			}
 			return reprovado(id, fmt.Sprintf("reinício %d: %v", i, err))
 		}
 	}
