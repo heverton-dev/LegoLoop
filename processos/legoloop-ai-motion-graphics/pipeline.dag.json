@@ -911,7 +911,6 @@
       "command": [
         "legoloop",
         "instalar-skills",
-        "--dry-run",
         "--json"
       ],
       "context_in": [
@@ -944,7 +943,6 @@
         "artifact": "skills/ai-motion-graphics/SKILL.md",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/ai-motion-graphics/SKILL.md')"
       },
-      "ref": "legoloop-instalar-skills",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -965,7 +963,7 @@
       "tooling": {
         "runtime": "legoloop"
       },
-      "type": "subprocesso",
+      "type": "script",
       "verification": {
         "gate": "exit_code == 0 \u0026\u0026 file_exists('skills/ai-motion-graphics/SKILL.md')"
       }
@@ -974,8 +972,10 @@
       "cognitive_complexity": "media",
       "command": [
         "legoloop",
-        "legopress",
-        "auditar"
+        "video-rea",
+        "book",
+        "--bundle",
+        "docs/books/ai-motion-graphics"
       ],
       "context_in": [
         "docs/videorea/ai-motion-graphics-10-repos/curation.json"
@@ -1004,10 +1004,9 @@
       "name": "Livro Didático LegoPress",
       "nature": "skill",
       "output": {
-        "artifact": "docs/books/ai-motion-graphics-engenheiro/livro.json",
+        "artifact": "docs/books/ai-motion-graphics/livro.json",
         "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/books/ai-motion-graphics/livro.json')"
       },
-      "ref": "legoloop-legopress",
       "rollback_strategy": "stash_changes",
       "routing": {
         "effort": "high",
@@ -1028,7 +1027,7 @@
       "tooling": {
         "runtime": "legoloop"
       },
-      "type": "subprocesso",
+      "type": "script",
       "verification": {
         "gate": "exit_code == 0 \u0026\u0026 file_exists('docs/books/ai-motion-graphics/livro.json')"
       }

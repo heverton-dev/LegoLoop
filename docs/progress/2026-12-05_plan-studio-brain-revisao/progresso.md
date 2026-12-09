@@ -1,4 +1,4 @@
-﻿---
+---
 schema: progresso.v1
 iniciativa: "SB"
 plano: "docs/plans/2026-12-05_PLAN_STUDIO_BRAIN_REVISAO.md"

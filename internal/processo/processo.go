@@ -65,10 +65,10 @@ type Etapa struct {
 
 // Processo é o que o cofre guarda: durável e reutilizável. Cada execução dele é efêmera.
 type Processo struct {
-	Nome      string    `json:"nome"`             // legoloop-<kebab>
-	Versao    string    `json:"versao"`           // semver
-	Natureza  string    `json:"natureza"`         // vocabulário; "desconhecida" nos processos da v1
-	Rotulo    string    `json:"rotulo,omitempty"` // antiga categoria, opcional
+	Nome     string `json:"nome"`             // legoloop-<kebab>
+	Versao   string `json:"versao"`           // semver
+	Natureza string `json:"natureza"`         // vocabulário; "desconhecida" nos processos da v1
+	Rotulo   string `json:"rotulo,omitempty"` // antiga categoria, opcional
 	// Nivel é a classe do processo pela composição (nano a mega); vazio = não declarado. O fabricar grava o nível calculado.
 	Nivel     dag.Nivel `json:"nivel,omitempty"`
 	Objetivo  string    `json:"objetivo"`

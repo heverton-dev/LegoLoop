@@ -14,6 +14,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/heverton-dev/LegoLoop/internal/dag"
 	"github.com/heverton-dev/LegoLoop/internal/interview"
 	"github.com/heverton-dev/LegoLoop/internal/matriz"
 	"github.com/heverton-dev/LegoLoop/internal/processo"
@@ -42,6 +43,7 @@ type Deps struct {
 	Scan             func(ctx context.Context) ([]assets.Item, error) // opcional: varredura de peças para matriz.Staleness
 	Home             string                                           // opcional: HOME usado na varredura e abreviação de refs
 	DiscoveryRoots   []string                                         // opcional: raízes de descoberta para checar matriz.Staleness
+	NivelResolver    dag.Resolver                                     // opcional: lê o processo filho para calcular o nível; nil lê do cofre (Roots.Vault)
 }
 
 // ErrAborted: o usuário recusou a gravação; nada foi escrito.
@@ -68,6 +70,7 @@ type Result struct {
 	CuratedPieces []DiscoveredPiece  `json:"curated_pieces"` // Ordem estável: Score desc, Path asc
 	Warnings      []string           `json:"warnings"`
 	Report        *Report            `json:"report,omitempty"`
+	NivelPedido                      // nivel_proposto, nivel_calculado e nivel: o cálculo pela composição vence a proposta
 }
 
 // prepare aplica os padrões e recusa o que não tem padrão seguro.
@@ -186,6 +189,10 @@ type consulta struct {
 	needs     matriz.Needs
 	m         Merged
 	avisos    []string
+	// Entradas e saída da decisão de nível (nivel.go): o texto do pedido, o resolvedor de filhos e o resultado.
+	nivelTexto string
+	nivelRes   dag.Resolver
+	nivel      NivelPedido
 }
 
 // consultar é a Camada 2 (matriz) e a Camada 3 (fusão por aptidão). Antes da Fusão verifica matriz.Staleness
@@ -277,6 +284,7 @@ func assemble(ctx context.Context, req Request, d Deps, name string, clar Clarif
 	m := c.m
 	now := d.Clock().UTC()
 	d.progress(4, "Tríade")
+	c.nivelTexto, c.nivelRes = textoDoPedido(objetivoDe(req), clar.Mirror), d.resolvedorDeNivel()
 	p, pr, err := projetarPara(req, name, objetivoDoProcesso(req, clar), &c, now)
 	if req.DryRun && errors.Is(err, ErrLacuna) {
 		return relatorioDaLacuna(d, name, clar, c, p, now), err // a lacuna não para antes do relatório
@@ -294,20 +302,28 @@ func assemble(ctx context.Context, req Request, d Deps, name string, clar Clarif
 	if err := injectIntentFiles(files, clar.ContextIn); err != nil {
 		return nil, err
 	}
-	vinculos, lwarns, err := aprovar(d, req, files, m, name)
+	vinculos, lwarns, err := aprovar(d, req, files, m, name, c.nivel)
 	if err != nil {
 		return nil, err
 	}
-	plano := novoPlano(d, req, files, m, vinculos)
+	plano := novoPlano(d, req, files, m, vinculos, c.nivel)
 	rep := buildReport(d, clar, c, p, files, plano)
 	art, err := Materialize(ctx, MaterializePlan{Name: name, Roots: d.Roots, Files: files, Force: req.Force, DryRun: req.DryRun,
 		Vinculos: vinculos, Link: d.Link}, d.FS)
 	if err != nil {
 		return nil, err
 	}
-	warns := append(append(append(clar.Warnings(), c.avisos...), m.Warnings...), pr.Avisos...)
 	return &Result{CanonicalName: name, Slug: strings.TrimPrefix(name, namePrefix), CreatedAt: now, Artifacts: art,
-		CuratedPieces: m.Used, Warnings: append(warns, lwarns...), Report: rep}, nil
+		CuratedPieces: m.Used, Warnings: avisosDoResultado(clar, c, pr, lwarns), Report: rep, NivelPedido: c.nivel}, nil
+}
+
+// avisosDoResultado junta os avisos da entrevista, da consulta, da fusão, da projeção, do nível e dos vínculos.
+func avisosDoResultado(clar Clarification, c consulta, pr *processo.Projecoes, lwarns []string) []string {
+	warns := append(append(append(clar.Warnings(), c.avisos...), c.m.Warnings...), pr.Avisos...)
+	if c.nivel.Aviso != "" {
+		warns = append(warns, c.nivel.Aviso)
+	}
+	return append(warns, lwarns...)
 }
 
 func filePaths(files []PlannedFile) []string {

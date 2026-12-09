@@ -6,6 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/heverton-dev/LegoLoop/internal/caminhos"
 )
 
 func noSkillJSON(id string) string {
@@ -39,8 +41,8 @@ func gravarProcesso(t *testing.T, raiz, nome, arquivo, nivel string, nos ...stri
 func acervoMicro(t *testing.T, nivelDeclarado string) string {
 	t.Helper()
 	raiz := t.TempDir()
-	gravarProcesso(t, raiz, "legoloop-filho-a", "pipeline.dag.json", "", noSkillJSON("a1"), noSkillJSON("a2"))
-	gravarProcesso(t, raiz, "legoloop-filho-b", "pipeline.dag.json", "", noSkillJSON("b1"), noSkillJSON("b2"))
+	gravarProcesso(t, raiz, "legoloop-filho-a", caminhos.ArquivoDAG, "", noSkillJSON("a1"), noSkillJSON("a2"))
+	gravarProcesso(t, raiz, "legoloop-filho-b", caminhos.ArquivoDAG, "", noSkillJSON("b1"), noSkillJSON("b2"))
 	return gravarProcesso(t, raiz, "legoloop-pai", "pai.json", nivelDeclarado,
 		noSubJSON("s1", "legoloop-filho-a"), noSubJSON("s2", "legoloop-filho-b"))
 }
@@ -87,10 +89,29 @@ func TestValidateAvisaEtapasForaDaFaixa(t *testing.T) {
 	if code := run(t, d, "validate", p); code != 0 {
 		t.Fatalf("code=%d err=%s", code, errb.String())
 	}
-	if !strings.Contains(out.String(), "nivel: NANO") {
-		t.Errorf("plano sem composição deve ser NANO:\n%s", out.String())
+	if !strings.Contains(out.String(), "nivel: MACRO") {
+		t.Errorf("plano de 6 etapas sem composição é MACRO pela faixa:\n%s", out.String())
 	}
-	if !strings.Contains(errb.String(), "aviso: 6 etapas") || !strings.Contains(errb.String(), "MACRO") {
+	if strings.Contains(errb.String(), "aviso:") {
+		t.Errorf("plano plano coerente com a faixa não avisa: %q", errb.String())
+	}
+}
+
+// Processo composto com poucas etapas folha: o nível vem da composição e a faixa só avisa.
+func TestValidateComposicaoForaDaFaixaSoAvisa(t *testing.T) {
+	raiz := t.TempDir()
+	gravarProcesso(t, raiz, "legoloop-filho-a", caminhos.ArquivoDAG, "", noSkillJSON("a1"))
+	gravarProcesso(t, raiz, "legoloop-filho-b", caminhos.ArquivoDAG, "", noSkillJSON("b1"))
+	p := gravarProcesso(t, raiz, "legoloop-pai", "pai.json", "",
+		noSubJSON("s1", "legoloop-filho-a"), noSubJSON("s2", "legoloop-filho-b"))
+	d, out, errb := deps(t)
+	if code := run(t, d, "validate", p); code != 0 {
+		t.Fatalf("code=%d err=%s", code, errb.String())
+	}
+	if !strings.Contains(out.String(), "nivel: MICRO") {
+		t.Errorf("dois nanos compostos são MICRO:\n%s", out.String())
+	}
+	if !strings.Contains(errb.String(), "aviso: 2 etapas pedem a faixa NANO") {
 		t.Errorf("aviso de faixa ausente: %q", errb.String())
 	}
 }

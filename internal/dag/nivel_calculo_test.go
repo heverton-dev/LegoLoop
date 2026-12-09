@@ -33,10 +33,28 @@ func calcular(t *testing.T, nodes []dag.Node, r dag.Resolver) dag.Nivel {
 	return n
 }
 
-// AC-E02.1: sem nó subprocesso, o nível é NANO.
-func TestCalcularNivelSemSubprocessoEhNano(t *testing.T) {
-	if got := calcular(t, []dag.Node{folha("a"), folha("b")}, nil); got != dag.NivelNano {
-		t.Errorf("quero NANO, obtive %s", got)
+// AC-E02.1 (D3 revisada): sem nó subprocesso, o nível vem da faixa de etapas.
+func TestCalcularNivelSemSubprocessoUsaAFaixaDeEtapas(t *testing.T) {
+	casos := []struct {
+		etapas int
+		want   dag.Nivel
+	}{{1, dag.NivelNano}, {3, dag.NivelNano}, {4, dag.NivelMicro}, {6, dag.NivelMacro}, {11, dag.NivelHiper}, {16, dag.NivelMega}}
+	for _, c := range casos {
+		var nos []dag.Node
+		for i := 0; i < c.etapas; i++ {
+			nos = append(nos, folha(fmt.Sprintf("f%d", i)))
+		}
+		if got := calcular(t, nos, nil); got != c.want {
+			t.Errorf("%d nós planos: quero %s, obtive %s", c.etapas, c.want, got)
+		}
+	}
+}
+
+// Um filho plano com mais etapas conta pela faixa; o pai composto sobe um nível acima dele.
+func TestCalcularNivelPaiSobeAcimaDoFilhoPlano(t *testing.T) {
+	r := acervo(map[string][]dag.Node{"plano6": {folha("a"), folha("b"), folha("c"), folha("d"), folha("e"), folha("f")}})
+	if got := calcular(t, []dag.Node{filho("s", "plano6")}, r); got != dag.NivelHiper {
+		t.Errorf("pai de um MACRO plano: quero HIPER, obtive %s", got)
 	}
 }
 

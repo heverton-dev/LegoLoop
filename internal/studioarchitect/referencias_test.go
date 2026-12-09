@@ -110,7 +110,9 @@ func TestReferenciasRegistramSpecV8(t *testing.T) {
 	}
 }
 
-// AC-E01.1: a spec antiga fica byte a byte intacta.
+// AC-E01.1 (revisado em 2026-12-09): a spec antiga fica byte a byte como está registrada. Ela virou um
+// ponteiro de 3 linhas no commit 2baa9e52, e o hash registrado é o do ponteiro. O original de 889 linhas
+// fica só no histórico do git (commit 1a468ed7), por decisão do usuário.
 func TestSpecAntigaIntacta(t *testing.T) {
 	mapa := carregarReferencias(t)
 	e, ok := mapa["spec_suite_studio_apps"]

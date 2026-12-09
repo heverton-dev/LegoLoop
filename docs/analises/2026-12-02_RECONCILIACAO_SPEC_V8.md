@@ -5,7 +5,7 @@
 - **Catálogo do zip:** `skills/legoloop-studio-architect/references/` e `templates/` (cópia fiel da skill externa `studio-apps-go-architect`).
 - **Catálogo da spec v8:** `docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md`, com as Leis 10 a 14 do TICK-SX-01.
 - **Método:** o teste `TestReconciliacaoCobreCadaIDDosDoisCatalogos` extrai todo ID `AC-*` dos dois catálogos e exige uma linha por ID neste arquivo, com destino `mantido`, `renomeado` ou `descartado`. Descarte exige motivo.
-- **Resultado:** 53 IDs nos dois catálogos, 37 comuns, 9 só no zip, 7 só na v8. Nenhum ID foi descartado. Mais 1 linha extra (`AC-PROC-003`).
+- **Resultado:** 62 IDs nos dois catálogos, 37 comuns, 9 só no zip, 16 só na v8. Nenhum ID foi descartado. Mais 1 linha extra (`AC-PROC-003`). Em 2026-12-09, 9 IDs que a v8 ganhou depois de 2026-12-02 receberam linha (as 9 últimas da tabela).
 
 | ID | zip | v8 | destino | motivo |
 | :--- | :--- | :--- | :--- | :--- |
@@ -69,3 +69,12 @@
 | `AC-REA-005` | não | sim | mantido | Caderno comparativo anotado em HTML (`docs/caderno-auditoria.html`) com prints 1280px/390px e plano. |
 | `AC-SEP-001` | não | sim | mantido | Separador tipográfico exclusivo `•` em `<title>` e UI, proibido travessão `—`. |
 | `AC-WHITELABEL-001` | não | sim | mantido | Identidade visual limpa por app sem vazamento de marca fixa entre apps. |
+| `AC-BRAND-DELIVERABLES-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-DB-SCHEMA-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-DESKTOP-WIN-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-FLEX-SHRINK-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-GATE-V8` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-LICENSE-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-PKG-UNIVERSAL-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-SPEC-COPY-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |
+| `AC-VERSION-SYNC-001` | não | sim | mantido | Novo na v8, acrescentado depois de 2026-12-02 (reconciliado em 2026-12-09). Vale na spec v8. |

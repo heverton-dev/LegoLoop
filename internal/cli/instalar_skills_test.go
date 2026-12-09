@@ -14,9 +14,9 @@ import (
 )
 
 func TestInstalarSkills(t *testing.T) {
-	// 0. Quantidade canônica de funções nativas (88 em HEAD em 2026-12-02 + legoloop-studio-architect = 89 embutidas)
-	if len(skills.FuncoesNativas) != 89 {
-		t.Fatalf("esperava 89 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
+	// 0. Quantidade canônica de funções nativas (89 em 2026-12-02; 98 em 2026-12-09, com as skills filmaker, brain, compor, kraften-deploy e outras). Acrescentar skill nativa exige atualizar este número.
+	if len(skills.FuncoesNativas) != 98 {
+		t.Fatalf("esperava 98 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
 	}
 	for _, nome := range []string{"legoloop-video-rea-transcrever", "legoloop-video-rea-relatorio", "legoloop-auditoria-atomica", "legoloop-diagram-design", "legoloop-matriz", "legoloop-diorama-roteiro", "legoloop-diorama-ativos", "legoloop-video-feature"} {
 		if _, err := skills.ObterSkill(nome); err != nil {

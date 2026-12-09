@@ -42,9 +42,9 @@ covers: [R1, R2, R3, R4, R5, R6]
 
 ## 3. Decisões que esta SPEC assume e o Stop-Gate 02 deve confirmar
 
-* D1: nível = 1 + o maior nível entre os filhos. Um processo sem nó `subprocesso` é NANO. Profundidade 5 ou mais é MEGA.
+* D1: nível de um processo composto = 1 + o maior nível entre os filhos. Profundidade 5 ou mais é MEGA. Um processo sem nó `subprocesso` recebe o nível da faixa de etapas (D3, revisada em 2026-12-09).
 * D2: a faixa de etapas conta os nós folha, expandindo os subprocessos. Faixas: 1 a 3 NANO, 4 a 5 MICRO, 6 a 10 MACRO, 11 a 15 HIPER, 16 ou mais MEGA. As faixas do pedido original se sobrepõem em 3, 5, 10 e 15, e esta decisão fecha a sobreposição.
-* D3: um processo plano com mais de 3 nós é NANO pela composição e recebe só aviso de tamanho. Isso pode gerar muitos avisos nos 58 planos.
+* D3 (revisada): um processo plano, sem nó `subprocesso`, recebe o nível da faixa de etapas (D2). A composição só sobe o nível de quem compõe. A revisão veio da medição nos legados: a regra original gerava 45 avisos em 73 DAGs; a revisada gera 8.
 
 ## 4. Fronteiras de Ação
 
@@ -122,7 +122,7 @@ Campo novo na struct `DAG`: `Nivel Nivel \`json:"nivel,omitempty"\``.
 
 ### Épico 02: cálculo pela composição
 
-* [ ] `AC-E02.1`: Dado um DAG sem nó `subprocesso`, então `CalcularNivel` devolve NANO.
+* [ ] `AC-E02.1`: Dado um DAG sem nó `subprocesso`, então `CalcularNivel` devolve o nível de `FaixaPorEtapas` (1 a 3 NANO, 4 a 5 MICRO, 6 a 10 MACRO, 11 a 15 HIPER, 16 ou mais MEGA).
 * [ ] `AC-E02.2`: Dado um DAG com 2 nós `subprocesso` cujos filhos são NANO, então devolve MICRO.
 * [ ] `AC-E02.3`: Dados filhos MICRO, MACRO ou HIPER, então devolve MACRO, HIPER ou MEGA nessa ordem.
 * [ ] `AC-E02.4`: Dada profundidade de composição 5 ou mais, então devolve MEGA e nunca passa disso.

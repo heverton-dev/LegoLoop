@@ -125,7 +125,7 @@ func TestStudioAppsIniciarEntradasInvalidasSaemCom2(t *testing.T) {
 		args []string
 		msg  string
 	}{
-		{[]string{"--origem", "invalida"}, "descoberta ou processo"},
+		{[]string{"--origem", "invalida"}, "descoberta, processo ou reversa"},
 		{[]string{"--origem", "descoberta", "--modo", "xyz"}, "automacao ou harness"},
 		{[]string{"--origem", "descoberta", "--modo", "automacao", "--chat", "inexistente"}, "chat-perfil mapear"},
 		{[]string{"--origem", "descoberta", "--modo", "automacao", "--chat", "claude", "--conta", "Claudia"}, "sem login"},

@@ -11,3 +11,10 @@ Decisões confirmadas pela aprovação:
 3. D3: processo plano com mais de 3 nós é NANO pela composição e recebe só aviso de tamanho.
 
 Próximo documento: PLAN, ROUTE e DAG em `docs/plans/2026-12-09_PLAN_taxonomia-de-processos.md`.
+
+## Emenda de 2026-12-09: D3 pela faixa
+
+O usuário aprovou a revisão da D3 com a palavra "ok", após a proposta "aprovo D3 pela faixa".
+Um processo sem `subprocesso` recebe o nível da faixa de etapas. A composição só sobe o nível de quem compõe.
+Motivo: a regra original gerava 45 avisos de faixa em 73 legados. A regra revisada gera 8.
+Critério alterado: `AC-E02.1`. Testes: `internal/dag/nivel_calculo_test.go` e `internal/cli/validate_nivel_test.go`.

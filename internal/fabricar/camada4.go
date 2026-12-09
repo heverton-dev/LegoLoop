@@ -43,6 +43,7 @@ func projetar(name, objetivo string, c *consulta, now time.Time) (processo.Proce
 	if l := lacunasDe(p); len(l) > 0 {
 		resolverCascataLacunas(&p, c)
 	}
+	aplicarNivel(&p, c)
 	pr, err := processo.Projetar(p, now)
 	if err != nil {
 		return processo.Processo{}, nil, err
@@ -59,6 +60,7 @@ func projetarPara(req Request, name, objetivo string, c *consulta, now time.Time
 	if err != nil {
 		return processo.Processo{}, nil, err
 	}
+	aplicarNivel(&p, c)
 	pr, err := processo.Projetar(p, now)
 	return p, pr, err
 }
@@ -75,13 +77,13 @@ func msgLacuna(etapas []string) string {
 // relatorioDaLacuna é o dry-run com lacuna: nada seria gravado, mas o Report e o cartão saem com a lacuna
 // destacada, para o usuário ver a etapa e o que fazer. O chamador devolve o resultado junto com ErrLacuna.
 func relatorioDaLacuna(d Deps, name string, clar Clarification, c consulta, p processo.Processo, now time.Time) *Result {
-	plano := Plano{Lacunas: lacunasDe(p)}
+	plano := Plano{Lacunas: lacunasDe(p), Nivel: c.nivel}
 	for _, h := range d.Harnesses {
 		plano.Detectados = append(plano.Detectados, h.Nome)
 	}
 	warns := append(append(clar.Warnings(), c.avisos...), c.m.Warnings...)
 	return &Result{CanonicalName: name, Slug: strings.TrimPrefix(name, namePrefix), CreatedAt: now,
-		CuratedPieces: c.m.Used, Warnings: warns, Report: buildReport(d, clar, c, p, nil, plano)}
+		CuratedPieces: c.m.Used, Warnings: warns, Report: buildReport(d, clar, c, p, nil, plano), NivelPedido: c.nivel}
 }
 
 // lacunasDe devolve o nome das etapas sem peça e sem processo composto.

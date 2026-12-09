@@ -411,7 +411,7 @@
         "artifact": "bin/legoloop.exe",
         "gate": "file_exists('bin/legoloop.exe')"
       },
-      "ref": "fechar",
+      "ref": "legoloop-fechar",
       "rollback_strategy": "git_reset",
       "routing": {
         "combo": "t-chat-128k",

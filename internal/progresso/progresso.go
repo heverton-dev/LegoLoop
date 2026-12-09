@@ -1,6 +1,7 @@
 package progresso
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -179,6 +180,8 @@ func Carregar(caminho string) (Progresso, error) {
 		return Progresso{}, fmt.Errorf("ler progresso %s: %w", caminho, err)
 	}
 	var p Progresso
+	// Ferramentas do Windows gravam JSON com BOM UTF-8; o decodificador JSON não o aceita.
+	dados = bytes.TrimPrefix(dados, []byte("\xef\xbb\xbf"))
 	if err := json.Unmarshal(dados, &p); err != nil {
 		return Progresso{}, fmt.Errorf("decodificar progresso %s: %w", caminho, err)
 	}

@@ -10,13 +10,14 @@ import (
 
 // Plano é tudo que a gravação vai fazer, mostrado ao usuário numa vez só, antes de qualquer efeito.
 type Plano struct {
-	Arquivos    []string // caminhos que serão gravados
-	Vinculos    []string // links que serão criados nos harnesses
-	Sobrescreve []string // arquivos que já existem e serão trocados (o original vira .legoloop-bak)
-	Removivel   []string // peças de mídia removível ou de rede que entram na fusão
-	Detectados  []string // nomes dos harnesses detectados
-	Ligados     []string // nomes dos harnesses que vão receber o link
-	Lacunas     []string // etapas sem peça apta: com elas nada é gravado (só o dry-run chega ao cartão)
+	Arquivos    []string    // caminhos que serão gravados
+	Vinculos    []string    // links que serão criados nos harnesses
+	Sobrescreve []string    // arquivos que já existem e serão trocados (o original vira .legoloop-bak)
+	Removivel   []string    // peças de mídia removível ou de rede que entram na fusão
+	Detectados  []string    // nomes dos harnesses detectados
+	Ligados     []string    // nomes dos harnesses que vão receber o link
+	Lacunas     []string    // etapas sem peça apta: com elas nada é gravado (só o dry-run chega ao cartão)
+	Nivel       NivelPedido // nível proposto, calculado e gravado: o cartão mostra os três lado a lado
 }
 
 // ApproveFunc mostra o plano e devolve true para gravar. replan recalcula o plano com outra lista de harnesses
@@ -24,13 +25,13 @@ type Plano struct {
 type ApproveFunc func(p Plano, replan func(ligados []string) Plano) (bool, error)
 
 // aprovar monta o plano, mostra ao usuário e devolve os vínculos que valem. Sem Aprovar ou no dry-run segue direto.
-func aprovar(d Deps, req Request, files []PlannedFile, m Merged, name string) ([]processo.Vinculo, []string, error) {
+func aprovar(d Deps, req Request, files []PlannedFile, m Merged, name string, nivel NivelPedido) ([]processo.Vinculo, []string, error) {
 	skill := artifactsOf(files).SkillPath
 	vs, warns := planLinks(req, d.Harnesses, skill, name)
 	if d.Aprovar == nil || req.DryRun {
 		return vs, warns, nil
 	}
-	build := func(vs []processo.Vinculo) Plano { return novoPlano(d, req, files, m, vs) }
+	build := func(vs []processo.Vinculo) Plano { return novoPlano(d, req, files, m, vs, nivel) }
 	replan := func(ligados []string) Plano {
 		r2 := req
 		r2.LinkHarnesses, r2.NoLink = ligados, len(ligados) == 0
@@ -47,8 +48,8 @@ func aprovar(d Deps, req Request, files []PlannedFile, m Merged, name string) ([
 	return vs, warns, nil
 }
 
-func novoPlano(d Deps, req Request, files []PlannedFile, m Merged, vs []processo.Vinculo) Plano {
-	p := Plano{Arquivos: filePaths(files), Vinculos: linkDests(vs)}
+func novoPlano(d Deps, req Request, files []PlannedFile, m Merged, vs []processo.Vinculo, nivel NivelPedido) Plano {
+	p := Plano{Arquivos: filePaths(files), Vinculos: linkDests(vs), Nivel: nivel}
 	for _, f := range files {
 		if _, err := d.FS.Stat(f.Path); err == nil {
 			p.Sobrescreve = append(p.Sobrescreve, f.Path)
@@ -100,6 +101,7 @@ func (p Plano) Cartao() ste.Cartao {
 	} else {
 		c.Passos = append(c.Passos, "O programa não liga a skill a nenhum harness.")
 	}
+	c.Passos = append(c.Passos, p.Nivel.Passos()...)
 	for _, v := range p.Vinculos {
 		c.Efeitos = append(c.Efeitos, "cria o link "+v)
 	}

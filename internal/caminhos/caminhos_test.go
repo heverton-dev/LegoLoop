@@ -38,6 +38,9 @@ var dirsIgnorados = map[string]bool{
 	// renomear grava, e .venv guarda pacotes de terceiros. Nenhum dos dois é código
 	// do repositório, e ambos citam o caminho legado por conta própria.
 	".backups": true, ".venv": true,
+	// siyuan guarda os dados do aplicativo SiYuan (bancos de 1,6 GB e pontos de reanálise do Windows),
+	// ignorados pelo .gitignore. Não é código do repositório.
+	"siyuan": true,
 }
 
 func ehArquivoDeTexto(path string) bool {

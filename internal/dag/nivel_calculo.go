@@ -19,8 +19,8 @@ type Resolver func(ref string) ([]Node, error)
 // niveisPorOrdem mapeia a altura de composição (1 a 5) para o nível.
 var niveisPorOrdem = [...]Nivel{"", NivelNano, NivelMicro, NivelMacro, NivelHiper, NivelMega}
 
-// CalcularNivel calcula o nível pela composição (decisão D1 da SPEC): processo sem nó subprocesso
-// é NANO; com subprocessos é 1 + o maior nível entre os filhos, limitado a MEGA.
+// CalcularNivel calcula o nível (decisões D1 e D3 da SPEC): processo sem nó subprocesso recebe o nível
+// da faixa de etapas; com subprocessos é 1 + o maior nível entre os filhos, limitado a MEGA.
 func CalcularNivel(nodes []Node, r Resolver) (Nivel, error) {
 	c := newComposicao(r)
 	altura, err := c.altura(nodes)
@@ -64,18 +64,32 @@ func newComposicao(r Resolver) *composicao {
 }
 
 func (c *composicao) altura(nodes []Node) (int, error) {
-	maior := 0
+	maior, compoe := 0, false
 	for _, n := range nodes {
 		if n.Type != TypeSubprocesso {
 			continue
 		}
+		compoe = true
 		h, err := c.descer(n.Ref, c.alturas, c.altura)
 		if err != nil {
 			return 0, err
 		}
 		maior = max(maior, h)
 	}
+	if !compoe {
+		return ordemDe(FaixaPorEtapas(len(nodes))), nil
+	}
 	return min(maior+1, len(niveisPorOrdem)-1), nil
+}
+
+// ordemDe devolve a altura (1 a 5) do nível.
+func ordemDe(n Nivel) int {
+	for i, v := range niveisPorOrdem {
+		if v == n {
+			return i
+		}
+	}
+	return 1
 }
 
 func (c *composicao) folhas(nodes []Node) (int, error) {
