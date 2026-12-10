@@ -31,8 +31,9 @@ func coletarDAGsDoRepositorio(t *testing.T, raiz string) []string {
 	coletarPorFiltro(t, filepath.Join(raiz, "processos"), func(nome string) bool {
 		return strings.HasSuffix(nome, ".dag.json")
 	}, &lista)
+	// Arquivo .v5.json é DAG v5 (legoloop dag-v5): o parser legado o recusa por desenho; tools/route2dag o valida com ParseV5.
 	coletarPorFiltro(t, filepath.Join(raiz, "docs", "dags"), func(nome string) bool {
-		return strings.HasSuffix(nome, ".json")
+		return strings.HasSuffix(nome, ".json") && !strings.HasSuffix(nome, ".v5.json")
 	}, &lista)
 	return lista
 }

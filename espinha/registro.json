@@ -1026,6 +1026,12 @@
     },
     {
       "camada": "espinha",
+      "contrato": "Geracao do DAG v5 de um Processo com 3 Etapas ou mais, validado e gravado sem sobrescrever",
+      "motor": "internal/processo",
+      "nome": "dag-v5"
+    },
+    {
+      "camada": "espinha",
       "contrato": "Acompanhamento vivo de Tickets validado por Gate mecanico",
       "motor": "internal/progresso",
       "nome": "progresso"

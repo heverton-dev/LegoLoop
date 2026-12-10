@@ -1,0 +1,1283 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-10",
+  "description": "Espelho executável da ROUTE 2026-12-10_ROUTE_adequacao-dag-v5-fase-2",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
+    },
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
+    },
+    "supervision_level": "epic",
+    "tdd_enforced": true
+  },
+  "name": "legoloop-adequacao-dag-v5-fase-2",
+  "nodes": [
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestProjetarBaseline",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/testdata/v5/projetar_baseline.json",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_baseline_test.go",
+        "internal/processo/testdata/v5/projetar_baseline.json"
+      ],
+      "depends_on": [],
+      "id": "TICK-00.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_00_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-00.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_baseline_test.go') \u0026\u0026 file_exists('internal/processo/testdata/v5/projetar_baseline.json')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E00.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_baseline_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestProjetarBaseline ./internal/processo/"
+      }
+    },
+    {
+      "context_in": [
+        "internal/processo/processo.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/processo.go",
+        "internal/processo/v5_execucao_test.go"
+      ],
+      "depends_on": [
+        "TICK-00.1"
+      ],
+      "id": "TICK-01.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_01_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-01.1.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go test -count=1 -run \"TestProcessosExistentes|TestProjetarBaseline\" ./internal/processo/')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E01.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_execucao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestClassificarEtapa",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_execucao.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_execucao.go",
+        "internal/processo/v5_execucao_test.go"
+      ],
+      "depends_on": [
+        "TICK-01.1"
+      ],
+      "id": "TICK-01.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_01_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-01.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_execucao.go') \u0026\u0026 file_exists('internal/processo/v5_execucao_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_execucao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestClassificarEtapa ./internal/processo/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-00.1",
+        "TICK-01.1",
+        "TICK-01.2"
+      ],
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestIDsV5",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_ondas.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_ondas.go",
+        "internal/processo/v5_ondas_test.go"
+      ],
+      "depends_on": [
+        "TICK-01.2",
+        "SG-E01"
+      ],
+      "id": "TICK-02.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_02_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-02.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_ondas.go') \u0026\u0026 file_exists('internal/processo/v5_ondas_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E02.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_ondas_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestIDsV5 ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestOndasGeradas",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_ondas.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_ondas.go",
+        "internal/processo/v5_ondas_test.go"
+      ],
+      "depends_on": [
+        "TICK-02.1",
+        "SG-E01"
+      ],
+      "id": "TICK-02.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_02_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-02.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_ondas.go') \u0026\u0026 file_exists('internal/processo/v5_ondas_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E02.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_ondas_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestOndasGeradas ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestTierV5",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_ondas.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_ondas.go",
+        "internal/processo/v5_ondas_test.go"
+      ],
+      "depends_on": [
+        "TICK-02.2",
+        "SG-E01"
+      ],
+      "id": "TICK-02.3",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_02_3",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-02.3.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_ondas.go') \u0026\u0026 file_exists('internal/processo/v5_ondas_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E02.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_ondas_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestTierV5 ./internal/processo/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-02.1",
+        "TICK-02.2",
+        "TICK-02.3"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestContratosV5",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_contratos.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_contratos.go",
+        "internal/processo/v5_contratos_test.go"
+      ],
+      "depends_on": [
+        "TICK-02.3",
+        "SG-E02"
+      ],
+      "id": "TICK-03.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_03_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-03.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_contratos.go') \u0026\u0026 file_exists('internal/processo/v5_contratos_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E03.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_contratos_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestContratosV5 ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestPoliticaV5",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_politica.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_politica.go",
+        "internal/processo/v5_politica_test.go"
+      ],
+      "depends_on": [
+        "TICK-03.1",
+        "SG-E02"
+      ],
+      "id": "TICK-03.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_03_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-03.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_politica.go') \u0026\u0026 file_exists('internal/processo/v5_politica_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E03.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_politica_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestPoliticaV5 ./internal/processo/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-03.1",
+        "TICK-03.2"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestDAGV5Valido",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/testdata/v5/",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_gerar_test.go",
+        "internal/processo/testdata/v5/"
+      ],
+      "depends_on": [
+        "TICK-03.2",
+        "SG-E03"
+      ],
+      "id": "TICK-04.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_04_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-04.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_gerar.go') \u0026\u0026 file_exists('internal/processo/v5_gerar_test.go') \u0026\u0026 file_exists('internal/processo/testdata/v5/')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_gerar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestDAGV5Valido ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestProcessoPequeno",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_gerar.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_gerar_test.go"
+      ],
+      "depends_on": [
+        "TICK-04.1",
+        "SG-E03"
+      ],
+      "id": "TICK-04.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_04_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-04.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_gerar.go') \u0026\u0026 file_exists('internal/processo/v5_gerar_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E04.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_gerar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestProcessoPequeno ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestDeterminismoV5",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_gerar.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_gerar_test.go"
+      ],
+      "depends_on": [
+        "TICK-04.2",
+        "SG-E03"
+      ],
+      "id": "TICK-04.3",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_04_3",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-04.3.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_gerar.go') \u0026\u0026 file_exists('internal/processo/v5_gerar_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E04.3",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_gerar_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestDeterminismoV5 ./internal/processo/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-04.1",
+        "TICK-04.2",
+        "TICK-04.3"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestVerificarV5",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_projecao.go",
+        "internal/processo/projecoes.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_projecao.go",
+        "internal/processo/projecoes.go",
+        "internal/processo/v5_projecao_test.go"
+      ],
+      "depends_on": [
+        "TICK-04.3",
+        "SG-E04"
+      ],
+      "id": "TICK-05.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_05_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-05.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_projecao.go') \u0026\u0026 file_exists('internal/processo/projecoes.go') \u0026\u0026 file_exists('internal/processo/v5_projecao_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E05.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_projecao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestVerificarV5 ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestProjetarBaseline",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_baseline_test.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_baseline_test.go"
+      ],
+      "depends_on": [
+        "TICK-05.1",
+        "SG-E04"
+      ],
+      "id": "TICK-05.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_05_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-05.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_baseline_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E05.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_baseline_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestProjetarBaseline ./internal/processo/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-05.1",
+        "TICK-05.2"
+      ],
+      "id": "SG-E05",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e05",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E05.json",
+        "gate": "prompt('Evidências do Épico 05 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestGeradorParidadePython",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_externo_test.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_externo_test.go"
+      ],
+      "depends_on": [
+        "TICK-05.2",
+        "SG-E05"
+      ],
+      "id": "TICK-06.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_06_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-06.1.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_externo_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E06.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_externo_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestGeradorParidadePython ./internal/processo/"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "-run",
+        "TestGeradorSchema",
+        "./internal/processo/"
+      ],
+      "context_in": [
+        "internal/processo/v5_externo_test.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_externo_test.go"
+      ],
+      "depends_on": [
+        "TICK-06.1",
+        "SG-E05"
+      ],
+      "id": "TICK-06.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_06_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-06.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/processo/v5_externo_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-E06.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/processo/v5_externo_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 -run TestGeradorSchema ./internal/processo/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-06.1",
+        "TICK-06.2"
+      ],
+      "id": "SG-E06",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e06",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E06.json",
+        "gate": "prompt('Evidências do Épico 06 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "context_in": [
+        "internal/processo/v5_gerar.go",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "internal/processo/v5_gerar.go"
+      ],
+      "depends_on": [
+        "TICK-06.2",
+        "SG-E06"
+      ],
+      "id": "TICK-07.1",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_07_1",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-07.1.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: git diff --exit-code go.mod go.sum internal/dag/v2.go && git diff --numstat internal/dag/parse.go | cut -f1 | grep -qx 3 \u0026\u0026 go run ./tools/taxlinter internal/processo \u0026\u0026 go run ./tools/funclen internal/processo \u0026\u0026 go vet ./internal/processo/ \u0026\u0026 test -z \"$(gofmt -l internal/processo)\"')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-NF.1, AC-NF.2",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "command": [
+        "go",
+        "build",
+        "-o",
+        "bin/legoloop.exe",
+        "./cmd/legoloop"
+      ],
+      "context_in": [
+        "bin/legoloop.exe",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-fase-2.md"
+      ],
+      "context_out": [
+        "bin/legoloop.exe"
+      ],
+      "depends_on": [
+        "TICK-07.1",
+        "SG-E06"
+      ],
+      "id": "TICK-07.2",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_07_2",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-07.2.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-NF.3",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go build -o bin/legoloop.exe ./cmd/legoloop"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-07.2"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    }
+  ],
+  "progresso": "docs/progress/2026-12-10_plan-adequacao-dag-v5-fase-2/progresso.json",
+  "trigger": {
+    "type": "manual"
+  },
+  "upstream_signatures": {
+    "intent": "27d8c86866de8ed9a2192f0bec26bf22d0d1302e9da101a2f803cf2682d52c9d",
+    "plan": "a00ef849c818dd268357b49807dc481746a3dadadf4d0b74e67f12f8e3362f08",
+    "spec": "1aafb1ba0d45463644bc86a832dcd9fd15b58cc56d7aae8c8b5f633df000df19"
+  },
+  "version": "1.0.0"
+}

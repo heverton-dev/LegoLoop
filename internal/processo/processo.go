@@ -61,6 +61,9 @@ type Etapa struct {
 	Produz  Artefato `json:"produz"`
 	Gate    string   `json:"gate"` // expressão da DSL de internal/gate
 	Depende []string `json:"depende"`
+	// Execucao é o modo de execução no DAG v5 (valores em v5_execucao.go). Vazio vale agentic_cluster.
+	// Não vale com Compoe (a etapa composta vira subprocess_call).
+	Execucao string `json:"execucao,omitempty"`
 }
 
 // Processo é o que o cofre guarda: durável e reutilizável. Cada execução dele é efêmera.
@@ -145,6 +148,9 @@ func (e Etapa) validate(ids map[string]bool) error {
 		return err
 	}
 	if err := e.validarNatureza(); err != nil {
+		return err
+	}
+	if err := e.validarExecucao(); err != nil {
 		return err
 	}
 	return gateNaoTrivial(e, g)

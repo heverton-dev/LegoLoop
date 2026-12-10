@@ -41,6 +41,9 @@ type Projecoes struct {
 	// Nomes dos arquivos em docs/specs, docs/plans, docs/routes, docs/dags e docs/manuals.
 	SpecNome, PlanNome, RouteNome string
 	DAGNome, ManualNome           string
+	// DAGV5 e DAGV5Nome só existem depois de ProjetarV5; Projetar os deixa vazios.
+	DAGV5     []byte
+	DAGV5Nome string
 }
 
 // CheckParity compara o hash SHA-256 de dois arquivos no disco.

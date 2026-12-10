@@ -115,7 +115,12 @@ func TestDAGsDeDocsValidam(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := dag.Parse(raw); err != nil {
+		// Arquivo .v5.json é DAG v5 (gerado por legoloop dag-v5): o parser v5 o valida.
+		parse := func(b []byte) error { _, err := dag.Parse(b); return err }
+		if strings.HasSuffix(f, ".v5.json") {
+			parse = func(b []byte) error { _, err := dag.ParseV5(b); return err }
+		}
+		if err := parse(raw); err != nil {
 			t.Errorf("%s não valida: %v", filepath.Base(f), err)
 		}
 	}

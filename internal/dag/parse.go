@@ -71,6 +71,9 @@ func Parse(data []byte) (*DAG, error) {
 	if len(data) > MaxDAGBytes {
 		return nil, fmt.Errorf("dag: contrato excede %d bytes", MaxDAGBytes)
 	}
+	if ehMajor5(data) {
+		return nil, erroMajor5(data)
+	}
 	if err := checkProcessID(data); err != nil {
 		return nil, err
 	}

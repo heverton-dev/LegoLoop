@@ -8,6 +8,42 @@ import (
 // allowedExceptions define exceções pontuais de vocabulário para contratos externos
 // invioláveis (ferramentas CLI de terceiros, tipos de nós em DAGs estáveis e schemas JSON).
 var allowedExceptions = map[string]map[string]bool{
+	// Oráculo DAG IR-First v5.3: cópias byte a byte de contrato externo; o hash fixado impede editar o vocabulário.
+	"internal/dag/v5/oraculo/pipeline.dag.ir.v5.3.template.json": {
+		"pipeline": true, "task": true,
+	},
+	"internal/dag/v5/oraculo/mandatory-rules.md": {
+		"pipeline": true,
+	},
+	"internal/dag/v5/oraculo/dag-ir-v5.3.schema.json": {
+		"loop": true,
+	},
+	// Valor `human_in_the_loop` de execution_type: nome de tipo de nó do contrato v5.3, não vocabulário do repositório.
+	"internal/dag/v5/testdata/casos/20_hitl_sem_hash.json": {
+		"loop": true,
+	},
+	"internal/dag/v5/testdata/casos/21_hitl_com_hash.json": {
+		"loop": true,
+	},
+	"internal/dag/v5/tipos.go": {
+		"loop": true,
+	},
+	// Mesmo valor de execution_type no gerador de DAG v5 a partir do Processo.
+	"internal/processo/v5_execucao.go": {
+		"loop": true,
+	},
+	// Nome do teste TestFluxoContrato, fixado no plano aprovado (TICK-03.3) e nos comandos de validação.
+	"internal/dag/v5/fluxo_test.go": {
+		"fluxo": true,
+	},
+	// Nome do arquivo do template do oráculo (contrato externo) aparece como literal no teste.
+	"internal/dag/v5/marcadores_test.go": {
+		"pipeline": true,
+	},
+	// Nome do arquivo do oráculo (contrato externo) aparece como literal em Esperado.
+	"internal/dag/v5/oraculo/oraculo.go": {
+		"pipeline": true,
+	},
 	"internal/cli/rota.go": {
 		"task": true,
 	},

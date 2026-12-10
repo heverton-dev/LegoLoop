@@ -130,6 +130,7 @@ Comandos:
   anticorpos <sync|status> [slug] [--raiz DIR]   sincroniza ou inspeciona o espelho executivo ANTICORPOS.md
   graduacao  <avaliar|graduar|reverter|status> <slug> [gate-id] [opções]  gerencia graduação de Stop-Gates
   espinha    verificar [--raiz DIR] [--json]     verifica a integridade deterministica da espinha dorsal
+  dag-v5     <arquivo.processo.json> [--saida DIR] [--json]  gera e grava o DAG v5 de um processo (3 etapas ou mais)
   progresso  <gerar|iniciar|validar|status> [opções]  acompanhamento vivo de Tickets validado por Gate
   video-roteiro <prevoo|validar-config|coletar|validar-roteiro> [opções]    pré-voo, descoberta e validação epistêmica de roteiro de vídeo animado
   video-ativos  <prevoo|executar|validar-storyboard> [opções]               elenco, sprites, cenários SVG/Flow e storyboard cenas.json
@@ -165,7 +166,7 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"stept": cmdStept, "sync-harnesses": cmdSyncHarnesses, "mcp-router": cmdMcpRouter, "mcp-registry": cmdMcpRegistry, "bootstrap": cmdBootstrap,
 		"legopress": cmdLegoPress, "video-motion": cmdVideoMotion, "video-rea": cmdVideoRea, "fechar": cmdFechar, "commit": cmdCommit,
 		"rota": cmdRota, "homologar": cmdHomologar, "canal": cmdCanal, "cartoon-shorts": cmdCartoonShorts, "legoloop-cartoon-shorts": cmdCartoonShorts,
-		"progresso": cmdProgresso, "swarm": cmdSwarm, "web-qa": cmdWebQA, "sessoes": cmdSessoes, "anticorpos": cmdAnticorpos, "graduacao": cmdGraduacao, "espinha": cmdEspinha,
+		"progresso": cmdProgresso, "swarm": cmdSwarm, "web-qa": cmdWebQA, "sessoes": cmdSessoes, "anticorpos": cmdAnticorpos, "graduacao": cmdGraduacao, "espinha": cmdEspinha, "dag-v5": cmdDagV5,
 		"video-roteiro": cmdDioramaRoteiro, "video-ativos": cmdDioramaAtivos, "video-render": cmdVideoRender, "video-distribuicao": cmdVideoDistribuicao, "video-inventario": cmdVideoInventario, "video-animado": cmdVideoAnimado,
 		"diorama-roteiro":    aliasDepreciado("diorama-roteiro", "video-roteiro", cmdDioramaRoteiro),
 		"diorama-ativos":     aliasDepreciado("diorama-ativos", "video-ativos", cmdDioramaAtivos),

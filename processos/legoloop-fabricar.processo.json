@@ -15,7 +15,7 @@
         "tipo": "markdown",
         "promete": true
       },
-      "gate": "file_exists('docs/intents/INTENT.md')",
+      "gate": "file_exists('docs/intents/INTENT.md') && word_count('docs/intents/INTENT.md') >= 30 && !has_pattern('docs/intents/INTENT.md', '\\{\\{')",
       "depende": []
     },
     {
@@ -29,7 +29,7 @@
         "tipo": "json",
         "promete": true
       },
-      "gate": "file_exists('docs/intents/matriz_pecas.json')",
+      "gate": "file_exists('docs/intents/matriz_pecas.json') && has_pattern('docs/intents/matriz_pecas.json', '^\\s*[\\{\\[]')",
       "depende": ["n01_entrevista_escopo"]
     },
     {
@@ -43,7 +43,7 @@
         "tipo": "markdown",
         "promete": true
       },
-      "gate": "file_exists('docs/reports/curadoria_fronteira.md')",
+      "gate": "file_exists('docs/reports/curadoria_fronteira.md') && word_count('docs/reports/curadoria_fronteira.md') >= 30 && !has_pattern('docs/reports/curadoria_fronteira.md', '\\{\\{')",
       "depende": ["n02_inventario_local"]
     },
     {
@@ -61,7 +61,7 @@
         "tipo": "markdown",
         "promete": true
       },
-      "gate": "file_exists('docs/specs/SPEC.md')",
+      "gate": "file_exists('docs/specs/SPEC.md') && word_count('docs/specs/SPEC.md') >= 30 && !has_pattern('docs/specs/SPEC.md', '\\{\\{')",
       "depende": ["n03_curadoria_fronteira"]
     },
     {
@@ -75,7 +75,7 @@
         "tipo": "json",
         "promete": true
       },
-      "gate": "file_exists('docs/dags/DAG.json')",
+      "gate": "file_exists('docs/dags/DAG.json') && has_pattern('docs/dags/DAG.json', '^\\s*[\\{\\[]')",
       "depende": ["n04_fusao_aptidao"]
     },
     {
@@ -89,7 +89,7 @@
         "tipo": "json",
         "promete": true
       },
-      "gate": "file_exists('docs/dags/DAG.json') && prompt('Aprovar a gravação do processo canônico no cofre?')",
+      "gate": "file_exists('docs/dags/DAG.json') && has_pattern('docs/dags/DAG.json', '^\\s*[\\{\\[]') && prompt('Aprovar a gravação do processo canônico no cofre?')",
       "depende": ["n05_composicao_dag"]
     },
     {
@@ -103,7 +103,7 @@
         "tipo": "json",
         "promete": true
       },
-      "gate": "file_exists('processos/legoloop-fabricar/dag.json')",
+      "gate": "file_exists('processos/legoloop-fabricar/dag.json') && has_pattern('processos/legoloop-fabricar/dag.json', '^\\s*[\\{\\[]')",
       "depende": ["n06_sg_aprovacao"]
     }
   ],

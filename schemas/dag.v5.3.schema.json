@@ -1,0 +1,416 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.aidd.universal/dag-ir-v5.3.schema.json",
+  "title": "Universal Dynamic IR-First Multi-Cluster DAG v5.3 Schema (Hardened Oracle)",
+  "description": "Hardened process-adaptive schema with conditional if/then invariants, Hermetic Context Isolation, and LegoLoop D4/D6 extensions (subprocess_call, mcp_call, trigger, legacy_id).",
+  "type": "object",
+  "required": [
+    "dag_id",
+    "version",
+    "architecture_pattern",
+    "status",
+    "process_conformation_analysis",
+    "metadata",
+    "runtime_execution_policy",
+    "observability",
+    "dynamic_routing_engine",
+    "ir_contract_registry",
+    "clusters",
+    "nodes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "dag_id": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^5\\.[3-9]\\.[0-9]+$"
+    },
+    "architecture_pattern": {
+      "type": "string",
+      "minLength": 10
+    },
+    "status": {
+      "type": "string",
+      "minLength": 3
+    },
+    "process_conformation_analysis": {
+      "type": "object",
+      "required": [
+        "source_process_summary",
+        "complexity_tier",
+        "atomic_decomposition_rationale",
+        "parallelism_opportunities_detected",
+        "requires_human_approval_gates",
+        "requires_independent_qa"
+      ],
+      "properties": {
+        "complexity_tier": {
+          "type": "string",
+          "enum": [
+            "micro",
+            "standard",
+            "enterprise"
+          ]
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "organization",
+        "domain",
+        "created_at",
+        "design_principles"
+      ]
+    },
+    "runtime_execution_policy": {
+      "type": "object",
+      "required": [
+        "engine_target",
+        "max_parallel_workers",
+        "max_parallel_subagents",
+        "context_isolation_policy",
+        "idempotency",
+        "retry_and_recovery",
+        "tdd_policy",
+        "budget_governance"
+      ],
+      "properties": {
+        "trigger": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "cron",
+                "file_change",
+                "processo_fim",
+                "webhook"
+              ]
+            },
+            "config": {
+              "type": "object"
+            }
+          }
+        },
+        "max_parallel_workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_parallel_subagents": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "context_isolation_policy": {
+          "type": "object",
+          "required": [
+            "mode",
+            "inherit_parent_history",
+            "allow_full_repo_scan",
+            "prompt_caching",
+            "allowed_context_sources"
+          ],
+          "properties": {
+            "mode": {
+              "const": "hermetic_ir_only"
+            },
+            "inherit_parent_history": {
+              "const": false
+            },
+            "allow_full_repo_scan": {
+              "const": false
+            },
+            "prompt_caching": {
+              "type": "boolean"
+            },
+            "allowed_context_sources": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "idempotency": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "key_formula",
+            "isolation_level"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            }
+          }
+        },
+        "tdd_policy": {
+          "type": "object",
+          "required": [
+            "enabled",
+            "runner",
+            "enforce_on_stages",
+            "fail_fast_on_contract_violation"
+          ],
+          "properties": {
+            "enabled": {
+              "const": true
+            },
+            "enforce_on_stages": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "fail_fast_on_contract_violation": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "observability": {
+      "type": "object",
+      "required": [
+        "standard",
+        "trace_propagation",
+        "exporters",
+        "mandatory_span_attributes"
+      ],
+      "properties": {
+        "standard": {
+          "type": "string",
+          "pattern": "^OpenTelemetry"
+        },
+        "trace_propagation": {
+          "const": "W3C-TraceContext"
+        }
+      }
+    },
+    "dynamic_routing_engine": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "workspace_template",
+        "routes",
+        "selection_rules"
+      ],
+      "properties": {
+        "enabled": {
+          "const": true
+        },
+        "workspace_template": {
+          "type": "string",
+          "pattern": "\\{route_id\\}"
+        },
+        "routes": {
+          "type": "object",
+          "minProperties": 1
+        }
+      }
+    },
+    "ir_contract_registry": {
+      "type": "object",
+      "required": [
+        "registry_version",
+        "enforcement_mode",
+        "hash_algorithm",
+        "contracts"
+      ],
+      "properties": {
+        "enforcement_mode": {
+          "const": "strict_executable_boundary"
+        },
+        "hash_algorithm": {
+          "const": "sha256"
+        },
+        "contracts": {
+          "type": "object",
+          "minProperties": 2,
+          "patternProperties": {
+            "^[A-Za-z0-9_]+IR@[0-9]+\\.[0-9]+\\.[0-9]+$": {
+              "type": "object",
+              "required": [
+                "required_fields",
+                "preconditions",
+                "postconditions",
+                "failure_policy"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "clusters": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "role",
+          "lead_agent",
+          "subagents",
+          "authorized_tools",
+          "execution_mode"
+        ]
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "wave",
+          "cluster_id",
+          "execution_type",
+          "depends_on",
+          "input_contracts",
+          "output_contracts",
+          "context_budget",
+          "quality_gate",
+          "runtime_binding"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^n[0-9]{2,3}_[a-z0-9_]+$"
+          },
+          "legacy_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "wave": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "execution_type": {
+            "type": "string",
+            "enum": [
+              "deterministic",
+              "parallel_branch",
+              "barrier_router",
+              "deterministic_barrier",
+              "agentic_cluster",
+              "human_in_the_loop",
+              "conditional_gate",
+              "async_sandbox_eval",
+              "subprocess_call",
+              "mcp_call"
+            ]
+          },
+          "context_budget": {
+            "type": "object",
+            "required": [
+              "llm_tokens_budget",
+              "max_input_tokens"
+            ],
+            "properties": {
+              "llm_tokens_budget": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "max_input_tokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 32000
+              }
+            }
+          },
+          "output_contracts": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "execution_type": {
+                  "enum": [
+                    "deterministic",
+                    "deterministic_barrier",
+                    "subprocess_call"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context_budget": {
+                  "properties": {
+                    "llm_tokens_budget": {
+                      "const": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "execution_type": {
+                  "const": "human_in_the_loop"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "hash_pinned"
+              ],
+              "properties": {
+                "hash_pinned": {
+                  "const": true
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "context_budget": {
+                  "properties": {
+                    "llm_tokens_budget": {
+                      "exclusiveMinimum": 0
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "context_budget": {
+                  "properties": {
+                    "max_input_tokens": {
+                      "minimum": 1,
+                      "maximum": 32000
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

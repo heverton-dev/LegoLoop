@@ -1,0 +1,359 @@
+[
+ {
+  "caso": "base_resolvido",
+  "arquivo": "01_base_resolvido.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A1_hitl_ausente",
+  "arquivo": "02_A1_hitl_ausente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A2_qa_sem_remediacao",
+  "arquivo": "03_A2_qa_sem_remediacao.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A3_tier_standard_3nos",
+  "arquivo": "04_A3_tier_standard_3nos.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A3_tier_enterprise_3nos",
+  "arquivo": "05_A3_tier_enterprise_3nos.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A3_tier_invalido",
+  "arquivo": "06_A3_tier_invalido.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A5_contrato_de_descendente",
+  "arquivo": "07_A5_contrato_de_descendente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A5_ancestral_transitivo",
+  "arquivo": "08_A5_ancestral_transitivo.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A5_pai_mais_avo",
+  "arquivo": "09_A5_pai_mais_avo.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A5_contrato_nao_registrado",
+  "arquivo": "10_A5_contrato_nao_registrado.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A6_rota_inexistente",
+  "arquivo": "11_A6_rota_inexistente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A6_default_inexistente",
+  "arquivo": "12_A6_default_inexistente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "A6_tdd_estagio_inexistente",
+  "arquivo": "13_A6_tdd_estagio_inexistente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "onda_igual_a_dependencia",
+  "arquivo": "14_onda_igual_a_dependencia.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "ciclo",
+  "arquivo": "15_ciclo.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "zero_token_com_llm",
+  "arquivo": "16_zero_token_com_llm.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "agentico_max_40000",
+  "arquivo": "17_agentico_max_40000.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "agentico_max_zero",
+  "arquivo": "18_agentico_max_zero.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "agentico_max_string",
+  "arquivo": "19_agentico_max_string.json",
+  "python": "CRASH",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "hitl_sem_hash",
+  "arquivo": "20_hitl_sem_hash.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "hitl_com_hash",
+  "arquivo": "21_hitl_com_hash.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "remediacao_ciclos_5",
+  "arquivo": "22_remediacao_ciclos_5.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "remediacao_destino_ruim",
+  "arquivo": "23_remediacao_destino_ruim.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "remediacao_ok_com_qa",
+  "arquivo": "24_remediacao_ok_com_qa.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "eval_sem_guardrail",
+  "arquivo": "25_eval_sem_guardrail.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "cluster_morto",
+  "arquivo": "26_cluster_morto.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "versao_5_2_0",
+  "arquivo": "27_versao_5_2_0.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "dag_id_invalido",
+  "arquivo": "28_dag_id_invalido.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "id_no_invalido",
+  "arquivo": "29_id_no_invalido.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "ctx_mode_aberto",
+  "arquivo": "30_ctx_mode_aberto.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "ctx_herda_historico",
+  "arquivo": "31_ctx_herda_historico.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "ctx_scan_repo",
+  "arquivo": "32_ctx_scan_repo.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "idempotencia_off",
+  "arquivo": "33_idempotencia_off.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "tdd_off",
+  "arquivo": "34_tdd_off.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "otel_ausente",
+  "arquivo": "35_otel_ausente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "w3c_ausente",
+  "arquivo": "36_w3c_ausente.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "um_contrato_so",
+  "arquivo": "37_um_contrato_so.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "sem_observability",
+  "arquivo": "38_sem_observability.json",
+  "python": "CRASH",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "sem_dynamic_routing",
+  "arquivo": "39_sem_dynamic_routing.json",
+  "python": "CRASH",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "sem_quality_gate",
+  "arquivo": "40_sem_quality_gate.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "sem_runtime_binding",
+  "arquivo": "41_sem_runtime_binding.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "sem_name_no",
+  "arquivo": "42_sem_name_no.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "trigger_invalido",
+  "arquivo": "43_trigger_invalido.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "legacy_id_duplicado",
+  "arquivo": "44_legacy_id_duplicado.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "mcp_call_sem_campos",
+  "arquivo": "45_mcp_call_sem_campos.json",
+  "python": "PASS",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "subprocess_com_llm",
+  "arquivo": "46_subprocess_com_llm.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "subprocess_zero",
+  "arquivo": "47_subprocess_zero.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "workers_1_com_paralelo",
+  "arquivo": "48_workers_1_com_paralelo.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "depends_on_string",
+  "arquivo": "49_depends_on_string.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "base-v5.3"
+ },
+ {
+  "caso": "nos_nao_objeto",
+  "arquivo": "50_nos_nao_objeto.json",
+  "python": "CRASH",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ },
+ {
+  "caso": "wave_string",
+  "arquivo": "51_wave_string.json",
+  "python": "CRASH",
+  "go": "FAIL",
+  "suite": "endurecida-go"
+ }
+]

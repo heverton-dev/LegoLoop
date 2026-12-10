@@ -1,0 +1,320 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-10_PLAN_adequacao-dag-v5-fase-2.md",
+  "plano": "docs/plans/2026-12-10_PLAN_adequacao-dag-v5-fase-2.md",
+  "atualizado_em": "2026-12-10T13:26:46Z",
+  "resumo": {
+    "total": 17,
+    "aprovados": 17,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Gravar o baseline do Projetar antes de tocar na Etapa",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestProjetarBaseline ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.036s |",
+      "alvos": [
+        "internal/processo/v5_baseline_test.go",
+        "internal/processo/testdata/v5/projetar_baseline.json"
+      ],
+      "criterios": [
+        "AC-E00.1"
+      ],
+      "atualizado_em": "2026-12-10T13:13:27Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Campo Etapa.Execucao opcional, validado, e processos existentes intactos",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestProcessosExistentes|TestProjetarBaseline' ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.054s |",
+      "alvos": [
+        "internal/processo/processo.go",
+        "internal/processo/v5_execucao_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1"
+      ],
+      "atualizado_em": "2026-12-10T13:14:55Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "ClassificarEtapa pura cobrindo a tabela da D13",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestClassificarEtapa ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.023s |",
+      "alvos": [
+        "internal/processo/v5_execucao.go",
+        "internal/processo/v5_execucao_test.go"
+      ],
+      "criterios": [
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-10T13:15:17Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Id v5 nNN_slug sem colisao",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestIDsV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.026s |",
+      "alvos": [
+        "internal/processo/v5_ondas.go",
+        "internal/processo/v5_ondas_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-10T13:16:06Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "Ondas calculadas do grafo de dependencias",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestOndasGeradas ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.023s |",
+      "alvos": [
+        "internal/processo/v5_ondas.go",
+        "internal/processo/v5_ondas_test.go"
+      ],
+      "criterios": [
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-10T13:16:07Z"
+    },
+    {
+      "id": "TICK-02.3",
+      "epico": "E02",
+      "titulo": "Tier e justificativa derivados da contagem",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestTierV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.024s |",
+      "alvos": [
+        "internal/processo/v5_ondas.go",
+        "internal/processo/v5_ondas_test.go"
+      ],
+      "criterios": [
+        "AC-E02.3"
+      ],
+      "atualizado_em": "2026-12-10T13:16:08Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Contratos IR derivados do artefato e das dependencias",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestContratosV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.026s |",
+      "alvos": [
+        "internal/processo/v5_contratos.go",
+        "internal/processo/v5_contratos_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-10T13:16:50Z"
+    },
+    {
+      "id": "TICK-03.2",
+      "epico": "E03",
+      "titulo": "Blocos fixos de politica, observabilidade, roteamento e metadados",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestPoliticaV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.023s |",
+      "alvos": [
+        "internal/processo/v5_politica.go",
+        "internal/processo/v5_politica_test.go"
+      ],
+      "criterios": [
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-12-10T13:17:57Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "GerarDAGV5 gera documento que passa em v5.Validar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestDAGV5Valido ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.045s |",
+      "alvos": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_gerar_test.go",
+        "internal/processo/testdata/v5/"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-10T13:19:13Z"
+    },
+    {
+      "id": "TICK-04.2",
+      "epico": "E04",
+      "titulo": "ErrV5Pequeno para processo com menos de 3 etapas",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestProcessoPequeno ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.023s |",
+      "alvos": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_gerar_test.go"
+      ],
+      "criterios": [
+        "AC-E04.2"
+      ],
+      "atualizado_em": "2026-12-10T13:19:25Z"
+    },
+    {
+      "id": "TICK-04.3",
+      "epico": "E04",
+      "titulo": "Saida deterministica em 50 repeticoes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestDeterminismoV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.042s |",
+      "alvos": [
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_gerar_test.go"
+      ],
+      "criterios": [
+        "AC-E04.3"
+      ],
+      "atualizado_em": "2026-12-10T13:19:26Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "ProjetarV5 e VerificarV5 comparando por legacy_id",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestVerificarV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.032s |",
+      "alvos": [
+        "internal/processo/v5_projecao.go",
+        "internal/processo/projecoes.go",
+        "internal/processo/v5_projecao_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-10T13:20:00Z"
+    },
+    {
+      "id": "TICK-05.2",
+      "epico": "E05",
+      "titulo": "Projetar e os 7 pontos de chamada seguem intactos",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestProjetarBaseline ./internal/processo/ \u0026\u0026 go test -count=1 ./internal/compor/ ./internal/fabricar/ ./internal/refinar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.038s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/compor\t5.721s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/fabricar\t5.916s | ok  \tgithub.com/heverton...",
+      "alvos": [
+        "internal/processo/v5_baseline_test.go"
+      ],
+      "criterios": [
+        "AC-E05.2"
+      ],
+      "atualizado_em": "2026-12-10T13:20:18Z"
+    },
+    {
+      "id": "TICK-06.1",
+      "epico": "E06",
+      "titulo": "Validador Python do oraculo aprova a saida",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestGeradorParidadePython ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.880s |",
+      "alvos": [
+        "internal/processo/v5_externo_test.go"
+      ],
+      "criterios": [
+        "AC-E06.1"
+      ],
+      "atualizado_em": "2026-12-10T13:20:57Z"
+    },
+    {
+      "id": "TICK-06.2",
+      "epico": "E06",
+      "titulo": "Schema do oraculo aprova a saida",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestGeradorSchema ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.475s |",
+      "alvos": [
+        "internal/processo/v5_externo_test.go"
+      ],
+      "criterios": [
+        "AC-E06.2"
+      ],
+      "atualizado_em": "2026-12-10T13:20:59Z"
+    },
+    {
+      "id": "TICK-07.1",
+      "epico": "E07",
+      "titulo": "Gates mecanicos e arquivos proibidos intactos",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code go.mod go.sum internal/dag/v2.go \u0026\u0026 git diff --numstat internal/dag/parse.go | cut -f1 | grep -qx 3 \u0026\u0026 go run ./tools/taxlinter internal/processo \u0026\u0026 go run ./tools/funclen internal/processo \u0026\u0026 go vet ./internal/processo/ \u0026\u0026 test -z \"$(gofmt -l internal/processo)\"",
+      "exit_code": 0,
+      "prova": "Linter taxonomico ASD-STE100: zero violacoes. |",
+      "alvos": [
+        "internal/processo/v5_gerar.go"
+      ],
+      "criterios": [
+        "AC-NF.1",
+        "AC-NF.2"
+      ],
+      "atualizado_em": "2026-12-10T13:21:59Z"
+    },
+    {
+      "id": "TICK-07.2",
+      "epico": "E07",
+      "titulo": "Fechar com build, espinha e suite global verde",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 go vet ./... \u0026\u0026 go test -count=1 ./internal/...",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/a2ui\t0.280s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/artefato\t0.107s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/assets\t3.811s | ok  \tgithub.com/heverton-dev...",
+      "alvos": [
+        "bin/legoloop.exe"
+      ],
+      "criterios": [
+        "AC-NF.3"
+      ],
+      "atualizado_em": "2026-12-10T13:26:46Z"
+    }
+  ]
+}

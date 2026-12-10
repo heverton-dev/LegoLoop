@@ -1,0 +1,93 @@
+[
+  {
+    "id": "TICK-01.1",
+    "title": "Criar o pacote oraculo com VerificarOraculo, ErrArquivoAusente e ErrHashDivergente",
+    "epic_id": "E01",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": [],
+    "target_files": [
+      "internal/dag/v5/oraculo/oraculo.go",
+      "internal/dag/v5/oraculo/oraculo_test.go"
+    ],
+    "spec_criteria": ["AC-E01.2", "AC-E01.3"],
+    "validation_cmd": "go test -count=1 ./internal/dag/v5/oraculo/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-01.2",
+    "title": "Copiar os 4 arquivos do oraculo v5.3 e fixar os 4 hashes em Esperado",
+    "epic_id": "E01",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.1"],
+    "target_files": [
+      "internal/dag/v5/oraculo/oraculo_real_test.go",
+      "internal/dag/v5/oraculo/validate_dag_ir_v5.3.py",
+      "internal/dag/v5/oraculo/dag-ir-v5.3.schema.json",
+      "internal/dag/v5/oraculo/mandatory-rules.md",
+      "internal/dag/v5/oraculo/pipeline.dag.ir.v5.3.template.json"
+    ],
+    "spec_criteria": ["AC-E01.1"],
+    "validation_cmd": "go test -count=1 -run TestOraculoReal ./internal/dag/v5/oraculo/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-01.3",
+    "title": "Espelhar o schema v5.3 em schemas/dag.v5.3.schema.json com o mesmo hash",
+    "epic_id": "E01",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.2"],
+    "target_files": [
+      "schemas/dag.v5.3.schema.json",
+      "internal/dag/v5/oraculo/schema_espelho_test.go"
+    ],
+    "spec_criteria": ["AC-E01.4"],
+    "validation_cmd": "go test -count=1 -run TestSchemaEspelho ./internal/dag/v5/oraculo/... && go test -count=1 ./internal/gate/...",
+    "human_gate_after": false
+  },
+  {
+    "id": "TICK-01.4",
+    "title": "Registrar as excecoes de taxonomia do oraculo por arquivo e por termo",
+    "epic_id": "E01",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.2"],
+    "target_files": [
+      "tools/taxlinter/exceptions.go",
+      "tools/taxlinter/exceptions_oraculo_test.go"
+    ],
+    "spec_criteria": ["AC-E01.5"],
+    "validation_cmd": "go test -count=1 ./tools/taxlinter/... && go run ./tools/taxlinter internal/dag/v5/oraculo",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-02.1",
+    "title": "Provar por teste as contagens D=7, AJ=3, L=11 e I=14 na SPEC",
+    "epic_id": "E02",
+    "nature": "nano",
+    "execution_mode": "tdd_red_green",
+    "depends_on": ["TICK-01.1"],
+    "target_files": [
+      "internal/dag/v5/oraculo/decisoes_test.go"
+    ],
+    "spec_criteria": ["AC-E02.1", "AC-E02.2", "AC-E02.3"],
+    "validation_cmd": "go test -count=1 -run TestDecisoesRegistradas ./internal/dag/v5/oraculo/...",
+    "human_gate_after": true
+  },
+  {
+    "id": "TICK-03.1",
+    "title": "Provar parser, runtime e dependencias intactos e fechar com build, vet e suite verdes",
+    "epic_id": "E03",
+    "nature": "nano",
+    "execution_mode": "sequential",
+    "depends_on": ["TICK-01.3", "TICK-01.4", "TICK-02.1"],
+    "target_files": [
+      "bin/legoloop.exe"
+    ],
+    "spec_criteria": ["AC-NF.1", "AC-NF.2"],
+    "validation_cmd": "git diff --exit-code internal/dag/parse.go internal/dag/v2.go && git diff --exit-code go.mod go.sum && go build -o bin/legoloop.exe ./cmd/legoloop && go vet ./... && go test -count=1 ./...",
+    "human_gate_after": false
+  }
+]
