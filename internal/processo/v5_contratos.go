@@ -22,12 +22,18 @@ func pascalV5(id string) string {
 	return b.String()
 }
 
-// registroV5 cria um contrato de saída por nó. Devolve o registro (nome para corpo) e o nome da saída de cada etapa.
-func registroV5(es []Etapa, nos map[string]string, versao string) (map[string]any, map[string]string) {
+// saidasV5 dá o nome do contrato de saída de cada etapa: N<NN><Pascal>IR@<versão do processo>.
+func saidasV5(es []Etapa, nos map[string]string, versao string) map[string]string {
 	saida := make(map[string]string, len(es))
 	for _, e := range es {
 		saida[e.ID] = pascalV5(nos[e.ID]) + "IR@" + versao
 	}
+	return saida
+}
+
+// registroV5 cria um contrato de saída por nó. Devolve o registro (nome para corpo) e o nome da saída de cada etapa.
+func registroV5(es []Etapa, nos map[string]string, versao string) (map[string]any, map[string]string) {
+	saida := saidasV5(es, nos, versao)
 	contratos := make(map[string]any, len(es))
 	for _, e := range es {
 		contratos[saida[e.ID]] = corpoContratoV5(e, entradasV5(e, saida))

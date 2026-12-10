@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LegoLoop Route Contract v3.0.0",
+  "description": "Contrato formal JSON Schema do route.v3.json: a ROUTE v2 mais a raiz v5 e o bloco v5 de cada nó de Ticket (DAG IR-First v5.3)",
+  "type": "object",
+  "required": ["template_version", "name", "version", "nodes", "schema_version", "v5"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "type": "integer", "const": 3 },
+    "template_version": { "type": "string" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "date": { "type": "string" },
+    "session_id": { "type": ["string", "null"] },
+    "intent_ref": { "type": ["string", "null"] },
+    "spec_ref": { "type": "string" },
+    "plan_ref": { "type": "string" },
+    "initiative_ref": { "type": ["string", "null"] },
+    "upstream_signatures": { "type": ["object", "null"] },
+    "execution_strategy": {
+      "type": "object",
+      "properties": {
+        "supervision_level": { "type": "string" },
+        "concurrency": { "type": "object" },
+        "default_isolation": { "type": "object" },
+        "max_parallel_workers": { "type": "integer" },
+        "tdd_enforced": { "type": "boolean" },
+        "default_timeout_sec": { "type": "integer" },
+        "rollback_on_failure": { "type": "string" },
+        "rollback_policy": {
+          "type": "object",
+          "properties": {
+            "action": { "type": "string" },
+            "git_strategy": { "type": "string" },
+            "preserve_artifacts": { "type": "boolean" },
+            "commit_on_node_pass": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "v5": {
+      "type": "object",
+      "required": ["processo_nome", "processo_versao", "objetivo", "dominio", "nivel", "criado_em"],
+      "properties": {
+        "processo_nome": { "type": "string" },
+        "processo_versao": { "type": "string" },
+        "objetivo": { "type": "string" },
+        "dominio": { "type": "string" },
+        "nivel": { "type": "string" },
+        "criado_em": { "type": "string" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "nature", "type", "routing", "output"],
+        "properties": {
+          "id": { "type": "string" },
+          "initiative_id": { "type": ["string", "null"] },
+          "epic_id": { "type": ["string", "null"] },
+          "label": { "type": "string" },
+          "nature": { "type": "string", "enum": ["nano", "micro", "skill", "epic"] },
+          "type": { "type": "string" },
+          "ref": { "type": ["string", "null"] },
+          "status": { "type": "string" },
+          "execution_mode": { "type": "string" },
+          "extreme": { "type": "boolean" },
+          "isolation": {
+            "type": "object",
+            "properties": {
+              "subagents_allowed": { "enum": [false, "ephemeral"] }
+            }
+          },
+          "timeout_sec": { "type": "integer" },
+          "token_budget": { "type": "object" },
+          "depends_on": { "type": "array", "items": { "type": "string" } },
+          "dependencies": { "type": "array", "items": { "type": "string" } },
+          "routing": { "type": "object" },
+          "tooling": { "type": "object" },
+          "inputs": { "type": "object" },
+          "context_in": { "type": "array", "items": { "type": "string" } },
+          "context_out": { "type": "array", "items": { "type": "string" } },
+          "spec_ref": { "type": ["string", "null"] },
+          "test_target": { "type": ["string", "null"] },
+          "test_seam": { "type": "object" },
+          "verification": { "type": "object" },
+          "output": { "type": "object" },
+          "stop_gate": { "type": ["object", "null"] },
+          "v5": {
+            "type": "object",
+            "required": ["no_id", "legacy_id", "nome", "execution_type", "wave", "contrato_in", "contrato_out", "script_ref", "gate"],
+            "properties": {
+              "no_id": { "type": "string" },
+              "legacy_id": { "type": "string" },
+              "nome": { "type": "string" },
+              "execution_type": {
+                "type": "string",
+                "enum": ["deterministic", "deterministic_barrier", "human_in_the_loop", "agentic_cluster", "subprocess_call"]
+              },
+              "wave": { "type": "integer" },
+              "contrato_in": { "type": "array", "items": { "type": "string" } },
+              "contrato_out": { "type": "string" },
+              "schema_ref": { "type": "string" },
+              "script_ref": { "type": "string" },
+              "gate": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "gates": { "type": "object" }
+  }
+}

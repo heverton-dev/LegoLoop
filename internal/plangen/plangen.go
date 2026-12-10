@@ -28,20 +28,21 @@ const (
 
 // Ticket representa uma unidade de trabalho atômica e verticalmente fatiada (Addy Osmani).
 type Ticket struct {
-	ID             string   `json:"id"`                      // TICK-01.1
-	Title          string   `json:"title"`                   // Descrição imperativa
-	EpicID         string   `json:"epic_id"`                 // E01
-	InitiativeID   string   `json:"initiative_id,omitempty"` // I01 (opcional)
-	Nature         string   `json:"nature"`                  // nano | micro
-	ExecutionMode  string   `json:"execution_mode"`          // tdd_red_green | sequential | parallel
-	Executor       string   `json:"executor,omitempty"`      // executor opcional (ex: native_swarm)
-	Command        []string `json:"command,omitempty"`       // comando do worker do swarm (agente); vazio mantém o comando de verificação
-	DependsOn      []string `json:"depends_on"`              // IDs predecessores
-	TargetFiles    []string `json:"target_files"`            // Arquivos tocados
-	SpecCriteria   []string `json:"spec_criteria"`           // AC-E01.1
-	ValidationCmd  string   `json:"validation_cmd"`          // Comando mecânico de teste
-	Gate           string   `json:"gate,omitempty"`          // Gate DSL do ticket; vazio = exit code 0 e artefatos existentes
-	HumanGateAfter bool     `json:"human_gate_after"`        // Se há parada após este ticket
+	ID             string    `json:"id"`                      // TICK-01.1
+	Title          string    `json:"title"`                   // Descrição imperativa
+	EpicID         string    `json:"epic_id"`                 // E01
+	InitiativeID   string    `json:"initiative_id,omitempty"` // I01 (opcional)
+	Nature         string    `json:"nature"`                  // nano | micro
+	ExecutionMode  string    `json:"execution_mode"`          // tdd_red_green | sequential | parallel
+	Executor       string    `json:"executor,omitempty"`      // executor opcional (ex: native_swarm)
+	Command        []string  `json:"command,omitempty"`       // comando do worker do swarm (agente); vazio mantém o comando de verificação
+	DependsOn      []string  `json:"depends_on"`              // IDs predecessores
+	TargetFiles    []string  `json:"target_files"`            // Arquivos tocados
+	SpecCriteria   []string  `json:"spec_criteria"`           // AC-E01.1
+	ValidationCmd  string    `json:"validation_cmd"`          // Comando mecânico de teste
+	Gate           string    `json:"gate,omitempty"`          // Gate DSL do ticket; vazio = exit code 0 e artefatos existentes
+	HumanGateAfter bool      `json:"human_gate_after"`        // Se há parada após este ticket
+	V5             *TicketV5 `json:"v5,omitempty"`            // dados do nó do DAG v5.3; nil mantém a ROUTE v2
 }
 
 // PlanResult consolida os artefatos de planejamento gerados.
@@ -132,9 +133,13 @@ func (g *Generator) Generate(ctx context.Context, baseDir, specPath string, leve
 // Render monta o PLAN.md e o ROUTE.json a partir de tickets já prontos, sem LLM, com a data vinda de now.
 // É o mesmo caminho de Generate depois da interpretação dos tickets: a saída é idêntica e determinística.
 // Os tickets do chamador não são alterados; a saída traz IDs, épicos e dependências canônicos.
-func Render(baseDir, specPath string, tickets []Ticket, level SupervisionLevel, now time.Time) (*PlanResult, error) {
+func Render(baseDir, specPath string, tickets []Ticket, level SupervisionLevel, now time.Time, opcoes ...RenderOpcao) (*PlanResult, error) {
 	if level == "" {
 		level = SupervisionEpic
+	}
+	cfg := configRender(opcoes)
+	if err := conferirV5(tickets, cfg); err != nil {
+		return nil, err
 	}
 	specBytes, err := os.ReadFile(specPath)
 	if err != nil {
@@ -144,7 +149,7 @@ func Render(baseDir, specPath string, tickets []Ticket, level SupervisionLevel, 
 	if err != nil {
 		return nil, err
 	}
-	return materialize(baseDir, specPath, string(specBytes), level, norm, now)
+	return materializeV5(baseDir, specPath, string(specBytes), level, norm, now, cfg.raiz)
 }
 
 // normalizeTickets copia os tickets, canoniza IDs, épicos e dependências, aplica os padrões e recalcula os gates do nível.
@@ -214,6 +219,11 @@ Decomponha todos os critérios AC-XX em tickets verticais sequenciados logicamen
 
 // materialize monta a rota e o plano a partir da mesma lista de nós e grava os dois arquivos.
 func materialize(baseDir, specPath, specText string, level SupervisionLevel, tickets []Ticket, now time.Time) (*PlanResult, error) {
+	return materializeV5(baseDir, specPath, specText, level, tickets, now, nil)
+}
+
+// materializeV5 grava a ROUTE v3 se recebe a raiz v5 e a ROUTE v2 se recebe nil.
+func materializeV5(baseDir, specPath, specText string, level SupervisionLevel, tickets []Ticket, now time.Time, raiz *RaizV5) (*PlanResult, error) {
 	if err := validateTicketExecutors(tickets); err != nil {
 		return nil, err
 	}
@@ -231,7 +241,7 @@ func materialize(baseDir, specPath, specText string, level SupervisionLevel, tic
 	if err := os.WriteFile(ps.planPath, []byte(renderPlan(meta, nodes)), 0644); err != nil {
 		return nil, fmt.Errorf("falha ao gravar plan.md: %w", err)
 	}
-	routeJSON, err := newRouteDoc(meta, nodes).marshal()
+	routeJSON, err := newRouteDocV5(meta, nodes, raiz).marshal()
 	if err != nil {
 		return nil, fmt.Errorf("falha ao construir route.json: %w", err)
 	}

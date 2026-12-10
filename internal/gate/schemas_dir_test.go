@@ -65,6 +65,7 @@ func TestSchemasDirectoryConformity(t *testing.T) {
 	schemaFiles := []string{
 		"dag.v1.json",
 		"route.v2.json",
+		"route.v3.json",
 		"spec.v1.json",
 	}
 

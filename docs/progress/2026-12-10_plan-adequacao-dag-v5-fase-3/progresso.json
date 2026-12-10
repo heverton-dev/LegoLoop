@@ -1,0 +1,413 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-10_PLAN_adequacao-dag-v5-fase-3.md",
+  "plano": "docs/plans/2026-12-10_PLAN_adequacao-dag-v5-fase-3.md",
+  "atualizado_em": "2026-12-10T15:14:25Z",
+  "resumo": {
+    "total": 22,
+    "aprovados": 22,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Gravar o baseline por hash do GerarDAGV5 antes do refator",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestGerarBaseline ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.055s |",
+      "alvos": [
+        "internal/processo/v5_gerar_baseline_test.go",
+        "internal/processo/testdata/v5/gerar_baseline.json"
+      ],
+      "criterios": [
+        "AC-E00.1"
+      ],
+      "atualizado_em": "2026-12-10T15:09:44Z"
+    },
+    {
+      "id": "TICK-00.2",
+      "epico": "E00",
+      "titulo": "Gravar o baseline por hash de Converter e Render legados",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestConverterBaseline|TestRenderBaseline' ./internal/routedag/ ./internal/plangen/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.027s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/plangen\t0.048s |",
+      "alvos": [
+        "internal/routedag/baseline_test.go",
+        "internal/routedag/testdata/converter_baseline.json",
+        "internal/plangen/baseline_test.go",
+        "internal/plangen/testdata/render_baseline.json"
+      ],
+      "criterios": [
+        "AC-E00.2"
+      ],
+      "atualizado_em": "2026-12-10T15:09:52Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Extrair EntradaV5, EntradaDe e MontarDAGV5 sem mudar um byte",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t2.721s |",
+      "alvos": [
+        "internal/processo/v5_montar.go",
+        "internal/processo/v5_gerar.go",
+        "internal/processo/v5_montar_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1"
+      ],
+      "atualizado_em": "2026-12-10T15:09:52Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "MontarDAGV5 recusa entrada ruim com erro tipado",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMontarRecusa ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.034s |",
+      "alvos": [
+        "internal/processo/v5_montar.go",
+        "internal/processo/v5_montar_test.go"
+      ],
+      "criterios": [
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-10T15:09:56Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "projetarSpecV5 com a subsecao 3.1 e o bloco de conformacao",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestSpecConformacao ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.035s |",
+      "alvos": [
+        "internal/processo/v5_spec.go",
+        "internal/processo/v5_spec_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-10T15:09:57Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "SPEC legada intacta e plangen aceita a SPEC v5",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestProjetarBaseline|TestSpecV5Render' ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.051s |",
+      "alvos": [
+        "internal/processo/v5_spec_test.go"
+      ],
+      "criterios": [
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-10T15:09:59Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Ticket.V5 aditivo e leitura de JSON antigo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestTicketV5 ./internal/plangen/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/plangen\t0.034s |",
+      "alvos": [
+        "internal/plangen/v5.go",
+        "internal/plangen/plangen.go",
+        "internal/plangen/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-10T15:10:03Z"
+    },
+    {
+      "id": "TICK-03.2",
+      "epico": "E03",
+      "titulo": "Render com parametro variadic e saida v2 intacta sem opcao",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/plangen/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/plangen\t0.283s |",
+      "alvos": [
+        "internal/plangen/plangen.go",
+        "internal/plangen/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-12-10T15:10:04Z"
+    },
+    {
+      "id": "TICK-03.3",
+      "epico": "E03",
+      "titulo": "Opcao ComV5 gera a ROUTE v3 e ErrV5Misto recusa mistura",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestRenderComV5 ./internal/plangen/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/plangen\t0.050s |",
+      "alvos": [
+        "internal/plangen/v5.go",
+        "internal/plangen/route.go",
+        "internal/plangen/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E03.3"
+      ],
+      "atualizado_em": "2026-12-10T15:10:05Z"
+    },
+    {
+      "id": "TICK-03.4",
+      "epico": "E03",
+      "titulo": "schemas/route.v3.json e conformidade do diretorio de schemas",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestRouteV3Schema|TestSchemasDirectoryConformity' ./internal/plangen/ ./internal/gate/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/plangen\t0.040s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/gate\t0.026s |",
+      "alvos": [
+        "schemas/route.v3.json",
+        "internal/gate/schemas_dir_test.go",
+        "internal/plangen/v5_schema_test.go"
+      ],
+      "criterios": [
+        "AC-E03.4"
+      ],
+      "atualizado_em": "2026-12-10T15:10:05Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "CadeiaV5 com a mesma EntradaV5 em SPEC, tickets, ROUTE e DAG",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestCadeiaV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.208s |",
+      "alvos": [
+        "internal/processo/v5_cadeia.go",
+        "internal/processo/v5_cadeia_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-10T15:10:06Z"
+    },
+    {
+      "id": "TICK-04.2",
+      "epico": "E04",
+      "titulo": "CadeiaV5 devolve ErrV5Pequeno sem deixar arquivo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestCadeiaV5Pequeno ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.050s |",
+      "alvos": [
+        "internal/processo/v5_cadeia.go",
+        "internal/processo/v5_cadeia_test.go"
+      ],
+      "criterios": [
+        "AC-E04.2"
+      ],
+      "atualizado_em": "2026-12-10T15:10:07Z"
+    },
+    {
+      "id": "TICK-04.3",
+      "epico": "E04",
+      "titulo": "CadeiaV5 deterministica em 20 repeticoes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestCadeiaV5Determinismo ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.137s |",
+      "alvos": [
+        "internal/processo/v5_cadeia_test.go"
+      ],
+      "criterios": [
+        "AC-E04.3"
+      ],
+      "atualizado_em": "2026-12-10T15:10:08Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "ConverterV5 gera DAG que passa em v5.Validar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestConverterV5Valido ./internal/routedag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.030s |",
+      "alvos": [
+        "internal/routedag/v5.go",
+        "internal/routedag/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-10T15:10:13Z"
+    },
+    {
+      "id": "TICK-05.2",
+      "epico": "E05",
+      "titulo": "Paridade byte a byte entre ConverterV5 e GerarDAGV5",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestParidadeRouteProcesso ./internal/routedag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.093s |",
+      "alvos": [
+        "internal/routedag/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E05.2"
+      ],
+      "atualizado_em": "2026-12-10T15:10:14Z"
+    },
+    {
+      "id": "TICK-05.3",
+      "epico": "E05",
+      "titulo": "ConverterV5 recusa ROUTE incoerente com ErrRouteV3",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestConverterV5Recusa ./internal/routedag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.040s |",
+      "alvos": [
+        "internal/routedag/v5.go",
+        "internal/routedag/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E05.3"
+      ],
+      "atualizado_em": "2026-12-10T15:10:14Z"
+    },
+    {
+      "id": "TICK-05.4",
+      "epico": "E05",
+      "titulo": "ConverterV5 deterministico em 50 repeticoes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestConverterV5Determinismo ./internal/routedag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.094s |",
+      "alvos": [
+        "internal/routedag/v5_test.go"
+      ],
+      "criterios": [
+        "AC-E05.4"
+      ],
+      "atualizado_em": "2026-12-10T15:10:15Z"
+    },
+    {
+      "id": "TICK-05.5",
+      "epico": "E05",
+      "titulo": "Caminho legado intacto: Converter, route2dag e fabricar_plano",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/routedag/ ./tools/route2dag/ ./internal/cli/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t1.413s | ok  \tgithub.com/heverton-dev/LegoLoop/tools/route2dag\t0.144s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t87.479s |",
+      "alvos": [
+        "internal/routedag/baseline_test.go"
+      ],
+      "criterios": [
+        "AC-E05.5"
+      ],
+      "atualizado_em": "2026-12-10T15:10:16Z"
+    },
+    {
+      "id": "TICK-06.1",
+      "epico": "E06",
+      "titulo": "Validador Python da v5.3 aprova o DAG convertido",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestConverterV5ParidadePython ./internal/routedag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.824s |",
+      "alvos": [
+        "internal/routedag/v5_externo_test.go"
+      ],
+      "criterios": [
+        "AC-E06.1"
+      ],
+      "atualizado_em": "2026-12-10T15:11:45Z"
+    },
+    {
+      "id": "TICK-06.2",
+      "epico": "E06",
+      "titulo": "Schema da v5.3 aprova o DAG convertido",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestConverterV5Schema ./internal/routedag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/routedag\t0.529s |",
+      "alvos": [
+        "internal/routedag/v5_externo_test.go"
+      ],
+      "criterios": [
+        "AC-E06.2"
+      ],
+      "atualizado_em": "2026-12-10T15:11:46Z"
+    },
+    {
+      "id": "TICK-07.1",
+      "epico": "E07",
+      "titulo": "Gates mecanicos, sem ciclo e sem referencia v5.2",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code go.mod go.sum internal/dag/v2.go internal/dag/parse.go internal/dag/v5 \u0026\u0026 go run ./tools/taxlinter internal/routedag internal/plangen \u0026\u0026 go run ./tools/funclen internal/routedag internal/plangen internal/processo \u0026\u0026 go vet ./internal/processo/ ./internal/plangen/ ./internal/routedag/ \u0026\u0026 test -z \"$(gofmt -l internal/processo internal/plangen internal/routedag)\" \u0026\u0026 test \"$(go list -deps ./internal/processo | grep -c internal/routedag)\" = 0",
+      "exit_code": 0,
+      "prova": "Linter taxonomico ASD-STE100: zero violacoes. |",
+      "alvos": [
+        "internal/routedag/v5.go",
+        "internal/processo/v5_montar.go",
+        "internal/plangen/v5.go"
+      ],
+      "criterios": [
+        "AC-NF.1",
+        "AC-NF.2",
+        "AC-NF.4"
+      ],
+      "atualizado_em": "2026-12-10T15:11:51Z"
+    },
+    {
+      "id": "TICK-07.2",
+      "epico": "E07",
+      "titulo": "Fechar com build, espinha e suite global verde",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 bin/legoloop.exe espinha verificar \u0026\u0026 go vet ./... \u0026\u0026 go test -count=1 ./internal/...",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/a2ui\t0.309s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/artefato\t0.275s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/assets\t47.286s | ok  \tgithub.com/heverton-de...",
+      "alvos": [
+        "bin/legoloop.exe"
+      ],
+      "criterios": [
+        "AC-NF.3"
+      ],
+      "atualizado_em": "2026-12-10T15:14:25Z"
+    }
+  ]
+}

@@ -231,6 +231,11 @@ type planoProjetado struct {
 
 // projetarPlano gera PLAN e ROUTE com o plangen, numa pasta temporária que some ao fim.
 func projetarPlano(p Processo, ord []Etapa, spec string, now time.Time) (planoProjetado, error) {
+	return projetarPlanoCom(p, spec, ticketsDe(ord, "legoloop validate "+dagNoCofre(p.Nome)), now)
+}
+
+// projetarPlanoCom grava a SPEC e roda o plangen sobre os tickets recebidos; as opções escolhem a ROUTE (v2 sem opção).
+func projetarPlanoCom(p Processo, spec string, tickets []plangen.Ticket, now time.Time, opcoes ...plangen.RenderOpcao) (planoProjetado, error) {
 	stage, err := os.MkdirTemp("", "legoloop-processo-*")
 	if err != nil {
 		return planoProjetado{}, err
@@ -240,7 +245,7 @@ func projetarPlano(p Processo, ord []Etapa, spec string, now time.Time) (planoPr
 	if err != nil {
 		return planoProjetado{}, err
 	}
-	res, err := plangen.Render(stage, specPath, ticketsDe(ord, "legoloop validate "+dagNoCofre(p.Nome)), plangen.SupervisionEpic, now)
+	res, err := plangen.Render(stage, specPath, tickets, plangen.SupervisionEpic, now, opcoes...)
 	if err != nil {
 		return planoProjetado{}, err
 	}

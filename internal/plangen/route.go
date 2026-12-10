@@ -106,6 +106,7 @@ type routeNode struct {
 	RollbackStrategy string           `json:"rollback_strategy"`
 	Output           routeOutput      `json:"output"`
 	Telemetry        *routeTelemetry  `json:"telemetry"`
+	V5               *TicketV5        `json:"v5,omitempty"` // só na ROUTE v3
 
 	epic string // agrupamento no PLAN; não vai para o JSON
 }
@@ -151,6 +152,7 @@ type routeDoc struct {
 	UpstreamSignatures *UpstreamSignatures `json:"upstream_signatures"`
 	ExecutionStrategy  routeStrategy       `json:"execution_strategy"`
 	Nodes              []routeNode         `json:"nodes"`
+	V5                 *RaizV5             `json:"v5,omitempty"` // só na ROUTE v3
 }
 
 func str(s string) *string {
@@ -190,19 +192,26 @@ func defaultStrategy(level SupervisionLevel) routeStrategy {
 	}
 }
 
-func newRouteDoc(m planMeta, nodes []routeNode) routeDoc {
+func newRouteDoc(m planMeta, nodes []routeNode) routeDoc { return newRouteDocV5(m, nodes, nil) }
+
+// newRouteDocV5 grava a ROUTE v3 quando recebe a raiz v5 e a ROUTE v2 quando recebe nil.
+func newRouteDocV5(m planMeta, nodes []routeNode, raiz *RaizV5) routeDoc {
 	sig := &UpstreamSignatures{
 		Intent: FileSignatureFor(m.BaseDir, m.IntentRef),
 		Spec:   *FileSignatureFor(m.BaseDir, m.SpecRel),
 		Plan:   *FileSignatureFor(m.BaseDir, m.PlanRel),
 	}
-	return routeDoc{
+	d := routeDoc{
 		Schema: routeSchemaURL, SchemaVersion: contractVersion, TemplateVersion: templates.Version, Name: m.RouteName, Version: "1.0.0", Date: m.Date,
 		IntentRef: str(m.IntentRef), SpecRef: m.SpecRel, PlanRef: m.PlanRel, InitiativeRef: str(m.InitiativeRef),
 		UpstreamSignatures: sig,
 		ExecutionStrategy:  defaultStrategy(m.Level),
 		Nodes:              nodes,
 	}
+	if raiz != nil {
+		d.Schema, d.SchemaVersion, d.V5 = routeSchemaURLV3, contractVersionV3, raiz
+	}
+	return d
 }
 
 func (d routeDoc) marshal() ([]byte, error) { return json.MarshalIndent(d, "", "  ") }
@@ -276,6 +285,7 @@ func ticketNode(t Ticket, m planMeta) routeNode {
 		RollbackStrategy: "stash_changes",
 		Output:           routeOutput{Artifacts: nonNil(t.TargetFiles), Verify: verify, Gate: g},
 		Telemetry:        nil,
+		V5:               copiaV5(t.V5),
 		epic:             t.EpicID,
 	}
 }
