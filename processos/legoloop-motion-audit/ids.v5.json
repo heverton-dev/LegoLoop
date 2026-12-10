@@ -1,26 +1,26 @@
 [
   {
     "legacy_id": "n01_inventariar_biblioteca",
-    "id": "n01_n01_inventariar_biblioteca"
+    "id": "n01_inventariar_biblioteca"
   },
   {
     "legacy_id": "n02_diagnosticar_v1",
-    "id": "n02_n02_diagnosticar_v1"
+    "id": "n02_diagnosticar_v1"
   },
   {
     "legacy_id": "n03_pesquisar_referencias_web",
-    "id": "n03_n03_pesquisar_referencias_web"
+    "id": "n03_pesquisar_referencias_web"
   },
   {
     "legacy_id": "n04_implementar_v2",
-    "id": "n04_n04_implementar_v2"
+    "id": "n04_implementar_v2"
   },
   {
     "legacy_id": "n05_avaliar_v2",
-    "id": "n05_n05_avaliar_v2"
+    "id": "n05_avaliar_v2"
   },
   {
     "legacy_id": "n06_relatorio_auditoria",
-    "id": "n06_n06_relatorio_auditoria"
+    "id": "n06_relatorio_auditoria"
   }
 ]

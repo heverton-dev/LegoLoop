@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01CatalogarClusterizarIR@1.0.0": {
+      "N01CatalogarClusterizarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02DeepRedcDnaIR@1.0.0": {
+      "N02DeepRedcDnaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01CatalogarClusterizarIR@1.0.0.valid"
+          "N01CatalogarClusterizarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03GerarProcessosMetodosIR@1.0.0": {
+      "N03GerarProcessosMetodosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02DeepRedcDnaIR@1.0.0.valid"
+          "N02DeepRedcDnaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04GeradorBrandSwapIR@1.0.0": {
+      "N04GeradorBrandSwapIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02DeepRedcDnaIR@1.0.0.valid"
+          "N02DeepRedcDnaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -176,12 +176,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_catalogar_clusterizar",
+      "id": "n01_catalogar_clusterizar",
       "input_contracts": [],
       "legacy_id": "n01_catalogar_clusterizar",
       "name": "Catalogação e Clusterização de Canais",
       "output_contracts": [
-        "N01N01CatalogarClusterizarIR@1.0.0"
+        "N01CatalogarClusterizarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('internal/redc/catalog.go')",
@@ -266,17 +266,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_catalogar_clusterizar"
+        "n01_catalogar_clusterizar"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_deep_redc_dna",
+      "id": "n02_deep_redc_dna",
       "input_contracts": [
-        "N01N01CatalogarClusterizarIR@1.0.0"
+        "N01CatalogarClusterizarIR@1.0.0"
       ],
       "legacy_id": "n02_deep_redc_dna",
       "name": "Engenharia Reversa Profunda \u0026 DNA",
       "output_contracts": [
-        "N02N02DeepRedcDnaIR@1.0.0"
+        "N02DeepRedcDnaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('internal/redc/dna.go')",
@@ -366,17 +366,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_deep_redc_dna"
+        "n02_deep_redc_dna"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_gerar_processos_metodos",
+      "id": "n03_gerar_processos_metodos",
       "input_contracts": [
-        "N02N02DeepRedcDnaIR@1.0.0"
+        "N02DeepRedcDnaIR@1.0.0"
       ],
       "legacy_id": "n03_gerar_processos_metodos",
       "name": "Gerador de Processos \u0026 Métodos",
       "output_contracts": [
-        "N03N03GerarProcessosMetodosIR@1.0.0"
+        "N03GerarProcessosMetodosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('internal/redc/processo_gen.go')",
@@ -466,17 +466,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_deep_redc_dna"
+        "n02_deep_redc_dna"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_gerador_brand_swap",
+      "id": "n04_gerador_brand_swap",
       "input_contracts": [
-        "N02N02DeepRedcDnaIR@1.0.0"
+        "N02DeepRedcDnaIR@1.0.0"
       ],
       "legacy_id": "n04_gerador_brand_swap",
       "name": "Gerador de Vídeos com Brand Swap",
       "output_contracts": [
-        "N04N04GeradorBrandSwapIR@1.0.0"
+        "N04GeradorBrandSwapIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('internal/redc/brand_swap.go')",
@@ -629,7 +629,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n04_n04_gerador_brand_swap"
+        "n04_gerador_brand_swap"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

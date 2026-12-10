@@ -2,6 +2,7 @@ package migrar
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/dag"
@@ -12,6 +13,10 @@ type ParID struct {
 	LegacyID string `json:"legacy_id"`
 	ID       string `json:"id"`
 }
+
+// prefixoNN casa o prefixo nNN_ que o ID legado já traz. Ele sai antes do slug, igual a idV5 em
+// internal/processo (D1 do ciclo 4).
+var prefixoNN = regexp.MustCompile(`(?i)^n[0-9]{2,3}_`)
 
 // TabelaIDs gera a tabela legacy_id para id, em ordem topológica. A regra é a do gerador de DAG v5
 // (internal/processo): nNN_<slug do id legado>, com NN pela posição a partir de 1. O montador do v5 recusa
@@ -28,7 +33,7 @@ func TabelaIDs(d dag.DAG) ([]ParID, error) {
 	pares := make([]ParID, 0, len(ordem))
 	for pos, idx := range ordem {
 		legado := d.Nodes[idx].ID
-		pares = append(pares, ParID{LegacyID: legado, ID: fmt.Sprintf("n%0*d_%s", largura, pos+1, slugDe(legado))})
+		pares = append(pares, ParID{LegacyID: legado, ID: fmt.Sprintf("n%0*d_%s", largura, pos+1, slugDe(prefixoNN.ReplaceAllString(legado, "")))})
 	}
 	return pares, nil
 }

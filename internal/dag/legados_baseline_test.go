@@ -35,7 +35,7 @@ func desfechoLegado(t *testing.T, rel string) string {
 	if err != nil {
 		t.Fatalf("lendo %s: %v", rel, err)
 	}
-	if _, err := Parse(b); err != nil {
+	if _, err := Ler(b); err != nil {
 		return err.Error()
 	}
 	return "ok"

@@ -1,26 +1,26 @@
 [
   {
     "legacy_id": "n01_crawler_ingest",
-    "id": "n01_n01_crawler_ingest"
+    "id": "n01_crawler_ingest"
   },
   {
     "legacy_id": "n02_forensics_dissection",
-    "id": "n02_n02_forensics_dissection"
+    "id": "n02_forensics_dissection"
   },
   {
     "legacy_id": "n03_matrix_curation",
-    "id": "n03_n03_matrix_curation"
+    "id": "n03_matrix_curation"
   },
   {
     "legacy_id": "n04_stopgate_approval",
-    "id": "n04_n04_stopgate_approval"
+    "id": "n04_stopgate_approval"
   },
   {
     "legacy_id": "n05_governance_factory",
-    "id": "n05_n05_governance_factory"
+    "id": "n05_governance_factory"
   },
   {
     "legacy_id": "n06_legopress_book",
-    "id": "n06_n06_legopress_book"
+    "id": "n06_legopress_book"
   }
 ]

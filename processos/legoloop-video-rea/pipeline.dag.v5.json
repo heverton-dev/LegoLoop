@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01CrawlerIngestIR@1.0.0": {
+      "N01CrawlerIngestIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02ForensicsDissectionIR@1.0.0": {
+      "N02ForensicsDissectionIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01CrawlerIngestIR@1.0.0.valid"
+          "N01CrawlerIngestIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03MatrixCurationIR@1.0.0": {
+      "N03MatrixCurationIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02ForensicsDissectionIR@1.0.0.valid"
+          "N02ForensicsDissectionIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04StopgateApprovalIR@1.0.0": {
+      "N04StopgateApprovalIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03MatrixCurationIR@1.0.0.valid"
+          "N03MatrixCurationIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05GovernanceFactoryIR@1.0.0": {
+      "N05GovernanceFactoryIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04StopgateApprovalIR@1.0.0.valid"
+          "N04StopgateApprovalIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06LegopressBookIR@1.0.0": {
+      "N06LegopressBookIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N05GovernanceFactoryIR@1.0.0.valid"
+          "N05GovernanceFactoryIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -203,12 +203,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_crawler_ingest",
+      "id": "n01_crawler_ingest",
       "input_contracts": [],
       "legacy_id": "n01_crawler_ingest",
       "name": "Ingestão e Download de Metadados e Áudio Bruto",
       "output_contracts": [
-        "N01N01CrawlerIngestIR@1.0.0"
+        "N01CrawlerIngestIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/${SLUG}/scratch/raw.json')",
@@ -304,17 +304,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_crawler_ingest"
+        "n01_crawler_ingest"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_forensics_dissection",
+      "id": "n02_forensics_dissection",
       "input_contracts": [
-        "N01N01CrawlerIngestIR@1.0.0"
+        "N01CrawlerIngestIR@1.0.0"
       ],
       "legacy_id": "n02_forensics_dissection",
       "name": "Dissecação Forense, Transcrição Whisper, Cortes, Conceitos, Processos e Repositórios",
       "output_contracts": [
-        "N02N02ForensicsDissectionIR@1.0.0"
+        "N02ForensicsDissectionIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/${SLUG}/scratch/dossier.json') \u0026\u0026 has_pattern('docs/videorea/${SLUG}/scratch/dossier.json', 'repositories')",
@@ -414,17 +414,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_forensics_dissection"
+        "n02_forensics_dissection"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_matrix_curation",
+      "id": "n03_matrix_curation",
       "input_contracts": [
-        "N02N02ForensicsDissectionIR@1.0.0"
+        "N02ForensicsDissectionIR@1.0.0"
       ],
       "legacy_id": "n03_matrix_curation",
       "name": "Curadoria da Matriz Original e Classificação DEVE, PODE e NÃO PODE",
       "output_contracts": [
-        "N03N03MatrixCurationIR@1.0.0"
+        "N03MatrixCurationIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/${SLUG}/scratch/curation.json') \u0026\u0026 has_pattern('docs/videorea/${SLUG}/scratch/curation.json', 'findings')",
@@ -525,17 +525,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_matrix_curation"
+        "n03_matrix_curation"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_stopgate_approval",
+      "id": "n04_stopgate_approval",
       "input_contracts": [
-        "N03N03MatrixCurationIR@1.0.0"
+        "N03MatrixCurationIR@1.0.0"
       ],
       "legacy_id": "n04_stopgate_approval",
       "name": "Stop-Gate Humano de Aprovação da Curadoria",
       "output_contracts": [
-        "N04N04StopgateApprovalIR@1.0.0"
+        "N04StopgateApprovalIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/${SLUG}/scratch/curation_approved.json')",
@@ -637,17 +637,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_stopgate_approval"
+        "n04_stopgate_approval"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_governance_factory",
+      "id": "n05_governance_factory",
       "input_contracts": [
-        "N04N04StopgateApprovalIR@1.0.0"
+        "N04StopgateApprovalIR@1.0.0"
       ],
       "legacy_id": "n05_governance_factory",
       "name": "Fábrica e Materialização dos Artefatos de Governança",
       "output_contracts": [
-        "N05N05GovernanceFactoryIR@1.0.0"
+        "N05GovernanceFactoryIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/${SLUG}/scratch/governance_manifest.json')",
@@ -748,17 +748,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n05_governance_factory"
+        "n05_governance_factory"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n06_legopress_book",
+      "id": "n06_legopress_book",
       "input_contracts": [
-        "N05N05GovernanceFactoryIR@1.0.0"
+        "N05GovernanceFactoryIR@1.0.0"
       ],
       "legacy_id": "n06_legopress_book",
       "name": "Compilação e Auditoria do Livro Didático LegoPress",
       "output_contracts": [
-        "N06N06LegopressBookIR@1.0.0"
+        "N06LegopressBookIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/${SLUG}/scratch/livro_manifest.json')",
@@ -917,7 +917,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n06_n06_legopress_book"
+        "n06_legopress_book"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

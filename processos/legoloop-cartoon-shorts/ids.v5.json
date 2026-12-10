@@ -1,14 +1,14 @@
 [
   {
     "legacy_id": "n01_script_engine",
-    "id": "n01_n01_script_engine"
+    "id": "n01_script_engine"
   },
   {
     "legacy_id": "n02_edge_tts",
-    "id": "n02_n02_edge_tts"
+    "id": "n02_edge_tts"
   },
   {
     "legacy_id": "n03_threejs_render",
-    "id": "n03_n03_threejs_render"
+    "id": "n03_threejs_render"
   }
 ]

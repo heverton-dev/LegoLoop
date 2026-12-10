@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01CicloIR@1.0.0": {
+      "N01CicloIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02FabricarPecasIR@1.0.0": {
+      "N02FabricarPecasIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01CicloIR@1.0.0.valid"
+          "N01CicloIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03FabricarProcessosIR@1.0.0": {
+      "N03FabricarProcessosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02FabricarPecasIR@1.0.0.valid"
+          "N02FabricarPecasIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04FabricarAppsIR@1.0.0": {
+      "N04FabricarAppsIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03FabricarProcessosIR@1.0.0.valid"
+          "N03FabricarProcessosIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05HomologacaoIR@1.0.0": {
+      "N05HomologacaoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04FabricarAppsIR@1.0.0.valid"
+          "N04FabricarAppsIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -184,12 +184,12 @@
       },
       "depends_on": [],
       "execution_type": "subprocess_call",
-      "id": "n01_n01_ciclo",
+      "id": "n01_ciclo",
       "input_contracts": [],
       "legacy_id": "n01_ciclo",
       "name": "Ciclo completo de concepção, especificação e planejamento",
       "output_contracts": [
-        "N01N01CicloIR@1.0.0"
+        "N01CicloIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')",
@@ -257,17 +257,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_ciclo"
+        "n01_ciclo"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n02_fabricar_pecas",
+      "id": "n02_fabricar_pecas",
       "input_contracts": [
-        "N01N01CicloIR@1.0.0"
+        "N01CicloIR@1.0.0"
       ],
       "legacy_id": "n02_fabricar_pecas",
       "name": "Macroprocesso de fabricação, canonização e auditoria de peças",
       "output_contracts": [
-        "N02N02FabricarPecasIR@1.0.0"
+        "N02FabricarPecasIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/01_pecas_veredito.md')",
@@ -339,17 +339,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_fabricar_pecas"
+        "n02_fabricar_pecas"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_n03_fabricar_processos",
+      "id": "n03_fabricar_processos",
       "input_contracts": [
-        "N02N02FabricarPecasIR@1.0.0"
+        "N02FabricarPecasIR@1.0.0"
       ],
       "legacy_id": "n03_fabricar_processos",
       "name": "Macroprocesso de fabricação, canonização e auditoria de Processos",
       "output_contracts": [
-        "N03N03FabricarProcessosIR@1.0.0"
+        "N03FabricarProcessosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/02_processos_veredito.md')",
@@ -421,17 +421,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_fabricar_processos"
+        "n03_fabricar_processos"
       ],
       "execution_type": "subprocess_call",
-      "id": "n04_n04_fabricar_apps",
+      "id": "n04_fabricar_apps",
       "input_contracts": [
-        "N03N03FabricarProcessosIR@1.0.0"
+        "N03FabricarProcessosIR@1.0.0"
       ],
       "legacy_id": "n04_fabricar_apps",
       "name": "Macroprocesso de fabricação, canonização e auditoria de aplicativos",
       "output_contracts": [
-        "N04N04FabricarAppsIR@1.0.0"
+        "N04FabricarAppsIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/03_apps_veredito.md')",
@@ -503,17 +503,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_fabricar_apps"
+        "n04_fabricar_apps"
       ],
       "execution_type": "subprocess_call",
-      "id": "n05_n05_homologacao",
+      "id": "n05_homologacao",
       "input_contracts": [
-        "N04N04FabricarAppsIR@1.0.0"
+        "N04FabricarAppsIR@1.0.0"
       ],
       "legacy_id": "n05_homologacao",
       "name": "Homologação final e relatório do ecossistema fabricado",
       "output_contracts": [
-        "N05N05HomologacaoIR@1.0.0"
+        "N05HomologacaoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md')",
@@ -654,7 +654,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n05_n05_homologacao"
+        "n05_homologacao"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

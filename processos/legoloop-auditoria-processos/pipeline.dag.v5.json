@@ -48,7 +48,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01VisaoGeralIR@1.0.0": {
+      "N01VisaoGeralIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -62,13 +62,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02AuditoriaNosIR@1.0.0": {
+      "N02AuditoriaNosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01VisaoGeralIR@1.0.0.valid"
+          "N01VisaoGeralIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -76,13 +76,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03RefatoracaoLoteIR@1.0.0": {
+      "N03RefatoracaoLoteIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02AuditoriaNosIR@1.0.0.valid"
+          "N02AuditoriaNosIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -90,13 +90,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04GatesValidacaoIR@1.0.0": {
+      "N04GatesValidacaoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03RefatoracaoLoteIR@1.0.0.valid"
+          "N03RefatoracaoLoteIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -179,12 +179,12 @@
       },
       "depends_on": [],
       "execution_type": "agentic_cluster",
-      "id": "n01_n01_visao_geral",
+      "id": "n01_visao_geral",
       "input_contracts": [],
       "legacy_id": "n01_visao_geral",
       "name": "Leitura estrutural e abertura do caderno de auditoria",
       "output_contracts": [
-        "N01N01VisaoGeralIR@1.0.0"
+        "N01VisaoGeralIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/sessions/${DATA}_CADERNO_AUDITORIA_${TEMA}.md')",
@@ -254,17 +254,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_visao_geral"
+        "n01_visao_geral"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_auditoria_nos",
+      "id": "n02_auditoria_nos",
       "input_contracts": [
-        "N01N01VisaoGeralIR@1.0.0"
+        "N01VisaoGeralIR@1.0.0"
       ],
       "legacy_id": "n02_auditoria_nos",
       "name": "Inspeção real nó a nó com registro de achados e anticorpos",
       "output_contracts": [
-        "N02N02AuditoriaNosIR@1.0.0"
+        "N02AuditoriaNosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/02_achados_nos.md')",
@@ -336,17 +336,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_auditoria_nos"
+        "n02_auditoria_nos"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n03_n03_refatoracao_lote",
+      "id": "n03_refatoracao_lote",
       "input_contracts": [
-        "N02N02AuditoriaNosIR@1.0.0"
+        "N02AuditoriaNosIR@1.0.0"
       ],
       "legacy_id": "n03_refatoracao_lote",
       "name": "Aplicação em lote de correções, anticorpos e documentação",
       "output_contracts": [
-        "N03N03RefatoracaoLoteIR@1.0.0"
+        "N03RefatoracaoLoteIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/03_lote_aplicado.md')",
@@ -424,17 +424,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_refatoracao_lote"
+        "n03_refatoracao_lote"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_gates_validacao",
+      "id": "n04_gates_validacao",
       "input_contracts": [
-        "N03N03RefatoracaoLoteIR@1.0.0"
+        "N03RefatoracaoLoteIR@1.0.0"
       ],
       "legacy_id": "n04_gates_validacao",
       "name": "Execução dos portões mecânicos da espinha e validação final",
       "output_contracts": [
-        "N04N04GatesValidacaoIR@1.0.0"
+        "N04GatesValidacaoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -581,7 +581,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n04_n04_gates_validacao"
+        "n04_gates_validacao"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

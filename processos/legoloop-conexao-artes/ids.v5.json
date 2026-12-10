@@ -1,15 +1,15 @@
 [
   {
     "legacy_id": "n00_entrevista",
-    "id": "n01_n00_entrevista"
+    "id": "n01_entrevista"
   },
   {
     "legacy_id": "n01_briefing",
-    "id": "n02_n01_briefing"
+    "id": "n02_briefing"
   },
   {
     "legacy_id": "n02_selecao_ativos",
-    "id": "n03_n02_selecao_ativos"
+    "id": "n03_selecao_ativos"
   },
   {
     "legacy_id": "n03a_anatomia_arte",
@@ -17,22 +17,22 @@
   },
   {
     "legacy_id": "n03_conceito",
-    "id": "n05_n03_conceito"
+    "id": "n05_conceito"
   },
   {
     "legacy_id": "n04_arte_final",
-    "id": "n06_n04_arte_final"
+    "id": "n06_arte_final"
   },
   {
     "legacy_id": "n05_refinamento",
-    "id": "n07_n05_refinamento"
+    "id": "n07_refinamento"
   },
   {
     "legacy_id": "n06_exportacao_entrega",
-    "id": "n08_n06_exportacao_entrega"
+    "id": "n08_exportacao_entrega"
   },
   {
     "legacy_id": "n07_retrospectiva_processo",
-    "id": "n09_n07_retrospectiva_processo"
+    "id": "n09_retrospectiva_processo"
   }
 ]

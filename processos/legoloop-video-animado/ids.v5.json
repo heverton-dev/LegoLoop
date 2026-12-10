@@ -1,22 +1,22 @@
 [
   {
     "legacy_id": "n01_video_roteiro",
-    "id": "n01_n01_video_roteiro"
+    "id": "n01_video_roteiro"
   },
   {
     "legacy_id": "n02_video_ativos",
-    "id": "n02_n02_video_ativos"
+    "id": "n02_video_ativos"
   },
   {
     "legacy_id": "n03_video_render",
-    "id": "n03_n03_video_render"
+    "id": "n03_video_render"
   },
   {
     "legacy_id": "n04_video_distribuicao",
-    "id": "n04_n04_video_distribuicao"
+    "id": "n04_video_distribuicao"
   },
   {
     "legacy_id": "n05_prova_reproducao",
-    "id": "n05_n05_prova_reproducao"
+    "id": "n05_prova_reproducao"
   }
 ]

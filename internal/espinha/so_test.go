@@ -32,9 +32,9 @@ func validarDAGSemComandoSO(t *testing.T, caminho, rel string) {
 	if err != nil {
 		t.Fatalf("ler %s: %v", rel, err)
 	}
-	d, err := dag.Parse(dados)
+	d, err := dag.Ler(dados)
 	if err != nil {
-		t.Errorf("%s falhou no dag.Parse: %v", rel, err)
+		t.Errorf("%s falhou no dag.Ler: %v", rel, err)
 		return
 	}
 	if err := d.ValidarExecutores(); err != nil {

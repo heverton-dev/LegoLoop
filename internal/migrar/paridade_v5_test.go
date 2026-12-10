@@ -52,8 +52,8 @@ func lerPorLer(t *testing.T, caminho string) *dag.DAG {
 func provarParidade(t *testing.T, slug string) {
 	t.Helper()
 	pasta := filepath.Join(raizRepositorio, "processos", slug)
-	legado := lerPorParse(t, filepath.Join(pasta, nomeDagProcesso))
-	v5Lido := lerPorLer(t, filepath.Join(pasta, nomeDagV5))
+	legado := lerPorParse(t, caminhoDoLegado(pasta))
+	v5Lido := lerPorLer(t, caminhoDoV5(pasta))
 	if len(diferencasAceitas[slug]) > 0 {
 		t.Fatalf("%s: diferenças aceitas não são previstas neste ciclo", slug)
 	}

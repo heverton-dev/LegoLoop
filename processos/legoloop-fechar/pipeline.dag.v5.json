@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ManualCheckIR@1.1.0": {
+      "N01ManualCheckIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02DiagramDesignIR@1.1.0": {
+      "N02DiagramDesignIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ManualCheckIR@1.1.0.valid"
+          "N01ManualCheckIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03BookLegopressIR@1.1.0": {
+      "N03BookLegopressIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02DiagramDesignIR@1.1.0.valid"
+          "N02DiagramDesignIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04SkillHarnessesIR@1.1.0": {
+      "N04SkillHarnessesIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03BookLegopressIR@1.1.0.valid"
+          "N03BookLegopressIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05DagValidationIR@1.1.0": {
+      "N05DagValidationIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04SkillHarnessesIR@1.1.0.valid"
+          "N04SkillHarnessesIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06RebuildBinaryIR@1.1.0": {
+      "N06RebuildBinaryIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N05DagValidationIR@1.1.0.valid"
+          "N05DagValidationIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -122,13 +122,13 @@
           "checksum_sha256"
         ]
       },
-      "N07N07GovernanceSyncIR@1.1.0": {
+      "N07GovernanceSyncIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N06RebuildBinaryIR@1.1.0.valid"
+          "N06RebuildBinaryIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -136,13 +136,13 @@
           "checksum_sha256"
         ]
       },
-      "N08N08ReportTelemetryIR@1.1.0": {
+      "N08ReportTelemetryIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N07N07GovernanceSyncIR@1.1.0.valid"
+          "N07GovernanceSyncIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -231,12 +231,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_manual_check",
+      "id": "n01_manual_check",
       "input_contracts": [],
       "legacy_id": "n01_manual_check",
       "name": "Auditoria e Geração do Manual Operacional",
       "output_contracts": [
-        "N01N01ManualCheckIR@1.1.0"
+        "N01ManualCheckIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md')",
@@ -317,17 +317,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_manual_check"
+        "n01_manual_check"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n02_diagram_design",
+      "id": "n02_diagram_design",
       "input_contracts": [
-        "N01N01ManualCheckIR@1.1.0"
+        "N01ManualCheckIR@1.1.0"
       ],
       "legacy_id": "n02_diagram_design",
       "name": "Geração do Diagrama Arquitetural em HTML e SVG",
       "output_contracts": [
-        "N02N02DiagramDesignIR@1.1.0"
+        "N02DiagramDesignIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/diagrams/fechar/src/fechar.html')",
@@ -411,17 +411,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_diagram_design"
+        "n02_diagram_design"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_book_legopress",
+      "id": "n03_book_legopress",
       "input_contracts": [
-        "N02N02DiagramDesignIR@1.1.0"
+        "N02DiagramDesignIR@1.1.0"
       ],
       "legacy_id": "n03_book_legopress",
       "name": "Auditoria Geométrica do Livro LegoPress",
       "output_contracts": [
-        "N03N03BookLegopressIR@1.1.0"
+        "N03BookLegopressIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/books/video-rea/livro.json')",
@@ -509,17 +509,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_book_legopress"
+        "n03_book_legopress"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_skill_harnesses",
+      "id": "n04_skill_harnesses",
       "input_contracts": [
-        "N03N03BookLegopressIR@1.1.0"
+        "N03BookLegopressIR@1.1.0"
       ],
       "legacy_id": "n04_skill_harnesses",
       "name": "Instalação e Vínculo da Skill Universal nos Harnesses",
       "output_contracts": [
-        "N04N04SkillHarnessesIR@1.1.0"
+        "N04SkillHarnessesIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('skills/legoloop-fechar/SKILL.md')",
@@ -606,17 +606,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_skill_harnesses"
+        "n04_skill_harnesses"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_dag_validation",
+      "id": "n05_dag_validation",
       "input_contracts": [
-        "N04N04SkillHarnessesIR@1.1.0"
+        "N04SkillHarnessesIR@1.1.0"
       ],
       "legacy_id": "n05_dag_validation",
       "name": "Validação Topológica e Anti-Ciclo do Grafo DAG",
       "output_contracts": [
-        "N05N05DagValidationIR@1.1.0"
+        "N05DagValidationIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('processos/legoloop-video-motion/dag.json')",
@@ -705,17 +705,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n05_dag_validation"
+        "n05_dag_validation"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n06_rebuild_binary",
+      "id": "n06_rebuild_binary",
       "input_contracts": [
-        "N05N05DagValidationIR@1.1.0"
+        "N05DagValidationIR@1.1.0"
       ],
       "legacy_id": "n06_rebuild_binary",
       "name": "Recompilação e Instalação Fresca do Binário",
       "output_contracts": [
-        "N06N06RebuildBinaryIR@1.1.0"
+        "N06RebuildBinaryIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('bin/legoloop.exe')",
@@ -804,17 +804,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n06_rebuild_binary"
+        "n06_rebuild_binary"
       ],
       "execution_type": "deterministic",
-      "id": "n07_n07_governance_sync",
+      "id": "n07_governance_sync",
       "input_contracts": [
-        "N06N06RebuildBinaryIR@1.1.0"
+        "N06RebuildBinaryIR@1.1.0"
       ],
       "legacy_id": "n07_governance_sync",
       "name": "Sincronização da Governança Viva (AGENTS, MEMORY, README)",
       "output_contracts": [
-        "N07N07GovernanceSyncIR@1.1.0"
+        "N07GovernanceSyncIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('AGENTS.md')",
@@ -902,17 +902,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n07_n07_governance_sync"
+        "n07_governance_sync"
       ],
       "execution_type": "deterministic",
-      "id": "n08_n08_report_telemetry",
+      "id": "n08_report_telemetry",
       "input_contracts": [
-        "N07N07GovernanceSyncIR@1.1.0"
+        "N07GovernanceSyncIR@1.1.0"
       ],
       "legacy_id": "n08_report_telemetry",
       "name": "Emissão de Relatório de Conclusão com Telemetria e Custos",
       "output_contracts": [
-        "N08N08ReportTelemetryIR@1.1.0"
+        "N08ReportTelemetryIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/templates/TEMPLATE_REPORT.md')",
@@ -1064,7 +1064,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n08_n08_report_telemetry"
+        "n08_report_telemetry"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

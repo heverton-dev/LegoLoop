@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01InventariarBibliotecaIR@1.0.0": {
+      "N01InventariarBibliotecaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02DiagnosticarV1IR@1.0.0": {
+      "N02DiagnosticarV1IR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01InventariarBibliotecaIR@1.0.0.valid"
+          "N01InventariarBibliotecaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03PesquisarReferenciasWebIR@1.0.0": {
+      "N03PesquisarReferenciasWebIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02DiagnosticarV1IR@1.0.0.valid"
+          "N02DiagnosticarV1IR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04ImplementarV2IR@1.0.0": {
+      "N04ImplementarV2IR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03PesquisarReferenciasWebIR@1.0.0.valid"
+          "N03PesquisarReferenciasWebIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05AvaliarV2IR@1.0.0": {
+      "N05AvaliarV2IR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04ImplementarV2IR@1.0.0.valid"
+          "N04ImplementarV2IR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06RelatorioAuditoriaIR@1.0.0": {
+      "N06RelatorioAuditoriaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N05AvaliarV2IR@1.0.0.valid"
+          "N05AvaliarV2IR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -195,12 +195,12 @@
       },
       "depends_on": [],
       "execution_type": "agentic_cluster",
-      "id": "n01_n01_inventariar_biblioteca",
+      "id": "n01_inventariar_biblioteca",
       "input_contracts": [],
       "legacy_id": "n01_inventariar_biblioteca",
       "name": "Inventariar Pecas da biblioteca de motion graphics",
       "output_contracts": [
-        "N01N01InventariarBibliotecaIR@1.0.0"
+        "N01InventariarBibliotecaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/motion-style/scratch/audit_queue_${DATA}.json')",
@@ -269,17 +269,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_inventariar_biblioteca"
+        "n01_inventariar_biblioteca"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_diagnosticar_v1",
+      "id": "n02_diagnosticar_v1",
       "input_contracts": [
-        "N01N01InventariarBibliotecaIR@1.0.0"
+        "N01InventariarBibliotecaIR@1.0.0"
       ],
       "legacy_id": "n02_diagnosticar_v1",
       "name": "Diagnosticar Peca atual (v1) e atribuir nota Antes (0-10)",
       "output_contracts": [
-        "N02N02DiagnosticarV1IR@1.0.0"
+        "N02DiagnosticarV1IR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/motion-style/scratch/diagnostico_${TEMA}_v1.json')",
@@ -351,17 +351,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_diagnosticar_v1"
+        "n02_diagnosticar_v1"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n03_n03_pesquisar_referencias_web",
+      "id": "n03_pesquisar_referencias_web",
       "input_contracts": [
-        "N02N02DiagnosticarV1IR@1.0.0"
+        "N02DiagnosticarV1IR@1.0.0"
       ],
       "legacy_id": "n03_pesquisar_referencias_web",
       "name": "Varrer Web e GitHub por referencias abertas superiores de motion",
       "output_contracts": [
-        "N03N03PesquisarReferenciasWebIR@1.0.0"
+        "N03PesquisarReferenciasWebIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/motion-style/scratch/referencias_${TEMA}.json')",
@@ -433,17 +433,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n03_n03_pesquisar_referencias_web"
+        "n03_pesquisar_referencias_web"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n04_n04_implementar_v2",
+      "id": "n04_implementar_v2",
       "input_contracts": [
-        "N03N03PesquisarReferenciasWebIR@1.0.0"
+        "N03PesquisarReferenciasWebIR@1.0.0"
       ],
       "legacy_id": "n04_implementar_v2",
       "name": "Evoluir Peca para v2 preservando contrato BrandTheme e identidade nativa",
       "output_contracts": [
-        "N04N04ImplementarV2IR@1.0.0"
+        "N04ImplementarV2IR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/motion-style/library/${TEMA}.tsx')",
@@ -515,17 +515,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n04_n04_implementar_v2"
+        "n04_implementar_v2"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n05_n05_avaliar_v2",
+      "id": "n05_avaliar_v2",
       "input_contracts": [
-        "N04N04ImplementarV2IR@1.0.0"
+        "N04ImplementarV2IR@1.0.0"
       ],
       "legacy_id": "n05_avaliar_v2",
       "name": "Validar build Remotion, revisar stills v2 e atribuir nota Depois (0-10)",
       "output_contracts": [
-        "N05N05AvaliarV2IR@1.0.0"
+        "N05AvaliarV2IR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/motion-style/scratch/avaliacao_${TEMA}_v2.json')",
@@ -597,17 +597,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n05_n05_avaliar_v2"
+        "n05_avaliar_v2"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n06_n06_relatorio_auditoria",
+      "id": "n06_relatorio_auditoria",
       "input_contracts": [
-        "N05N05AvaliarV2IR@1.0.0"
+        "N05AvaliarV2IR@1.0.0"
       ],
       "legacy_id": "n06_relatorio_auditoria",
       "name": "Emitir relatorio consolidado Antes vs Depois com justificativa das notas",
       "output_contracts": [
-        "N06N06RelatorioAuditoriaIR@1.0.0"
+        "N06RelatorioAuditoriaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/reports/${DATA}_REPORT_MOTION_AUDIT.md')",
@@ -748,7 +748,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n06_n06_relatorio_auditoria"
+        "n06_relatorio_auditoria"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01VideoRoteiroIR@1.0.0": {
+      "N01VideoRoteiroIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02VideoAtivosIR@1.0.0": {
+      "N02VideoAtivosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01VideoRoteiroIR@1.0.0.valid"
+          "N01VideoRoteiroIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03VideoRenderIR@1.0.0": {
+      "N03VideoRenderIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02VideoAtivosIR@1.0.0.valid"
+          "N02VideoAtivosIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04VideoDistribuicaoIR@1.0.0": {
+      "N04VideoDistribuicaoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03VideoRenderIR@1.0.0.valid"
+          "N03VideoRenderIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05ProvaReproducaoIR@1.0.0": {
+      "N05ProvaReproducaoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04VideoDistribuicaoIR@1.0.0.valid"
+          "N04VideoDistribuicaoIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -186,12 +186,12 @@
       },
       "depends_on": [],
       "execution_type": "subprocess_call",
-      "id": "n01_n01_video_roteiro",
+      "id": "n01_video_roteiro",
       "input_contracts": [],
       "legacy_id": "n01_video_roteiro",
       "name": "P1: Subprocesso legoloop-video-roteiro (Configuracao, Pautas e Roteiro)",
       "output_contracts": [
-        "N01N01VideoRoteiroIR@1.0.0"
+        "N01VideoRoteiroIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('script.json')",
@@ -264,17 +264,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_video_roteiro"
+        "n01_video_roteiro"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n02_video_ativos",
+      "id": "n02_video_ativos",
       "input_contracts": [
-        "N01N01VideoRoteiroIR@1.0.0"
+        "N01VideoRoteiroIR@1.0.0"
       ],
       "legacy_id": "n02_video_ativos",
       "name": "P2: Subprocesso legoloop-video-ativos (Inventario, Elenco Vetorial, Cenarios e Storyboard)",
       "output_contracts": [
-        "N02N02VideoAtivosIR@1.0.0"
+        "N02VideoAtivosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('cenas.json')",
@@ -348,17 +348,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_video_ativos"
+        "n02_video_ativos"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_n03_video_render",
+      "id": "n03_video_render",
       "input_contracts": [
-        "N02N02VideoAtivosIR@1.0.0"
+        "N02VideoAtivosIR@1.0.0"
       ],
       "legacy_id": "n03_video_render",
       "name": "P3: Subprocesso legoloop-video-render (Voz, Whisper, Timeline, Mix e Render 9:16)",
       "output_contracts": [
-        "N03N03VideoRenderIR@1.0.0"
+        "N03VideoRenderIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('render.mp4')",
@@ -433,17 +433,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_video_render"
+        "n03_video_render"
       ],
       "execution_type": "subprocess_call",
-      "id": "n04_n04_video_distribuicao",
+      "id": "n04_video_distribuicao",
       "input_contracts": [
-        "N03N03VideoRenderIR@1.0.0"
+        "N03VideoRenderIR@1.0.0"
       ],
       "legacy_id": "n04_video_distribuicao",
       "name": "P4: Subprocesso legoloop-video-distribuicao (Revisao sem Contexto, Vitrine, Agenda e Publicacao)",
       "output_contracts": [
-        "N04N04VideoDistribuicaoIR@1.0.0"
+        "N04VideoDistribuicaoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('acervo/aprendizado.md')",
@@ -523,17 +523,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_video_distribuicao"
+        "n04_video_distribuicao"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_prova_reproducao",
+      "id": "n05_prova_reproducao",
       "input_contracts": [
-        "N04N04VideoDistribuicaoIR@1.0.0"
+        "N04VideoDistribuicaoIR@1.0.0"
       ],
       "legacy_id": "n05_prova_reproducao",
       "name": "Gate final de prova e reproducao em video real com ritmo no alvo (12 a 21 cortes/min)",
       "output_contracts": [
-        "N05N05ProvaReproducaoIR@1.0.0"
+        "N05ProvaReproducaoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -682,7 +682,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n05_n05_prova_reproducao"
+        "n05_prova_reproducao"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

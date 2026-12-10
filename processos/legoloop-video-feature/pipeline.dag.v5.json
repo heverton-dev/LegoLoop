@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01CapturaMobileIR@1.0.0": {
+      "N01CapturaMobileIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02VozETimeline3atosIR@1.0.0": {
+      "N02VozETimeline3atosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01CapturaMobileIR@1.0.0.valid"
+          "N01CapturaMobileIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03RenderMuxProbe9x16IR@1.0.0": {
+      "N03RenderMuxProbe9x16IR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02VozETimeline3atosIR@1.0.0.valid"
+          "N02VozETimeline3atosIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -164,12 +164,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_captura_mobile",
+      "id": "n01_captura_mobile",
       "input_contracts": [],
       "legacy_id": "n01_captura_mobile",
       "name": "Capturar estados antes e depois da funcionalidade em viewport mobile 390x844 @2x",
       "output_contracts": [
-        "N01N01CapturaMobileIR@1.0.0"
+        "N01CapturaMobileIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -253,17 +253,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_captura_mobile"
+        "n01_captura_mobile"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_voz_e_timeline_3atos",
+      "id": "n02_voz_e_timeline_3atos",
       "input_contracts": [
-        "N01N01CapturaMobileIR@1.0.0"
+        "N01CapturaMobileIR@1.0.0"
       ],
       "legacy_id": "n02_voz_e_timeline_3atos",
       "name": "Sintetizar narracao PT-BR 48kHz e derivar timeline de 3 atos em 30fps (15 a 30s)",
       "output_contracts": [
-        "N02N02VozETimeline3atosIR@1.0.0"
+        "N02VozETimeline3atosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -349,17 +349,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_voz_e_timeline_3atos"
+        "n02_voz_e_timeline_3atos"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_render_mux_probe_9x16",
+      "id": "n03_render_mux_probe_9x16",
       "input_contracts": [
-        "N02N02VozETimeline3atosIR@1.0.0"
+        "N02VozETimeline3atosIR@1.0.0"
       ],
       "legacy_id": "n03_render_mux_probe_9x16",
       "name": "Renderizar VideoFeature9x16 em Remotion, aplicar mux ducking FFmpeg e validar via ffprobe",
       "output_contracts": [
-        "N03N03RenderMuxProbe9x16IR@1.0.0"
+        "N03RenderMuxProbe9x16IR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -507,7 +507,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_render_mux_probe_9x16"
+        "n03_render_mux_probe_9x16"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

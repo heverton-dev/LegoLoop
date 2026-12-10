@@ -1,26 +1,26 @@
 [
   {
     "legacy_id": "n01_resolver_alvo",
-    "id": "n01_n01_resolver_alvo"
+    "id": "n01_resolver_alvo"
   },
   {
     "legacy_id": "n02_extrair_ast_metricas",
-    "id": "n02_n02_extrair_ast_metricas"
+    "id": "n02_extrair_ast_metricas"
   },
   {
     "legacy_id": "n03_auditar_governanca",
-    "id": "n03_n03_auditar_governanca"
+    "id": "n03_auditar_governanca"
   },
   {
     "legacy_id": "n04_sintetizar_dag_reverso",
-    "id": "n04_n04_sintetizar_dag_reverso"
+    "id": "n04_sintetizar_dag_reverso"
   },
   {
     "legacy_id": "n05_sintetizar_triade_motion",
-    "id": "n05_n05_sintetizar_triade_motion"
+    "id": "n05_sintetizar_triade_motion"
   },
   {
     "legacy_id": "n06_compilar_relatorio_final",
-    "id": "n06_n06_compilar_relatorio_final"
+    "id": "n06_compilar_relatorio_final"
   }
 ]

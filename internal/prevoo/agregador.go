@@ -10,6 +10,7 @@ import (
 
 	"github.com/heverton-dev/LegoLoop/internal/caminhos"
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 // AgregarRequisitos consolida listas de requisitos em um conjunto único ordenado por nome.
@@ -58,6 +59,10 @@ func CarregarRequisitosDeDAGs(caminhos ...string) ([]dag.Requisito, error) {
 		b, err := os.ReadFile(cam)
 		if err != nil {
 			return nil, fmt.Errorf("prevoo: ler dag %s: %w", cam, err)
+		}
+		b, err = dagbruto.DoLegado(b)
+		if err != nil {
+			return nil, fmt.Errorf("prevoo: ler v5 %s: %w", cam, err)
 		}
 		var d dag.DAG
 		if err := json.Unmarshal(b, &d); err != nil {

@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N00ConfirmarModoIR@1.1.0": {
+      "N01ConfirmarModoIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N01StudioDiscoveryIR@1.1.0": {
+      "N02StudioDiscoveryIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N00ConfirmarModoIR@1.1.0.valid"
+          "N01ConfirmarModoIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N02StudioArchitectIR@1.1.0": {
+      "N03StudioArchitectIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N01StudioDiscoveryIR@1.1.0.valid"
+          "N02StudioDiscoveryIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N05AuditoriaUiuxIR@1.1.0": {
+      "N04AuditoriaUiuxIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N02StudioArchitectIR@1.1.0.valid"
+          "N03StudioArchitectIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N06AuditoriaCiberIR@1.1.0": {
+      "N05AuditoriaCiberIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N05AuditoriaUiuxIR@1.1.0.valid"
+          "N04AuditoriaUiuxIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N07AuditoriaEstresseIR@1.1.0": {
+      "N06AuditoriaEstresseIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N06AuditoriaCiberIR@1.1.0.valid"
+          "N05AuditoriaCiberIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -128,7 +128,7 @@
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N07AuditoriaEstresseIR@1.1.0.valid"
+          "N06AuditoriaEstresseIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -136,15 +136,15 @@
           "checksum_sha256"
         ]
       },
-      "N08N08StudioDeployIR@1.1.0": {
+      "N08StudioDeployIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N05AuditoriaUiuxIR@1.1.0.valid",
-          "N05N06AuditoriaCiberIR@1.1.0.valid",
-          "N06N07AuditoriaEstresseIR@1.1.0.valid",
+          "N04AuditoriaUiuxIR@1.1.0.valid",
+          "N05AuditoriaCiberIR@1.1.0.valid",
+          "N06AuditoriaEstresseIR@1.1.0.valid",
           "N07N07bCadernoAuditoriaIR@1.1.0.valid"
         ],
         "provisional": true,
@@ -153,13 +153,13 @@
           "checksum_sha256"
         ]
       },
-      "N09N09SmokeProducaoIR@1.1.0": {
+      "N09SmokeProducaoIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N08N08StudioDeployIR@1.1.0.valid"
+          "N08StudioDeployIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -167,13 +167,13 @@
           "checksum_sha256"
         ]
       },
-      "N10N10CatalogoIR@1.1.0": {
+      "N10CatalogoIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N09N09SmokeProducaoIR@1.1.0.valid"
+          "N09SmokeProducaoIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -275,12 +275,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n00_confirmar_modo",
+      "id": "n01_confirmar_modo",
       "input_contracts": [],
       "legacy_id": "n00_confirmar_modo",
       "name": "Confere MODO.json: so o modo harness segue neste Processo",
       "output_contracts": [
-        "N01N00ConfirmarModoIR@1.1.0"
+        "N01ConfirmarModoIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -375,17 +375,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n00_confirmar_modo"
+        "n01_confirmar_modo"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n01_studio_discovery",
+      "id": "n02_studio_discovery",
       "input_contracts": [
-        "N01N00ConfirmarModoIR@1.1.0"
+        "N01ConfirmarModoIR@1.1.0"
       ],
       "legacy_id": "n01_studio_discovery",
       "name": "Prepara a onda: adapta Processo canonizado ou executa descoberta local conforme MODO.json",
       "output_contracts": [
-        "N02N01StudioDiscoveryIR@1.1.0"
+        "N02StudioDiscoveryIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -474,17 +474,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n01_studio_discovery"
+        "n02_studio_discovery"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_n02_studio_architect",
+      "id": "n03_studio_architect",
       "input_contracts": [
-        "N02N01StudioDiscoveryIR@1.1.0"
+        "N02StudioDiscoveryIR@1.1.0"
       ],
       "legacy_id": "n02_studio_architect",
       "name": "Fabricacao de cada app da onda pelo legoloop-studio-architect, um app por vez",
       "output_contracts": [
-        "N03N02StudioArchitectIR@1.1.0"
+        "N03StudioArchitectIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -567,17 +567,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n02_studio_architect"
+        "n03_studio_architect"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n05_auditoria_uiux",
+      "id": "n04_auditoria_uiux",
       "input_contracts": [
-        "N03N02StudioArchitectIR@1.1.0"
+        "N03StudioArchitectIR@1.1.0"
       ],
       "legacy_id": "n05_auditoria_uiux",
       "name": "Auditoria de UI/UX do pacote",
       "output_contracts": [
-        "N04N05AuditoriaUiuxIR@1.1.0"
+        "N04AuditoriaUiuxIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -669,17 +669,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n05_auditoria_uiux"
+        "n04_auditoria_uiux"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n06_auditoria_ciber",
+      "id": "n05_auditoria_ciber",
       "input_contracts": [
-        "N04N05AuditoriaUiuxIR@1.1.0"
+        "N04AuditoriaUiuxIR@1.1.0"
       ],
       "legacy_id": "n06_auditoria_ciber",
       "name": "Auditoria de ciberseguranca do pacote",
       "output_contracts": [
-        "N05N06AuditoriaCiberIR@1.1.0"
+        "N05AuditoriaCiberIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -771,17 +771,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n06_auditoria_ciber"
+        "n05_auditoria_ciber"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n07_auditoria_estresse",
+      "id": "n06_auditoria_estresse",
       "input_contracts": [
-        "N05N06AuditoriaCiberIR@1.1.0"
+        "N05AuditoriaCiberIR@1.1.0"
       ],
       "legacy_id": "n07_auditoria_estresse",
       "name": "Auditoria de estresse, reinicio e backup do pacote",
       "output_contracts": [
-        "N06N07AuditoriaEstresseIR@1.1.0"
+        "N06AuditoriaEstresseIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -873,12 +873,12 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n07_auditoria_estresse"
+        "n06_auditoria_estresse"
       ],
       "execution_type": "deterministic",
       "id": "n07_n07b_caderno_auditoria",
       "input_contracts": [
-        "N06N07AuditoriaEstresseIR@1.1.0"
+        "N06AuditoriaEstresseIR@1.1.0"
       ],
       "legacy_id": "n07b_caderno_auditoria",
       "name": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001)",
@@ -967,23 +967,23 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n05_auditoria_uiux",
-        "n05_n06_auditoria_ciber",
-        "n06_n07_auditoria_estresse",
+        "n04_auditoria_uiux",
+        "n05_auditoria_ciber",
+        "n06_auditoria_estresse",
         "n07_n07b_caderno_auditoria"
       ],
       "execution_type": "subprocess_call",
-      "id": "n08_n08_studio_deploy",
+      "id": "n08_studio_deploy",
       "input_contracts": [
-        "N04N05AuditoriaUiuxIR@1.1.0",
-        "N05N06AuditoriaCiberIR@1.1.0",
-        "N06N07AuditoriaEstresseIR@1.1.0",
+        "N04AuditoriaUiuxIR@1.1.0",
+        "N05AuditoriaCiberIR@1.1.0",
+        "N06AuditoriaEstresseIR@1.1.0",
         "N07N07bCadernoAuditoriaIR@1.1.0"
       ],
       "legacy_id": "n08_studio_deploy",
       "name": "Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar)",
       "output_contracts": [
-        "N08N08StudioDeployIR@1.1.0"
+        "N08StudioDeployIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1073,17 +1073,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n08_n08_studio_deploy"
+        "n08_studio_deploy"
       ],
       "execution_type": "deterministic",
-      "id": "n09_n09_smoke_producao",
+      "id": "n09_smoke_producao",
       "input_contracts": [
-        "N08N08StudioDeployIR@1.1.0"
+        "N08StudioDeployIR@1.1.0"
       ],
       "legacy_id": "n09_smoke_producao",
       "name": "Smoke test em producao: HTTPS 200, certificado e rota Traefik",
       "output_contracts": [
-        "N09N09SmokeProducaoIR@1.1.0"
+        "N09SmokeProducaoIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1177,17 +1177,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n09_n09_smoke_producao"
+        "n09_smoke_producao"
       ],
       "execution_type": "deterministic",
-      "id": "n10_n10_catalogo",
+      "id": "n10_catalogo",
       "input_contracts": [
-        "N09N09SmokeProducaoIR@1.1.0"
+        "N09SmokeProducaoIR@1.1.0"
       ],
       "legacy_id": "n10_catalogo",
       "name": "Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json",
       "output_contracts": [
-        "N10N10CatalogoIR@1.1.0"
+        "N10CatalogoIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1338,7 +1338,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n10_n10_catalogo"
+        "n10_catalogo"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

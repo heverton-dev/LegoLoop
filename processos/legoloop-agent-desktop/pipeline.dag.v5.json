@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01DiagnosticoAdaptadorIR@2.2.0": {
+      "N01DiagnosticoAdaptadorIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02DescobertaSuperficiesIR@2.2.0": {
+      "N02DescobertaSuperficiesIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01DiagnosticoAdaptadorIR@2.2.0.valid"
+          "N01DiagnosticoAdaptadorIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03PosicionamentoFocoIR@2.2.0": {
+      "N03PosicionamentoFocoIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02DescobertaSuperficiesIR@2.2.0.valid"
+          "N02DescobertaSuperficiesIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04InspecaoAcessibilidadeIR@2.2.0": {
+      "N04InspecaoAcessibilidadeIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03PosicionamentoFocoIR@2.2.0.valid"
+          "N03PosicionamentoFocoIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05ExecucaoSemanticaIR@2.2.0": {
+      "N05ExecucaoSemanticaIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04InspecaoAcessibilidadeIR@2.2.0.valid"
+          "N04InspecaoAcessibilidadeIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06VerificacaoFechamentoIR@2.2.0": {
+      "N06VerificacaoFechamentoIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N05ExecucaoSemanticaIR@2.2.0.valid"
+          "N05ExecucaoSemanticaIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -186,12 +186,12 @@
       },
       "depends_on": [],
       "execution_type": "agentic_cluster",
-      "id": "n01_n01_diagnostico_adaptador",
+      "id": "n01_diagnostico_adaptador",
       "input_contracts": [],
       "legacy_id": "n01_diagnostico_adaptador",
       "name": "Diagnóstico do Adaptador e Permissões",
       "output_contracts": [
-        "N01N01DiagnosticoAdaptadorIR@2.2.0"
+        "N01DiagnosticoAdaptadorIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('status_adaptador.json')",
@@ -253,17 +253,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_diagnostico_adaptador"
+        "n01_diagnostico_adaptador"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_descoberta_superficies",
+      "id": "n02_descoberta_superficies",
       "input_contracts": [
-        "N01N01DiagnosticoAdaptadorIR@2.2.0"
+        "N01DiagnosticoAdaptadorIR@2.2.0"
       ],
       "legacy_id": "n02_descoberta_superficies",
       "name": "Descoberta de Superfícies e Janelas Ativas",
       "output_contracts": [
-        "N02N02DescobertaSuperficiesIR@2.2.0"
+        "N02DescobertaSuperficiesIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('janelas_ativas.json')",
@@ -331,17 +331,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_descoberta_superficies"
+        "n02_descoberta_superficies"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n03_n03_posicionamento_foco",
+      "id": "n03_posicionamento_foco",
       "input_contracts": [
-        "N02N02DescobertaSuperficiesIR@2.2.0"
+        "N02DescobertaSuperficiesIR@2.2.0"
       ],
       "legacy_id": "n03_posicionamento_foco",
       "name": "Foco e Posicionamento de Janela",
       "output_contracts": [
-        "N03N03PosicionamentoFocoIR@2.2.0"
+        "N03PosicionamentoFocoIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('foco_confirmado.json')",
@@ -408,17 +408,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n03_n03_posicionamento_foco"
+        "n03_posicionamento_foco"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n04_n04_inspecao_acessibilidade",
+      "id": "n04_inspecao_acessibilidade",
       "input_contracts": [
-        "N03N03PosicionamentoFocoIR@2.2.0"
+        "N03PosicionamentoFocoIR@2.2.0"
       ],
       "legacy_id": "n04_inspecao_acessibilidade",
       "name": "Captura da Árvore de Acessibilidade",
       "output_contracts": [
-        "N04N04InspecaoAcessibilidadeIR@2.2.0"
+        "N04InspecaoAcessibilidadeIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('arvore_acessibilidade.json')",
@@ -485,17 +485,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n04_n04_inspecao_acessibilidade"
+        "n04_inspecao_acessibilidade"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n05_n05_execucao_semantica",
+      "id": "n05_execucao_semantica",
       "input_contracts": [
-        "N04N04InspecaoAcessibilidadeIR@2.2.0"
+        "N04InspecaoAcessibilidadeIR@2.2.0"
       ],
       "legacy_id": "n05_execucao_semantica",
       "name": "Execução Semântica sobre Referências Estáveis",
       "output_contracts": [
-        "N05N05ExecucaoSemanticaIR@2.2.0"
+        "N05ExecucaoSemanticaIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('resultado_acao.json')",
@@ -563,17 +563,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n05_n05_execucao_semantica"
+        "n05_execucao_semantica"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n06_n06_verificacao_fechamento",
+      "id": "n06_verificacao_fechamento",
       "input_contracts": [
-        "N05N05ExecucaoSemanticaIR@2.2.0"
+        "N05ExecucaoSemanticaIR@2.2.0"
       ],
       "legacy_id": "n06_verificacao_fechamento",
       "name": "Reinspeção e Confirmação de Estado Final",
       "output_contracts": [
-        "N06N06VerificacaoFechamentoIR@2.2.0"
+        "N06VerificacaoFechamentoIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('relatorio_desktop.json')",
@@ -709,7 +709,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n06_n06_verificacao_fechamento"
+        "n06_verificacao_fechamento"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

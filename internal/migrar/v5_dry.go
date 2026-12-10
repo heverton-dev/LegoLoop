@@ -8,6 +8,7 @@ import (
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 // ValidoPython indica o resultado do oráculo Python no relatório.
@@ -32,6 +33,9 @@ type RelatorioV5 struct {
 func SimularV5(dir, slug string) (RelatorioV5, []byte, error) {
 	b, err := os.ReadFile(filepath.Join(dir, slug, nomeDagProcesso))
 	if err != nil {
+		return RelatorioV5{}, nil, err
+	}
+	if b, err = dagbruto.DoLegado(b); err != nil {
 		return RelatorioV5{}, nil, err
 	}
 	var d dag.DAG

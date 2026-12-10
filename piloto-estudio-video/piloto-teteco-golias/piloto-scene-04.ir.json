@@ -1,9 +1,0 @@
-{
-  "scene_index": 4,
-  "attempt": 2,
-  "transition_mode": "cadeia_continua_c3_exit",
-  "input_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c3-exit-704.png",
-  "reference_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-ref-native-704.png",
-  "prompt_compiled": "Cena 4 cadeia continua de C3: sem corte de camera; Golias joga folha fora com patada e fala orgulhoso em PT-BR (1s-5.5s); Teteco sorri de boca fechada inclinando cabeca ao fim.",
-  "video_file": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c4-chain_raw.mp4"
-}

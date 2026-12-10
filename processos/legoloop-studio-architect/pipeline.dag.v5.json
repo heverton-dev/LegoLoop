@@ -48,7 +48,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ClassificarIR@1.0.0": {
+      "N01ClassificarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -62,13 +62,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02EspecificarIR@1.0.0": {
+      "N02EspecificarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ClassificarIR@1.0.0.valid"
+          "N01ClassificarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -76,13 +76,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03FundacaoIR@1.0.0": {
+      "N03FundacaoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02EspecificarIR@1.0.0.valid"
+          "N02EspecificarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -90,13 +90,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04FatiasIR@1.0.0": {
+      "N04FatiasIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03FundacaoIR@1.0.0.valid"
+          "N03FundacaoIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -104,13 +104,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05GateEPacoteIR@1.0.0": {
+      "N05GateEPacoteIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04FatiasIR@1.0.0.valid"
+          "N04FatiasIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -216,12 +216,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_classificar",
+      "id": "n01_classificar",
       "input_contracts": [],
       "legacy_id": "n01_classificar",
       "name": "Classificação do porte: o porte declarado decide o motor de persistência e a carga lazy das referências",
       "output_contracts": [
-        "N01N01ClassificarIR@1.0.0"
+        "N01ClassificarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -316,17 +316,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_classificar"
+        "n01_classificar"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_especificar",
+      "id": "n02_especificar",
       "input_contracts": [
-        "N01N01ClassificarIR@1.0.0"
+        "N01ClassificarIR@1.0.0"
       ],
       "legacy_id": "n02_especificar",
       "name": "Especificação antes do código: o modelo escreve especificacao.md e o aprovo do operador entra no n03 (APROVADO_POR)",
       "output_contracts": [
-        "N02N02EspecificarIR@1.0.0"
+        "N02EspecificarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('especificacao.md') \u0026\u0026 exit_code == 0",
@@ -427,17 +427,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_especificar"
+        "n02_especificar"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_fundacao",
+      "id": "n03_fundacao",
       "input_contracts": [
-        "N02N02EspecificarIR@1.0.0"
+        "N02EspecificarIR@1.0.0"
       ],
       "legacy_id": "n03_fundacao",
       "name": "Fundação: grava o aprovo do operador (APROVADO_POR), valida a especificação e cria os 5 templates e internal/platform/ sem sobrescrever",
       "output_contracts": [
-        "N03N03FundacaoIR@1.0.0"
+        "N03FundacaoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -546,17 +546,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n03_n03_fundacao"
+        "n03_fundacao"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n04_n04_fatias",
+      "id": "n04_fatias",
       "input_contracts": [
-        "N03N03FundacaoIR@1.0.0"
+        "N03FundacaoIR@1.0.0"
       ],
       "legacy_id": "n04_fatias",
       "name": "Implementação por fatia vertical internal/\u003cdominio\u003e/, cmd/server/main.go, Dockerfile, go.mod (Go 1.24+), studio-app.json alinhado e Quality Gate verde",
       "output_contracts": [
-        "N04N04FatiasIR@1.0.0"
+        "N04FatiasIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('fatias.json') \u0026\u0026 has_pattern('fatias.json', '\"status\":\\s*\"aprovado\"') \u0026\u0026 !has_pattern('fatias.json', '\"status\":\\s*\"reprovado\"') \u0026\u0026 file_exists('.env.example') \u0026\u0026 file_exists('build.bat') \u0026\u0026 file_exists('build.sh') \u0026\u0026 file_exists('COMO_INSTALAR.md')",
@@ -689,17 +689,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_fatias"
+        "n04_fatias"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_gate_e_pacote",
+      "id": "n05_gate_e_pacote",
       "input_contracts": [
-        "N04N04FatiasIR@1.0.0"
+        "N04FatiasIR@1.0.0"
       ],
       "legacy_id": "n05_gate_e_pacote",
       "name": "Quality Gate de 13 checks e empacotamento de studio-\u003cpalavra\u003e.zip sem pasta wrapper",
       "output_contracts": [
-        "N05N05GateEPacoteIR@1.0.0"
+        "N05GateEPacoteIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -856,7 +856,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n05_n05_gate_e_pacote"
+        "n05_gate_e_pacote"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

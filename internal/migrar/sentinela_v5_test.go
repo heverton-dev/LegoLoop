@@ -17,7 +17,7 @@ func docPilotoV5(t *testing.T) []byte {
 	if err != nil {
 		t.Fatal(err)
 	}
-	b, err := os.ReadFile(filepath.Join(raizRepositorio, "processos", piloto, nomeDagProcesso))
+	b, err := os.ReadFile(caminhoDoLegado(filepath.Join(raizRepositorio, "processos", piloto)))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -10,6 +10,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 func verificarProcessosCompletos(raiz string) []Violacao {
@@ -308,6 +310,9 @@ func verificarComandosExclusivosSO(raiz string) []Violacao {
 		rel := caminhoRelativo(raiz, arq)
 		dados, err := os.ReadFile(arq)
 		if err != nil {
+			continue
+		}
+		if dados, err = dagbruto.DoLegado(dados); err != nil {
 			continue
 		}
 		var bruto dagComandosBruto

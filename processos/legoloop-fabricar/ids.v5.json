@@ -1,30 +1,30 @@
 [
   {
     "legacy_id": "n01_entrevista_escopo",
-    "id": "n01_n01_entrevista_escopo"
+    "id": "n01_entrevista_escopo"
   },
   {
     "legacy_id": "n02_inventario_local",
-    "id": "n02_n02_inventario_local"
+    "id": "n02_inventario_local"
   },
   {
     "legacy_id": "n03_curadoria_fronteira",
-    "id": "n03_n03_curadoria_fronteira"
+    "id": "n03_curadoria_fronteira"
   },
   {
     "legacy_id": "n04_fusao_aptidao",
-    "id": "n04_n04_fusao_aptidao"
+    "id": "n04_fusao_aptidao"
   },
   {
     "legacy_id": "n05_composicao_dag",
-    "id": "n05_n05_composicao_dag"
+    "id": "n05_composicao_dag"
   },
   {
     "legacy_id": "n06_sg_aprovacao",
-    "id": "n06_n06_sg_aprovacao"
+    "id": "n06_sg_aprovacao"
   },
   {
     "legacy_id": "n07_projecao_cofre",
-    "id": "n07_n07_projecao_cofre"
+    "id": "n07_projecao_cofre"
   }
 ]

@@ -1,35 +1,35 @@
 [
   {
     "legacy_id": "n00_confirmar_modo",
-    "id": "n01_n00_confirmar_modo"
+    "id": "n01_confirmar_modo"
   },
   {
     "legacy_id": "n01_browser_automation",
-    "id": "n02_n01_browser_automation"
+    "id": "n02_browser_automation"
   },
   {
     "legacy_id": "n02_studio_discovery",
-    "id": "n03_n02_studio_discovery"
+    "id": "n03_studio_discovery"
   },
   {
     "legacy_id": "n03_studio_creator",
-    "id": "n04_n03_studio_creator"
+    "id": "n04_studio_creator"
   },
   {
     "legacy_id": "n04_gate_architect",
-    "id": "n05_n04_gate_architect"
+    "id": "n05_gate_architect"
   },
   {
     "legacy_id": "n05_auditoria_uiux",
-    "id": "n06_n05_auditoria_uiux"
+    "id": "n06_auditoria_uiux"
   },
   {
     "legacy_id": "n06_auditoria_ciber",
-    "id": "n07_n06_auditoria_ciber"
+    "id": "n07_auditoria_ciber"
   },
   {
     "legacy_id": "n07_auditoria_estresse",
-    "id": "n08_n07_auditoria_estresse"
+    "id": "n08_auditoria_estresse"
   },
   {
     "legacy_id": "n07b_caderno_auditoria",
@@ -37,14 +37,14 @@
   },
   {
     "legacy_id": "n08_studio_deploy",
-    "id": "n10_n08_studio_deploy"
+    "id": "n10_studio_deploy"
   },
   {
     "legacy_id": "n09_smoke_producao",
-    "id": "n11_n09_smoke_producao"
+    "id": "n11_smoke_producao"
   },
   {
     "legacy_id": "n10_catalogo",
-    "id": "n12_n10_catalogo"
+    "id": "n12_catalogo"
   }
 ]

@@ -1,14 +1,14 @@
 [
   {
     "legacy_id": "n01_diagnostico",
-    "id": "n01_n01_diagnostico"
+    "id": "n01_diagnostico"
   },
   {
     "legacy_id": "n02_elevar_peca",
-    "id": "n02_n02_elevar_peca"
+    "id": "n02_elevar_peca"
   },
   {
     "legacy_id": "n03_aplicar_gate",
-    "id": "n03_n03_aplicar_gate"
+    "id": "n03_aplicar_gate"
   }
 ]

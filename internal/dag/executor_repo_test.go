@@ -60,9 +60,9 @@ func validarDAGDoRepositorio(t *testing.T, caminho string) {
 	if err != nil {
 		t.Fatalf("erro ao ler %s: %v", caminho, err)
 	}
-	d, err := Parse(dados)
+	d, err := Ler(dados)
 	if err != nil {
-		t.Fatalf("Parse falhou em %s: %v", caminho, err)
+		t.Fatalf("Ler falhou em %s: %v", caminho, err)
 	}
 	if err := d.ValidarExecutores(); err != nil {
 		t.Errorf("ValidarExecutores falhou em %s: %v", caminho, err)

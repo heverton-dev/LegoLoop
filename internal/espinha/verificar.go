@@ -287,11 +287,17 @@ func verificarDAGs(raiz string) []Violacao {
 	return vs
 }
 
+// pastaBackupSwap guarda o DAG legado depois do swap para v5. Não é um Processo e a coleta a pula.
+const pastaBackupSwap = ".legoloop-bak"
+
 func coletarDAGsProcessos(dirProc string) ([]string, error) {
 	var lista []string
 	err := filepath.WalkDir(dirProc, func(caminho string, d fs.DirEntry, e error) error {
 		if e != nil {
 			return e
+		}
+		if d.IsDir() && d.Name() == pastaBackupSwap {
+			return filepath.SkipDir
 		}
 		if !d.IsDir() && strings.HasSuffix(d.Name(), ".dag.json") {
 			lista = append(lista, caminho)

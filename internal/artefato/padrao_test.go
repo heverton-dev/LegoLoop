@@ -46,7 +46,7 @@ func TestDAGsDoCicloContinuamValidos(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if _, err := dag.Parse(b); err != nil {
+		if _, err := dag.Ler(b); err != nil {
 			t.Errorf("%s: %v", nome, err)
 		}
 	}

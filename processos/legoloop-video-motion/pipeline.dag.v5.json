@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01SilenceClockIR@1.0.0": {
+      "N01SilenceClockIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02PunchDetectorIR@1.0.0": {
+      "N02PunchDetectorIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01SilenceClockIR@1.0.0.valid"
+          "N01SilenceClockIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03AssetSynthesisIR@1.0.0": {
+      "N03AssetSynthesisIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02PunchDetectorIR@1.0.0.valid"
+          "N02PunchDetectorIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04KineticTypographyIR@1.0.0": {
+      "N04KineticTypographyIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03AssetSynthesisIR@1.0.0.valid"
+          "N03AssetSynthesisIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N053dGlassTicketsIR@1.0.0": {
+      "N053dGlassTicketsIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04KineticTypographyIR@1.0.0.valid"
+          "N04KineticTypographyIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06MultiAspectRenderIR@1.0.0": {
+      "N06MultiAspectRenderIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N053dGlassTicketsIR@1.0.0.valid"
+          "N053dGlassTicketsIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -203,12 +203,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_silence_clock",
+      "id": "n01_silence_clock",
       "input_contracts": [],
       "legacy_id": "n01_silence_clock",
       "name": "Detecção de Silêncios e Fatiamento de Pausas com Folga de 40ms",
       "output_contracts": [
-        "N01N01SilenceClockIR@1.0.0"
+        "N01SilenceClockIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/videomotion/words.json')",
@@ -300,17 +300,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_silence_clock"
+        "n01_silence_clock"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_punch_detector",
+      "id": "n02_punch_detector",
       "input_contracts": [
-        "N01N01SilenceClockIR@1.0.0"
+        "N01SilenceClockIR@1.0.0"
       ],
       "legacy_id": "n02_punch_detector",
       "name": "Detecção de Palavras de Impacto e RMS de Punch Visual",
       "output_contracts": [
-        "N02N02PunchDetectorIR@1.0.0"
+        "N02PunchDetectorIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/videomotion/punched_words.json')",
@@ -405,17 +405,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_punch_detector"
+        "n02_punch_detector"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_asset_synthesis",
+      "id": "n03_asset_synthesis",
       "input_contracts": [
-        "N02N02PunchDetectorIR@1.0.0"
+        "N02PunchDetectorIR@1.0.0"
       ],
       "legacy_id": "n03_asset_synthesis",
       "name": "Síntese de Ilustrações Vetoriais SVG e Cartões 3D",
       "output_contracts": [
-        "N03N03AssetSynthesisIR@1.0.0"
+        "N03AssetSynthesisIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/videomotion/assets')",
@@ -510,17 +510,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_asset_synthesis"
+        "n03_asset_synthesis"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_kinetic_typography",
+      "id": "n04_kinetic_typography",
       "input_contracts": [
-        "N03N03AssetSynthesisIR@1.0.0"
+        "N03AssetSynthesisIR@1.0.0"
       ],
       "legacy_id": "n04_kinetic_typography",
       "name": "Tipografia Cinética Anton com Realce e Efeito Mola",
       "output_contracts": [
-        "N04N04KineticTypographyIR@1.0.0"
+        "N04KineticTypographyIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/videomotion/typography.json')",
@@ -615,17 +615,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_kinetic_typography"
+        "n04_kinetic_typography"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_3d_glass_tickets",
+      "id": "n05_3d_glass_tickets",
       "input_contracts": [
-        "N04N04KineticTypographyIR@1.0.0"
+        "N04KineticTypographyIR@1.0.0"
       ],
       "legacy_id": "n05_3d_glass_tickets",
       "name": "Renderização dos Cartões de Vidro com Oclusão Tridimensional",
       "output_contracts": [
-        "N05N053dGlassTicketsIR@1.0.0"
+        "N053dGlassTicketsIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/videomotion/tickets')",
@@ -720,17 +720,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n05_3d_glass_tickets"
+        "n05_3d_glass_tickets"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n06_multi_aspect_render",
+      "id": "n06_multi_aspect_render",
       "input_contracts": [
-        "N05N053dGlassTicketsIR@1.0.0"
+        "N053dGlassTicketsIR@1.0.0"
       ],
       "legacy_id": "n06_multi_aspect_render",
       "name": "Composição Multi-Aspecto (9:16 vertical e 16:9 widescreen)",
       "output_contracts": [
-        "N06N06MultiAspectRenderIR@1.0.0"
+        "N06MultiAspectRenderIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('dist/motion_render.mp4')",
@@ -885,7 +885,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n06_n06_multi_aspect_render"
+        "n06_multi_aspect_render"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

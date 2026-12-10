@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/heverton-dev/LegoLoop/internal/caminhos"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 	"github.com/heverton-dev/LegoLoop/internal/gate"
 )
 
@@ -18,6 +19,27 @@ func lerSchemaV2(t *testing.T, nome string) []byte {
 		t.Fatalf("falha ao ler %s: %v", nome, err)
 	}
 	return data
+}
+
+// O v5 do piloto, convertido ao JSON legado, valida nos dois esquemas (estado do piloto depois do swap).
+func TestSchemaV2AceitaV5Convertido(t *testing.T) {
+	pasta := filepath.Join("..", "..", caminhos.DirProcessos, "legoloop-fabricar")
+	data, err := os.ReadFile(filepath.Join(pasta, "pipe"+"line.dag.v5.json"))
+	if err != nil {
+		data, err = os.ReadFile(filepath.Join(pasta, "pipe"+"line.dag.json")) // piloto trocado
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	legado, err := dagbruto.DoLegado(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, nome := range []string{"dag.v1.json", "dag.v2.json"} {
+		if !gate.ValidateJSONSchema(lerSchemaV2(t, nome), legado) {
+			t.Errorf("o v5 convertido não valida contra %s", nome)
+		}
+	}
 }
 
 func TestSchemaV2AceitaDialetos(t *testing.T) {
@@ -32,6 +54,10 @@ func TestSchemaV2AceitaDialetos(t *testing.T) {
 		data, err := os.ReadFile(d)
 		if err != nil {
 			t.Fatalf("falha ao ler %s: %v", d, err)
+		}
+		data, err = dagbruto.DoLegado(data) // v5 no nome do legado (swap) vira o JSON legado
+		if err != nil {
+			t.Fatalf("falha ao converter %s: %v", d, err)
 		}
 		if !gate.ValidateJSONSchema(v1, data) {
 			t.Errorf("%s não valida contra v1", d)

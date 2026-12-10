@@ -52,7 +52,25 @@ func copiaDoPiloto(t *testing.T) (string, string) {
 			t.Fatal(err)
 		}
 	}
+	restaurarEstadoLegado(t, origem, destino)
 	return dir, slug
+}
+
+// restaurarEstadoLegado devolve a cópia ao estado "legado no caminho e v5 ao lado" quando o acervo
+// de origem está trocado (swap): o v5 está no caminho do legado e o legado em .legoloop-bak/.
+func restaurarEstadoLegado(t *testing.T, origem, destino string) {
+	t.Helper()
+	legado := caminhoDoLegado(origem)
+	if legado == filepath.Join(origem, nomeDagProcesso) {
+		return
+	}
+	v5 := mustLer(t, filepath.Join(origem, nomeDagProcesso))
+	if err := os.WriteFile(filepath.Join(destino, nomeDagV5), v5, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(destino, nomeDagProcesso), mustLer(t, legado), 0o644); err != nil {
+		t.Fatal(err)
+	}
 }
 
 func TestSwapV5FazLerDevolverOV5(t *testing.T) {

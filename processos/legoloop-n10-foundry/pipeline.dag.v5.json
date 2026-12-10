@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ContractsAndSchemasIR@1.0.0": {
+      "N01ContractsAndSchemasIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02AndonAndSbarIR@1.0.0": {
+      "N02AndonAndSbarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ContractsAndSchemasIR@1.0.0.valid"
+          "N01ContractsAndSchemasIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03N10FrontierEnginesIR@1.0.0": {
+      "N03N10FrontierEnginesIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02AndonAndSbarIR@1.0.0.valid"
+          "N02AndonAndSbarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04DoubleSurfaceIR@1.0.0": {
+      "N04DoubleSurfaceIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03N10FrontierEnginesIR@1.0.0.valid"
+          "N03N10FrontierEnginesIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -170,12 +170,12 @@
       },
       "depends_on": [],
       "execution_type": "agentic_cluster",
-      "id": "n01_n01_contracts_and_schemas",
+      "id": "n01_contracts_and_schemas",
       "input_contracts": [],
       "legacy_id": "n01_contracts_and_schemas",
       "name": "Saneamento de Schemas e Proveniência de Contexto",
       "output_contracts": [
-        "N01N01ContractsAndSchemasIR@1.0.0"
+        "N01ContractsAndSchemasIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('schemas/dag.v1.json')",
@@ -244,17 +244,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_contracts_and_schemas"
+        "n01_contracts_and_schemas"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_andon_and_sbar",
+      "id": "n02_andon_and_sbar",
       "input_contracts": [
-        "N01N01ContractsAndSchemasIR@1.0.0"
+        "N01ContractsAndSchemasIR@1.0.0"
       ],
       "legacy_id": "n02_andon_and_sbar",
       "name": "Disjuntor Jidoka Andon Cord e Formatador SBAR",
       "output_contracts": [
-        "N02N02AndonAndSbarIR@1.0.0"
+        "N02AndonAndSbarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('internal/runner/retry.go')",
@@ -328,17 +328,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_andon_and_sbar"
+        "n02_andon_and_sbar"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n03_n03_n10_frontier_engines",
+      "id": "n03_n10_frontier_engines",
       "input_contracts": [
-        "N02N02AndonAndSbarIR@1.0.0"
+        "N02AndonAndSbarIR@1.0.0"
       ],
       "legacy_id": "n03_n10_frontier_engines",
       "name": "Motores de Fronteira Industrial N10",
       "output_contracts": [
-        "N03N03N10FrontierEnginesIR@1.0.0"
+        "N03N10FrontierEnginesIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('internal/runner/redteam_blueteam.go')",
@@ -412,17 +412,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n03_n03_n10_frontier_engines"
+        "n03_n10_frontier_engines"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n04_n04_double_surface",
+      "id": "n04_double_surface",
       "input_contracts": [
-        "N03N03N10FrontierEnginesIR@1.0.0"
+        "N03N10FrontierEnginesIR@1.0.0"
       ],
       "legacy_id": "n04_double_surface",
       "name": "Dupla Superfície Autopilot e LegoPress",
       "output_contracts": [
-        "N04N04DoubleSurfaceIR@1.0.0"
+        "N04DoubleSurfaceIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/autopilot.go')",
@@ -565,7 +565,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n04_n04_double_surface"
+        "n04_double_surface"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01FabricarIR@1.0.0": {
+      "N01FabricarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02CanonizarIR@1.0.0": {
+      "N02CanonizarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01FabricarIR@1.0.0.valid"
+          "N01FabricarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03AuditoriaProcessosIR@1.0.0": {
+      "N03AuditoriaProcessosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02CanonizarIR@1.0.0.valid"
+          "N02CanonizarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -154,12 +154,12 @@
       },
       "depends_on": [],
       "execution_type": "subprocess_call",
-      "id": "n01_n01_fabricar",
+      "id": "n01_fabricar",
       "input_contracts": [],
       "legacy_id": "n01_fabricar",
       "name": "Fabricação e projeção do Processo no cofre",
       "output_contracts": [
-        "N01N01FabricarIR@1.0.0"
+        "N01FabricarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('processos/legoloop-fabricar/dag.json')",
@@ -229,17 +229,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_fabricar"
+        "n01_fabricar"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n02_canonizar",
+      "id": "n02_canonizar",
       "input_contracts": [
-        "N01N01FabricarIR@1.0.0"
+        "N01FabricarIR@1.0.0"
       ],
       "legacy_id": "n02_canonizar",
       "name": "Canonização e fechamento do Processo fabricado",
       "output_contracts": [
-        "N02N02CanonizarIR@1.0.0"
+        "N02CanonizarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/fechamento_result.json')",
@@ -311,17 +311,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_canonizar"
+        "n02_canonizar"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_n03_auditoria_processos",
+      "id": "n03_auditoria_processos",
       "input_contracts": [
-        "N02N02CanonizarIR@1.0.0"
+        "N02CanonizarIR@1.0.0"
       ],
       "legacy_id": "n03_auditoria_processos",
       "name": "Auditoria assistida e veredito do Processo fabricado",
       "output_contracts": [
-        "N03N03AuditoriaProcessosIR@1.0.0"
+        "N03AuditoriaProcessosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/04_auditoria_processo_veredito.json')",
@@ -462,7 +462,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_auditoria_processos"
+        "n03_auditoria_processos"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

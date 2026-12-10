@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01PreflightZipIR@1.0.0": {
+      "N01PreflightZipIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02SyncMetadataIR@1.0.0": {
+      "N02SyncMetadataIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01PreflightZipIR@1.0.0.valid"
+          "N01PreflightZipIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03DeployStreamIR@1.0.0": {
+      "N03DeployStreamIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02SyncMetadataIR@1.0.0.valid"
+          "N02SyncMetadataIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04VerifyGatesIR@1.0.0": {
+      "N04VerifyGatesIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03DeployStreamIR@1.0.0.valid"
+          "N03DeployStreamIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05ReceiptIR@1.0.0": {
+      "N05ReceiptIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04VerifyGatesIR@1.0.0.valid"
+          "N04VerifyGatesIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -196,12 +196,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_preflight_zip",
+      "id": "n01_preflight_zip",
       "input_contracts": [],
       "legacy_id": "n01_preflight_zip",
       "name": "Preflight do pacote: extração anti-zip-slip e validação dos 3 artefatos universais",
       "output_contracts": [
-        "N01N01PreflightZipIR@1.0.0"
+        "N01PreflightZipIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -303,17 +303,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_preflight_zip"
+        "n01_preflight_zip"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_sync_metadata",
+      "id": "n02_sync_metadata",
       "input_contracts": [
-        "N01N01PreflightZipIR@1.0.0"
+        "N01PreflightZipIR@1.0.0"
       ],
       "legacy_id": "n02_sync_metadata",
       "name": "Sincronização de metadados e criação idempotente do CNAME Cloudflare antes de qualquer consulta DNS",
       "output_contracts": [
-        "N02N02SyncMetadataIR@1.0.0"
+        "N02SyncMetadataIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -429,17 +429,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_sync_metadata"
+        "n02_sync_metadata"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_deploy_stream",
+      "id": "n03_deploy_stream",
       "input_contracts": [
-        "N02N02SyncMetadataIR@1.0.0"
+        "N02SyncMetadataIR@1.0.0"
       ],
       "legacy_id": "n03_deploy_stream",
       "name": "Envio do .zip e acompanhamento do deploy-job até status done",
       "output_contracts": [
-        "N03N03DeployStreamIR@1.0.0"
+        "N03DeployStreamIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -549,17 +549,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_deploy_stream"
+        "n03_deploy_stream"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_verify_gates",
+      "id": "n04_verify_gates",
       "input_contracts": [
-        "N03N03DeployStreamIR@1.0.0"
+        "N03DeployStreamIR@1.0.0"
       ],
       "legacy_id": "n04_verify_gates",
       "name": "Gates binários de verificação: CF_OLD=0, CF_NEW=1, TLS=0 e HTTP=200",
       "output_contracts": [
-        "N04N04VerifyGatesIR@1.0.0"
+        "N04VerifyGatesIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -659,17 +659,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_verify_gates"
+        "n04_verify_gates"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_receipt",
+      "id": "n05_receipt",
       "input_contracts": [
-        "N04N04VerifyGatesIR@1.0.0"
+        "N04VerifyGatesIR@1.0.0"
       ],
       "legacy_id": "n05_receipt",
       "name": "Emissão do recibo DEPLOY_RECEIPT.json auditável",
       "output_contracts": [
-        "N05N05ReceiptIR@1.0.0"
+        "N05ReceiptIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -819,7 +819,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n05_n05_receipt"
+        "n05_receipt"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

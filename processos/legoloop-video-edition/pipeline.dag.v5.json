@@ -58,7 +58,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01IniciarPrepararIR@1.0.0": {
+      "N01IniciarPrepararIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -72,13 +72,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02TranscricaoAlinhamentoIR@1.0.0": {
+      "N02TranscricaoAlinhamentoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01IniciarPrepararIR@1.0.0.valid"
+          "N01IniciarPrepararIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -86,13 +86,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03DecisaoCortesIR@1.0.0": {
+      "N03DecisaoCortesIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02TranscricaoAlinhamentoIR@1.0.0.valid"
+          "N02TranscricaoAlinhamentoIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -100,13 +100,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04SgRevisaoCorteIR@1.0.0": {
+      "N04SgRevisaoCorteIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03DecisaoCortesIR@1.0.0.valid"
+          "N03DecisaoCortesIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -114,13 +114,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05MotionMapaIR@1.0.0": {
+      "N05MotionMapaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04SgRevisaoCorteIR@1.0.0.valid"
+          "N04SgRevisaoCorteIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -128,13 +128,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06SgRevisaoMotionIR@1.0.0": {
+      "N06SgRevisaoMotionIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N05MotionMapaIR@1.0.0.valid"
+          "N05MotionMapaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -142,13 +142,13 @@
           "checksum_sha256"
         ]
       },
-      "N07N07CameraYunetIR@1.0.0": {
+      "N07CameraYunetIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N06SgRevisaoMotionIR@1.0.0.valid"
+          "N06SgRevisaoMotionIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -156,13 +156,13 @@
           "checksum_sha256"
         ]
       },
-      "N08N08AssetsDownloadIR@1.0.0": {
+      "N08AssetsDownloadIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N06SgRevisaoMotionIR@1.0.0.valid"
+          "N06SgRevisaoMotionIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -170,13 +170,13 @@
           "checksum_sha256"
         ]
       },
-      "N09N09MotionRenderIR@1.0.0": {
+      "N09MotionRenderIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N08N08AssetsDownloadIR@1.0.0.valid"
+          "N08AssetsDownloadIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -184,14 +184,14 @@
           "checksum_sha256"
         ]
       },
-      "N10N10EfeitosSonorosSfxIR@1.0.0": {
+      "N10EfeitosSonorosSfxIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N07N07CameraYunetIR@1.0.0.valid",
-          "N09N09MotionRenderIR@1.0.0.valid"
+          "N07CameraYunetIR@1.0.0.valid",
+          "N09MotionRenderIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -199,13 +199,13 @@
           "checksum_sha256"
         ]
       },
-      "N11N11EntregaFinalHibridaIR@1.0.0": {
+      "N11EntregaFinalHibridaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N10N10EfeitosSonorosSfxIR@1.0.0.valid"
+          "N10EfeitosSonorosSfxIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -213,13 +213,13 @@
           "checksum_sha256"
         ]
       },
-      "N12N12SgEntregaFinalIR@1.0.0": {
+      "N12SgEntregaFinalIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N11N11EntregaFinalHibridaIR@1.0.0.valid"
+          "N11EntregaFinalHibridaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -318,12 +318,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_iniciar_preparar",
+      "id": "n01_iniciar_preparar",
       "input_contracts": [],
       "legacy_id": "n01_iniciar_preparar",
       "name": "Extração de Áudio Linear PCM 48kHz Stereo",
       "output_contracts": [
-        "N01N01IniciarPrepararIR@1.0.0"
+        "N01IniciarPrepararIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav')",
@@ -421,17 +421,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_iniciar_preparar"
+        "n01_iniciar_preparar"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_transcricao_alinhamento",
+      "id": "n02_transcricao_alinhamento",
       "input_contracts": [
-        "N01N01IniciarPrepararIR@1.0.0"
+        "N01IniciarPrepararIR@1.0.0"
       ],
       "legacy_id": "n02_transcricao_alinhamento",
       "name": "Transcrição Fonética WhisperX com Word Timestamps",
       "output_contracts": [
-        "N02N02TranscricaoAlinhamentoIR@1.0.0"
+        "N02TranscricaoAlinhamentoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json')",
@@ -530,17 +530,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_transcricao_alinhamento"
+        "n02_transcricao_alinhamento"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_decisao_cortes",
+      "id": "n03_decisao_cortes",
       "input_contracts": [
-        "N02N02TranscricaoAlinhamentoIR@1.0.0"
+        "N02TranscricaoAlinhamentoIR@1.0.0"
       ],
       "legacy_id": "n03_decisao_cortes",
       "name": "Decisão de Cortes de Silêncio e Gaps com 40ms de Margem",
       "output_contracts": [
-        "N03N03DecisaoCortesIR@1.0.0"
+        "N03DecisaoCortesIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json')",
@@ -631,18 +631,18 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_decisao_cortes"
+        "n03_decisao_cortes"
       ],
       "execution_type": "human_in_the_loop",
       "hash_pinned": true,
-      "id": "n04_n04_sg_revisao_corte",
+      "id": "n04_sg_revisao_corte",
       "input_contracts": [
-        "N03N03DecisaoCortesIR@1.0.0"
+        "N03DecisaoCortesIR@1.0.0"
       ],
       "legacy_id": "n04_sg_revisao_corte",
       "name": "Stop-Gate Humano: Revisão da Linha de Corte",
       "output_contracts": [
-        "N04N04SgRevisaoCorteIR@1.0.0"
+        "N04SgRevisaoCorteIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json') \u0026\u0026 prompt('Aprovar cortes de silencio e selecao de takes?')",
@@ -722,17 +722,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n04_n04_sg_revisao_corte"
+        "n04_sg_revisao_corte"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n05_n05_motion_mapa",
+      "id": "n05_motion_mapa",
       "input_contracts": [
-        "N04N04SgRevisaoCorteIR@1.0.0"
+        "N04SgRevisaoCorteIR@1.0.0"
       ],
       "legacy_id": "n05_motion_mapa",
       "name": "Mapeamento Semântico de Animações e Overlays",
       "output_contracts": [
-        "N05N05MotionMapaIR@1.0.0"
+        "N05MotionMapaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json')",
@@ -813,18 +813,18 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n05_motion_mapa"
+        "n05_motion_mapa"
       ],
       "execution_type": "human_in_the_loop",
       "hash_pinned": true,
-      "id": "n06_n06_sg_revisao_motion",
+      "id": "n06_sg_revisao_motion",
       "input_contracts": [
-        "N05N05MotionMapaIR@1.0.0"
+        "N05MotionMapaIR@1.0.0"
       ],
       "legacy_id": "n06_sg_revisao_motion",
       "name": "Stop-Gate Humano: Aprovação do Storyboard Cinético",
       "output_contracts": [
-        "N06N06SgRevisaoMotionIR@1.0.0"
+        "N06SgRevisaoMotionIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json') \u0026\u0026 prompt('Aprovar plano de animacoes cineticas e overlays?')",
@@ -915,17 +915,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n06_sg_revisao_motion"
+        "n06_sg_revisao_motion"
       ],
       "execution_type": "deterministic",
-      "id": "n07_n07_camera_yunet",
+      "id": "n07_camera_yunet",
       "input_contracts": [
-        "N06N06SgRevisaoMotionIR@1.0.0"
+        "N06SgRevisaoMotionIR@1.0.0"
       ],
       "legacy_id": "n07_camera_yunet",
       "name": "Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%)",
       "output_contracts": [
-        "N07N07CameraYunetIR@1.0.0"
+        "N07CameraYunetIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json')",
@@ -1026,17 +1026,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n06_sg_revisao_motion"
+        "n06_sg_revisao_motion"
       ],
       "execution_type": "deterministic",
-      "id": "n08_n08_assets_download",
+      "id": "n08_assets_download",
       "input_contracts": [
-        "N06N06SgRevisaoMotionIR@1.0.0"
+        "N06SgRevisaoMotionIR@1.0.0"
       ],
       "legacy_id": "n08_assets_download",
       "name": "Download de Ativos de Mídia e B-Rolls via yt-dlp",
       "output_contracts": [
-        "N08N08AssetsDownloadIR@1.0.0"
+        "N08AssetsDownloadIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json')",
@@ -1134,17 +1134,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n08_n08_assets_download"
+        "n08_assets_download"
       ],
       "execution_type": "deterministic",
-      "id": "n09_n09_motion_render",
+      "id": "n09_motion_render",
       "input_contracts": [
-        "N08N08AssetsDownloadIR@1.0.0"
+        "N08AssetsDownloadIR@1.0.0"
       ],
       "legacy_id": "n09_motion_render",
       "name": "Renderização HyperFrames de Motion Overlays",
       "output_contracts": [
-        "N09N09MotionRenderIR@1.0.0"
+        "N09MotionRenderIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4')",
@@ -1247,19 +1247,19 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n07_n07_camera_yunet",
-        "n09_n09_motion_render"
+        "n07_camera_yunet",
+        "n09_motion_render"
       ],
       "execution_type": "deterministic",
-      "id": "n10_n10_efeitos_sonoros_sfx",
+      "id": "n10_efeitos_sonoros_sfx",
       "input_contracts": [
-        "N07N07CameraYunetIR@1.0.0",
-        "N09N09MotionRenderIR@1.0.0"
+        "N07CameraYunetIR@1.0.0",
+        "N09MotionRenderIR@1.0.0"
       ],
       "legacy_id": "n10_efeitos_sonoros_sfx",
       "name": "Sound Design Automatizado por Eventos com Ducking -18dB",
       "output_contracts": [
-        "N10N10EfeitosSonorosSfxIR@1.0.0"
+        "N10EfeitosSonorosSfxIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav')",
@@ -1366,17 +1366,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n10_n10_efeitos_sonoros_sfx"
+        "n10_efeitos_sonoros_sfx"
       ],
       "execution_type": "deterministic",
-      "id": "n11_n11_entrega_final_hibrida",
+      "id": "n11_entrega_final_hibrida",
       "input_contracts": [
-        "N10N10EfeitosSonorosSfxIR@1.0.0"
+        "N10EfeitosSonorosSfxIR@1.0.0"
       ],
       "legacy_id": "n11_entrega_final_hibrida",
       "name": "Exportação Híbrida: Master MP4 e Timeline FCPXML",
       "output_contracts": [
-        "N11N11EntregaFinalHibridaIR@1.0.0"
+        "N11EntregaFinalHibridaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml')",
@@ -1467,18 +1467,18 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n11_n11_entrega_final_hibrida"
+        "n11_entrega_final_hibrida"
       ],
       "execution_type": "human_in_the_loop",
       "hash_pinned": true,
-      "id": "n12_n12_sg_entrega_final",
+      "id": "n12_sg_entrega_final",
       "input_contracts": [
-        "N11N11EntregaFinalHibridaIR@1.0.0"
+        "N11EntregaFinalHibridaIR@1.0.0"
       ],
       "legacy_id": "n12_sg_entrega_final",
       "name": "Stop-Gate Humano: Aprovação Final de Entrega Audiovisual",
       "output_contracts": [
-        "N12N12SgEntregaFinalIR@1.0.0"
+        "N12SgEntregaFinalIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml') \u0026\u0026 prompt('Aprovar entrega final do video?')",
@@ -1627,7 +1627,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n12_n12_sg_entrega_final"
+        "n12_sg_entrega_final"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

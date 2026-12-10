@@ -40,7 +40,7 @@ func TestIDsV5Validos(t *testing.T) {
 	}
 }
 
-// Id legado que já segue o padrão v5 também ganha o prefixo: o montador do v5 exige a mesma regra para todos.
+// Id legado que já traz nNN_ perde esse prefixo antes de ganhar o novo (D1 do ciclo 4): não há prefixo duplo.
 func TestIDsV5IdCompativelGanhaPrefixo(t *testing.T) {
 	d := dag.DAG{Nodes: []dag.Node{noLegado("A"), noLegado("n02_x", "A"), noLegado("X", "n02_x")}}
 	pares, err := TabelaIDs(d)
@@ -48,7 +48,7 @@ func TestIDsV5IdCompativelGanhaPrefixo(t *testing.T) {
 		t.Fatal(err)
 	}
 	m := mapaIDs(pares)
-	if m["n02_x"] != "n02_n02_x" || m["X"] != "n03_x" || m["A"] != "n01_a" {
+	if m["n02_x"] != "n02_x" || m["X"] != "n03_x" || m["A"] != "n01_a" {
 		t.Errorf("tabela inesperada: %v", m)
 	}
 }

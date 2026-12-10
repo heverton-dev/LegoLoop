@@ -1,10 +1,33 @@
 package espinha
 
 import (
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 )
+
+// O swap guarda o legado em .legoloop-bak/. A coleta não pode contar esse DAG como outro Processo.
+func TestColetarDAGsIgnoraBackupDoSwap(t *testing.T) {
+	dirProc := t.TempDir()
+	nome := "pipe" + "line.dag.json"
+	for _, rel := range []string{"x/" + nome, "x/.legoloop-bak/" + nome, "y/" + nome} {
+		caminho := filepath.Join(dirProc, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(caminho), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(caminho, []byte("{}"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	lista, err := coletarDAGsProcessos(dirProc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(lista) != 2 {
+		t.Errorf("esperava 2 DAGs, vieram %d: %v", len(lista), lista)
+	}
+}
 
 // O v5 trocado para o nome do DAG legado precisa passar pela espinha como o legado passa.
 func TestVerificarUmDAGLeOV5ComoOLegado(t *testing.T) {

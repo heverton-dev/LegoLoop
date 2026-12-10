@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 const sufixoAntigo = caminhos.SufixoLoop
@@ -115,6 +116,9 @@ func resolveProcessoID(docID, path string) string {
 func parseProcessoItem(path string, r root) []Item {
 	data, err := os.ReadFile(path)
 	if err != nil {
+		return nil
+	}
+	if data, err = dagbruto.DoLegado(data); err != nil {
 		return nil
 	}
 	var doc struct {

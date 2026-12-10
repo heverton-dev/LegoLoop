@@ -13,7 +13,7 @@ import (
 
 func lerDagLegado(t *testing.T, pasta string) dag.DAG {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join(pasta, nomeDagProcesso))
+	b, err := os.ReadFile(caminhoDoLegado(pasta))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func lerDagLegado(t *testing.T, pasta string) dag.DAG {
 // provarDocumentoGravado confere o v5 gravado nos três validadores e contra o montador (AC-E05.1).
 func provarDocumentoGravado(t *testing.T, slug, pasta string, d dag.DAG) {
 	t.Helper()
-	doc, err := os.ReadFile(filepath.Join(pasta, nomeDagV5))
+	doc, err := os.ReadFile(caminhoDoV5(pasta))
 	if err != nil {
 		t.Fatalf("%s: v5 ausente: %v", slug, err)
 	}

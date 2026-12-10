@@ -1,18 +1,18 @@
 [
   {
     "legacy_id": "n01_visao_geral",
-    "id": "n01_n01_visao_geral"
+    "id": "n01_visao_geral"
   },
   {
     "legacy_id": "n02_auditoria_nos",
-    "id": "n02_n02_auditoria_nos"
+    "id": "n02_auditoria_nos"
   },
   {
     "legacy_id": "n03_refatoracao_lote",
-    "id": "n03_n03_refatoracao_lote"
+    "id": "n03_refatoracao_lote"
   },
   {
     "legacy_id": "n04_gates_validacao",
-    "id": "n04_n04_gates_validacao"
+    "id": "n04_gates_validacao"
   }
 ]

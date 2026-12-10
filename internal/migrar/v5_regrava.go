@@ -12,11 +12,12 @@ type troca struct {
 	alvo   arquivoAlvo
 	atual  []byte
 	existe bool
+	backup string // destino escolhido do original; vazio se o arquivo não existia
 }
 
 // RegravarV5 substitui o v5 e o ids.v5.json gerados antes. O original vai para <arquivo>.legoloop-bak
 // ao lado dele (R6, D5). Arquivo igual não muda, então a segunda execução é idempotente.
-// Backup existente com conteúdo diferente dá ErrConflitoV5 e nada é escrito.
+// Backup existente com conteúdo diferente fica intacto e o original vai para .legoloop-bak.2, .3, ... (D3 do ciclo 4).
 func RegravarV5(dir, slug string) (RelatorioV5, error) {
 	rel, alvos, err := prepararAlvos(dir, slug)
 	if err != nil {
@@ -41,36 +42,44 @@ func planejarTrocas(alvos []arquivoAlvo) ([]troca, error) {
 		if existe && bytes.Equal(atual, a.conteudo) {
 			continue
 		}
+		t := troca{alvo: a, atual: atual, existe: existe}
 		if existe {
-			if err := conferirBackup(a.caminho+sufixoBackupV5, atual); err != nil {
+			if t.backup, err = escolherBackup(a.caminho+sufixoBackupV5, atual); err != nil {
 				return nil, err
 			}
 		}
-		trocas = append(trocas, troca{alvo: a, atual: atual, existe: existe})
+		trocas = append(trocas, t)
 	}
 	return trocas, nil
 }
 
-// conferirBackup aceita backup ausente ou igual ao arquivo atual. Backup diferente dá ErrConflitoV5.
-func conferirBackup(caminho string, atual []byte) error {
-	guardado, err := os.ReadFile(caminho)
-	if errors.Is(err, os.ErrNotExist) {
-		return nil
+// maxBackupsV5 limita a busca por um nome de backup livre.
+const maxBackupsV5 = 1000
+
+// escolherBackup devolve o primeiro nome livre entre base, base.2, base.3, ... ou o primeiro que já guarda
+// o conteúdo atual. Nunca toca em backup existente com outro conteúdo (D3 do ciclo 4).
+func escolherBackup(base string, atual []byte) (string, error) {
+	for i := 1; i <= maxBackupsV5; i++ {
+		candidato := base
+		if i > 1 {
+			candidato = fmt.Sprintf("%s.%d", base, i)
+		}
+		guardado, err := os.ReadFile(candidato)
+		if errors.Is(err, os.ErrNotExist) || (err == nil && bytes.Equal(guardado, atual)) {
+			return candidato, nil
+		}
+		if err != nil {
+			return "", err
+		}
 	}
-	if err != nil {
-		return err
-	}
-	if !bytes.Equal(guardado, atual) {
-		return fmt.Errorf("%w: backup %s", ErrConflitoV5, caminho)
-	}
-	return nil
+	return "", fmt.Errorf("%w: mais de %d backups em %s", ErrConflitoV5, maxBackupsV5, base)
 }
 
 // aplicarTrocas guarda todos os originais primeiro e só depois escreve os novos.
 func aplicarTrocas(trocas []troca) error {
 	for _, t := range trocas {
 		if t.existe {
-			if err := guardarBackup(t.alvo.caminho); err != nil {
+			if err := guardarBackup(t.alvo.caminho, t.backup); err != nil {
 				return err
 			}
 		}
@@ -83,9 +92,8 @@ func aplicarTrocas(trocas []troca) error {
 	return nil
 }
 
-// guardarBackup move o arquivo para <arquivo>.legoloop-bak. Backup já igual (conferido antes) fica como está.
-func guardarBackup(caminho string) error {
-	backup := caminho + sufixoBackupV5
+// guardarBackup move o arquivo para o backup escolhido. Backup já igual (conferido antes) fica como está.
+func guardarBackup(caminho, backup string) error {
 	if _, err := os.Stat(backup); err == nil {
 		return nil
 	}

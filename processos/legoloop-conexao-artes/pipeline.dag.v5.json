@@ -48,7 +48,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N00EntrevistaIR@2.0.0": {
+      "N01EntrevistaIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -62,13 +62,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N01BriefingIR@2.0.0": {
+      "N02BriefingIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N00EntrevistaIR@2.0.0.valid"
+          "N01EntrevistaIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -76,13 +76,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N02SelecaoAtivosIR@2.0.0": {
+      "N03SelecaoAtivosIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N01BriefingIR@2.0.0.valid"
+          "N02BriefingIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -96,7 +96,7 @@
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N02SelecaoAtivosIR@2.0.0.valid"
+          "N03SelecaoAtivosIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -104,7 +104,7 @@
           "checksum_sha256"
         ]
       },
-      "N05N03ConceitoIR@2.0.0": {
+      "N05ConceitoIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -118,13 +118,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N04ArteFinalIR@2.0.0": {
+      "N06ArteFinalIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N03ConceitoIR@2.0.0.valid"
+          "N05ConceitoIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -132,13 +132,13 @@
           "checksum_sha256"
         ]
       },
-      "N07N05RefinamentoIR@2.0.0": {
+      "N07RefinamentoIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N04ArteFinalIR@2.0.0.valid"
+          "N06ArteFinalIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -146,13 +146,13 @@
           "checksum_sha256"
         ]
       },
-      "N08N06ExportacaoEntregaIR@2.0.0": {
+      "N08ExportacaoEntregaIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N07N05RefinamentoIR@2.0.0.valid"
+          "N07RefinamentoIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -160,13 +160,13 @@
           "checksum_sha256"
         ]
       },
-      "N09N07RetrospectivaProcessoIR@2.0.0": {
+      "N09RetrospectivaProcessoIR@2.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N08N06ExportacaoEntregaIR@2.0.0.valid"
+          "N08ExportacaoEntregaIR@2.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -256,12 +256,12 @@
       "depends_on": [],
       "execution_type": "human_in_the_loop",
       "hash_pinned": true,
-      "id": "n01_n00_entrevista",
+      "id": "n01_entrevista",
       "input_contracts": [],
       "legacy_id": "n00_entrevista",
       "name": "Coleta interativa de entradas iniciais da campanha (CLI, Chat ou Studio)",
       "output_contracts": [
-        "N01N00EntrevistaIR@2.0.0"
+        "N01EntrevistaIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "prompt('Confirma os dados iniciais e referências em 00-briefing/inputs-entrevista.json?')",
@@ -342,17 +342,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n00_entrevista"
+        "n01_entrevista"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n01_briefing",
+      "id": "n02_briefing",
       "input_contracts": [
-        "N01N00EntrevistaIR@2.0.0"
+        "N01EntrevistaIR@2.0.0"
       ],
       "legacy_id": "n01_briefing",
       "name": "Pré-voo de fontes, reinterpretação 0R, planilha e capa (P2 · Briefing)",
       "output_contracts": [
-        "N02N01BriefingIR@2.0.0"
+        "N02BriefingIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -447,17 +447,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n01_briefing"
+        "n02_briefing"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n02_selecao_ativos",
+      "id": "n03_selecao_ativos",
       "input_contracts": [
-        "N02N01BriefingIR@2.0.0"
+        "N02BriefingIR@2.0.0"
       ],
       "legacy_id": "n02_selecao_ativos",
       "name": "Folha visual de seleção com sugestão técnica e destaque verde (P3 · Ativos)",
       "output_contracts": [
-        "N03N02SelecaoAtivosIR@2.0.0"
+        "N03SelecaoAtivosIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -552,12 +552,12 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n02_selecao_ativos"
+        "n03_selecao_ativos"
       ],
       "execution_type": "deterministic",
       "id": "n04_n03a_anatomia_arte",
       "input_contracts": [
-        "N03N02SelecaoAtivosIR@2.0.0"
+        "N03SelecaoAtivosIR@2.0.0"
       ],
       "legacy_id": "n03a_anatomia_arte",
       "name": "Engenharia reversa da anatomia da arte (plantas 9:16 + FTS5) · P4 · Anatomia",
@@ -661,14 +661,14 @@
         "n04_n03a_anatomia_arte"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n03_conceito",
+      "id": "n05_conceito",
       "input_contracts": [
         "N04N03aAnatomiaArteIR@2.0.0"
       ],
       "legacy_id": "n03_conceito",
       "name": "Conceito visual com 3 rotas via PhotoCraft e prancha comparativa (P5 · Conceito)",
       "output_contracts": [
-        "N05N03ConceitoIR@2.0.0"
+        "N05ConceitoIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -765,17 +765,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n03_conceito"
+        "n05_conceito"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n04_arte_final",
+      "id": "n06_arte_final",
       "input_contracts": [
-        "N05N03ConceitoIR@2.0.0"
+        "N05ConceitoIR@2.0.0"
       ],
       "legacy_id": "n04_arte_final",
       "name": "Produção integral da capa e promocionais em PSD 3 pranchetas + G01-G22",
       "output_contracts": [
-        "N06N04ArteFinalIR@2.0.0"
+        "N06ArteFinalIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -871,17 +871,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n04_arte_final"
+        "n06_arte_final"
       ],
       "execution_type": "deterministic",
-      "id": "n07_n05_refinamento",
+      "id": "n07_refinamento",
       "input_contracts": [
-        "N06N04ArteFinalIR@2.0.0"
+        "N06ArteFinalIR@2.0.0"
       ],
       "legacy_id": "n05_refinamento",
       "name": "Refinamento camada por camada e prancha antes/depois (P6 · Refinamento)",
       "output_contracts": [
-        "N07N05RefinamentoIR@2.0.0"
+        "N07RefinamentoIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -976,17 +976,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n07_n05_refinamento"
+        "n07_refinamento"
       ],
       "execution_type": "deterministic",
-      "id": "n08_n06_exportacao_entrega",
+      "id": "n08_exportacao_entrega",
       "input_contracts": [
-        "N07N05RefinamentoIR@2.0.0"
+        "N07RefinamentoIR@2.0.0"
       ],
       "legacy_id": "n06_exportacao_entrega",
       "name": "Exportação de pranchetas (PNG+JPG Q90), storyboard ampliado e PDF 7 págs (P7 · Entrega)",
       "output_contracts": [
-        "N08N06ExportacaoEntregaIR@2.0.0"
+        "N08ExportacaoEntregaIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1082,17 +1082,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n08_n06_exportacao_entrega"
+        "n08_exportacao_entrega"
       ],
       "execution_type": "deterministic",
-      "id": "n09_n07_retrospectiva_processo",
+      "id": "n09_retrospectiva_processo",
       "input_contracts": [
-        "N08N06ExportacaoEntregaIR@2.0.0"
+        "N08ExportacaoEntregaIR@2.0.0"
       ],
       "legacy_id": "n07_retrospectiva_processo",
       "name": "Registro final em 05-processo, absorção de anticorpos e promoção FTS5",
       "output_contracts": [
-        "N09N07RetrospectivaProcessoIR@2.0.0"
+        "N09RetrospectivaProcessoIR@2.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1246,7 +1246,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n09_n07_retrospectiva_processo"
+        "n09_retrospectiva_processo"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

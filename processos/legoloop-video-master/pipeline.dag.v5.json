@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ForensicsIntakeIR@1.0.0": {
+      "N01ForensicsIntakeIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02Motion3dEngineIR@1.0.0": {
+      "N02Motion3dEngineIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ForensicsIntakeIR@1.0.0.valid"
+          "N01ForensicsIntakeIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03WhiteboardSvgEngineIR@1.0.0": {
+      "N03WhiteboardSvgEngineIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ForensicsIntakeIR@1.0.0.valid"
+          "N01ForensicsIntakeIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,14 +80,14 @@
           "checksum_sha256"
         ]
       },
-      "N04N04AutoEditorReelsIR@1.0.0": {
+      "N04AutoEditorReelsIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02Motion3dEngineIR@1.0.0.valid",
-          "N03N03WhiteboardSvgEngineIR@1.0.0.valid"
+          "N02Motion3dEngineIR@1.0.0.valid",
+          "N03WhiteboardSvgEngineIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -95,13 +95,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05ChannelCloneBookIR@1.0.0": {
+      "N05ChannelCloneBookIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04AutoEditorReelsIR@1.0.0.valid"
+          "N04AutoEditorReelsIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -192,12 +192,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_forensics_intake",
+      "id": "n01_forensics_intake",
       "input_contracts": [],
       "legacy_id": "n01_forensics_intake",
       "name": "Forense Audiovisual \u0026 Intake",
       "output_contracts": [
-        "N01N01ForensicsIntakeIR@1.0.0"
+        "N01ForensicsIntakeIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json')",
@@ -285,17 +285,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_forensics_intake"
+        "n01_forensics_intake"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_motion_3d_engine",
+      "id": "n02_motion_3d_engine",
       "input_contracts": [
-        "N01N01ForensicsIntakeIR@1.0.0"
+        "N01ForensicsIntakeIR@1.0.0"
       ],
       "legacy_id": "n02_motion_3d_engine",
       "name": "Motor de Motion Graphics 3D",
       "output_contracts": [
-        "N02N02Motion3dEngineIR@1.0.0"
+        "N02Motion3dEngineIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json')",
@@ -388,17 +388,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_forensics_intake"
+        "n01_forensics_intake"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_whiteboard_svg_engine",
+      "id": "n03_whiteboard_svg_engine",
       "input_contracts": [
-        "N01N01ForensicsIntakeIR@1.0.0"
+        "N01ForensicsIntakeIR@1.0.0"
       ],
       "legacy_id": "n03_whiteboard_svg_engine",
       "name": "Motor Whiteboard SVG Autônomo",
       "output_contracts": [
-        "N03N03WhiteboardSvgEngineIR@1.0.0"
+        "N03WhiteboardSvgEngineIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/videomaster/whiteboard_preview.svg')",
@@ -491,19 +491,19 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_motion_3d_engine",
-        "n03_n03_whiteboard_svg_engine"
+        "n02_motion_3d_engine",
+        "n03_whiteboard_svg_engine"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_auto_editor_reels",
+      "id": "n04_auto_editor_reels",
       "input_contracts": [
-        "N02N02Motion3dEngineIR@1.0.0",
-        "N03N03WhiteboardSvgEngineIR@1.0.0"
+        "N02Motion3dEngineIR@1.0.0",
+        "N03WhiteboardSvgEngineIR@1.0.0"
       ],
       "legacy_id": "n04_auto_editor_reels",
       "name": "Auto-Editor de Vídeos Verticais Reels/TikTok",
       "output_contracts": [
-        "N04N04AutoEditorReelsIR@1.0.0"
+        "N04AutoEditorReelsIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('testdata/fixtures/video_master_fixture_3s.mp4')",
@@ -598,17 +598,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_auto_editor_reels"
+        "n04_auto_editor_reels"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n05_channel_clone_book",
+      "id": "n05_channel_clone_book",
       "input_contracts": [
-        "N04N04AutoEditorReelsIR@1.0.0"
+        "N04AutoEditorReelsIR@1.0.0"
       ],
       "legacy_id": "n05_channel_clone_book",
       "name": "Livro Didático \u0026 Clonagem Canônica",
       "output_contracts": [
-        "N05N05ChannelCloneBookIR@1.0.0"
+        "N05ChannelCloneBookIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/books/video-master/livro.json')",
@@ -764,7 +764,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n05_n05_channel_clone_book"
+        "n05_channel_clone_book"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

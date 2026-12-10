@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N00ConfirmarModoIR@2.1.0": {
+      "N01ConfirmarModoIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N01BrowserAutomationIR@2.1.0": {
+      "N02BrowserAutomationIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N00ConfirmarModoIR@2.1.0.valid"
+          "N01ConfirmarModoIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N02StudioDiscoveryIR@2.1.0": {
+      "N03StudioDiscoveryIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N01BrowserAutomationIR@2.1.0.valid"
+          "N02BrowserAutomationIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N03StudioCreatorIR@2.1.0": {
+      "N04StudioCreatorIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N02StudioDiscoveryIR@2.1.0.valid"
+          "N03StudioDiscoveryIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N04GateArchitectIR@2.1.0": {
+      "N05GateArchitectIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N03StudioCreatorIR@2.1.0.valid"
+          "N04StudioCreatorIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N05AuditoriaUiuxIR@2.1.0": {
+      "N06AuditoriaUiuxIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N04GateArchitectIR@2.1.0.valid"
+          "N05GateArchitectIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -122,13 +122,13 @@
           "checksum_sha256"
         ]
       },
-      "N07N06AuditoriaCiberIR@2.1.0": {
+      "N07AuditoriaCiberIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N05AuditoriaUiuxIR@2.1.0.valid"
+          "N06AuditoriaUiuxIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -136,13 +136,13 @@
           "checksum_sha256"
         ]
       },
-      "N08N07AuditoriaEstresseIR@2.1.0": {
+      "N08AuditoriaEstresseIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N07N06AuditoriaCiberIR@2.1.0.valid"
+          "N07AuditoriaCiberIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -156,7 +156,7 @@
           "integrity_verified"
         ],
         "preconditions": [
-          "N08N07AuditoriaEstresseIR@2.1.0.valid"
+          "N08AuditoriaEstresseIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -164,15 +164,15 @@
           "checksum_sha256"
         ]
       },
-      "N10N08StudioDeployIR@2.1.0": {
+      "N10StudioDeployIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N06N05AuditoriaUiuxIR@2.1.0.valid",
-          "N07N06AuditoriaCiberIR@2.1.0.valid",
-          "N08N07AuditoriaEstresseIR@2.1.0.valid",
+          "N06AuditoriaUiuxIR@2.1.0.valid",
+          "N07AuditoriaCiberIR@2.1.0.valid",
+          "N08AuditoriaEstresseIR@2.1.0.valid",
           "N09N07bCadernoAuditoriaIR@2.1.0.valid"
         ],
         "provisional": true,
@@ -181,13 +181,13 @@
           "checksum_sha256"
         ]
       },
-      "N11N09SmokeProducaoIR@2.1.0": {
+      "N11SmokeProducaoIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N10N08StudioDeployIR@2.1.0.valid"
+          "N10StudioDeployIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -195,13 +195,13 @@
           "checksum_sha256"
         ]
       },
-      "N12N10CatalogoIR@2.1.0": {
+      "N12CatalogoIR@2.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N11N09SmokeProducaoIR@2.1.0.valid"
+          "N11SmokeProducaoIR@2.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -308,12 +308,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n00_confirmar_modo",
+      "id": "n01_confirmar_modo",
       "input_contracts": [],
       "legacy_id": "n00_confirmar_modo",
       "name": "Confere MODO.json: so o modo automacao segue neste Processo",
       "output_contracts": [
-        "N01N00ConfirmarModoIR@2.1.0"
+        "N01ConfirmarModoIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -392,17 +392,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n00_confirmar_modo"
+        "n01_confirmar_modo"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n01_browser_automation",
+      "id": "n02_browser_automation",
       "input_contracts": [
-        "N01N00ConfirmarModoIR@2.1.0"
+        "N01ConfirmarModoIR@2.1.0"
       ],
       "legacy_id": "n01_browser_automation",
       "name": "P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browser-automation)",
       "output_contracts": [
-        "N02N01BrowserAutomationIR@2.1.0"
+        "N02BrowserAutomationIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -490,17 +490,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n01_browser_automation"
+        "n02_browser_automation"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n02_studio_discovery",
+      "id": "n03_studio_discovery",
       "input_contracts": [
-        "N02N01BrowserAutomationIR@2.1.0"
+        "N02BrowserAutomationIR@2.1.0"
       ],
       "legacy_id": "n02_studio_discovery",
       "name": "P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json",
       "output_contracts": [
-        "N03N02StudioDiscoveryIR@2.1.0"
+        "N03StudioDiscoveryIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -609,17 +609,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n02_studio_discovery"
+        "n03_studio_discovery"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n03_studio_creator",
+      "id": "n04_studio_creator",
       "input_contracts": [
-        "N03N02StudioDiscoveryIR@2.1.0"
+        "N03StudioDiscoveryIR@2.1.0"
       ],
       "legacy_id": "n03_studio_creator",
       "name": "P3: Fabricacao do pacote no chat, com os prompts de afunilamento pelo caminho explicito (legoloop studio-creator)",
       "output_contracts": [
-        "N04N03StudioCreatorIR@2.1.0"
+        "N04StudioCreatorIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -722,17 +722,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n03_studio_creator"
+        "n04_studio_creator"
       ],
       "execution_type": "deterministic",
-      "id": "n05_n04_gate_architect",
+      "id": "n05_gate_architect",
       "input_contracts": [
-        "N04N03StudioCreatorIR@2.1.0"
+        "N04StudioCreatorIR@2.1.0"
       ],
       "legacy_id": "n04_gate_architect",
       "name": "Gate do architect sobre o zip extraido em pasta de trabalho",
       "output_contracts": [
-        "N05N04GateArchitectIR@2.1.0"
+        "N05GateArchitectIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -824,17 +824,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n05_n04_gate_architect"
+        "n05_gate_architect"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n05_auditoria_uiux",
+      "id": "n06_auditoria_uiux",
       "input_contracts": [
-        "N05N04GateArchitectIR@2.1.0"
+        "N05GateArchitectIR@2.1.0"
       ],
       "legacy_id": "n05_auditoria_uiux",
       "name": "Auditoria de UI/UX do pacote",
       "output_contracts": [
-        "N06N05AuditoriaUiuxIR@2.1.0"
+        "N06AuditoriaUiuxIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -926,17 +926,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n05_auditoria_uiux"
+        "n06_auditoria_uiux"
       ],
       "execution_type": "deterministic",
-      "id": "n07_n06_auditoria_ciber",
+      "id": "n07_auditoria_ciber",
       "input_contracts": [
-        "N06N05AuditoriaUiuxIR@2.1.0"
+        "N06AuditoriaUiuxIR@2.1.0"
       ],
       "legacy_id": "n06_auditoria_ciber",
       "name": "Auditoria de ciberseguranca do pacote",
       "output_contracts": [
-        "N07N06AuditoriaCiberIR@2.1.0"
+        "N07AuditoriaCiberIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1028,17 +1028,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n07_n06_auditoria_ciber"
+        "n07_auditoria_ciber"
       ],
       "execution_type": "deterministic",
-      "id": "n08_n07_auditoria_estresse",
+      "id": "n08_auditoria_estresse",
       "input_contracts": [
-        "N07N06AuditoriaCiberIR@2.1.0"
+        "N07AuditoriaCiberIR@2.1.0"
       ],
       "legacy_id": "n07_auditoria_estresse",
       "name": "Auditoria de estresse, reinicio e backup do pacote",
       "output_contracts": [
-        "N08N07AuditoriaEstresseIR@2.1.0"
+        "N08AuditoriaEstresseIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1130,12 +1130,12 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n08_n07_auditoria_estresse"
+        "n08_auditoria_estresse"
       ],
       "execution_type": "deterministic",
       "id": "n09_n07b_caderno_auditoria",
       "input_contracts": [
-        "N08N07AuditoriaEstresseIR@2.1.0"
+        "N08AuditoriaEstresseIR@2.1.0"
       ],
       "legacy_id": "n07b_caderno_auditoria",
       "name": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001)",
@@ -1224,23 +1224,23 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n06_n05_auditoria_uiux",
-        "n07_n06_auditoria_ciber",
-        "n08_n07_auditoria_estresse",
+        "n06_auditoria_uiux",
+        "n07_auditoria_ciber",
+        "n08_auditoria_estresse",
         "n09_n07b_caderno_auditoria"
       ],
       "execution_type": "subprocess_call",
-      "id": "n10_n08_studio_deploy",
+      "id": "n10_studio_deploy",
       "input_contracts": [
-        "N06N05AuditoriaUiuxIR@2.1.0",
-        "N07N06AuditoriaCiberIR@2.1.0",
-        "N08N07AuditoriaEstresseIR@2.1.0",
+        "N06AuditoriaUiuxIR@2.1.0",
+        "N07AuditoriaCiberIR@2.1.0",
+        "N08AuditoriaEstresseIR@2.1.0",
         "N09N07bCadernoAuditoriaIR@2.1.0"
       ],
       "legacy_id": "n08_studio_deploy",
       "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar)",
       "output_contracts": [
-        "N10N08StudioDeployIR@2.1.0"
+        "N10StudioDeployIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1330,17 +1330,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n10_n08_studio_deploy"
+        "n10_studio_deploy"
       ],
       "execution_type": "deterministic",
-      "id": "n11_n09_smoke_producao",
+      "id": "n11_smoke_producao",
       "input_contracts": [
-        "N10N08StudioDeployIR@2.1.0"
+        "N10StudioDeployIR@2.1.0"
       ],
       "legacy_id": "n09_smoke_producao",
       "name": "Smoke test em producao: HTTPS 200, certificado e rota Traefik",
       "output_contracts": [
-        "N11N09SmokeProducaoIR@2.1.0"
+        "N11SmokeProducaoIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1434,17 +1434,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n11_n09_smoke_producao"
+        "n11_smoke_producao"
       ],
       "execution_type": "deterministic",
-      "id": "n12_n10_catalogo",
+      "id": "n12_catalogo",
       "input_contracts": [
-        "N11N09SmokeProducaoIR@2.1.0"
+        "N11SmokeProducaoIR@2.1.0"
       ],
       "legacy_id": "n10_catalogo",
       "name": "Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json",
       "output_contracts": [
-        "N12N10CatalogoIR@2.1.0"
+        "N12CatalogoIR@2.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -1595,7 +1595,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n12_n10_catalogo"
+        "n12_catalogo"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

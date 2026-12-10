@@ -38,7 +38,11 @@ func hashesLegados(t *testing.T) map[string]string {
 	t.Helper()
 	obtido := map[string]string{}
 	for _, c := range caminhosLegados(t) {
-		b, err := os.ReadFile(c)
+		fonte := c
+		if filepath.Base(c) == nomeDagProcesso {
+			fonte = caminhoDoLegado(filepath.Dir(c)) // depois do swap o legado está em .legoloop-bak/
+		}
+		b, err := os.ReadFile(fonte)
 		if err != nil {
 			t.Fatal(err)
 		}

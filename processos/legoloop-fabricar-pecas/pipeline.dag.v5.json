@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01FabricarPecaIR@1.0.0": {
+      "N01FabricarPecaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02CanonizarIR@1.0.0": {
+      "N02CanonizarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01FabricarPecaIR@1.0.0.valid"
+          "N01FabricarPecaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03AuditoriaAtomicaIR@1.0.0": {
+      "N03AuditoriaAtomicaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02CanonizarIR@1.0.0.valid"
+          "N02CanonizarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -154,12 +154,12 @@
       },
       "depends_on": [],
       "execution_type": "subprocess_call",
-      "id": "n01_n01_fabricar_peca",
+      "id": "n01_fabricar_peca",
       "input_contracts": [],
       "legacy_id": "n01_fabricar_peca",
       "name": "Fabricação de peça única atômica",
       "output_contracts": [
-        "N01N01FabricarPecaIR@1.0.0"
+        "N01FabricarPecaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/01_processo.md')",
@@ -229,17 +229,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_fabricar_peca"
+        "n01_fabricar_peca"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n02_canonizar",
+      "id": "n02_canonizar",
       "input_contracts": [
-        "N01N01FabricarPecaIR@1.0.0"
+        "N01FabricarPecaIR@1.0.0"
       ],
       "legacy_id": "n02_canonizar",
       "name": "Canonização e fechamento da peça fabricada",
       "output_contracts": [
-        "N02N02CanonizarIR@1.0.0"
+        "N02CanonizarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/fechamento_result.json')",
@@ -311,17 +311,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_canonizar"
+        "n02_canonizar"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_n03_auditoria_atomica",
+      "id": "n03_auditoria_atomica",
       "input_contracts": [
-        "N02N02CanonizarIR@1.0.0"
+        "N02CanonizarIR@1.0.0"
       ],
       "legacy_id": "n03_auditoria_atomica",
       "name": "Auditoria atômica e veredito binário da peça",
       "output_contracts": [
-        "N03N03AuditoriaAtomicaIR@1.0.0"
+        "N03AuditoriaAtomicaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/05_veredito.md')",
@@ -462,7 +462,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_auditoria_atomica"
+        "n03_auditoria_atomica"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

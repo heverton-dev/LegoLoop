@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01PlanejarOndaIR@1.0.0": {
+      "N01PlanejarOndaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02RanquearCandidatosIR@1.0.0": {
+      "N02RanquearCandidatosIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01PlanejarOndaIR@1.0.0.valid"
+          "N01PlanejarOndaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03GerarManifestoOndaIR@1.0.0": {
+      "N03GerarManifestoOndaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02RanquearCandidatosIR@1.0.0.valid"
+          "N02RanquearCandidatosIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04AuditarLoteIR@1.0.0": {
+      "N04AuditarLoteIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03GerarManifestoOndaIR@1.0.0.valid"
+          "N03GerarManifestoOndaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -184,12 +184,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_planejar_onda",
+      "id": "n01_planejar_onda",
       "input_contracts": [],
       "legacy_id": "n01_planejar_onda",
       "name": "Preparação da onda e verificação opcional de sessão Chrome 9222 via legoloop-browser-automation",
       "output_contracts": [
-        "N01N01PlanejarOndaIR@1.0.0"
+        "N01PlanejarOndaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -279,17 +279,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_planejar_onda"
+        "n01_planejar_onda"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_ranquear_candidatos",
+      "id": "n02_ranquear_candidatos",
       "input_contracts": [
-        "N01N01PlanejarOndaIR@1.0.0"
+        "N01PlanejarOndaIR@1.0.0"
       ],
       "legacy_id": "n02_ranquear_candidatos",
       "name": "Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para Top 10",
       "output_contracts": [
-        "N02N02RanquearCandidatosIR@1.0.0"
+        "N02RanquearCandidatosIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -381,17 +381,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_ranquear_candidatos"
+        "n02_ranquear_candidatos"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_gerar_manifesto_onda",
+      "id": "n03_gerar_manifesto_onda",
       "input_contracts": [
-        "N02N02RanquearCandidatosIR@1.0.0"
+        "N02RanquearCandidatosIR@1.0.0"
       ],
       "legacy_id": "n03_gerar_manifesto_onda",
       "name": "Geração atômica de wave_manifest.json com taxonomia AC-TAXONOMY-001, cores sRGB AAA e sub-lotes seguros",
       "output_contracts": [
-        "N03N03GerarManifestoOndaIR@1.0.0"
+        "N03GerarManifestoOndaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -483,17 +483,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_gerar_manifesto_onda"
+        "n03_gerar_manifesto_onda"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_auditar_lote",
+      "id": "n04_auditar_lote",
       "input_contracts": [
-        "N03N03GerarManifestoOndaIR@1.0.0"
+        "N03GerarManifestoOndaIR@1.0.0"
       ],
       "legacy_id": "n04_auditar_lote",
       "name": "Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json",
       "output_contracts": [
-        "N04N04AuditarLoteIR@1.0.0"
+        "N04AuditarLoteIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -644,7 +644,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n04_n04_auditar_lote"
+        "n04_auditar_lote"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

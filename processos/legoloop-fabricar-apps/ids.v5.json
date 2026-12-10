@@ -1,14 +1,14 @@
 [
   {
     "legacy_id": "n01_studio_apps",
-    "id": "n01_n01_studio_apps"
+    "id": "n01_studio_apps"
   },
   {
     "legacy_id": "n02_canonizar",
-    "id": "n02_n02_canonizar"
+    "id": "n02_canonizar"
   },
   {
     "legacy_id": "n03_auditoria_atomica",
-    "id": "n03_n03_auditoria_atomica"
+    "id": "n03_auditoria_atomica"
   }
 ]

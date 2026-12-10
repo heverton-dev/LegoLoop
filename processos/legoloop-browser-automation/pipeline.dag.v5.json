@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ListarContasIR@1.0.0": {
+      "N01ListarContasIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02AbrirNavegadorIR@1.0.0": {
+      "N02AbrirNavegadorIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ListarContasIR@1.0.0.valid"
+          "N01ListarContasIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03VerificarSessaoIR@1.0.0": {
+      "N03VerificarSessaoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02AbrirNavegadorIR@1.0.0.valid"
+          "N02AbrirNavegadorIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -163,12 +163,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_listar_contas",
+      "id": "n01_listar_contas",
       "input_contracts": [],
       "legacy_id": "n01_listar_contas",
       "name": "Descoberta determinística das contas cadastradas no Local State da pasta de automação",
       "output_contracts": [
-        "N01N01ListarContasIR@1.0.0"
+        "N01ListarContasIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -252,17 +252,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_listar_contas"
+        "n01_listar_contas"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_abrir_navegador",
+      "id": "n02_abrir_navegador",
       "input_contracts": [
-        "N01N01ListarContasIR@1.0.0"
+        "N01ListarContasIR@1.0.0"
       ],
       "legacy_id": "n02_abrir_navegador",
       "name": "Abertura persistente do Chrome na porta CDP 9222 com a conta selecionada",
       "output_contracts": [
-        "N02N02AbrirNavegadorIR@1.0.0"
+        "N02AbrirNavegadorIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -354,17 +354,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_abrir_navegador"
+        "n02_abrir_navegador"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_verificar_sessao",
+      "id": "n03_verificar_sessao",
       "input_contracts": [
-        "N02N02AbrirNavegadorIR@1.0.0"
+        "N02AbrirNavegadorIR@1.0.0"
       ],
       "legacy_id": "n03_verificar_sessao",
       "name": "Verificação de sessão autenticada via CDP e gravação atômica de BROWSER_SESSION.json",
       "output_contracts": [
-        "N03N03VerificarSessaoIR@1.0.0"
+        "N03VerificarSessaoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -515,7 +515,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_verificar_sessao"
+        "n03_verificar_sessao"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

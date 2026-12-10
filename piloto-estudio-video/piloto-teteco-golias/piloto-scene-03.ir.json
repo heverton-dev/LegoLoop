@@ -1,9 +1,0 @@
-{
-  "scene_index": 3,
-  "attempt": 3,
-  "transition_mode": "cadeia_continua_c2_exit",
-  "input_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-exit-704.png",
-  "reference_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-ref-native-704.png",
-  "prompt_compiled": "Cena 3 cadeia continua de C2: sem corte de camera; Golias avanca imediato nas 4 patas ate a folha e fala logo em 0.4s-5.5s em PT-BR com voz aguda/rouca/brava; Teteco assiste em silencio boca fechada.",
-  "video_file": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c3-chain_raw.mp4"
-}

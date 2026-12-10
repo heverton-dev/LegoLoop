@@ -1,50 +1,50 @@
 [
   {
     "legacy_id": "n01_iniciar_preparar",
-    "id": "n01_n01_iniciar_preparar"
+    "id": "n01_iniciar_preparar"
   },
   {
     "legacy_id": "n02_transcricao_alinhamento",
-    "id": "n02_n02_transcricao_alinhamento"
+    "id": "n02_transcricao_alinhamento"
   },
   {
     "legacy_id": "n03_decisao_cortes",
-    "id": "n03_n03_decisao_cortes"
+    "id": "n03_decisao_cortes"
   },
   {
     "legacy_id": "n04_sg_revisao_corte",
-    "id": "n04_n04_sg_revisao_corte"
+    "id": "n04_sg_revisao_corte"
   },
   {
     "legacy_id": "n05_motion_mapa",
-    "id": "n05_n05_motion_mapa"
+    "id": "n05_motion_mapa"
   },
   {
     "legacy_id": "n06_sg_revisao_motion",
-    "id": "n06_n06_sg_revisao_motion"
+    "id": "n06_sg_revisao_motion"
   },
   {
     "legacy_id": "n07_camera_yunet",
-    "id": "n07_n07_camera_yunet"
+    "id": "n07_camera_yunet"
   },
   {
     "legacy_id": "n08_assets_download",
-    "id": "n08_n08_assets_download"
+    "id": "n08_assets_download"
   },
   {
     "legacy_id": "n09_motion_render",
-    "id": "n09_n09_motion_render"
+    "id": "n09_motion_render"
   },
   {
     "legacy_id": "n10_efeitos_sonoros_sfx",
-    "id": "n10_n10_efeitos_sonoros_sfx"
+    "id": "n10_efeitos_sonoros_sfx"
   },
   {
     "legacy_id": "n11_entrega_final_hibrida",
-    "id": "n11_n11_entrega_final_hibrida"
+    "id": "n11_entrega_final_hibrida"
   },
   {
     "legacy_id": "n12_sg_entrega_final",
-    "id": "n12_n12_sg_entrega_final"
+    "id": "n12_sg_entrega_final"
   }
 ]

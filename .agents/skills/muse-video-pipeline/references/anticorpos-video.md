@@ -14,6 +14,7 @@
 | `AC-VID-010` | Tolerância zero para perda de coleira/acessório, manchas novas ou achatamento facial | Mantém identidade fixa ao longo de todo o vídeo |
 | `AC-VID-011` | Anti-drift `5s–10s`: evitar movimentos bruscos na sombra; explicitar rosto liso, cor iluminada de focinho e pelagem curta lisa | Impede escurecimento tardio do focinho, rugas extras e deriva de raça |
 | `AC-VID-012` | Cadeia contínua frame a frame: extrair `exit_frame(N)` com olhos abertos após a fala, gerar `N+1` a partir dele (`start=0.0`) e montar via `concat` sem `xfade` visual | Elimina cortes abruptos e pausas longas sem fala |
+| `AC-VID-013` | Anti-drift `1.5s–5.0s` de escala/raça: travar âncora espacial (*"topo da cabeça abaixo da coleira do maior"*) e cor uniforme no prompt; auditar `7` pontos (`0.0s`, `0.2s`, `1.5s`, `3.5s`, `5.0s`, `7.5s`, `9.8s`) | Impede que personagem menor dobre de tamanho ou mude de raça/cor após `0.5s` |
 
 ## 2. Recuperação de Sessão Muse CDP (`127.0.0.1:9222`)
 

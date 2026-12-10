@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ResolverAlvoIR@2.2.0": {
+      "N01ResolverAlvoIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02ExtrairAstMetricasIR@2.2.0": {
+      "N02ExtrairAstMetricasIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ResolverAlvoIR@2.2.0.valid"
+          "N01ResolverAlvoIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03AuditarGovernancaIR@2.2.0": {
+      "N03AuditarGovernancaIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02ExtrairAstMetricasIR@2.2.0.valid"
+          "N02ExtrairAstMetricasIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04SintetizarDagReversoIR@2.2.0": {
+      "N04SintetizarDagReversoIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03AuditarGovernancaIR@2.2.0.valid"
+          "N03AuditarGovernancaIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05SintetizarTriadeMotionIR@2.2.0": {
+      "N05SintetizarTriadeMotionIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04SintetizarDagReversoIR@2.2.0.valid"
+          "N04SintetizarDagReversoIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,13 +108,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06CompilarRelatorioFinalIR@2.2.0": {
+      "N06CompilarRelatorioFinalIR@2.2.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N05N05SintetizarTriadeMotionIR@2.2.0.valid"
+          "N05SintetizarTriadeMotionIR@2.2.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -183,12 +183,12 @@
       },
       "depends_on": [],
       "execution_type": "agentic_cluster",
-      "id": "n01_n01_resolver_alvo",
+      "id": "n01_resolver_alvo",
       "input_contracts": [],
       "legacy_id": "n01_resolver_alvo",
       "name": "n01_resolver_alvo",
       "output_contracts": [
-        "N01N01ResolverAlvoIR@2.2.0"
+        "N01ResolverAlvoIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('target_resolved.json')",
@@ -262,17 +262,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_resolver_alvo"
+        "n01_resolver_alvo"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_extrair_ast_metricas",
+      "id": "n02_extrair_ast_metricas",
       "input_contracts": [
-        "N01N01ResolverAlvoIR@2.2.0"
+        "N01ResolverAlvoIR@2.2.0"
       ],
       "legacy_id": "n02_extrair_ast_metricas",
       "name": "n02_extrair_ast_metricas",
       "output_contracts": [
-        "N02N02ExtrairAstMetricasIR@2.2.0"
+        "N02ExtrairAstMetricasIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('ast_metrics.json')",
@@ -349,17 +349,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_extrair_ast_metricas"
+        "n02_extrair_ast_metricas"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n03_n03_auditar_governanca",
+      "id": "n03_auditar_governanca",
       "input_contracts": [
-        "N02N02ExtrairAstMetricasIR@2.2.0"
+        "N02ExtrairAstMetricasIR@2.2.0"
       ],
       "legacy_id": "n03_auditar_governanca",
       "name": "n03_auditar_governanca",
       "output_contracts": [
-        "N03N03AuditarGovernancaIR@2.2.0"
+        "N03AuditarGovernancaIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('governance_audit.json')",
@@ -436,17 +436,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n03_n03_auditar_governanca"
+        "n03_auditar_governanca"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n04_n04_sintetizar_dag_reverso",
+      "id": "n04_sintetizar_dag_reverso",
       "input_contracts": [
-        "N03N03AuditarGovernancaIR@2.2.0"
+        "N03AuditarGovernancaIR@2.2.0"
       ],
       "legacy_id": "n04_sintetizar_dag_reverso",
       "name": "n04_sintetizar_dag_reverso",
       "output_contracts": [
-        "N04N04SintetizarDagReversoIR@2.2.0"
+        "N04SintetizarDagReversoIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('dag.json')",
@@ -524,17 +524,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n04_n04_sintetizar_dag_reverso"
+        "n04_sintetizar_dag_reverso"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n05_n05_sintetizar_triade_motion",
+      "id": "n05_sintetizar_triade_motion",
       "input_contracts": [
-        "N04N04SintetizarDagReversoIR@2.2.0"
+        "N04SintetizarDagReversoIR@2.2.0"
       ],
       "legacy_id": "n05_sintetizar_triade_motion",
       "name": "n05_sintetizar_triade_motion",
       "output_contracts": [
-        "N05N05SintetizarTriadeMotionIR@2.2.0"
+        "N05SintetizarTriadeMotionIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('motion_graph.json') \u0026\u0026 file_exists('anatomia.html') \u0026\u0026 file_exists('anatomia.svg')",
@@ -612,17 +612,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n05_n05_sintetizar_triade_motion"
+        "n05_sintetizar_triade_motion"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n06_n06_compilar_relatorio_final",
+      "id": "n06_compilar_relatorio_final",
       "input_contracts": [
-        "N05N05SintetizarTriadeMotionIR@2.2.0"
+        "N05SintetizarTriadeMotionIR@2.2.0"
       ],
       "legacy_id": "n06_compilar_relatorio_final",
       "name": "n06_compilar_relatorio_final",
       "output_contracts": [
-        "N06N06CompilarRelatorioFinalIR@2.2.0"
+        "N06CompilarRelatorioFinalIR@2.2.0"
       ],
       "quality_gate": {
         "expression": "file_exists('ficha_anatomica.json') \u0026\u0026 file_exists('ANATOMIA.md')",
@@ -769,7 +769,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n06_n06_compilar_relatorio_final"
+        "n06_compilar_relatorio_final"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

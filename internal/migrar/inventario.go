@@ -7,6 +7,7 @@ import (
 	"sort"
 
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 // nomeDagProcesso é o nome do arquivo de DAG dentro de cada Processo.
@@ -110,6 +111,9 @@ func linhaDe(raiz string, a alvoInventario, slugs map[string]bool) Linha {
 	l := Linha{Caminho: a.rel, Tipos: map[string]int{}, Bloqueios: []string{}}
 	b, err := os.ReadFile(filepath.Join(raiz, filepath.FromSlash(a.rel)))
 	var d dag.DAG
+	if err == nil {
+		b, err = dagbruto.DoLegado(b)
+	}
 	if err == nil {
 		err = json.Unmarshal(b, &d)
 	}

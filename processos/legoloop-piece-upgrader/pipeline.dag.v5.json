@@ -48,7 +48,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01DiagnosticoIR@1.0.0": {
+      "N01DiagnosticoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -62,13 +62,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02ElevarPecaIR@1.0.0": {
+      "N02ElevarPecaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01DiagnosticoIR@1.0.0.valid"
+          "N01DiagnosticoIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -76,13 +76,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03AplicarGateIR@1.0.0": {
+      "N03AplicarGateIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02ElevarPecaIR@1.0.0.valid"
+          "N02ElevarPecaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -171,12 +171,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_diagnostico",
+      "id": "n01_diagnostico",
       "input_contracts": [],
       "legacy_id": "n01_diagnostico",
       "name": "Diagnóstico mecânico de lacunas e nota atual da peça",
       "output_contracts": [
-        "N01N01DiagnosticoIR@1.0.0"
+        "N01DiagnosticoIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -253,17 +253,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_diagnostico"
+        "n01_diagnostico"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_elevar_peca",
+      "id": "n02_elevar_peca",
       "input_contracts": [
-        "N01N01DiagnosticoIR@1.0.0"
+        "N01DiagnosticoIR@1.0.0"
       ],
       "legacy_id": "n02_elevar_peca",
       "name": "Reescrita e elevação da peça para o Padrão Ouro",
       "output_contracts": [
-        "N02N02ElevarPecaIR@1.0.0"
+        "N02ElevarPecaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/02_peca_elevada.md')",
@@ -343,17 +343,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_elevar_peca"
+        "n02_elevar_peca"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_aplicar_gate",
+      "id": "n03_aplicar_gate",
       "input_contracts": [
-        "N02N02ElevarPecaIR@1.0.0"
+        "N02ElevarPecaIR@1.0.0"
       ],
       "legacy_id": "n03_aplicar_gate",
       "name": "Aplicação do gate mecânico de aprovação Padrão Ouro",
       "output_contracts": [
-        "N03N03AplicarGateIR@1.0.0"
+        "N03AplicarGateIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/upgrade_result.json') \u0026\u0026 exit_code == 0",
@@ -501,7 +501,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_aplicar_gate"
+        "n03_aplicar_gate"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

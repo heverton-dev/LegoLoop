@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ScriptEngineIR@1.0.0": {
+      "N01ScriptEngineIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02EdgeTtsIR@1.0.0": {
+      "N02EdgeTtsIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ScriptEngineIR@1.0.0.valid"
+          "N01ScriptEngineIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03ThreejsRenderIR@1.0.0": {
+      "N03ThreejsRenderIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02EdgeTtsIR@1.0.0.valid"
+          "N02EdgeTtsIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -157,12 +157,12 @@
       },
       "depends_on": [],
       "execution_type": "agentic_cluster",
-      "id": "n01_n01_script_engine",
+      "id": "n01_script_engine",
       "input_contracts": [],
       "legacy_id": "n01_script_engine",
       "name": "Geração do Roteiro de Curiosidades com Tags de Emoção",
       "output_contracts": [
-        "N01N01ScriptEngineIR@1.0.0"
+        "N01ScriptEngineIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/legoloop-cartoon-shorts/scratch/script.json')",
@@ -253,17 +253,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_script_engine"
+        "n01_script_engine"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_edge_tts",
+      "id": "n02_edge_tts",
       "input_contracts": [
-        "N01N01ScriptEngineIR@1.0.0"
+        "N01ScriptEngineIR@1.0.0"
       ],
       "legacy_id": "n02_edge_tts",
       "name": "Síntese de Voz Soberana Edge-TTS pt-BR",
       "output_contracts": [
-        "N02N02EdgeTtsIR@1.0.0"
+        "N02EdgeTtsIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/legoloop-cartoon-shorts/scratch/voice.mp3')",
@@ -357,17 +357,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_edge_tts"
+        "n02_edge_tts"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n03_n03_threejs_render",
+      "id": "n03_threejs_render",
       "input_contracts": [
-        "N02N02EdgeTtsIR@1.0.0"
+        "N02EdgeTtsIR@1.0.0"
       ],
       "legacy_id": "n03_threejs_render",
       "name": "Renderização Visual Three.js e Muxing Determinístico FFmpeg",
       "output_contracts": [
-        "N03N03ThreejsRenderIR@1.0.0"
+        "N03ThreejsRenderIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/videorea/legoloop-cartoon-shorts/processo/fixture_3s.mp4')",
@@ -523,7 +523,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_threejs_render"
+        "n03_threejs_render"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

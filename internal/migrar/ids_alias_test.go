@@ -32,25 +32,21 @@ func lerIDsGravados(t *testing.T) map[string][]ParID {
 	return saida
 }
 
-// TestIDsSemPrefixoDuplicado cobre o AC-E03.1 revisado (D4 adiada): o prefixo nNN_ repetido só nasce
-// de ID legado que já traz nNN_, e cada alias é único nos dois sentidos. A remoção do prefixo exige
-// mudar internal/processo e fica para o ciclo seguinte.
+// TestIDsSemPrefixoDuplicado cobre a D2 do ciclo 4: nenhum ID gravado repete o prefixo nNN_
+// e cada alias é único nos dois sentidos.
 func TestIDsSemPrefixoDuplicado(t *testing.T) {
-	total := 0
 	for slug, pares := range lerIDsGravados(t) {
 		legados, novos := map[string]bool{}, map[string]bool{}
 		for _, p := range pares {
-			if reprefixoDuplo.MatchString(p.ID) != reprefixoLegado.MatchString(p.LegacyID) {
-				t.Errorf("%s: prefixo repetido sem causa em %q -> %q", slug, p.LegacyID, p.ID)
+			// A D1 tira um prefixo só. Se o legado traz dois (ex.: n03_n10_frontier_engines), o segundo é nome real.
+			semUm := reprefixoLegado.ReplaceAllString(p.LegacyID, "")
+			if reprefixoDuplo.MatchString(p.ID) && !reprefixoLegado.MatchString(semUm) {
+				t.Errorf("%s: prefixo repetido em %q -> %q", slug, p.LegacyID, p.ID)
 			}
 			if legados[p.LegacyID] || novos[p.ID] {
 				t.Errorf("%s: alias repetido em %q -> %q", slug, p.LegacyID, p.ID)
 			}
 			legados[p.LegacyID], novos[p.ID] = true, true
-			if reprefixoDuplo.MatchString(p.ID) {
-				total++
-			}
 		}
 	}
-	t.Logf("nós com prefixo repetido por causa do ID legado: %d", total)
 }

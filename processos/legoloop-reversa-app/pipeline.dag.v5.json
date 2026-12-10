@@ -48,7 +48,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01ClassificarEInventariarIR@1.0.0": {
+      "N01ClassificarEInventariarIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -62,13 +62,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02AprofundarEvidenciasIR@1.0.0": {
+      "N02AprofundarEvidenciasIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01ClassificarEInventariarIR@1.0.0.valid"
+          "N01ClassificarEInventariarIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -76,13 +76,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03ValidarGatesParidadeIR@1.0.0": {
+      "N03ValidarGatesParidadeIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02AprofundarEvidenciasIR@1.0.0.valid"
+          "N02AprofundarEvidenciasIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -172,12 +172,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_classificar_e_inventariar",
+      "id": "n01_classificar_e_inventariar",
       "input_contracts": [],
       "legacy_id": "n01_classificar_e_inventariar",
       "name": "Gate 1 e extração determinística via Craft Anything CLI com inventário integral SHA-256",
       "output_contracts": [
-        "N01N01ClassificarEInventariarIR@1.0.0"
+        "N01ClassificarEInventariarIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('EVIDENCE_ENVELOPE.json')",
@@ -257,17 +257,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n01_n01_classificar_e_inventariar"
+        "n01_classificar_e_inventariar"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n02_n02_aprofundar_evidencias",
+      "id": "n02_aprofundar_evidencias",
       "input_contracts": [
-        "N01N01ClassificarEInventariarIR@1.0.0"
+        "N01ClassificarEInventariarIR@1.0.0"
       ],
       "legacy_id": "n02_aprofundar_evidencias",
       "name": "Análise profunda com evidências rastreáveis via Craft CLI, Ghidra e MCP REA",
       "output_contracts": [
-        "N02N02AprofundarEvidenciasIR@1.0.0"
+        "N02AprofundarEvidenciasIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('PARITY_MATRIX.json')",
@@ -347,17 +347,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_aprofundar_evidencias"
+        "n02_aprofundar_evidencias"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_validar_gates_paridade",
+      "id": "n03_validar_gates_paridade",
       "input_contracts": [
-        "N02N02AprofundarEvidenciasIR@1.0.0"
+        "N02AprofundarEvidenciasIR@1.0.0"
       ],
       "legacy_id": "n03_validar_gates_paridade",
       "name": "Gate 2 e Gate 3: leitura integral, zero casca e prova de quebra de vendor-lock",
       "output_contracts": [
-        "N03N03ValidarGatesParidadeIR@1.0.0"
+        "N03ValidarGatesParidadeIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -505,7 +505,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_n03_validar_gates_paridade"
+        "n03_validar_gates_paridade"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

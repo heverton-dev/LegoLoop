@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01RoteiroCopyIR@1.0.0": {
+      "N01RoteiroCopyIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02VozNeuralIR@1.0.0": {
+      "N02VozNeuralIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01RoteiroCopyIR@1.0.0.valid"
+          "N01RoteiroCopyIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03CortesSincroniaIR@1.0.0": {
+      "N03CortesSincroniaIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02VozNeuralIR@1.0.0.valid"
+          "N02VozNeuralIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04TimelineFramesIR@1.0.0": {
+      "N04TimelineFramesIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03CortesSincroniaIR@1.0.0.valid"
+          "N03CortesSincroniaIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +94,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05MotionStyleIR@1.0.0": {
+      "N05MotionStyleIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04TimelineFramesIR@1.0.0.valid"
+          "N04TimelineFramesIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -108,15 +108,15 @@
           "checksum_sha256"
         ]
       },
-      "N06N06MixFinalFfmpegIR@1.0.0": {
+      "N06MixFinalFfmpegIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02VozNeuralIR@1.0.0.valid",
-          "N04N04TimelineFramesIR@1.0.0.valid",
-          "N05N05MotionStyleIR@1.0.0.valid"
+          "N02VozNeuralIR@1.0.0.valid",
+          "N04TimelineFramesIR@1.0.0.valid",
+          "N05MotionStyleIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -197,12 +197,12 @@
       },
       "depends_on": [],
       "execution_type": "subprocess_call",
-      "id": "n01_n01_roteiro_copy",
+      "id": "n01_roteiro_copy",
       "input_contracts": [],
       "legacy_id": "n01_roteiro_copy",
       "name": "P1: Roteiro e copy explicativa por cena",
       "output_contracts": [
-        "N01N01RoteiroCopyIR@1.0.0"
+        "N01RoteiroCopyIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json')",
@@ -271,17 +271,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_roteiro_copy"
+        "n01_roteiro_copy"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_n02_voz_neural",
+      "id": "n02_voz_neural",
       "input_contracts": [
-        "N01N01RoteiroCopyIR@1.0.0"
+        "N01RoteiroCopyIR@1.0.0"
       ],
       "legacy_id": "n02_voz_neural",
       "name": "P2: Narracao neural PT-BR por cena",
       "output_contracts": [
-        "N02N02VozNeuralIR@1.0.0"
+        "N02VozNeuralIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav')",
@@ -353,17 +353,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_voz_neural"
+        "n02_voz_neural"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_n03_cortes_sincronia",
+      "id": "n03_cortes_sincronia",
       "input_contracts": [
-        "N02N02VozNeuralIR@1.0.0"
+        "N02VozNeuralIR@1.0.0"
       ],
       "legacy_id": "n03_cortes_sincronia",
       "name": "P3: Extracao de cortes e duracoes reais da narracao",
       "output_contracts": [
-        "N03N03CortesSincroniaIR@1.0.0"
+        "N03CortesSincroniaIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/video-explicativo/${TEMA}/scratch/cortes.json')",
@@ -435,17 +435,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_cortes_sincronia"
+        "n03_cortes_sincronia"
       ],
       "execution_type": "subprocess_call",
-      "id": "n04_n04_timeline_frames",
+      "id": "n04_timeline_frames",
       "input_contracts": [
-        "N03N03CortesSincroniaIR@1.0.0"
+        "N03CortesSincroniaIR@1.0.0"
       ],
       "legacy_id": "n04_timeline_frames",
       "name": "P4: Timeline em frames 30fps sincronizada com a fala",
       "output_contracts": [
-        "N04N04TimelineFramesIR@1.0.0"
+        "N04TimelineFramesIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json')",
@@ -517,17 +517,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_timeline_frames"
+        "n04_timeline_frames"
       ],
       "execution_type": "subprocess_call",
-      "id": "n05_n05_motion_style",
+      "id": "n05_motion_style",
       "input_contracts": [
-        "N04N04TimelineFramesIR@1.0.0"
+        "N04TimelineFramesIR@1.0.0"
       ],
       "legacy_id": "n05_motion_style",
       "name": "P5: Renderizacao Remotion sincronizada com library global e Brand JSON",
       "output_contracts": [
-        "N05N05MotionStyleIR@1.0.0"
+        "N05MotionStyleIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4')",
@@ -600,21 +600,21 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_voz_neural",
-        "n04_n04_timeline_frames",
-        "n05_n05_motion_style"
+        "n02_voz_neural",
+        "n04_timeline_frames",
+        "n05_motion_style"
       ],
       "execution_type": "subprocess_call",
-      "id": "n06_n06_mix_final_ffmpeg",
+      "id": "n06_mix_final_ffmpeg",
       "input_contracts": [
-        "N02N02VozNeuralIR@1.0.0",
-        "N04N04TimelineFramesIR@1.0.0",
-        "N05N05MotionStyleIR@1.0.0"
+        "N02VozNeuralIR@1.0.0",
+        "N04TimelineFramesIR@1.0.0",
+        "N05MotionStyleIR@1.0.0"
       ],
       "legacy_id": "n06_mix_final_ffmpeg",
       "name": "P6: Sintese de musica e SFX nos cortes reais + mixagem final FFmpeg com ducking",
       "output_contracts": [
-        "N06N06MixFinalFfmpegIR@1.0.0"
+        "N06MixFinalFfmpegIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/video-explicativo/${TEMA}/scratch/out/showcase-${TEMA}.mp4')",
@@ -759,7 +759,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n06_n06_mix_final_ffmpeg"
+        "n06_mix_final_ffmpeg"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

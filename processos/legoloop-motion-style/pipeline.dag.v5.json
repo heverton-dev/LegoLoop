@@ -38,7 +38,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01DecodificarEstiloIR@1.0.0": {
+      "N01DecodificarEstiloIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +52,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02PlanejarMarcaBrandIR@1.0.0": {
+      "N02PlanejarMarcaBrandIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01DecodificarEstiloIR@1.0.0.valid"
+          "N01DecodificarEstiloIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +66,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03ConstruirRemotionAudioIR@1.0.0": {
+      "N03ConstruirRemotionAudioIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02PlanejarMarcaBrandIR@1.0.0.valid"
+          "N02PlanejarMarcaBrandIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +80,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04AuditarCorrigirVisualIR@1.0.0": {
+      "N04AuditarCorrigirVisualIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03ConstruirRemotionAudioIR@1.0.0.valid"
+          "N03ConstruirRemotionAudioIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -183,12 +183,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_decodificar_estilo",
+      "id": "n01_decodificar_estilo",
       "input_contracts": [],
       "legacy_id": "n01_decodificar_estilo",
       "name": "Decodificar estilo visual, ritmo, transições e paleta do vídeo ou URL de referência",
       "output_contracts": [
-        "N01N01DecodificarEstiloIR@1.0.0"
+        "N01DecodificarEstiloIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -282,17 +282,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_decodificar_estilo"
+        "n01_decodificar_estilo"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_planejar_marca_brand",
+      "id": "n02_planejar_marca_brand",
       "input_contracts": [
-        "N01N01DecodificarEstiloIR@1.0.0"
+        "N01DecodificarEstiloIR@1.0.0"
       ],
       "legacy_id": "n02_planejar_marca_brand",
       "name": "Aplicar BRAND.md (cores hex, tipografia, energia, som e regras nunca-fazer) e planejar cenas com tempo de leitura",
       "output_contracts": [
-        "N02N02PlanejarMarcaBrandIR@1.0.0"
+        "N02PlanejarMarcaBrandIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -394,17 +394,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_planejar_marca_brand"
+        "n02_planejar_marca_brand"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_construir_remotion_audio",
+      "id": "n03_construir_remotion_audio",
       "input_contracts": [
-        "N02N02PlanejarMarcaBrandIR@1.0.0"
+        "N02PlanejarMarcaBrandIR@1.0.0"
       ],
       "legacy_id": "n03_construir_remotion_audio",
       "name": "Construir bundle Remotion (config de cenas e src/recreations) e sintetizar stems WAV PCM 16-bit 48000Hz separados",
       "output_contracts": [
-        "N03N03ConstruirRemotionAudioIR@1.0.0"
+        "N03ConstruirRemotionAudioIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -507,17 +507,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_construir_remotion_audio"
+        "n03_construir_remotion_audio"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_auditar_corrigir_visual",
+      "id": "n04_auditar_corrigir_visual",
       "input_contracts": [
-        "N03N03ConstruirRemotionAudioIR@1.0.0"
+        "N03ConstruirRemotionAudioIR@1.0.0"
       ],
       "legacy_id": "n04_auditar_corrigir_visual",
       "name": "Executar auditoria visual multimodal (nota \u003e= 8/10) com teto rígido de 2 rodadas de correção cirúrgica",
       "output_contracts": [
-        "N04N04AuditarCorrigirVisualIR@1.0.0"
+        "N04AuditarCorrigirVisualIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -674,7 +674,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n04_n04_auditar_corrigir_visual"
+        "n04_auditar_corrigir_visual"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

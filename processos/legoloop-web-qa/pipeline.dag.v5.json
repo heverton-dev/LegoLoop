@@ -58,7 +58,7 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01N01PreflightIR@1.1.0": {
+      "N01PreflightIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -72,13 +72,13 @@
           "checksum_sha256"
         ]
       },
-      "N02N02BootEDescobertaIR@1.1.0": {
+      "N02BootEDescobertaIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01N01PreflightIR@1.1.0.valid"
+          "N01PreflightIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -86,13 +86,13 @@
           "checksum_sha256"
         ]
       },
-      "N03N03LinksLycheeIR@1.1.0": {
+      "N03LinksLycheeIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02BootEDescobertaIR@1.1.0.valid"
+          "N02BootEDescobertaIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -100,13 +100,13 @@
           "checksum_sha256"
         ]
       },
-      "N04N04ObscuraEPlaywrightIR@1.1.0": {
+      "N04ObscuraEPlaywrightIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02BootEDescobertaIR@1.1.0.valid"
+          "N02BootEDescobertaIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -114,13 +114,13 @@
           "checksum_sha256"
         ]
       },
-      "N05N05RenderlintEDesignIR@1.1.0": {
+      "N05RenderlintEDesignIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02BootEDescobertaIR@1.1.0.valid"
+          "N02BootEDescobertaIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -128,13 +128,13 @@
           "checksum_sha256"
         ]
       },
-      "N06N06AxeAcessibilidadeIR@1.1.0": {
+      "N06AxeAcessibilidadeIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02BootEDescobertaIR@1.1.0.valid"
+          "N02BootEDescobertaIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -142,13 +142,13 @@
           "checksum_sha256"
         ]
       },
-      "N07N07UnlighthouseRotasIR@1.1.0": {
+      "N07UnlighthouseRotasIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02N02BootEDescobertaIR@1.1.0.valid"
+          "N02BootEDescobertaIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -156,13 +156,13 @@
           "checksum_sha256"
         ]
       },
-      "N08N08LostPixelVisualIR@1.1.0": {
+      "N08LostPixelVisualIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04N04ObscuraEPlaywrightIR@1.1.0.valid"
+          "N04ObscuraEPlaywrightIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -170,13 +170,13 @@
           "checksum_sha256"
         ]
       },
-      "N09N09SgBaselineVisualIR@1.1.0": {
+      "N09SgBaselineVisualIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N08N08LostPixelVisualIR@1.1.0.valid"
+          "N08LostPixelVisualIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -184,17 +184,17 @@
           "checksum_sha256"
         ]
       },
-      "N10N10RelatorioConsolidadoIR@1.1.0": {
+      "N10RelatorioConsolidadoIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03N03LinksLycheeIR@1.1.0.valid",
-          "N05N05RenderlintEDesignIR@1.1.0.valid",
-          "N06N06AxeAcessibilidadeIR@1.1.0.valid",
-          "N07N07UnlighthouseRotasIR@1.1.0.valid",
-          "N09N09SgBaselineVisualIR@1.1.0.valid"
+          "N03LinksLycheeIR@1.1.0.valid",
+          "N05RenderlintEDesignIR@1.1.0.valid",
+          "N06AxeAcessibilidadeIR@1.1.0.valid",
+          "N07UnlighthouseRotasIR@1.1.0.valid",
+          "N09SgBaselineVisualIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -202,13 +202,13 @@
           "checksum_sha256"
         ]
       },
-      "N11N11EntrevistaCorrecaoIR@1.1.0": {
+      "N11EntrevistaCorrecaoIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N10N10RelatorioConsolidadoIR@1.1.0.valid"
+          "N10RelatorioConsolidadoIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -216,13 +216,13 @@
           "checksum_sha256"
         ]
       },
-      "N12N12GovernancaBuildIR@1.1.0": {
+      "N12GovernancaBuildIR@1.1.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N11N11EntrevistaCorrecaoIR@1.1.0.valid"
+          "N11EntrevistaCorrecaoIR@1.1.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -304,12 +304,12 @@
       },
       "depends_on": [],
       "execution_type": "deterministic",
-      "id": "n01_n01_preflight",
+      "id": "n01_preflight",
       "input_contracts": [],
       "legacy_id": "n01_preflight",
       "name": "Preflight estrito das 8 ferramentas obrigatórias",
       "output_contracts": [
-        "N01N01PreflightIR@1.1.0"
+        "N01PreflightIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -388,17 +388,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_n01_preflight"
+        "n01_preflight"
       ],
       "execution_type": "deterministic",
-      "id": "n02_n02_boot_e_descoberta",
+      "id": "n02_boot_e_descoberta",
       "input_contracts": [
-        "N01N01PreflightIR@1.1.0"
+        "N01PreflightIR@1.1.0"
       ],
       "legacy_id": "n02_boot_e_descoberta",
       "name": "Boot opcional de app local e descoberta de rotas e viewports",
       "output_contracts": [
-        "N02N02BootEDescobertaIR@1.1.0"
+        "N02BootEDescobertaIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('scratch/webqa/routes_manifest.json')",
@@ -482,17 +482,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_boot_e_descoberta"
+        "n02_boot_e_descoberta"
       ],
       "execution_type": "deterministic",
-      "id": "n03_n03_links_lychee",
+      "id": "n03_links_lychee",
       "input_contracts": [
-        "N02N02BootEDescobertaIR@1.1.0"
+        "N02BootEDescobertaIR@1.1.0"
       ],
       "legacy_id": "n03_links_lychee",
       "name": "Auditoria determinística de links e assets com lychee",
       "output_contracts": [
-        "N03N03LinksLycheeIR@1.1.0"
+        "N03LinksLycheeIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -575,17 +575,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_boot_e_descoberta"
+        "n02_boot_e_descoberta"
       ],
       "execution_type": "deterministic",
-      "id": "n04_n04_obscura_e_playwright",
+      "id": "n04_obscura_e_playwright",
       "input_contracts": [
-        "N02N02BootEDescobertaIR@1.1.0"
+        "N02BootEDescobertaIR@1.1.0"
       ],
       "legacy_id": "n04_obscura_e_playwright",
       "name": "Inspeção de rotas, console e navegação com obscura e playwright",
       "output_contracts": [
-        "N04N04ObscuraEPlaywrightIR@1.1.0"
+        "N04ObscuraEPlaywrightIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -661,17 +661,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n02_n02_boot_e_descoberta"
+        "n02_boot_e_descoberta"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n05_n05_renderlint_e_design",
+      "id": "n05_renderlint_e_design",
       "input_contracts": [
-        "N02N02BootEDescobertaIR@1.1.0"
+        "N02BootEDescobertaIR@1.1.0"
       ],
       "legacy_id": "n05_renderlint_e_design",
       "name": "Auditoria de botões mortos, layout e tokens com renderlint e aidd-linter-design",
       "output_contracts": [
-        "N05N05RenderlintEDesignIR@1.1.0"
+        "N05RenderlintEDesignIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0 \u0026\u0026 file_exists('scratch/webqa/renderlint_design.json')",
@@ -747,17 +747,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_boot_e_descoberta"
+        "n02_boot_e_descoberta"
       ],
       "execution_type": "deterministic",
-      "id": "n06_n06_axe_acessibilidade",
+      "id": "n06_axe_acessibilidade",
       "input_contracts": [
-        "N02N02BootEDescobertaIR@1.1.0"
+        "N02BootEDescobertaIR@1.1.0"
       ],
       "legacy_id": "n06_axe_acessibilidade",
       "name": "Auditoria de acessibilidade WCAG (critical e serious) com axe-core",
       "output_contracts": [
-        "N06N06AxeAcessibilidadeIR@1.1.0"
+        "N06AxeAcessibilidadeIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -839,17 +839,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_n02_boot_e_descoberta"
+        "n02_boot_e_descoberta"
       ],
       "execution_type": "deterministic",
-      "id": "n07_n07_unlighthouse_rotas",
+      "id": "n07_unlighthouse_rotas",
       "input_contracts": [
-        "N02N02BootEDescobertaIR@1.1.0"
+        "N02BootEDescobertaIR@1.1.0"
       ],
       "legacy_id": "n07_unlighthouse_rotas",
       "name": "Varredura Lighthouse multi-rota (nota mínima 90) com unlighthouse",
       "output_contracts": [
-        "N07N07UnlighthouseRotasIR@1.1.0"
+        "N07UnlighthouseRotasIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "exit_code == 0",
@@ -929,17 +929,17 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_n04_obscura_e_playwright"
+        "n04_obscura_e_playwright"
       ],
       "execution_type": "deterministic",
-      "id": "n08_n08_lost_pixel_visual",
+      "id": "n08_lost_pixel_visual",
       "input_contracts": [
-        "N04N04ObscuraEPlaywrightIR@1.1.0"
+        "N04ObscuraEPlaywrightIR@1.1.0"
       ],
       "legacy_id": "n08_lost_pixel_visual",
       "name": "Regressão visual open-source e snapshot inicial com lost-pixel",
       "output_contracts": [
-        "N08N08LostPixelVisualIR@1.1.0"
+        "N08LostPixelVisualIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/webqa/lost_pixel.json')",
@@ -1012,18 +1012,18 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n08_n08_lost_pixel_visual"
+        "n08_lost_pixel_visual"
       ],
       "execution_type": "human_in_the_loop",
       "hash_pinned": true,
-      "id": "n09_n09_sg_baseline_visual",
+      "id": "n09_sg_baseline_visual",
       "input_contracts": [
-        "N08N08LostPixelVisualIR@1.1.0"
+        "N08LostPixelVisualIR@1.1.0"
       ],
       "legacy_id": "n09_sg_baseline_visual",
       "name": "Stop-Gate humano de promoção da baseline visual (lost-pixel)",
       "output_contracts": [
-        "N09N09SgBaselineVisualIR@1.1.0"
+        "N09SgBaselineVisualIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "prompt('Aprovar baseline visual ou confirmar diff do lost-pixel?')",
@@ -1102,25 +1102,25 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_n03_links_lychee",
-        "n05_n05_renderlint_e_design",
-        "n06_n06_axe_acessibilidade",
-        "n07_n07_unlighthouse_rotas",
-        "n09_n09_sg_baseline_visual"
+        "n03_links_lychee",
+        "n05_renderlint_e_design",
+        "n06_axe_acessibilidade",
+        "n07_unlighthouse_rotas",
+        "n09_sg_baseline_visual"
       ],
       "execution_type": "deterministic",
-      "id": "n10_n10_relatorio_consolidado",
+      "id": "n10_relatorio_consolidado",
       "input_contracts": [
-        "N03N03LinksLycheeIR@1.1.0",
-        "N05N05RenderlintEDesignIR@1.1.0",
-        "N06N06AxeAcessibilidadeIR@1.1.0",
-        "N07N07UnlighthouseRotasIR@1.1.0",
-        "N09N09SgBaselineVisualIR@1.1.0"
+        "N03LinksLycheeIR@1.1.0",
+        "N05RenderlintEDesignIR@1.1.0",
+        "N06AxeAcessibilidadeIR@1.1.0",
+        "N07UnlighthouseRotasIR@1.1.0",
+        "N09SgBaselineVisualIR@1.1.0"
       ],
       "legacy_id": "n10_relatorio_consolidado",
       "name": "Consolidação de relatório JSON + Markdown em docs/qa-web/",
       "output_contracts": [
-        "N10N10RelatorioConsolidadoIR@1.1.0"
+        "N10RelatorioConsolidadoIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/qa-web/RELATORIO_QA_WEB.md') \u0026\u0026 file_exists('docs/qa-web/RELATORIO_QA_WEB.json')",
@@ -1208,17 +1208,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n10_n10_relatorio_consolidado"
+        "n10_relatorio_consolidado"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n11_n11_entrevista_correcao",
+      "id": "n11_entrevista_correcao",
       "input_contracts": [
-        "N10N10RelatorioConsolidadoIR@1.1.0"
+        "N10RelatorioConsolidadoIR@1.1.0"
       ],
       "legacy_id": "n11_entrevista_correcao",
       "name": "Entrevista socrática de afunilamento sobre correções do relatório",
       "output_contracts": [
-        "N11N11EntrevistaCorrecaoIR@1.1.0"
+        "N11EntrevistaCorrecaoIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('scratch/webqa/INTERVIEW_CORRECAO.md') \u0026\u0026 word_count('scratch/webqa/INTERVIEW_CORRECAO.md') \u003e= 50",
@@ -1290,17 +1290,17 @@
         "max_input_tokens": 10000
       },
       "depends_on": [
-        "n11_n11_entrevista_correcao"
+        "n11_entrevista_correcao"
       ],
       "execution_type": "agentic_cluster",
-      "id": "n12_n12_governanca_build",
+      "id": "n12_governanca_build",
       "input_contracts": [
-        "N11N11EntrevistaCorrecaoIR@1.1.0"
+        "N11EntrevistaCorrecaoIR@1.1.0"
       ],
       "legacy_id": "n12_governanca_build",
       "name": "Geração da cadeia INTERVIEW -\u003e INTENT -\u003e SPEC -\u003e PLAN -\u003e ROUTE -\u003e DAG -\u003e SWARM para BUILD",
       "output_contracts": [
-        "N12N12GovernancaBuildIR@1.1.0"
+        "N12GovernancaBuildIR@1.1.0"
       ],
       "quality_gate": {
         "expression": "file_exists('docs/qa-web/PACOTE_BUILD_SWARM.json')",
@@ -1441,7 +1441,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n12_n12_governanca_build"
+        "n12_governanca_build"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

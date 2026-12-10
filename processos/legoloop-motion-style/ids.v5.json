@@ -1,18 +1,18 @@
 [
   {
     "legacy_id": "n01_decodificar_estilo",
-    "id": "n01_n01_decodificar_estilo"
+    "id": "n01_decodificar_estilo"
   },
   {
     "legacy_id": "n02_planejar_marca_brand",
-    "id": "n02_n02_planejar_marca_brand"
+    "id": "n02_planejar_marca_brand"
   },
   {
     "legacy_id": "n03_construir_remotion_audio",
-    "id": "n03_n03_construir_remotion_audio"
+    "id": "n03_construir_remotion_audio"
   },
   {
     "legacy_id": "n04_auditar_corrigir_visual",
-    "id": "n04_n04_auditar_corrigir_visual"
+    "id": "n04_auditar_corrigir_visual"
   }
 ]
