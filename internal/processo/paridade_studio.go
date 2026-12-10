@@ -17,6 +17,9 @@ var ErrDriftStudio = errors.New("processo: documento do Studio diverge do DAG")
 // DerivarStudio projeta o documento do Studio a partir dos bytes do DAG canônico.
 // O documento do Studio é derivado do DAG: nunca é fonte, nunca se edita à mão.
 func DerivarStudio(dagJSON []byte, agora time.Time) ([]byte, error) {
+	if versaoMaiorDoDAG(dagJSON) == 5 {
+		return derivarStudioV5(dagJSON, agora)
+	}
 	var d dag.DAG
 	if err := json.Unmarshal(dagJSON, &d); err != nil {
 		return nil, fmt.Errorf("%w: DAG ilegível: %v", ErrInvalido, err)
@@ -33,6 +36,9 @@ func DerivarStudio(dagJSON []byte, agora time.Time) ([]byte, error) {
 // ParidadeStudio compara os nós do documento do Studio com os nós do DAG, na mesma ordem.
 // Nó diferente derruba o gate com ErrDriftStudio; os carimbos de tempo não contam.
 func ParidadeStudio(dagJSON, studioJSON []byte) error {
+	if versaoMaiorDoDAG(dagJSON) == 5 {
+		return paridadeStudioV5(dagJSON, studioJSON)
+	}
 	var d struct {
 		Nodes []dag.Node `json:"nodes"`
 	}

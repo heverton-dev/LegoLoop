@@ -47,6 +47,8 @@ Esta skill só conduz a conversa e o gate humano. **Toda a lógica mora no coman
 5. **Confiança baixa.** Se o comando recusar porque a `confianca` ficou abaixo da `meta`, mostre as `lacunas` e pergunte. Só com um "sim" explícito repita o comando com `--aceitar-rascunho`.
 6. **Relato.** Informe os caminhos impressos pelo comando e como executar: `legoloop run <caminho do .dag.json>`.
 
+Dialeto v5: para gravar também o DAG v5.3 ao lado do legado, use `legoloop fabricar plano --dialeto v5 --spec SPEC --processo ARQ.processo.json`. O modelo do DAG v5 está em `docs/templates/TEMPLATE_DAG_V5.json`.
+
 Códigos de saída: `0` sucesso. `2` nome ou categoria inválidos (corrija com o usuário e repita a prévia). `1` falha de execução; se for "processo já existe", pergunte se o usuário quer sobrescrever e só então acrescente `--force`.
 
 ---

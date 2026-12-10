@@ -714,6 +714,11 @@
       "lei": "Lei 19",
       "mecanico": true,
       "verificador": "internal/artefato"
+    },
+    {
+      "lei": "Lei 20",
+      "mecanico": true,
+      "verificador": "docs/templates"
     }
   ],
   "schema": "espinha.v1",

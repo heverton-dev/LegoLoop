@@ -1,0 +1,242 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-10_PLAN_adequacao-dag-v5-fase-6.md",
+  "plano": "docs/plans/2026-12-10_PLAN_adequacao-dag-v5-fase-6.md",
+  "atualizado_em": "2026-12-10T16:42:19Z",
+  "resumo": {
+    "total": 12,
+    "aprovados": 12,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Gravar o baseline por hash do Studio legado e dos templates",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaselineF6 ./internal/processo/ ./docs/templates/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.024s | ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.019s |",
+      "alvos": [
+        "internal/processo/baseline_f6_test.go",
+        "internal/processo/testdata/baseline_f6.json",
+        "docs/templates/baseline_f6_test.go",
+        "docs/templates/testdata/baseline_f6.json"
+      ],
+      "criterios": [
+        "AC-E00.1"
+      ],
+      "atualizado_em": "2026-12-10T16:29:47Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Gerar TEMPLATE_DAG_V5.json do Processo de exemplo e validar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestTemplateDAGV5 ./docs/templates/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.022s |",
+      "alvos": [
+        "docs/templates/v5_deriva_test.go",
+        "docs/templates/TEMPLATE_DAG_V5.json",
+        "docs/templates/templates.go"
+      ],
+      "criterios": [
+        "AC-E01.1"
+      ],
+      "atualizado_em": "2026-12-10T16:31:11Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Testes de taxonomia aceitam so o literal human_in_the_loop",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestTaxonomia|TestTemplatesSemTermo' ./docs/templates/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.039s |",
+      "alvos": [
+        "docs/templates/templates_test.go"
+      ],
+      "criterios": [
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-10T16:31:44Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "DerivarStudio projeta o DAG v5 pelo major da versao",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestDerivarStudioV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.025s |",
+      "alvos": [
+        "internal/processo/paridade_studio.go",
+        "internal/processo/paridade_studio_v5.go",
+        "internal/processo/paridade_studio_v5_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-10T16:32:41Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "ParidadeStudio pega deriva no DAG v5",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestParidadeStudioV5 ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.028s |",
+      "alvos": [
+        "internal/processo/paridade_studio.go",
+        "internal/processo/paridade_studio_v5.go",
+        "internal/processo/paridade_studio_v5_test.go"
+      ],
+      "criterios": [
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-10T16:33:19Z"
+    },
+    {
+      "id": "TICK-02.3",
+      "epico": "E02",
+      "titulo": "Provar que o Studio legado nao muda um byte",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestBaselineF6|TestParidadeStudio' ./internal/processo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t0.028s |",
+      "alvos": [
+        "internal/processo/baseline_f6_test.go"
+      ],
+      "criterios": [
+        "AC-E02.3"
+      ],
+      "atualizado_em": "2026-12-10T16:33:27Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Declarar schema_version nos 4 templates",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./docs/templates/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.079s |",
+      "alvos": [
+        "docs/templates/TEMPLATE_DAG_LEGOPRESS.json",
+        "docs/templates/TEMPLATE_DAG_VIDEOREA.json",
+        "docs/templates/TEMPLATE_ROUTE_LEGOPRESS.json",
+        "docs/templates/TEMPLATE_PIECE_LOOP.json",
+        "docs/templates/schema_version_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-10T16:34:23Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Gerar TEMPLATE_ROUTE_V3.json e conferir com ConverterV5",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestTemplateRouteV3 ./docs/templates/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.025s |",
+      "alvos": [
+        "docs/templates/v5_deriva_test.go",
+        "docs/templates/TEMPLATE_ROUTE_V3.json",
+        "docs/templates/templates.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-10T16:34:48Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "Atualizar AGENTS, skill, PIPELINE_CRIACAO e READMEs para o dialeto v5",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestDocsDialetoV5 ./docs/templates/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.020s |",
+      "alvos": [
+        "AGENTS.md",
+        "skills/legoloop-fabricar/SKILL.md",
+        "PIPELINE_CRIACAO_NOVOS_PIPELINES_LEGOLOOP.md",
+        "docs/dags/README.md",
+        "docs/templates/README.md",
+        "docs/templates/docs_v5_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-10T16:36:00Z"
+    },
+    {
+      "id": "TICK-05.2",
+      "epico": "E05",
+      "titulo": "Conferir o teto de AGENTS.md e o skillgate",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestAgentsTeto ./docs/templates/ \u0026\u0026 go run ./tools/skillgate",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/docs/templates\t0.021s | OK    legoloop-addy-osmani | skills/legoloop-addy-osmani/SKILL.md | FALHA legoloop-agent-desktop | skills/legoloop-agent-desktop/SKILL.md não cita os nós: ...",
+      "alvos": [
+        "docs/templates/docs_v5_test.go"
+      ],
+      "criterios": [
+        "AC-E05.2"
+      ],
+      "atualizado_em": "2026-12-10T16:36:19Z"
+    },
+    {
+      "id": "TICK-09.1",
+      "epico": "E09",
+      "titulo": "Provar nucleo intacto e gates mecanicos",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code go.mod go.sum internal/dag/v2.go internal/dag/parse.go internal/dag/v5 internal/runner internal/runtimev5 \u0026\u0026 go run ./tools/taxlinter internal/processo docs/templates \u0026\u0026 go run ./tools/funclen internal/processo \u0026\u0026 go run ./tools/funclen docs/templates \u0026\u0026 go vet ./internal/processo/ ./docs/templates/ \u0026\u0026 test -z \"$(gofmt -l internal/processo docs/templates)\"",
+      "exit_code": 0,
+      "prova": "Linter taxonomico ASD-STE100: zero violacoes. |",
+      "alvos": [
+        "internal/processo",
+        "docs/templates"
+      ],
+      "criterios": [
+        "AC-NF.1",
+        "AC-NF.2"
+      ],
+      "atualizado_em": "2026-12-10T16:37:11Z"
+    },
+    {
+      "id": "TICK-09.2",
+      "epico": "E09",
+      "titulo": "Fechar com build, espinha e suite global verde",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 bin/legoloop.exe espinha verificar \u0026\u0026 go vet ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "bin/legoloop.exe"
+      ],
+      "criterios": [
+        "AC-NF.3"
+      ],
+      "atualizado_em": "2026-12-10T16:42:19Z"
+    }
+  ]
+}

@@ -29,6 +29,12 @@ var planMD string
 //go:embed TEMPLATE_ROUTE.json
 var routeJSON []byte
 
+//go:embed TEMPLATE_DAG_V5.json
+var dagV5JSON []byte
+
+//go:embed TEMPLATE_ROUTE_V3.json
+var routeV3JSON []byte
+
 //go:embed TEMPLATE_REPORT.md
 var reportMD string
 
@@ -70,6 +76,12 @@ func DAGVideoREA() []byte { return slices.Clone(dagVideoReaJSON) }
 
 // DAG devolve o TEMPLATE_DAG.json universal para qualquer processo.
 func DAG() []byte { return slices.Clone(dagJSON) }
+
+// DAGV5 devolve o template do DAG v5, gerado por processo.GerarDAGV5 a partir do Processo de exemplo.
+func DAGV5() []byte { return slices.Clone(dagV5JSON) }
+
+// RouteV3 devolve o template da ROUTE v3, gerado por processo.GerarCadeiaV5 a partir do Processo de exemplo.
+func RouteV3() []byte { return slices.Clone(routeV3JSON) }
 
 var (
 	headingRe  = regexp.MustCompile(`(?m)^## (\d+\. .+?)\s*$`)

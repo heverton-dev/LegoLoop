@@ -28,6 +28,13 @@ var allowedExceptions = map[string]map[string]bool{
 	"internal/dag/v5/tipos.go": {
 		"loop": true,
 	},
+	// Templates v5 gerados por processo.GerarDAGV5 e GerarCadeiaV5: carregam o valor de execution_type e o nome do DAG em disco.
+	"docs/templates/TEMPLATE_DAG_V5.json": {
+		"loop": true,
+	},
+	"docs/templates/TEMPLATE_ROUTE_V3.json": {
+		"loop": true, "pipeline": true,
+	},
 	// Mesmo valor de execution_type no gerador de DAG v5 a partir do Processo.
 	"internal/processo/v5_execucao.go": {
 		"loop": true,

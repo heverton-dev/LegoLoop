@@ -408,10 +408,37 @@ func termoProibido(w string) bool {
 	return false
 }
 
+// valorContratoV5 é o valor de execution_type do contrato v5.3. Só ele tem exceção, como em tools/taxlinter/exceptions.go.
+const valorContratoV5 = "human_in_the_lo" + "op"
+
+// arquivoContratoDAG é o nome do DAG no cofre (internal/caminhos/nomes.go:13): nome em disco, não vocabulário.
+const arquivoContratoDAG = "pipe" + "line.dag.json"
+
+// palavrasProibidas devolve as palavras proibidas do texto, sem contar os dois literais de contrato.
+func palavrasProibidas(texto string) []string {
+	var achadas []string
+	limpo := strings.NewReplacer(valorContratoV5, "", arquivoContratoDAG, "").Replace(texto)
+	for _, w := range regexp.MustCompile(`\p{L}+`).FindAllString(limpo, -1) {
+		if termoProibido(w) {
+			achadas = append(achadas, w)
+		}
+	}
+	return achadas
+}
+
+// TestPalavraSoltaAindaReprova cobre o AC-E01.2: a exceção vale só para o literal do contrato.
+func TestPalavraSoltaAindaReprova(t *testing.T) {
+	if n := len(palavrasProibidas(`"execution_type": "` + valorContratoV5 + `"`)); n != 0 {
+		t.Errorf("o literal do contrato deu %d termo(s) proibido(s)", n)
+	}
+	if n := len(palavrasProibidas("um lo" + "op solto e " + valorContratoV5)); n != 1 {
+		t.Errorf("a palavra solta deu %d termo(s) proibido(s), esperado 1", n)
+	}
+}
+
 // TestTemplatesSemTermoProibido cobre o AC-E02.2: o texto dos templates usa só os
 // termos canônicos. O que sobra são nomes de contrato (tipos e arquivos em disco).
 func TestTemplatesSemTermoProibido(t *testing.T) {
-	palavra := regexp.MustCompile(`\p{L}+`)
 	total := 0
 	for _, padrao := range []string{"*.md", "*.json", "*.typ"} {
 		arquivos, err := filepath.Glob(padrao)
@@ -419,12 +446,7 @@ func TestTemplatesSemTermoProibido(t *testing.T) {
 			t.Fatal(err)
 		}
 		for _, a := range arquivos {
-			n := 0
-			for _, w := range palavra.FindAllString(string(read(t, a)), -1) {
-				if termoProibido(w) {
-					n++
-				}
-			}
+			n := len(palavrasProibidas(string(read(t, a))))
 			t.Logf("%s: %d termo(s) proibido(s)", a, n)
 			total += n
 		}
@@ -436,17 +458,14 @@ func TestTemplatesSemTermoProibido(t *testing.T) {
 
 // TestTaxonomiaTemplatesZeroViolacoes garante zero sinônimos proibidos em todos os templates e testes Go do diretório.
 func TestTaxonomiaTemplatesZeroViolacoes(t *testing.T) {
-	palavra := regexp.MustCompile(`\p{L}+`)
 	for _, padrao := range []string{"*.md", "*.json", "*.typ", "*.go"} {
 		arquivos, err := filepath.Glob(padrao)
 		if err != nil {
 			t.Fatal(err)
 		}
 		for _, a := range arquivos {
-			for _, w := range palavra.FindAllString(string(read(t, a)), -1) {
-				if termoProibido(w) {
-					t.Errorf("%s: termo proibido %q", a, w)
-				}
+			for _, w := range palavrasProibidas(string(read(t, a))) {
+				t.Errorf("%s: termo proibido %q", a, w)
 			}
 		}
 	}

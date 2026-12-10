@@ -184,7 +184,7 @@ Verificações permanentes, executadas por `go test ./docs/templates/` (usam os 
 ## 8. Limitações Conhecidas e Decisões Pendentes
 
 1. **O ROUTE v2 ainda não tem schema publicado**, então os motores e os testes validam o conjunto de chaves contra o próprio `TEMPLATE_ROUTE.json` (`templates.RouteKeys()`), não contra um JSON Schema.
-2. **Não existe o schema publicado** `https://legoloop.dev/schemas/route.v2.json` (nem `gate-recipe.v1.json`); as URLs são identificadores, como já é `dag.v1.json`. Publicar os schemas permitiria impor os templates com o gate `schema_valid(...)`.
+2. **Não existe o schema publicado** `https://legoloop.dev/schemas/route.v2.json` (nem `gate-recipe.v1.json`); as URLs são identificadores, como já é `dag.v2.json`. Publicar os schemas permitiria impor os templates com o gate `schema_valid(...)`.
 3. **Três dialetos de ROUTE convivem** em `docs/routes/`: o legado (`id`, `name`, `target_files`, `gate`, 6 arquivos), o gerado pelo `plangen` e o da matriz. Migrar os legados não faz parte desta entrega.
 4. **Scorer textual** (seção 3): recomenda-se avaliar JSON e `.ps1` estruturalmente, e permitir que o histórico de execuções suba o score de Peças que não são Markdown.
 5. **Formato de hook e MCP é o do Claude Code.** Outros harnesses (Gemini, Cursor, OpenCode) têm formatos próprios; o `internal/assets/mcps.go` já mapeia vários para MCP, mas há template de hook para um só.
@@ -210,3 +210,13 @@ Regras de geração do plangen:
 * Quem dependia de um Ticket com gate passa a depender do gate, e cada épico espera a fronteira do anterior.
 * O comando de validação vira argv (separado por &&). Se depender de shell (pipe, redirecionamento, aspas, glob) ou de executável relativo, o nó **não** inventa um comando: cai em gate humano prompt(...).
 * Critério da SPEC sem Ticket e dependência que não existe viram warnings no resultado.
+
+## 10. Dialeto v5
+
+`TEMPLATE_DAG_V5.json` é o DAG v5.3 que `processo.GerarDAGV5` gera de um Processo de exemplo com 4 etapas (uma humana, com `hash_pinned`). `TEMPLATE_ROUTE_V3.json` é a ROUTE v3 da mesma cadeia. Os dois nascem do gerador, e `TestTemplateDAGV5` e `TestTemplateRouteV3` falham se o arquivo divergir.
+
+Para regravar os dois: `GRAVAR_BASELINE=1 go test -count=1 -run 'TestTemplateDAGV5|TestTemplateRouteV3' ./docs/templates/` e rode de novo sem a variável.
+
+Para fabricar no dialeto v5: `legoloop fabricar plano --dialeto v5 --spec SPEC --processo ARQ.processo.json`. O DAG legado continua no padrão.
+
+Os templates DAG de LEGOPRESS e VIDEOREA seguem no dialeto legado, sem `schema_version`, até o Plano B. O `schema_version` 2 exige `date`, `execution_strategy`, `upstream_signatures` e 16 campos por nó (`internal/dag/schema_v2.go`).

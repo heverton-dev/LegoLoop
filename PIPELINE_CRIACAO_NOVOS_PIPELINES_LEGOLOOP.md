@@ -101,7 +101,7 @@ Executada após a conclusão dos testes em TDD verde para blindar o ecossistema 
 1. **Auditoria do Manual:** Valida presença e completude do documento em `docs/manuals/`.
 2. **Auditoria do Livro LegoPress:** Executa `legoloop legopress auditar`, verificando integridade do PDF ($\ge 50$ KB) e capítulos ($\ge 200$ bytes).
 3. **Distribuição Universal da Skill:** Executa `legoloop instalar-skills`, injetando a skill em todos os harnesses detectados no sistema (Claude, Cursor, Windsurf, Antigravity/Gemini).
-4. **Validação do Grafo DAG:** Executa `legoloop validate` sobre o `pipeline.dag.json`.
+4. **Validação do Grafo DAG:** Executa `legoloop validate` sobre o `pipeline.dag.json`. Com `legoloop fabricar plano --dialeto v5`, o DAG v5.3 (`<data>_DAG_<TEMA>.v5.json`) nasce ao lado do legado; o modelo é `docs/templates/TEMPLATE_DAG_V5.json`.
 5. **Recompilação Fresca do Binário:** Roda `go build -o bin/legoloop.exe ./cmd/legoloop` e `go install ./cmd/legoloop` para atualizar o binário no PATH global.
 6. **Atualização da Governança Viva:** Atualiza as tabelas de processos em `AGENTS.md`, `MEMORY.md` e `README.md`.
 7. **Reindexação do Grafo Semântico:** Atualiza o grafo vetorial de código via `codebase-memory-mcp cli index_repository`.

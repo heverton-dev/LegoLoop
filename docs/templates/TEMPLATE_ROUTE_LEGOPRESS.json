@@ -1,5 +1,6 @@
 {
   "$schema": "https://legoloop.dev/schemas/route.v2.json",
+  "schema_version": 2,
   "template_version": "2.2.0",
   "name": "legopress_engine_canonical",
   "version": "2.2.0",
