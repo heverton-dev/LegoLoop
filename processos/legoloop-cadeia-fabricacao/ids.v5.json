@@ -1,0 +1,22 @@
+[
+  {
+    "legacy_id": "n01_ciclo",
+    "id": "n01_n01_ciclo"
+  },
+  {
+    "legacy_id": "n02_fabricar_pecas",
+    "id": "n02_n02_fabricar_pecas"
+  },
+  {
+    "legacy_id": "n03_fabricar_processos",
+    "id": "n03_n03_fabricar_processos"
+  },
+  {
+    "legacy_id": "n04_fabricar_apps",
+    "id": "n04_n04_fabricar_apps"
+  },
+  {
+    "legacy_id": "n05_homologacao",
+    "id": "n05_n05_homologacao"
+  }
+]

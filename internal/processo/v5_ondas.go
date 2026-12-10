@@ -2,6 +2,7 @@ package processo
 
 import (
 	"fmt"
+	"regexp"
 	"strings"
 )
 
@@ -38,13 +39,17 @@ func slugV5(s string) string {
 	return b.String()
 }
 
+// prefixoNNV5 casa o prefixo nNN_ (2 ou 3 dígitos) que o ID legado já traz.
+var prefixoNNV5 = regexp.MustCompile(`(?i)^n[0-9]{2,3}_`)
+
 // idV5 monta o id do nó (nNN_slug). O índice (a partir de 1) garante unicidade; 3 dígitos se o processo passa de 99 etapas.
+// O prefixo nNN_ do ID legado sai antes do slug, para não repetir o prefixo (D1 do ciclo 4).
 func idV5(indice, total int, id string) string {
 	largura := 2
 	if total > 99 {
 		largura = 3
 	}
-	return fmt.Sprintf("n%0*d_%s", largura, indice, slugV5(id))
+	return fmt.Sprintf("n%0*d_%s", largura, indice, slugV5(prefixoNNV5.ReplaceAllString(id, "")))
 }
 
 // ondasV5 dá a onda de cada etapa pelo id: raiz 0 e, nas demais, 1 mais a maior onda das dependências.

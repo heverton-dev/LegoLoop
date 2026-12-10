@@ -1,0 +1,97 @@
+{
+  "total": 23,
+  "processos": [
+    {
+      "slug": "legoloop-canonizar",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-design-ui",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-especificacao",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-fabricar-peca-unica",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-planejamento",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-studio-creator",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-studio-deploy",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-ativos-cenarios",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-ativos-elenco",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-ativos-storyboard",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-agenda",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-aprendizado",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-revisao",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-distribuicao-vitrine",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-rea-relatorio",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-rea-transcrever",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-render-cortes",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-render-mix",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-render-timeline",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-render-voz",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-roteiro-descoberta",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-roteiro-entrevista",
+      "motivo": "pequeno_demais"
+    },
+    {
+      "slug": "legoloop-video-roteiro-redacao",
+      "motivo": "pequeno_demais"
+    }
+  ]
+}

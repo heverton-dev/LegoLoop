@@ -1,0 +1,18 @@
+[
+  {
+    "legacy_id": "sub01_revisao",
+    "id": "n01_sub01_revisao"
+  },
+  {
+    "legacy_id": "sub02_vitrine",
+    "id": "n02_sub02_vitrine"
+  },
+  {
+    "legacy_id": "sub03_agenda",
+    "id": "n03_sub03_agenda"
+  },
+  {
+    "legacy_id": "sub04_aprendizado",
+    "id": "n04_sub04_aprendizado"
+  }
+]

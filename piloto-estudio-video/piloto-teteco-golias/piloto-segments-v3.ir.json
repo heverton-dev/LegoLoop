@@ -1,0 +1,32 @@
+[
+  {
+    "clip": "piloto-estudio-video/piloto-teteco-golias/piloto-cena-01-a3_mxht2bil_01.mp4",
+    "start": 0.45,
+    "end": 4.5417
+  },
+  {
+    "clip": "piloto-estudio-video/piloto-teteco-golias/piloto-c2-chain_mxhupmfc_01.mp4",
+    "start": 0.0,
+    "end": 10.0
+  },
+  {
+    "clip": "piloto-estudio-video/piloto-teteco-golias/piloto-c3-chain_mxhuutc1_01.mp4",
+    "start": 0.0,
+    "end": 10.0
+  },
+  {
+    "clip": "piloto-estudio-video/piloto-teteco-golias/piloto-c4-chain_mxhuyt16_01.mp4",
+    "start": 0.0,
+    "end": 7.0417
+  },
+  {
+    "clip": "piloto-estudio-video/piloto-teteco-golias/piloto-c5-chain_mxhv3lfu_01.mp4",
+    "start": 0.0,
+    "end": 8.5417
+  },
+  {
+    "clip": "piloto-estudio-video/piloto-teteco-golias/piloto-c6-chain_mxhv8yww_01.mp4",
+    "start": 0.0,
+    "end": 8.40
+  }
+]

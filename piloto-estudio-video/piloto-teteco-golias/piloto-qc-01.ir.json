@@ -1,0 +1,25 @@
+{
+  "scene_index": 1,
+  "attempt": 3,
+  "ffprobe": {
+    "width": 704,
+    "height": 1248,
+    "fps": "24/1",
+    "duration_sec": 10.0,
+    "has_audio": true
+  },
+  "ssim_start": 0.994867,
+  "ssim_00_02": 0.99543,
+  "gate_pass": true,
+  "frames_inspected": [
+    "piloto-cena-01-a3_qc_f1.png",
+    "piloto-cena-01-a3_qc_f2.png",
+    "piloto-cena-01-a3_qc_f3.png",
+    "piloto-cena-01-a3_qc_f4.png",
+    "piloto-cena-01-a3_qc_f5.png"
+  ],
+  "audio_ok": true,
+  "visual_ok": true,
+  "status": "APPROVED",
+  "notes": "Folha 5-pontos aprovada: SSIM start 0.9949, SSIM 0-0.2s 0.9954, 704x1248, focinho rosa constante, Golias boca fechada e orelhas eretas sobre 4 patas."
+}

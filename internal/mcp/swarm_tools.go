@@ -175,7 +175,7 @@ func swarmRunDAG(sb *board.SwarmBoard, args map[string]any) (any, error) {
 	if err != nil {
 		return nil, err
 	}
-	p, err := dag.Parse(data)
+	p, err := dag.Ler(data)
 	if err != nil {
 		return nil, err
 	}

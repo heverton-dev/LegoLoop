@@ -1,0 +1,42 @@
+[
+  {
+    "legacy_id": "n00_confirmar_modo",
+    "id": "n01_n00_confirmar_modo"
+  },
+  {
+    "legacy_id": "n01_studio_discovery",
+    "id": "n02_n01_studio_discovery"
+  },
+  {
+    "legacy_id": "n02_studio_architect",
+    "id": "n03_n02_studio_architect"
+  },
+  {
+    "legacy_id": "n05_auditoria_uiux",
+    "id": "n04_n05_auditoria_uiux"
+  },
+  {
+    "legacy_id": "n06_auditoria_ciber",
+    "id": "n05_n06_auditoria_ciber"
+  },
+  {
+    "legacy_id": "n07_auditoria_estresse",
+    "id": "n06_n07_auditoria_estresse"
+  },
+  {
+    "legacy_id": "n07b_caderno_auditoria",
+    "id": "n07_n07b_caderno_auditoria"
+  },
+  {
+    "legacy_id": "n08_studio_deploy",
+    "id": "n08_n08_studio_deploy"
+  },
+  {
+    "legacy_id": "n09_smoke_producao",
+    "id": "n09_n09_smoke_producao"
+  },
+  {
+    "legacy_id": "n10_catalogo",
+    "id": "n10_n10_catalogo"
+  }
+]

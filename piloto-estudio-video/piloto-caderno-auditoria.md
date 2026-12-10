@@ -124,3 +124,21 @@
 2. **Consistência travada:** personagens mantêm traços, cores, acessórios e proporção relativa do segundo 0 ao fim, com desvios barrados e regenerados na própria cena.
 3. **Narrativa viva:** falas curtas nominais no idioma pedido, som ambiente constante por cenário e cortes cinematográficos fluidos sem soluços nem saltos de áudio.
 4. **Rastreabilidade total:** cada execução deixa contratos IR preenchidos, relatório de QC por cena e registro de anticorpos pronto para canonização no LegoLoop.
+
+
+## 7. Registro da Execucao Piloto e Anticorpos Aplicados (`AC-VID-006` a `AC-VID-011`)
+
+- **Escopo validado:** 6 cenas verticais `9:16` (`704x1248`, `24 fps`) de `Teteco` e `Golias` produzidas sob `piloto-qc.py` v2 (5 pontos: `0.0s`, `0.2s`, `0.5s`, `5.0s`, `9.8s` e `SSIM >= 0.85`).
+- **Anticorpos incorporados:**
+  - `AC-VID-006`: maximo de 1 falante por cena de `10s` com ordem explicita de boca fechada em silencio ao outro personagem.
+  - `AC-VID-007` e `AC-VID-008`: postura quadrúpede continua e preservacao de coleira e pelagem curta lisa no Pinscher.
+  - `AC-VID-010`: ancoragem no frame `0` (`piloto-cX-start-704.png` como anexo 1 e prompt `Anime EXATAMENTE a imagem anexa`) para evitar fallback `720x1280` e salto de cor.
+  - `AC-VID-011`: auditoria obrigatoria nos pontos `5.0s` e `9.8s` contra escurecimento de focinho, rugas de buldogue e inversao lateral de mancha ocular.
+- **Resultado final montado (`piloto-teteco-golias-v2.mp4`):** `57.5s` de video e audio sincronizados (`sync_delta_sec: 0.0`), normalizacao relativa em `-23.1 LUFS` e `status: APPROVED`.
+
+
+## 8. Cadeia Contínua e Ritmo (`piloto-montar-v3.py`, `AC-VID-012`)
+
+- **Causa da quebra anterior:** cenas `2`, `3`, `5` e `6` partiam de imagens `corte` diferentes do último frame da cena anterior e acumulavam pausas sem fala, além de `piloto-montar-v2.py` aplicar `xfade` e `trim_start` automático sobre emendas.
+- **Anticorpo `AC-VID-012` (Cadeia Frame-a-Frame):** toda transição usa o frame exato de saída da cena anterior (`piloto-c1-exit-704.png` a `piloto-c5-exit-704.png`) como `anexo 1` da próxima cena, cortando silêncios finais no ponto exato do frame de saída e concatenando em `piloto-montar-v3.py` (`concat` sem `xfade` visual).
+- **Resultado final montado (`piloto-teteco-golias-v3.mp4`):** `48.083s` (`704x1248`, `24 fps`), `sync_delta_sec: 0.0083`, `target_lufs: -19.2`, todas as 5 emendas validadas em `piloto-diag-emendas-v3.png`.

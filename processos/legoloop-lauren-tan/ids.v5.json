@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "subprocesso-1-intencao-dominio",
+    "id": "n01_subprocesso_1_intencao_dominio"
+  },
+  {
+    "legacy_id": "subprocesso-2-arquitetura-exploracao",
+    "id": "n02_subprocesso_2_arquitetura_exploracao"
+  },
+  {
+    "legacy_id": "subprocesso-3-decomposicao-verificavel",
+    "id": "n03_subprocesso_3_decomposicao_verificavel"
+  },
+  {
+    "legacy_id": "subprocesso-4-construcao-tdd",
+    "id": "n04_subprocesso_4_construcao_tdd"
+  },
+  {
+    "legacy_id": "subprocesso-5-verificacao-artefato-real",
+    "id": "n05_subprocesso_5_verificacao_artefato_real"
+  },
+  {
+    "legacy_id": "subprocesso-6-unslop-ship",
+    "id": "n06_subprocesso_6_unslop_ship"
+  }
+]

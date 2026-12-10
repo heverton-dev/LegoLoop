@@ -1,0 +1,14 @@
+[
+  {
+    "legacy_id": "n01_listar_contas",
+    "id": "n01_n01_listar_contas"
+  },
+  {
+    "legacy_id": "n02_abrir_navegador",
+    "id": "n02_n02_abrir_navegador"
+  },
+  {
+    "legacy_id": "n03_verificar_sessao",
+    "id": "n03_n03_verificar_sessao"
+  }
+]

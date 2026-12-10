@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "n01_roteiro_copy",
+    "id": "n01_n01_roteiro_copy"
+  },
+  {
+    "legacy_id": "n02_voz_neural",
+    "id": "n02_n02_voz_neural"
+  },
+  {
+    "legacy_id": "n03_cortes_sincronia",
+    "id": "n03_n03_cortes_sincronia"
+  },
+  {
+    "legacy_id": "n04_timeline_frames",
+    "id": "n04_n04_timeline_frames"
+  },
+  {
+    "legacy_id": "n05_motion_style",
+    "id": "n05_n05_motion_style"
+  },
+  {
+    "legacy_id": "n06_mix_final_ffmpeg",
+    "id": "n06_n06_mix_final_ffmpeg"
+  }
+]

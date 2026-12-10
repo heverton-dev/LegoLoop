@@ -1,0 +1,18 @@
+[
+  {
+    "legacy_id": "n01_planejar_onda",
+    "id": "n01_n01_planejar_onda"
+  },
+  {
+    "legacy_id": "n02_ranquear_candidatos",
+    "id": "n02_n02_ranquear_candidatos"
+  },
+  {
+    "legacy_id": "n03_gerar_manifesto_onda",
+    "id": "n03_n03_gerar_manifesto_onda"
+  },
+  {
+    "legacy_id": "n04_auditar_lote",
+    "id": "n04_n04_auditar_lote"
+  }
+]

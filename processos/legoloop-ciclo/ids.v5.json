@@ -1,0 +1,14 @@
+[
+  {
+    "legacy_id": "concepcao",
+    "id": "n01_concepcao"
+  },
+  {
+    "legacy_id": "especificacao",
+    "id": "n02_especificacao"
+  },
+  {
+    "legacy_id": "planejamento",
+    "id": "n03_planejamento"
+  }
+]

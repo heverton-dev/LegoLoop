@@ -1,0 +1,22 @@
+[
+  {
+    "legacy_id": "n01_preflight_zip",
+    "id": "n01_n01_preflight_zip"
+  },
+  {
+    "legacy_id": "n02_sync_metadata",
+    "id": "n02_n02_sync_metadata"
+  },
+  {
+    "legacy_id": "n03_deploy_stream",
+    "id": "n03_n03_deploy_stream"
+  },
+  {
+    "legacy_id": "n04_verify_gates",
+    "id": "n04_n04_verify_gates"
+  },
+  {
+    "legacy_id": "n05_receipt",
+    "id": "n05_n05_receipt"
+  }
+]

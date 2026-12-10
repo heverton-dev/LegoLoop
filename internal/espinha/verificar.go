@@ -305,10 +305,24 @@ func coletarDAGsProcessos(dirProc string) ([]string, error) {
 	return lista, nil
 }
 
+// legadoDoV5 devolve o JSON legado reconstruído quando o arquivo é um v5 no nome do DAG legado.
+// Arquivo que não é v5 volta sem mudança. A espinha confere campos do legado (name, nodes[].type).
+func legadoDoV5(dados []byte) ([]byte, error) {
+	doc, err := dag.ParseV5(dados)
+	if err != nil {
+		return dados, nil
+	}
+	return dag.JSONLegadoDeV5(doc)
+}
+
 func verificarUmDAG(caminho, rel string, nomesVistos map[string]string) []Violacao {
 	dados, err := os.ReadFile(caminho)
 	if err != nil {
 		return []Violacao{{Regra: "executor-incoerente", Alvo: rel, Motivo: err.Error()}}
+	}
+	dados, err = legadoDoV5(dados)
+	if err != nil {
+		return []Violacao{{Regra: "dag-invalido", Alvo: rel, Motivo: err.Error()}}
 	}
 	var vs []Violacao
 	var bruto dagBruto
@@ -318,7 +332,7 @@ func verificarUmDAG(caminho, rel string, nomesVistos map[string]string) []Violac
 	if temRegra(vs, "tipo-de-no-fora-da-tabela") {
 		return vs
 	}
-	d, err := dag.Parse(dados)
+	d, err := dag.Ler(dados)
 	if err != nil {
 		if errors.Is(err, dag.ErrExecutorIncoerente) {
 			return append(vs, Violacao{Regra: "executor-incoerente", Alvo: rel, Motivo: err.Error()})

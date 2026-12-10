@@ -123,7 +123,7 @@ func carregarEntradasAdaptar(cfg ConfigAdaptarSpec) (string, *dag.DAG, error) {
 	if err != nil {
 		return "", nil, fmt.Errorf("%w: ler dag %s: %w", ErrAdaptarSpec, cfg.DAGProcesso, err)
 	}
-	grafo, err := dag.Parse(dagBytes)
+	grafo, err := dag.Ler(dagBytes)
 	if err != nil {
 		return "", nil, fmt.Errorf("%w: dag inválido em %s: %w", ErrAdaptarSpec, cfg.DAGProcesso, err)
 	}

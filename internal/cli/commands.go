@@ -141,7 +141,7 @@ func loadDAG(path string) (*dag.DAG, error) {
 	if err != nil {
 		return nil, err
 	}
-	return dag.Parse(data)
+	return dag.Ler(data)
 }
 
 // exigirTriagem aplica a regra do processo: com mais de um nó, a pasta do DAG do processo precisa de uma

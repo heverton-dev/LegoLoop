@@ -1,0 +1,192 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-10_PLAN_adequacao-dag-v5-plano-b-ciclo-2.md",
+  "plano": "docs/plans/2026-12-10_PLAN_adequacao-dag-v5-plano-b-ciclo-2.md",
+  "atualizado_em": "2026-12-10T17:29:57Z",
+  "resumo": {
+    "total": 10,
+    "aprovados": 10,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Baseline por hash dos DAGs e dos arquivos de estado",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaselineB2 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.055s |",
+      "alvos": [
+        "internal/migrar/baseline_b2_test.go",
+        "internal/migrar/testdata/baseline_b2.txt"
+      ],
+      "criterios": [
+        "AC-E00.1"
+      ],
+      "atualizado_em": "2026-12-10T17:21:10Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Selecao do piloto e da onda 1 por regra mecanica",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestOndasV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t8.579s |",
+      "alvos": [
+        "internal/migrar/v5_ondas.go",
+        "internal/migrar/v5_ondas_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1"
+      ],
+      "atualizado_em": "2026-12-10T17:22:09Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Gravacao ao lado idempotente e sem sobrescrever",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestGravaV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.038s |",
+      "alvos": [
+        "internal/migrar/v5_grava.go",
+        "internal/migrar/v5_grava_test.go"
+      ],
+      "criterios": [
+        "AC-E02.2"
+      ],
+      "atualizado_em": "2026-12-10T17:22:59Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "Comando migrar-v5 com gravar e subcomando onda",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMigrarV5Grava ./cmd/legoloop/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/cmd/legoloop\t0.033s |",
+      "alvos": [
+        "cmd/legoloop/migrar_v5.go",
+        "cmd/legoloop/migrar_v5_grava_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-10T17:24:00Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Lista de excecao dos reprovados com motivo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestExcecaoV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t14.216s |",
+      "alvos": [
+        "internal/migrar/excecao_test.go",
+        "docs/reports/2026-12-10_EXCECAO_DAG_V5.json"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-10T17:24:58Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Sentinela do bloqueio do swap",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestSentinelaV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.183s |",
+      "alvos": [
+        "internal/migrar/sentinela_v5_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-10T17:25:37Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "Onda 0: gravar e provar o piloto",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestOndaZeroV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.341s |",
+      "alvos": [
+        "internal/migrar/onda_real_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-10T17:27:13Z"
+    },
+    {
+      "id": "TICK-06.1",
+      "epico": "E06",
+      "titulo": "Onda 1: gravar e provar os 31 Processos",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestOndaUmV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t9.807s |",
+      "alvos": [
+        "internal/migrar/onda_real_test.go"
+      ],
+      "criterios": [
+        "AC-E06.1"
+      ],
+      "atualizado_em": "2026-12-10T17:28:52Z"
+    },
+    {
+      "id": "TICK-07.1",
+      "epico": "E07",
+      "titulo": "Gates de qualidade do codigo novo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/migrar/ ./cmd/legoloop/",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/migrar",
+        "cmd/legoloop"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-10T17:29:21Z"
+    },
+    {
+      "id": "TICK-07.2",
+      "epico": "E07",
+      "titulo": "Provar nucleo intacto, baseline final e REPORT",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaselineB2 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.078s |",
+      "alvos": [
+        "docs/reports/2026-12-10_REPORT_adequacao-dag-v5-plano-b-ciclo-2.md"
+      ],
+      "criterios": [
+        "AC-NF.2"
+      ],
+      "atualizado_em": "2026-12-10T17:29:57Z"
+    }
+  ]
+}

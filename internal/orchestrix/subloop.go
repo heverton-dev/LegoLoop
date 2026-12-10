@@ -97,7 +97,7 @@ func parseSubDAG(lp *studiodoc.Processo) (*dag.DAG, error) {
 	if err != nil {
 		return nil, err
 	}
-	return dag.Parse(raw)
+	return dag.Ler(raw)
 }
 
 func (o *Orchestrix) transferInputs(n dag.Node, lp *studiodoc.Processo, srcDir, dstDir string) error {

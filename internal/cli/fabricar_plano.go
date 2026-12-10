@@ -181,7 +181,7 @@ func projetarEGravasDAG(raiz, caminhoRoute, progJSON string) (string, error) {
 	if dagBytes, err = apontarProgressoNoDAG(dagBytes, raiz, progJSON); err != nil {
 		return "", err
 	}
-	if _, err := dag.Parse(dagBytes); err != nil {
+	if _, err := dag.Ler(dagBytes); err != nil {
 		return "", fmt.Errorf("DAG inválido: %w", err)
 	}
 	caminhoDAG := filepath.Join(raiz, "docs", "dags", nomeDAG)

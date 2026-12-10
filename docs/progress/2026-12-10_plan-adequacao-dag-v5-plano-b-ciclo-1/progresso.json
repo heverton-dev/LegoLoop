@@ -1,0 +1,230 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-10_PLAN_adequacao-dag-v5-plano-b-ciclo-1.md",
+  "plano": "docs/plans/2026-12-10_PLAN_adequacao-dag-v5-plano-b-ciclo-1.md",
+  "atualizado_em": "2026-12-10T17:09:34Z",
+  "resumo": {
+    "total": 12,
+    "aprovados": 12,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Gravar o baseline por hash dos DAGs legados",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaselineB1 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.032s |",
+      "alvos": [
+        "internal/migrar/baseline_b1_test.go",
+        "internal/migrar/testdata/baseline_b1.json"
+      ],
+      "criterios": [
+        "AC-E00.1"
+      ],
+      "atualizado_em": "2026-12-10T16:57:28Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Inventario classifica DAGs por regra mecanica",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestInventario ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.031s |",
+      "alvos": [
+        "internal/migrar/inventario.go",
+        "internal/migrar/inventario_test.go"
+      ],
+      "criterios": [
+        "AC-E01.1"
+      ],
+      "atualizado_em": "2026-12-10T16:58:42Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Comando migrar-v5 inventario grava o JSON do acervo real",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMigrarV5Inventario ./cmd/legoloop/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/cmd/legoloop\t0.059s |",
+      "alvos": [
+        "cmd/legoloop/migrar_v5.go",
+        "cmd/legoloop/migrar_v5_test.go",
+        "docs/reports/2026-12-10_INVENTARIO_DAG_V5.json"
+      ],
+      "criterios": [
+        "AC-E01.2"
+      ],
+      "atualizado_em": "2026-12-10T16:59:47Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Tabela legacy_id para id valida e unica",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestIDsV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.015s |",
+      "alvos": [
+        "internal/migrar/ids.go",
+        "internal/migrar/ids_test.go"
+      ],
+      "criterios": [
+        "AC-E02.1"
+      ],
+      "atualizado_em": "2026-12-10T17:00:38Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Montador mapeia tipos legados e dependencias",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMontaV5Tipos ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.019s |",
+      "alvos": [
+        "internal/migrar/v5_monta.go",
+        "internal/migrar/v5_monta_test.go"
+      ],
+      "criterios": [
+        "AC-E03.1"
+      ],
+      "atualizado_em": "2026-12-10T17:02:47Z"
+    },
+    {
+      "id": "TICK-03.2",
+      "epico": "E03",
+      "titulo": "Documento montado passa em v5.Decodificar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMontaV5Documento ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.033s |",
+      "alvos": [
+        "internal/migrar/v5_monta_doc.go",
+        "internal/migrar/v5_monta_doc_test.go"
+      ],
+      "criterios": [
+        "AC-E03.2"
+      ],
+      "atualizado_em": "2026-12-10T17:03:21Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Prova de cobertura de artefatos e gates",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestCoberturaV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.034s |",
+      "alvos": [
+        "internal/migrar/v5_cobertura.go",
+        "internal/migrar/v5_cobertura_test.go"
+      ],
+      "criterios": [
+        "AC-E04.1"
+      ],
+      "atualizado_em": "2026-12-10T17:04:28Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "Comando migrar-v5 slug em dry-run sem gravar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMigrarV5DryRun ./cmd/legoloop/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/cmd/legoloop\t0.038s |",
+      "alvos": [
+        "cmd/legoloop/migrar_v5.go",
+        "cmd/legoloop/migrar_v5_dry_test.go"
+      ],
+      "criterios": [
+        "AC-E05.1"
+      ],
+      "atualizado_em": "2026-12-10T17:05:26Z"
+    },
+    {
+      "id": "TICK-05.2",
+      "epico": "E05",
+      "titulo": "Oraculo Python valida o v5 proposto de um piloto",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestOraculoV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.323s |",
+      "alvos": [
+        "internal/migrar/v5_oraculo.go",
+        "internal/migrar/v5_oraculo_test.go"
+      ],
+      "criterios": [
+        "AC-E05.b"
+      ],
+      "atualizado_em": "2026-12-10T17:06:24Z"
+    },
+    {
+      "id": "TICK-06.1",
+      "epico": "E06",
+      "titulo": "Medir o dry-run nos 75 processos e registrar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestMedidaRealV5 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t7.113s |",
+      "alvos": [
+        "internal/migrar/medida_real_test.go"
+      ],
+      "criterios": [
+        "AC-E06.1"
+      ],
+      "atualizado_em": "2026-12-10T17:07:52Z"
+    },
+    {
+      "id": "TICK-07.1",
+      "epico": "E07",
+      "titulo": "Gates de qualidade do codigo novo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/migrar/ ./cmd/legoloop/",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-10T17:08:46Z"
+    },
+    {
+      "id": "TICK-07.2",
+      "epico": "E07",
+      "titulo": "Provar nucleo intacto, baseline final e REPORT",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaselineB1 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.032s |",
+      "alvos": [
+        "docs/reports/2026-12-10_REPORT_adequacao-dag-v5-plano-b-ciclo-1.md"
+      ],
+      "criterios": [
+        "AC-NF.2"
+      ],
+      "atualizado_em": "2026-12-10T17:09:34Z"
+    }
+  ]
+}

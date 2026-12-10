@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "subprocesso-1-alinhar-dominio",
+    "id": "n01_subprocesso_1_alinhar_dominio"
+  },
+  {
+    "legacy_id": "subprocesso-2-especificar",
+    "id": "n02_subprocesso_2_especificar"
+  },
+  {
+    "legacy_id": "subprocesso-3-planejar-tickets",
+    "id": "n03_subprocesso_3_planejar_tickets"
+  },
+  {
+    "legacy_id": "subprocesso-4-construir-tdd",
+    "id": "n04_subprocesso_4_construir_tdd"
+  },
+  {
+    "legacy_id": "subprocesso-5-review-auditar",
+    "id": "n05_subprocesso_5_review_auditar"
+  },
+  {
+    "legacy_id": "subprocesso-6-retro-ambiente",
+    "id": "n06_subprocesso_6_retro_ambiente"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "legacy_id": "l1-concepcao",
+    "id": "n01_l1_concepcao"
+  },
+  {
+    "legacy_id": "l2-design",
+    "id": "n02_l2_design"
+  },
+  {
+    "legacy_id": "l3-triade",
+    "id": "n03_l3_triade"
+  },
+  {
+    "legacy_id": "l3b-swarm",
+    "id": "n04_l3b_swarm"
+  },
+  {
+    "legacy_id": "l4-tdd",
+    "id": "n05_l4_tdd"
+  },
+  {
+    "legacy_id": "l5-homologue",
+    "id": "n06_l5_homologue"
+  },
+  {
+    "legacy_id": "l6-fechar-canonico",
+    "id": "n07_l6_fechar_canonico"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "scene_index": 5,
+  "attempt": 4,
+  "transition_mode": "cadeia_continua_c4_7.0s",
+  "input_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c4-exit-704.png",
+  "reference_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-ref-native-704.png",
+  "prompt_compiled": "Cena 5 cadeia continua de C4@7.0s: sem corte de camera; Teteco fala imediatamente (0.4s-4.5s) com voz doce em PT-BR e da lambeijo carinhoso mantendo focinho rosa iluminado; depois ergue sorrindo preparando caminhada. Golias boca estritamente fechada.",
+  "video_file": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c5-chain_raw.mp4"
+}

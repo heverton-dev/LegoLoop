@@ -182,7 +182,7 @@ func marshalDAG(d dag.DAG) ([]byte, error) {
 	if err != nil {
 		return nil, err
 	}
-	if _, err := dag.Parse(data); err != nil {
+	if _, err := dag.Ler(data); err != nil {
 		return nil, fmt.Errorf("%w: o DAG gerado é inválido: %v", ErrInvalido, err)
 	}
 	return append(data, '\n'), nil

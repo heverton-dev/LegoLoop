@@ -69,7 +69,7 @@ func injectIntentContextIn(dagBytes []byte, intentPath string) ([]byte, error) {
 	if strings.TrimSpace(intentPath) == "" {
 		return dagBytes, nil
 	}
-	d, err := dag.Parse(dagBytes)
+	d, err := dag.Ler(dagBytes)
 	if err != nil {
 		return nil, err
 	}
@@ -83,7 +83,7 @@ func injectIntentContextIn(dagBytes []byte, intentPath string) ([]byte, error) {
 		return nil, err
 	}
 	out = append(out, '\n')
-	if _, err := dag.Parse(out); err != nil {
+	if _, err := dag.Ler(out); err != nil {
 		return nil, err
 	}
 	return out, nil

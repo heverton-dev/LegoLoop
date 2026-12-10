@@ -1,0 +1,33 @@
+{
+  "total": 75,
+  "aceitos": 52,
+  "reprovados": 23,
+  "motivos": {
+    "pequeno_demais": 23
+  },
+  "reprovas": [
+    "legoloop-canonizar -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-design-ui -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 1 etapas",
+    "legoloop-especificacao -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-fabricar-peca-unica -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 1 etapas",
+    "legoloop-planejamento -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-studio-creator -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-studio-deploy -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-ativos-cenarios -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-ativos-elenco -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-ativos-storyboard -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-distribuicao-agenda -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-distribuicao-aprendizado -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-distribuicao-revisao -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-distribuicao-vitrine -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-rea-relatorio -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 1 etapas",
+    "legoloop-video-rea-transcrever -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 1 etapas",
+    "legoloop-video-render-cortes -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-render-mix -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-render-timeline -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-render-voz -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-roteiro-descoberta -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-roteiro-entrevista -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas",
+    "legoloop-video-roteiro-redacao -\u003e processo: contrato inválido: processo: pequeno demais para o DAG v5 (mínimo 3 etapas): 2 etapas"
+  ]
+}

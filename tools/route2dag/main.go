@@ -5,7 +5,7 @@
 //   - output.artifact = scratch/gates/<id>.json, único por nó;
 //   - Stop-Gate vira nó com roteamento manual (human/operator);
 //   - o gate de cada nó passa sem mudança;
-//   - o DAG projetado precisa passar no parser (dag.Parse) antes de ser gravado.
+//   - o DAG projetado precisa passar no parser (dag.Ler) antes de ser gravado.
 //
 // Uso: go run ./tools/route2dag <route.json> [saida.json]
 // Sem saída explícita, grava docs/dags/<data>_DAG_<NOME>.json no diretório atual.
@@ -38,7 +38,7 @@ func Projetar(raw []byte) ([]byte, string, error) {
 	if err := artefatosUnicos(out); err != nil {
 		return nil, "", err
 	}
-	if _, err := dag.Parse(out); err != nil {
+	if _, err := dag.Ler(out); err != nil {
 		return nil, "", fmt.Errorf("route2dag: DAG projetado não valida: %w", err)
 	}
 	return out, nome, nil

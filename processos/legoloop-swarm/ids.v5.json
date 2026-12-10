@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "TICK-01.1",
+    "id": "n01_tick_01_1"
+  },
+  {
+    "legacy_id": "TICK-01.2",
+    "id": "n02_tick_01_2"
+  },
+  {
+    "legacy_id": "TICK-01.3",
+    "id": "n03_tick_01_3"
+  },
+  {
+    "legacy_id": "TICK-01.4",
+    "id": "n04_tick_01_4"
+  },
+  {
+    "legacy_id": "TICK-01.5",
+    "id": "n05_tick_01_5"
+  },
+  {
+    "legacy_id": "SG-FINAL",
+    "id": "n06_sg_final"
+  }
+]

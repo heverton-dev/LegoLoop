@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "subprocesso-avaliar",
+    "id": "n01_subprocesso_avaliar"
+  },
+  {
+    "legacy_id": "subprocesso-construir",
+    "id": "n02_subprocesso_construir"
+  },
+  {
+    "legacy_id": "subprocesso-melhorar",
+    "id": "n03_subprocesso_melhorar"
+  },
+  {
+    "legacy_id": "subprocesso-refinar",
+    "id": "n04_subprocesso_refinar"
+  },
+  {
+    "legacy_id": "subprocesso-corrigir",
+    "id": "n05_subprocesso_corrigir"
+  },
+  {
+    "legacy_id": "subprocesso-iterar-documentar",
+    "id": "n06_subprocesso_iterar_documentar"
+  }
+]

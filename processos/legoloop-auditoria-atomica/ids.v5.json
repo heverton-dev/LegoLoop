@@ -1,0 +1,22 @@
+[
+  {
+    "legacy_id": "e01_dissecao",
+    "id": "n01_e01_dissecao"
+  },
+  {
+    "legacy_id": "e02_lacunas",
+    "id": "n02_e02_lacunas"
+  },
+  {
+    "legacy_id": "e03_tickets",
+    "id": "n03_e03_tickets"
+  },
+  {
+    "legacy_id": "e04_refatoracao",
+    "id": "n04_e04_refatoracao"
+  },
+  {
+    "legacy_id": "e05_veredito",
+    "id": "n05_e05_veredito"
+  }
+]

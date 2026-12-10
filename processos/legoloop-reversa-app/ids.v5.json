@@ -1,0 +1,14 @@
+[
+  {
+    "legacy_id": "n01_classificar_e_inventariar",
+    "id": "n01_n01_classificar_e_inventariar"
+  },
+  {
+    "legacy_id": "n02_aprofundar_evidencias",
+    "id": "n02_n02_aprofundar_evidencias"
+  },
+  {
+    "legacy_id": "n03_validar_gates_paridade",
+    "id": "n03_n03_validar_gates_paridade"
+  }
+]

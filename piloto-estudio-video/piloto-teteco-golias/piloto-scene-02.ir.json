@@ -1,0 +1,9 @@
+{
+  "scene_index": 2,
+  "attempt": 4,
+  "transition_mode": "cadeia_continua_c1_4.50s",
+  "input_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c1-exit-704.png",
+  "reference_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-ref-native-704.png",
+  "prompt_compiled": "Cena 2 cadeia direta de C1@4.50s: folha cai imediatamente, Teteco freia assustado nas 4 patas e grita logo entre 1s-5s em PT-BR sem rugas e focinho rosa; Golias boca estritamente fechada.",
+  "video_file": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_raw.mp4"
+}

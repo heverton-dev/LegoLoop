@@ -21,6 +21,12 @@ func TestIDsV5(t *testing.T) {
 		{99, 99, "x", "n99_x"},
 		{7, 100, "x", "n007_x"},
 		{100, 100, "x", "n100_x"},
+		{3, 9, "n01_coleta", "n03_coleta"},
+		{12, 120, "N005_Validação", "n012_validacao"},
+		{2, 9, "n01_n02_x", "n02_n02_x"},
+		{4, 9, "n07_", "n04_etapa"},
+		{5, 9, "n7_x", "n05_n7_x"},
+		{6, 9, "nome_x", "n06_nome_x"},
 	}
 	for _, c := range casos {
 		got := idV5(c.indice, c.total, c.id)

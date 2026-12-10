@@ -91,7 +91,7 @@ func (s *Server) carregarDAGPeca(slug string) (*dag.DAG, bool) {
 	if err != nil {
 		return nil, false
 	}
-	d, err := dag.Parse(raw)
+	d, err := dag.Ler(raw)
 	if err != nil {
 		return nil, false
 	}

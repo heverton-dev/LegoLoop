@@ -1,0 +1,50 @@
+[
+  {
+    "legacy_id": "n01_preflight",
+    "id": "n01_n01_preflight"
+  },
+  {
+    "legacy_id": "n02_boot_e_descoberta",
+    "id": "n02_n02_boot_e_descoberta"
+  },
+  {
+    "legacy_id": "n03_links_lychee",
+    "id": "n03_n03_links_lychee"
+  },
+  {
+    "legacy_id": "n04_obscura_e_playwright",
+    "id": "n04_n04_obscura_e_playwright"
+  },
+  {
+    "legacy_id": "n05_renderlint_e_design",
+    "id": "n05_n05_renderlint_e_design"
+  },
+  {
+    "legacy_id": "n06_axe_acessibilidade",
+    "id": "n06_n06_axe_acessibilidade"
+  },
+  {
+    "legacy_id": "n07_unlighthouse_rotas",
+    "id": "n07_n07_unlighthouse_rotas"
+  },
+  {
+    "legacy_id": "n08_lost_pixel_visual",
+    "id": "n08_n08_lost_pixel_visual"
+  },
+  {
+    "legacy_id": "n09_sg_baseline_visual",
+    "id": "n09_n09_sg_baseline_visual"
+  },
+  {
+    "legacy_id": "n10_relatorio_consolidado",
+    "id": "n10_n10_relatorio_consolidado"
+  },
+  {
+    "legacy_id": "n11_entrevista_correcao",
+    "id": "n11_n11_entrevista_correcao"
+  },
+  {
+    "legacy_id": "n12_governanca_build",
+    "id": "n12_n12_governanca_build"
+  }
+]

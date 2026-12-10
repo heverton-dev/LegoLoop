@@ -32,7 +32,7 @@ func DerivePorts(l *Processo) (*Ports, error) {
 	if err != nil {
 		return nil, fmt.Errorf("serializar Processo: %w", err)
 	}
-	d, err := dag.Parse(raw)
+	d, err := dag.Ler(raw)
 	if err != nil {
 		return nil, fmt.Errorf("DAG inválido: %w", err)
 	}

@@ -1,0 +1,2264 @@
+{
+  "linhas": [
+    {
+      "caminho": "docs/dags/2026-11-07_DAG_LEGOLOOP_FECHAR.json",
+      "classe": "C3",
+      "nos": 7,
+      "tipos": {
+        "script": 7
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-07_DAG_LEGOLOOP_VIDEO_MOTION.json",
+      "classe": "C3",
+      "nos": 6,
+      "tipos": {
+        "script": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-08_DAG_LEGOLOOP_VIDEO_EDITION.json",
+      "classe": "C3",
+      "nos": 12,
+      "tipos": {
+        "script": 8,
+        "skill": 1,
+        "stop_gate": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-09_DAG_LEGOLOOP_VIDEO_REA.json",
+      "classe": "C3",
+      "nos": 6,
+      "tipos": {
+        "script": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-09_DAG_QUINTETO_GOVERNANCA_ISO.json",
+      "classe": "C3",
+      "nos": 8,
+      "tipos": {
+        "unit_no": 8
+      },
+      "ids_incompativeis": 8,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-10_DAG_DISSECAR.json",
+      "classe": "C3",
+      "nos": 21,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 4,
+        "unit_no": 16
+      },
+      "ids_incompativeis": 21,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-10_DAG_MATRIZ_PAPEIS.json",
+      "classe": "C3",
+      "nos": 9,
+      "tipos": {
+        "stop_gate": 3,
+        "unit_no": 6
+      },
+      "ids_incompativeis": 9,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-10_DAG_NORMALIZACAO_TAXONOMICA_LEI15.json",
+      "classe": "C3",
+      "nos": 56,
+      "tipos": {
+        "script": 2,
+        "stop_gate": 5,
+        "unit_no": 49
+      },
+      "ids_incompativeis": 56,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-12_DAG_ROTEAMENTO_HONESTO.json",
+      "classe": "C3",
+      "nos": 22,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 3,
+        "unit_no": 18
+      },
+      "ids_incompativeis": 22,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-12_DAG_SEXTETO_E_TEMPLATES.json",
+      "classe": "C3",
+      "nos": 23,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 2,
+        "unit_no": 20
+      },
+      "ids_incompativeis": 23,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-13_DAG_COMBOS_HONESTOS_9ROUTER.json",
+      "classe": "C3",
+      "nos": 8,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 3,
+        "unit_no": 4
+      },
+      "ids_incompativeis": 8,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-13_DAG_MIGRACAO_LEGADOS.json",
+      "classe": "C3",
+      "nos": 10,
+      "tipos": {
+        "script": 2,
+        "stop_gate": 3,
+        "unit_no": 5
+      },
+      "ids_incompativeis": 10,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-13_DAG_STUDIO_PAPEIS_E_COMBOS.json",
+      "classe": "C3",
+      "nos": 3,
+      "tipos": {
+        "unit_no": 3
+      },
+      "ids_incompativeis": 3,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json",
+      "classe": "C3",
+      "nos": 4,
+      "tipos": {
+        "unit_no": 4
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_AUDITORIA_PROFUNDA_SWARM.json",
+      "classe": "C3",
+      "nos": 4,
+      "tipos": {
+        "script": 2,
+        "skill": 1,
+        "unit_no": 1
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_AUDITORIA_TOTAL.json",
+      "classe": "C3",
+      "nos": 5,
+      "tipos": {
+        "script": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_CORRECAO_AUDITORIA_SWARM.json",
+      "classe": "C3",
+      "nos": 3,
+      "tipos": {
+        "unit_no": 3
+      },
+      "ids_incompativeis": 3,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_DESIGN_UI.json",
+      "classe": "C3",
+      "nos": 2,
+      "tipos": {
+        "stop_gate": 1,
+        "unit_no": 1
+      },
+      "ids_incompativeis": 2,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_FRONTEIRA_AI_DRIVEN.json",
+      "classe": "C3",
+      "nos": 6,
+      "tipos": {
+        "unit_no": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_HOMOLOGACAO_ECOSISTEMA.json",
+      "classe": "C3",
+      "nos": 15,
+      "tipos": {
+        "script": 1,
+        "unit_no": 14
+      },
+      "ids_incompativeis": 15,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_SWARM.json",
+      "classe": "C3",
+      "nos": 6,
+      "tipos": {
+        "stop_gate": 1,
+        "unit_no": 5
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-14_DAG_TRIAGEM_UNIVERSAL_E_ARTEFATOS.json",
+      "classe": "C3",
+      "nos": 5,
+      "tipos": {
+        "unit_no": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-15_DAG_CORRECAO_STUDIO_QA_WEB.json",
+      "classe": "C3",
+      "nos": 4,
+      "tipos": {
+        "script": 4
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-15_DAG_FABRICAR_PECA_UNICA.json",
+      "classe": "C2",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-15_DAG_VIDEO_REA_RELATORIO.json",
+      "classe": "C2",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-15_DAG_VIDEO_REA_TRANSCREVER.json",
+      "classe": "C2",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-15_DAG_WEB_QA.json",
+      "classe": "C2",
+      "nos": 12,
+      "tipos": {
+        "script": 8,
+        "skill": 3,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-16_DAG_MEMORIA_CONCORRENTE_ANTICORPOS.json",
+      "classe": "C3",
+      "nos": 15,
+      "tipos": {
+        "stop_gate": 4,
+        "subprocesso": 1,
+        "unit_no": 10
+      },
+      "ids_incompativeis": 15,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-17_DAG_AUDITORIA_ATOMICA.json",
+      "classe": "C2",
+      "nos": 5,
+      "tipos": {
+        "skill": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-18_DAG_DIAGRAM_DESIGN.json",
+      "classe": "C3",
+      "nos": 6,
+      "tipos": {
+        "script": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-11-21_DAG_DISTRIBUICAO_FORJA_LEGOLOOP.json",
+      "classe": "C3",
+      "nos": 51,
+      "tipos": {
+        "stop_gate": 11,
+        "unit_no": 40
+      },
+      "ids_incompativeis": 51,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-21_DAG_INICIATIVA_2_DO_MACROPROJETO_D.json",
+      "classe": "C3",
+      "nos": 28,
+      "tipos": {
+        "stop_gate": 7,
+        "unit_no": 21
+      },
+      "ids_incompativeis": 28,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-21_DAG_INICIATIVA_3_I03_DO_MACROPROJE.json",
+      "classe": "C3",
+      "nos": 25,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 20
+      },
+      "ids_incompativeis": 25,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-21_DAG_INICIATIVA_4_I04_DO_MACROPROJE.json",
+      "classe": "C3",
+      "nos": 65,
+      "tipos": {
+        "stop_gate": 9,
+        "unit_no": 56
+      },
+      "ids_incompativeis": 65,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-22_DAG_APLICAR_A2UI_NO_LEGOLOOP_STUDI.json",
+      "classe": "C3",
+      "nos": 19,
+      "tipos": {
+        "stop_gate": 6,
+        "unit_no": 13
+      },
+      "ids_incompativeis": 19,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-24_DAG_CRIAR_O_PROCESSO_CANONIZADO_LE.json",
+      "classe": "C3",
+      "nos": 11,
+      "tipos": {
+        "stop_gate": 4,
+        "unit_no": 7
+      },
+      "ids_incompativeis": 11,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-24_DAG_LEGOLOOP_DIORAMA_ATIVOS.json",
+      "classe": "C3",
+      "nos": 12,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 7
+      },
+      "ids_incompativeis": 12,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-25_DAG_LEGOLOOP_DIORAMA_RENDER.json",
+      "classe": "C3",
+      "nos": 21,
+      "tipos": {
+        "stop_gate": 6,
+        "unit_no": 15
+      },
+      "ids_incompativeis": 21,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA10_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA11_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA12_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA13_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA14_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA15_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA16_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA17_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA19_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA1_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA2_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA3_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA4_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA5_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA6_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA7_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA8_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_CAMADA9_VIDEO_ANIMADO.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_LEGOLOOP_KRAFTEN_DEPLOY.json",
+      "classe": "C3",
+      "nos": 9,
+      "tipos": {
+        "stop_gate": 2,
+        "unit_no": 7
+      },
+      "ids_incompativeis": 9,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_PILOTO_SWARM_TICK011.json",
+      "classe": "C3",
+      "nos": 1,
+      "tipos": {
+        "unit_no": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-26_DAG_VIDEO_ANIMADO_V2.json",
+      "classe": "C3",
+      "nos": 31,
+      "tipos": {
+        "stop_gate": 6,
+        "unit_no": 25
+      },
+      "ids_incompativeis": 31,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-28_DAG_AUTONOMIA_POR_GRADUA_O_DE_STOP.json",
+      "classe": "C3",
+      "nos": 12,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 7
+      },
+      "ids_incompativeis": 12,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-28_DAG_ROUTE.json",
+      "classe": "C3",
+      "nos": 36,
+      "tipos": {
+        "stop_gate": 8,
+        "unit_no": 28
+      },
+      "ids_incompativeis": 36,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-30_DAG_GEMINI_CREATOR.json",
+      "classe": "C3",
+      "nos": 10,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 5
+      },
+      "ids_incompativeis": 10,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-30_DAG_RECRIAR_O_ESTILO_DE_QUALQUER_M.json",
+      "classe": "C3",
+      "nos": 6,
+      "tipos": {
+        "stop_gate": 2,
+        "unit_no": 4
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-11-30_DAG_VIDEO_FEATURE.json",
+      "classe": "C2",
+      "nos": 3,
+      "tipos": {
+        "script": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-12-01_DAG_BROWSER_AUTOMATION.json",
+      "classe": "C3",
+      "nos": 10,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 5
+      },
+      "ids_incompativeis": 10,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-01_DAG_STUDIO_DEPLOY.json",
+      "classe": "C3",
+      "nos": 8,
+      "tipos": {
+        "stop_gate": 4,
+        "unit_no": 4
+      },
+      "ids_incompativeis": 8,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-01_DAG_STUDIO_DISCOVERY.json",
+      "classe": "C3",
+      "nos": 10,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 5
+      },
+      "ids_incompativeis": 10,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-02_DAG_EVOLUCAO_DE_FLUXO_GATEWAY_ESTA.json",
+      "classe": "C3",
+      "nos": 14,
+      "tipos": {
+        "stop_gate": 4,
+        "unit_no": 10
+      },
+      "ids_incompativeis": 14,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-02_DAG_REFATORACAO_LEGOLOOP_VIDEO_REA.json",
+      "classe": "C3",
+      "nos": 11,
+      "tipos": {
+        "stop_gate": 4,
+        "unit_no": 7
+      },
+      "ids_incompativeis": 11,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-02_DAG_STUDIO_APPS_EXPANSAO.json",
+      "classe": "C3",
+      "nos": 34,
+      "tipos": {
+        "stop_gate": 6,
+        "unit_no": 28
+      },
+      "ids_incompativeis": 34,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-02_DAG_STUDIO_ARCHITECT.json",
+      "classe": "C2",
+      "nos": 5,
+      "tipos": {
+        "script": 3,
+        "unit_no": 2
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "docs/dags/2026-12-02_DAG_STUDIO_ARCHITECT_TICKETS.json",
+      "classe": "C3",
+      "nos": 14,
+      "tipos": {
+        "stop_gate": 6,
+        "unit_no": 8
+      },
+      "ids_incompativeis": 14,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-03_DAG_STUDIO_BRAIN.json",
+      "classe": "C3",
+      "nos": 31,
+      "tipos": {
+        "stop_gate": 8,
+        "unit_no": 23
+      },
+      "ids_incompativeis": 31,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-03_DAG_STUDIO_PIPE.json",
+      "classe": "C3",
+      "nos": 12,
+      "tipos": {
+        "stop_gate": 4,
+        "unit_no": 8
+      },
+      "ids_incompativeis": 12,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-05_DAG_STUDIO_BRAIN_REVISAO.json",
+      "classe": "C3",
+      "nos": 36,
+      "tipos": {
+        "stop_gate": 8,
+        "unit_no": 28
+      },
+      "ids_incompativeis": 36,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-06_DAG_CONEXAO_ARTES_V3_COMPLETA.json",
+      "classe": "C3",
+      "nos": 16,
+      "tipos": {
+        "stop_gate": 8,
+        "unit_no": 8
+      },
+      "ids_incompativeis": 16,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-09_DAG_taxonomia-de-processos.json",
+      "classe": "C3",
+      "nos": 18,
+      "tipos": {
+        "stop_gate": 7,
+        "unit_no": 11
+      },
+      "ids_incompativeis": 18,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_FABRICAR.v5.json",
+      "classe": "C3",
+      "nos": 7,
+      "tipos": {
+        "": 7
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-1.json",
+      "classe": "C3",
+      "nos": 29,
+      "tipos": {
+        "stop_gate": 7,
+        "unit_no": 22
+      },
+      "ids_incompativeis": 29,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-2.json",
+      "classe": "C3",
+      "nos": 24,
+      "tipos": {
+        "stop_gate": 7,
+        "unit_no": 17
+      },
+      "ids_incompativeis": 24,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-3.json",
+      "classe": "C3",
+      "nos": 29,
+      "tipos": {
+        "stop_gate": 7,
+        "unit_no": 22
+      },
+      "ids_incompativeis": 29,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-4.json",
+      "classe": "C3",
+      "nos": 19,
+      "tipos": {
+        "stop_gate": 5,
+        "unit_no": 14
+      },
+      "ids_incompativeis": 19,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-5.json",
+      "classe": "C3",
+      "nos": 24,
+      "tipos": {
+        "stop_gate": 9,
+        "unit_no": 15
+      },
+      "ids_incompativeis": 24,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-6.json",
+      "classe": "C3",
+      "nos": 18,
+      "tipos": {
+        "stop_gate": 6,
+        "unit_no": 12
+      },
+      "ids_incompativeis": 18,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-1.json",
+      "classe": "C3",
+      "nos": 19,
+      "tipos": {
+        "stop_gate": 7,
+        "unit_no": 12
+      },
+      "ids_incompativeis": 19,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/dags/2026-12-10_DAG_adequacao-dag-v5.json",
+      "classe": "C3",
+      "nos": 9,
+      "tipos": {
+        "stop_gate": 3,
+        "unit_no": 6
+      },
+      "ids_incompativeis": 9,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/examples/clinica-veterinaria/pipeline.dag.json",
+      "classe": "C4",
+      "nos": 4,
+      "tipos": {
+        "script": 1,
+        "skill": 3
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [],
+      "schema_version": 0
+    },
+    {
+      "caminho": "docs/examples/meu-projeto/pipeline.dag.json",
+      "classe": "C4",
+      "nos": 4,
+      "tipos": {
+        "skill": 4
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-addy-osmani/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 7,
+      "tipos": {
+        "skill": 7
+      },
+      "ids_incompativeis": 7,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-agent-desktop/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "unit_no": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-ai-motion-graphics/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 17,
+      "tipos": {
+        "script": 2,
+        "stop_gate": 5,
+        "unit_no": 10
+      },
+      "ids_incompativeis": 17,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-auditoria-atomica/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "skill": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-auditoria-processos/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "script": 1,
+        "skill": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-browser-automation/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "script": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-cadeia-fabricacao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "subprocesso": 5
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-canal-redc/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "script": 4
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-canonizar/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "subprocesso": 2
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-cartoon-shorts/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "unit_no": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-ciclo/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "subprocesso": 3
+      },
+      "ids_incompativeis": 3,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-concepcao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "script": 2,
+        "stop_gate": 1,
+        "unit_no": 1
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-conexao-artes/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 9,
+      "tipos": {
+        "script": 8,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-design-ui/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-diagram-design/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "script": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-dissecar/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "unit_no": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-especificacao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 2,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-fabricar-apps/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "subprocesso": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-fabricar-peca-unica/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-fabricar-pecas/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "subprocesso": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-fabricar-processos/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "subprocesso": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-fabricar/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 7,
+      "tipos": {
+        "script": 3,
+        "skill": 3,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-fechar/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 8,
+      "tipos": {
+        "script": 7,
+        "subprocesso": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-forjar/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "skill": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-fronteira-ai-driven/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "unit_no": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-homologacao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 15,
+      "tipos": {
+        "script": 1,
+        "unit_no": 14
+      },
+      "ids_incompativeis": 15,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-impeccable-design/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "skill": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-kraften-deploy/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "script": 5
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-lauren-tan/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "skill": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-listar/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "script": 4,
+        "skill": 2
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-matriz/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "script": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-matt-pocock/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "skill": 6
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-mega-pipeline/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 7,
+      "tipos": {
+        "script": 1,
+        "skill": 5,
+        "subprocesso": 1
+      },
+      "ids_incompativeis": 7,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-motion-audit/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "skill": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-motion-style/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "script": 4
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-n10-foundry/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "unit_no": 4
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-piece-upgrader/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "script": 2,
+        "skill": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-planejamento/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 2,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-reversa-app/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "script": 2,
+        "skill": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-studio-apps-harness/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 10,
+      "tipos": {
+        "script": 8,
+        "subprocesso": 2
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-studio-apps/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 12,
+      "tipos": {
+        "script": 10,
+        "subprocesso": 2
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-studio-architect/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "script": 3,
+        "unit_no": 2
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-studio-creator/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 2
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-studio-deploy/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 2
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-studio-discovery/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "script": 4
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-swarm/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "stop_gate": 1,
+        "unit_no": 5
+      },
+      "ids_incompativeis": 6,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-triagem/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "script": 5
+      },
+      "ids_incompativeis": 5,
+      "bloqueios": [],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-animado/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "script": 1,
+        "subprocesso": 4
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-ativos-cenarios/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-ativos-elenco/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-ativos-storyboard/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-ativos/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "subprocesso": 3
+      },
+      "ids_incompativeis": 3,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-distribuicao-agenda/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-distribuicao-aprendizado/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-distribuicao-revisao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-distribuicao-vitrine/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-distribuicao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "subprocesso": 4
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-edition/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 12,
+      "tipos": {
+        "script": 8,
+        "skill": 1,
+        "stop_gate": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-explicativo/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "subprocesso": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-feature/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "script": 3
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-master/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 5,
+      "tipos": {
+        "script": 5
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-motion/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "script": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-rea-relatorio/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-rea-transcrever/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 1,
+      "tipos": {
+        "skill": 1
+      },
+      "ids_incompativeis": 1,
+      "bloqueios": [
+        "peca_unica",
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-rea/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 6,
+      "tipos": {
+        "script": 6
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-render-cortes/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-render-mix/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-render-timeline/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-render-voz/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-render/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 4,
+      "tipos": {
+        "subprocesso": 4
+      },
+      "ids_incompativeis": 4,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-video-roteiro-descoberta/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "script": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-roteiro-entrevista/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "skill": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-roteiro-redacao/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 2,
+      "tipos": {
+        "skill": 1,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 0
+    },
+    {
+      "caminho": "processos/legoloop-video-roteiro/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 3,
+      "tipos": {
+        "subprocesso": 3
+      },
+      "ids_incompativeis": 3,
+      "bloqueios": [
+        "subprocesso",
+        "trigger"
+      ],
+      "schema_version": 2
+    },
+    {
+      "caminho": "processos/legoloop-web-qa/pipeline.dag.json",
+      "classe": "C1",
+      "nos": 12,
+      "tipos": {
+        "script": 8,
+        "skill": 3,
+        "stop_gate": 1
+      },
+      "ids_incompativeis": 0,
+      "bloqueios": [
+        "trigger"
+      ],
+      "schema_version": 2
+    }
+  ],
+  "totais": {
+    "total": 163,
+    "por_classe": {
+      "C1": 75,
+      "C2": 7,
+      "C3": 79,
+      "C4": 2
+    },
+    "por_bloqueio": {
+      "peca_unica": 26,
+      "subprocesso": 17,
+      "trigger": 155
+    }
+  }
+}

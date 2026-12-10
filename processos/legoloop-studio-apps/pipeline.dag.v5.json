@@ -1,0 +1,1610 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-studio-apps-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01N00ConfirmarModoIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02N01BrowserAutomationIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01N00ConfirmarModoIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03N02StudioDiscoveryIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02N01BrowserAutomationIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04N03StudioCreatorIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03N02StudioDiscoveryIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05N04GateArchitectIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04N03StudioCreatorIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06N05AuditoriaUiuxIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05N04GateArchitectIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07N06AuditoriaCiberIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06N05AuditoriaUiuxIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N08N07AuditoriaEstresseIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N07N06AuditoriaCiberIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N09N07bCadernoAuditoriaIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N08N07AuditoriaEstresseIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N10N08StudioDeployIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06N05AuditoriaUiuxIR@2.1.0.valid",
+          "N07N06AuditoriaCiberIR@2.1.0.valid",
+          "N08N07AuditoriaEstresseIR@2.1.0.valid",
+          "N09N07bCadernoAuditoriaIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N11N09SmokeProducaoIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N10N08StudioDeployIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N12N10CatalogoIR@2.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N11N09SmokeProducaoIR@2.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.3.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-03T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-03",
+      "description": "Macroprocesso composto da Suite Studio, modo automacao: confere MODO.json, prepara a sessao Chrome 9222, descobre a onda, fabrica o pacote no chat, roda o gate do architect, as tres auditorias (UI/UX, ciber e estresse), o deploy, o smoke test em producao, o registro no catalogo local. O caderno de auditoria de cada app (AC-REA-005 e AC-SEP-001) nasce depois das tres auditorias e antes do deploy.",
+      "execution_strategy": {
+        "concurrency": {
+          "harness_capability": "subagent_cli_isolated",
+          "max_parallel_subagents": 0,
+          "mode": "sequential"
+        },
+        "default_isolation": {
+          "executor": "orchestrix_hermetic",
+          "subagents_allowed": false,
+          "workspace": "local",
+          "write_boundary": "strict"
+        },
+        "default_timeout_sec": 900,
+        "max_parallel_workers": 1,
+        "rollback_on_failure": "abort_and_pause",
+        "rollback_policy": {
+          "action": "abort_and_pause",
+          "commit_on_node_pass": false,
+          "git_strategy": "none",
+          "preserve_artifacts": true
+        },
+        "supervision_level": "epic",
+        "tdd_enforced": true
+      },
+      "id": "legoloop-studio-apps",
+      "name": "legoloop-studio-apps",
+      "node_order": [
+        "n00_confirmar_modo",
+        "n01_browser_automation",
+        "n02_studio_discovery",
+        "n03_studio_creator",
+        "n04_gate_architect",
+        "n05_auditoria_uiux",
+        "n06_auditoria_ciber",
+        "n07_auditoria_estresse",
+        "n07b_caderno_auditoria",
+        "n08_studio_deploy",
+        "n09_smoke_producao",
+        "n10_catalogo"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {
+        "browser_automation": "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md",
+        "intent": "docs/intents/2026-12-02_INTENT_STUDIO_APPS_EXPANSAO.md",
+        "plan": "docs/plans/2026-12-02_PLAN_STUDIO_APPS_EXPANSAO.md",
+        "referencias_padrao": "docs/references/ref-legoloop-studio-apps",
+        "spec": "docs/specs/2026-12-02_SPEC_STUDIO_APPS_EXPANSAO.md",
+        "studio_creator": "docs/specs/2026-11-30_SPEC_GEMINI_CREATOR.md",
+        "studio_deploy": "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md",
+        "studio_discovery": "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      },
+      "version": "2.1.0"
+    },
+    "legacy_name": "legoloop-studio-apps",
+    "legacy_version": "2.1.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-apps",
+        "confirmar",
+        "--modo",
+        "automacao",
+        "--onda",
+        "$ONDA"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_n00_confirmar_modo",
+      "input_contracts": [],
+      "legacy_id": "n00_confirmar_modo",
+      "name": "Confere MODO.json: so o modo automacao segue neste Processo",
+      "output_contracts": [
+        "N01N00ConfirmarModoIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "MODO.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-apps",
+            "confirmar",
+            "--modo",
+            "automacao",
+            "--onda",
+            "$ONDA"
+          ],
+          "context_in": [
+            "MODO.json"
+          ],
+          "context_out": [
+            "MODO.json"
+          ],
+          "depends_on": [],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n00_confirmar_modo",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 30
+          },
+          "name": "Confere MODO.json: so o modo automacao segue neste Processo",
+          "nature": "micro",
+          "output": {
+            "artifact": "MODO.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-apps confirmar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E02.8",
+          "status": "pending",
+          "timeout_sec": 30,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-apps confirmar",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_n00_confirmar_modo"
+      ],
+      "execution_type": "subprocess_call",
+      "id": "n02_n01_browser_automation",
+      "input_contracts": [
+        "N01N00ConfirmarModoIR@2.1.0"
+      ],
+      "legacy_id": "n01_browser_automation",
+      "name": "P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browser-automation)",
+      "output_contracts": [
+        "N02N01BrowserAutomationIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "BROWSER_SESSION.json",
+        "legacy_node": {
+          "context_in": [
+            "MODO.json"
+          ],
+          "context_out": [
+            "BROWSER_SESSION.json"
+          ],
+          "depends_on": [
+            "n00_confirmar_modo"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n01_browser_automation",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 180
+          },
+          "name": "P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browser-automation)",
+          "nature": "micro",
+          "output": {
+            "artifact": "BROWSER_SESSION.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop-browser-automation",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E04.1",
+          "status": "pending",
+          "timeout_sec": 180,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "subprocesso",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "legoloop-browser-automation",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-apps",
+        "preparar-onda",
+        "--onda",
+        "$ONDA",
+        "--categoria",
+        "$CATEGORIA",
+        "--vertical",
+        "$VERTICAL",
+        "--ancora",
+        "$ANCORA",
+        "--alvo",
+        "chrome",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_n01_browser_automation"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_n02_studio_discovery",
+      "input_contracts": [
+        "N02N01BrowserAutomationIR@2.1.0"
+      ],
+      "legacy_id": "n02_studio_discovery",
+      "name": "P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json",
+      "output_contracts": [
+        "N03N02StudioDiscoveryIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "DISCOVERY_RECEIPT.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-apps",
+            "preparar-onda",
+            "--onda",
+            "$ONDA",
+            "--categoria",
+            "$CATEGORIA",
+            "--vertical",
+            "$VERTICAL",
+            "--ancora",
+            "$ANCORA",
+            "--alvo",
+            "chrome",
+            "--json"
+          ],
+          "context_in": [
+            "MODO.json",
+            "BROWSER_SESSION.json"
+          ],
+          "context_out": [
+            "wave_manifest.json",
+            "DISCOVERY_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n01_browser_automation"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n02_studio_discovery",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json",
+          "nature": "micro",
+          "output": {
+            "artifact": "DISCOVERY_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-apps preparar-onda",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E03.1",
+          "status": "pending",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-apps preparar-onda",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-creator",
+        "--perfil",
+        "$PERFIL",
+        "--conta",
+        "$CONTA",
+        "--spec",
+        "$SPEC_APP",
+        "--mestre",
+        "$SPEC_MESTRE",
+        "--bastao",
+        "$BASTAO",
+        "--prompts-afunilamento",
+        "docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json",
+        "--onda",
+        "$ONDA",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_n02_studio_discovery"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_n03_studio_creator",
+      "input_contracts": [
+        "N03N02StudioDiscoveryIR@2.1.0"
+      ],
+      "legacy_id": "n03_studio_creator",
+      "name": "P3: Fabricacao do pacote no chat, com os prompts de afunilamento pelo caminho explicito (legoloop studio-creator)",
+      "output_contracts": [
+        "N04N03StudioCreatorIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "CREATOR_RECEIPT.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-creator",
+            "--perfil",
+            "$PERFIL",
+            "--conta",
+            "$CONTA",
+            "--spec",
+            "$SPEC_APP",
+            "--mestre",
+            "$SPEC_MESTRE",
+            "--bastao",
+            "$BASTAO",
+            "--prompts-afunilamento",
+            "docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json",
+            "--onda",
+            "$ONDA",
+            "--json"
+          ],
+          "context_in": [
+            "BROWSER_SESSION.json",
+            "wave_manifest.json",
+            "DISCOVERY_RECEIPT.json"
+          ],
+          "context_out": [
+            "CREATOR_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n02_studio_discovery"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n03_studio_creator",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 900
+          },
+          "name": "P3: Fabricacao do pacote no chat, com os prompts de afunilamento pelo caminho explicito (legoloop studio-creator)",
+          "nature": "micro",
+          "output": {
+            "artifact": "CREATOR_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-creator",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E04.1",
+          "status": "pending",
+          "timeout_sec": 900,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-creator",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-architect",
+        "gate",
+        "--onda",
+        "$ONDA",
+        "--slug",
+        "$SLUG",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n04_n03_studio_creator"
+      ],
+      "execution_type": "deterministic",
+      "id": "n05_n04_gate_architect",
+      "input_contracts": [
+        "N04N03StudioCreatorIR@2.1.0"
+      ],
+      "legacy_id": "n04_gate_architect",
+      "name": "Gate do architect sobre o zip extraido em pasta de trabalho",
+      "output_contracts": [
+        "N05N04GateArchitectIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "gate.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-architect",
+            "gate",
+            "--onda",
+            "$ONDA",
+            "--slug",
+            "$SLUG",
+            "--json"
+          ],
+          "context_in": [
+            "CREATOR_RECEIPT.json"
+          ],
+          "context_out": [
+            "gate.json"
+          ],
+          "depends_on": [
+            "n03_studio_creator"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n04_gate_architect",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Gate do architect sobre o zip extraido em pasta de trabalho",
+          "nature": "micro",
+          "output": {
+            "artifact": "gate.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-architect gate",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.13",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-architect gate",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-audit",
+        "uiux",
+        "--onda",
+        "$ONDA",
+        "--slug",
+        "$SLUG",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_n04_gate_architect"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_n05_auditoria_uiux",
+      "input_contracts": [
+        "N05N04GateArchitectIR@2.1.0"
+      ],
+      "legacy_id": "n05_auditoria_uiux",
+      "name": "Auditoria de UI/UX do pacote",
+      "output_contracts": [
+        "N06N05AuditoriaUiuxIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "AUDITORIA_UIUX.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-audit",
+            "uiux",
+            "--onda",
+            "$ONDA",
+            "--slug",
+            "$SLUG",
+            "--json"
+          ],
+          "context_in": [
+            "gate.json"
+          ],
+          "context_out": [
+            "AUDITORIA_UIUX.json"
+          ],
+          "depends_on": [
+            "n04_gate_architect"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n05_auditoria_uiux",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Auditoria de UI/UX do pacote",
+          "nature": "micro",
+          "output": {
+            "artifact": "AUDITORIA_UIUX.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-audit uiux",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.1",
+          "status": "pending",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-audit uiux",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-audit",
+        "ciber",
+        "--onda",
+        "$ONDA",
+        "--slug",
+        "$SLUG",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_n05_auditoria_uiux"
+      ],
+      "execution_type": "deterministic",
+      "id": "n07_n06_auditoria_ciber",
+      "input_contracts": [
+        "N06N05AuditoriaUiuxIR@2.1.0"
+      ],
+      "legacy_id": "n06_auditoria_ciber",
+      "name": "Auditoria de ciberseguranca do pacote",
+      "output_contracts": [
+        "N07N06AuditoriaCiberIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "AUDITORIA_CIBER.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-audit",
+            "ciber",
+            "--onda",
+            "$ONDA",
+            "--slug",
+            "$SLUG",
+            "--json"
+          ],
+          "context_in": [
+            "AUDITORIA_UIUX.json"
+          ],
+          "context_out": [
+            "AUDITORIA_CIBER.json"
+          ],
+          "depends_on": [
+            "n05_auditoria_uiux"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n06_auditoria_ciber",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Auditoria de ciberseguranca do pacote",
+          "nature": "micro",
+          "output": {
+            "artifact": "AUDITORIA_CIBER.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-audit ciber",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.3",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-audit ciber",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-audit",
+        "estresse",
+        "--onda",
+        "$ONDA",
+        "--slug",
+        "$SLUG",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n07_n06_auditoria_ciber"
+      ],
+      "execution_type": "deterministic",
+      "id": "n08_n07_auditoria_estresse",
+      "input_contracts": [
+        "N07N06AuditoriaCiberIR@2.1.0"
+      ],
+      "legacy_id": "n07_auditoria_estresse",
+      "name": "Auditoria de estresse, reinicio e backup do pacote",
+      "output_contracts": [
+        "N08N07AuditoriaEstresseIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "AUDITORIA_ESTRESSE.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-audit",
+            "estresse",
+            "--onda",
+            "$ONDA",
+            "--slug",
+            "$SLUG",
+            "--json"
+          ],
+          "context_in": [
+            "AUDITORIA_CIBER.json"
+          ],
+          "context_out": [
+            "AUDITORIA_ESTRESSE.json"
+          ],
+          "depends_on": [
+            "n06_auditoria_ciber"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n07_auditoria_estresse",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Auditoria de estresse, reinicio e backup do pacote",
+          "nature": "micro",
+          "output": {
+            "artifact": "AUDITORIA_ESTRESSE.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-audit estresse",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.6",
+          "status": "pending",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-audit estresse",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 7
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-caderno",
+        "gerar",
+        "--onda",
+        "$ONDA",
+        "--slug",
+        "$SLUG",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n08_n07_auditoria_estresse"
+      ],
+      "execution_type": "deterministic",
+      "id": "n09_n07b_caderno_auditoria",
+      "input_contracts": [
+        "N08N07AuditoriaEstresseIR@2.1.0"
+      ],
+      "legacy_id": "n07b_caderno_auditoria",
+      "name": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001)",
+      "output_contracts": [
+        "N09N07bCadernoAuditoriaIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "CADERNO_RECEIPT.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-caderno",
+            "gerar",
+            "--onda",
+            "$ONDA",
+            "--slug",
+            "$SLUG",
+            "--json"
+          ],
+          "context_in": [
+            "AUDITORIA_UIUX.json",
+            "AUDITORIA_CIBER.json",
+            "AUDITORIA_ESTRESSE.json"
+          ],
+          "context_out": [
+            "CADERNO_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n07_auditoria_estresse"
+          ],
+          "execution": {
+            "mode": "inline"
+          },
+          "id": "n07b_caderno_auditoria",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 900
+          },
+          "name": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001)",
+          "nature": "micro",
+          "output": {
+            "artifact": "CADERNO_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-caderno gerar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-REA-005",
+          "status": "pending",
+          "timeout_sec": 900,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-caderno gerar",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 8
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_n05_auditoria_uiux",
+        "n07_n06_auditoria_ciber",
+        "n08_n07_auditoria_estresse",
+        "n09_n07b_caderno_auditoria"
+      ],
+      "execution_type": "subprocess_call",
+      "id": "n10_n08_studio_deploy",
+      "input_contracts": [
+        "N06N05AuditoriaUiuxIR@2.1.0",
+        "N07N06AuditoriaCiberIR@2.1.0",
+        "N08N07AuditoriaEstresseIR@2.1.0",
+        "N09N07bCadernoAuditoriaIR@2.1.0"
+      ],
+      "legacy_id": "n08_studio_deploy",
+      "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar)",
+      "output_contracts": [
+        "N10N08StudioDeployIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "DEPLOY_RECEIPT.json",
+        "legacy_node": {
+          "context_in": [
+            "AUDITORIA_UIUX.json",
+            "AUDITORIA_CIBER.json",
+            "AUDITORIA_ESTRESSE.json",
+            "CADERNO_RECEIPT.json"
+          ],
+          "context_out": [
+            "DEPLOY_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n05_auditoria_uiux",
+            "n06_auditoria_ciber",
+            "n07_auditoria_estresse",
+            "n07b_caderno_auditoria"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n08_studio_deploy",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar)",
+          "nature": "micro",
+          "output": {
+            "artifact": "DEPLOY_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop-studio-deploy",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.8",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "subprocesso",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "legoloop-studio-deploy",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 9
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-deploy",
+        "smoke",
+        "--slug",
+        "$SLUG",
+        "--url",
+        "$URL_PUBLICA",
+        "--onda",
+        "$ONDA",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n10_n08_studio_deploy"
+      ],
+      "execution_type": "deterministic",
+      "id": "n11_n09_smoke_producao",
+      "input_contracts": [
+        "N10N08StudioDeployIR@2.1.0"
+      ],
+      "legacy_id": "n09_smoke_producao",
+      "name": "Smoke test em producao: HTTPS 200, certificado e rota Traefik",
+      "output_contracts": [
+        "N11N09SmokeProducaoIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "SMOKE_RECEIPT.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-deploy",
+            "smoke",
+            "--slug",
+            "$SLUG",
+            "--url",
+            "$URL_PUBLICA",
+            "--onda",
+            "$ONDA",
+            "--json"
+          ],
+          "context_in": [
+            "DEPLOY_RECEIPT.json"
+          ],
+          "context_out": [
+            "SMOKE_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n08_studio_deploy"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n09_smoke_producao",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 120
+          },
+          "name": "Smoke test em producao: HTTPS 200, certificado e rota Traefik",
+          "nature": "micro",
+          "output": {
+            "artifact": "SMOKE_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-deploy smoke",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.10",
+          "status": "pending",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-deploy smoke",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 10
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-catalogo",
+        "registrar",
+        "--slug",
+        "$SLUG",
+        "--onda",
+        "$ONDA",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n11_n09_smoke_producao"
+      ],
+      "execution_type": "deterministic",
+      "id": "n12_n10_catalogo",
+      "input_contracts": [
+        "N11N09SmokeProducaoIR@2.1.0"
+      ],
+      "legacy_id": "n10_catalogo",
+      "name": "Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json",
+      "output_contracts": [
+        "N12N10CatalogoIR@2.1.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "CATALOGO_SUITE.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-catalogo",
+            "registrar",
+            "--slug",
+            "$SLUG",
+            "--onda",
+            "$ONDA",
+            "--json"
+          ],
+          "context_in": [
+            "SMOKE_RECEIPT.json"
+          ],
+          "context_out": [
+            "CATALOGO_SUITE.json"
+          ],
+          "depends_on": [
+            "n09_smoke_producao"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n10_catalogo",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json",
+          "nature": "micro",
+          "output": {
+            "artifact": "CATALOGO_SUITE.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-catalogo registrar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E06.12",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-catalogo registrar",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 11
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 12 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 12 ondas.",
+    "complexity_tier": "standard",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Macroprocesso composto da Suite Studio, modo automacao: confere MODO.json, prepara a sessao Chrome 9222, descobre a onda, fabrica o pacote no chat, roda o gate do architect, as tres auditorias (UI/UX, ciber e estresse), o deploy, o smoke test em producao, o registro no catalogo local. O caderno de auditoria de cada app (AC-REA-005 e AC-SEP-001) nasce depois das tres auditorias e antes do deploy."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n12_n10_catalogo"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.3.0"
+}

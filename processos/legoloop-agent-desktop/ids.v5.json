@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "n01_diagnostico_adaptador",
+    "id": "n01_n01_diagnostico_adaptador"
+  },
+  {
+    "legacy_id": "n02_descoberta_superficies",
+    "id": "n02_n02_descoberta_superficies"
+  },
+  {
+    "legacy_id": "n03_posicionamento_foco",
+    "id": "n03_n03_posicionamento_foco"
+  },
+  {
+    "legacy_id": "n04_inspecao_acessibilidade",
+    "id": "n04_n04_inspecao_acessibilidade"
+  },
+  {
+    "legacy_id": "n05_execucao_semantica",
+    "id": "n05_n05_execucao_semantica"
+  },
+  {
+    "legacy_id": "n06_verificacao_fechamento",
+    "id": "n06_n06_verificacao_fechamento"
+  }
+]

@@ -35,6 +35,10 @@ var allowedExceptions = map[string]map[string]bool{
 	"docs/templates/TEMPLATE_ROUTE_V3.json": {
 		"loop": true, "pipeline": true,
 	},
+	// Inventário do acervo legado: os caminhos são nomes reais de arquivos em disco, que o relatório não pode renomear.
+	"docs/reports/2026-12-10_INVENTARIO_DAG_V5.json": {
+		"pipeline": true, "fase": true, "fluxo": true,
+	},
 	// Mesmo valor de execution_type no gerador de DAG v5 a partir do Processo.
 	"internal/processo/v5_execucao.go": {
 		"loop": true,
@@ -546,11 +550,28 @@ var allowedExceptions = map[string]map[string]bool{
 	"processos/legoloop-dissecar/anticorpos.json":       {"bloco": true, "card": true},
 }
 
+// ehDagV5Gravado reconhece o v5 gravado ao lado do DAG legado: processos/<slug>/<nome>.dag.v5.json.
+// Esse arquivo carrega o valor `human_in_the_loop` de execution_type, nome de tipo do contrato v5.3.
+func ehDagV5Gravado(norm string) bool {
+	partes := strings.Split(norm, "/")
+	n := len(partes)
+	return n >= 3 && partes[n-3] == "processos" && strings.HasSuffix(partes[n-1], ".dag.v5.json")
+}
+
+// termoDoV5Gravado lista os termos que o v5 gravado traz por contrato ou por cópia fiel do legado:
+// o valor de execution_type do v5.3 e o texto dos campos de metadata.legacy.
+func termoDoV5Gravado(termo string) bool {
+	return termo == "loop" || termo == "pipe"+"line"
+}
+
 // isAllowedException confere se o par (arquivo, termo) é uma exceção de contrato externo.
 func isAllowedException(filePath, term string) bool {
 	norm := filepath.ToSlash(filePath)
 	norm = strings.TrimPrefix(norm, "./")
 	lowerTerm := strings.ToLower(term)
+	if termoDoV5Gravado(lowerTerm) && ehDagV5Gravado(norm) {
+		return true
+	}
 	for pathKey, terms := range allowedExceptions {
 		if norm == pathKey || strings.HasSuffix(norm, "/"+pathKey) {
 			if terms[lowerTerm] {

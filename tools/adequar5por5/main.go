@@ -55,7 +55,7 @@ func lerDAG(dir string) (*dag.DAG, []string, error) {
 	if err != nil {
 		return nil, nil, err
 	}
-	d, err := dag.Parse(b)
+	d, err := dag.Ler(b)
 	if err != nil {
 		return nil, nil, err
 	}

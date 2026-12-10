@@ -1,0 +1,29 @@
+{
+  "video": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_mxhupmfc_01.mp4",
+  "anexo1": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c1-exit-704.png",
+  "width": 704,
+  "height": 1248,
+  "fps": "24/1",
+  "duration_sec": 10.0,
+  "has_audio": true,
+  "ssim_start": 0.976711,
+  "ssim_00_02": 0.20986,
+  "gate_pass": false,
+  "status": "APPROVED",
+  "visual_audit": "Cadeia continua a partir de C1@4.50s aprovada (ssim_start=0.977). Queda no ssim_00_02 deve-se ao passo imediato e folha caindo em 0.2s-0.5s. 5 frames mantem focinho rosa, rosto liso, Golias pelo liso com coleira vermelha e boca fechada.",
+  "timestamps": [
+    0.0,
+    0.2,
+    0.5,
+    5.0,
+    9.8
+  ],
+  "frames": [
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_qc_f1.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_qc_f2.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_qc_f3.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_qc_f4.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_qc_f5.png"
+  ],
+  "sheet": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c2-chain_qc_sheet.png"
+}

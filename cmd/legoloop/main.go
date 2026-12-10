@@ -17,6 +17,8 @@ func main() {
 		code = runTriagem(ctx, os.Args[2:], os.Stdout, os.Stderr)
 	} else if len(os.Args) > 1 && (os.Args[1] == "migrar-processos" || os.Args[1] == "migrar-"+caminhos.DirAntigo) {
 		code = runMigrarProcessos(os.Args[1], os.Args[2:], os.Stdout, os.Stderr)
+	} else if len(os.Args) > 1 && os.Args[1] == "migrar-v5" {
+		code = runMigrarV5(os.Args[2:], os.Stdout, os.Stderr)
 	} else {
 		code = cli.Run(ctx, os.Args[1:], cli.Deps{Stdin: os.Stdin, Stdout: os.Stdout, Stderr: os.Stderr})
 	}

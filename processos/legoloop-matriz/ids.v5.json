@@ -1,0 +1,22 @@
+[
+  {
+    "legacy_id": "status",
+    "id": "n01_status"
+  },
+  {
+    "legacy_id": "gerar",
+    "id": "n02_gerar"
+  },
+  {
+    "legacy_id": "vocab",
+    "id": "n03_vocab"
+  },
+  {
+    "legacy_id": "perfil",
+    "id": "n04_perfil"
+  },
+  {
+    "legacy_id": "ver",
+    "id": "n05_ver"
+  }
+]

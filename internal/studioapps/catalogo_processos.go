@@ -71,7 +71,7 @@ func montarProcessoCanonico(raiz, slug, dagPath string) (ProcessoCanonico, bool)
 	if err != nil {
 		return ProcessoCanonico{}, false
 	}
-	grafo, err := dag.Parse(raw)
+	grafo, err := dag.Ler(raw)
 	if err != nil {
 		return ProcessoCanonico{}, false
 	}

@@ -1,0 +1,27 @@
+{
+  "video": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_mxht2bil_01.mp4",
+  "anexo1": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-partida-704.png",
+  "width": 704,
+  "height": 1248,
+  "fps": "24/1",
+  "duration_sec": 10.0,
+  "has_audio": true,
+  "ssim_start": 0.994867,
+  "ssim_00_02": 0.99543,
+  "gate_pass": true,
+  "timestamps": [
+    0.0,
+    0.2,
+    0.5,
+    5.0,
+    9.8
+  ],
+  "frames": [
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_qc_f1.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_qc_f2.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_qc_f3.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_qc_f4.png",
+    "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_qc_f5.png"
+  ],
+  "sheet": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-cena-01-a3_qc_sheet.png"
+}

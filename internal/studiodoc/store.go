@@ -69,7 +69,7 @@ func validateProcessoDAG(l *Processo) error {
 	if err != nil {
 		return fmt.Errorf("serializar Processo: %w", err)
 	}
-	if _, err := dag.Parse(raw); err != nil {
+	if _, err := dag.Ler(raw); err != nil {
 		return fmt.Errorf("DAG inválido: %w", err)
 	}
 	return nil

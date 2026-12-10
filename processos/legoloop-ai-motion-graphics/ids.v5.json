@@ -1,0 +1,70 @@
+[
+  {
+    "legacy_id": "t01_types",
+    "id": "n01_t01_types"
+  },
+  {
+    "legacy_id": "t02_suggest",
+    "id": "n02_t02_suggest"
+  },
+  {
+    "legacy_id": "t03_vet_e01",
+    "id": "n03_t03_vet_e01"
+  },
+  {
+    "legacy_id": "sg_e01",
+    "id": "n04_sg_e01"
+  },
+  {
+    "legacy_id": "t04_build",
+    "id": "n05_t04_build"
+  },
+  {
+    "legacy_id": "t05_vet_e02",
+    "id": "n06_t05_vet_e02"
+  },
+  {
+    "legacy_id": "sg_e02",
+    "id": "n07_sg_e02"
+  },
+  {
+    "legacy_id": "t06_render",
+    "id": "n08_t06_render"
+  },
+  {
+    "legacy_id": "t07_encode",
+    "id": "n09_t07_encode"
+  },
+  {
+    "legacy_id": "t08_vet_e03",
+    "id": "n10_t08_vet_e03"
+  },
+  {
+    "legacy_id": "sg_e03",
+    "id": "n11_sg_e03"
+  },
+  {
+    "legacy_id": "t09_sync",
+    "id": "n12_t09_sync"
+  },
+  {
+    "legacy_id": "t10_vet_e04",
+    "id": "n13_t10_vet_e04"
+  },
+  {
+    "legacy_id": "sg_e04",
+    "id": "n14_sg_e04"
+  },
+  {
+    "legacy_id": "t11_skill",
+    "id": "n15_t11_skill"
+  },
+  {
+    "legacy_id": "t12_book",
+    "id": "n16_t12_book"
+  },
+  {
+    "legacy_id": "sg_final",
+    "id": "n17_sg_final"
+  }
+]

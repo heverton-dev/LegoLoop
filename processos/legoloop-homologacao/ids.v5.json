@@ -1,0 +1,62 @@
+[
+  {
+    "legacy_id": "TICK-01.1",
+    "id": "n01_tick_01_1"
+  },
+  {
+    "legacy_id": "TICK-01.3",
+    "id": "n02_tick_01_3"
+  },
+  {
+    "legacy_id": "TICK-02.2",
+    "id": "n03_tick_02_2"
+  },
+  {
+    "legacy_id": "TICK-04.2",
+    "id": "n04_tick_04_2"
+  },
+  {
+    "legacy_id": "TICK-01.2",
+    "id": "n05_tick_01_2"
+  },
+  {
+    "legacy_id": "TICK-02.1",
+    "id": "n06_tick_02_1"
+  },
+  {
+    "legacy_id": "TICK-03.1",
+    "id": "n07_tick_03_1"
+  },
+  {
+    "legacy_id": "TICK-03.2",
+    "id": "n08_tick_03_2"
+  },
+  {
+    "legacy_id": "TICK-05.1",
+    "id": "n09_tick_05_1"
+  },
+  {
+    "legacy_id": "TICK-05.2",
+    "id": "n10_tick_05_2"
+  },
+  {
+    "legacy_id": "TICK-04.1",
+    "id": "n11_tick_04_1"
+  },
+  {
+    "legacy_id": "TICK-06.1",
+    "id": "n12_tick_06_1"
+  },
+  {
+    "legacy_id": "TICK-06.2",
+    "id": "n13_tick_06_2"
+  },
+  {
+    "legacy_id": "TICK-07.1",
+    "id": "n14_tick_07_1"
+  },
+  {
+    "legacy_id": "TICK-07.2",
+    "id": "n15_tick_07_2"
+  }
+]

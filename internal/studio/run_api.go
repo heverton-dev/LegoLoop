@@ -41,7 +41,7 @@ func parseRunPayload(w http.ResponseWriter, r *http.Request) (runDAGRequest, *da
 		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "corpo inválido: " + err.Error()})
 		return req, nil, false
 	}
-	d, err := dag.Parse(req.DAG)
+	d, err := dag.Ler(req.DAG)
 	if err != nil {
 		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "dag inválido: " + err.Error()})
 		return req, nil, false

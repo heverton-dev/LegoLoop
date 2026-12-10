@@ -1,0 +1,30 @@
+[
+  {
+    "legacy_id": "subprocesso-1-alinhar-contexto",
+    "id": "n01_subprocesso_1_alinhar_contexto"
+  },
+  {
+    "legacy_id": "subprocesso-2-especificar-restricoes",
+    "id": "n02_subprocesso_2_especificar_restricoes"
+  },
+  {
+    "legacy_id": "subprocesso-3-planejar-tickets",
+    "id": "n03_subprocesso_3_planejar_tickets"
+  },
+  {
+    "legacy_id": "subprocesso-4-construir-tdd",
+    "id": "n04_subprocesso_4_construir_tdd"
+  },
+  {
+    "legacy_id": "subprocesso-5-runtime-webperf",
+    "id": "n05_subprocesso_5_runtime_webperf"
+  },
+  {
+    "legacy_id": "subprocesso-6-review-hardening",
+    "id": "n06_subprocesso_6_review_hardening"
+  },
+  {
+    "legacy_id": "subprocesso-7-observabilidade-ship",
+    "id": "n07_subprocesso_7_observabilidade_ship"
+  }
+]

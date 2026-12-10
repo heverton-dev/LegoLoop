@@ -67,7 +67,7 @@ func lerNosDoFilho(caminho string) (nos []dag.Node, achou bool, err error) {
 	if err != nil {
 		return nil, false, err
 	}
-	filho, err := dag.Parse(raw)
+	filho, err := dag.Ler(raw)
 	if err != nil {
 		return nil, false, fmt.Errorf("DAG filho %s inválido: %w", caminho, err)
 	}

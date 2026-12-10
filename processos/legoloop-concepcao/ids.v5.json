@@ -1,0 +1,18 @@
+[
+  {
+    "legacy_id": "entrevista_socratica",
+    "id": "n01_entrevista_socratica"
+  },
+  {
+    "legacy_id": "interview_gravada",
+    "id": "n02_interview_gravada"
+  },
+  {
+    "legacy_id": "materializar_intent",
+    "id": "n03_materializar_intent"
+  },
+  {
+    "legacy_id": "stop_gate_01",
+    "id": "n04_stop_gate_01"
+  }
+]

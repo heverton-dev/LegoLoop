@@ -91,7 +91,7 @@ func compose(idx *graph.Index, inv provider.Inventory, res Resolver, c Compositi
 	if err != nil {
 		return fail(Problema{Message: err.Error()}), nil
 	}
-	d, err := dag.Parse(raw)
+	d, err := dag.Ler(raw)
 	if err != nil {
 		return fail(Problema{Message: err.Error()}), nil
 	}

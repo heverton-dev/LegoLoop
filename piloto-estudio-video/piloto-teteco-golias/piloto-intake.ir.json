@@ -1,0 +1,15 @@
+{
+  "project_id": "piloto-teteco-golias-v2",
+  "raw_prompt": "gere um piloto de uma história de um pitbull red nose branco com manchas marrons de nome teteco e seu companheiro um pinscher marrom de nome golias. mesmo sendo um pitbull impondo respeito c seu tamanho e estatura, é medroso, carinhoso e até uma folha caindo de uma árvore o assusta. já golias é nervosinho, bravo e agressivo. duração 1min, formato 9:16",
+  "style": "animação 3D estilo Pixar cinematográfica expressiva, texturas ricas de pelo, iluminação natural dourada de fim de tarde",
+  "aspect_ratio": "9:16",
+  "muse_size": "704x1248",
+  "duration_sec": 60,
+  "scene_count": 6,
+  "language": "PT-BR",
+  "has_dialogue": true,
+  "entities": [
+    "Teteco",
+    "Golias"
+  ]
+}

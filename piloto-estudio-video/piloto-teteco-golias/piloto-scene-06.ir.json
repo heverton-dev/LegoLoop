@@ -1,0 +1,9 @@
+{
+  "scene_index": 6,
+  "attempt": 3,
+  "transition_mode": "cadeia_continua_c5_8.50s",
+  "input_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c5-exit-704.png",
+  "reference_image": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-ref-native-704.png",
+  "prompt_compiled": "Cena 6 cadeia continua de C5@8.50s: Golias sacode a cabeca secando a lambida, abre sorriso disfarcado e ambos caminham nas 4 patas pela trilha; APENAS Golias fala logo em 0.8s-5.5s em PT-BR; Teteco boca fechada em silencio e focinho rosa.",
+  "video_file": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\piloto-teteco-golias\\piloto-c6-chain_raw.mp4"
+}
