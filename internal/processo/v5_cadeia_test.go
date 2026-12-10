@@ -95,6 +95,11 @@ func pastasTemporarias(t *testing.T) []string {
 }
 
 func TestCadeiaV5Pequeno(t *testing.T) {
+	// Pasta temporária própria: outros pacotes rodam em paralelo e criam legoloop-processo-* no temp global.
+	propria := t.TempDir()
+	for _, v := range []string{"TMP", "TEMP", "TMPDIR"} {
+		t.Setenv(v, propria)
+	}
 	antes := pastasTemporarias(t)
 	for _, n := range []int{0, 1, 2} {
 		p := cadeiaV5(3)

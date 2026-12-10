@@ -22,7 +22,7 @@ func carregarDAGHarness(t *testing.T) *dag.DAG {
 	if err != nil {
 		t.Fatal(err)
 	}
-	d, err := dag.Parse(raw)
+	d, err := dag.Ler(raw)
 	if err != nil {
 		t.Fatalf("o DAG deve ser válido: %v", err)
 	}

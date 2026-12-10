@@ -8,6 +8,7 @@ import (
 
 	"github.com/heverton-dev/LegoLoop/internal/caminhos"
 	"github.com/heverton-dev/LegoLoop/internal/dag"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 // vinculosVideoREA é o contrato da ligação: o nó do Processo video-rea e a peça que ele materializa.
@@ -28,6 +29,10 @@ func pecasPorNo(t *testing.T, caminho string) map[string]string {
 	raw, err := os.ReadFile(filepath.Join("..", "..", filepath.FromSlash(caminho)))
 	if err != nil {
 		t.Fatalf("ler %s: %v", caminho, err)
+	}
+	raw, err = dagbruto.DoLegado(raw) // v5 no nome do legado volta ao formato legado
+	if err != nil {
+		t.Fatalf("converter %s: %v", caminho, err)
 	}
 	var doc struct {
 		Nodes []struct {

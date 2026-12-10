@@ -1,0 +1,14 @@
+{
+  "versao_manifesto": "1.0",
+  "titulo": "Dossiê PDF de Processo LegoLoop",
+  "nome_base": "2026-12-10_LIVRO_LEGOLOOP_DOSSIE_PDF",
+  "pasta_partes": "partes",
+  "partes": [
+    "00-frontmatter.md",
+    "01-macro-visao-geral.md",
+    "02-micro-prosa-e-verificacao.md"
+  ],
+  "revisoes": [],
+  "hash_fonte": "dossie-pdf-v1",
+  "ultima_compilacao": "2026-12-10"
+}

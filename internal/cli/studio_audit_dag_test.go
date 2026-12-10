@@ -17,7 +17,7 @@ func dagDoProcesso(t *testing.T, nome string) *dag.DAG {
 	if err != nil {
 		t.Fatal(err)
 	}
-	d, err := dag.Parse(raw)
+	d, err := dag.Ler(raw)
 	if err != nil {
 		t.Fatalf("%s deve ser válido: %v", nome, err)
 	}

@@ -1,0 +1,59 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-dossie-pdf",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-dossie-pdf",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-dossie-pdf/pipeline.dag.json",
+        "/legoloop-dossie-pdf"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-dossie-pdf",
+    "etapas": [
+      "n01_prosa",
+      "n02_gerar_pdf",
+      "n03_aprovacao"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_prosa",
+      "palavras_chave": [
+        "dossie pdf",
+        "explicar processo no a no",
+        "pdf do processo",
+        "documento explicativo da dag"
+      ],
+      "slash_command": "/legoloop-dossie-pdf",
+      "flag_cli": "prosa"
+    },
+    {
+      "id": "n02_gerar_pdf",
+      "palavras_chave": [
+        "gerar pdf dossie",
+        "verificar dossie",
+        "carimbar cabecalho rodape"
+      ],
+      "slash_command": "/legoloop-dossie-pdf",
+      "flag_cli": "gerar-pdf"
+    },
+    {
+      "id": "n03_aprovacao",
+      "palavras_chave": [
+        "aprovar dossie",
+        "aprovacao do pdf"
+      ],
+      "slash_command": "/legoloop-dossie-pdf",
+      "flag_cli": "aprovacao"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop run processos/legoloop-dossie-pdf/pipeline.dag.json",
+    "chat:/legoloop-dossie-pdf"
+  ]
+}

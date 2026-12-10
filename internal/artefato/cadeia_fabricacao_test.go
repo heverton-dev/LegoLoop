@@ -61,7 +61,7 @@ func validarProcessoBase(t *testing.T, dir, slug string) {
 	if err != nil {
 		t.Fatalf("%s: falha ao ler grafo: %v", slug, err)
 	}
-	grafo, err := dag.Parse(raw)
+	grafo, err := dag.Ler(raw)
 	if err != nil {
 		t.Fatalf("%s: grafo inválido: %v", slug, err)
 	}
@@ -84,7 +84,7 @@ func validarProcessoComposto(t *testing.T, raizProcessos, dir, slug string, refs
 	if err != nil {
 		t.Fatalf("%s: falha ao ler grafo: %v", slug, err)
 	}
-	grafo, err := dag.Parse(raw)
+	grafo, err := dag.Ler(raw)
 	if err != nil {
 		t.Fatalf("%s: grafo inválido: %v", slug, err)
 	}

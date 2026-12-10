@@ -12,6 +12,7 @@ import (
 	"testing"
 
 	"github.com/heverton-dev/LegoLoop/internal/caminhos"
+	"github.com/heverton-dev/LegoLoop/internal/dagbruto"
 )
 
 type skillContrato struct {
@@ -102,6 +103,10 @@ func validarOrdemNosDAG(t *testing.T, raiz string) {
 	dados, err := os.ReadFile(dagPath)
 	if err != nil {
 		t.Fatalf("ler dag legoloop-ciclo: %v", err)
+	}
+	dados, err = dagbruto.DoLegado(dados) // piloto trocado: o v5 volta ao formato legado
+	if err != nil {
+		t.Fatalf("converter dag legoloop-ciclo: %v", err)
 	}
 	var dp dagProcesso
 	if err := json.Unmarshal(dados, &dp); err != nil {

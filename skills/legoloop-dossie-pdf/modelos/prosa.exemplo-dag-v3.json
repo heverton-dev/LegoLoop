@@ -1,0 +1,602 @@
+{
+  "titulo": "DAG v3 explicada nó a nó",
+  "marca": "Conexão Artes",
+  "subtitulo": "Para cada um dos 23 nós: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras e gates vigoram e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Comparado com o DAG oficial legoloop-conexao-artes v2.0.0 (8 nós, sequencial) e com o motor v2 da esteira de artes.",
+  "cabecalho_direita": "Conexão Artes · DAG v3 nó a nó",
+  "clusters": {
+    "C01_intelligence": "C01 Inteligência de fontes",
+    "C02_brand_intelligence": "C02 Inteligência de marca",
+    "C03_product_intelligence": "C03 Inteligência de produto",
+    "C04_creative_strategy": "C04 Estratégia criativa",
+    "C05_visual_engineering": "C05 Engenharia visual",
+    "C06_production_engineering": "C06 Engenharia de produção",
+    "C07_quality_assurance": "C07 Garantia de qualidade",
+    "C08_delivery_engineering": "C08 Engenharia de entrega",
+    "C09_learning_evaluation": "C09 Aprendizado e avaliação",
+    "orchestration": "Orquestração (nome não definido em clusters)",
+    "production_engineering": "Engenharia de produção (nome sem prefixo C06)"
+  },
+  "fases": [
+    {
+      "secao": "SEÇÃO 02 · FASE 1",
+      "titulo": "Entrada e briefing",
+      "resumo": "Captura o pedido e o congela num briefing validado.",
+      "nos": [
+        "n00_intake",
+        "n01_normalize"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 03 · FASE 2",
+      "titulo": "Inteligência",
+      "resumo": "Cinco frentes trabalham em paralelo e um nó de síntese junta tudo.",
+      "nos": [
+        "n02_source_research",
+        "n03_brand_intelligence",
+        "n04_product_truth",
+        "n05_campaign_strategy",
+        "n06_asset_inventory",
+        "n07_intelligence_synthesis"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 04 · FASE 3",
+      "titulo": "Conceito",
+      "resumo": "Escolha de ativos, anatomia da referência, três rotas, crítica e aprovação.",
+      "nos": [
+        "n08_asset_selection",
+        "n09_visual_anatomy",
+        "n10_concept_routes",
+        "n11_concept_critique",
+        "n12_route_approval"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 05 · FASE 4",
+      "titulo": "Produção, QA e aprovação final",
+      "resumo": "Gera as artes, audita em 4 frentes, refina e pede a aprovação final.",
+      "nos": [
+        "n13_production",
+        "n14a_visual_qa",
+        "n14b_brand_qa",
+        "n14c_technical_qa",
+        "n14d_copy_qa",
+        "n15_qa_aggregate",
+        "n16_refinement",
+        "n17_final_approval"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 06 · FASE 5",
+      "titulo": "Entrega e aprendizado",
+      "resumo": "Exporta o pacote final e registra o que a rodada ensinou.",
+      "nos": [
+        "n18_export",
+        "n19_retrospective"
+      ]
+    }
+  ],
+  "nos": {
+    "n00_intake": {
+      "como": "É a porta de entrada. Uma pessoa responde à entrevista: marca, oferta, canais, entregáveis e fontes. Nada é inferido; o que falta fica registrado como lacuna. O processo só segue quando o humano confirma os dados.",
+      "gate": "Todos os campos obrigatórios existem e o registro de fontes não está vazio.",
+      "atual": "n00_entrevista (parada humana). Hoje a pessoa confirma o arquivo inputs-entrevista.json.",
+      "atencao": [
+        "A saída é CampaignBrief.v1, o mesmo contrato dos nós n01, n07 e n08."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma pessoa conta o que quer produzir e confirma que os dados estão certos antes de qualquer trabalho começar.",
+      "aprofundando": "Parada humana sem timeout. Grava o brief bruto em 00-briefing/inputs-entrevista.json. Nada é inferido: campo ausente vira lacuna registrada. A confirmação gera o token de retomada que o orquestrador guarda em estado durável.",
+      "exemplo": {
+        "entra": "Respostas da entrevista: marca, oferta do mês, canais de publicação, entregáveis e a planilha de preços como fonte.",
+        "sai": "Um arquivo inputs-entrevista.json com todas as respostas e a lista das lacunas, aguardando o “sim” da pessoa."
+      },
+      "motor": {
+        "faz": "Faz as perguntas, registra as respostas e espera a confirmação."
+      }
+    },
+    "n01_normalize": {
+      "como": "Converte as respostas num briefing padronizado e confere se todos os campos obrigatórios existem e se o registro de fontes não está vazio. Depois congela o briefing: ninguém o altera durante a rodada. Roda o script preparar-briefing.py.",
+      "gate": "O briefing passa no esquema e em todas as regras de significado.",
+      "atual": "n01_briefing roda preparar-briefing.py. Existe.",
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Transforma as respostas soltas num pedido padronizado e trava esse pedido para ninguém mudá-lo no meio da rodada.",
+      "aprofundando": "Script determinístico: mesma entrada, mesma saída. Valida o esquema JSON do CampaignBrief.v1 e as regras de significado (campos obrigatórios, registro de fontes não vazio). O arquivo congelado entra na chave de idempotência, então mudar o brief invalida o cache dos nós seguintes.",
+      "exemplo": {
+        "entra": "inputs-entrevista.json com os campos preenchidos pela pessoa.",
+        "sai": "briefing.json padronizado, com campos obrigatórios presentes e o selo de que foi congelado."
+      },
+      "motor": {
+        "faz": "Lê as respostas, confere campo por campo e grava o briefing final."
+      }
+    },
+    "n02_source_research": {
+      "como": "Um grupo de agentes de pesquisa busca em documentos e fontes web aprovados, verifica cada afirmação e aponta os conflitos entre fontes sem escondê-los. Cada afirmação sai com a fonte e um nível de confiança.",
+      "gate": "Toda afirmação tem fonte e os conflitos entre fontes foram declarados.",
+      "atual": "Não existe. Hoje as fontes vêm do que a pessoa informa e dos manuais já salvos.",
+      "atencao": [
+        "O nó não tem script. Precisa de um adaptador para o grupo de agentes."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma equipe de IA pesquisa em fontes aprovadas e anota, para cada afirmação, de onde ela veio e quanta confiança merece.",
+      "aprofundando": "Cluster C01 com três especialistas e modelo de raciocínio. Só acessa documentos e fontes web da lista permitida (privilégio mínimo). Conteúdo recuperado é tratado como dado não confiável, nunca como ordem (defesa contra prompt injection). Falha de contrato não repete sozinha.",
+      "exemplo": {
+        "entra": "O briefing congelado dizendo que a campanha fala de combos de implantes.",
+        "sai": "Um pacote de provas: “afirmação X, fonte Y, confiança alta”, mais uma nota de conflito quando duas fontes divergem."
+      },
+      "motor": {
+        "faz": "Busca, verifica e compara fontes; entrega as provas, não opinião."
+      }
+    },
+    "n03_brand_intelligence": {
+      "como": "Lê o manual de identidade visual, o manual de formatos 2026, o favicon e o logo oficiais e monta a especificação da marca: tokens, tipografia, paleta, regras de layout e padrões proibidos. Regra ausente é sinalizada como lacuna, nunca inventada. É aqui que o design system entra na rodada.",
+      "gate": "Os ativos oficiais foram encontrados e as regras de marca estão completas, ou as lacunas estão marcadas.",
+      "atual": "Não existe como nó. As regras da marca Conexão estão escritas dentro dos scripts, por exemplo a cor dourada do título da capa em 2026-12-04_gerar-spec-combo.py.",
+      "atencao": [
+        "É o nó que torna o processo agnóstico: trocar o pacote de marca aqui troca o design system de toda a rodada.",
+        "Hoje as autoridades estão fixas na Conexão (nomes de arquivo no cluster_policy)."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma equipe de IA lê os manuais da marca e escreve a ficha de identidade visual que todas as artes vão seguir.",
+      "aprofundando": "Cluster C02 com modelo multimodal, porque precisa olhar imagens de manuais e do logo. Gera BrandSpec.v1 com tokens de design (cores, fontes, espaçamentos), regras de layout e padrões proibidos. É o ponto de entrada do design system: trocar o pacote de marca aqui troca a identidade de toda a rodada.",
+      "exemplo": {
+        "entra": "PDF do manual de identidade visual, manual de formatos 2026, logo e favicon oficiais.",
+        "sai": "brand-spec.json com a paleta, as fontes, as margens e a lista do que é proibido, com as lacunas marcadas."
+      },
+      "motor": {
+        "faz": "Lê os manuais e transforma regras escritas em regras que programas conseguem aplicar."
+      }
+    },
+    "n04_product_truth": {
+      "como": "Verifica medidas, materiais, indicações e compatibilidades dos produtos com fonte rastreável e confere os termos comerciais. O grupo não infere compatibilidade clínica ou técnica: sem fonte, a afirmação não passa.",
+      "gate": "Toda afirmação técnica tem fonte e nenhuma compatibilidade foi inventada.",
+      "atual": "Não existe como nó. As regras de preço, parcelas e frete moram no gerador de especificações 2026-12-04_gerar-spec-combo.py.",
+      "atencao": [
+        "Para implantes, a regra “não inferir compatibilidade” precisa de validação do responsável técnico."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma equipe de IA confere tudo que a arte poderá dizer sobre os produtos, e só libera o que tiver fonte.",
+      "aprofundando": "Cluster C03 com quatro especialistas e modelo de raciocínio. Regra central: compatibilidade não declarada na fonte não pode ser inferida. Para implantes isso exige validação de um responsável técnico. Entrega ProductTruth.v1 com proveniência por campo.",
+      "exemplo": {
+        "entra": "A lista de produtos do combo e o catálogo oficial.",
+        "sai": "Uma ficha por produto com medidas, materiais, indicações e os termos comerciais, cada item com sua fonte."
+      },
+      "motor": {
+        "faz": "Cruza o produto com o catálogo e recusa qualquer afirmação sem fonte."
+      }
+    },
+    "n05_campaign_strategy": {
+      "como": "Com o briefing, as evidências e a verdade dos produtos, define a estratégia, a hierarquia da mensagem e o texto das peças (copy). Verifica se a oferta bate com os termos aprovados e se cada promessa tem suporte.",
+      "gate": "A oferta bate com os termos aprovados e cada promessa tem suporte.",
+      "atual": "Não existe como nó. O texto das peças sai do gerador de especificações e das correções pedidas.",
+      "atencao": [
+        "O líder do nó (campaign_strategist) difere do líder do cluster C04 (creative_director)."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma equipe de IA decide o que a campanha vai dizer, em que ordem, e escreve os textos das peças.",
+      "aprofundando": "Cluster C04 (estratégia e copy) com três especialistas. O auditor de oferta confere se preço, parcelas e validade batem com os termos aprovados do n04. Cada promessa precisa de suporte em evidência. O líder do nó (campaign_strategist) é diferente do líder do cluster (creative_director).",
+      "exemplo": {
+        "entra": "Briefing, pacote de provas e verdade dos produtos.",
+        "sai": "strategy-brief.json com a mensagem principal, a ordem das informações e o texto de cada peça."
+      },
+      "motor": {
+        "faz": "Escreve a mensagem e confere a oferta contra os termos aprovados."
+      }
+    },
+    "n06_asset_inventory": {
+      "como": "Percorre a pasta de ativos, confere se cada caminho existe, registra a origem de cada arquivo e inspeciona a qualidade e a integridade das imagens, por exemplo resolução e arquivo corrompido.",
+      "gate": "Todos os caminhos de ativos existem e a origem de cada um está registrada.",
+      "atual": "Parcial. O motor v2 calcula o hash dos ativos de imagem (função assets()) para o cache, mas não verifica qualidade nem origem.",
+      "atencao": [
+        "Entrega EvidencePack.v1, o contrato da pesquisa de fontes, para um inventário de arquivos. O tipo não combina."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma equipe de IA faz o inventário das imagens disponíveis e vê se estão inteiras e com qualidade.",
+      "aprofundando": "Cluster C06 com modelo multimodal usado só quando necessário. Cada caminho precisa existir e cada arquivo precisa ter origem registrada. O motor v2 atual já calcula o hash dos ativos para o cache, mas não julga qualidade. O contrato declarado (EvidencePack.v1) não combina com um inventário de arquivos.",
+      "exemplo": {
+        "entra": "A pasta com as fotos dos produtos.",
+        "sai": "asset-inventory.json listando cada foto, de onde veio, a resolução e se abriu sem erro."
+      },
+      "motor": {
+        "faz": "Percorre a pasta, abre cada imagem e registra o resultado."
+      }
+    },
+    "n07_intelligence_synthesis": {
+      "como": "Junta as cinco saídas anteriores num pacote único (campaign-ir.json) e valida se todos os contratos obrigatórios estão válidos e se não existe conflito bloqueante sem solução. Não cria conteúdo novo.",
+      "gate": "Os contratos obrigatórios estão válidos e não resta conflito bloqueante.",
+      "atual": "Não existe. Não há pacote único: cada script lê os seus próprios arquivos.",
+      "atencao": [
+        "Entrega CampaignBrief.v1, mas junta cinco contratos diferentes. O pacote IR não tem contrato próprio."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Junta tudo que as cinco pesquisas descobriram em um único pacote e confere se não sobrou contradição.",
+      "aprofundando": "É um fan-in obrigatório: exige todos os contratos de n02 a n06 válidos. Não cria conteúdo novo, só consolida em campaign-ir.json. Não há contrato próprio para o pacote consolidado, por isso ele declara CampaignBrief.v1.",
+      "exemplo": {
+        "entra": "As cinco saídas: provas, marca, produtos, estratégia e inventário.",
+        "sai": "campaign-ir.json, um único arquivo que os nós de conceito passam a ler."
+      },
+      "motor": {
+        "faz": "Cola as cinco partes e checa se há conflito sem solução."
+      }
+    },
+    "n08_asset_selection": {
+      "como": "Gera a folha de ativos com o script gerar-folha-ativos.py e pede ao humano que escolha os produtos e os ativos da campanha. O processo só avança com a confirmação, e os ativos escolhidos precisam existir.",
+      "gate": "A seleção foi confirmada pelo humano e os ativos escolhidos existem.",
+      "atual": "n02_selecao_ativos roda gerar-folha-ativos.py e para para a confirmação. Existe.",
+      "atencao": [
+        "A saída é uma seleção de produtos, mas o contrato declarado é CampaignBrief.v1."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "O sistema mostra as imagens candidatas numa folha e uma pessoa escolhe quais entram na campanha.",
+      "aprofundando": "Parada humana apoiada por script: gera a folha visual de ativos e espera a confirmação. O resultado é uma seleção de produtos, mas o contrato declarado é CampaignBrief.v1, o que não descreve o que o nó produz.",
+      "exemplo": {
+        "entra": "O inventário de imagens e o pacote de inteligência.",
+        "sai": "selecao-produtos.json com os produtos e imagens que a pessoa marcou."
+      },
+      "motor": {
+        "faz": "Monta a folha com as opções e grava a escolha da pessoa."
+      }
+    },
+    "n09_visual_anatomy": {
+      "como": "Faz engenharia reversa da referência visual: mede posições, dimensões, hierarquia e tipografia e produz o mapa de layout. Usa o script anatomia-arte.py (Pillow e NumPy) com apoio de um modelo multimodal.",
+      "gate": "O mapa de layout está completo e as dimensões e a hierarquia foram conferidas.",
+      "atual": "n03a_anatomia_arte roda anatomia-arte.py. Existe.",
+      "atencao": [
+        "Declara BrandSpec.v1 como entrada, mas lê também a seleção e o briefing. Entrega CreativePlan.v1 para um mapa de layout."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "O sistema mede uma arte de referência para descobrir onde fica cada elemento e o que o olho lê primeiro.",
+      "aprofundando": "Engenharia reversa da referência: posições, dimensões, tipografia e hierarquia viram um mapa de layout. Usa um script com Pillow e NumPy para medir pixels e um modelo multimodal para interpretar. Declara BrandSpec.v1 na entrada, mas lê também a seleção e o briefing.",
+      "exemplo": {
+        "entra": "Uma arte de referência aprovada, em imagem.",
+        "sai": "anatomia-aprovada.json: o título ocupa tal faixa, a imagem do produto tal área, o botão tal posição."
+      },
+      "motor": {
+        "faz": "Mede a imagem e descreve o layout em números."
+      }
+    },
+    "n10_concept_routes": {
+      "como": "Três diretores de arte trabalham em paralelo (premium, performance e marca conservadora) e criam três rotas criativas. Cada rota traz justificativa e copy. As rotas precisam diferir no conceito visual, não só na cor.",
+      "gate": "Existem três rotas distintas, cada uma com justificativa e copy.",
+      "atual": "n03_conceito roda gerar-previa-conceito.py. O DAG oficial declara só o script e a saída rota-escolhida.json, sem rotas múltiplas nem crítica.",
+      "atencao": [
+        "Os 3 trabalhadores em paralelo respeitam o limite medido de 3 a 4."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Três diretores de arte de IA criam três caminhos visuais diferentes para a mesma campanha.",
+      "aprofundando": "Fan-out de três trabalhadores em paralelo, dentro do limite medido de 3 a 4. As rotas precisam diferir no conceito visual, não só na cor. Cada rota sai com justificativa e texto. O script de prévia do projeto atual gera a imagem de cada rota.",
+      "exemplo": {
+        "entra": "A seleção de ativos, a anatomia e a estratégia.",
+        "sai": "Três rotas: uma premium e elegante, uma focada em oferta e uma fiel ao manual, cada uma com sua prévia."
+      },
+      "motor": {
+        "faz": "Cada diretor cria a sua rota e o script desenha a prévia."
+      }
+    },
+    "n11_concept_critique": {
+      "como": "Um grupo de QA independente avalia as três rotas contra a marca e a verdade dos produtos e dá uma pontuação com evidência. O crítico nunca pode ser o mesmo agente que criou a rota. Falha bloqueante em marca ou produto barra a rota.",
+      "gate": "Nenhum achado bloqueante de marca ou de produto, e a pontuação tem evidência completa.",
+      "atual": "Não existe.",
+      "atencao": [
+        "Entrega QAReport.v1 para uma crítica de rotas, o mesmo contrato dos QAs da produção."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Outra equipe de IA, que não criou nada, avalia as três rotas e dá nota com provas.",
+      "aprofundando": "Independência obrigatória: o crítico não pode ser o agente que criou a rota (invariante global). Falha bloqueante de marca ou produto barra a rota. A nota exige evidência completa. O contrato declarado, QAReport.v1, é o mesmo dos QAs de produção.",
+      "exemplo": {
+        "entra": "As três rotas e a ficha da marca.",
+        "sai": "avaliacao-rotas.json: rota B nota 0,86, rota A reprovada por usar uma cor fora do manual."
+      },
+      "motor": {
+        "faz": "Compara cada rota com o manual e com a verdade dos produtos."
+      }
+    },
+    "n12_route_approval": {
+      "como": "O humano vê as rotas e a avaliação e escolhe uma. A escolha fica registrada e é ela que libera a produção.",
+      "gate": "A rota aprovada existe e a aprovação foi registrada.",
+      "atual": "É a parada humana do n03_conceito.",
+      "atencao": [
+        "O nó depende só do n11; a lista de rotas chega pelo context_in."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma pessoa vê as rotas e as notas e escolhe qual vai para a produção.",
+      "aprofundando": "Parada humana. Só depende do n11, e a lista de rotas chega pelo context chain. A escolha registrada é o que libera a produção. Falta ainda aprovar o layout antes do PSD, que hoje só acontece no n17.",
+      "exemplo": {
+        "entra": "Três rotas com notas e justificativas.",
+        "sai": "rota-escolhida.json dizendo qual rota foi aprovada e por quem."
+      },
+      "motor": {
+        "faz": "Mostra as opções e grava a decisão."
+      }
+    },
+    "n13_production": {
+      "como": "Constrói as pranchetas e os PSDs com o script produzir-campanha.py, a partir da rota aprovada, da seleção de ativos e do briefing. Grava o manifesto de produção com checksums e não sobrescreve arquivos de origem.",
+      "gate": "O manifesto de produção é válido e todas as pranchetas exigidas existem.",
+      "atual": "n04_arte_final roda produzir-campanha.py. O motor v2 (2026-12-09_gerar-tudo.py) gera os PSDs 9:16 com 3 a 4 trabalhadores e cache por hash.",
+      "atencao": [
+        "Um nó só gera todas as pranchetas. Cada PSD pesa cerca de 238 MB e 28 PhotoCraft em paralelo falharam nesta máquina.",
+        "O nó precisa de fila limitada e de cache por hash, como no motor v2."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "O sistema gera todos os arquivos de arte, nos três formatos, a partir da rota aprovada.",
+      "aprofundando": "Script determinístico. Gera PSDs com pranchetas e um manifesto com checksums, sem sobrescrever arquivos de origem. Cada PSD pesa cerca de 238 MB e 28 execuções paralelas do PhotoCraft falharam nesta máquina; por isso o nó precisa de fila limitada e de cache por hash, como no motor v2.",
+      "exemplo": {
+        "entra": "Rota aprovada, seleção de ativos e briefing.",
+        "sai": "Um PSD por peça com três pranchetas e o manifesto de produção."
+      },
+      "motor": {
+        "faz": "Chama o PhotoCraft para desenhar cada peça e grava o manifesto."
+      }
+    },
+    "n14a_visual_qa": {
+      "como": "Faz a auditoria visual das peças geradas: geometria, alinhamento, margens, sobreposição e desvio em relação à anatomia aprovada. Um agente multimodal revisa de forma independente.",
+      "gate": "Todo check traz evidência e os bloqueios estão explícitos.",
+      "atual": "Parcial. O previa-lint.py confere margens e sobreposição, e o medir-alinhamento.py mede o alinhamento da capa no PNG.",
+      "atencao": [
+        "Sugestão: os testes de geometria custam menos como lint determinístico na prévia do que como agente sobre o PSD."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Um revisor de IA procura erros visuais: margem, alinhamento e diferença em relação à referência.",
+      "aprofundando": "Especialidade visual_regression com modelo multimodal. Revisão independente. Os testes de geometria custam menos como linter determinístico na prévia do que como agente sobre o PSD.",
+      "exemplo": {
+        "entra": "As pranchetas geradas e a anatomia aprovada.",
+        "sai": "n14a_visual_qa.json: título 4 px abaixo da referência, sem outros desvios."
+      },
+      "motor": {
+        "faz": "Compara a arte com a referência e lista cada desvio."
+      }
+    },
+    "n14b_brand_qa": {
+      "como": "Confere se as peças seguem a marca: cores, fontes, logo, uso dos ativos oficiais e padrões proibidos. Um agente multimodal revisa de forma independente.",
+      "gate": "Todo check traz evidência e os bloqueios estão explícitos.",
+      "atual": "Parcial. O lint confere o título dourado da capa e o selo com a indicação. Só existem as regras listadas no lint.",
+      "atencao": [
+        "Os quatro QAs (n14a a n14d) escrevem o mesmo contrato QAReport.v1."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Um revisor de IA confere se a arte obedece ao manual da marca.",
+      "aprofundando": "Especialidade brand_compliance, modelo multimodal, revisão independente. Verifica cores, fontes, logo e uso dos ativos oficiais contra o BrandSpec.v1. Escreve QAReport.v1, o mesmo contrato dos outros três QAs.",
+      "exemplo": {
+        "entra": "As pranchetas e a ficha da marca.",
+        "sai": "n14b_brand_qa.json: cor do título conforme, logo na posição permitida."
+      },
+      "motor": {
+        "faz": "Confere item por item do manual e anexa a evidência."
+      }
+    },
+    "n14c_technical_qa": {
+      "como": "Confere as afirmações técnicas e comerciais que aparecem nas peças contra a verdade dos produtos. Um agente multimodal revisa de forma independente.",
+      "gate": "Todo check traz evidência e os bloqueios estão explícitos.",
+      "atual": "Não existe como nó. O passo conferir do motor v2 verifica os arquivos exportados.",
+      "atencao": [
+        "Depende do n04 para ter a verdade dos produtos, mas o nó não declara essa dependência."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Um revisor de IA confere se o que a arte afirma sobre os produtos é verdadeiro.",
+      "aprofundando": "Especialidade technical_claims. Depende da verdade dos produtos (n04), mas o nó não declara essa dependência, o que é uma lacuna da DAG.",
+      "exemplo": {
+        "entra": "O texto das peças e a ficha dos produtos.",
+        "sai": "n14c_technical_qa.json: todas as medidas citadas batem com a fonte."
+      },
+      "motor": {
+        "faz": "Cruza cada afirmação da arte com a ficha do produto."
+      }
+    },
+    "n14d_copy_qa": {
+      "como": "Confere o texto: se a oferta está correta, se o texto cabe e se está legível. Um agente multimodal revisa de forma independente.",
+      "gate": "Todo check traz evidência e os bloqueios estão explícitos.",
+      "atual": "Parcial. O lint confere o texto do frete e as frases “até 18x” e “até 10x”.",
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Um revisor de IA confere o texto: se a oferta está certa, se cabe na peça e se dá para ler.",
+      "aprofundando": "Especialidade copy_offer_legibility. Cobre oferta, ortografia e legibilidade. Hoje o linter do projeto atual já confere o texto do frete e as frases de parcelamento.",
+      "exemplo": {
+        "entra": "As pranchetas e a oferta aprovada.",
+        "sai": "n14d_copy_qa.json: texto do parcelamento cabe e está legível."
+      },
+      "motor": {
+        "faz": "Lê o texto da arte e compara com a oferta aprovada."
+      }
+    },
+    "n15_qa_aggregate": {
+      "como": "Reúne os quatro relatórios de QA, soma os achados e decide se a arte pode seguir. Qualquer achado bloqueante barra a promoção, mesmo que a nota seja alta.",
+      "gate": "Zero achados bloqueantes e nota de 0,90 ou mais.",
+      "atual": "Não existe. O lint termina com OK ou REPROVADO por peça, sem nota agregada.",
+      "atencao": [
+        "O contrato diz que a nota não substitui critério bloqueante. A nota mínima 0,90 é fixa."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Reúne os quatro laudos e decide se a arte pode seguir; um problema grave barra, mesmo com nota alta.",
+      "aprofundando": "Fan-in dos quatro QAs. Regra: nota mínima de 0,90 e zero achados bloqueantes. A nota nunca substitui um critério bloqueante. A nota mínima está fixa na DAG, o que impede ajuste por tipo de campanha.",
+      "exemplo": {
+        "entra": "Os quatro laudos de QA.",
+        "sai": "qa-report.json: nota 0,93, zero bloqueios, pode seguir."
+      },
+      "motor": {
+        "faz": "Soma os achados e aplica a regra de passagem."
+      }
+    },
+    "n16_refinement": {
+      "como": "Corrige as peças com base nos achados de QA usando o script refinar-e-comparar.py e compara antes e depois para provar que não houve regressão. O laço roda no máximo 2 vezes; se esgotar, pausa e chama o humano.",
+      "gate": "Todos os bloqueios foram resolvidos e os testes de regressão passaram.",
+      "atual": "n05_refinamento roda refinar-e-comparar.py. O DAG oficial não declara laço.",
+      "atencao": [
+        "O laço de até 2 iterações não tem aresta que volte aos QAs.",
+        "Nenhum nó recebe o PSD que o humano editou."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "O sistema corrige o que o QA apontou e prova que a correção não estragou o resto.",
+      "aprofundando": "Script que compara antes e depois (teste de regressão). Laço de até 2 iterações; ao esgotar, pausa e chama o humano. A DAG não tem aresta de volta aos QAs e nenhum nó recebe o PSD editado pelo humano, que é o caminho que o usuário quer para ajustes finos.",
+      "exemplo": {
+        "entra": "As artes e o laudo de QA com achados.",
+        "sai": "psd-revisado.json mais uma prancha antes e depois mostrando só o que mudou."
+      },
+      "motor": {
+        "faz": "Aplica as correções e gera a comparação."
+      }
+    },
+    "n17_final_approval": {
+      "como": "O humano vê a arte revisada e o relatório de QA e aprova ou rejeita. Sem aprovação registrada e com bloqueio de QA aberto, nada é exportado.",
+      "gate": "A aprovação humana foi registrada e não há bloqueio de QA.",
+      "atual": "No motor v2 a aprovação vem antes do PSD (opção --aprovado). No DAG oficial, o n05_refinamento tem parada humana.",
+      "atencao": [
+        "É a única aprovação da arte final e vem depois do PSD.",
+        "Não há caminho para o humano editar o PSD e devolvê-lo ao processo."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "Uma pessoa vê a arte final e o laudo e diz sim ou não.",
+      "aprofundando": "Parada humana. É a única aprovação da arte final e vem depois do PSD. Sem aprovação registrada e com bloqueio de QA aberto, nada é exportado. Não há caminho para o humano editar o PSD e devolvê-lo ao processo.",
+      "exemplo": {
+        "entra": "Arte revisada e qa-report.json.",
+        "sai": "approval.json com a decisão, a data e a pessoa."
+      },
+      "motor": {
+        "faz": "Mostra o resultado e registra a decisão."
+      }
+    },
+    "n18_export": {
+      "como": "Exporta os formatos aprovados, monta o pacote de entrega com o script empacotar-entrega.py, calcula os checksums e gera o PDF de apresentação para a diretoria.",
+      "gate": "Os checksums conferem e todos os formatos esperados existem.",
+      "atual": "n06_exportacao_entrega roda empacotar-entrega.py. No motor v2, as etapas exportar, entrega e conferir fazem esse trabalho.",
+      "atencao": [
+        "Com o n19, o contrato DeliveryManifest.v1 passa a ter dois produtores."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "O sistema exporta os formatos finais, confere se estão íntegros e monta o pacote de entrega.",
+      "aprofundando": "Script de empacotamento. Calcula checksums, gera o manifesto de entrega e o PDF de apresentação. Compartilha o contrato DeliveryManifest.v1 com o n19, o que cria dois produtores para o mesmo contrato.",
+      "exemplo": {
+        "entra": "Arte aprovada e manifesto de produção.",
+        "sai": "A pasta 04-entrega com PNGs, JPGs, o manifesto e a apresentação em PDF."
+      },
+      "motor": {
+        "faz": "Exporta cada formato, calcula os códigos de conferência e monta o pacote."
+      }
+    },
+    "n19_retrospective": {
+      "como": "Mede a rodada: tempo, falhas e retrabalho. Com o script retrospectiva-processo.py grava a retrospectiva e as métricas. O que aprendeu entra só como candidato; mudar a regra de produção exige revisão humana.",
+      "gate": "As métricas foram gravadas e nenhuma regra de produção mudou sem aprovação.",
+      "atual": "n07_retrospectiva_processo roda retrospectiva-processo.py. A memória de execução do projeto registra 22 decisões.",
+      "atencao": [
+        "O contrato de saída (DeliveryManifest.v1) não descreve métricas nem aprendizado."
+      ],
+      "linters": "Nenhum linter declarado na v3. Só há validação de contrato.",
+      "leigo": "O sistema mede a rodada e guarda o que aprendeu, mas só uma pessoa pode transformar isso em regra nova.",
+      "aprofundando": "Script de retrospectiva com política de aprendizado: grava candidatos, nunca altera regras de produção. Mede tempo, falhas e retrabalho. O contrato de saída não descreve métricas nem aprendizado.",
+      "exemplo": {
+        "entra": "Manifesto de entrega e registros da rodada.",
+        "sai": "retrospectiva.json e metricas-auditoria.json com tempos, falhas e sugestões candidatas."
+      },
+      "motor": {
+        "faz": "Calcula as métricas e redige a retrospectiva."
+      }
+    }
+  },
+  "decisoes": [
+    {
+      "titulo": "Cache",
+      "texto": "A chave de idempotência inclui run_id, então cada rodada nova gera uma chave nova e o cache não acerta."
+    },
+    {
+      "titulo": "Paralelismo",
+      "texto": "A v3 permite 6 nós e 3 trabalhadores por cluster. A medição desta máquina mostrou 3 a 4 PSDs em paralelo como limite seguro."
+    },
+    {
+      "titulo": "Aprovação tardia",
+      "texto": "O humano aprova o layout só no n17, depois do PSD. O motor v2 aprova a prévia antes do PSD."
+    },
+    {
+      "titulo": "Edição humana",
+      "texto": "Nenhum nó recebe o PSD editado pelo humano. A correção fina fica sem caminho."
+    },
+    {
+      "titulo": "Laço sem aresta",
+      "texto": "O n16 declara até 2 iterações, mas nenhuma dependência volta aos QAs."
+    },
+    {
+      "titulo": "Clusters sem definição",
+      "texto": "Os nós usam orchestration e production_engineering, que não existem na lista de clusters."
+    },
+    {
+      "titulo": "Marca embutida",
+      "texto": "O n03 lista arquivos da Conexão como autoridade. Para o processo agnóstico, o pacote de marca precisa ser parâmetro de entrada."
+    },
+    {
+      "titulo": "Contratos fora do lugar",
+      "texto": "Os nós n06, n07, n08, n09 e n11 declaram contratos que não descrevem o que eles produzem."
+    }
+  ],
+  "limite": "Ele descreve o arquivo da v3. Não rodei a v3 num executor, e o texto “no processo atual” vem do DAG oficial e dos scripts do projeto de artes.",
+  "regras_globais": [
+    "Na falha, o processo pausa e preserva os artefatos. Compensação só explícita.",
+    "Segurança: ferramentas com privilégio mínimo; conteúdo recuperado é tratado como dado, não como ordem; publicar fora exige aprovação humana."
+  ],
+  "especialistas": {
+    "research_lead": "coordena a pesquisa e decide quando a evidência já basta",
+    "source_retrieval": "busca os trechos certos nos documentos e fontes aprovados",
+    "claim_verification": "confere se cada afirmação é realmente sustentada pela fonte",
+    "conflict_detection": "aponta quando duas fontes dizem coisas diferentes",
+    "brand_architect": "monta a ficha da marca a partir dos manuais oficiais",
+    "identity_auditor": "confere logo, favicon e usos permitidos da identidade",
+    "typography_specialist": "extrai as fontes, tamanhos e hierarquia de texto da marca",
+    "color_system_specialist": "extrai a paleta e as regras de uso de cor",
+    "product_truth_lead": "coordena a checagem de tudo que se afirma sobre os produtos",
+    "catalog_researcher": "procura cada produto no catálogo oficial",
+    "implant_system_specialist": "conhece os sistemas de implante e valida medidas e indicações",
+    "prosthetic_components_specialist": "conhece os componentes protéticos e suas compatibilidades",
+    "commercial_terms_validator": "confere preço, parcelas, frete e validade da oferta",
+    "creative_director": "escolhe a direção criativa e coordena os diretores de arte",
+    "conversion_copywriter": "escreve textos pensados para levar à ação (compra ou contato)",
+    "audience_strategist": "define para quem a mensagem fala e o que importa a esse público",
+    "premium_art_director": "cria a rota visual sofisticada, com tom premium",
+    "performance_art_director": "cria a rota visual focada em conversão e clareza da oferta",
+    "brand_conservative_art_director": "cria a rota visual mais fiel ao manual da marca",
+    "campaign_strategist": "define a estratégia e a hierarquia da mensagem da campanha",
+    "offer_auditor": "confere se a oferta escrita bate com os termos aprovados",
+    "visual_systems_architect": "lê a arte de referência como um sistema: grade, camadas e regras",
+    "composition_analyst": "mede onde cada elemento fica e como se distribui",
+    "typography_analyst": "mede fontes, tamanhos e alinhamentos do texto",
+    "visual_hierarchy_analyst": "define o que o olho lê primeiro, segundo e terceiro",
+    "production_engineer": "cuida da automação que gera os arquivos de arte",
+    "asset_librarian": "organiza os arquivos de imagem e registra a origem de cada um",
+    "image_quality_inspector": "olha resolução, nitidez e recorte de cada imagem",
+    "file_integrity_checker": "confere se os arquivos abrem e não estão corrompidos",
+    "qa_lead": "coordena a auditoria independente de qualidade",
+    "visual_regression": "compara a arte com a referência aprovada e aponta desvios",
+    "brand_compliance": "confere se a arte obedece ao manual da marca",
+    "technical_claims": "confere se as afirmações técnicas da arte têm fonte",
+    "copy_offer_legibility": "confere se o texto, a oferta e a legibilidade estão corretos",
+    "creative_qa_lead": "coordena a crítica das três rotas criativas",
+    "brand_compliance_reviewer": "critica cada rota contra o manual da marca",
+    "technical_claims_reviewer": "critica cada rota contra a verdade dos produtos",
+    "conversion_reviewer": "critica cada rota pela chance de converter",
+    "delivery_engineer": "cuida de exportar e empacotar a entrega final",
+    "format_validator": "confere se cada formato exportado tem o tamanho certo",
+    "checksum_verifier": "calcula e confere os códigos de integridade dos arquivos",
+    "package_auditor": "confere se o pacote final está completo",
+    "evaluation_lead": "coordena a medição e o aprendizado da rodada",
+    "run_analyst": "mede tempo, custo e retrabalho da rodada",
+    "failure_taxonomist": "classifica cada falha por tipo para achar padrões",
+    "eval_dataset_curator": "mantém o conjunto de exemplos usado para avaliar a qualidade"
+  },
+  "clusters_explica": {
+    "C01_intelligence": "Pesquisa em fontes aprovadas e confere cada afirmação. Entrega o pacote de provas.",
+    "C02_brand_intelligence": "Lê os manuais da marca e monta a ficha de identidade visual: cores, fontes, logo e regras de layout.",
+    "C03_product_intelligence": "Garante que tudo que a arte diz sobre os produtos e a oferta tem fonte e está correto.",
+    "C04_creative_strategy": "Define a mensagem, escreve o texto e cria as rotas criativas que o humano vai escolher.",
+    "C05_visual_engineering": "Lê a arte de referência e a transforma em medidas: posições, hierarquia e composição.",
+    "C06_production_engineering": "Automatiza a geração dos arquivos de arte, em camadas, e os refina depois da revisão.",
+    "C07_quality_assurance": "Audita de forma independente: quem revisa nunca é quem criou. Procura erro visual, de marca, técnico e de texto.",
+    "C08_delivery_engineering": "Exporta os formatos finais, confere a integridade e monta o pacote de entrega.",
+    "C09_learning_evaluation": "Mede a rodada e guarda o que aprendeu como candidato a melhoria, sem alterar regras sozinho."
+  },
+  "contratos_explica": {
+    "CampaignBrief.v1": "O pedido da campanha limpo e congelado: marca, oferta, canais, entregáveis e fontes.",
+    "EvidencePack.v1": "O pacote de provas: cada afirmação com a fonte e o nível de confiança.",
+    "BrandSpec.v1": "A ficha da marca: cores, fontes, logo, regras de layout e o que é proibido.",
+    "ProductTruth.v1": "A verdade sobre os produtos: medidas, materiais, indicações e termos comerciais, todos com fonte.",
+    "CreativePlan.v1": "O plano criativo: rotas, mapa de layout, texto das peças e justificativas.",
+    "ProductionManifest.v1": "O inventário do que a produção gerou: arquivos, pranchetas e códigos de conferência.",
+    "QAReport.v1": "O laudo de qualidade: o que foi checado, a evidência e o que bloqueia.",
+    "DeliveryManifest.v1": "A nota de entrega: o que está no pacote final, com checksums."
+  }
+}
