@@ -171,6 +171,9 @@ func failDAG(d Deps, err error) int {
 
 func cmdValidate(_ context.Context, args []string, d Deps) int {
 	path, _ := splitPositional(args)
+	if code, tratado := validarV5(path, d); tratado {
+		return code
+	}
 	p, err := loadDAG(path)
 	if err != nil {
 		return failDAG(d, err)

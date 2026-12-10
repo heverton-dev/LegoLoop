@@ -141,6 +141,17 @@ func runForensics(ctx context.Context, args []string, d Deps) int {
 	return executeForensics(ctx, b, *inputPath, *transcript, *transcriptFile, *descFile, *out, d)
 }
 
+// transcreverSeVazio transcreve o áudio quando não há transcrição e nenhum runner foi injetado.
+func transcreverSeVazio(ctx context.Context, text string, v videorea.VideoInput, d Deps) string {
+	if text != "" || v.AudioPath == "" || d.VideoRunner != nil {
+		return text
+	}
+	if tr, err := videorea.TranscribeAudioWithRunner(ctx, videorea.ExecRunner{}, v.AudioPath); err == nil && tr != "" {
+		return tr
+	}
+	return text
+}
+
 func executeForensics(ctx context.Context, b brain.Brain, inPath, tr, trFile, descFile, out string, d Deps) int {
 	text, err := resolveInlineOrFile(tr, trFile)
 	if err != nil {
@@ -160,11 +171,7 @@ func executeForensics(ctx context.Context, b brain.Brain, inPath, tr, trFile, de
 	if desc == "" {
 		desc = vInput.Description
 	}
-	if text == "" && vInput.AudioPath != "" && d.VideoRunner == nil {
-		if tr, err := videorea.TranscribeAudioWithRunner(ctx, videorea.ExecRunner{}, vInput.AudioPath); err == nil && tr != "" {
-			text = tr
-		}
-	}
+	text = transcreverSeVazio(ctx, text, vInput, d)
 	if text == "" && desc == "" {
 		desc = fallbackVideoDesc(vInput)
 	}

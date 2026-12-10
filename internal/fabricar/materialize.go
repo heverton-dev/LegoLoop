@@ -44,6 +44,7 @@ type CanonicalArtifacts struct {
 	SkillPath     string   `json:"skill_path"`
 	DagPath       string   `json:"dag_path"`
 	DagIsoPath    string   `json:"dag_iso_path"`
+	DagV5Path     string   `json:"dag_v5_path,omitempty"`     // só com --dialeto v5: o DAG v5.3 ao lado do DAG de docs/dags
 	SwarmPlanPath string   `json:"swarm_plan_path,omitempty"` // só na peça única: contrato declarativo do worker efêmero
 	ProcessoPath  string   `json:"processo_path"`             // <nome>.processo.json no cofre: o que listar, refinar e compor leem
 	SkillLinks    []string `json:"skill_links"`               // links nas pastas dos harnesses (no dry-run, os que seriam criados; vazio com --no-link)
@@ -98,6 +99,8 @@ func artifactsOf(files []PlannedFile) CanonicalArtifacts {
 			a.DagPath = f.Path
 		case "dag_iso":
 			a.DagIsoPath = f.Path
+		case "dag_v5":
+			a.DagV5Path = f.Path
 		case "processo":
 			a.ProcessoPath = f.Path
 		case "swarm_plan":

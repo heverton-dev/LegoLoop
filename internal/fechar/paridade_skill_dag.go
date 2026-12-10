@@ -19,11 +19,12 @@ var (
 	errParidadeDAGInvalido = errors.New("DAG com JSON inválido")
 )
 
-// NoDAG é o Nó do DAG que a Skill deve citar (por id ou por nome).
+// NoDAG é o Nó do DAG que a Skill deve citar (por id, por legacy_id do DAG v5 ou por nome).
 type NoDAG struct {
-	ID   string `json:"id"`
-	Nome string `json:"name"`
-	Ref  string `json:"ref"`
+	ID       string `json:"id"`
+	LegacyID string `json:"legacy_id,omitempty"`
+	Nome     string `json:"name"`
+	Ref      string `json:"ref"`
 }
 
 // ParidadeRelato é a linha do modo relatório do Gate de paridade Skill×DAG.
@@ -51,6 +52,9 @@ func NosNaoCitados(skillTexto string, nos []NoDAG) []string {
 
 func noCitado(textoBaixo string, n NoDAG) bool {
 	if n.ID != "" && strings.Contains(textoBaixo, strings.ToLower(n.ID)) {
+		return true
+	}
+	if n.LegacyID != "" && strings.Contains(textoBaixo, strings.ToLower(n.LegacyID)) {
 		return true
 	}
 	return n.Nome != "" && strings.Contains(textoBaixo, strings.ToLower(n.Nome))

@@ -33,7 +33,7 @@ func studioAppsAdaptarSpec(args []string, d Deps) int {
 	if !ok {
 		return 2
 	}
-	res, err := studioapps.AdaptarSpecProcesso(studioapps.ConfigAdaptarSpec{
+	return executarAdaptarSpec(d, studioapps.ConfigAdaptarSpec{
 		SpecProcesso:  specCaminho,
 		DAGProcesso:   dagCaminho,
 		NomeApp:       *nome,
@@ -42,12 +42,17 @@ func studioAppsAdaptarSpec(args []string, d Deps) int {
 		Ancora:        *ancora,
 		CatalogoSuite: *catalogo,
 		DirSaida:      destino,
-	})
+	}, *comoJSON)
+}
+
+// executarAdaptarSpec adapta a SPEC do Processo e imprime o resultado em texto ou JSON.
+func executarAdaptarSpec(d Deps, cfg studioapps.ConfigAdaptarSpec, comoJSON bool) int {
+	res, err := studioapps.AdaptarSpecProcesso(cfg)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-apps adaptar-spec: %v\n", err)
 		return 1
 	}
-	if *comoJSON {
+	if comoJSON {
 		return escreverJSONBrowser(d, res)
 	}
 	fmt.Fprintf(d.Stdout, "SPEC Studio gravada em %s (%s, porte=%s tier=%d, manifesto %s)\n", res.ArquivoSpec, res.App.Slug, res.Porte, res.Tier, res.ArquivoManifesto)

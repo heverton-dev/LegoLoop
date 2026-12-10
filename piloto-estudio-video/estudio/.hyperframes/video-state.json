@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "historyId": "e42bba57-154b-4a27-9677-2934c18fec93",
+  "currentRevision": "98a5e778-e215-4138-9cab-4f051dc29580",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\72\\729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "hyperframes.json": {
+      "hash": "53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50",
+      "content": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
+    },
+    "index.html": {
+      "hash": "d62c0da24c8cc4d5965991de895cdae828dd3cd1250b24c88f278e9ea0c7461e",
+      "content": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\d6\\d62c0da24c8cc4d5965991de895cdae828dd3cd1250b24c88f278e9ea0c7461e"
+    },
+    "meta.json": {
+      "hash": "5f37a3c77bd71764f79b0d52764b016d170ec62ec1eab4882f53b40f69474088",
+      "content": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\5f\\5f37a3c77bd71764f79b0d52764b016d170ec62ec1eab4882f53b40f69474088"
+    },
+    "package.json": {
+      "hash": "252fa52dd5895f8a46fcd24ab1990a468e1da308729ff0d41abe770642266ec4",
+      "content": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\25\\252fa52dd5895f8a46fcd24ab1990a468e1da308729ff0d41abe770642266ec4"
+    }
+  },
+  "revisions": {
+    "ef86c60a-fd92-40e5-84cf-21e1d279a2bc": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796917504679,
+      "endedAt": 1796917504682,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\f1\\f18585abbf3bfdb602f1f68ae93973bbb1d37e0814e208e9e3614484f21093ec",
+          "after": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\91\\91066e1d35a83cfee266ce4bb4e3f78b3b49321afcdb12060d9fa4478829c566"
+        }
+      }
+    },
+    "98a5e778-e215-4138-9cab-4f051dc29580": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796917520703,
+      "endedAt": 1796917520705,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\91\\91066e1d35a83cfee266ce4bb4e3f78b3b49321afcdb12060d9fa4478829c566",
+          "after": "C:\\Users\\trcnologia\\.cache\\hyperframes\\history\\e42bba57-154b-4a27-9677-2934c18fec93\\blobs\\d6\\d62c0da24c8cc4d5965991de895cdae828dd3cd1250b24c88f278e9ea0c7461e"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "98a5e778-e215-4138-9cab-4f051dc29580",
+      "id": "67462367-999d-48fe-a961-8f428e64ae95"
+    },
+    "revisions": {
+      "ef86c60a-fd92-40e5-84cf-21e1d279a2bc": [
+        {
+          "id": "f0f217c1-e369-43dd-a7c9-4491477ce1ef",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796917508423,
+          "contentHash": "fbc05222faa1679b9b3b4011688b4c19c11e07d3d9c12796d0f08e900605baa4",
+          "revision": "ef86c60a-fd92-40e5-84cf-21e1d279a2bc",
+          "inputFingerprint": "3efaeaf851fe0c3cc183af42e9c16fdb8b5267721aba7b9e8eb13516b1c1cfc0",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "6d49c9b3-2676-435b-9069-d022255384b4"
+        }
+      ],
+      "98a5e778-e215-4138-9cab-4f051dc29580": [
+        {
+          "id": "67462367-999d-48fe-a961-8f428e64ae95",
+          "scope": "project",
+          "report": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\estudio\\.hyperframes\\artifacts\\checks\\67462367-999d-48fe-a961-8f428e64ae95.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796917524950,
+          "contentHash": "7d3fe51a4fe74adb3b3d8fec6d153f5624e1e152f0f6ee3255213424d4e71b35",
+          "revision": "98a5e778-e215-4138-9cab-4f051dc29580",
+          "inputFingerprint": "60db77b743aa84d49ae4fe95a81ce2492c0fa431547686b7e0837cbc475aa3c3",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "695691a1-1ea5-4c64-b402-fff2eb81253f",
+        "scope": "project",
+        "report": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\estudio\\.hyperframes\\artifacts\\checks\\695691a1-1ea5-4c64-b402-fff2eb81253f.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796917291455,
+        "contentHash": "3bb28c0e63095380ff2b67ee8e81cb1bc6c534671f3804202e3008dee22c6295",
+        "revision": null,
+        "inputFingerprint": "dcf7bd9229829a1fe06861d3cc66fefdc61f05a16a17cc15c7f0af3e4b9ed6e1",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "6d49c9b3-2676-435b-9069-d022255384b4",
+      "completedAt": 1796917546159,
+      "output": "C:\\Users\\trcnologia\\Desktop\\LegoLoop\\piloto-estudio-video\\out\\piloto-marca-teste.mp4",
+      "status": "completed",
+      "revision": "98a5e778-e215-4138-9cab-4f051dc29580"
+    },
+    "retainedRevisions": [
+      "98a5e778-e215-4138-9cab-4f051dc29580"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

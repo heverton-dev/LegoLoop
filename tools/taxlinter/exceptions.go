@@ -239,6 +239,13 @@ var allowedExceptions = map[string]map[string]bool{
 	"internal/assets/types.go": {
 		"loop": true,
 	},
+	// Contratos externos nos testes: variável CSS --kf-surface-card, rota #/tarefas e o arquivo pipeline.dag.json.
+	"internal/cli/studio_caderno_test.go": {
+		"card": true, "tarefa": true,
+	},
+	"internal/cli/video_rea_test.go": {
+		"pipeline": true,
+	},
 	"internal/cli/cartao_test.go": {
 		"fluxo": true,
 	},

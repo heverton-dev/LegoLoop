@@ -2,6 +2,7 @@ package fabricar
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"path/filepath"
 	"strings"
@@ -16,6 +17,7 @@ import (
 
 func init() {
 	ste.Default.Register("fabricar.lacuna_sem_peca", "A etapa %s não tem peça apta na matriz. Nada foi gravado. Dê um perfil a uma peça com legoloop matriz perfil definir, ou mude o objetivo.")
+	ste.Default.Register("fabricar.v5_pequeno", "O processo tem %d etapas e o DAG v5 exige 3. Nenhum DAG v5 foi gravado.")
 	ste.Default.Register("fabricar.lacunas_sem_peca", "As etapas %s não têm peça apta na matriz. Nada foi gravado. Dê um perfil a uma peça com legoloop matriz perfil definir, ou mude o objetivo.")
 }
 
@@ -31,7 +33,7 @@ type namedFile struct {
 // projetar é a Camada 4. O Processo nasce das necessidades e da Fusão (ProcessoDe), e SPEC, PLAN, ROUTE,
 // DAG, documento do Studio e skill são projeções dele, conferidas entre si por processo.Projetar. Etapa sem peça para aqui:
 // o erro é ErrLacuna e o Processo volta junto, para o dry-run montar o relatório da lacuna.
-func projetar(name, objetivo string, c *consulta, now time.Time) (processo.Processo, *processo.Projecoes, error) {
+func projetar(name, objetivo, dialeto string, c *consulta, now time.Time) (processo.Processo, *processo.Projecoes, error) {
 	contratos, err := contratosDe(c.m)
 	if err != nil {
 		return processo.Processo{}, nil, err
@@ -44,24 +46,41 @@ func projetar(name, objetivo string, c *consulta, now time.Time) (processo.Proce
 		resolverCascataLacunas(&p, c)
 	}
 	aplicarNivel(&p, c)
-	pr, err := processo.Projetar(p, now)
+	pr, err := projetarDialeto(p, now, dialeto)
 	if err != nil {
 		return processo.Processo{}, nil, err
 	}
 	return p, pr, nil
 }
 
+// projetarDialeto projeta o Processo no dialeto pedido. No v5 a projeção ganha o DAG v5.3; processo com menos de
+// 3 etapas não tem DAG v5, então fica só com a projeção legada e um aviso.
+func projetarDialeto(p processo.Processo, now time.Time, dialeto string) (*processo.Projecoes, error) {
+	if dialeto != DialetoV5 {
+		return processo.Projetar(p, now)
+	}
+	pr, err := processo.ProjetarV5(p, now)
+	if !errors.Is(err, processo.ErrV5Pequeno) {
+		return pr, err
+	}
+	pr, err = processo.Projetar(p, now)
+	if err == nil {
+		pr.Avisos = append(pr.Avisos, ste.Msg("fabricar.v5_pequeno", len(p.Etapas)))
+	}
+	return pr, err
+}
+
 // projetarPara escolhe o Processo: o de uma etapa na peça única, o das necessidades nos demais.
 func projetarPara(req Request, name, objetivo string, c *consulta, now time.Time) (processo.Processo, *processo.Projecoes, error) {
 	if req.Peca == "" {
-		return projetar(name, objetivo, c, now)
+		return projetar(name, objetivo, req.Dialeto, c, now)
 	}
 	p, err := ProcessoPeca(name, objetivo, req.Peca, now)
 	if err != nil {
 		return processo.Processo{}, nil, err
 	}
 	aplicarNivel(&p, c)
-	pr, err := processo.Projetar(p, now)
+	pr, err := projetarDialeto(p, now, req.Dialeto)
 	return p, pr, err
 }
 
@@ -170,6 +189,9 @@ func plannedFiles(roots Roots, p processo.Processo, pr *processo.Projecoes, sext
 		{Kind: "anticorpos", Path: vault(caminhos.DirProcessos, p.Nome, "anticorpos.json"), Data: ac},
 		{Kind: "manual", Path: docs("manuals", pr.ManualNome), Data: []byte(pr.Manual)},
 		{Kind: "livro", Path: docs("books", filepath.Join(p.Nome, "livro.json")), Data: pr.Livro},
+	}
+	if len(pr.DAGV5) > 0 {
+		files = append(files, PlannedFile{Kind: "dag_v5", Path: docs("dags", pr.DAGV5Nome), Data: pr.DAGV5})
 	}
 	for _, f := range pr.Fichas {
 		files = append(files, PlannedFile{Kind: "fichas_tecnicas", Path: docs("fichas", filepath.Join(p.Nome, f.EtapaID+".md")), Data: []byte(f.Conteudo)})

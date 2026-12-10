@@ -13,6 +13,10 @@ type CadeiaV5 struct {
 	Spec, Plan string
 	RouteV3    []byte
 	DAGV5      []byte
+	// Tickets são os mesmos da ROUTE v3 (com o campo V5); o progresso do plano nasce deles.
+	Tickets []plangen.Ticket
+	// Raiz é a opção da ROUTE v3: quem renderiza o plano de novo passa plangen.ComV5(Raiz).
+	Raiz plangen.RaizV5
 
 	SpecNome, PlanNome, RouteNome, DAGNome string
 }
@@ -37,13 +41,14 @@ func GerarCadeiaV5(p Processo, now time.Time) (*CadeiaV5, error) {
 	if err != nil {
 		return nil, err
 	}
-	pl, err := projetarPlanoCom(p, spec, ticketsV5De(ord, e, "legoloop validate "+dagNoCofre(p.Nome)), now, plangen.ComV5(raizV5De(e)))
+	tickets, raiz := ticketsV5De(ord, e, "legoloop validate "+dagNoCofre(p.Nome)), raizV5De(e)
+	pl, err := projetarPlanoCom(p, spec, tickets, now, plangen.ComV5(raiz))
 	if err != nil {
 		return nil, err
 	}
 	dagNome := strings.Replace(strings.Replace(pl.specNome, "SPEC", "DAG", 1), ".md", ".v5.json", 1)
 	return &CadeiaV5{
-		Spec: spec, Plan: pl.plan, RouteV3: pl.route, DAGV5: dag,
+		Spec: spec, Plan: pl.plan, RouteV3: pl.route, DAGV5: dag, Tickets: tickets, Raiz: raiz,
 		SpecNome: pl.specNome, PlanNome: pl.planNome, RouteNome: pl.routeNome, DAGNome: dagNome,
 	}, nil
 }

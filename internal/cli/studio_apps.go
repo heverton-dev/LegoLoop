@@ -100,7 +100,12 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 		AlvoReversa: *alvoRev, TipoAlvoReversa: *tipoRev, BaseLegalReversa: *baseLegal, QuebrarVendorLock: *quebrarVL,
 		Modo: *modo, Chat: *chat, Conta: *conta, Via: studioapps.ViaCLI, Dest: destino, Mestre: *mestre, URL: *url,
 	}
-	deps := depsDoIniciar(d, &cfg, *comoJSON, *raizProc)
+	return executarIniciar(ctx, d, cfg, *comoJSON, *raizProc, destino)
+}
+
+// executarIniciar roda o iniciar do Studio Apps e traduz o erro em código de saída (2 = entrada inválida).
+func executarIniciar(ctx context.Context, d Deps, cfg studioapps.Config, comoJSON bool, raizProc, destino string) int {
+	deps := depsDoIniciar(d, &cfg, comoJSON, raizProc)
 	res, err := studioapps.Iniciar(ctx, cfg, deps)
 	if err != nil {
 		fmt.Fprintf(d.Stderr, "studio-apps iniciar: %v\n", err)
@@ -109,7 +114,7 @@ func studioAppsIniciar(ctx context.Context, args []string, d Deps) int {
 		}
 		return 1
 	}
-	return emitirResultadoIniciar(d, res, *comoJSON, destino)
+	return emitirResultadoIniciar(d, res, comoJSON, destino)
 }
 
 func erroEntradaIniciar(err error) bool {

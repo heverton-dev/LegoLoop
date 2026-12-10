@@ -17,10 +17,12 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/upstream"
 )
 
-const fabricarPlanoUso = "uso: legoloop fabricar plano --spec SPEC --tickets tickets.json [--raiz DIR] [--nivel epic] [--data AAAA-MM-DD] [--permissivo] [--json]"
+const fabricarPlanoUso = "uso: legoloop fabricar plano --spec SPEC --tickets tickets.json [--raiz DIR] [--nivel epic] [--data AAAA-MM-DD] [--permissivo] [--json]\n" +
+	"     legoloop fabricar plano --dialeto v5 --spec SPEC --processo ARQ.processo.json [--raiz DIR] [--nivel epic] [--data AAAA-MM-DD] [--permissivo] [--json]"
 
 type opcoesFabricarPlano struct {
 	raiz, spec, tickets, nivel, data string
+	dialeto, processo                string
 	permissivo, asJSON               bool
 }
 
@@ -28,6 +30,7 @@ type fabricarPlanoResult struct {
 	PlanMarkdownPath string           `json:"plan_markdown_path"`
 	RouteJSONPath    string           `json:"route_json_path"`
 	DagJSONPath      string           `json:"dag_json_path"`
+	DagV5JSONPath    string           `json:"dag_v5_json_path,omitempty"`
 	Tickets          []plangen.Ticket `json:"tickets"`
 	Warnings         []string         `json:"warnings,omitempty"`
 }
@@ -44,7 +47,14 @@ func parseFabricarPlanoFlags(args []string, d Deps) (opcoesFabricarPlano, bool) 
 	fs.BoolVar(&o.permissivo, "permissivo", false, "permite critérios da SPEC sem Ticket correspondente")
 	fs.BoolVar(&estrito, "estrito", true, "modo estrito é o padrão (mantido para compatibilidade)")
 	fs.BoolVar(&o.asJSON, "json", false, "saída em JSON")
-	if err := fs.Parse(args); err != nil || o.spec == "" || o.tickets == "" {
+	fs.StringVar(&o.dialeto, "dialeto", dialetoLegado, "dialeto do DAG: legado ou v5")
+	fs.StringVar(&o.processo, "processo", "", "arquivo .processo.json (obrigatório com --dialeto v5)")
+	if err := fs.Parse(args); err != nil {
+		fmt.Fprintln(d.Stderr, fabricarPlanoUso)
+		return o, false
+	}
+	if msg := o.usoInvalido(); msg != "" {
+		fmt.Fprintln(d.Stderr, "erro:", msg)
 		fmt.Fprintln(d.Stderr, fabricarPlanoUso)
 		return o, false
 	}
@@ -65,6 +75,9 @@ func cmdFabricarPlano(_ context.Context, args []string, d Deps) int {
 }
 
 func executarFabricarPlano(o opcoesFabricarPlano, d Deps) int {
+	if o.dialeto == dialetoV5 {
+		return executarFabricarPlanoV5(o, d)
+	}
 	lista, err := lerTicketsDoPlano(o.tickets)
 	if err != nil {
 		return fail(d, err)
@@ -90,7 +103,7 @@ func executarFabricarPlano(o opcoesFabricarPlano, d Deps) int {
 		limparArtefatosPlano(o.raiz, o.spec, res, caminhoDAG)
 		return fail(d, err)
 	}
-	return concluirFabricarPlano(o, d, res, caminhoDAG)
+	return concluirFabricarPlano(o, d, res, caminhoDAG, "")
 }
 
 func abortarPlanoEstrito(d Deps, o opcoesFabricarPlano, res *plangen.PlanResult) int {
@@ -181,7 +194,8 @@ func projetarEGravasDAG(raiz, caminhoRoute, progJSON string) (string, error) {
 	return caminhoDAG, nil
 }
 
-func concluirFabricarPlano(o opcoesFabricarPlano, d Deps, res *plangen.PlanResult, caminhoDAG string) int {
+// concluirFabricarPlano relata o resultado. caminhoV5 fica vazio no dialeto legado.
+func concluirFabricarPlano(o opcoesFabricarPlano, d Deps, res *plangen.PlanResult, caminhoDAG, caminhoV5 string) int {
 	for _, w := range res.Warnings {
 		fmt.Fprintln(d.Stderr, "aviso:", w)
 	}
@@ -190,12 +204,17 @@ func concluirFabricarPlano(o opcoesFabricarPlano, d Deps, res *plangen.PlanResul
 			PlanMarkdownPath: res.PlanMarkdownPath,
 			RouteJSONPath:    res.RouteJSONPath,
 			DagJSONPath:      caminhoDAG,
+			DagV5JSONPath:    caminhoV5,
 			Tickets:          res.Tickets,
 			Warnings:         res.Warnings,
 		})
 	}
-	fmt.Fprintf(d.Stdout, "PLAN gravado em %s\nROUTE gravada em %s\nDAG gravado em %s\n%d Tickets\n",
-		res.PlanMarkdownPath, res.RouteJSONPath, caminhoDAG, len(res.Tickets))
+	fmt.Fprintf(d.Stdout, "PLAN gravado em %s\nROUTE gravada em %s\nDAG gravado em %s\n",
+		res.PlanMarkdownPath, res.RouteJSONPath, caminhoDAG)
+	if caminhoV5 != "" {
+		fmt.Fprintf(d.Stdout, "DAG v5 gravado em %s\n", caminhoV5)
+	}
+	fmt.Fprintf(d.Stdout, "%d Tickets\n", len(res.Tickets))
 	return 0
 }
 
@@ -227,6 +246,11 @@ func gerarProgressoDoPlano(raiz, ticketsArq, planMarkdownPath string, quando tim
 	if err != nil {
 		return err
 	}
+	return gravarProgressoDoPlano(raiz, entradas, planMarkdownPath, quando)
+}
+
+// gravarProgressoDoPlano cria o progresso.json do plano a partir das entradas já lidas.
+func gravarProgressoDoPlano(raiz string, entradas []progresso.EntradaTicket, planMarkdownPath string, quando time.Time) error {
 	iniciativa := ""
 	if len(entradas) > 0 {
 		iniciativa = entradas[0].InitiativeID
