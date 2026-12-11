@@ -41,7 +41,7 @@ type regra func(c *ctx, raiz obj)
 
 // regras lista as verificações na ordem de execução.
 func regras() []regra {
-	return []regra{regraMarcadores, regraSecoes, regraClusters, regraNosEstrutura, regraCampos, regraChamadas, regraContexto, regraGovernanca, regraTier, regraOrcamento, regraTransitivo, regraRotas, regraOndas, regraReferencias}
+	return []regra{regraMarcadores, regraSecoes, regraClusters, regraNosEstrutura, regraCampos, regraChamadas, regraContexto, regraGovernanca, regraTier, regraOrcamento, regraLinters, regraTransitivo, regraRotas, regraOndas, regraReferencias}
 }
 
 // Validar nunca entra em pânico, qualquer que seja a entrada.

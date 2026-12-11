@@ -67,7 +67,7 @@ func SimularV5(dir, slug string) (RelatorioV5, []byte, error) {
 // conferirPython roda o oráculo Python quando o script existe ao lado de dir (raiz do repositório).
 // Script ausente deixa o resultado como oraculo_ausente. Python ausente ou FAIL reprova o relatório.
 func conferirPython(rel *RelatorioV5, dir string, doc []byte) {
-	script := filepath.Join(filepath.Dir(dir), "internal", "dag", "v5", "oraculo", "validate_dag_ir_v5.3.py")
+	script := filepath.Join(filepath.Dir(dir), "internal", "dag", "v5", "oraculo54", "validate_dag_ir_v5.4.py")
 	if _, err := os.Stat(script); err != nil {
 		rel.ValidoPython = "oraculo_ausente"
 		return

@@ -73,7 +73,7 @@ func provarValidadores(t *testing.T, d dag.DAG, doc []byte) {
 	if cob, err := ConferirCobertura(d, doc); err != nil || !cob.Completa() {
 		t.Errorf("cobertura incompleta: %+v (%v)", cob, err)
 	}
-	script := filepath.Join(raizRepositorio, "internal", "dag", "v5", "oraculo", "validate_dag_ir_v5.3.py")
+	script := filepath.Join(raizRepositorio, "internal", "dag", "v5", "oraculo54", "validate_dag_ir_v5.4.py")
 	if r, err := ValidarComPython(script, doc); err != nil || r.Status != "PASS" {
 		t.Errorf("oráculo Python: %+v (%v)", r, err)
 	}

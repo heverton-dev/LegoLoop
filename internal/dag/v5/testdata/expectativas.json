@@ -355,5 +355,61 @@
   "python": "CRASH",
   "go": "FAIL",
   "suite": "endurecida-go"
+ },
+ {
+  "caso": "agentico_sem_linter",
+  "arquivo": "60_agentico_sem_linter.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "linters-v5.4",
+  "oraculo": "5.4"
+ },
+ {
+  "caso": "agentico_linter_vazio",
+  "arquivo": "61_agentico_linter_vazio.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "linters-v5.4",
+  "oraculo": "5.4"
+ },
+ {
+  "caso": "agentico_linter_desconhecido",
+  "arquivo": "62_agentico_linter_desconhecido.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "linters-v5.4",
+  "oraculo": "5.4"
+ },
+ {
+  "caso": "agentico_linter_repetido",
+  "arquivo": "63_agentico_linter_repetido.json",
+  "python": "FAIL",
+  "go": "FAIL",
+  "suite": "linters-v5.4",
+  "oraculo": "5.4"
+ },
+ {
+  "caso": "agentico_com_linter",
+  "arquivo": "64_agentico_com_linter.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "linters-v5.4",
+  "oraculo": "5.4"
+ },
+ {
+  "caso": "zero_token_sem_linter",
+  "arquivo": "65_zero_token_sem_linter.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "linters-v5.4",
+  "oraculo": "5.4"
+ },
+ {
+  "caso": "agentico_sem_linter_em_5_3",
+  "arquivo": "66_agentico_sem_linter_em_5_3.json",
+  "python": "PASS",
+  "go": "PASS",
+  "suite": "linters-v5.4",
+  "oraculo": "5.3"
  }
 ]

@@ -1,0 +1,318 @@
+{
+  "$schema": "./dag-ir-v5.4.schema.json",
+  "dag_id": "{{ORGANIZATION_SLUG}}-{{PROCESS_SLUG}}-ir-v5",
+  "version": "5.4.0",
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "status": "{{LIFECYCLE_STATUS: architectural_blueprint | staging_validated | production_ready}}",
+  "_harness_conformation_protocol": {
+    "purpose": "Universal v5.4 meta-template and hardened oracle for any AI Harness, Agent, or Runtime (including LegoLoop) to conform a process into an IR-First Multi-Cluster DAG.",
+    "v5_3_hardening_applied": [
+      "A1: Minimal 3-node micro template passes cleanly after resolving placeholders.",
+      "A2: requires_independent_qa=true strictly requires >= 1 bounded remediation_policy controller.",
+      "A3: complexity_tier strictly enforced against node count (micro: 3-7, standard: 8-18, enterprise: 19+).",
+      "A4: JSON Schema uses conditional if/then rules aligned with the validator.",
+      "A5: Transitive IR Contract Flow enforced: every input_contract MUST be emitted by a transitive ancestor.",
+      "A6: dynamic_routing_engine.selection_rules targets strictly validated against routes.",
+      "D4/D6: Native support for subprocess_call, mcp_call, runtime_execution_policy.trigger, and node legacy_id."
+    ],
+    "phase_1_process_analysis": [
+      "Decompose the input process into atomic (nanometric) responsibilities: 1 node = 1 clear transformation or verification.",
+      "Identify independent tasks with zero data dependency and group them into parallel waves (fan-out/fan-in).",
+      "Group related atomic nodes into specialized Clusters (zero dead cluster bloat).",
+      "Define typed, versioned IR Contracts (<Name>IR@X.Y.Z) at every boundary with transitive producer->consumer flow.",
+      "Preserve existing deterministic scripts as 'native_script_preserved' with llm_tokens_budget=0.",
+      "Enforce Hermetic Sterile Context: subagents NEVER inherit parent conversation history or full repo scans."
+    ],
+    "phase_2_dynamic_sizing": {
+      "micro": "3 to 7 nodes",
+      "standard": "8 to 18 nodes",
+      "enterprise": "19+ nodes"
+    },
+    "phase_3_finalization": [
+      "Record sizing rationale inside 'process_conformation_analysis'.",
+      "Remove this '_harness_conformation_protocol' block and resolve ALL '{{...}}' placeholders.",
+      "Run 'python validate_dag_ir_v5.4.py pipeline.dag.json' until exit code 0."
+    ]
+  },
+  "process_conformation_analysis": {
+    "source_process_summary": "{{SUMMARY_OF_ORIGINAL_PROCESS_BEING_CONFORMED}}",
+    "complexity_tier": "micro",
+    "atomic_decomposition_rationale": "{{WHY_THIS_EXACT_NUMBER_OF_NODES_AND_CLUSTERS_WAS_CHOSEN}}",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false
+  },
+  "metadata": {
+    "organization": "{{ORGANIZATION_NAME}}",
+    "domain": "{{BUSINESS_OR_ENGINEERING_DOMAIN}}",
+    "created_at": "{{ISO_8601_TIMESTAMP}}",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ]
+  },
+  "runtime_execution_policy": {
+    "engine_target": "{{RUNTIME_ENGINE_NAME: e.g. legoloop-runtime | langgraph | temporal | conductor}}",
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "trigger": {
+      "type": "manual",
+      "config": {}
+    },
+    "max_parallel_workers": 4,
+    "max_parallel_subagents": 8,
+    "default_timeout_seconds": 300,
+    "context_isolation_policy": {
+      "mode": "hermetic_ir_only",
+      "inherit_parent_history": false,
+      "allow_full_repo_scan": false,
+      "prompt_caching": true,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir"
+    },
+    "idempotency": {
+      "enabled": true,
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)",
+      "cache_store": "{{CACHE_ADAPTER: redis_or_sqlite_wal_adapter}}",
+      "isolation_level": "per_node_ephemeral_workspace"
+    },
+    "retry_and_recovery": {
+      "strategy": "exponential_backoff_with_jitter",
+      "max_attempts": 3,
+      "initial_delay_seconds": 5,
+      "backoff_multiplier": 2.0,
+      "circuit_breaker": {
+        "failure_threshold": 3,
+        "cooldown_seconds": 60,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "rollback_policy": "checkpoint_state_restore_not_abort"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "runner": "{{TEST_RUNNER: go_test | pytest | vitest | jest}}",
+      "enforce_on_stages": [
+        "n02_core_transform_a"
+      ],
+      "fail_fast_on_contract_violation": true
+    },
+    "budget_governance": {
+      "max_cost_usd_per_run": 3.0,
+      "max_tokens_per_run": 200000,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "alert_threshold_pct": 80,
+      "hard_stop_action": "pause_and_escalate_hitl"
+    }
+  },
+  "observability": {
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext",
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ]
+  },
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5",
+    "routes": {
+      "route_a_primary": {
+        "description": "{{PRIMARY_ROUTE_DESCRIPTION}}",
+        "compiler_profile": "{{PRIMARY_PROFILE}}"
+      },
+      "route_b_safe_fallback": {
+        "description": "Deterministic safe fallback route",
+        "compiler_profile": "{{FALLBACK_PROFILE}}"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "{{PRIMARY_ROUTE_CONDITION}}",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ]
+  },
+  "ir_contract_registry": {
+    "registry_version": "5.4.0",
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "contracts": {
+      "IngressIR@5.3.0": {
+        "required_fields": [
+          "request_id",
+          "payload"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "postconditions": [
+          "sha256_digest_computed"
+        ],
+        "failure_policy": "reject_at_ingress"
+      },
+      "ProcessedArtifactIR@5.3.0": {
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ],
+        "preconditions": [
+          "IngressIR@5.3.0.valid"
+        ],
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "failure_policy": "retry_then_escalate"
+      },
+      "DeliveryManifestIR@5.3.0": {
+        "required_fields": [
+          "release_id",
+          "artifacts",
+          "checksums"
+        ],
+        "preconditions": [
+          "ProcessedArtifactIR@5.3.0.valid"
+        ],
+        "postconditions": [
+          "immutable_manifest_written"
+        ],
+        "failure_policy": "retry_idempotent"
+      }
+    }
+  },
+  "clusters": {
+    "cluster_orchestrator": {
+      "role": "Global state, dynamic routing, contract enforcement",
+      "lead_agent": "orchestrator_governor",
+      "subagents": [
+        "contract_validator",
+        "route_selector"
+      ],
+      "authorized_tools": [
+        "ir_registry_cli",
+        "otel_tracer"
+      ],
+      "execution_mode": "deterministic_plus_policy",
+      "runtime_integration": "requires_runtime_adapter"
+    },
+    "cluster_core_execution": {
+      "role": "{{DYNAMIC_CLUSTER_ROLE_FOR_THIS_PROCESS}}",
+      "lead_agent": "{{CLUSTER_LEAD_AGENT}}",
+      "subagents": [
+        "{{SUBAGENT_1}}"
+      ],
+      "authorized_tools": [
+        "{{AUTHORIZED_TOOL_1}}"
+      ],
+      "execution_mode": "deterministic_or_hybrid",
+      "runtime_integration": "requires_runtime_adapter"
+    }
+  },
+  "nodes": [
+    {
+      "id": "n01_ingress_normalize",
+      "name": "Ingress Normalization & Contract Seeding",
+      "wave": 0,
+      "cluster_id": "cluster_orchestrator",
+      "execution_type": "deterministic",
+      "depends_on": [],
+      "input_contracts": [],
+      "output_contracts": [
+        "IngressIR@5.3.0"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "quality_gate": {
+        "type": "schema_strict",
+        "min_score": 1.0
+      },
+      "runtime_binding": {
+        "status": "requires_runtime_adapter",
+        "script_ref": "adapters/ingress.py"
+      }
+    },
+    {
+      "id": "n02_core_transform_a",
+      "name": "{{ATOMIC_TASK_A}}",
+      "wave": 1,
+      "cluster_id": "cluster_core_execution",
+      "execution_type": "agentic_cluster",
+      "depends_on": [
+        "n01_ingress_normalize"
+      ],
+      "input_contracts": [
+        "IngressIR@5.3.0"
+      ],
+      "output_contracts": [
+        "ProcessedArtifactIR@5.3.0"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 12000,
+        "max_input_tokens": 8000
+      },
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "quality_gate": {
+        "type": "contract_and_tdd_check",
+        "min_score": 0.95
+      },
+      "runtime_binding": {
+        "status": "requires_runtime_adapter",
+        "script_ref": "{{ADAPTER_A_PATH}}"
+      }
+    },
+    {
+      "id": "n03_delivery_manifest",
+      "name": "Delivery Manifest & Provenance Output",
+      "wave": 2,
+      "cluster_id": "cluster_orchestrator",
+      "execution_type": "deterministic",
+      "depends_on": [
+        "n02_core_transform_a"
+      ],
+      "input_contracts": [
+        "ProcessedArtifactIR@5.3.0"
+      ],
+      "output_contracts": [
+        "DeliveryManifestIR@5.3.0"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "quality_gate": {
+        "type": "checksum_verified",
+        "min_score": 1.0
+      },
+      "runtime_binding": {
+        "status": "requires_runtime_adapter",
+        "script_ref": "adapters/delivery.py"
+      }
+    }
+  ]
+}

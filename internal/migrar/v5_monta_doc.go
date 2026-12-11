@@ -9,7 +9,7 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/processo"
 )
 
-// MontarDocumentoV5 monta o DAG v5.3 proposto para o DAG legado. Devolve os bytes (validados por
+// MontarDocumentoV5 monta o DAG v5.4 proposto para o DAG legado. Devolve os bytes (validados por
 // processo.MontarDAGV5 e de novo por v5.Decodificar) e a tabela legacy_id para id. Nada é gravado.
 // O caminho de cada output.artifact legado vai para runtime_binding.artifact_path do nó v5, porque o
 // montador do v5 não o guarda. DAG com menos de 3 nós devolve processo.ErrV5Pequeno.

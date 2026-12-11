@@ -72,6 +72,11 @@ func AdaptarSpecProcesso(cfg ConfigAdaptarSpec) (ResultadoAdaptarSpec, error) {
 	if err != nil {
 		return ResultadoAdaptarSpec{}, fmt.Errorf("%w: auditoria do lote falhou: %w", ErrAdaptarSpec, err)
 	}
+	return resultadoAdaptado(cfg, app, manifest, porte, tier, recibo, arqSpec, arqHandoff), nil
+}
+
+// resultadoAdaptado monta o resultado da adaptação com os caminhos do pacote gravado.
+func resultadoAdaptado(cfg ConfigAdaptarSpec, app studiodiscovery.AppOnda, manifest studiodiscovery.WaveManifest, porte string, tier int, recibo studiodiscovery.DiscoveryReceipt, arqSpec, arqHandoff string) ResultadoAdaptarSpec {
 	return ResultadoAdaptarSpec{
 		App:              app,
 		Porte:            porte,
@@ -82,7 +87,7 @@ func AdaptarSpecProcesso(cfg ConfigAdaptarSpec) (ResultadoAdaptarSpec, error) {
 		ArquivoSpec:      arqSpec,
 		ArquivoHandoff:   arqHandoff,
 		ArquivoRecibo:    filepath.Join(cfg.DirSaida, studiodiscovery.NomeArquivoRecibo),
-	}, nil
+	}
 }
 
 func unirPaletaBloqueada(base, catalogo []string) []string {

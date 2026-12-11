@@ -30,7 +30,7 @@ func TestGovernancaDocsSoNaRaiz(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(dir, "docs")); err == nil {
 		t.Error("espelho proibido: processos/<slug>/docs/ não pode existir; a escrita canônica é docs/ da raiz")
 	}
-	for _, sub := range []string{"intents", "specs", "plans", "routes", "reports", "manuals"} {
+	for _, sub := range []string{"intents", "specs", "plans", "routes", "reports"} {
 		subDir := filepath.Join(r.deps.Roots.Docs, "docs", sub)
 		entradas, err := os.ReadDir(subDir)
 		if err != nil || len(entradas) == 0 {

@@ -26,5 +26,9 @@
   {
     "legacy_id": "n07_projecao_cofre",
     "id": "n07_projecao_cofre"
+  },
+  {
+    "legacy_id": "n08_dossie_pdf",
+    "id": "n08_dossie_pdf"
   }
 ]

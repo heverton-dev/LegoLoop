@@ -21,7 +21,8 @@
       "n04_fusao_aptidao",
       "n05_composicao_dag",
       "n06_sg_aprovacao",
-      "n07_projecao_cofre"
+      "n07_projecao_cofre",
+      "n08_dossie_pdf"
     ]
   },
   "etapas": [
@@ -100,6 +101,17 @@
       ],
       "slash_command": "/legoloop-fabricar-projecao",
       "flag_cli": "--etapa n07_projecao_cofre"
+    },
+    {
+      "id": "n08_dossie_pdf",
+      "palavras_chave": [
+        "dossie",
+        "pdf",
+        "explicar",
+        "documentar"
+      ],
+      "slash_command": "/legoloop-fabricar-dossie",
+      "flag_cli": "--etapa n08_dossie_pdf"
     }
   ],
   "pontos_entrada": [

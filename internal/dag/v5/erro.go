@@ -14,6 +14,7 @@ var (
 	ErrV5A4         = errors.New("v5 A4: orçamento de tokens")
 	ErrV5A5         = errors.New("v5 A5: contrato de entrada sem ancestral emissor")
 	ErrV5A6         = errors.New("v5 A6: rota ou etapa inexistente")
+	ErrV5A7         = errors.New("v5 A7: linter determinístico do nó agêntico")
 	ErrV5Estrutura  = errors.New("v5: estrutura do documento")
 	ErrV5Contexto   = errors.New("v5: contexto hermético")
 	ErrV5Onda       = errors.New("v5: matemática de ondas")

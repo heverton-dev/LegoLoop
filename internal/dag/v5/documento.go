@@ -149,6 +149,7 @@ type Node struct {
 	ContextBudget   Orcamento       `json:"context_budget"`
 	QualityGate     map[string]any  `json:"quality_gate"`
 	RuntimeBinding  map[string]any  `json:"runtime_binding"`
+	Linters         []string        `json:"deterministic_linters,omitempty"`
 	HashPinned      bool            `json:"hash_pinned,omitempty"`
 	SafetyGuardrail string          `json:"safety_guardrail,omitempty"`
 	Remediation     *Remediacao     `json:"remediation_policy,omitempty"`

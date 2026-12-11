@@ -1,0 +1,169 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-9.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-9.md",
+  "atualizado_em": "2026-12-11T12:04:37Z",
+  "resumo": {
+    "total": 9,
+    "aprovados": 9,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Referencia de internal/studioapps antes do ciclo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/studioapps.c9.antes.txt",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/plans"
+      ],
+      "criterios": [
+        "AC-F00.1"
+      ],
+      "atualizado_em": "2026-12-11T11:49:56Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Testes de caracterizacao de obterDadosReversa, verdes no codigo antigo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestObterDadosReversa ./internal/studioapps/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t0.026s |",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T11:50:47Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Teste de ouro de montarStudioAppJSON, verde no codigo antigo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestObterDadosReversa|TestMontarStudioAppJSONOuro' ./internal/studioapps/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t0.025s |",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T11:51:11Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Refactor de obterDadosReversa",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioapps/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t4.020s |",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T11:51:39Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "Refactor de montarStudioAppJSON",
+      "estado": "PASSED",
+      "responsavel": "",
+      "comando": "go test -count=1 ./internal/studioapps/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t4.019s |",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T11:52:09Z"
+    },
+    {
+      "id": "TICK-02.3",
+      "epico": "E02",
+      "titulo": "Refactor de AdaptarSpecProcesso",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioapps/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t3.822s |",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T11:54:00Z"
+    },
+    {
+      "id": "TICK-02.4",
+      "epico": "E02",
+      "titulo": "Refactor de Iniciar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/studioapps/ ./internal/cli/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t5.188s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t62.147s |",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T11:54:05Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Prova final: funclen, vet, gofmt, build, cobertura, 102 pacotes, espinha, hashes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go run ./tools/funclen \u0026\u0026 go vet ./internal/studioapps/ \u0026\u0026 test -z \"$(gofmt -l internal/studioapps)\" \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/studioapps"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T12:03:18Z"
+    },
+    {
+      "id": "TICK-03.2",
+      "epico": "E03",
+      "titulo": "REPORT do ciclo 9 e codigo protegido intacto",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code -- internal/cli internal/runtimev5 internal/migrar/migrar.go processos \u0026\u0026 test -z \"$(git diff --name-only -- internal | grep -v '^internal/studioapps/')\"",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T12:04:37Z"
+    }
+  ]
+}

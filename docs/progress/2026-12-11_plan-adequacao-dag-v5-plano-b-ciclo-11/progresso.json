@@ -1,0 +1,118 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-11.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-11.md",
+  "atualizado_em": "2026-12-11T13:19:18Z",
+  "resumo": {
+    "total": 6,
+    "aprovados": 6,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Referencia antes do ciclo 11 (hashes de processos)",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/hashes-processos.c10.antes.txt",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/plans"
+      ],
+      "criterios": [
+        "AC-F00.1"
+      ],
+      "atualizado_em": "2026-12-11T13:09:47Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Montador da migracao em 5.4 e testes de migrar com o oraculo 5.4",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/migrar/ \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T13:10:50Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Ensaio dos 53 DAGs numa copia do acervo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/ensaio-c11.ok.txt",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/plans"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T13:11:59Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Aplicar a migracao no acervo real",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "bin/legoloop.exe dag linters --auditar | tail -n 1 | grep -q '^0 n'",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "processos"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T13:12:46Z"
+    },
+    {
+      "id": "TICK-03.2",
+      "epico": "E03",
+      "titulo": "Prova final do ciclo 11",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go run ./tools/funclen \u0026\u0026 go vet ./internal/migrar/ \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T13:18:41Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "REPORT do ciclo 11",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s docs/reports/2026-12-11_REPORT_adequacao-dag-v5-plano-b-ciclo-11.md",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T13:19:18Z"
+    }
+  ]
+}

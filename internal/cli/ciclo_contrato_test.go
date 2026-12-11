@@ -112,16 +112,16 @@ func validarOrdemNosDAG(t *testing.T, raiz string) {
 	if err := json.Unmarshal(dados, &dp); err != nil {
 		t.Fatalf("unmarshal dag legoloop-ciclo: %v", err)
 	}
-	if len(dp.Nodes) != 3 {
-		t.Fatalf("esperava 3 nós no dag legoloop-ciclo, obteve %d", len(dp.Nodes))
+	if len(dp.Nodes) != 4 {
+		t.Fatalf("esperava 4 nós no dag legoloop-ciclo, obteve %d", len(dp.Nodes))
 	}
 	verificarNosEncadeados(t, dp)
 }
 
 func verificarNosEncadeados(t *testing.T, dp dagProcesso) {
 	t.Helper()
-	ids := []string{dp.Nodes[0].ID, dp.Nodes[1].ID, dp.Nodes[2].ID}
-	esperados := []string{"concepcao", "especificacao", "planejamento"}
+	ids := []string{dp.Nodes[0].ID, dp.Nodes[1].ID, dp.Nodes[2].ID, dp.Nodes[3].ID}
+	esperados := []string{"concepcao", "especificacao", "planejamento", "dossie_pdf"}
 	if !slices.Equal(ids, esperados) {
 		t.Fatalf("ordem dos nós incorreta: got %v, want %v", ids, esperados)
 	}
@@ -133,6 +133,16 @@ func verificarNosEncadeados(t *testing.T, dp dagProcesso) {
 	}
 	if !slices.Contains(dp.Nodes[2].DependsOn, "especificacao") {
 		t.Errorf("planejamento deve depender de especificacao: %v", dp.Nodes[2].DependsOn)
+	}
+	// Ciclo 12: o ciclo termina com o PDF do dossiê.
+	if !slices.Contains(dp.Nodes[3].DependsOn, "planejamento") {
+		t.Errorf("dossie_pdf deve depender de planejamento: %v", dp.Nodes[3].DependsOn)
+	}
+	if dp.Nodes[3].Ref != "skills/legoloop-dossie-pdf" {
+		t.Errorf("dossie_pdf ref %q, esperava skills/legoloop-dossie-pdf", dp.Nodes[3].Ref)
+	}
+	if dp.Nodes[3].Output.Artifact != "docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf" {
+		t.Errorf("dossie_pdf output %q fora do padrão datado", dp.Nodes[3].Output.Artifact)
 	}
 	verificarArtefatosEncadeados(t, dp)
 }
@@ -176,9 +186,9 @@ func testarValidateCiclo(t *testing.T, raiz string) {
 		"camada 2: especificacao",
 		"camada 3: planejamento",
 	}
-	if strings.Contains(saida, "v5.3.0") {
+	if strings.Contains(saida, " v5.") {
 		// DAG v5 (depois do swap): o resumo traz nós e ondas, sem linhas de camada.
-		camadas = []string{"3 nós"}
+		camadas = []string{"4 nós"}
 	}
 	for _, cam := range camadas {
 		if !strings.Contains(saida, cam) {

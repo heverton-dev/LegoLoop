@@ -1,0 +1,659 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-studio-discovery-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01PlanejarOndaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02RanquearCandidatosIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01PlanejarOndaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03GerarManifestoOndaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02RanquearCandidatosIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04AuditarLoteIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03GerarManifestoOndaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.3.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-01T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-01",
+      "description": "Processo determinístico de descoberta de mercado, ranqueamento 30/30/20/20 (Top 50 para Top 10), normalização AC-TAXONOMY-001, contraste sRGB WCAG AAA, manifesto de onda wave_manifest.json em sub-lotes seguros e auditoria binária com DISCOVERY_RECEIPT.json.",
+      "execution_strategy": {
+        "concurrency": {
+          "harness_capability": "subagent_cli_isolated",
+          "max_parallel_subagents": 0,
+          "mode": "sequential"
+        },
+        "default_isolation": {
+          "executor": "orchestrix_hermetic",
+          "subagents_allowed": false,
+          "workspace": "local",
+          "write_boundary": "strict"
+        },
+        "default_timeout_sec": 300,
+        "max_parallel_workers": 1,
+        "rollback_on_failure": "abort_and_pause",
+        "rollback_policy": {
+          "action": "abort_and_pause",
+          "commit_on_node_pass": false,
+          "git_strategy": "none",
+          "preserve_artifacts": true
+        },
+        "supervision_level": "epic",
+        "tdd_enforced": true
+      },
+      "id": "legoloop-studio-discovery",
+      "name": "legoloop-studio-discovery",
+      "node_order": [
+        "n01_planejar_onda",
+        "n02_ranquear_candidatos",
+        "n03_gerar_manifesto_onda",
+        "n04_auditar_lote"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {
+        "intent": "docs/intents/2026-12-01_INTENT_STUDIO_DISCOVERY.md",
+        "plan": "docs/plans/2026-12-01_PLAN_STUDIO_DISCOVERY.md",
+        "route": "docs/routes/2026-12-01_ROUTE_STUDIO_DISCOVERY.json",
+        "spec": "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      },
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-studio-discovery",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-discovery",
+        "planejar",
+        "--vertical",
+        "$VERTICAL",
+        "--categoria",
+        "$CATEGORIA",
+        "--ancora",
+        "$ANCORA",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_planejar_onda",
+      "input_contracts": [],
+      "legacy_id": "n01_planejar_onda",
+      "name": "Preparação da onda e verificação opcional de sessão Chrome 9222 via legoloop-browser-automation",
+      "output_contracts": [
+        "N01PlanejarOndaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "plano_descoberta.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "planejar",
+            "--vertical",
+            "$VERTICAL",
+            "--categoria",
+            "$CATEGORIA",
+            "--ancora",
+            "$ANCORA",
+            "--json"
+          ],
+          "context_in": [],
+          "context_out": [
+            "plano_descoberta.json"
+          ],
+          "depends_on": [],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n01_planejar_onda",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Preparação da onda e verificação opcional de sessão Chrome 9222 via legoloop-browser-automation",
+          "nature": "micro",
+          "output": {
+            "artifact": "plano_descoberta.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery planejar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E04.1",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery planejar",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-discovery",
+        "ranquear",
+        "--entrada",
+        "$CANDIDATOS",
+        "--limite",
+        "10",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_planejar_onda"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_ranquear_candidatos",
+      "input_contracts": [
+        "N01PlanejarOndaIR@1.0.0"
+      ],
+      "legacy_id": "n02_ranquear_candidatos",
+      "name": "Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para Top 10",
+      "output_contracts": [
+        "N02RanquearCandidatosIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "ranking_top10.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "ranquear",
+            "--entrada",
+            "$CANDIDATOS",
+            "--limite",
+            "10",
+            "--json"
+          ],
+          "context_in": [
+            "plano_descoberta.json"
+          ],
+          "context_out": [
+            "ranking_top10.json"
+          ],
+          "depends_on": [
+            "n01_planejar_onda"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n02_ranquear_candidatos",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para Top 10",
+          "nature": "micro",
+          "output": {
+            "artifact": "ranking_top10.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery ranquear",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E01.1",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery ranquear",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-discovery",
+        "manifesto",
+        "--entrada",
+        "ranking_top10.json",
+        "--saida",
+        "$SAIDA",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_ranquear_candidatos"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_gerar_manifesto_onda",
+      "input_contracts": [
+        "N02RanquearCandidatosIR@1.0.0"
+      ],
+      "legacy_id": "n03_gerar_manifesto_onda",
+      "name": "Geração atômica de wave_manifest.json com taxonomia AC-TAXONOMY-001, cores sRGB AAA e sub-lotes seguros",
+      "output_contracts": [
+        "N03GerarManifestoOndaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "wave_manifest.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "manifesto",
+            "--entrada",
+            "ranking_top10.json",
+            "--saida",
+            "$SAIDA",
+            "--json"
+          ],
+          "context_in": [
+            "ranking_top10.json"
+          ],
+          "context_out": [
+            "wave_manifest.json"
+          ],
+          "depends_on": [
+            "n02_ranquear_candidatos"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n03_gerar_manifesto_onda",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Geração atômica de wave_manifest.json com taxonomia AC-TAXONOMY-001, cores sRGB AAA e sub-lotes seguros",
+          "nature": "micro",
+          "output": {
+            "artifact": "wave_manifest.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery manifesto",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E02.1",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery manifesto",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "studio-discovery",
+        "auditar",
+        "--dir",
+        "$SAIDA",
+        "--manifesto",
+        "wave_manifest.json",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_gerar_manifesto_onda"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_auditar_lote",
+      "input_contracts": [
+        "N03GerarManifestoOndaIR@1.0.0"
+      ],
+      "legacy_id": "n04_auditar_lote",
+      "name": "Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json",
+      "output_contracts": [
+        "N04AuditarLoteIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "DISCOVERY_RECEIPT.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "auditar",
+            "--dir",
+            "$SAIDA",
+            "--manifesto",
+            "wave_manifest.json",
+            "--json"
+          ],
+          "context_in": [
+            "wave_manifest.json"
+          ],
+          "context_out": [
+            "DISCOVERY_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n03_gerar_manifesto_onda"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n04_auditar_lote",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 90
+          },
+          "name": "Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json",
+          "nature": "micro",
+          "output": {
+            "artifact": "DISCOVERY_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery auditar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E03.1",
+          "status": "pending",
+          "timeout_sec": 90,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery auditar",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 4 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 4 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Processo determinístico de descoberta de mercado, ranqueamento 30/30/20/20 (Top 50 para Top 10), normalização AC-TAXONOMY-001, contraste sRGB WCAG AAA, manifesto de onda wave_manifest.json em sub-lotes seguros e auditoria binária com DISCOVERY_RECEIPT.json."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n04_auditar_lote"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.3.0"
+}

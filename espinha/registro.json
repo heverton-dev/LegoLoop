@@ -1034,6 +1034,12 @@
     },
     {
       "camada": "espinha",
+      "contrato": "Auditoria somente leitura dos nos agenticos dos DAGs v5 sem linter deterministico valido",
+      "motor": "internal/dag/v5",
+      "nome": "dag"
+    },
+    {
+      "camada": "espinha",
       "contrato": "Geracao do DAG v5 de um Processo com 3 Etapas ou mais, validado e gravado sem sobrescrever",
       "motor": "internal/processo",
       "nome": "dag-v5"

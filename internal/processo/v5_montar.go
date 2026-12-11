@@ -33,6 +33,9 @@ type EntradaV5 struct {
 	Nivel    string
 	CriadoEm time.Time
 	Nos      []NoEntradaV5 // na ordem topológica
+	// VersaoDag é a versão do DAG gravada. Vazio vale 5.3.0 (conversor da ROUTE e migração do acervo).
+	// A geração a partir do Processo grava 5.4.0, que exige linter nos nós agênticos.
+	VersaoDag string
 }
 
 // EntradaDe calcula a entrada do montador a partir do Processo. Não usa relógio nem E/S.
@@ -59,7 +62,7 @@ func EntradaDe(p Processo) (EntradaV5, error) {
 	}
 	return EntradaV5{
 		Nome: p.Nome, Versao: p.Versao, Objetivo: p.Objetivo, Dominio: p.Natureza, Nivel: string(p.Nivel),
-		CriadoEm: p.CriadoEm, Nos: nos,
+		CriadoEm: p.CriadoEm, Nos: nos, VersaoDag: versaoDagV5,
 	}, nil
 }
 
@@ -133,15 +136,17 @@ func documentoV5(e EntradaV5, es []Etapa) map[string]any {
 	contratos, saida := registroV5(es, ids, e.Versao)
 	ondas, nOndas := ondasV5(es)
 	lista, tipos := listaNosV5(es, e.Nos, ids, saida, ondas)
+	versao := versaoDocV5(e)
+	declararLintersV5(lista, versao, e.Nos)
 	return map[string]any{
-		"dag_id": p.Nome + "-ir-v5", "version": "5.3.0", "architecture_pattern": padraoV5, "status": "generated_from_process",
+		"dag_id": p.Nome + "-ir-v5", "version": versao, "architecture_pattern": padraoV5, "status": "generated_from_process",
 		"process_conformation_analysis": analiseV5(p, len(es), nOndas, tipos[ExecHumano]),
 		"metadata":                      metadadosV5(p),
 		"runtime_execution_policy":      politicaExecV5([]string{ultimoNoV5(lista)}),
 		"observability":                 observabilidadeV5(),
 		"dynamic_routing_engine":        roteamentoV5(),
 		"ir_contract_registry": map[string]any{
-			"registry_version": "5.3.0", "enforcement_mode": "strict_executable_boundary", "hash_algorithm": "sha256",
+			"registry_version": versao, "enforcement_mode": "strict_executable_boundary", "hash_algorithm": "sha256",
 			"contracts": contratos,
 		},
 		"clusters": clustersV5(tipos),

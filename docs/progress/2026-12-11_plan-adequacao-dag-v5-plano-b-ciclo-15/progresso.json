@@ -1,0 +1,102 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-15.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-15.md",
+  "atualizado_em": "2026-12-11T14:40:06Z",
+  "resumo": {
+    "total": 5,
+    "aprovados": 5,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "ArtefatoDoNo com variaveis e limite de pasta",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/runtimev5/ \u0026\u0026 go test -count=1 -run 'TestArtefatoDoNo' ./internal/runtimev5/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/runtimev5\t0.047s |",
+      "alvos": [
+        "internal/runtimev5"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T14:30:24Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Flag --var e artefato padrao no concluir",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/cli/ \u0026\u0026 go test -count=1 -run 'TestPorteiro' ./internal/cli/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t1.265s |",
+      "alvos": [
+        "internal/cli"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T14:30:26Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Motivo do bloqueio no estado",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/runtimev5/ \u0026\u0026 go test -count=1 -run 'TestPorteiro' ./internal/cli/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/runtimev5\t0.748s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t1.208s |",
+      "alvos": [
+        "internal/runtimev5",
+        "internal/cli"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T14:31:47Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Prova final do ciclo 15",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go run ./tools/funclen \u0026\u0026 go vet ./internal/... \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T14:39:35Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "REPORT do ciclo 15",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s docs/reports/2026-12-11_REPORT_adequacao-dag-v5-plano-b-ciclo-15.md",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T14:40:06Z"
+    }
+  ]
+}

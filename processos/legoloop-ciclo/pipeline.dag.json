@@ -1,6 +1,16 @@
 {
   "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
   "clusters": {
+    "cluster_agentic": {
+      "authorized_tools": [
+        "authorized_tools"
+      ],
+      "execution_mode": "agentic_sterile",
+      "lead_agent": "sterile_agent",
+      "role": "Execução agêntica em contexto estéril",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
     "cluster_deterministic": {
       "authorized_tools": [
         "script_runner"
@@ -79,11 +89,25 @@
           "artifact_path",
           "checksum_sha256"
         ]
+      },
+      "N04DossiePdfIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03PlanejamentoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
       }
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "2026-11-23T00:00:00Z",
@@ -128,7 +152,8 @@
       "node_order": [
         "concepcao",
         "especificacao",
-        "planejamento"
+        "planejamento",
+        "dossie_pdf"
       ],
       "schema_version": 2,
       "trigger": {
@@ -383,6 +408,92 @@
         "status": "requires_runtime_adapter"
       },
       "wave": 2
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n03_planejamento"
+      ],
+      "deterministic_linters": [
+        "verificar_dossie"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n04_dossie_pdf",
+      "input_contracts": [
+        "N03PlanejamentoIR@1.0.0"
+      ],
+      "legacy_id": "dossie_pdf",
+      "name": "Dossiê PDF do Ciclo",
+      "output_contracts": [
+        "N04DossiePdfIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf",
+        "legacy_node": {
+          "context_in": [
+            "docs/plans/${DATA}_PLAN_${TEMA}.md",
+            "docs/dags/${DATA}_DAG_${TEMA}.json"
+          ],
+          "context_out": [
+            "docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf"
+          ],
+          "depends_on": [
+            "planejamento"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "dossie_pdf",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 600
+          },
+          "name": "Dossiê PDF do Ciclo",
+          "nature": "micro",
+          "output": {
+            "artifact": "docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf",
+            "gate": "file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf')"
+          },
+          "ref": "skills/legoloop-dossie-pdf",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "9router"
+          },
+          "spec_ref": "AC-E06.2",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf')"
+          }
+        },
+        "script_ref": "skills/legoloop-dossie-pdf",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
     }
   ],
   "observability": {
@@ -407,7 +518,7 @@
     "trace_propagation": "W3C-TraceContext"
   },
   "process_conformation_analysis": {
-    "atomic_decomposition_rationale": "O processo tem 3 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 3 ondas.",
+    "atomic_decomposition_rationale": "O processo tem 4 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 4 ondas.",
     "complexity_tier": "micro",
     "parallelism_opportunities_detected": false,
     "requires_human_approval_gates": false,
@@ -460,7 +571,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n03_planejamento"
+        "n04_dossie_pdf"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"
@@ -471,5 +582,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

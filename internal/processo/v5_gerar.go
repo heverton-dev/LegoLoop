@@ -58,6 +58,51 @@ func orcamentoNoV5(tipo string) map[string]any {
 	return map[string]any{"llm_tokens_budget": 0, "max_input_tokens": 0}
 }
 
+// versaoDagV5 é a versão do DAG que o gerador grava. A 5.4 acrescenta o achado A7 (linter determinístico no nó agêntico).
+const versaoDagV5 = "5.4.0"
+
+// VersaoDagGeradaV5 expõe a versão para o conversor da ROUTE, que precisa gravar o mesmo DAG que o gerador.
+const VersaoDagGeradaV5 = versaoDagV5
+
+// versaoAntigaV5 é a versão do DAG que o conversor da ROUTE e a migração do acervo seguem gravando até o ciclo 12.
+const versaoAntigaV5 = "5.3.0"
+
+// versaoDocV5 devolve a versão do DAG da entrada; vazio vale 5.3.0.
+func versaoDocV5(e EntradaV5) string {
+	if e.VersaoDag == "" {
+		return versaoAntigaV5
+	}
+	return e.VersaoDag
+}
+
+// declararLintersV5: na versão 5.4.0, todo nó agêntico declara ao menos 1 linter determinístico do cadastro
+// de internal/dag/v5. Os demais nós não gastam token e ficam sem o campo.
+// A lista e os nós de entrada seguem a mesma ordem. O linter vem de LintersDoNoV5.
+func declararLintersV5(lista []any, versao string, nos []NoEntradaV5) {
+	if versao != versaoDagV5 {
+		return
+	}
+	for i, item := range lista {
+		n := item.(map[string]any)
+		if n["execution_type"] == ExecAgentico {
+			n["deterministic_linters"] = LintersDoNoV5(nos[i].Gate)
+		}
+	}
+}
+
+// linterPadraoV5 é o linter de todo nó agêntico que não entrega um PDF.
+const linterPadraoV5 = "taxlinter"
+
+// LintersDoNoV5 escolhe o linter pelo artefato que o nó entrega: o gate que cita um arquivo .pdf indica o dossiê,
+// e o linter dele é verificar_dossie (existe em v5.Linters()). Os demais nós ficam com o linter padrão.
+// O ref da peça não serve: o nó que escreve a prosa usa a mesma skill e ainda não tem PDF.
+func LintersDoNoV5(gate string) []string {
+	if strings.Contains(gate, ".pdf") {
+		return []string{"verificar_dossie"}
+	}
+	return []string{linterPadraoV5}
+}
+
 // scriptRefV5 aponta para a peça (skills/<peca>) ou para o processo composto; sem peça vale a lacuna declarada.
 func scriptRefV5(e Etapa) string {
 	switch {

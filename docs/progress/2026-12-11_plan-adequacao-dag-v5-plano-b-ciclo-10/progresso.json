@@ -1,0 +1,206 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-10.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-10.md",
+  "atualizado_em": "2026-12-11T13:03:10Z",
+  "resumo": {
+    "total": 11,
+    "aprovados": 11,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Referencia antes do ciclo 10 e lista dos nos agenticos do acervo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/linters.c10.antes.txt",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/plans"
+      ],
+      "criterios": [
+        "AC-F00.1"
+      ],
+      "atualizado_em": "2026-12-11T12:34:20Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Oraculo v5.4 em oraculo54 com Esperado e testes de integridade",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/dag/v5/oraculo54/ ./internal/dag/v5/oraculo/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo54\t0.023s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo\t0.029s |",
+      "alvos": [
+        "internal/dag/v5/oraculo54"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T12:38:58Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Casos da suite linters-v5.4, expectativas e contagens, vermelhos pelo motivo certo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -f internal/dag/v5/testdata/casos/60_agentico_sem_linter.json \u0026\u0026 test -f internal/dag/v5/testdata/casos/66_agentico_sem_linter_em_5_3.json",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/dag/v5/testdata",
+        "internal/dag/v5"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T12:40:15Z"
+    },
+    {
+      "id": "TICK-01.3",
+      "epico": "E01",
+      "titulo": "Cadastro linters.go, ErrV5A7, noAgentico e suporte a 5.4 no validador Go",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/dag/v5/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5\t6.700s |",
+      "alvos": [
+        "internal/dag/v5"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T12:41:50Z"
+    },
+    {
+      "id": "TICK-01.4",
+      "epico": "E01",
+      "titulo": "Paridade Python e teste de espelho do enum com o cadastro",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/dag/v5/...",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5\t7.275s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo\t0.036s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo54\t0.028s |",
+      "alvos": [
+        "internal/dag/v5"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T12:42:16Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Gerador v5_gerar.go e v5_montar.go em 5.4 com deterministic_linters, e modelo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/processo/ ./internal/dag/v5/...",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t3.226s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5\t7.658s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo\t0.039s | ok  \tgithub.com/he...",
+      "alvos": [
+        "internal/processo",
+        "docs/templates"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T12:44:09Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "Regra em mandatory-rules.md do oraculo54 e no AGENTS.md",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "grep -q deterministic_linters AGENTS.md \u0026\u0026 grep -q deterministic_linters internal/dag/v5/oraculo54/mandatory-rules.md",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "AGENTS.md",
+        "internal/dag/v5/oraculo54"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T12:50:20Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Execucao do linter no runtime com bloqueio do no",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/runtimev5/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/runtimev5\t0.129s |",
+      "alvos": [
+        "internal/runtimev5"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T12:52:00Z"
+    },
+    {
+      "id": "TICK-03.2",
+      "epico": "E03",
+      "titulo": "Comando de auditoria dag linters --auditar",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/cli/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t69.546s |",
+      "alvos": [
+        "internal/cli"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T12:56:20Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Prova final: funclen, vet, gofmt, build, pacotes, espinha, hashes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go run ./tools/funclen \u0026\u0026 go vet ./internal/dag/... ./internal/processo/ ./internal/runtimev5/ \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T13:02:24Z"
+    },
+    {
+      "id": "TICK-04.2",
+      "epico": "E04",
+      "titulo": "REPORT do ciclo 10 e processos intacto",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code -- processos",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T13:03:10Z"
+    }
+  ]
+}

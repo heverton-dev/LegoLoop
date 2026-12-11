@@ -125,7 +125,7 @@
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "1970-01-01T00:00:00Z",
@@ -185,6 +185,9 @@
         "max_input_tokens": 10000
       },
       "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n01_diagnostico_adaptador",
       "input_contracts": [],
@@ -254,6 +257,9 @@
       },
       "depends_on": [
         "n01_diagnostico_adaptador"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n02_descoberta_superficies",
@@ -333,6 +339,9 @@
       "depends_on": [
         "n02_descoberta_superficies"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n03_posicionamento_foco",
       "input_contracts": [
@@ -409,6 +418,9 @@
       },
       "depends_on": [
         "n03_posicionamento_foco"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n04_inspecao_acessibilidade",
@@ -487,6 +499,9 @@
       "depends_on": [
         "n04_inspecao_acessibilidade"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n05_execucao_semantica",
       "input_contracts": [
@@ -564,6 +579,9 @@
       },
       "depends_on": [
         "n05_execucao_semantica"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n06_verificacao_fechamento",
@@ -720,5 +738,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

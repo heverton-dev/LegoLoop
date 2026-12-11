@@ -13,7 +13,7 @@ import (
 // TestProcessosExistentes: os 5 processos do repositório seguem válidos e a contagem de etapas é a registrada na SPEC.
 func TestProcessosExistentes(t *testing.T) {
 	esperado := map[string]int{
-		"legoloop-canonizar": 2, "legoloop-fabricar": 7, "legoloop-fabricar-peca-unica": 1,
+		"legoloop-canonizar": 2, "legoloop-fabricar": 8, "legoloop-fabricar-peca-unica": 1,
 		"legoloop-video-rea-relatorio": 1, "legoloop-video-rea-transcrever": 1,
 	}
 	arqs, err := filepath.Glob("../../processos/*.processo.json")

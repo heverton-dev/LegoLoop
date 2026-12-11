@@ -37,7 +37,7 @@ func provarDocumentoGravado(t *testing.T, slug, pasta string, d dag.DAG) {
 	if cob, err := ConferirCobertura(d, doc); err != nil || !cob.Completa() {
 		t.Errorf("%s: cobertura incompleta: %+v (%v)", slug, cob, err)
 	}
-	script := filepath.Join(raizRepositorio, "internal", "dag", "v5", "oraculo", "validate_dag_ir_v5.3.py")
+	script := filepath.Join(raizRepositorio, "internal", "dag", "v5", "oraculo54", "validate_dag_ir_v5.4.py")
 	if r, err := ValidarComPython(script, doc); err != nil || r.Status != "PASS" {
 		t.Errorf("%s: oráculo Python: %+v (%v)", slug, r, err)
 	}
@@ -86,8 +86,8 @@ func TestOndaUmV5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 32 {
-		t.Fatalf("a onda 1 deveria ter 32 Processos (31 + legoloop-fabricar, que deixou de ser piloto), veio %d", len(slugs))
+	if len(slugs) != 31 {
+		t.Fatalf("a onda 1 deveria ter 31 Processos (o legoloop-fabricar passou a ter 8 nós e foi para a onda 2), veio %d", len(slugs))
 	}
 	for _, slug := range slugs {
 		provarGravado(t, slug)
@@ -100,8 +100,8 @@ func TestOndaDoisV5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 8 {
-		t.Fatalf("a onda 2 deveria ter 8 Processos, veio %d: %v", len(slugs), slugs)
+	if len(slugs) != 9 {
+		t.Fatalf("a onda 2 deveria ter 9 Processos (8 + legoloop-fabricar, com 8 nós desde o ciclo 12), veio %d: %v", len(slugs), slugs)
 	}
 	for _, slug := range slugs {
 		provarGravado(t, slug)

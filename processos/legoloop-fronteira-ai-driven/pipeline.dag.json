@@ -127,7 +127,7 @@
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "1970-01-01T00:00:00Z",
@@ -166,6 +166,9 @@
         "max_input_tokens": 10000
       },
       "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n01_t_01",
       "input_contracts": [],
@@ -216,6 +219,9 @@
         "max_input_tokens": 10000
       },
       "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n02_t_02",
       "input_contracts": [],
@@ -267,6 +273,9 @@
       },
       "depends_on": [
         "n01_t_01"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n03_t_03",
@@ -325,6 +334,9 @@
       "depends_on": [
         "n01_t_01"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n04_t_05",
       "input_contracts": [
@@ -381,6 +393,9 @@
       },
       "depends_on": [
         "n03_t_03"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n05_t_04",
@@ -440,6 +455,9 @@
         "n02_t_02",
         "n05_t_04",
         "n04_t_05"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n06_t_06",
@@ -580,5 +598,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

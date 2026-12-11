@@ -14,6 +14,7 @@ type expectativa struct {
 	Python  string `json:"python"`
 	Go      string `json:"go"`
 	Suite   string `json:"suite"`
+	Oraculo string `json:"oraculo,omitempty"` // "5.4" usa o oraculo54; vazio ou "5.3" usa o oraculo v5.3
 }
 
 func carregarExpectativas(t testing.TB) []expectativa {
@@ -61,12 +62,12 @@ func contar(exp []expectativa, filtro func(expectativa) bool) int {
 
 func TestFixtures(t *testing.T) {
 	exp := carregarExpectativas(t)
-	if len(exp) != 51 {
-		t.Fatalf("esperava 51 fixtures, achei %d", len(exp))
+	if len(exp) != 58 {
+		t.Fatalf("esperava 58 fixtures, achei %d", len(exp))
 	}
 	entradas, err := os.ReadDir(filepath.Join("testdata", "casos"))
-	if err != nil || len(entradas) != 51 {
-		t.Fatalf("esperava 51 arquivos em testdata/casos (erro %v, achei %d)", err, len(entradas))
+	if err != nil || len(entradas) != 58 {
+		t.Fatalf("esperava 58 arquivos em testdata/casos (erro %v, achei %d)", err, len(entradas))
 	}
 	for _, e := range exp {
 		var v any
@@ -80,7 +81,11 @@ func TestFixtures(t *testing.T) {
 		t.Fatalf("suítes: base=%d endurecida=%d; esperava 38 e 13", base, end)
 	}
 	passa := contar(exp, func(e expectativa) bool { return e.Go == "PASS" })
-	if passa != 6 {
-		t.Fatalf("esperava 6 casos com PASS no Go, achei %d", passa)
+	if passa != 9 {
+		t.Fatalf("esperava 9 casos com PASS no Go, achei %d", passa)
+	}
+	lint := contar(exp, func(e expectativa) bool { return e.Suite == "linters-v5.4" })
+	if lint != 7 {
+		t.Fatalf("suíte linters-v5.4 tem %d casos, esperava 7", lint)
 	}
 }

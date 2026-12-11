@@ -10,5 +10,9 @@
   {
     "legacy_id": "planejamento",
     "id": "n03_planejamento"
+  },
+  {
+    "legacy_id": "dossie_pdf",
+    "id": "n04_dossie_pdf"
   }
 ]

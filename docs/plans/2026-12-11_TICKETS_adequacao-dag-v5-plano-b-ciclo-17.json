@@ -1,0 +1,6 @@
+[
+  {"id":"TICK-01.1","title":"Estado com artefatos e EscritaBarrada","epic_id":"E01","nature":"micro","execution_mode":"sequential","depends_on":[],"target_files":["internal/runtimev5"],"spec_criteria":["AC-F01.1"],"validation_cmd":"go vet ./internal/runtimev5/ && go test -count=1 ./internal/runtimev5/","human_gate_after":false},
+  {"id":"TICK-02.1","title":"Pedido vigiar e gancho PreToolUse","epic_id":"E02","nature":"micro","execution_mode":"sequential","depends_on":["TICK-01.1"],"target_files":["internal/cli",".claude"],"spec_criteria":["AC-F02.1"],"validation_cmd":"go vet ./internal/cli/ && go test -count=1 -run 'TestVigiar|TestGancho' ./internal/cli/","human_gate_after":false},
+  {"id":"TICK-03.1","title":"Prova final do ciclo 17","epic_id":"E03","nature":"micro","execution_mode":"sequential","depends_on":["TICK-02.1"],"target_files":["internal"],"spec_criteria":["AC-NF.1"],"validation_cmd":"go run ./tools/funclen && go vet ./internal/... && go build ./...","human_gate_after":false},
+  {"id":"TICK-04.1","title":"REPORT do ciclo 17","epic_id":"E04","nature":"nano","execution_mode":"sequential","depends_on":["TICK-03.1"],"target_files":["docs/reports"],"spec_criteria":["AC-NF.1"],"validation_cmd":"test -s docs/reports/2026-12-11_REPORT_adequacao-dag-v5-plano-b-ciclo-17.md","human_gate_after":false}
+]

@@ -596,8 +596,6 @@ func arquivosAuditoriaAtomica(roots Roots, p processo.Processo, pr *processo.Pro
 		{Kind: "triagem", Path: filepath.Join(dir, triagem.ArquivoTriagem), Data: pr.Triagem},
 		{Kind: "memoria", Path: filepath.Join(dir, triagem.ArquivoMemoria), Data: mem},
 		{Kind: "anticorpos", Path: filepath.Join(dir, "anticorpos.json"), Data: ac},
-		{Kind: "manual", Path: docs("manuals", pr.ManualNome), Data: []byte(pr.Manual)},
-		{Kind: "livro", Path: docs("books", filepath.Join(p.Nome, "livro.json")), Data: pr.Livro},
 	}
 	for _, f := range pr.Fichas {
 		files = append(files, PlannedFile{Kind: "fichas_tecnicas", Path: docs("fichas", filepath.Join(p.Nome, f.EtapaID+".md")), Data: []byte(f.Conteudo)})

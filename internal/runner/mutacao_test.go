@@ -425,7 +425,10 @@ func TestMutacaoFileWatcherCriaELogErro(t *testing.T) {
 	chamadas := 0
 	go func() {
 		time.Sleep(15 * time.Millisecond)
-		_ = os.WriteFile(filepath.Join(dir, "novo.txt"), []byte("1"), 0o644)
+		// Cria por rename: o arquivo aparece inteiro, sem estado intermediário com mtime diferente.
+		tmp := filepath.Join(t.TempDir(), "novo.tmp")
+		_ = os.WriteFile(tmp, []byte("1"), 0o644)
+		_ = os.Rename(tmp, filepath.Join(dir, "novo.txt"))
 	}()
 	_ = NewFileWatcher(dir, "novo.txt", 10*time.Millisecond).Watch(ctx, func(string) { chamadas++ })
 	if chamadas != 0 {

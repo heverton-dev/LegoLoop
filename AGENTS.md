@@ -27,7 +27,7 @@
 17. **Pergunta com sugestão:** toda pergunta ao usuário traz a melhor opção técnica e o motivo.
 18. **Cadeia `upstream_ok`:** SPEC, PLAN, ROUTE e DAG exigem INTENT `APPROVED` (`internal/upstream`).
 19. **Artefatos datados:** INTERVIEW, INTENT, ESPELHO_CANONICO, SPEC, PLAN, TICKETS, ROUTE e DAG usam `YYYY-MM-DD_<TIPO>_<TEMA>.<ext>`.
-20. **DAG v5:** `legoloop fabricar plano --dialeto v5` grava o DAG v5.3 ao lado do legado; modelo em `docs/templates/TEMPLATE_DAG_V5.json`; o validador `internal/dag/v5` não muda.
+20. **DAG v5:** `legoloop fabricar plano --dialeto v5` grava o DAG v5.4 ao lado do legado; modelo em `docs/templates/TEMPLATE_DAG_V5.json`; o validador `internal/dag/v5` só muda para o suporte à v5.4 e para a invariante A7: todo nó agêntico declara `deterministic_linters` com ao menos 1 id do cadastro (`internal/dag/v5/linters.go`). O oráculo v5.3 fica congelado; o v5.4 vive em `internal/dag/v5/oraculo54/`.
 
 ## 2. Rotas & Comandos
 

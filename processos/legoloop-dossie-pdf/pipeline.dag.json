@@ -103,7 +103,7 @@
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "2026-12-10T00:00:00Z",
@@ -170,6 +170,9 @@
         "max_input_tokens": 10000
       },
       "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n01_prosa",
       "input_contracts": [],
@@ -496,5 +499,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

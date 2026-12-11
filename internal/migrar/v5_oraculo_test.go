@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-var scriptOraculoTeste = filepath.Join("..", "dag", "v5", "oraculo", "validate_dag_ir_v5.3.py")
+var scriptOraculoTeste = filepath.Join("..", "dag", "v5", "oraculo54", "validate_dag_ir_v5.4.py")
 
 func TestOraculoV5Aprova(t *testing.T) {
 	doc, _, err := MontarDocumentoV5(dagMista())

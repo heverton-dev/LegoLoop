@@ -79,3 +79,6 @@ motor-local/__pycache__/
 siyuan/
 __pycache__/
 *.pyc
+
+# estado local do porteiro de DAG v5 (legoloop dag executar)
+.legoloop/

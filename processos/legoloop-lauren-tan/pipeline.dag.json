@@ -125,7 +125,7 @@
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "2026-11-09T00:00:00Z",
@@ -200,6 +200,9 @@
         "max_input_tokens": 10000
       },
       "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n01_subprocesso_1_intencao_dominio",
       "input_contracts": [],
@@ -280,6 +283,9 @@
       },
       "depends_on": [
         "n01_subprocesso_1_intencao_dominio"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n02_subprocesso_2_arquitetura_exploracao",
@@ -367,6 +373,9 @@
       "depends_on": [
         "n02_subprocesso_2_arquitetura_exploracao"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n03_subprocesso_3_decomposicao_verificavel",
       "input_contracts": [
@@ -452,6 +461,9 @@
       },
       "depends_on": [
         "n03_subprocesso_3_decomposicao_verificavel"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n04_subprocesso_4_construcao_tdd",
@@ -539,6 +551,9 @@
       "depends_on": [
         "n04_subprocesso_4_construcao_tdd"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n05_subprocesso_5_verificacao_artefato_real",
       "input_contracts": [
@@ -624,6 +639,9 @@
       },
       "depends_on": [
         "n05_subprocesso_5_verificacao_artefato_real"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n06_subprocesso_6_unslop_ship",
@@ -789,5 +807,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

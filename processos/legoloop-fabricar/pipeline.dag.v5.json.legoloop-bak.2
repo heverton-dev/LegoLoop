@@ -1,0 +1,903 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_agentic": {
+      "authorized_tools": [
+        "authorized_tools"
+      ],
+      "execution_mode": "agentic_sterile",
+      "lead_agent": "sterile_agent",
+      "role": "Execução agêntica em contexto estéril",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_human": {
+      "authorized_tools": [
+        "approval_console"
+      ],
+      "execution_mode": "human_gated",
+      "lead_agent": "human_approver",
+      "role": "Aprovação humana com hash fixado",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-fabricar-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01EntrevistaEscopoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02InventarioLocalIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01EntrevistaEscopoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03CuradoriaFronteiraIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02InventarioLocalIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04FusaoAptidaoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03CuradoriaFronteiraIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05ComposicaoDagIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04FusaoAptidaoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06SgAprovacaoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05ComposicaoDagIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07ProjecaoCofreIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06SgAprovacaoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-11-20T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-11-20",
+      "description": "Processo canônico de fabricação de processos do LegoLoop decomposto em peças reutilizáveis",
+      "execution_strategy": {
+        "default_timeout_sec": 300,
+        "max_parallel_workers": 1,
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "name": "legoloop-fabricar",
+      "node_order": [
+        "n01_entrevista_escopo",
+        "n02_inventario_local",
+        "n03_curadoria_fronteira",
+        "n04_fusao_aptidao",
+        "n05_composicao_dag",
+        "n06_sg_aprovacao",
+        "n07_projecao_cofre"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {
+        "route": {
+          "path": "docs/routes/2026-11-20_ROUTE_FABRICAR_CANONICO.json",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      },
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-fabricar",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n01_entrevista_escopo",
+      "input_contracts": [],
+      "legacy_id": "n01_entrevista_escopo",
+      "name": "Entrevista e Alinhamento de Escopo",
+      "output_contracts": [
+        "N01EntrevistaEscopoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+        "legacy_node": {
+          "context_in": [
+            "docs/templates/TEMPLATE_INTENT.md"
+          ],
+          "context_out": [
+            "docs/intents/${DATA}_INTENT_${TEMA}.md"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n01_entrevista_escopo",
+          "inputs": {
+            "template": "file('docs/templates/TEMPLATE_INTENT.md')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 1500
+          },
+          "name": "Entrevista e Alinhamento de Escopo",
+          "nature": "micro",
+          "output": {
+            "artifact": "docs/intents/${DATA}_INTENT_${TEMA}.md",
+            "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
+          },
+          "ref": "skills/legoloop-concepcao",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-01",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')"
+          }
+        },
+        "script_ref": "skills/legoloop-concepcao",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "matriz",
+        "ver",
+        "--json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_entrevista_escopo"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_inventario_local",
+      "input_contracts": [
+        "N01EntrevistaEscopoIR@1.0.0"
+      ],
+      "legacy_id": "n02_inventario_local",
+      "name": "Inventário Local e Varredura da Matriz",
+      "output_contracts": [
+        "N02InventarioLocalIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/intents/matriz_pecas.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/intents/matriz_pecas.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "matriz",
+            "ver",
+            "--json"
+          ],
+          "context_in": [
+            "docs/intents/${DATA}_INTENT_${TEMA}.md"
+          ],
+          "context_out": [
+            "docs/intents/matriz_pecas.json"
+          ],
+          "depends_on": [
+            "n01_entrevista_escopo"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n02_inventario_local",
+          "inputs": {
+            "intent": "file('docs/intents/${DATA}_INTENT_${TEMA}.md')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 800
+          },
+          "name": "Inventário Local e Varredura da Matriz",
+          "nature": "nano",
+          "output": {
+            "artifact": "docs/intents/matriz_pecas.json",
+            "gate": "file_exists('docs/intents/matriz_pecas.json')"
+          },
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "fallback": "sonnet",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "haiku",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-02",
+          "status": "PENDING",
+          "timeout_sec": 180,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('docs/intents/matriz_pecas.json')"
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "upgrade",
+        "--diagnose"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_inventario_local"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_curadoria_fronteira",
+      "input_contracts": [
+        "N02InventarioLocalIR@1.0.0"
+      ],
+      "legacy_id": "n03_curadoria_fronteira",
+      "name": "Curadoria Externa e Diagnóstico de Lacunas",
+      "output_contracts": [
+        "N03CuradoriaFronteiraIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/reports/curadoria_fronteira.md')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/reports/curadoria_fronteira.md",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "upgrade",
+            "--diagnose"
+          ],
+          "context_in": [
+            "docs/intents/matriz_pecas.json"
+          ],
+          "context_out": [
+            "docs/reports/curadoria_fronteira.md"
+          ],
+          "depends_on": [
+            "n02_inventario_local"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n03_curadoria_fronteira",
+          "inputs": {
+            "matriz": "file('docs/intents/matriz_pecas.json')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 800
+          },
+          "name": "Curadoria Externa e Diagnóstico de Lacunas",
+          "nature": "nano",
+          "output": {
+            "artifact": "docs/reports/curadoria_fronteira.md",
+            "gate": "file_exists('docs/reports/curadoria_fronteira.md')"
+          },
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "fallback": "sonnet",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "haiku",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-03",
+          "status": "PENDING",
+          "timeout_sec": 180,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('docs/reports/curadoria_fronteira.md')"
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n03_curadoria_fronteira"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n04_fusao_aptidao",
+      "input_contracts": [
+        "N03CuradoriaFronteiraIR@1.0.0"
+      ],
+      "legacy_id": "n04_fusao_aptidao",
+      "name": "Fusão por Aptidão e Especificação Canônica",
+      "output_contracts": [
+        "N04FusaoAptidaoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/specs/${DATA}_SPEC_${TEMA}.md",
+        "legacy_node": {
+          "context_in": [
+            "docs/intents/${DATA}_INTENT_${TEMA}.md",
+            "docs/intents/matriz_pecas.json",
+            "docs/reports/curadoria_fronteira.md"
+          ],
+          "context_out": [
+            "docs/specs/${DATA}_SPEC_${TEMA}.md"
+          ],
+          "depends_on": [
+            "n03_curadoria_fronteira"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n04_fusao_aptidao",
+          "inputs": {
+            "curadoria": "file('docs/reports/curadoria_fronteira.md')",
+            "intent": "file('docs/intents/${DATA}_INTENT_${TEMA}.md')",
+            "matriz": "file('docs/intents/matriz_pecas.json')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 1500
+          },
+          "name": "Fusão por Aptidão e Especificação Canônica",
+          "nature": "micro",
+          "output": {
+            "artifact": "docs/specs/${DATA}_SPEC_${TEMA}.md",
+            "gate": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')"
+          },
+          "ref": "skills/legoloop-matt-pocock",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "high",
+            "fallback": "opus",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-04",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')"
+          }
+        },
+        "script_ref": "skills/legoloop-matt-pocock",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n04_fusao_aptidao"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n05_composicao_dag",
+      "input_contracts": [
+        "N04FusaoAptidaoIR@1.0.0"
+      ],
+      "legacy_id": "n05_composicao_dag",
+      "name": "Composição do Grafo DAG e Tríade",
+      "output_contracts": [
+        "N05ComposicaoDagIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/dags/${DATA}_DAG_${TEMA}.json",
+        "legacy_node": {
+          "context_in": [
+            "docs/specs/${DATA}_SPEC_${TEMA}.md"
+          ],
+          "context_out": [
+            "docs/dags/${DATA}_DAG_${TEMA}.json"
+          ],
+          "depends_on": [
+            "n04_fusao_aptidao"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n05_composicao_dag",
+          "inputs": {
+            "spec": "file('docs/specs/${DATA}_SPEC_${TEMA}.md')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 1500
+          },
+          "name": "Composição do Grafo DAG e Tríade",
+          "nature": "micro",
+          "output": {
+            "artifact": "docs/dags/${DATA}_DAG_${TEMA}.json",
+            "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json')"
+          },
+          "ref": "skills/legoloop-compor",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-05",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json')"
+          }
+        },
+        "script_ref": "skills/legoloop-compor",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_composicao_dag"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n06_sg_aprovacao",
+      "input_contracts": [
+        "N05ComposicaoDagIR@1.0.0"
+      ],
+      "legacy_id": "n06_sg_aprovacao",
+      "name": "Stop-Gate de Aprovação Humana",
+      "output_contracts": [
+        "N06SgAprovacaoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') \u0026\u0026 prompt('Aprovar a gravação do processo canônico no cofre?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/dags/DAG.approved.json",
+        "legacy_node": {
+          "context_in": [
+            "docs/dags/${DATA}_DAG_${TEMA}.json"
+          ],
+          "context_out": [
+            "docs/dags/DAG.approved.json"
+          ],
+          "depends_on": [
+            "n05_composicao_dag"
+          ],
+          "execution": {
+            "mode": "inline"
+          },
+          "id": "n06_sg_aprovacao",
+          "inputs": {
+            "dag": "file('docs/dags/${DATA}_DAG_${TEMA}.json')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 300
+          },
+          "name": "Stop-Gate de Aprovação Humana",
+          "nature": "nano",
+          "output": {
+            "artifact": "docs/dags/DAG.approved.json",
+            "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') \u0026\u0026 prompt('Aprovar a gravação do processo canônico no cofre?')"
+          },
+          "rollback_strategy": "abort_processo",
+          "routing": {
+            "effort": "low",
+            "fallback": "sonnet",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "haiku",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-06",
+          "status": "PENDING",
+          "timeout_sec": 86400,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') \u0026\u0026 prompt('Aprovar a gravação do processo canônico no cofre?')"
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "legoloop",
+        "validate",
+        "processos/legoloop-fabricar/dag.json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_sg_aprovacao"
+      ],
+      "execution_type": "deterministic",
+      "id": "n07_projecao_cofre",
+      "input_contracts": [
+        "N06SgAprovacaoIR@1.0.0"
+      ],
+      "legacy_id": "n07_projecao_cofre",
+      "name": "Projeção e Validação Determinística no Cofre",
+      "output_contracts": [
+        "N07ProjecaoCofreIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('processos/legoloop-fabricar/dag.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "processos/legoloop-fabricar/dag.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "validate",
+            "processos/legoloop-fabricar/dag.json"
+          ],
+          "context_in": [
+            "docs/dags/DAG.approved.json"
+          ],
+          "context_out": [
+            "processos/legoloop-fabricar/dag.json"
+          ],
+          "depends_on": [
+            "n06_sg_aprovacao"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n07_projecao_cofre",
+          "inputs": {
+            "approved": "file('docs/dags/DAG.approved.json')"
+          },
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 500
+          },
+          "name": "Projeção e Validação Determinística no Cofre",
+          "nature": "nano",
+          "output": {
+            "artifact": "processos/legoloop-fabricar/dag.json",
+            "gate": "file_exists('processos/legoloop-fabricar/dag.json')"
+          },
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "fallback": "sonnet",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "haiku",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-FAB-07",
+          "status": "PENDING",
+          "timeout_sec": 180,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('processos/legoloop-fabricar/dag.json')"
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 7 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 7 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": true,
+    "requires_independent_qa": false,
+    "source_process_summary": "Processo canônico de fabricação de processos do LegoLoop decomposto em peças reutilizáveis"
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n07_projecao_cofre"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

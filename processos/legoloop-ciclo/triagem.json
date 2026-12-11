@@ -17,7 +17,8 @@
     "etapas": [
       "concepcao",
       "especificacao",
-      "planejamento"
+      "planejamento",
+      "dossie_pdf"
     ]
   },
   "etapas": [
@@ -55,6 +56,17 @@
       ],
       "slash_command": "/legoloop-ciclo-planejamento",
       "flag_cli": "--etapa planejamento"
+    },
+    {
+      "id": "dossie_pdf",
+      "palavras_chave": [
+        "dossie",
+        "pdf",
+        "explicar",
+        "documentar"
+      ],
+      "slash_command": "/legoloop-ciclo-dossie",
+      "flag_cli": "--etapa dossie_pdf"
     }
   ],
   "pontos_entrada": [

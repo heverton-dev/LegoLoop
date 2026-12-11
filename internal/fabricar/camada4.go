@@ -187,8 +187,6 @@ func plannedFiles(roots Roots, p processo.Processo, pr *processo.Projecoes, sext
 		{Kind: "triagem", Path: vault(caminhos.DirProcessos, p.Nome, "triagem.json"), Data: pr.Triagem},
 		{Kind: "memoria", Path: vault(caminhos.DirProcessos, p.Nome, triagem.ArquivoMemoria), Data: mem},
 		{Kind: "anticorpos", Path: vault(caminhos.DirProcessos, p.Nome, "anticorpos.json"), Data: ac},
-		{Kind: "manual", Path: docs("manuals", pr.ManualNome), Data: []byte(pr.Manual)},
-		{Kind: "livro", Path: docs("books", filepath.Join(p.Nome, "livro.json")), Data: pr.Livro},
 	}
 	if len(pr.DAGV5) > 0 {
 		files = append(files, PlannedFile{Kind: "dag_v5", Path: docs("dags", pr.DAGV5Nome), Data: pr.DAGV5})

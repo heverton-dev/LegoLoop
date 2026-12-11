@@ -233,7 +233,7 @@
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "2026-11-15T00:00:00Z",
@@ -662,6 +662,9 @@
       },
       "depends_on": [
         "n02_boot_e_descoberta"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n05_renderlint_e_design",
@@ -1210,6 +1213,9 @@
       "depends_on": [
         "n10_relatorio_consolidado"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n11_entrevista_correcao",
       "input_contracts": [
@@ -1291,6 +1297,9 @@
       },
       "depends_on": [
         "n11_entrevista_correcao"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n12_governanca_build",
@@ -1452,5 +1461,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

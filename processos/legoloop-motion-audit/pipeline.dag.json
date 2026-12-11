@@ -125,7 +125,7 @@
     },
     "enforcement_mode": "strict_executable_boundary",
     "hash_algorithm": "sha256",
-    "registry_version": "5.3.0"
+    "registry_version": "5.4.0"
   },
   "metadata": {
     "created_at": "2026-11-30T00:00:00Z",
@@ -194,6 +194,9 @@
         "max_input_tokens": 10000
       },
       "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n01_inventariar_biblioteca",
       "input_contracts": [],
@@ -270,6 +273,9 @@
       },
       "depends_on": [
         "n01_inventariar_biblioteca"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n02_diagnosticar_v1",
@@ -353,6 +359,9 @@
       "depends_on": [
         "n02_diagnosticar_v1"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n03_pesquisar_referencias_web",
       "input_contracts": [
@@ -434,6 +443,9 @@
       },
       "depends_on": [
         "n03_pesquisar_referencias_web"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n04_implementar_v2",
@@ -517,6 +529,9 @@
       "depends_on": [
         "n04_implementar_v2"
       ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
       "execution_type": "agentic_cluster",
       "id": "n05_avaliar_v2",
       "input_contracts": [
@@ -598,6 +613,9 @@
       },
       "depends_on": [
         "n05_avaliar_v2"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
       ],
       "execution_type": "agentic_cluster",
       "id": "n06_relatorio_auditoria",
@@ -759,5 +777,5 @@
     }
   },
   "status": "generated_from_process",
-  "version": "5.3.0"
+  "version": "5.4.0"
 }

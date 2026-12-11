@@ -32,15 +32,8 @@ func Iniciar(ctx context.Context, cfg Config, d Deps) (Resultado, error) {
 		return resultadoDe(fim), err
 	}
 	e.Origem = origem
-	if origem == OrigemProcesso {
-		if fim, err = obterProcessoEHashes(ctx, cfg, d, &e); err != nil || fim != nil {
-			return resultadoDe(fim), err
-		}
-	}
-	if origem == OrigemReversa {
-		if fim, err = obterDadosReversa(ctx, cfg, d, &e); err != nil || fim != nil {
-			return resultadoDe(fim), err
-		}
+	if fim, err = obterDadosDaOrigem(ctx, cfg, d, &e, origem); err != nil || fim != nil {
+		return resultadoDe(fim), err
 	}
 	modo, fim, err := obterModo(ctx, cfg, d)
 	if err != nil || fim != nil {
@@ -60,6 +53,17 @@ func Iniciar(ctx context.Context, cfg Config, d Deps) (Resultado, error) {
 		return Resultado{}, err
 	}
 	return Resultado{Escolha: &e}, nil
+}
+
+// obterDadosDaOrigem completa a escolha com os dados da origem Processo ou Reversa.
+func obterDadosDaOrigem(ctx context.Context, cfg Config, d Deps, e *Escolha, origem Origem) (*Resultado, error) {
+	switch origem {
+	case OrigemProcesso:
+		return obterProcessoEHashes(ctx, cfg, d, e)
+	case OrigemReversa:
+		return obterDadosReversa(ctx, cfg, d, e)
+	}
+	return nil, nil
 }
 
 func resultadoDe(fim *Resultado) Resultado {
@@ -117,34 +121,42 @@ func obterOrigem(ctx context.Context, cfg Config, d Deps) (Origem, *Resultado, e
 	return Origem(valor), fim, err
 }
 
-func obterDadosReversa(ctx context.Context, cfg Config, d Deps, e *Escolha) (*Resultado, error) {
-	alvo := strings.TrimSpace(cfg.AlvoReversa)
-	if alvo == "" {
-		v, fim, err := perguntar(ctx, d, Pergunta{
-			ID:    "alvo_reversa",
-			Texto: "Informe o caminho local, repositório GitHub ou URL do alvo para engenharia reversa:",
-		})
-		if err != nil || fim != nil {
-			return fim, err
-		}
-		alvo = v
+// alvoDaReversa devolve o alvo da configuração ou pergunta quando ele vem vazio.
+func alvoDaReversa(ctx context.Context, cfg Config, d Deps) (string, *Resultado, error) {
+	if alvo := strings.TrimSpace(cfg.AlvoReversa); alvo != "" {
+		return alvo, nil, nil
 	}
-	base := strings.TrimSpace(cfg.BaseLegalReversa)
-	if base == "" {
-		v, fim, err := perguntar(ctx, d, Pergunta{
-			ID:    "base_legal_reversa",
-			Texto: "Qual a base legal autorizada para analisar este alvo (Gate 1)?",
-			Opcoes: []Opcao{
-				{Valor: reversa.BaseSoftwareProprio, Rotulo: "software próprio / legado da empresa"},
-				{Valor: reversa.BaseInteroperabilidade, Rotulo: "interoperabilidade / licença autorizada"},
-				{Valor: reversa.BasePesquisaAutorizada, Rotulo: "pesquisa defensiva autorizada"},
-			},
-			Sugestao: reversa.BaseSoftwareProprio,
-		})
-		if err != nil || fim != nil {
-			return fim, err
-		}
-		base = v
+	return perguntar(ctx, d, Pergunta{
+		ID:    "alvo_reversa",
+		Texto: "Informe o caminho local, repositório GitHub ou URL do alvo para engenharia reversa:",
+	})
+}
+
+// baseLegalDaReversa devolve a base legal da configuração ou pergunta quando ela vem vazia.
+func baseLegalDaReversa(ctx context.Context, cfg Config, d Deps) (string, *Resultado, error) {
+	if base := strings.TrimSpace(cfg.BaseLegalReversa); base != "" {
+		return base, nil, nil
+	}
+	return perguntar(ctx, d, Pergunta{
+		ID:    "base_legal_reversa",
+		Texto: "Qual a base legal autorizada para analisar este alvo (Gate 1)?",
+		Opcoes: []Opcao{
+			{Valor: reversa.BaseSoftwareProprio, Rotulo: "software próprio / legado da empresa"},
+			{Valor: reversa.BaseInteroperabilidade, Rotulo: "interoperabilidade / licença autorizada"},
+			{Valor: reversa.BasePesquisaAutorizada, Rotulo: "pesquisa defensiva autorizada"},
+		},
+		Sugestao: reversa.BaseSoftwareProprio,
+	})
+}
+
+func obterDadosReversa(ctx context.Context, cfg Config, d Deps, e *Escolha) (*Resultado, error) {
+	alvo, fim, err := alvoDaReversa(ctx, cfg, d)
+	if err != nil || fim != nil {
+		return fim, err
+	}
+	base, fim, err := baseLegalDaReversa(ctx, cfg, d)
+	if err != nil || fim != nil {
+		return fim, err
 	}
 	tipo := strings.TrimSpace(cfg.TipoAlvoReversa)
 	if tipo == "" {

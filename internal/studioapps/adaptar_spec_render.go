@@ -147,11 +147,8 @@ func escreverSecaoCriterios(b *strings.Builder, grafo *dag.DAG, criterios []stri
 	}
 }
 
-func montarStudioAppJSON(grafo *dag.DAG, app studiodiscovery.AppOnda, categoria string) (string, error) {
-	versao := strings.TrimSpace(grafo.Version)
-	if versao == "" {
-		versao = "1.0.0"
-	}
+// operacoesDoApp lista as 2 operações fixas e 1 operação por nó do grafo.
+func operacoesDoApp(grafo *dag.DAG) []map[string]any {
 	ops := make([]map[string]any, 0, len(grafo.Nodes)+2)
 	ops = append(ops,
 		map[string]any{"id": "executar_processo", "method": "POST", "path": "/api/v1/execucoes", "summary": "Executa o Processo completo"},
@@ -166,6 +163,14 @@ func montarStudioAppJSON(grafo *dag.DAG, app studiodiscovery.AppOnda, categoria 
 			"summary": fmt.Sprintf("Executa a etapa %s (%s)", no.ID, rotuloNo(no)),
 		})
 	}
+	return ops
+}
+
+func montarStudioAppJSON(grafo *dag.DAG, app studiodiscovery.AppOnda, categoria string) (string, error) {
+	versao := strings.TrimSpace(grafo.Version)
+	if versao == "" {
+		versao = "1.0.0"
+	}
 	m := manifestoAppStudio{
 		Schema:     "studio-app/1",
 		Slug:       app.Slug,
@@ -175,7 +180,7 @@ func montarStudioAppJSON(grafo *dag.DAG, app studiodiscovery.AppOnda, categoria 
 		Tags:       []string{"legoloop", strings.ToLower(categoria), app.Slug},
 		API:        map[string]any{"base_path": "/api/v1", "health": "/health", "cookie": app.Cookie},
 		Scopes:     []string{"execucoes:read", "execucoes:write"},
-		Operations: ops,
+		Operations: operacoesDoApp(grafo),
 		Schemas: map[string]any{
 			"Execucao": map[string]any{"type": "object", "required": []string{"id", "status"}},
 		},

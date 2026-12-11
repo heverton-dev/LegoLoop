@@ -99,6 +99,7 @@ func entradaDeRouteV3(r routeV3) (processo.EntradaV5, error) {
 	}
 	e := processo.EntradaV5{
 		Nome: r.V5.ProcessoNome, Versao: r.V5.ProcessoVersao, Objetivo: r.V5.Objetivo, Dominio: r.V5.Dominio, Nivel: r.V5.Nivel, CriadoEm: criado,
+		VersaoDag: processo.VersaoDagGeradaV5,
 	}
 	for _, n := range r.Nodes {
 		if n.V5 == nil {

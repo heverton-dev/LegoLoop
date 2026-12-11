@@ -7,6 +7,8 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/heverton-dev/LegoLoop/internal/trava"
 )
 
 // SchemaMemoria é a versão do arquivo de memória de execução da onda.
@@ -139,35 +141,7 @@ func gravarMemoria(dirOnda string, m Memoria) error {
 	return os.Rename(tmp, cam)
 }
 
-// comTrava roda fn com a trava <MEMORIA.json>.lock (criação exclusiva). Trava com mais de 30 s é de agente
-// morto e é removida. Espera até 10 s.
-func comTrava(dirOnda string, fn func() error) (err error) {
-	if err := os.MkdirAll(dirOnda, 0o755); err != nil {
-		return err
-	}
-	trava := CaminhoMemoria(dirOnda) + ".lock"
-	prazo := time.Now().Add(10 * time.Second)
-	for {
-		f, errAbrir := os.OpenFile(trava, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0o600)
-		if errAbrir == nil {
-			defer func() { err = errors.Join(err, os.Remove(trava)) }()
-			if errFechar := f.Close(); errFechar != nil {
-				return errFechar
-			}
-			return fn()
-		}
-		if !errors.Is(errAbrir, os.ErrExist) {
-			return errAbrir
-		}
-		if info, errInfo := os.Stat(trava); errInfo == nil && time.Since(info.ModTime()) > 30*time.Second {
-			if errRem := os.Remove(trava); errRem != nil && !errors.Is(errRem, os.ErrNotExist) {
-				return errRem
-			}
-			continue
-		}
-		if time.Now().After(prazo) {
-			return fmt.Errorf("studioapps: trava da memória ocupada: %s", trava)
-		}
-		time.Sleep(10 * time.Millisecond)
-	}
+// comTrava roda fn com a trava <MEMORIA.json>.lock (pacote trava).
+func comTrava(dirOnda string, fn func() error) error {
+	return trava.Com(CaminhoMemoria(dirOnda)+".lock", fn)
 }

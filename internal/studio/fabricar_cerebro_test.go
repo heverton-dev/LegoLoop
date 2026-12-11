@@ -52,10 +52,10 @@ func TestStudioCerebro_OllamaSemRouterFabrica(t *testing.T) {
 		}
 		return nil
 	})
-	// 11 documentos desde o Sexteto completo do mandato AC-E03.1: INTERVIEW e REPORT
-	// entraram no plano e elevaram a contagem de 9 para 11.
-	if n != 11 {
-		t.Errorf("devia gravar os 11 documentos no projeto, gravou %d", n)
+	// 11 documentos desde o Sexteto completo do mandato AC-E03.1 (INTERVIEW e REPORT). No ciclo 12 o PDF do
+	// legoloop-dossie-pdf substituiu o manual e o livro (ordem D4 do usuário), e a contagem caiu para 9.
+	if n != 9 {
+		t.Errorf("devia gravar os 9 documentos no projeto, gravou %d", n)
 	}
 }
 

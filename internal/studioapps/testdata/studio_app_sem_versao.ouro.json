@@ -1,0 +1,65 @@
+{
+  "schema": "studio-app/1",
+  "slug": "app-ouro",
+  "name": "App Ouro",
+  "version": "1.0.0",
+  "category": "Marketing",
+  "tags": [
+    "legoloop",
+    "marketing",
+    "app-ouro"
+  ],
+  "api": {
+    "base_path": "/api/v1",
+    "cookie": "app_ouro_sessao",
+    "health": "/health"
+  },
+  "scopes": [
+    "execucoes:read",
+    "execucoes:write"
+  ],
+  "operations": [
+    {
+      "id": "executar_processo",
+      "method": "POST",
+      "path": "/api/v1/execucoes",
+      "summary": "Executa o Processo completo"
+    },
+    {
+      "id": "consultar_execucao",
+      "method": "GET",
+      "path": "/api/v1/execucoes/{id}",
+      "summary": "Consulta o estado da execução"
+    },
+    {
+      "id": "etapa_entrevista_inicial",
+      "method": "POST",
+      "path": "/api/v1/etapas/entrevista_inicial",
+      "summary": "Executa a etapa n01_entrevista (Entrevista inicial)"
+    },
+    {
+      "id": "etapa_n02_gerar",
+      "method": "POST",
+      "path": "/api/v1/etapas/n02_gerar",
+      "summary": "Executa a etapa n02_gerar (n02_gerar)"
+    }
+  ],
+  "schemas": {
+    "Execucao": {
+      "required": [
+        "id",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "mcp": {
+    "enabled": true,
+    "endpoint": "/mcp",
+    "transport": "http"
+  },
+  "codemode": {
+    "enabled": true,
+    "language": "go"
+  }
+}

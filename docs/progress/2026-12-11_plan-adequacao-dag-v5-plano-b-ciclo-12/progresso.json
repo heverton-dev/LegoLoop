@@ -1,0 +1,118 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-12.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-12.md",
+  "atualizado_em": "2026-12-11T13:44:06Z",
+  "resumo": {
+    "total": 6,
+    "aprovados": 6,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Regra de linter por artefato do no e testes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/processo/ \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/processo"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T13:41:51Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Etapas de PDF no fabricar e no ciclo e migracao dos dois Processos",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "bin/legoloop.exe dag linters --auditar | tail -n 1 | grep -q '^0 n'",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "processos"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T13:42:22Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Fabricar sem manual e livro",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/fabricar/ \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/fabricar"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T13:42:22Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "Baselines B1 a B3 e contagens das ondas",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/migrar/ \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F04.1"
+      ],
+      "atualizado_em": "2026-12-11T13:42:51Z"
+    },
+    {
+      "id": "TICK-05.1",
+      "epico": "E05",
+      "titulo": "Prova final do ciclo 12",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go run ./tools/funclen \u0026\u0026 go vet ./internal/... \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T13:43:18Z"
+    },
+    {
+      "id": "TICK-06.1",
+      "epico": "E06",
+      "titulo": "REPORT do ciclo 12",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s docs/reports/2026-12-11_REPORT_adequacao-dag-v5-plano-b-ciclo-12.md",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T13:44:06Z"
+    }
+  ]
+}

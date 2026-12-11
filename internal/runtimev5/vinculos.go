@@ -22,6 +22,7 @@ func Vinculos() []Vinculo {
 		{Nome: "circuit_breaker", Status: "implemented", Teste: "TestDisjuntor"},
 		{Nome: "retry_jitter", Status: "implemented", Teste: "TestEspera"},
 		{Nome: "structured_jsonl_audit_log", Status: "implemented", Teste: "TestAuditoria"},
+		{Nome: "deterministic_linters", Status: "implemented", Teste: "TestLintersBloqueiaNoPrimeiroErro"},
 		{Nome: "otel_exporter", Status: "deferred"},
 	}
 }

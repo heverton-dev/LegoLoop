@@ -31,3 +31,6 @@ func rodarSuite(t *testing.T, suite string, esperado int) {
 func TestSuiteBase(t *testing.T) { rodarSuite(t, "base-v5.3", 38) }
 
 func TestSuiteEndurecida(t *testing.T) { rodarSuite(t, "endurecida-go", 13) }
+
+// TestSuiteLinters cobre o achado A7 da v5.4 (linter determinístico em nó agêntico).
+func TestSuiteLinters(t *testing.T) { rodarSuite(t, "linters-v5.4", 7) }

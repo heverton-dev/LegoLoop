@@ -32,7 +32,10 @@ func TestCamposAceitos(t *testing.T) {
 		nome string
 		f    func(raiz map[string]any)
 	}{
-		{"versão 5.9.12", func(r map[string]any) { r["version"] = "5.9.12" }},
+		{"versão 5.9.12", func(r map[string]any) {
+			r["version"] = "5.9.12"
+			no(r, 1)["deterministic_linters"] = []any{"taxlinter"} // 5.4 ou maior exige o linter (A7)
+		}},
 		{"legacy_id texto", func(r map[string]any) { no(r, 1)["legacy_id"] = "TICK-1.1" }},
 		{"trigger cron", func(r map[string]any) { sub(r, "runtime_execution_policy")["trigger"] = map[string]any{"type": "cron"} }},
 		{"id de 3 dígitos", func(r map[string]any) {

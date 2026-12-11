@@ -105,6 +105,20 @@
       },
       "gate": "file_exists('processos/legoloop-fabricar/dag.json') && has_pattern('processos/legoloop-fabricar/dag.json', '^\\s*[\\{\\[]')",
       "depende": ["n06_sg_aprovacao"]
+    },
+    {
+      "id": "n08_dossie_pdf",
+      "titulo": "Dossiê PDF do Processo Fabricado",
+      "tipo": "skill",
+      "peca": "legoloop-dossie-pdf",
+      "consome": ["docs/dags/DAG.approved.json", "processos/legoloop-fabricar/dag.json"],
+      "produz": {
+        "caminho": "docs/dossies/DOSSIE.pdf",
+        "tipo": "dados",
+        "promete": true
+      },
+      "gate": "file_exists('docs/dossies/DOSSIE.pdf') && has_pattern('docs/dossies/DOSSIE.pdf', '^%PDF-')",
+      "depende": ["n07_projecao_cofre"]
     }
   ],
   "criado_em": "2026-11-20T12:04:00.0000000Z"

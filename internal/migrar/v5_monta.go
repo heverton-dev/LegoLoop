@@ -64,7 +64,7 @@ func MontarEntradaV5(d dag.DAG) (processo.EntradaV5, error) {
 	}
 	return processo.EntradaV5{
 		Nome: nomeProcessoDe(d), Versao: versao, Objetivo: objetivoDe(d), Dominio: "desconhecida",
-		Nivel: string(d.Nivel), CriadoEm: dataDe(d), Nos: nos,
+		Nivel: string(d.Nivel), CriadoEm: dataDe(d), Nos: nos, VersaoDag: processo.VersaoDagGeradaV5,
 	}, nil
 }
 
