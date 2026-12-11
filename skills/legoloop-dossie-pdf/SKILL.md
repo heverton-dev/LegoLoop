@@ -29,6 +29,7 @@ metadata:
 **Quando NÃO usar:** relatório do que rodou, resumo executivo curto, ou edição de DAG.
 
 - **Consumes:** uma DAG em JSON (o arquivo DAG do Processo em `processos/<slug>/`, `*.proposal.json`) e um `prosa.json` escrito por você.
+- **Formatos de DAG aceitos:** v5 (acervo atual) e o formato antigo (PROPOSTA com `clusters` em lista). Os dois scripts leem o v5 pelo adaptador `scripts/dag_v5.py`, que usa o nó antigo guardado em `runtime_binding.legacy_node`. DAG fora do v5 passa sem mudança.
 - **Produces:** `AAAA-MM-DD_DOSSIE_<slug>.pdf` mais `dados/<mesmo nome>.html` e `.raw.pdf`.
 - **Target Files:** o PDF final na pasta do projeto indicada pelo usuário; HTML e PDF bruto em `dados/` ao lado. Nada fora disso. A DAG é só leitura.
 
@@ -58,6 +59,8 @@ Formato exato dos campos que mais variam: `etapas` é lista de objetos `{"secao"
 O gerador normaliza variações comuns e imprime AVISO do que ignorou; formato irrecuperável termina com exit 2 e mensagem clara.
 O `prosa.json` deve ser JSON puro, sem texto antes ou depois. O gerador tolera a cerca de markdown ```json que modelos costumam colocar, mas não conte com isso.
 As etapas precisam cobrir exatamente todos os nós. O script recusa prosa incompleta (exit 2).
+No DAG v5 os ids dos nós são renumerados (`n01_entrevista` tem `legacy_id` `n00_entrevista`). A prosa casa com o id que o DAG lido traz. Se a prosa usar o `legacy_id`, o gerador troca pelo id v5 e imprime AVISO.
+Teste do adaptador: `python -I scripts/teste_dag_v5.py` (com `--acervo processos` confere todos os DAGs v5 do acervo).
 
 ### Glossário
 `modelos/glossario_base.json` traz 50 termos comuns do LegoLoop (DAG, nó, cluster, fan-in, fan-out, contrato IR, gate, linter, idempotência, hash, runtime e outros).

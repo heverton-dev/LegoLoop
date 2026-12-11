@@ -33,9 +33,15 @@ func coletarDAGsDoRepositorio(t *testing.T, raiz string) []string {
 	}, &lista)
 	// Arquivo .v5.json é DAG v5 (legoloop dag-v5): o parser legado o recusa por desenho; tools/route2dag o valida com ParseV5.
 	coletarPorFiltro(t, filepath.Join(raiz, "docs", "dags"), func(nome string) bool {
-		return strings.HasSuffix(nome, ".json") && !strings.HasSuffix(nome, ".v5.json")
+		return strings.HasSuffix(nome, ".json") && !strings.HasSuffix(nome, ".v5.json") && !ehInsumoDeDossie(nome)
 	}, &lista)
 	return lista
+}
+
+// ehInsumoDeDossie é verdadeiro para a PROPOSTA e a PROSA do skill legoloop-dossie-pdf.
+// Os dois arquivos moram em docs/dags/, mas não são DAG executável.
+func ehInsumoDeDossie(nome string) bool {
+	return strings.Contains(nome, "_PROPOSTA_DAG_") || strings.Contains(nome, "_PROSA_")
 }
 
 func coletarPorFiltro(t *testing.T, dir string, aceita func(string) bool, destino *[]string) {

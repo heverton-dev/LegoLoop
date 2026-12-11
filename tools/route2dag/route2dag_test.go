@@ -109,7 +109,10 @@ func TestDAGsDeDocsValidam(t *testing.T) {
 	if len(dEspelho.Nodes) != 56 {
 		t.Errorf("DAG espelho: nós = %d, esperado 56", len(dEspelho.Nodes))
 	}
-	arquivos, _ := filepath.Glob("../../docs/dags/*.json")
+	arquivos, err := arquivosDeDagEmDocs("../../docs/dags")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for _, f := range arquivos {
 		raw, err := os.ReadFile(f)
 		if err != nil {

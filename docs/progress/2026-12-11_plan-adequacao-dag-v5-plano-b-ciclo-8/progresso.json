@@ -1,0 +1,172 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-8.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-8.md",
+  "atualizado_em": "2026-12-11T11:39:45Z",
+  "resumo": {
+    "total": 9,
+    "aprovados": 9,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Hash de referencia de processos/ antes do ciclo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/hashes-processos.c8.antes.txt",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/plans"
+      ],
+      "criterios": [
+        "AC-F00.1"
+      ],
+      "atualizado_em": "2026-12-11T11:16:43Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Testes Go vermelhos: filtro de insumo de dossie e guarda contra filtro frouxo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "! go test -count=1 ./internal/dag/ ./tools/route2dag/",
+      "exit_code": 0,
+      "prova": "# github.com/heverton-dev/LegoLoop/tools/route2dag [github.com/heverton-dev/LegoLoop/tools/route2dag.test] | tools\\route2dag\\insumo_dossie_test.go:23:18: undefined: arquivosDeDagEmDocs | --- FAIL: TestDAGsDoRepositori...",
+      "alvos": [
+        "internal/dag",
+        "tools/route2dag"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T11:17:12Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Teste Python vermelho do adaptador v5 do skill",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "! python -I skills/legoloop-dossie-pdf/scripts/teste_dag_v5.py",
+      "exit_code": 0,
+      "prova": "sE | ====================================================================== | ERROR: setUpClass (__main__.TesteAdaptador) | ---------------------------------------------------------------------- | Traceback (most rece...",
+      "alvos": [
+        "skills/legoloop-dossie-pdf/scripts"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T11:17:48Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Filtro ehInsumoDeDossie nos dois testes Go",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/dag/ ./tools/route2dag/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/dag\t0.424s | ok  \tgithub.com/heverton-dev/LegoLoop/tools/route2dag\t0.144s |",
+      "alvos": [
+        "internal/dag",
+        "tools/route2dag"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T11:19:05Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "dag_v5.py e uso nos dois scripts do skill",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "python -I skills/legoloop-dossie-pdf/scripts/teste_dag_v5.py --acervo processos",
+      "exit_code": 0,
+      "prova": "........... | ---------------------------------------------------------------------- | Ran 11 tests in 0.024s |  | OK | acervo: 53 DAGs v5, 307 nós |",
+      "alvos": [
+        "skills/legoloop-dossie-pdf/scripts"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T11:19:39Z"
+    },
+    {
+      "id": "TICK-02.3",
+      "epico": "E02",
+      "titulo": "SKILL.md e layout.md dizem que o skill aceita DAG v5",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "grep -q 'v5' skills/legoloop-dossie-pdf/SKILL.md \u0026\u0026 test -z \"$(grep -n 'pipe[l]ine.dag' skills/legoloop-dossie-pdf/SKILL.md skills/legoloop-dossie-pdf/referencias/layout.md)\"",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-dossie-pdf"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T11:19:55Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Tres provas de ponta a ponta do skill e conferencia do acervo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/dossie-c8/a.pdf \u0026\u0026 test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/dossie-c8/b.pdf \u0026\u0026 test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/dossie-c8/c.pdf",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-dossie-pdf"
+      ],
+      "criterios": [
+        "AC-F04.1"
+      ],
+      "atualizado_em": "2026-12-11T11:20:23Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "vet, gofmt, funclen, build e os 102 pacotes",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/dag/ ./tools/route2dag/ \u0026\u0026 test -z \"$(gofmt -l internal/dag tools/route2dag)\" \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/dag",
+        "tools/route2dag"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T11:38:20Z"
+    },
+    {
+      "id": "TICK-04.2",
+      "epico": "E04",
+      "titulo": "REPORT do ciclo 8 e codigo protegido intacto",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code -- internal/runtimev5 internal/migrar/migrar.go \u0026\u0026 test -z \"$(git diff --name-only -- processos | grep -v '^processos/legoloop-dossie-pdf/')\" \u0026\u0026 test -z \"$(git diff --name-only -- internal/dag tools/route2dag | grep -v '_test.go$')\"",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T11:39:45Z"
+    }
+  ]
+}

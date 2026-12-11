@@ -33,6 +33,7 @@ O campo Motor tem quatro linhas: Quem executa, O que faz, Onde vive, Como entreg
 - Fonte 9,5 pt com uma ficha por página deu 26 páginas com espaço vazio. Com 8,5 pt e paddings de 3 px ficou em 16.
 - O rótulo "Regras e validações" quebra linha na coluna estreita. Contar rótulos por regex que tolera espaço.
 - A saída do `read_file` corta arquivo grande. Ler a DAG por script.
+- O DAG v5 tem `clusters` como mapa e nós sem `type` nem `context_out`. O gerador falhava em `for c in d['clusters']` (`'str' object has no attribute 'get'`). O adaptador `scripts/dag_v5.py` converte o v5 para a lista de clusters e para os nós antigos antes de qualquer leitura.
 - O padrão de região do glossador casou `<line>` do SVG como `<li>` e injetou definições no diagrama. Usar `<li` seguido de espaço ou `>`.
 - SVG com altura maior que a página é cortado pelo Chrome. Fixar `height` em mm no SVG.
 - O rodapé carimbado traz "SHA-256"; o verificador o remove antes de checar definições.

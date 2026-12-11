@@ -3,10 +3,21 @@
 # Novidades da 1.1: glossário com definição no primeiro uso, ficha em duas camadas, motor explicado
 # (quem, o que faz, onde vive, como entrega), exemplo por nó, seção de clusters e diagrama da DAG.
 # Uso: python -I gerar_dossie.py --dag DAG.json --prosa prosa.json --saida AAAA-MM-DD_DOSSIE_slug.pdf
-import argparse, collections, datetime, hashlib, html, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, collections, datetime, hashlib, html, importlib.util, json, os, re, shutil, subprocess, sys, tempfile
 import fitz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+
+
+def carregar_dag_v5():
+    # python -I não importa arquivo vizinho: carrega o adaptador por caminho, sem criar __pycache__
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location('dag_v5', os.path.join(AQUI, 'dag_v5.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 CHROMES = ['C:/Program Files/Google/Chrome/Application/chrome.exe',
            'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
            '/usr/bin/google-chrome', '/usr/bin/chromium', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome']
@@ -156,10 +167,12 @@ def main():
 
     raw_bytes = open(a.dag, 'rb').read()
     SHA = hashlib.sha256(raw_bytes).hexdigest()
-    d = json.loads(raw_bytes.decode('utf-8'))
+    DV5 = carregar_dag_v5()
+    d = DV5.adaptar(json.loads(raw_bytes.decode('utf-8')))
     P = ler_json(a.prosa)
     avisos = []
     normalizar(P, avisos)
+    avisos += DV5.ajustar_prosa(P, d)
     for x in avisos:
         print('AVISO:', x)
     NOS = d['nodes']

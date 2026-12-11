@@ -1,9 +1,18 @@
 # Verifica o dossiê gerado, por texto e geometria (não por imagem). Versão 1.1.
 # Uso: python -I verificar_dossie.py DOSSIE.pdf DAG.json [prosa.json]  (exit 0 = tudo certo)
-import json, os, re, sys
+import importlib.util, json, os, re, sys
 import fitz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+
+
+def carregar_dag_v5():
+    # python -I não importa arquivo vizinho: carrega o adaptador por caminho, sem criar __pycache__
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location('dag_v5', os.path.join(AQUI, 'dag_v5.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 ROTULOS = ['Em uma frase', 'O que recebe', 'Gatilho', 'Como processa', 'Dependências', 'Motor', 'Regras e validações',
            'Linters', 'Gate da Etapa', 'O que entrega', 'No processo atual']
 # termos técnicos que nunca podem aparecer sem entrada no glossário
@@ -30,7 +39,7 @@ def rx_termo(t):
 def main():
     pdf, dag = sys.argv[1], sys.argv[2]
     prosa = ler_json(sys.argv[3]) if len(sys.argv) > 3 else {}
-    d = json.load(open(dag, encoding='utf-8'))
+    d = carregar_dag_v5().adaptar(json.load(open(dag, encoding='utf-8')))
     nos = d['nodes']
     doc = fitz.open(pdf)
     total = len(doc)
