@@ -28,7 +28,7 @@ metadata:
 **Quando usar:** o humano quer entender um processo antes de lapidá-lo ou fabricá-lo, nó a nó, com a mesma ficha em todos os nós. O texto serve a quem nunca viu uma DAG e a quem a projetou.
 **Quando NÃO usar:** relatório do que rodou, resumo executivo curto, ou edição de DAG.
 
-- **Consumes:** uma DAG em JSON (`pipeline.dag.json`, `*.proposal.json`) e um `prosa.json` escrito por você.
+- **Consumes:** uma DAG em JSON (o arquivo DAG do Processo em `processos/<slug>/`, `*.proposal.json`) e um `prosa.json` escrito por você.
 - **Produces:** `AAAA-MM-DD_DOSSIE_<slug>.pdf` mais `dados/<mesmo nome>.html` e `.raw.pdf`.
 - **Target Files:** o PDF final na pasta do projeto indicada pelo usuário; HTML e PDF bruto em `dados/` ao lado. Nada fora disso. A DAG é só leitura.
 
@@ -44,20 +44,20 @@ metadata:
 Capa com números. Como ler. Mapa visual da DAG numa página (paradas humanas em destaque, laços marcados). Clusters com o que cada equipe e cada especialista faz. Contratos com o que cada um é e quem o produz. Uma ficha por nó. Leitura para a decisão. Glossário final.
 
 ### Ficha de cada nó
-Em uma frase (leigo), O que recebe, Gatilho (com fan-in e fan-out explicados), Como processa, Dependências, Motor (quem executa, o que faz, onde vive, como entrega), Regras e validações, Linters, Gate da fase, O que entrega, Exemplo ilustrativo, No processo atual, Aprofundando (especialista) e Atenção.
+Em uma frase (leigo), O que recebe, Gatilho (com fan-in e fan-out explicados), Como processa, Dependências, Motor (quem executa, o que faz, onde vive, como entrega), Regras e validações, Linters, Gate da Etapa, O que entrega, Exemplo ilustrativo, No processo atual, Aprofundando (especialista) e Atenção.
 
 ### Divisão de trabalho
 O script monta o que a DAG já diz: gatilho, dependências, onde o motor vive, regras, contrato, entrega, gate em código e o mapa.
 Você escreve só o que a DAG não diz, no `prosa.json`.
 Por nó: `como` (obrigatório), `leigo`, `aprofundando`, `exemplo` (`entra` e `sai`), `motor` (`faz`, `onde`, `como`), `gate` (em português), `atual`, `atencao`, `regras`, `linters`.
-No topo: `titulo`, `marca`, `subtitulo`, `comparado_com`, `cabecalho_direita`, `clusters` (id para nome), `clusters_explica`, `especialistas` (id para o que faz), `contratos_explica`, `glossario` (termos extras), `fases`, `decisoes`, `regras_globais`, `limite`, `aviso`.
+No topo: `titulo`, `marca`, `subtitulo`, `comparado_com`, `cabecalho_direita`, `clusters` (id para nome), `clusters_explica`, `especialistas` (id para o que faz), `contratos_explica`, `glossario` (termos extras), `etapas`, `decisoes`, `regras_globais`, `limite`, `aviso`.
 O exemplo completo, com 23 nós reais, está em `modelos/prosa.exemplo-dag-v3.json`. Copie e troque o conteúdo.
-Formato exato dos campos que mais variam: `fases` é lista de objetos `{"secao": "SEÇÃO 02 · FASE 1", "titulo": "...", "resumo": "...", "nos": ["n00_..."]}`.
+Formato exato dos campos que mais variam: `etapas` é lista de objetos `{"secao": "SEÇÃO 02 · ETAPA 1", "titulo": "...", "resumo": "...", "nos": ["n00_..."]}`.
 `clusters`, `clusters_explica`, `especialistas`, `contratos_explica` e `glossario` são objetos de id para texto, nunca texto corrido.
 `glossario` mapeia termo para `{"curto": "...", "longo": "..."}`. `decisoes` é lista de `{"titulo": "...", "texto": "..."}`. `exemplo` é `{"entra": "...", "sai": "..."}`.
 O gerador normaliza variações comuns e imprime AVISO do que ignorou; formato irrecuperável termina com exit 2 e mensagem clara.
 O `prosa.json` deve ser JSON puro, sem texto antes ou depois. O gerador tolera a cerca de markdown ```json que modelos costumam colocar, mas não conte com isso.
-As fases precisam cobrir exatamente todos os nós. O script recusa prosa incompleta (exit 2).
+As etapas precisam cobrir exatamente todos os nós. O script recusa prosa incompleta (exit 2).
 
 ### Glossário
 `modelos/glossario_base.json` traz 50 termos comuns do LegoLoop (DAG, nó, cluster, fan-in, fan-out, contrato IR, gate, linter, idempotência, hash, runtime e outros).
@@ -66,7 +66,7 @@ Termo que aparece só em rótulo, mapa ou código entra no glossário com a marc
 Termo novo do seu domínio entra em `glossario` do `prosa.json`, com `curto` (até 20 palavras), `longo` (com analogia) e `variantes` opcionais.
 Escreva sempre `curto` para um leigo e `longo` com uma analogia do dia a dia.
 
-### Nós do processo (`processos/legoloop-dossie-pdf/pipeline.dag.json`)
+### Nós do processo (DAG em `processos/legoloop-dossie-pdf/`)
 - `n01_prosa` (Escrever o prosa.json a partir da DAG): o agente lê a DAG e escreve a prosa.
 - `n02_gerar_pdf` (Gerar e verificar o PDF): `gerar_dossie.py` gera o PDF e roda `verificar_dossie.py` no fim.
 - `n03_aprovacao` (Aprovação humana do PDF): Stop-Gate; o humano abre o PDF e aprova.

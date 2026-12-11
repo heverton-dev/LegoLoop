@@ -320,12 +320,125 @@
       }
     },
     {
+      "command": [
+        "test",
+        "-f",
+        "processos/legoloop-dossie-pdf/pipeline.dag.v5.json"
+      ],
+      "context_in": [
+        "processos/legoloop-dossie-pdf",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-plano-b-ciclo-6.md"
+      ],
+      "context_out": [
+        "processos/legoloop-dossie-pdf"
+      ],
+      "depends_on": [
+        "TICK-01.3"
+      ],
+      "id": "TICK-01.4",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 300,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 8000
+      },
+      "name": "tick_01_4",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/TICK-01.4.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('processos/legoloop-dossie-pdf')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "low",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-fast"
+      },
+      "spec_ref": "AC-F01.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "test -f processos/legoloop-dossie-pdf/pipeline.dag.v5.json"
+      }
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/migrar/"
+      ],
+      "context_in": [
+        "internal/migrar",
+        "docs/specs/2026-12-10_SPEC_adequacao-dag-v5-plano-b-ciclo-6.md"
+      ],
+      "context_out": [
+        "internal/migrar"
+      ],
+      "depends_on": [
+        "TICK-01.4"
+      ],
+      "id": "TICK-01.5",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_01_5",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-01.5.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/migrar')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-F01.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/migrar/"
+      }
+    },
+    {
       "depends_on": [
         "TICK-00.1",
         "TICK-00.2",
         "TICK-01.1",
         "TICK-01.2",
-        "TICK-01.3"
+        "TICK-01.3",
+        "TICK-01.4",
+        "TICK-01.5"
       ],
       "id": "SG-E01",
       "isolation": {
@@ -362,7 +475,7 @@
         "processos"
       ],
       "depends_on": [
-        "TICK-01.3",
+        "TICK-01.5",
         "SG-E01"
       ],
       "id": "TICK-02.1",
@@ -705,8 +818,8 @@
   },
   "upstream_signatures": {
     "intent": "a9ac78449f2859aa4a52f602fc59c2b3110ab67509af0a0ce9416d2ed73f5dca",
-    "plan": "2c6ea22a8607c17ae56023abf97f8d880069358aa793b3e4046684393be848ea",
-    "spec": "bc78ffda7b6c888baed99a72fcdedefdf5549363419fde1b564a45628d6d99ba"
+    "plan": "a2cb40e1f6c233e15a579c039ee94423dc41e4b7e7383df9d37a428f4da45ce5",
+    "spec": "84d7bf2ee32eb95bf72e8c79db760a4957d3f67ece2dbe6bd3b1603eda91f838"
   },
   "version": "1.0.0"
 }

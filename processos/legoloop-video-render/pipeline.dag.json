@@ -1,246 +1,577 @@
 {
-  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
-  "date": "2026-11-27",
-  "description": "Composto legoloop-video-render: orquestra voz, timeline, mix e cortes por subprocesso.",
-  "execution_strategy": {
-    "concurrency": {
-      "harness_capability": "subagent_cli_isolated",
-      "max_parallel_subagents": 1,
-      "mode": "sequential"
-    },
-    "default_isolation": {
-      "executor": "orchestrix_hermetic",
-      "subagents_allowed": false,
-      "workspace": "local"
-    },
-    "default_timeout_sec": 300,
-    "max_parallel_workers": 1,
-    "rollback_on_failure": "abort_and_pause",
-    "rollback_policy": {
-      "action": "abort_and_pause",
-      "commit_on_node_pass": false,
-      "git_strategy": "none",
-      "preserve_artifacts": true
-    },
-    "supervision_level": "micro",
-    "tdd_enforced": true
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
   },
-  "id": "legoloop-video-render",
-  "name": "legoloop-video-render",
+  "dag_id": "legoloop-video-render-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01Sub01VozIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02Sub02TimelineIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01Sub01VozIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03Sub03MixIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02Sub02TimelineIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04Sub04CortesIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03Sub03MixIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.3.0"
+  },
+  "metadata": {
+    "created_at": "2026-11-27T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-11-27",
+      "description": "Composto legoloop-video-render: orquestra voz, timeline, mix e cortes por subprocesso.",
+      "execution_strategy": {
+        "concurrency": {
+          "harness_capability": "subagent_cli_isolated",
+          "max_parallel_subagents": 1,
+          "mode": "sequential"
+        },
+        "default_isolation": {
+          "executor": "orchestrix_hermetic",
+          "subagents_allowed": false,
+          "workspace": "local"
+        },
+        "default_timeout_sec": 300,
+        "max_parallel_workers": 1,
+        "rollback_on_failure": "abort_and_pause",
+        "rollback_policy": {
+          "action": "abort_and_pause",
+          "commit_on_node_pass": false,
+          "git_strategy": "none",
+          "preserve_artifacts": true
+        },
+        "supervision_level": "micro",
+        "tdd_enforced": true
+      },
+      "id": "legoloop-video-render",
+      "name": "legoloop-video-render",
+      "node_order": [
+        "sub01_voz",
+        "sub02_timeline",
+        "sub03_mix",
+        "sub04_cortes"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {
+        "intent": "docs/intents/2026-11-25_INTENT_APROVADA_DIORAMA_RENDER.md",
+        "plan": "docs/plans/2026-11-25_PLAN_APROVADO_DIORAMA_RENDER.md",
+        "route": "docs/routes/2026-11-25_ROUTE_LEGOLOOP_DIORAMA_RENDER.json",
+        "spec": "docs/specs/2026-11-25_SPEC_APROVADA_DIORAMA_RENDER.md"
+      },
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-video-render",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
   "nodes": [
     {
-      "context_in": [
-        "script.json"
-      ],
-      "context_out": [
-        "voz.mp3"
-      ],
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [],
-      "execution": {
-        "mode": "isolated"
-      },
-      "id": "sub01_voz",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 600
-      },
+      "execution_type": "subprocess_call",
+      "id": "n01_sub01_voz",
+      "input_contracts": [],
+      "legacy_id": "sub01_voz",
       "name": "Subprocesso sintetizacao de voz neural",
-      "nature": "micro",
-      "output": {
-        "artifact": "voz.mp3",
-        "gate": "file_exists('voz.mp3')"
+      "output_contracts": [
+        "N01Sub01VozIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('voz.mp3')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "legoloop-video-render-voz",
-      "rollback_strategy": "abort_and_pause",
-      "routing": {
-        "effort": "medium",
-        "fallback": "haiku",
-        "harness": "claude",
-        "mode": "suggested",
-        "model": "sonnet",
-        "via": "9router"
+      "runtime_binding": {
+        "artifact_path": "voz.mp3",
+        "legacy_node": {
+          "context_in": [
+            "script.json"
+          ],
+          "context_out": [
+            "voz.mp3"
+          ],
+          "depends_on": [],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "sub01_voz",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 600
+          },
+          "name": "Subprocesso sintetizacao de voz neural",
+          "nature": "micro",
+          "output": {
+            "artifact": "voz.mp3",
+            "gate": "file_exists('voz.mp3')"
+          },
+          "ref": "legoloop-video-render-voz",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "9router"
+          },
+          "spec_ref": "AC-E02.1",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "subprocesso",
+          "verification": {
+            "gate": "file_exists('voz.mp3')"
+          }
+        },
+        "script_ref": "legoloop-video-render-voz",
+        "status": "requires_runtime_adapter"
       },
-      "spec_ref": "AC-E02.1",
-      "status": "pending",
-      "timeout_sec": 600,
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "subprocesso",
-      "verification": {
-        "gate": "file_exists('voz.mp3')"
-      }
+      "wave": 0
     },
     {
-      "context_in": [
-        "voz.mp3",
-        "cenas.json"
-      ],
-      "context_out": [
-        "timeline.json"
-      ],
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [
-        "sub01_voz"
+        "n01_sub01_voz"
       ],
-      "execution": {
-        "mode": "isolated"
-      },
-      "id": "sub02_timeline",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 600
-      },
+      "execution_type": "subprocess_call",
+      "id": "n02_sub02_timeline",
+      "input_contracts": [
+        "N01Sub01VozIR@1.0.0"
+      ],
+      "legacy_id": "sub02_timeline",
       "name": "Subprocesso composicao de timeline e cortes",
-      "nature": "micro",
-      "output": {
-        "artifact": "timeline.json",
-        "gate": "file_exists('timeline.json')"
+      "output_contracts": [
+        "N02Sub02TimelineIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('timeline.json')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "legoloop-video-render-timeline",
-      "rollback_strategy": "abort_and_pause",
-      "routing": {
-        "effort": "medium",
-        "fallback": "haiku",
-        "harness": "claude",
-        "mode": "suggested",
-        "model": "sonnet",
-        "via": "9router"
+      "runtime_binding": {
+        "artifact_path": "timeline.json",
+        "legacy_node": {
+          "context_in": [
+            "voz.mp3",
+            "cenas.json"
+          ],
+          "context_out": [
+            "timeline.json"
+          ],
+          "depends_on": [
+            "sub01_voz"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "sub02_timeline",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 600
+          },
+          "name": "Subprocesso composicao de timeline e cortes",
+          "nature": "micro",
+          "output": {
+            "artifact": "timeline.json",
+            "gate": "file_exists('timeline.json')"
+          },
+          "ref": "legoloop-video-render-timeline",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "9router"
+          },
+          "spec_ref": "AC-E02.1",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "subprocesso",
+          "verification": {
+            "gate": "file_exists('timeline.json')"
+          }
+        },
+        "script_ref": "legoloop-video-render-timeline",
+        "status": "requires_runtime_adapter"
       },
-      "spec_ref": "AC-E02.1",
-      "status": "pending",
-      "timeout_sec": 600,
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "subprocesso",
-      "verification": {
-        "gate": "file_exists('timeline.json')"
-      }
+      "wave": 1
     },
     {
-      "context_in": [
-        "timeline.json"
-      ],
-      "context_out": [
-        "mix.mp3"
-      ],
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [
-        "sub02_timeline"
+        "n02_sub02_timeline"
       ],
-      "execution": {
-        "mode": "isolated"
-      },
-      "id": "sub03_mix",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 600
-      },
+      "execution_type": "subprocess_call",
+      "id": "n03_sub03_mix",
+      "input_contracts": [
+        "N02Sub02TimelineIR@1.0.0"
+      ],
+      "legacy_id": "sub03_mix",
       "name": "Subprocesso renderizacao de video e mixagem",
-      "nature": "micro",
-      "output": {
-        "artifact": "mix.mp3",
-        "gate": "file_exists('mix.mp3')"
+      "output_contracts": [
+        "N03Sub03MixIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('mix.mp3')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "legoloop-video-render-mix",
-      "rollback_strategy": "abort_and_pause",
-      "routing": {
-        "effort": "medium",
-        "fallback": "haiku",
-        "harness": "claude",
-        "mode": "suggested",
-        "model": "sonnet",
-        "via": "9router"
+      "runtime_binding": {
+        "artifact_path": "mix.mp3",
+        "legacy_node": {
+          "context_in": [
+            "timeline.json"
+          ],
+          "context_out": [
+            "mix.mp3"
+          ],
+          "depends_on": [
+            "sub02_timeline"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "sub03_mix",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 600
+          },
+          "name": "Subprocesso renderizacao de video e mixagem",
+          "nature": "micro",
+          "output": {
+            "artifact": "mix.mp3",
+            "gate": "file_exists('mix.mp3')"
+          },
+          "ref": "legoloop-video-render-mix",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "9router"
+          },
+          "spec_ref": "AC-E02.1",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "subprocesso",
+          "verification": {
+            "gate": "file_exists('mix.mp3')"
+          }
+        },
+        "script_ref": "legoloop-video-render-mix",
+        "status": "requires_runtime_adapter"
       },
-      "spec_ref": "AC-E02.1",
-      "status": "pending",
-      "timeout_sec": 600,
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "subprocesso",
-      "verification": {
-        "gate": "file_exists('mix.mp3')"
-      }
+      "wave": 2
     },
     {
-      "context_in": [
-        "timeline.json"
-      ],
-      "context_out": [
-        "renders/shorts/corte_01.mp4"
-      ],
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [
-        "sub03_mix"
+        "n03_sub03_mix"
       ],
-      "execution": {
-        "mode": "isolated"
-      },
-      "id": "sub04_cortes",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 600
-      },
+      "execution_type": "subprocess_call",
+      "id": "n04_sub04_cortes",
+      "input_contracts": [
+        "N03Sub03MixIR@1.0.0"
+      ],
+      "legacy_id": "sub04_cortes",
       "name": "Subprocesso geracao de cortes verticais 9:16",
-      "nature": "micro",
-      "output": {
-        "artifact": "renders/shorts/corte_01.mp4",
-        "gate": "file_exists('renders/shorts/corte_01.mp4')"
+      "output_contracts": [
+        "N04Sub04CortesIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('renders/shorts/corte_01.mp4')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "legoloop-video-render-cortes",
-      "rollback_strategy": "abort_and_pause",
-      "routing": {
-        "effort": "medium",
-        "fallback": "haiku",
-        "harness": "claude",
-        "mode": "suggested",
-        "model": "sonnet",
-        "via": "9router"
+      "runtime_binding": {
+        "artifact_path": "renders/shorts/corte_01.mp4",
+        "legacy_node": {
+          "context_in": [
+            "timeline.json"
+          ],
+          "context_out": [
+            "renders/shorts/corte_01.mp4"
+          ],
+          "depends_on": [
+            "sub03_mix"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "sub04_cortes",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 600
+          },
+          "name": "Subprocesso geracao de cortes verticais 9:16",
+          "nature": "micro",
+          "output": {
+            "artifact": "renders/shorts/corte_01.mp4",
+            "gate": "file_exists('renders/shorts/corte_01.mp4')"
+          },
+          "ref": "legoloop-video-render-cortes",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "medium",
+            "fallback": "haiku",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "9router"
+          },
+          "spec_ref": "AC-E02.1",
+          "status": "pending",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "subprocesso",
+          "verification": {
+            "gate": "file_exists('renders/shorts/corte_01.mp4')"
+          }
+        },
+        "script_ref": "legoloop-video-render-cortes",
+        "status": "requires_runtime_adapter"
       },
-      "spec_ref": "AC-E02.1",
-      "status": "pending",
-      "timeout_sec": 600,
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "subprocesso",
-      "verification": {
-        "gate": "file_exists('renders/shorts/corte_01.mp4')"
-      }
+      "wave": 3
     }
   ],
-  "schema_version": 2,
-  "trigger": {
-    "type": "manual"
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
   },
-  "upstream_signatures": {
-    "intent": "docs/intents/2026-11-25_INTENT_APROVADA_DIORAMA_RENDER.md",
-    "plan": "docs/plans/2026-11-25_PLAN_APROVADO_DIORAMA_RENDER.md",
-    "route": "docs/routes/2026-11-25_ROUTE_LEGOLOOP_DIORAMA_RENDER.json",
-    "spec": "docs/specs/2026-11-25_SPEC_APROVADA_DIORAMA_RENDER.md"
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 4 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 4 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Composto legoloop-video-render: orquestra voz, timeline, mix e cortes por subprocesso."
   },
-  "version": "1.0.0"
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n04_sub04_cortes"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.3.0"
 }

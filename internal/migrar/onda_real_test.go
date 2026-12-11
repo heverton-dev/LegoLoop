@@ -86,8 +86,8 @@ func TestOndaUmV5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 31 {
-		t.Fatalf("a onda 1 deveria ter 31 Processos, veio %d", len(slugs))
+	if len(slugs) != 32 {
+		t.Fatalf("a onda 1 deveria ter 32 Processos (31 + legoloop-fabricar, que deixou de ser piloto), veio %d", len(slugs))
 	}
 	for _, slug := range slugs {
 		provarGravado(t, slug)

@@ -5,7 +5,7 @@ Referência visual: `dossie_enterprise_you-music.pdf` (A4 retrato, 6 páginas).
 ## Página e tipografia
 - A4 retrato, margens 20/14/17/14 mm. Texto de 8,5 pt, entrelinha 1,3.
 - Fontes: Segoe UI (texto), Consolas (código).
-- Título da capa 30 pt; título de fase 16 pt; rótulos de ficha 7,2 pt em maiúsculas.
+- Título da capa 30 pt; título de Etapa 16 pt; rótulos de ficha 7,2 pt em maiúsculas.
 - Definição de termo no texto: itálico 7,8 pt em verde-azulado, entre parênteses, logo após a primeira ocorrência.
 
 ## Paleta
@@ -20,13 +20,13 @@ Referência visual: `dossie_enterprise_you-music.pdf` (A4 retrato, 6 páginas).
 3. Mapa do processo: SVG numa página, nós por camadas de dependência, paradas humanas em verde-água, grupos de agentes em branco, scripts em cinza, laço anotado.
 4. Clusters: tabela com o que cada equipe faz, o líder e cada especialista explicado.
 5. Contratos: o que cada um é, campos obrigatórios e produtores.
-6. Uma seção por fase, com as fichas dos nós (sem corte entre páginas).
+6. Uma seção por Etapa, com as fichas dos nós (sem corte entre páginas).
 7. Leitura para a decisão e limite do dossiê.
 8. Glossário: termo, frase curta e explicação com analogia.
 9. Página 2 em diante: cabeçalho "LEGO LOOP · DOSSIÊ DE PROCESSO" e rodapé com SHA-256 e "Página N de M".
 
 ## Ficha de cada nó (11 campos fixos, mais Exemplo, Aprofundando e Atenção quando houver)
-Em uma frase, O que recebe, Gatilho, Como processa, Dependências, Motor, Regras e validações, Linters, Gate da fase, O que entrega, No processo atual.
+Em uma frase, O que recebe, Gatilho, Como processa, Dependências, Motor, Regras e validações, Linters, Gate da Etapa, O que entrega, No processo atual.
 O campo Motor tem quatro linhas: Quem executa, O que faz, Onde vive, Como entrega.
 
 ## Lições

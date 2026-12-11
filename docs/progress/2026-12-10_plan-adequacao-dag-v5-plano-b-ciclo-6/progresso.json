@@ -2,14 +2,14 @@
   "schema": "progresso.v1",
   "iniciativa": "2026-12-10_PLAN_adequacao-dag-v5-plano-b-ciclo-6.md",
   "plano": "docs/plans/2026-12-10_PLAN_adequacao-dag-v5-plano-b-ciclo-6.md",
-  "atualizado_em": "2026-12-10T23:01:17Z",
+  "atualizado_em": "2026-12-11T10:02:04Z",
   "resumo": {
-    "total": 10,
-    "aprovados": 4,
-    "em_andamento": 1,
+    "total": 12,
+    "aprovados": 12,
+    "em_andamento": 0,
     "reprovados": 0,
     "bloqueados": 0,
-    "pendentes": 5
+    "pendentes": 0
   },
   "tickets": [
     {
@@ -20,14 +20,14 @@
       "responsavel": "claude",
       "comando": "go test -count=1 -run TestBaselineB3 ./internal/migrar/",
       "exit_code": 0,
-      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.099s |",
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.093s |",
       "alvos": [
         "internal/migrar/testdata/baseline_b3.txt"
       ],
       "criterios": [
         "AC-F00.1"
       ],
-      "atualizado_em": "2026-12-10T22:57:39Z"
+      "atualizado_em": "2026-12-11T09:03:17Z"
     },
     {
       "id": "TICK-00.2",
@@ -37,14 +37,14 @@
       "responsavel": "claude",
       "comando": "go test -count=1 -run TestBaselineB3 ./internal/migrar/",
       "exit_code": 0,
-      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.100s |",
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.089s |",
       "alvos": [
         "processos"
       ],
       "criterios": [
         "AC-F00.2"
       ],
-      "atualizado_em": "2026-12-10T22:57:40Z"
+      "atualizado_em": "2026-12-11T09:03:18Z"
     },
     {
       "id": "TICK-01.1",
@@ -54,14 +54,14 @@
       "responsavel": "claude",
       "comando": "go test -count=1 ./internal/cli/",
       "exit_code": 0,
-      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t70.793s |",
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/cli\t56.966s |",
       "alvos": [
         "internal/cli"
       ],
       "criterios": [
         "AC-F01.1"
       ],
-      "atualizado_em": "2026-12-10T22:59:31Z"
+      "atualizado_em": "2026-12-11T09:33:07Z"
     },
     {
       "id": "TICK-01.2",
@@ -71,7 +71,7 @@
       "responsavel": "claude",
       "comando": "go test -count=1 ./internal/studioapps/ ./internal/artefato/",
       "exit_code": 0,
-      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t4.073s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/artefato\t0.043s |",
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/studioapps\t4.165s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/artefato\t0.050s |",
       "alvos": [
         "internal/studioapps",
         "internal/artefato"
@@ -79,17 +79,17 @@
       "criterios": [
         "AC-F01.1"
       ],
-      "atualizado_em": "2026-12-10T23:01:10Z"
+      "atualizado_em": "2026-12-11T09:04:40Z"
     },
     {
       "id": "TICK-01.3",
       "epico": "E01",
       "titulo": "internal/espinha, internal/golden e internal/processo nos dois estados",
-      "estado": "IN_PROGRESS",
+      "estado": "PASSED",
       "responsavel": "claude",
       "comando": "go test -count=1 ./internal/espinha/ ./internal/golden/ ./internal/processo/",
-      "exit_code": -1,
-      "prova": "",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/espinha\t16.110s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/golden\t0.044s | ok  \tgithub.com/heverton-dev/LegoLoop/internal/processo\t2.794s |",
       "alvos": [
         "internal/espinha",
         "internal/golden",
@@ -98,67 +98,101 @@
       "criterios": [
         "AC-F01.1"
       ],
-      "atualizado_em": "2026-12-10T23:01:17Z"
+      "atualizado_em": "2026-12-11T09:34:11Z"
+    },
+    {
+      "id": "TICK-01.4",
+      "epico": "E01",
+      "titulo": "Gravar o v5 e os ids do legoloop-dossie-pdf (Processo novo, incluido no ciclo por decisao do usuario)",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -f processos/legoloop-dossie-pdf/pipeline.dag.v5.json \u0026\u0026 test -f processos/legoloop-dossie-pdf/ids.v5.json",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "processos/legoloop-dossie-pdf"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T09:12:17Z"
+    },
+    {
+      "id": "TICK-01.5",
+      "epico": "E01",
+      "titulo": "internal/migrar: testes e baselines B1 a B3 para 53 Processos gravados, nos dois estados",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t55.102s |",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T09:15:38Z"
     },
     {
       "id": "TICK-02.1",
       "epico": "E02",
-      "titulo": "Lote onda 1: swap de 31 Processos com prova",
-      "estado": "PENDING",
-      "responsavel": "",
+      "titulo": "Lote onda 1: swap dos Processos da onda 1 com prova",
+      "estado": "PASSED",
+      "responsavel": "claude",
       "comando": "go test -count=1 ./internal/migrar/",
-      "exit_code": -1,
-      "prova": "",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t57.486s |",
       "alvos": [
         "processos"
       ],
       "criterios": [
         "AC-F02.1"
       ],
-      "atualizado_em": "2026-12-10T22:57:34Z"
+      "atualizado_em": "2026-12-11T09:45:27Z"
     },
     {
       "id": "TICK-02.2",
       "epico": "E02",
-      "titulo": "Lote onda 2: swap de 8 Processos com prova",
-      "estado": "PENDING",
-      "responsavel": "",
+      "titulo": "Lote onda 2: swap dos Processos da onda 2 com prova",
+      "estado": "PASSED",
+      "responsavel": "claude",
       "comando": "go test -count=1 ./internal/migrar/",
-      "exit_code": -1,
-      "prova": "",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t57.458s |",
       "alvos": [
         "processos"
       ],
       "criterios": [
         "AC-F02.2"
       ],
-      "atualizado_em": "2026-12-10T22:57:34Z"
+      "atualizado_em": "2026-12-11T09:52:52Z"
     },
     {
       "id": "TICK-02.3",
       "epico": "E02",
-      "titulo": "Lote onda 3: swap de 12 Processos com prova",
-      "estado": "PENDING",
-      "responsavel": "",
+      "titulo": "Lote onda 3: swap dos Processos da onda 3 com prova",
+      "estado": "PASSED",
+      "responsavel": "claude",
       "comando": "go test -count=1 ./internal/migrar/",
-      "exit_code": -1,
-      "prova": "",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t66.670s |",
       "alvos": [
         "processos"
       ],
       "criterios": [
         "AC-F02.3"
       ],
-      "atualizado_em": "2026-12-10T22:57:34Z"
+      "atualizado_em": "2026-12-11T10:00:01Z"
     },
     {
       "id": "TICK-03.1",
       "epico": "E03",
       "titulo": "vet, gofmt, funclen e build nos arquivos tocados",
-      "estado": "PENDING",
-      "responsavel": "",
+      "estado": "PASSED",
+      "responsavel": "claude",
       "comando": "go vet ./internal/cli/ ./internal/studioapps/ ./internal/artefato/ ./internal/espinha/ ./internal/golden/ ./internal/processo/",
-      "exit_code": -1,
+      "exit_code": 0,
       "prova": "",
       "alvos": [
         "internal/cli",
@@ -171,16 +205,16 @@
       "criterios": [
         "AC-NF.1"
       ],
-      "atualizado_em": "2026-12-10T22:57:34Z"
+      "atualizado_em": "2026-12-11T10:01:15Z"
     },
     {
       "id": "TICK-03.2",
       "epico": "E03",
       "titulo": "REPORT do ciclo 6 e producao intacta",
-      "estado": "PENDING",
-      "responsavel": "",
+      "estado": "PASSED",
+      "responsavel": "claude",
       "comando": "git diff --exit-code -- internal/runtimev5 internal/migrar/migrar.go",
-      "exit_code": -1,
+      "exit_code": 0,
       "prova": "",
       "alvos": [
         "docs/reports/2026-12-10_REPORT_adequacao-dag-v5-plano-b-ciclo-6.md"
@@ -188,7 +222,7 @@
       "criterios": [
         "AC-F03.1"
       ],
-      "atualizado_em": "2026-12-10T22:57:34Z"
+      "atualizado_em": "2026-12-11T10:02:04Z"
     }
   ]
 }

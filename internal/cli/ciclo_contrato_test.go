@@ -176,6 +176,10 @@ func testarValidateCiclo(t *testing.T, raiz string) {
 		"camada 2: especificacao",
 		"camada 3: planejamento",
 	}
+	if strings.Contains(saida, "v5.3.0") {
+		// DAG v5 (depois do swap): o resumo traz nós e ondas, sem linhas de camada.
+		camadas = []string{"3 nós"}
+	}
 	for _, cam := range camadas {
 		if !strings.Contains(saida, cam) {
 			t.Errorf("saída do validate não contém %q: %s", cam, saida)

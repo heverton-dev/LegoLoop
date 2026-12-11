@@ -51,8 +51,12 @@ func TestEstadoPilotoSobreviveAoSwap(t *testing.T) {
 		nos[n.ID] = true
 	}
 	ids := idsDaTriagem(t, filepath.Join(pasta, "triagem.json"))
-	if len(ids) < 14 {
-		t.Fatalf("a triagem do piloto deveria citar 14 IDs, citou %d", len(ids))
+	minimo := map[string]int{"legoloop-fabricar": 14, "legoloop-dossie-pdf": 6}[slug]
+	if minimo == 0 {
+		minimo = 1
+	}
+	if len(ids) < minimo {
+		t.Fatalf("a triagem de %s deveria citar %d IDs, citou %d", slug, minimo, len(ids))
 	}
 	for _, id := range ids {
 		if !nos[id] {

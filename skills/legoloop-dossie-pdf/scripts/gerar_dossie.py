@@ -57,10 +57,12 @@ def normalizar(P, avisos):
             else:
                 avisos.append('termo %s do glossário sem campo curto; ignorado' % t)
     P['glossario'] = g
-    for i, f in enumerate(P.get('fases') or [], 1):
+    if 'etapas' not in P and 'fases' in P:  # chave antiga, aceita por compatibilidade
+        P['etapas'] = P.pop('fases')
+    for i, f in enumerate(P.get('etapas') or [], 1):
         if isinstance(f, dict):
             if not f.get('titulo'):
-                f['titulo'] = f.get('nome') or f.get('title') or 'Fase %d' % i
+                f['titulo'] = f.get('nome') or f.get('title') or 'Etapa %d' % i
             if not f.get('resumo'):
                 f['resumo'] = f.get('texto') or f.get('explica') or f.get('descricao') or ''
     if not isinstance(P.get('nos'), dict):
@@ -170,9 +172,9 @@ def main():
     faltam = [n['id'] for n in NOS if n['id'] not in PN or not PN[n['id']].get('como')]
     if faltam:
         print('PROSA INCOMPLETA, faltam nós:', ', '.join(faltam)); sys.exit(2)
-    fases_ids = [i for f in P['fases'] for i in f['nos']]
-    if sorted(fases_ids) != sorted(POR_ID):
-        print('As fases não cobrem exatamente os nós da DAG.'); sys.exit(2)
+    etapas_ids = [i for f in P['etapas'] for i in f['nos']]
+    if sorted(etapas_ids) != sorted(POR_ID):
+        print('As etapas não cobrem exatamente os nós da DAG.'); sys.exit(2)
 
     glos = json.load(open(os.path.join(AQUI, '..', 'modelos', 'glossario_base.json'), encoding='utf-8'))
     glos.update(P.get('glossario', {}))
@@ -341,7 +343,7 @@ def main():
                 ('Motor', motor(n)),
                 ('Regras e validações', regras(n)),
                 ('Linters', linters(n)),
-                ('Gate da fase', gate),
+                ('Gate da Etapa', gate),
                 ('O que entrega', 'Arquivos: %s.%s' % (lista_arq(n.get('context_out')), (' Contrato <code>%s</code>.' % e(c['output'])) if c.get('output') else ''))]
         ex = pn.get('exemplo')
         if ex and not isinstance(ex, dict):
@@ -482,7 +484,7 @@ li { margin: 2px 0; }
                  ('Motor', 'O motor é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.'),
                  ('Regras e validações', 'Contrato, limite de tempo, tentativas e o que acontece na falha.'),
                  ('Linters', 'Cada linter é um verificador automático de forma. Se a DAG não declara nenhum, o campo diz isso.'),
-                 ('Gate da fase', 'O gate é a condição que precisa ser verdadeira para o nó contar como pronto.'),
+                 ('Gate da Etapa', 'O gate é a condição que precisa ser verdadeira para o nó contar como pronto.'),
                  ('O que entrega', 'Os arquivos de saída e o contrato que eles cumprem.'),
                  ('Exemplo', 'Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.'),
                  ('No processo atual', 'Como esse nó existe hoje.'),
@@ -523,8 +525,8 @@ li { margin: 2px 0; }
             h.append('<tr><td><code>%s</code></td><td>%s</td><td>%d</td><td>%s%s</td></tr>' % (e(k), e(P.get('contratos_explica', {}).get(k, '')), len(v.get('required') or []), e(', '.join(ps)), ' <b>(vários)</b>' if len(ps) > 1 else ''))
         h.append('</table></div>')
 
-    for fi, f in enumerate(P['fases'], 1):
-        h.append('<div class="sec"><div class="fase"><div class="eyebrow">%s</div><h2>%s</h2><div class="sub" style="margin:0">%s</div></div>' % (e(f.get('secao', 'FASE %d' % fi)), e(f.get('titulo', 'Fase %d' % fi)), e(texto(f.get('resumo') or f.get('texto') or ''))))
+    for fi, f in enumerate(P['etapas'], 1):
+        h.append('<div class="sec"><div class="fase"><div class="eyebrow">%s</div><h2>%s</h2><div class="sub" style="margin:0">%s</div></div>' % (e(f.get('secao', 'ETAPA %d' % fi)), e(f.get('titulo', 'Etapa %d' % fi)), e(texto(f.get('resumo') or f.get('texto') or ''))))
         for i in f['nos']: h.append(card(POR_ID[i]))
         h.append('</div>')
 

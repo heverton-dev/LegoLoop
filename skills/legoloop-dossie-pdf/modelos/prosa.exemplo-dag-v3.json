@@ -17,9 +17,9 @@
     "orchestration": "Orquestração (nome não definido em clusters)",
     "production_engineering": "Engenharia de produção (nome sem prefixo C06)"
   },
-  "fases": [
+  "etapas": [
     {
-      "secao": "SEÇÃO 02 · FASE 1",
+      "secao": "SEÇÃO 02 · ETAPA 1",
       "titulo": "Entrada e briefing",
       "resumo": "Captura o pedido e o congela num briefing validado.",
       "nos": [
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "secao": "SEÇÃO 03 · FASE 2",
+      "secao": "SEÇÃO 03 · ETAPA 2",
       "titulo": "Inteligência",
       "resumo": "Cinco frentes trabalham em paralelo e um nó de síntese junta tudo.",
       "nos": [
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "secao": "SEÇÃO 04 · FASE 3",
+      "secao": "SEÇÃO 04 · ETAPA 3",
       "titulo": "Conceito",
       "resumo": "Escolha de ativos, anatomia da referência, três rotas, crítica e aprovação.",
       "nos": [
@@ -53,7 +53,7 @@
       ]
     },
     {
-      "secao": "SEÇÃO 05 · FASE 4",
+      "secao": "SEÇÃO 05 · ETAPA 4",
       "titulo": "Produção, QA e aprovação final",
       "resumo": "Gera as artes, audita em 4 frentes, refina e pede a aprovação final.",
       "nos": [
@@ -68,7 +68,7 @@
       ]
     },
     {
-      "secao": "SEÇÃO 06 · FASE 5",
+      "secao": "SEÇÃO 06 · ETAPA 5",
       "titulo": "Entrega e aprendizado",
       "resumo": "Exporta o pacote final e registra o que a rodada ensinou.",
       "nos": [

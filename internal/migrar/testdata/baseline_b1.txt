@@ -83,6 +83,11 @@ cf0a46b8f11e2f693b8c517e3f6b1d002451724442a67c9e82754772fa9f4f62  docs/dags/2026
 2488d1ac76e7db4c1f7f9a64df86de29c5af0e036747f18104fc96633acb3ea7  docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-5.json
 5feba0ef0aa309f5d725ecf5c6578cccd0073f7b2efaf8496a10f4f75be0b63f  docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-6.json
 24854d3f647208607df344688e5288f848619c066a08db77895f00fa5a36592b  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-1.json
+08f042391a33d14002971daac2d10191c4f28478fcd93d51f3d9a982ac608612  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-2.json
+def17c1e7fb11937d272459883787ed986127d086ad5ffae70be8a7ffd9700be  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-3.json
+71c025dc45ce12541dd17a0b3b266966ed955566bb15dc30ccba4f6b554d7a56  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-4.json
+502a8eea71da73538427d21a8d47f9524217c18698b2163efd1368d7c77751d2  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-5.json
+8728bdb38fea4db41b3369d687758417149a454cad16407a6d199c7931e4e1c2  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-6.json
 9c0648666d47ce0d068ca477f5e52680f4edc9d7b3df345dc6fae3ed69a0ca60  docs/dags/2026-12-10_DAG_adequacao-dag-v5.json
 db72859ad78106014de98488db6b077ebce285b79961eed4c110d7eaf7067a87  processos/legoloop-addy-osmani/pipeline.dag.json
 660f487affd49f7ed2841f47b2af4a61607cad11d4a9f0c5ff4cee7e7c00b028  processos/legoloop-agent-desktop/pipeline.dag.json
@@ -100,6 +105,7 @@ a84c4331028e7585f29856c5598562d1c35943253cb424664b0e4f246d27d5ac  processos/lego
 0abc53efd32db21afb41b8f96c02f99655f526b013ac719831d18bfe55c2e821  processos/legoloop-design-ui/pipeline.dag.json
 314322ad270dbe1f7d39de605cf07c5fde72c98f5b940c3d5930e0bb1952777f  processos/legoloop-diagram-design/pipeline.dag.json
 0f5b0cd11d04c3cd1f5fd795931836ea0a6e50fd4f4b0b6d49428025fbc09192  processos/legoloop-dissecar/pipeline.dag.json
+a41e96212e26c6b11be6c2927c7a53a570602bbee4ce8ace9f3928f62a473c94  processos/legoloop-dossie-pdf/pipeline.dag.json
 0969653b6c635f73075861fcd5c6d38c91396bf40c0a893396e885954a329ce5  processos/legoloop-especificacao/pipeline.dag.json
 60f42b90c242a46d67986e2ce62425294ee18827076fe3603a6fc1c9f9b508cc  processos/legoloop-fabricar-apps/pipeline.dag.json
 8ffe39075e8e03482b89b3c51b3b1136b66786ada3cdb550fef31a3702a772ee  processos/legoloop-fabricar-peca-unica/pipeline.dag.json

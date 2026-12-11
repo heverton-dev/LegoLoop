@@ -18,7 +18,7 @@ covers: [AC-F00.1, AC-F00.2, AC-F01.1, AC-F02.1, AC-F02.2, AC-F02.3, AC-F03.1, A
 
 1. Go conforme o `go.mod`, sem dependência nova e sem `.go` de produção alterado.
 2. O swap por Processo é `migrar-v5 <slug> --swap`. O `--reverter` desfaz. O binário com os dois comandos é `legoloop-b4.exe` (scratchpad do ciclo 5).
-3. Os 51 alvos são os Processos com `pipeline.dag.v5.json` ao lado do legado. O piloto já está trocado. Os 23 pequenos ficam fora.
+3. Os 51 alvos são os Processos com o arquivo `*.dag.v5.json` ao lado do legado. O piloto já está trocado. Os 23 pequenos ficam fora.
 4. Os testes do ciclo 5 já usam `caminhoDoLegado` e `caminhoDoV5`. Os testes que leem o v5 ou o legado dos outros 51 por caminho fixo vão acusar na medição.
 5. `internal/runtimev5` e `internal/migrar/migrar.go` ficam sem diff.
 6. Sem variável global mutável. Funções com até 35 linhas. Sem os termos proibidos pelo taxlinter.
@@ -27,7 +27,7 @@ covers: [AC-F00.1, AC-F00.2, AC-F01.1, AC-F02.1, AC-F02.2, AC-F02.3, AC-F03.1, A
 
 - D1 Medição: copiar `processos/` e os arquivos que os testes leem para uma pasta temporária, trocar os 51 lá, rodar os testes e registrar a lista. Sugestão: só se a cópia for viável. Se não for (os testes usam `../..`), trocar no acervo real em lote pequeno e reverter logo depois.
 - D2 Ajustes: tickets de teste por pacote, no número que a medição pedir. A medição pode replanejar, como no ciclo 5. O usuário aprova a lista antes dos ajustes.
-- D3 Lotes do swap: onda 1 (31), onda 2 (8), onda 3 (12). Cada lote termina com `go test` dos 102 pacotes em blocos e `espinha verificar` rc 0 sem linhas.
+- D3 Lotes do swap: onda 1 (31), onda 2 (8), onda 3 (12). Cada lote termina com `go test` dos 102 pacotes em grupos e `espinha verificar` rc 0 sem linhas.
 - D4 Falha: se um lote ficar vermelho, `--reverter` em todo o lote e registro no REPORT. Não trocar o lote seguinte.
 - D5 Prova de hash: antes e depois de cada lote, o SHA-256 de cada legado em `.legoloop-bak/` igual ao do baseline B1.
 - D6 Baseline B3: não regravar sem mostrar o diff completo ao usuário. Se os hashes dos 52 v5 e ids não mudarem, não há regravação.
@@ -53,3 +53,11 @@ covers: [AC-F00.1, AC-F00.2, AC-F01.1, AC-F02.1, AC-F02.2, AC-F02.3, AC-F03.1, A
 - TICK-02.3 Lote onda 3 (12).
 - TICK-03.1 vet, gofmt, funclen, build.
 - TICK-03.2 REPORT e produção intacta. Gate final.
+
+## 5. Emenda de 2026-12-11 (decisao do usuario)
+
+- O commit 8291bcee trouxe o Processo `legoloop-dossie-pdf`, sem v5. A regra de piloto (R4) passou a escolhe-lo e a onda 1 mudou de tamanho.
+- O usuario escolheu incluir o Processo no ciclo 6 (opcao 2), em vez de fixar os 52 slugs nos testes.
+- Efeito: o TICK-01.4 grava o v5 e os ids do dossie-pdf; o TICK-01.5 ajusta os testes e regrava os baselines B1 a B3 para 53 Processos gravados, com o diff mostrado ao usuario antes (D6).
+- Os lotes do swap passam a incluir o dossie-pdf na onda que a regra de ondas indicar. Total esperado: 52 swaps novos, alem do piloto.
+- O piloto da regra R4 muda de `legoloop-fabricar` para `legoloop-dossie-pdf`. O piloto ja trocado (`legoloop-fabricar`) continua trocado.

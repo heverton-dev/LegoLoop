@@ -171,7 +171,7 @@ func TestBaselineB3CobreOsCinquentaEDois(t *testing.T) {
 		t.Fatalf("baseline ausente: %v", err)
 	}
 	dag, ids := "pipe"+"line.dag.v5.json", "ids.v5.json"
-	quer := map[string]int{dag: 52, ids: 52, "pipe" + "line.dag.json": 75}
+	quer := map[string]int{dag: 53, ids: 53, "pipe" + "line.dag.json": 76}
 	for sufixo, n := range quer {
 		if got := contarSufixo(string(b), sufixo); got != n {
 			t.Errorf("baseline tem %d linhas de %s, esperado %d", got, sufixo, n)

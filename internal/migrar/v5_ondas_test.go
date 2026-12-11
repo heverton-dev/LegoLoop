@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -72,12 +73,17 @@ func TestOndasV5SemPiloto(t *testing.T) {
 func TestOndasV5AcervoReal(t *testing.T) {
 	raiz := raizRepositorio
 	piloto, err := SelecionarPiloto(raiz)
-	if err != nil || piloto != "legoloop-fabricar" {
+	// A regra R4 escolhe o menor aceito. Desde o legoloop-dossie-pdf (3 nós), ele é o piloto da regra;
+	// o legoloop-fabricar, antigo piloto, entra na onda 1.
+	if err != nil || piloto != "legoloop-dossie-pdf" {
 		t.Fatalf("piloto %q (erro %v)", piloto, err)
 	}
 	onda, err := SelecionarOndaUm(raiz)
-	if err != nil || len(onda) != 31 {
-		t.Fatalf("onda 1 com %d Processos (erro %v), esperado 31", len(onda), err)
+	if err != nil || len(onda) != 32 {
+		t.Fatalf("onda 1 com %d Processos (erro %v), esperado 32", len(onda), err)
+	}
+	if !slices.Contains(onda, "legoloop-fabricar") {
+		t.Error("o legoloop-fabricar deveria estar na onda 1")
 	}
 	otra, _ := SelecionarOndaUm(raiz)
 	if !reflect.DeepEqual(onda, otra) {

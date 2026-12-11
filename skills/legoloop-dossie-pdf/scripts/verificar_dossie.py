@@ -5,7 +5,7 @@ import fitz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 ROTULOS = ['Em uma frase', 'O que recebe', 'Gatilho', 'Como processa', 'Dependências', 'Motor', 'Regras e validações',
-           'Linters', 'Gate da fase', 'O que entrega', 'No processo atual']
+           'Linters', 'Gate da Etapa', 'O que entrega', 'No processo atual']
 # termos técnicos que nunca podem aparecer sem entrada no glossário
 RISCO = ['payload', 'endpoint', 'webhook', 'runtime', 'sandbox', 'latência', 'throughput', 'middleware']
 

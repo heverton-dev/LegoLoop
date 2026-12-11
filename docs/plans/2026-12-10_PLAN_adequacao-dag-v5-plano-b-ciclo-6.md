@@ -36,7 +36,7 @@ covers: []
 
 | Épico ID | Nome do Épico | Total Tickets | Critérios de Aceite Cobertos | Natureza Dominante |
 |---|---|---|---|---|
-| **E01** | Épico E01 | 5 | `AC-F00.1`, `AC-F00.2`, `AC-F01.1`, `AC-F01.1`, `AC-F01.1` | `micro` |
+| **E01** | Épico E01 | 7 | `AC-F00.1`, `AC-F00.2`, `AC-F01.1`, `AC-F01.1`, `AC-F01.1`, `AC-F01.1`, `AC-F01.1` | `micro` |
 | **E02** | Épico E02 | 3 | `AC-F02.1`, `AC-F02.2`, `AC-F02.3` | `micro` |
 | **E03** | Épico E03 | 2 | `AC-NF.1`, `AC-F03.1` | `nano` |
 
@@ -118,6 +118,34 @@ covers: []
 * **Gate (DSL):** `exit_code == 0 && file_exists('internal/espinha') && file_exists('internal/golden') && file_exists('internal/processo')`
 * **Spec Ref:** `AC-F01.1`
 
+#### Ticket `TICK-01.4` — Gravar o v5 e os ids do legoloop-dossie-pdf (Processo novo, incluido no ciclo por decisao do usuario)
+* **Iniciativa:** `nenhum` | **Épico:** `E01` | **Nature:** `nano` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `PENDING`
+* **Dependências:** `["TICK-01.3"]`
+* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Roteamento:** Harness `9router` · Modelo `code-fast` · Effort `low` · Fallback Harness `antigravity` · Modelo `flash`
+* **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
+* **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `8000` tokens · Teto de saída `300` tokens · Rollback `stash_changes`
+* **Inputs:** Source Files `processos/legoloop-dossie-pdf` · Spec Anchor `docs/specs/2026-12-10_SPEC_adequacao-dag-v5-plano-b-ciclo-6.md#AC-F01.1` · Context Artifacts `[]`
+* **Alvo de Teste TDD:** `nenhum`
+* **Outputs:** Artifacts `processos/legoloop-dossie-pdf`
+* **Verificação (argv, sem shell):** `test -f processos/legoloop-dossie-pdf/pipeline.dag.v5.json` · `test -f processos/legoloop-dossie-pdf/ids.v5.json`
+* **Gate (DSL):** `exit_code == 0 && file_exists('processos/legoloop-dossie-pdf')`
+* **Spec Ref:** `AC-F01.1`
+
+#### Ticket `TICK-01.5` — internal/migrar: testes e baselines B1 a B3 para 53 Processos gravados, nos dois estados
+* **Iniciativa:** `nenhum` | **Épico:** `E01` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `tdd_red_green` | **Status:** `PENDING`
+* **Dependências:** `["TICK-01.4"]`
+* **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
+* **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
+* **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
+* **Limites & Resiliência:** Timeout `180s` · Retries `1` · Entrada `16000` tokens · Teto de saída `600` tokens · Rollback `stash_changes`
+* **Inputs:** Source Files `internal/migrar` · Spec Anchor `docs/specs/2026-12-10_SPEC_adequacao-dag-v5-plano-b-ciclo-6.md#AC-F01.1` · Context Artifacts `[]`
+* **Alvo de Teste TDD:** `nenhum`
+* **Outputs:** Artifacts `internal/migrar`
+* **Verificação (argv, sem shell):** `go test -count=1 ./internal/migrar/`
+* **Gate (DSL):** `exit_code == 0 && file_exists('internal/migrar')`
+* **Spec Ref:** `AC-F01.1`
+
 ### 🛑 STOP-GATE HUMANO (`SG-E01`)
 * **Gate (DSL):** `prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')`
 - [ ] Tickets anteriores executados com sucesso (PASS nos gates mecânicos).
@@ -128,9 +156,9 @@ covers: []
 
 ### Épico 02 — Épico E02
 
-#### Ticket `TICK-02.1` — Lote onda 1: swap de 31 Processos com prova
+#### Ticket `TICK-02.1` — Lote onda 1: swap dos Processos da onda 1 com prova
 * **Iniciativa:** `nenhum` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `PENDING`
-* **Dependências:** `["TICK-01.3","SG-E01"]`
+* **Dependências:** `["TICK-01.5","SG-E01"]`
 * **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
 * **Roteamento:** Harness `9router` · Modelo `code-pro` · Effort `high` · Fallback Harness `antigravity` · Modelo `flash`
 * **Tooling:** Runtime `legoloop` · MCPs Requeridos `false` · Allowlist `[]`
@@ -142,7 +170,7 @@ covers: []
 * **Gate (DSL):** `exit_code == 0 && file_exists('processos')`
 * **Spec Ref:** `AC-F02.1`
 
-#### Ticket `TICK-02.2` — Lote onda 2: swap de 8 Processos com prova
+#### Ticket `TICK-02.2` — Lote onda 2: swap dos Processos da onda 2 com prova
 * **Iniciativa:** `nenhum` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `PENDING`
 * **Dependências:** `["TICK-02.1","SG-E01"]`
 * **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
@@ -156,7 +184,7 @@ covers: []
 * **Gate (DSL):** `exit_code == 0 && file_exists('processos')`
 * **Spec Ref:** `AC-F02.2`
 
-#### Ticket `TICK-02.3` — Lote onda 3: swap de 12 Processos com prova
+#### Ticket `TICK-02.3` — Lote onda 3: swap dos Processos da onda 3 com prova
 * **Iniciativa:** `nenhum` | **Épico:** `E02` | **Nature:** `micro` | **Tipo:** `unit_no` | **Modo de Execução:** `sequential` | **Status:** `PENDING`
 * **Dependências:** `["TICK-02.2","SG-E01"]`
 * **Isolamento:** Workspace `local` · Executor `orchestrix_hermetic` · Subagentes `false` · Write Boundary `strict`
@@ -222,5 +250,5 @@ Ao concluir todos os épicos, executar nesta ordem (cada comando é um argv, sem
 ---
 
 🛑 **STOP-GATE 03 DE AUDITORIA HUMANA:**  
-*Plano de execução fatiado com 10 tickets. Deseja aprovar o plano e liberar a execução autônoma do BUILD?*  
+*Plano de execução fatiado com 12 tickets. Deseja aprovar o plano e liberar a execução autônoma do BUILD?*  
 *Aprovado este documento e gerado o ROUTE correspondente, o BUILD pode ser iniciado.*

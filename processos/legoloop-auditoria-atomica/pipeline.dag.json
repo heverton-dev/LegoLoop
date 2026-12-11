@@ -1,223 +1,600 @@
 {
-  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
-  "description": "Auditar qualquer alvo com critério binário e emitir veredito com evidências",
-  "id": "legoloop-auditoria-atomica",
-  "name": "legoloop-auditoria-atomica",
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_agentic": {
+      "authorized_tools": [
+        "authorized_tools"
+      ],
+      "execution_mode": "agentic_sterile",
+      "lead_agent": "sterile_agent",
+      "role": "Execução agêntica em contexto estéril",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-auditoria-atomica-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01DissecaoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02LacunasIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01DissecaoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03TicketsIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02LacunasIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04RefatoracaoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03TicketsIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05VereditoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04RefatoracaoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.3.0"
+  },
+  "metadata": {
+    "created_at": "1970-01-01T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+      "description": "Auditar qualquer alvo com critério binário e emitir veredito com evidências",
+      "id": "legoloop-auditoria-atomica",
+      "name": "legoloop-auditoria-atomica",
+      "node_order": [
+        "e01_dissecao",
+        "e02_lacunas",
+        "e03_tickets",
+        "e04_refatoracao",
+        "e05_veredito"
+      ],
+      "trigger": {
+        "type": "manual"
+      },
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-auditoria-atomica",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
   "nodes": [
     {
-      "cognitive_complexity": "simples",
-      "context_out": [
-        "out/01_dissecao.md"
-      ],
-      "id": "e01_dissecao",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local"
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
       },
+      "depends_on": [],
+      "execution_type": "agentic_cluster",
+      "id": "n01_e01_dissecao",
+      "input_contracts": [],
+      "legacy_id": "e01_dissecao",
       "name": "Dissecar o alvo da auditoria",
-      "nature": "micro",
-      "output": {
-        "artifact": "out/01_dissecao.md",
-        "gate": "file_exists('out/01_dissecao.md') \u0026\u0026 word_count('out/01_dissecao.md') \u003e= 30 \u0026\u0026 !has_pattern('out/01_dissecao.md', '\\{\\{')"
+      "output_contracts": [
+        "N01E01DissecaoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_dissecao.md') \u0026\u0026 word_count('out/01_dissecao.md') \u003e= 30 \u0026\u0026 !has_pattern('out/01_dissecao.md', '\\{\\{')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "skills/legoloop-auditoria-atomica",
-      "routing": {
-        "effort": "medium",
-        "fallback": "code-fast",
-        "mode": "suggested",
-        "model": "sonnet"
+      "runtime_binding": {
+        "artifact_path": "out/01_dissecao.md",
+        "legacy_node": {
+          "cognitive_complexity": "simples",
+          "context_out": [
+            "out/01_dissecao.md"
+          ],
+          "id": "e01_dissecao",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local"
+          },
+          "name": "Dissecar o alvo da auditoria",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_dissecao.md",
+            "gate": "file_exists('out/01_dissecao.md') \u0026\u0026 word_count('out/01_dissecao.md') \u003e= 30 \u0026\u0026 !has_pattern('out/01_dissecao.md', '\\{\\{')"
+          },
+          "ref": "skills/legoloop-auditoria-atomica",
+          "routing": {
+            "effort": "medium",
+            "fallback": "code-fast",
+            "mode": "suggested",
+            "model": "sonnet"
+          },
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "token_budget": {
+            "max_completion_tokens": 3000,
+            "max_prompt_tokens": 10000
+          },
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill"
+        },
+        "script_ref": "skills/legoloop-auditoria-atomica",
+        "status": "requires_runtime_adapter"
       },
-      "status": "PENDING",
-      "timeout_sec": 600,
-      "token_budget": {
-        "max_completion_tokens": 3000,
-        "max_prompt_tokens": 10000
-      },
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "skill"
+      "wave": 0
     },
     {
-      "cognitive_complexity": "simples",
-      "context_in": [
-        "out/01_dissecao.md"
-      ],
-      "context_out": [
-        "out/02_lacunas.md"
-      ],
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
       "depends_on": [
-        "e01_dissecao"
+        "n01_e01_dissecao"
       ],
-      "id": "e02_lacunas",
-      "inputs": {
-        "e01_dissecao": "file('out/01_dissecao.md')"
-      },
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local"
-      },
+      "execution_type": "agentic_cluster",
+      "id": "n02_e02_lacunas",
+      "input_contracts": [
+        "N01E01DissecaoIR@1.0.0"
+      ],
+      "legacy_id": "e02_lacunas",
       "name": "Listar lacunas do alvo",
-      "nature": "micro",
-      "output": {
-        "artifact": "out/02_lacunas.md",
-        "gate": "file_exists('out/02_lacunas.md') \u0026\u0026 word_count('out/02_lacunas.md') \u003e= 30 \u0026\u0026 !has_pattern('out/02_lacunas.md', '\\{\\{')"
+      "output_contracts": [
+        "N02E02LacunasIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_lacunas.md') \u0026\u0026 word_count('out/02_lacunas.md') \u003e= 30 \u0026\u0026 !has_pattern('out/02_lacunas.md', '\\{\\{')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "skills/legoloop-auditoria-atomica",
-      "routing": {
-        "effort": "medium",
-        "fallback": "code-fast",
-        "mode": "suggested",
-        "model": "sonnet"
+      "runtime_binding": {
+        "artifact_path": "out/02_lacunas.md",
+        "legacy_node": {
+          "cognitive_complexity": "simples",
+          "context_in": [
+            "out/01_dissecao.md"
+          ],
+          "context_out": [
+            "out/02_lacunas.md"
+          ],
+          "depends_on": [
+            "e01_dissecao"
+          ],
+          "id": "e02_lacunas",
+          "inputs": {
+            "e01_dissecao": "file('out/01_dissecao.md')"
+          },
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local"
+          },
+          "name": "Listar lacunas do alvo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_lacunas.md",
+            "gate": "file_exists('out/02_lacunas.md') \u0026\u0026 word_count('out/02_lacunas.md') \u003e= 30 \u0026\u0026 !has_pattern('out/02_lacunas.md', '\\{\\{')"
+          },
+          "ref": "skills/legoloop-auditoria-atomica",
+          "routing": {
+            "effort": "medium",
+            "fallback": "code-fast",
+            "mode": "suggested",
+            "model": "sonnet"
+          },
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "token_budget": {
+            "max_completion_tokens": 3000,
+            "max_prompt_tokens": 10000
+          },
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill"
+        },
+        "script_ref": "skills/legoloop-auditoria-atomica",
+        "status": "requires_runtime_adapter"
       },
-      "status": "PENDING",
-      "timeout_sec": 600,
-      "token_budget": {
-        "max_completion_tokens": 3000,
-        "max_prompt_tokens": 10000
-      },
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "skill"
+      "wave": 1
     },
     {
-      "cognitive_complexity": "simples",
-      "context_in": [
-        "out/02_lacunas.md"
-      ],
-      "context_out": [
-        "out/03_tickets.md"
-      ],
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
       "depends_on": [
-        "e02_lacunas"
+        "n02_e02_lacunas"
       ],
-      "id": "e03_tickets",
-      "inputs": {
-        "e02_lacunas": "file('out/02_lacunas.md')"
-      },
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local"
-      },
+      "execution_type": "agentic_cluster",
+      "id": "n03_e03_tickets",
+      "input_contracts": [
+        "N02E02LacunasIR@1.0.0"
+      ],
+      "legacy_id": "e03_tickets",
       "name": "Gerar tickets das lacunas",
-      "nature": "micro",
-      "output": {
-        "artifact": "out/03_tickets.md",
-        "gate": "file_exists('out/03_tickets.md') \u0026\u0026 word_count('out/03_tickets.md') \u003e= 30 \u0026\u0026 !has_pattern('out/03_tickets.md', '\\{\\{')"
+      "output_contracts": [
+        "N03E03TicketsIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_tickets.md') \u0026\u0026 word_count('out/03_tickets.md') \u003e= 30 \u0026\u0026 !has_pattern('out/03_tickets.md', '\\{\\{')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "skills/legoloop-auditoria-atomica",
-      "routing": {
-        "effort": "medium",
-        "fallback": "code-fast",
-        "mode": "suggested",
-        "model": "sonnet"
+      "runtime_binding": {
+        "artifact_path": "out/03_tickets.md",
+        "legacy_node": {
+          "cognitive_complexity": "simples",
+          "context_in": [
+            "out/02_lacunas.md"
+          ],
+          "context_out": [
+            "out/03_tickets.md"
+          ],
+          "depends_on": [
+            "e02_lacunas"
+          ],
+          "id": "e03_tickets",
+          "inputs": {
+            "e02_lacunas": "file('out/02_lacunas.md')"
+          },
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local"
+          },
+          "name": "Gerar tickets das lacunas",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_tickets.md",
+            "gate": "file_exists('out/03_tickets.md') \u0026\u0026 word_count('out/03_tickets.md') \u003e= 30 \u0026\u0026 !has_pattern('out/03_tickets.md', '\\{\\{')"
+          },
+          "ref": "skills/legoloop-auditoria-atomica",
+          "routing": {
+            "effort": "medium",
+            "fallback": "code-fast",
+            "mode": "suggested",
+            "model": "sonnet"
+          },
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "token_budget": {
+            "max_completion_tokens": 3000,
+            "max_prompt_tokens": 10000
+          },
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill"
+        },
+        "script_ref": "skills/legoloop-auditoria-atomica",
+        "status": "requires_runtime_adapter"
       },
-      "status": "PENDING",
-      "timeout_sec": 600,
-      "token_budget": {
-        "max_completion_tokens": 3000,
-        "max_prompt_tokens": 10000
-      },
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "skill"
+      "wave": 2
     },
     {
-      "cognitive_complexity": "simples",
-      "context_in": [
-        "out/03_tickets.md"
-      ],
-      "context_out": [
-        "out/04_refatoracao.md"
-      ],
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
       "depends_on": [
-        "e03_tickets"
+        "n03_e03_tickets"
       ],
-      "id": "e04_refatoracao",
-      "inputs": {
-        "e03_tickets": "file('out/03_tickets.md')"
-      },
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local"
-      },
+      "execution_type": "agentic_cluster",
+      "id": "n04_e04_refatoracao",
+      "input_contracts": [
+        "N03E03TicketsIR@1.0.0"
+      ],
+      "legacy_id": "e04_refatoracao",
       "name": "Sugerir refatoração do alvo",
-      "nature": "micro",
-      "output": {
-        "artifact": "out/04_refatoracao.md",
-        "gate": "file_exists('out/04_refatoracao.md') \u0026\u0026 word_count('out/04_refatoracao.md') \u003e= 30 \u0026\u0026 !has_pattern('out/04_refatoracao.md', '\\{\\{')"
+      "output_contracts": [
+        "N04E04RefatoracaoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_refatoracao.md') \u0026\u0026 word_count('out/04_refatoracao.md') \u003e= 30 \u0026\u0026 !has_pattern('out/04_refatoracao.md', '\\{\\{')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "skills/legoloop-auditoria-atomica",
-      "routing": {
-        "effort": "medium",
-        "fallback": "code-fast",
-        "mode": "suggested",
-        "model": "sonnet"
+      "runtime_binding": {
+        "artifact_path": "out/04_refatoracao.md",
+        "legacy_node": {
+          "cognitive_complexity": "simples",
+          "context_in": [
+            "out/03_tickets.md"
+          ],
+          "context_out": [
+            "out/04_refatoracao.md"
+          ],
+          "depends_on": [
+            "e03_tickets"
+          ],
+          "id": "e04_refatoracao",
+          "inputs": {
+            "e03_tickets": "file('out/03_tickets.md')"
+          },
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local"
+          },
+          "name": "Sugerir refatoração do alvo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_refatoracao.md",
+            "gate": "file_exists('out/04_refatoracao.md') \u0026\u0026 word_count('out/04_refatoracao.md') \u003e= 30 \u0026\u0026 !has_pattern('out/04_refatoracao.md', '\\{\\{')"
+          },
+          "ref": "skills/legoloop-auditoria-atomica",
+          "routing": {
+            "effort": "medium",
+            "fallback": "code-fast",
+            "mode": "suggested",
+            "model": "sonnet"
+          },
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "token_budget": {
+            "max_completion_tokens": 3000,
+            "max_prompt_tokens": 10000
+          },
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill"
+        },
+        "script_ref": "skills/legoloop-auditoria-atomica",
+        "status": "requires_runtime_adapter"
       },
-      "status": "PENDING",
-      "timeout_sec": 600,
-      "token_budget": {
-        "max_completion_tokens": 3000,
-        "max_prompt_tokens": 10000
-      },
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "skill"
+      "wave": 3
     },
     {
-      "cognitive_complexity": "simples",
-      "context_in": [
-        "out/04_refatoracao.md"
-      ],
-      "context_out": [
-        "out/05_veredito.md"
-      ],
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
       "depends_on": [
-        "e04_refatoracao"
+        "n04_e04_refatoracao"
       ],
-      "id": "e05_veredito",
-      "inputs": {
-        "e04_refatoracao": "file('out/04_refatoracao.md')"
-      },
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local"
-      },
+      "execution_type": "agentic_cluster",
+      "id": "n05_e05_veredito",
+      "input_contracts": [
+        "N04E04RefatoracaoIR@1.0.0"
+      ],
+      "legacy_id": "e05_veredito",
       "name": "Emitir veredito binário com evidências",
-      "nature": "micro",
-      "output": {
-        "artifact": "out/05_veredito.md",
-        "gate": "file_exists('out/05_veredito.md') \u0026\u0026 word_count('out/05_veredito.md') \u003e= 30 \u0026\u0026 !has_pattern('out/05_veredito.md', '\\{\\{')"
+      "output_contracts": [
+        "N05E05VereditoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/05_veredito.md') \u0026\u0026 word_count('out/05_veredito.md') \u003e= 30 \u0026\u0026 !has_pattern('out/05_veredito.md', '\\{\\{')",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "ref": "skills/legoloop-auditoria-atomica",
-      "routing": {
-        "effort": "medium",
-        "fallback": "code-fast",
-        "mode": "suggested",
-        "model": "sonnet"
+      "runtime_binding": {
+        "artifact_path": "out/05_veredito.md",
+        "legacy_node": {
+          "cognitive_complexity": "simples",
+          "context_in": [
+            "out/04_refatoracao.md"
+          ],
+          "context_out": [
+            "out/05_veredito.md"
+          ],
+          "depends_on": [
+            "e04_refatoracao"
+          ],
+          "id": "e05_veredito",
+          "inputs": {
+            "e04_refatoracao": "file('out/04_refatoracao.md')"
+          },
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local"
+          },
+          "name": "Emitir veredito binário com evidências",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/05_veredito.md",
+            "gate": "file_exists('out/05_veredito.md') \u0026\u0026 word_count('out/05_veredito.md') \u003e= 30 \u0026\u0026 !has_pattern('out/05_veredito.md', '\\{\\{')"
+          },
+          "ref": "skills/legoloop-auditoria-atomica",
+          "routing": {
+            "effort": "medium",
+            "fallback": "code-fast",
+            "mode": "suggested",
+            "model": "sonnet"
+          },
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "token_budget": {
+            "max_completion_tokens": 3000,
+            "max_prompt_tokens": 10000
+          },
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill"
+        },
+        "script_ref": "skills/legoloop-auditoria-atomica",
+        "status": "requires_runtime_adapter"
       },
-      "status": "PENDING",
-      "timeout_sec": 600,
-      "token_budget": {
-        "max_completion_tokens": 3000,
-        "max_prompt_tokens": 10000
-      },
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "type": "skill"
+      "wave": 4
     }
   ],
-  "trigger": {
-    "type": "manual"
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
   },
-  "version": "1.0.0"
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 5 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 5 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Auditar qualquer alvo com critério binário e emitir veredito com evidências"
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n05_e05_veredito"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.3.0"
 }

@@ -1,279 +1,693 @@
 {
-  "schema_version": 2,
-  "name": "legoloop-triagem",
-  "execution_strategy": {
-    "mode": "sequential"
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-triagem-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01T1MotorTriagemIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02T2Fabricar13ArtefatosIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01T1MotorTriagemIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03T3PontosEntradaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01T1MotorTriagemIR@1.0.0.valid",
+          "N02T2Fabricar13ArtefatosIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04T4SaneamentoProcessosIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03T3PontosEntradaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05T5PortoesFechamentoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04T4SaneamentoProcessosIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.3.0"
+  },
+  "metadata": {
+    "created_at": "2026-11-14T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "date": "2026-11-14",
+      "execution_strategy": {
+        "mode": "sequential"
+      },
+      "name": "legoloop-triagem",
+      "node_order": [
+        "t1-motor-triagem",
+        "t2-fabricar-13-artefatos",
+        "t3-pontos-entrada",
+        "t4-saneamento-processos",
+        "t5-portoes-fechamento"
+      ],
+      "schema_version": 2,
+      "upstream_signatures": {}
+    },
+    "legacy_name": "legoloop-triagem",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
   },
   "nodes": [
     {
-      "id": "t1-motor-triagem",
-      "name": "Motor de Triagem",
-      "type": "script",
-      "depends_on": [],
-      "routing": {
-        "mode": "auto",
-        "combo": "t-codigo-128k",
-        "harness": "claude",
-        "via": "9router",
-        "model": "t-codigo-128k",
-        "effort": "medium"
-      },
-      "output": {
-        "artifact": "internal/triagem",
-        "gate": "exit_code == 0"
-      },
-      "verification": {
-        "command": "go test -count=1 ./internal/triagem/..."
-      },
-      "isolation": {
-        "workspace": "local",
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "write_boundary": "strict"
-      },
-      "context_out": [
-        "internal/triagem"
-      ],
-      "context_in": [
-        "docs/specs/"
-      ],
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 300
-      },
-      "rollback_strategy": "git_reset",
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "spec_ref": "AC-t1-motor-triagem",
-      "status": "pending",
+      "cluster_id": "cluster_deterministic",
       "command": [
         "go",
         "test",
         "-count=1",
         "./internal/triagem/..."
-      ]
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_t1_motor_triagem",
+      "input_contracts": [],
+      "legacy_id": "t1-motor-triagem",
+      "name": "Motor de Triagem",
+      "output_contracts": [
+        "N01T1MotorTriagemIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/triagem",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "command": [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/triagem/..."
+          ],
+          "context_in": [
+            "docs/specs/"
+          ],
+          "context_out": [
+            "internal/triagem"
+          ],
+          "depends_on": [],
+          "id": "t1-motor-triagem",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Motor de Triagem",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/triagem",
+            "gate": "exit_code == 0"
+          },
+          "rollback_strategy": "git_reset",
+          "routing": {
+            "combo": "t-codigo-128k",
+            "effort": "medium",
+            "harness": "claude",
+            "mode": "auto",
+            "model": "t-codigo-128k",
+            "via": "9router"
+          },
+          "spec_ref": "AC-t1-motor-triagem",
+          "status": "pending",
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "command": "go test -count=1 ./internal/triagem/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
     },
     {
-      "id": "t2-fabricar-13-artefatos",
-      "name": "Fabricar 13 Artefatos",
-      "type": "script",
-      "depends_on": [
-        "t1-motor-triagem"
-      ],
-      "routing": {
-        "mode": "auto",
-        "combo": "t-codigo-128k",
-        "harness": "claude",
-        "via": "9router",
-        "model": "t-codigo-128k",
-        "effort": "medium"
-      },
-      "output": {
-        "artifact": "internal/fabricar",
-        "gate": "exit_code == 0"
-      },
-      "verification": {
-        "command": "go test -count=1 ./internal/fabricar/... ./internal/processo/..."
-      },
-      "isolation": {
-        "workspace": "local",
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "write_boundary": "strict"
-      },
-      "context_out": [
-        "internal/fabricar"
-      ],
-      "context_in": [
-        "docs/specs/"
-      ],
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 300
-      },
-      "rollback_strategy": "git_reset",
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "spec_ref": "AC-t2-fabricar-13-artefatos",
-      "status": "pending",
+      "cluster_id": "cluster_deterministic",
       "command": [
         "go",
         "test",
         "-count=1",
         "./internal/fabricar/...",
         "./internal/processo/..."
-      ]
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_t1_motor_triagem"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_t2_fabricar_13_artefatos",
+      "input_contracts": [
+        "N01T1MotorTriagemIR@1.0.0"
+      ],
+      "legacy_id": "t2-fabricar-13-artefatos",
+      "name": "Fabricar 13 Artefatos",
+      "output_contracts": [
+        "N02T2Fabricar13ArtefatosIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/fabricar",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "command": [
+            "go",
+            "test",
+            "-count=1",
+            "./internal/fabricar/...",
+            "./internal/processo/..."
+          ],
+          "context_in": [
+            "docs/specs/"
+          ],
+          "context_out": [
+            "internal/fabricar"
+          ],
+          "depends_on": [
+            "t1-motor-triagem"
+          ],
+          "id": "t2-fabricar-13-artefatos",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Fabricar 13 Artefatos",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/fabricar",
+            "gate": "exit_code == 0"
+          },
+          "rollback_strategy": "git_reset",
+          "routing": {
+            "combo": "t-codigo-128k",
+            "effort": "medium",
+            "harness": "claude",
+            "mode": "auto",
+            "model": "t-codigo-128k",
+            "via": "9router"
+          },
+          "spec_ref": "AC-t2-fabricar-13-artefatos",
+          "status": "pending",
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "command": "go test -count=1 ./internal/fabricar/... ./internal/processo/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
     },
     {
-      "id": "t3-pontos-entrada",
-      "name": "Pontos de Entrada",
-      "type": "script",
-      "depends_on": [
-        "t1-motor-triagem",
-        "t2-fabricar-13-artefatos"
-      ],
-      "routing": {
-        "mode": "auto",
-        "combo": "t-codigo-128k",
-        "harness": "claude",
-        "via": "9router",
-        "model": "t-codigo-128k",
-        "effort": "medium"
-      },
-      "output": {
-        "artifact": "cmd/legoloop",
-        "gate": "exit_code == 0"
-      },
-      "verification": {
-        "command": "go test -count=1 ./cmd/legoloop/... ./internal/studio/..."
-      },
-      "isolation": {
-        "workspace": "local",
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "write_boundary": "strict"
-      },
-      "context_out": [
-        "cmd/legoloop"
-      ],
-      "context_in": [
-        "docs/specs/"
-      ],
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 300
-      },
-      "rollback_strategy": "git_reset",
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "spec_ref": "AC-t3-pontos-entrada",
-      "status": "pending",
+      "cluster_id": "cluster_deterministic",
       "command": [
         "go",
         "test",
         "-count=1",
         "./cmd/legoloop/...",
         "./internal/studio/..."
-      ]
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_t1_motor_triagem",
+        "n02_t2_fabricar_13_artefatos"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_t3_pontos_entrada",
+      "input_contracts": [
+        "N01T1MotorTriagemIR@1.0.0",
+        "N02T2Fabricar13ArtefatosIR@1.0.0"
+      ],
+      "legacy_id": "t3-pontos-entrada",
+      "name": "Pontos de Entrada",
+      "output_contracts": [
+        "N03T3PontosEntradaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "cmd/legoloop",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "command": [
+            "go",
+            "test",
+            "-count=1",
+            "./cmd/legoloop/...",
+            "./internal/studio/..."
+          ],
+          "context_in": [
+            "docs/specs/"
+          ],
+          "context_out": [
+            "cmd/legoloop"
+          ],
+          "depends_on": [
+            "t1-motor-triagem",
+            "t2-fabricar-13-artefatos"
+          ],
+          "id": "t3-pontos-entrada",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Pontos de Entrada",
+          "nature": "micro",
+          "output": {
+            "artifact": "cmd/legoloop",
+            "gate": "exit_code == 0"
+          },
+          "rollback_strategy": "git_reset",
+          "routing": {
+            "combo": "t-codigo-128k",
+            "effort": "medium",
+            "harness": "claude",
+            "mode": "auto",
+            "model": "t-codigo-128k",
+            "via": "9router"
+          },
+          "spec_ref": "AC-t3-pontos-entrada",
+          "status": "pending",
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "command": "go test -count=1 ./cmd/legoloop/... ./internal/studio/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
     },
     {
-      "id": "t4-saneamento-processos",
-      "name": "Saneamento de Processos",
-      "type": "script",
-      "depends_on": [
-        "t3-pontos-entrada"
-      ],
-      "routing": {
-        "mode": "auto",
-        "combo": "t-codigo-128k",
-        "harness": "claude",
-        "via": "9router",
-        "model": "t-codigo-128k",
-        "effort": "medium"
-      },
-      "output": {
-        "artifact": "processos/",
-        "gate": "exit_code == 0"
-      },
-      "verification": {
-        "command": "go run ./cmd/legoloop migrar-processos --apply"
-      },
-      "isolation": {
-        "workspace": "local",
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "write_boundary": "strict"
-      },
-      "context_out": [
-        "processos/"
-      ],
-      "context_in": [
-        "docs/specs/"
-      ],
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 300
-      },
-      "rollback_strategy": "git_reset",
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "spec_ref": "AC-t4-saneamento-processos",
-      "status": "pending",
+      "cluster_id": "cluster_deterministic",
       "command": [
         "go",
         "run",
         "./cmd/legoloop",
         "migrar-processos",
         "--apply"
-      ]
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_t3_pontos_entrada"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_t4_saneamento_processos",
+      "input_contracts": [
+        "N03T3PontosEntradaIR@1.0.0"
+      ],
+      "legacy_id": "t4-saneamento-processos",
+      "name": "Saneamento de Processos",
+      "output_contracts": [
+        "N04T4SaneamentoProcessosIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "processos/",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "command": [
+            "go",
+            "run",
+            "./cmd/legoloop",
+            "migrar-processos",
+            "--apply"
+          ],
+          "context_in": [
+            "docs/specs/"
+          ],
+          "context_out": [
+            "processos/"
+          ],
+          "depends_on": [
+            "t3-pontos-entrada"
+          ],
+          "id": "t4-saneamento-processos",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Saneamento de Processos",
+          "nature": "micro",
+          "output": {
+            "artifact": "processos/",
+            "gate": "exit_code == 0"
+          },
+          "rollback_strategy": "git_reset",
+          "routing": {
+            "combo": "t-codigo-128k",
+            "effort": "medium",
+            "harness": "claude",
+            "mode": "auto",
+            "model": "t-codigo-128k",
+            "via": "9router"
+          },
+          "spec_ref": "AC-t4-saneamento-processos",
+          "status": "pending",
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "command": "go run ./cmd/legoloop migrar-processos --apply"
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
     },
     {
-      "id": "t5-portoes-fechamento",
-      "name": "Portões e Fechamento",
-      "type": "script",
-      "depends_on": [
-        "t4-saneamento-processos"
-      ],
-      "routing": {
-        "mode": "auto",
-        "combo": "t-codigo-128k",
-        "harness": "claude",
-        "via": "9router",
-        "model": "t-codigo-128k",
-        "effort": "medium"
-      },
-      "output": {
-        "artifact": "bin/legoloop.exe",
-        "gate": "exit_code == 0"
-      },
-      "verification": {
-        "command": "go test -count=1 ./... && go vet ./... && go build -o bin/legoloop.exe ./cmd/legoloop"
-      },
-      "isolation": {
-        "workspace": "local",
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "write_boundary": "strict"
-      },
-      "context_out": [
-        "bin/legoloop.exe"
-      ],
-      "context_in": [
-        "docs/specs/"
-      ],
-      "limits": {
-        "max_attempts": 3,
-        "timeout_seconds": 300
-      },
-      "rollback_strategy": "git_reset",
-      "tooling": {
-        "runtime": "legoloop"
-      },
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "spec_ref": "AC-t5-portoes-fechamento",
-      "status": "pending",
+      "cluster_id": "cluster_deterministic",
       "command": [
         "go",
         "build",
         "-o",
         "bin/legoloop.exe",
         "./cmd/legoloop"
-      ]
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n04_t4_saneamento_processos"
+      ],
+      "execution_type": "deterministic",
+      "id": "n05_t5_portoes_fechamento",
+      "input_contracts": [
+        "N04T4SaneamentoProcessosIR@1.0.0"
+      ],
+      "legacy_id": "t5-portoes-fechamento",
+      "name": "Portões e Fechamento",
+      "output_contracts": [
+        "N05T5PortoesFechamentoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "bin/legoloop.exe",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "command": [
+            "go",
+            "build",
+            "-o",
+            "bin/legoloop.exe",
+            "./cmd/legoloop"
+          ],
+          "context_in": [
+            "docs/specs/"
+          ],
+          "context_out": [
+            "bin/legoloop.exe"
+          ],
+          "depends_on": [
+            "t4-saneamento-processos"
+          ],
+          "id": "t5-portoes-fechamento",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Portões e Fechamento",
+          "nature": "micro",
+          "output": {
+            "artifact": "bin/legoloop.exe",
+            "gate": "exit_code == 0"
+          },
+          "rollback_strategy": "git_reset",
+          "routing": {
+            "combo": "t-codigo-128k",
+            "effort": "medium",
+            "harness": "claude",
+            "mode": "auto",
+            "model": "t-codigo-128k",
+            "via": "9router"
+          },
+          "spec_ref": "AC-t5-portoes-fechamento",
+          "status": "pending",
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "command": "go test -count=1 ./... \u0026\u0026 go vet ./... \u0026\u0026 go build -o bin/legoloop.exe ./cmd/legoloop"
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
     }
   ],
-  "date": "2026-11-14",
-  "upstream_signatures": {}
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 5 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 5 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "legoloop-triagem"
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n05_t5_portoes_fechamento"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.3.0"
 }
