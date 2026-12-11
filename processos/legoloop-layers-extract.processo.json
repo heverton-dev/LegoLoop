@@ -1,0 +1,39 @@
+{
+  "nome": "legoloop-layers-extract",
+  "versao": "1.0.0",
+  "natureza": "build",
+  "objetivo": "Extrair todas as camadas e grupos de arquivos PSD (único ou em lote) para PNG com transparência, preview completo e manifest.json. É a peça 2 do macro processo de artes: consome o PSD da peça 1 e entrega o manifest para a peça 3 (legoloop-layers-to-landing).",
+  "criado_em": "2026-12-11T18:00:00.0000000Z",
+  "etapas": [
+    {
+      "id": "e01_deps",
+      "titulo": "Verificar dependências do motor de extração",
+      "tipo": "script",
+      "peca": "legoloop-layers-extract",
+      "consome": ["${PSD_INPUT}"],
+      "produz": {"caminho": "out/01_deps.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/01_deps.json') && has_pattern('out/01_deps.json', '\"exit_code\":\\s*0')",
+      "depende": []
+    },
+    {
+      "id": "e02_extrair",
+      "titulo": "Extrair camadas, grupos, preview e manifest.json",
+      "tipo": "script",
+      "peca": "legoloop-layers-extract",
+      "consome": ["${PSD_INPUT}", "out/01_deps.json"],
+      "produz": {"caminho": "out/02_extracao.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/02_extracao.json') && has_pattern('out/02_extracao.json', '\"exit_code\":\\s*0')",
+      "depende": ["e01_deps"]
+    },
+    {
+      "id": "e03_validar",
+      "titulo": "Validar manifest.json, PNGs não vazios e preview",
+      "tipo": "script",
+      "peca": "legoloop-layers-extract",
+      "consome": ["${OUT_DIR}", "out/02_extracao.json"],
+      "produz": {"caminho": "out/03_validacao.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/03_validacao.json') && has_pattern('out/03_validacao.json', '\"exit_code\":\\s*0')",
+      "depende": ["e02_extrair"]
+    }
+  ]
+}

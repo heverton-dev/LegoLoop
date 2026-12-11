@@ -1,0 +1,90 @@
+{
+  "titulo": "Deploy universal de aplicacoes explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Deploy universal de aplicacoes",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 2 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: env_resumo.json, DEPLOY_RECEIPT.json.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Conferencia do ambiente",
+      "resumo": "Confere o .env sem expor segredos no chat.",
+      "nos": [
+        "n01_conferir_env"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Publicacao e movimentacao",
+      "resumo": "Publica o pacote, grava o recibo, sincroniza o GitHub satélite e move para em-producao.",
+      "nos": [
+        "n02_publicar_e_mover"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_conferir_env": {
+      "leigo": "O sistema confere o arquivo .env sem mostrar senhas nem chaves no chat.",
+      "como": "Executa legoloop studio-deploy --conferir --env --perfil --nicho --json, lê o .env de forma segura e grava env_resumo.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Conferência feita pelo comando legoloop studio-deploy --conferir.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "caminho do .env, perfil e nicho.",
+        "sai": "env_resumo.json com o resumo mascarado do ambiente."
+      },
+      "motor": {
+        "faz": "Lê o .env sem expor segredos e grava o resumo.",
+        "onde": "comando legoloop studio-deploy --conferir.",
+        "como": "O orquestrador executa em isolamento com timeout de 30 segundos."
+      },
+      "aprofundando": "Nunca pede nem cole tokens, senhas ou chaves SSH no chat. O usuário edita o .env localmente com o guia passo a passo.",
+      "regras": "NUNCA peça nem cole tokens, senhas ou chaves SSH no chat."
+    },
+    "n02_publicar_e_mover": {
+      "leigo": "O sistema publica o pacote via Launcher ou Swarm, grava o recibo, sincroniza o GitHub satélite e move o pacote para em-producao.",
+      "como": "Executa legoloop studio-deploy com env, perfil, nicho, zip, em-producao, repo-satelite, saída e auditoria, depende da conferência do .env, e grava DEPLOY_RECEIPT.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Publicação feita pelo comando legoloop studio-deploy, via Launcher (cookie) ou Swarm direto por SSH.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "env_resumo.json e o pacote zip.",
+        "sai": "DEPLOY_RECEIPT.json com o recibo da publicação."
+      },
+      "motor": {
+        "faz": "Publica o pacote, grava o recibo, sincroniza o GitHub satélite e move para em-producao.",
+        "onde": "comando legoloop studio-deploy.",
+        "como": "O orquestrador executa em isolamento com timeout de 300 segundos. Deploy agnóstico: funciona com qualquer linguagem fora do Launcher, diretamente no Docker Swarm."
+      },
+      "aprofundando": "Deploy agnóstico (Launcher ou Swarm), GitHub satélite, gates e mudança para em-producao.",
+      "regras": "O deploy usa .env sem segredos no chat e guias passo a passo por provedor."
+    }
+  },
+  "glossario": {}
+}

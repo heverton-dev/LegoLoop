@@ -1,0 +1,1319 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_human": {
+      "authorized_tools": [
+        "approval_console"
+      ],
+      "execution_mode": "human_gated",
+      "lead_agent": "human_approver",
+      "role": "Aprovação humana com hash fixado",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-artes-agnostico-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01IntakeIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02BrandspecIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01IntakeIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03AtivosIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02BrandspecIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04ConceitoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03AtivosIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05AprovarRascunhoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04ConceitoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E06ProducaoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E05AprovarRascunhoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07E07QaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06E06ProducaoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N08E08ExportarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N07E07QaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N09E09RetrospectivaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N08E08ExportarIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N10E10AprovarEntregaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N09E09RetrospectivaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-11T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-11",
+      "description": "Produz artes promocionais para qualquer marca. O design system entra como BrandSpec congelado por hash, o conceito e aprovado antes do PSD, o cache usa chave por conteudo e o QA roda em quatro frentes. A Conexao Implantes e a marca piloto.",
+      "execution_strategy": {
+        "default_timeout_sec": 300,
+        "execution_modes": [
+          "cli",
+          "agente",
+          "estudio"
+        ],
+        "harness_support": [
+          "any"
+        ],
+        "load": "lazy",
+        "max_parallel_workers": 1,
+        "os_support": [
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "requires": {
+          "class": "micro"
+        },
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "id": "legoloop-artes-agnostico",
+      "name": "legoloop-artes-agnostico",
+      "node_order": [
+        "e01_intake",
+        "e02_brandspec",
+        "e03_ativos",
+        "e04_conceito",
+        "e05_aprovar_rascunho",
+        "e06_producao",
+        "e07_qa",
+        "e08_exportar",
+        "e09_retrospectiva",
+        "e10_aprovar_entrega"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {},
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-artes-agnostico",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/01_intake.json",
+        "intake",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_e01_intake",
+      "input_contracts": [],
+      "legacy_id": "e01_intake",
+      "name": "Validar o briefing, as pecas e os formatos",
+      "output_contracts": [
+        "N01E01IntakeIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_intake.json') \u0026\u0026 has_pattern('out/01_intake.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/01_intake.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/01_intake.json",
+            "intake",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/intake.ir.json"
+          ],
+          "context_out": [
+            "out/01_intake.json"
+          ],
+          "depends_on": [],
+          "id": "e01_intake",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 120
+          },
+          "name": "Validar o briefing, as pecas e os formatos",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_intake.json",
+            "gate": "file_exists('out/01_intake.json') \u0026\u0026 has_pattern('out/01_intake.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-01",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/01_intake.json') \u0026\u0026 has_pattern('out/01_intake.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/02_brandspec.json",
+        "validar",
+        "brandspec",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_e01_intake"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_e02_brandspec",
+      "input_contracts": [
+        "N01E01IntakeIR@1.0.0"
+      ],
+      "legacy_id": "e02_brandspec",
+      "name": "Congelar o BrandSpec com contraste AAA",
+      "output_contracts": [
+        "N02E02BrandspecIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_brandspec.json') \u0026\u0026 has_pattern('out/02_brandspec.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_brandspec.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/02_brandspec.json",
+            "validar",
+            "brandspec",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/brandspec.ir.json",
+            "out/01_intake.json"
+          ],
+          "context_out": [
+            "out/02_brandspec.json"
+          ],
+          "depends_on": [
+            "e01_intake"
+          ],
+          "id": "e02_brandspec",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Congelar o BrandSpec com contraste AAA",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_brandspec.json",
+            "gate": "file_exists('out/02_brandspec.json') \u0026\u0026 has_pattern('out/02_brandspec.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-02",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/02_brandspec.json') \u0026\u0026 has_pattern('out/02_brandspec.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/03_ativos.json",
+        "validar",
+        "assets",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_e02_brandspec"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_e03_ativos",
+      "input_contracts": [
+        "N02E02BrandspecIR@1.0.0"
+      ],
+      "legacy_id": "e03_ativos",
+      "name": "Inventariar os ativos com SHA-256",
+      "output_contracts": [
+        "N03E03AtivosIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_ativos.json') \u0026\u0026 has_pattern('out/03_ativos.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_ativos.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/03_ativos.json",
+            "validar",
+            "assets",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/assets.ir.json",
+            "out/02_brandspec.json"
+          ],
+          "context_out": [
+            "out/03_ativos.json"
+          ],
+          "depends_on": [
+            "e02_brandspec"
+          ],
+          "id": "e03_ativos",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Inventariar os ativos com SHA-256",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_ativos.json",
+            "gate": "file_exists('out/03_ativos.json') \u0026\u0026 has_pattern('out/03_ativos.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-03",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/03_ativos.json') \u0026\u0026 has_pattern('out/03_ativos.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/04_conceito.json",
+        "validar",
+        "concept",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_e03_ativos"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_e04_conceito",
+      "input_contracts": [
+        "N03E03AtivosIR@1.0.0"
+      ],
+      "legacy_id": "e04_conceito",
+      "name": "Validar as 3 rotas de conceito e a previa",
+      "output_contracts": [
+        "N04E04ConceitoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_conceito.json') \u0026\u0026 has_pattern('out/04_conceito.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_conceito.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/04_conceito.json",
+            "validar",
+            "concept",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/concept.ir.json",
+            "out/03_ativos.json"
+          ],
+          "context_out": [
+            "out/04_conceito.json"
+          ],
+          "depends_on": [
+            "e03_ativos"
+          ],
+          "id": "e04_conceito",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Validar as 3 rotas de conceito e a previa",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_conceito.json",
+            "gate": "file_exists('out/04_conceito.json') \u0026\u0026 has_pattern('out/04_conceito.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-04",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/04_conceito.json') \u0026\u0026 has_pattern('out/04_conceito.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n04_e04_conceito"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n05_e05_aprovar_rascunho",
+      "input_contracts": [
+        "N04E04ConceitoIR@1.0.0"
+      ],
+      "legacy_id": "e05_aprovar_rascunho",
+      "name": "Aprovacao humana do conceito antes do PSD",
+      "output_contracts": [
+        "N05E05AprovarRascunhoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova produzir os PSDs com este BrandSpec, estes ativos e esta rota de conceito?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/05_aprovacao_rascunho.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/02_brandspec.json",
+            "out/03_ativos.json",
+            "out/04_conceito.json"
+          ],
+          "context_out": [
+            "out/05_aprovacao_rascunho.json"
+          ],
+          "depends_on": [
+            "e04_conceito"
+          ],
+          "id": "e05_aprovar_rascunho",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovacao humana do conceito antes do PSD",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/05_aprovacao_rascunho.json",
+            "gate": "prompt('Aprova produzir os PSDs com este BrandSpec, estes ativos e esta rota de conceito?')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-05",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova produzir os PSDs com este BrandSpec, estes ativos e esta rota de conceito?')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/06_producao.json",
+        "validar",
+        "production",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e05_aprovar_rascunho"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_e06_producao",
+      "input_contracts": [
+        "N05E05AprovarRascunhoIR@1.0.0"
+      ],
+      "legacy_id": "e06_producao",
+      "name": "Validar a producao por peca e formato com cache por hash",
+      "output_contracts": [
+        "N06E06ProducaoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_producao.json') \u0026\u0026 has_pattern('out/06_producao.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_producao.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/06_producao.json",
+            "validar",
+            "production",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/production.ir.json",
+            "out/05_aprovacao_rascunho.json"
+          ],
+          "context_out": [
+            "out/06_producao.json"
+          ],
+          "depends_on": [
+            "e05_aprovar_rascunho"
+          ],
+          "id": "e06_producao",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Validar a producao por peca e formato com cache por hash",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_producao.json",
+            "gate": "file_exists('out/06_producao.json') \u0026\u0026 has_pattern('out/06_producao.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-06",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/06_producao.json') \u0026\u0026 has_pattern('out/06_producao.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/07_qa.json",
+        "validar",
+        "qa",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_e06_producao"
+      ],
+      "execution_type": "deterministic",
+      "id": "n07_e07_qa",
+      "input_contracts": [
+        "N06E06ProducaoIR@1.0.0"
+      ],
+      "legacy_id": "e07_qa",
+      "name": "Auditar em quatro frentes: visual, marca, tecnico e copy",
+      "output_contracts": [
+        "N07E07QaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/07_qa.json') \u0026\u0026 has_pattern('out/07_qa.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/07_qa.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/07_qa.json",
+            "validar",
+            "qa",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/qa.ir.json",
+            "out/06_producao.json"
+          ],
+          "context_out": [
+            "out/07_qa.json"
+          ],
+          "depends_on": [
+            "e06_producao"
+          ],
+          "id": "e07_qa",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Auditar em quatro frentes: visual, marca, tecnico e copy",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/07_qa.json",
+            "gate": "file_exists('out/07_qa.json') \u0026\u0026 has_pattern('out/07_qa.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-07",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/07_qa.json') \u0026\u0026 has_pattern('out/07_qa.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/08_exportar.json",
+        "validar",
+        "export",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n07_e07_qa"
+      ],
+      "execution_type": "deterministic",
+      "id": "n08_e08_exportar",
+      "input_contracts": [
+        "N07E07QaIR@1.0.0"
+      ],
+      "legacy_id": "e08_exportar",
+      "name": "Validar a entrega com dimensao e hash por arquivo",
+      "output_contracts": [
+        "N08E08ExportarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/08_exportar.json') \u0026\u0026 has_pattern('out/08_exportar.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/08_exportar.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/08_exportar.json",
+            "validar",
+            "export",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/export.ir.json",
+            "out/07_qa.json"
+          ],
+          "context_out": [
+            "out/08_exportar.json"
+          ],
+          "depends_on": [
+            "e07_qa"
+          ],
+          "id": "e08_exportar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Validar a entrega com dimensao e hash por arquivo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/08_exportar.json",
+            "gate": "file_exists('out/08_exportar.json') \u0026\u0026 has_pattern('out/08_exportar.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-08",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/08_exportar.json') \u0026\u0026 has_pattern('out/08_exportar.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 7
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "--saida",
+        "out/09_retrospectiva.json",
+        "validar",
+        "retro",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n08_e08_exportar"
+      ],
+      "execution_type": "deterministic",
+      "id": "n09_e09_retrospectiva",
+      "input_contracts": [
+        "N08E08ExportarIR@1.0.0"
+      ],
+      "legacy_id": "e09_retrospectiva",
+      "name": "Registrar as licoes aprendidas",
+      "output_contracts": [
+        "N09E09RetrospectivaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/09_retrospectiva.json') \u0026\u0026 has_pattern('out/09_retrospectiva.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/09_retrospectiva.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+            "--saida",
+            "out/09_retrospectiva.json",
+            "validar",
+            "retro",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/retro.ir.json",
+            "out/08_exportar.json"
+          ],
+          "context_out": [
+            "out/09_retrospectiva.json"
+          ],
+          "depends_on": [
+            "e08_exportar"
+          ],
+          "id": "e09_retrospectiva",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Registrar as licoes aprendidas",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/09_retrospectiva.json",
+            "gate": "file_exists('out/09_retrospectiva.json') \u0026\u0026 has_pattern('out/09_retrospectiva.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-09",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/09_retrospectiva.json') \u0026\u0026 has_pattern('out/09_retrospectiva.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 8
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n09_e09_retrospectiva"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n10_e10_aprovar_entrega",
+      "input_contracts": [
+        "N09E09RetrospectivaIR@1.0.0"
+      ],
+      "legacy_id": "e10_aprovar_entrega",
+      "name": "Aprovacao humana da entrega final",
+      "output_contracts": [
+        "N10E10AprovarEntregaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova entregar as artes de out/08_exportar.json?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/10_aprovacao_entrega.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/08_exportar.json",
+            "out/09_retrospectiva.json"
+          ],
+          "context_out": [
+            "out/10_aprovacao_entrega.json"
+          ],
+          "depends_on": [
+            "e09_retrospectiva"
+          ],
+          "id": "e10_aprovar_entrega",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovacao humana da entrega final",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/10_aprovacao_entrega.json",
+            "gate": "prompt('Aprova entregar as artes de out/08_exportar.json?')"
+          },
+          "ref": "skills/legoloop-artes-agnostico",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "AGN-10",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova entregar as artes de out/08_exportar.json?')"
+          }
+        },
+        "script_ref": "skills/legoloop-artes-agnostico",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 9
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 10 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 10 ondas.",
+    "complexity_tier": "standard",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": true,
+    "requires_independent_qa": false,
+    "source_process_summary": "Produz artes promocionais para qualquer marca. O design system entra como BrandSpec congelado por hash, o conceito e aprovado antes do PSD, o cache usa chave por conteudo e o QA roda em quatro frentes. A Conexao Implantes e a marca piloto."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n10_e10_aprovar_entrega"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

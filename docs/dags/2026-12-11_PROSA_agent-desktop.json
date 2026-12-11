@@ -1,0 +1,208 @@
+{
+  "titulo": "Automação de desktop explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os seis nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de automação de desktop",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01DiagnosticoAdaptadorIR@2.2.0": "O recibo do diagnóstico. Diz se os harnesses foram detectados com integridade verificada.",
+    "N02DescobertaSuperficiesIR@2.2.0": "O recibo da descoberta. Diz se as superfícies e janelas ativas foram descobertas com integridade verificada.",
+    "N03PosicionamentoFocoIR@2.2.0": "O recibo do foco. Diz se o foco e posicionamento da janela foram feitos com integridade verificada.",
+    "N04InspecaoAcessibilidadeIR@2.2.0": "O recibo da inspeção. Diz se a árvore de acessibilidade foi capturada com integridade verificada.",
+    "N05ExecucaoSemanticaIR@2.2.0": "O recibo da execução. Diz se a execução semântica sobre referências estáveis foi feita com integridade verificada.",
+    "N06VerificacaoFechamentoIR@2.2.0": "O veredito da reinspeção. Diz se a reinspeção e confirmação de estado final foram feitas com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('status_adaptador.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: status_adaptador.json, janelas_ativas.json, foco_confirmado.json, arvore_acessibilidade.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Diagnóstico do adaptador",
+      "resumo": "Detecta os harnesses ativos no ambiente do usuário.",
+      "nos": [
+        "n01_diagnostico_adaptador"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Descoberta de superfícies",
+      "resumo": "Descobre superfícies e janelas ativas.",
+      "nos": [
+        "n02_descoberta_superficies"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Foco e posicionamento",
+      "resumo": "Foca e posiciona a janela.",
+      "nos": [
+        "n03_posicionamento_foco"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Inspeção de acessibilidade",
+      "resumo": "Captura a árvore de acessibilidade.",
+      "nos": [
+        "n04_inspecao_acessibilidade"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Execução semântica",
+      "resumo": "Executa ação semântica sobre referências estáveis.",
+      "nos": [
+        "n05_execucao_semantica"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Reinspeção e fechamento",
+      "resumo": "Reinspeciona e confirma o estado final.",
+      "nos": [
+        "n06_verificacao_fechamento"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_diagnostico_adaptador": {
+      "leigo": "O sistema detecta os harnesses ativos no ambiente do usuário.",
+      "como": "Executa legoloop forjar --dry-run --json, grava forja/deteccao.json.",
+      "gate": "O arquivo forja/deteccao.json existe.",
+      "atual": "Detecção de harnesses feita pelo comando legoloop forjar --dry-run.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "ambiente HOME do usuário.",
+        "sai": "forja/deteccao.json com os harnesses detectados."
+      },
+      "motor": {
+        "faz": "Detecta os harnesses ativos no ambiente do usuário.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico."
+      },
+      "aprofundando": "Primeiro nó da forja de desktop. Detecta os harnesses ativos no HOME e valida o contrato.",
+      "regras": "Execução agêntica em contexto estéril. Gate: exit_code == 0. Linter taxlinter."
+    },
+    "n02_descoberta_superficies": {
+      "leigo": "O sistema descobre superfícies e janelas ativas.",
+      "como": "Executa o nó agêntico estéril, depende de n01 e grava janelas_ativas.json.",
+      "gate": "O arquivo janelas_ativas.json existe.",
+      "atual": "Descoberta de superfícies feita pelo nó agêntico estéril.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "status_adaptador.json.",
+        "sai": "janelas_ativas.json com as janelas ativas."
+      },
+      "motor": {
+        "faz": "Descobre superfícies e janelas ativas.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n01."
+      },
+      "aprofundando": "Segundo nó da forja de desktop. Descobre superfícies e janelas ativas. Depende do diagnóstico (n01).",
+      "regras": "Depende de n01_diagnostico_adaptador. Gate: file_exists de janelas_ativas.json. Linter taxlinter."
+    },
+    "n03_posicionamento_foco": {
+      "leigo": "O sistema foca e posiciona a janela.",
+      "como": "Executa o nó agêntico estéril, depende de n02 e grava foco_confirmado.json.",
+      "gate": "O arquivo foco_confirmado.json existe.",
+      "atual": "Foco e posicionamento de janela feito pelo nó agêntico estéril.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "janelas_ativas.json.",
+        "sai": "foco_confirmado.json com o foco confirmado."
+      },
+      "motor": {
+        "faz": "Foca e posiciona a janela.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da forja de desktop. Foca e posiciona a janela. Depende da descoberta (n02).",
+      "regras": "Depende de n02_descoberta_superficies. Gate: file_exists de foco_confirmado.json. Linter taxlinter."
+    },
+    "n04_inspecao_acessibilidade": {
+      "leigo": "O sistema captura a árvore de acessibilidade.",
+      "como": "Executa o nó agêntico estéril, depende de n03 e grava arvore_acessibilidade.json.",
+      "gate": "O arquivo arvore_acessibilidade.json existe.",
+      "atual": "Captura de acessibilidade feita pelo nó agêntico estéril.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "foco_confirmado.json.",
+        "sai": "arvore_acessibilidade.json com a árvore de acessibilidade."
+      },
+      "motor": {
+        "faz": "Captura a árvore de acessibilidade.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n03."
+      },
+      "aprofundando": "Quarto nó da forja de desktop. Captura a árvore de acessibilidade da janela focada. Depende do foco (n03).",
+      "regras": "Depende de n03_posicionamento_foco. Gate: file_exists de arvore_acessibilidade.json. Linter taxlinter."
+    },
+    "n05_execucao_semantica": {
+      "leigo": "O sistema executa ação semântica sobre referências estáveis.",
+      "como": "Executa o nó agêntico estéril, depende de n04 e grava resultado_acao.json.",
+      "gate": "O arquivo resultado_acao.json existe.",
+      "atual": "Execução semântica feita pelo nó agêntico estéril.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "arvore_acessibilidade.json.",
+        "sai": "resultado_acao.json com o resultado da execução semântica."
+      },
+      "motor": {
+        "faz": "Executa ação semântica sobre referências estáveis.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n04."
+      },
+      "aprofundando": "Quinto nó da forja de desktop. Executa ação semântica sobre referências estáveis da árvore de acessibilidade. Depende da inspeção (n04).",
+      "regras": "Depende de n04_inspecao_acessibilidade. Gate: file_exists de resultado_acao.json. Linter taxlinter."
+    },
+    "n06_verificacao_fechamento": {
+      "leigo": "O sistema reinspeciona e confirma o estado final.",
+      "como": "Executa o nó agêntico estéril, depende de n05 e grava relatorio_desktop.json.",
+      "gate": "O arquivo relatorio_desktop.json existe.",
+      "atual": "Reinspeção e fechamento feitos pelo nó agêntico estéril.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "resultado_acao.json.",
+        "sai": "relatorio_desktop.json com o estado final confirmado."
+      },
+      "motor": {
+        "faz": "Reinspeciona e confirma o estado final.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n05."
+      },
+      "aprofundando": "Sexto nó da forja de desktop. Reinspeciona e confirma o estado final. Depende da execução semântica (n05).",
+      "regras": "Depende de n05_execucao_semantica. Gate: file_exists de relatorio_desktop.json. Linter taxlinter."
+    }
+  },
+  "glossario": {}
+}

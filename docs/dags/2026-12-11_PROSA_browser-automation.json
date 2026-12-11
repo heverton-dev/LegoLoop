@@ -1,0 +1,124 @@
+{
+  "titulo": "Automacao de navegador explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de automatizacao de navegador",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que executa scripts determinísticos, sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ListarContasIR@1.0.0": "O recibo da listagem de contas. Diz se a leitura do Local State terminou com integridade verificada.",
+    "N02AbrirNavegadorIR@1.0.0": "O recibo da abertura do navegador. Diz se o Chrome abriu na porta CDP 9222 com a conta selecionada.",
+    "N03VerificarSessaoIR@1.0.0": "O veredito da sessão. Diz se a sessão web está autenticada e o arquivo BROWSER_SESSION.json foi gravado."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: contas.json, abertura.json, BROWSER_SESSION.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Listar contas",
+      "resumo": "Descobre as contas cadastradas na pasta de automação.",
+      "nos": [
+        "n01_listar_contas"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Abrir navegador",
+      "resumo": "Abre o Chrome persistente na porta CDP 9222 com a conta selecionada.",
+      "nos": [
+        "n02_abrir_navegador"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Verificar sessão",
+      "resumo": "Verifica se a sessão web está autenticada e grava o recibo de sessão.",
+      "nos": [
+        "n03_verificar_sessao"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_listar_contas": {
+      "leigo": "O sistema descobre quais contas estão cadastradas na pasta de automação do navegador.",
+      "como": "Executa legoloop browser-automation listar --json, lê o Local State da pasta isolada e grava contas.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Descoberta determinística feita pelo comando legoloop browser-automation listar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "Nada além da pasta de automação isolada.",
+        "sai": "contas.json com a lista de contas cadastradas e o checksum SHA-256."
+      },
+      "motor": {
+        "faz": "Lista as contas cadastradas no Local State e grava o recibo de integridade.",
+        "onde": "comando legoloop browser-automation listar.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Nó de execução determinística sem LLM. Executa o comando legoloop browser-automation listar e grava contas.json com o contrato N01ListarContasIR@1.0.0.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_abrir_navegador": {
+      "leigo": "O sistema abre o Chrome persistente na porta 9222 com a conta selecionada.",
+      "como": "Executa legoloop browser-automation abrir --perfil --porta --json, depende de n01 e grava abertura.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Abertura persistente feita pelo comando legoloop browser-automation abrir.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "contas.json e o perfil selecionado.",
+        "sai": "abertura.json com o recibo do Chrome aberto na porta CDP 9222."
+      },
+      "motor": {
+        "faz": "Abre o Chrome persistente na porta CDP 9222 com a conta selecionada.",
+        "onde": "comando legoloop browser-automation abrir.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Nó de execução determinística. Depende da listagem de contas (n01). Abre o navegador com o perfil escolhido e grava abertura.json com contrato N02AbrirNavegadorIR@1.0.0.",
+      "regras": "Depende de n01_listar_contas. Gate: exit_code == 0."
+    },
+    "n03_verificar_sessao": {
+      "leigo": "O sistema verifica se a sessão web está autenticada e grava o recibo BROWSER_SESSION.json.",
+      "como": "Executa legoloop browser-automation verificar --url --saida --json, depende de n02 e grava BROWSER_SESSION.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Verificação de sessão feita pelo comando legoloop browser-automation verificar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "abertura.json e a URL alvo.",
+        "sai": "BROWSER_SESSION.json com o veredito da sessão autenticada."
+      },
+      "motor": {
+        "faz": "Verifica a sessão autenticada via CDP e grava BROWSER_SESSION.json.",
+        "onde": "comando legoloop browser-automation verificar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Nó de execução determinística. Depende da abertura do navegador (n02). Verifica a sessão via CDP e grava BROWSER_SESSION.json com contrato N03VerificarSessaoIR@1.0.0.",
+      "regras": "Depende de n02_abrir_navegador. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

@@ -1,0 +1,32 @@
+{
+ "definidos_no_texto": [
+  "DAG",
+  "PSD",
+  "PhotoCraft",
+  "QA",
+  "SHA-256",
+  "agente",
+  "cache",
+  "cluster",
+  "contrato IR",
+  "design system",
+  "especialista",
+  "esquema JSON",
+  "gate",
+  "grupo de agentes",
+  "hash",
+  "invariante",
+  "linter",
+  "líder",
+  "manifesto",
+  "motor",
+  "nó",
+  "orquestrador",
+  "parada humana",
+  "script",
+  "timeout"
+ ],
+ "so_rotulo_ou_codigo": [
+  "prancheta"
+ ]
+}

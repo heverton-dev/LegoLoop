@@ -1,0 +1,180 @@
+{
+  "titulo": "Cadeia de fabricação explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de cadeia de fabricação",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01CicloIR@1.0.0": "O recibo do ciclo. Diz se a concepção, especificação e planejamento foram concluídos com integridade verificada.",
+    "N02FabricarPecasIR@1.0.0": "O recibo das peças. Diz se as peças foram fabricadas, canonizadas e auditadas com integridade verificada.",
+    "N03FabricarProcessosIR@1.0.0": "O recibo dos Processos. Diz se os Processos foram fabricados, canonizados e auditados com integridade verificada.",
+    "N04FabricarAppsIR@1.0.0": "O recibo dos aplicativos. Diz se os aplicativos foram construídos, canonizados e auditados com integridade verificada.",
+    "N05HomologacaoIR@1.0.0": "O veredito da homologação. Diz se o ecossistema foi homologado com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/plans/${DATA}_PLAN_${TEMA}.md, out/01_pecas_veredito.md, out/02_processos_veredito.md, out/03_apps_veredito.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Ciclo inicial",
+      "resumo": "Executa concepção, especificação e planejamento completos.",
+      "nos": [
+        "n01_ciclo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Peças",
+      "resumo": "Fabrica, canoniza e audita as peças atômicas planejadas.",
+      "nos": [
+        "n02_fabricar_pecas"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Processos",
+      "resumo": "Fabrica, canoniza e audita os Processos compostos.",
+      "nos": [
+        "n03_fabricar_processos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Aplicativos",
+      "resumo": "Constrói ou adapta o Processo em aplicativo, canoniza e audita.",
+      "nos": [
+        "n04_fabricar_apps"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Homologação",
+      "resumo": "Executa a homologação final e emite o relatório do ecossistema.",
+      "nos": [
+        "n05_homologacao"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_ciclo": {
+      "leigo": "O sistema executa o ciclo completo de concepção, especificação e planejamento.",
+      "como": "Executa legoloop-ciclo, grava docs/plans/${DATA}_PLAN_${TEMA}.md.",
+      "gate": "O arquivo docs/plans/${DATA}_PLAN_${TEMA}.md existe.",
+      "atual": "Ciclo feito pelo subprocesso legoloop-ciclo.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "ideia inicial do usuário.",
+        "sai": "docs/plans/AAAA-MM-DD_PLAN_TEMA.md com o ciclo completo."
+      },
+      "motor": {
+        "faz": "Executa concepção, especificação e planejamento.",
+        "onde": "subprocesso legoloop-ciclo.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Primeiro nó da cadeia de fabricação. Executa o ciclo completo de concepção, especificação e planejamento com artefatos datados aprovados.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_fabricar_pecas": {
+      "leigo": "O sistema fabrica, canoniza e audita as peças atômicas planejadas.",
+      "como": "Executa legoloop-fabricar-pecas, depende de n01 e grava out/01_pecas_veredito.md.",
+      "gate": "O arquivo out/01_pecas_veredito.md existe.",
+      "atual": "Fabricação de peças feita pelo subprocesso legoloop-fabricar-pecas.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "docs/plans/AAAA-MM-DD_PLAN_TEMA.md.",
+        "sai": "out/01_pecas_veredito.md com o veredito das peças."
+      },
+      "motor": {
+        "faz": "Fabrica, canoniza e audita as peças atômicas.",
+        "onde": "subprocesso legoloop-fabricar-pecas.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Segundo nó da cadeia de fabricação. Macroprocesso que fabrica, canoniza e audita as peças atômicas. Depende do ciclo (n01).",
+      "regras": "Depende de n01_ciclo. Gate: file_exists de out/01_pecas_veredito.md."
+    },
+    "n03_fabricar_processos": {
+      "leigo": "O sistema fabrica, canoniza e audita os Processos compostos planejados.",
+      "como": "Executa legoloop-fabricar-processos, depende de n02 e grava out/02_processos_veredito.md.",
+      "gate": "O arquivo out/02_processos_veredito.md existe.",
+      "atual": "Fabricação de Processos feita pelo subprocesso legoloop-fabricar-processos.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/01_pecas_veredito.md.",
+        "sai": "out/02_processos_veredito.md com o veredito dos Processos."
+      },
+      "motor": {
+        "faz": "Fabrica, canoniza e audita os Processos compostos.",
+        "onde": "subprocesso legoloop-fabricar-processos.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Terceiro nó da cadeia de fabricação. Macroprocesso que fabrica, canoniza e audita os Processos compostos. Depende das peças (n02).",
+      "regras": "Depende de n02_fabricar_pecas. Gate: file_exists de out/02_processos_veredito.md."
+    },
+    "n04_fabricar_apps": {
+      "leigo": "O sistema constrói ou adapta o Processo em aplicativo, canoniza e audita.",
+      "como": "Executa legoloop-fabricar-apps, depende de n03 e grava out/03_apps_veredito.md.",
+      "gate": "O arquivo out/03_apps_veredito.md existe.",
+      "atual": "Fabricação de aplicativos feita pelo subprocesso legoloop-fabricar-apps.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/02_processos_veredito.md.",
+        "sai": "out/03_apps_veredito.md com o veredito dos aplicativos."
+      },
+      "motor": {
+        "faz": "Constrói ou adapta o Processo em aplicativo, canoniza e audita.",
+        "onde": "subprocesso legoloop-fabricar-apps.",
+        "como": "O orquestrador chama o subprocesso depois de n03."
+      },
+      "aprofundando": "Quarto nó da cadeia de fabricação. Macroprocesso que constrói ou adapta o Processo em aplicativo. Depende dos Processos (n03).",
+      "regras": "Depende de n03_fabricar_processos. Gate: file_exists de out/03_apps_veredito.md."
+    },
+    "n05_homologacao": {
+      "leigo": "O sistema executa a homologação final e emite o relatório do ecossistema fabricado.",
+      "como": "Executa legoloop-homologacao, depende de n04 e grava docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md.",
+      "gate": "O arquivo docs/reports/${DATA}_REPORT_HOMOLOGACAO_${TEMA}.md existe.",
+      "atual": "Homologação feita pelo subprocesso legoloop-homologacao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/03_apps_veredito.md.",
+        "sai": "docs/reports/AAAA-MM-DD_REPORT_HOMOLOGACAO_${TEMA}.md com o relatório de homologação."
+      },
+      "motor": {
+        "faz": "Executa a homologação final e emite o relatório do ecossistema.",
+        "onde": "subprocesso legoloop-homologacao.",
+        "como": "O orquestrador chama o subprocesso depois de n04."
+      },
+      "aprofundando": "Quinto nó da cadeia de fabricação. Executa a homologação final do ecossistema fabricado. Depende dos aplicativos (n04).",
+      "regras": "Depende de n04_fabricar_apps. Gate: file_exists do relatório de homologação."
+    }
+  },
+  "glossario": {}
+}

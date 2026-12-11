@@ -28,7 +28,7 @@
       "nature": "micro",
       "output": {
         "artifact": "marca.json",
-        "gate": "file_exists('marca.json')"
+        "gate": "prompt('Você aprova a configuração do projeto e a marca?')"
       },
       "routing": {
         "mode": "manual",

@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "renders/shorts/manifesto.json",
-        "gate": "file_exists('renders/shorts/manifesto.json')"
+        "gate": "prompt('Você aprova os cortes verticais?')"
       },
       "routing": {
         "mode": "manual",

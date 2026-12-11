@@ -1,0 +1,124 @@
+{
+  "titulo": "Fabricacao de peças explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de fabricacao de pecas",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que executa scripts determinísticos, sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01FabricarPecaIR@1.0.0": "O recibo da fabricação da peça. Diz se a peça atômica foi criada com integridade verificada.",
+    "N02CanonizarIR@1.0.0": "O recibo da canonização. Diz se o fechamento da peça foi concluído com integridade verificada.",
+    "N03AuditoriaAtomicaIR@1.0.0": "O veredito da auditoria. Diz se a peça passou na veredito binário com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('out/01_processo.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/01_processo.md, out/fechamento_result.json, out/05_veredito.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Fabricacao da peça",
+      "resumo": "Cria a peça atômica única.",
+      "nos": [
+        "n01_fabricar_peca"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Canonização da peça",
+      "resumo": "Eleva a peça ao padrão ouro e fecha o artefato de canonização.",
+      "nos": [
+        "n02_canonizar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Auditoria atômica da peça",
+      "resumo": "Audita a peça de forma atômica e emite o veredito binário.",
+      "nos": [
+        "n03_auditoria_atomica"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_fabricar_peca": {
+      "leigo": "O sistema fabrica uma peça única atômica a partir de um plano aprovado.",
+      "como": "Executa legoloop-fabricar-peca-unica, recebe o plano aprovado e grava out/01_processo.md.",
+      "gate": "O arquivo out/01_processo.md existe.",
+      "atual": "Fabricação de peça feita pelo subprocesso legoloop-fabricar-peca-unica.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "plano aprovado em docs/plans/.",
+        "sai": "out/01_processo.md com a peça atômica fabricada."
+      },
+      "motor": {
+        "faz": "Cria a peça única atômica e grava o arquivo do processo.",
+        "onde": "subprocesso legoloop-fabricar-peca-unica.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Subprocesso de fabricação de peça única. Cria a peça atômica do zero. Requer o plano aprovado com critério de aceite binário.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_canonizar": {
+      "leigo": "O sistema eleva a peça ao padrão ouro e fecha o artefato de canonização.",
+      "como": "Executa legoloop-canonizar, depende de n01 e grava out/fechamento_result.json.",
+      "gate": "O arquivo out/fechamento_result.json existe.",
+      "atual": "Canonização feita pelo subprocesso legoloop-canonizar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/01_processo.md.",
+        "sai": "out/fechamento_result.json com o fechamento canônico."
+      },
+      "motor": {
+        "faz": "Eleva a peça ao padrão ouro e fecha o artefato.",
+        "onde": "subprocesso legoloop-canonizar.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Subprocesso de canonização. Eleva a peça ao Padrão Ouro e fecha com legoloop-fechar. Depende de n01.",
+      "regras": "Depende de n01_fabricar_peca. Gate: file_exists de fechamento_result.json."
+    },
+    "n03_auditoria_atomica": {
+      "leigo": "O sistema audita a peça de forma atômica e emite o veredito binário da peça.",
+      "como": "Executa legoloop-auditoria-atomica, depende de n02 e grava out/05_veredito.md.",
+      "gate": "O arquivo out/05_veredito.md existe.",
+      "atual": "Auditoria atômica feita pelo subprocesso legoloop-auditoria-atomica.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/fechamento_result.json.",
+        "sai": "out/05_veredito.md com o veredito binário da peça."
+      },
+      "motor": {
+        "faz": "Audita a peça e emite o veredito binário.",
+        "onde": "subprocesso legoloop-auditoria-atomica.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Subprocesso de auditoria atômica. Executa a auditoria e grava o veredito em out/05_veredito.md. Depende de n02.",
+      "regras": "Depende de n02_canonizar. Gate: file_exists de 05_veredito.md."
+    }
+  },
+  "glossario": {}
+}

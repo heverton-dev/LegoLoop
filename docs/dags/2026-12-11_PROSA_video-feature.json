@@ -1,0 +1,124 @@
+{
+  "titulo": "Vídeo feature 9x16 explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de vídeo feature 9x16",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01CapturaMobileIR@1.0.0": "O recibo da captura mobile. Diz se os estados antes e depois da funcionalidade foram capturados em viewport 390x844 @2x com integridade verificada.",
+    "N02VozETimeline3atosIR@1.0.0": "O recibo da voz e timeline. Diz se a narração PT-BR 48kHz e a timeline de 3 atos foram geradas com integridade verificada.",
+    "N03RenderMuxProbe9x16IR@1.0.0": "O veredito da renderização 9x16. Diz se o vídeo foi renderizado em Remotion, mixado com FFmpeg e validado via ffprobe com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: ${DATA}_CAPTURA_${TEMA}.json, ${DATA}_TIMELINE_${TEMA}.json, ${DATA}_RECEIPT_${TEMA}.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Captura mobile",
+      "resumo": "Captura estados antes e depois da funcionalidade em viewport mobile 390x844 @2x.",
+      "nos": [
+        "n01_captura_mobile"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Voz e timeline de 3 atos",
+      "resumo": "Sintetiza narração PT-BR 48kHz e deriva a timeline de 3 atos em 30fps (15 a 30s).",
+      "nos": [
+        "n02_voz_e_timeline_3atos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Renderização 9x16",
+      "resumo": "Renderiza o vídeo em Remotion, aplica mux com ducking FFmpeg e valida via ffprobe.",
+      "nos": [
+        "n03_render_mux_probe_9x16"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_captura_mobile": {
+      "leigo": "O sistema captura estados antes e depois da funcionalidade em viewport mobile 390x844 @2x.",
+      "como": "Executa legoloop video-feature --spec --json, recebe a especificação e grava o arquivo de captura.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Captura mobile feita pelo comando legoloop video-feature.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "especificação da funcionalidade.",
+        "sai": "arquivo de captura com os estados mobile antes e depois."
+      },
+      "motor": {
+        "faz": "Captura estados mobile antes e depois da funcionalidade.",
+        "onde": "comando legoloop video-feature.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Ato 1 (hook) do vídeo feature. Captura estados em 390x844 @2x e abre com gancho direto sobre a dor do usuário dentro da Safe Zone de Reels.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0. Captura sempre em viewport mobile 390x844."
+    },
+    "n02_voz_e_timeline_3atos": {
+      "leigo": "O sistema sintetiza a narração PT-BR 48kHz e deriva a timeline de 3 atos em 30fps.",
+      "como": "Executa legoloop video-feature --spec --json, depende de n01 e grava o arquivo de timeline.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Síntese de voz e timeline feita pelo comando legoloop video-feature.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "arquivo de captura mobile.",
+        "sai": "arquivo de timeline com a narração e os 3 atos."
+      },
+      "motor": {
+        "faz": "Sintetiza a narração PT-BR 48kHz e deriva a timeline de 3 atos em 30fps.",
+        "onde": "comando legoloop video-feature.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Ato 2 (demo) do vídeo feature. Gera voz 48 kHz, deriva timeline exata em 30 fps e exibe chassi mobile com indicador tátil circular. Depende da captura (n01).",
+      "regras": "Depende de n01_captura_mobile. Gate: exit_code == 0."
+    },
+    "n03_render_mux_probe_9x16": {
+      "leigo": "O sistema renderiza o vídeo 9x16 em Remotion, aplica mux com ducking FFmpeg e valida via ffprobe.",
+      "como": "Executa legoloop video-feature --spec --json, depende de n02 e grava o recibo de renderização.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Renderização 9x16 feita pelo comando legoloop video-feature.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "arquivo de timeline.",
+        "sai": "recibo de renderização com o MP4 validado via ffprobe."
+      },
+      "motor": {
+        "faz": "Renderiza VideoFeature9x16 em Remotion, aplica mux com ducking FFmpeg e valida via ffprobe.",
+        "onde": "comando legoloop video-feature.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Ato 3 (cta) do vídeo feature. Renderiza em Remotion (--crf=14), aplica mux com ducking e fecha com assinatura Atelier e validação via ffprobe.",
+      "regras": "Depende de n02_voz_e_timeline_3atos. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

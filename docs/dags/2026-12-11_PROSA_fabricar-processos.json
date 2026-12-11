@@ -1,0 +1,124 @@
+{
+  "titulo": "Fabricação de processos explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de fabricação de processos",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01FabricarIR@1.0.0": "O recibo da fabricação. Diz se o grafo e a matriz do processo foram projetados no cofre com integridade verificada.",
+    "N02CanonizarIR@1.0.0": "O recibo da canonização. Diz se o fechamento do processo foi concluído com integridade verificada.",
+    "N03AuditoriaProcessosIR@1.0.0": "O veredito da auditoria. Diz se o processo fabricado passou na auditoria assistida com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('processos/legoloop-fabricar/dag.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: processos/legoloop-fabricar/dag.json, out/fechamento_result.json, out/04_auditoria_processo_veredito.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Fabricação do processo",
+      "resumo": "Compõe o grafo e a matriz do processo e projeta no cofre.",
+      "nos": [
+        "n01_fabricar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Canonização do processo",
+      "resumo": "Eleva o processo ao padrão ouro e fecha o artefato de canonização.",
+      "nos": [
+        "n02_canonizar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Auditoria do processo",
+      "resumo": "Audita o processo fabricado nó a nó e emite o veredito.",
+      "nos": [
+        "n03_auditoria_processos"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_fabricar": {
+      "leigo": "O sistema fabrica um novo processo e projeta seu grafo no cofre.",
+      "como": "Executa legoloop-fabricar, recebe a intenção aprovada e grava processos/legoloop-fabricar/dag.json.",
+      "gate": "O arquivo processos/legoloop-fabricar/dag.json existe.",
+      "atual": "Fabricação de processo feita pelo subprocesso legoloop-fabricar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "intenção aprovada em docs/intents/.",
+        "sai": "processos/legoloop-fabricar/dag.json com o grafo do novo processo."
+      },
+      "motor": {
+        "faz": "Compõe o grafo e a matriz do processo e projeta no cofre.",
+        "onde": "subprocesso legoloop-fabricar.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Subprocesso de fabricação de processos. Compõe o grafo e a matriz, canoniza e executa a auditoria de processos.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_canonizar": {
+      "leigo": "O sistema eleva o processo ao padrão ouro e fecha o artefato de canonização.",
+      "como": "Executa legoloop-canonizar, depende de n01 e grava out/fechamento_result.json.",
+      "gate": "O arquivo out/fechamento_result.json existe.",
+      "atual": "Canonização feita pelo subprocesso legoloop-canonizar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "processos/legoloop-fabricar/dag.json.",
+        "sai": "out/fechamento_result.json com o fechamento canônico."
+      },
+      "motor": {
+        "faz": "Eleva o processo ao padrão ouro e fecha o artefato.",
+        "onde": "subprocesso legoloop-canonizar.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Subprocesso de canonização. Eleva o processo ao Padrão Ouro e fecha com legoloop-fechar. Depende de n01.",
+      "regras": "Depende de n01_fabricar. Gate: file_exists de fechamento_result.json."
+    },
+    "n03_auditoria_processos": {
+      "leigo": "O sistema audita o processo fabricado nó a nó e emite o veredito.",
+      "como": "Executa legoloop-auditoria-processos, depende de n02 e grava out/04_auditoria_processo_veredito.json.",
+      "gate": "O arquivo out/04_auditoria_processo_veredito.json existe.",
+      "atual": "Auditoria de processo feita pelo subprocesso legoloop-auditoria-processos.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/fechamento_result.json.",
+        "sai": "out/04_auditoria_processo_veredito.json com o veredito da auditoria."
+      },
+      "motor": {
+        "faz": "Audita o processo nó a nó e emite o veredito final.",
+        "onde": "subprocesso legoloop-auditoria-processos.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Subprocesso de auditoria de processos. Executa auditoria nó a nó, aplica correções em lote e valida com legoloop espinha verificar. Depende de n02.",
+      "regras": "Depende de n02_canonizar. Gate: file_exists de 04_auditoria_processo_veredito.json."
+    }
+  },
+  "glossario": {}
+}

@@ -1,0 +1,154 @@
+{
+  "titulo": "Ciclo de concepção, especificação e planejamento explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de ciclo de concepção",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ConcepcaoIR@1.0.0": "O recibo da concepção. Diz se a intenção canônica foi gerada e aprovada com integridade verificada.",
+    "N02EspecificacaoIR@1.0.0": "O recibo da especificação. Diz se os requisitos binários EARS/ASD-STE100 foram formalizados com integridade verificada.",
+    "N03PlanejamentoIR@1.0.0": "O recibo do planejamento. Diz se o plano, a rota e o DAG foram gerados com integridade verificada.",
+    "N04DossiePdfIR@1.0.0": "O veredito do dossiê. Diz se o dossiê em PDF do ciclo foi gerado com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/intents/${DATA}_INTENT_${TEMA}.md, docs/specs/${DATA}_SPEC_${TEMA}.md, docs/plans/${DATA}_PLAN_${TEMA}.md, docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Concepção",
+      "resumo": "Conduz a entrevista socrática e alinha a intenção do projeto.",
+      "nos": [
+        "n01_concepcao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Especificação",
+      "resumo": "Formaliza os requisitos binários EARS/ASD-STE100 a partir da intenção.",
+      "nos": [
+        "n02_especificacao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Planejamento",
+      "resumo": "Decompõe a especificação em tickets e gera o plano, a rota e o DAG.",
+      "nos": [
+        "n03_planejamento"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Dossiê PDF",
+      "resumo": "Gera o dossiê em PDF do ciclo com a documentação completa.",
+      "nos": [
+        "n04_dossie_pdf"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_concepcao": {
+      "leigo": "O sistema conduz a entrevista socrática e alinha a intenção do projeto.",
+      "como": "Executa legoloop-concepcao, grava docs/intents/${DATA}_INTENT_${TEMA}.md.",
+      "gate": "O arquivo da intenção existe.",
+      "atual": "Concepção feita pelo subprocesso legoloop-concepcao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "ideia inicial do usuário.",
+        "sai": "docs/intents/AAAA-MM-DD_INTENT_TEMA.md com a intenção aprovada."
+      },
+      "motor": {
+        "faz": "Conduz a entrevista socrática e gera a intenção canônica.",
+        "onde": "subprocesso legoloop-concepcao.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Primeiro nó do ciclo. Concepção e alinhamento de intenção com entrevista socrática até confiança estrita.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_especificacao": {
+      "leigo": "O sistema formaliza os requisitos binários EARS/ASD-STE100 a partir da intenção.",
+      "como": "Executa legoloop-especificacao, depende de n01 e grava docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "gate": "O arquivo da especificação existe.",
+      "atual": "Especificação feita pelo subprocesso legoloop-especificacao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "docs/intents/AAAA-MM-DD_INTENT_TEMA.md.",
+        "sai": "docs/specs/AAAA-MM-DD_SPEC_TEMA.md com a especificação técnica."
+      },
+      "motor": {
+        "faz": "Formaliza requisitos binários EARS/ASD-STE100 a partir da intenção.",
+        "onde": "subprocesso legoloop-especificacao.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Segundo nó do ciclo. Especificação técnica com critérios de aceite binários. Depende da concepção (n01).",
+      "regras": "Depende de n01_concepcao. Gate: file_exists da especificação."
+    },
+    "n03_planejamento": {
+      "leigo": "O sistema decompõe a especificação em tickets e gera o plano, a rota e o DAG.",
+      "como": "Executa legoloop-planejamento, depende de n02 e grava docs/plans/${DATA}_PLAN_${TEMA}.md.",
+      "gate": "O arquivo do plano existe.",
+      "atual": "Planejamento feito pelo subprocesso legoloop-planejamento.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "docs/specs/AAAA-MM-DD_SPEC_TEMA.md.",
+        "sai": "docs/plans/AAAA-MM-DD_PLAN_TEMA.md com o plano formal."
+      },
+      "motor": {
+        "faz": "Decompõe a especificação em tickets e gera plano, rota e DAG.",
+        "onde": "subprocesso legoloop-planejamento.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Terceiro nó do ciclo. Planejamento formal de tickets e DAG com validação da cadeia de upstream. Depende da especificação (n02).",
+      "regras": "Depende de n02_especificacao. Gate: file_exists do plano."
+    },
+    "n04_dossie_pdf": {
+      "leigo": "O sistema gera o dossiê em PDF do ciclo com a documentação completa.",
+      "como": "Executa a Skill de dossiê PDF, depende de n03 e grava docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf.",
+      "gate": "O arquivo do dossiê em PDF existe.",
+      "atual": "Dossiê PDF feito pela Skill legoloop-dossie-pdf.",
+      "atencao": [],
+      "linters": "verificar_dossie (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "docs/plans/...PLAN.md e docs/dags/...DAG.json.",
+        "sai": "docs/dossies/AAAA-MM-DD_DOSSIE_TEMA.pdf com o dossiê completo."
+      },
+      "motor": {
+        "faz": "Gera o dossiê em PDF do ciclo com a documentação completa.",
+        "onde": "skills/legoloop-dossie-pdf (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n03."
+      },
+      "aprofundando": "Quarto nó do ciclo. Gera o dossiê em prosa, nó a nó, do ciclo completo. Depende do planejamento (n03).",
+      "regras": "Depende de n03_planejamento. Gate: file_exists do PDF do dossiê. Linter verificar_dossie."
+    }
+  },
+  "glossario": {}
+}

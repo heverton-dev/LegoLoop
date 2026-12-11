@@ -1,0 +1,61 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-layers-extract",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-layers-extract",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-layers-extract/pipeline.dag.json",
+        "/legoloop-layers-extract"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-layers-extract",
+    "etapas": [
+      "n01_e01_deps",
+      "n02_e02_extrair",
+      "n03_e03_validar"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e01_deps",
+      "palavras_chave": [
+        "dependências psd",
+        "psd-tools",
+        "aggdraw"
+      ],
+      "slash_command": "/legoloop-layers-extract",
+      "flag_cli": "deps"
+    },
+    {
+      "id": "n02_e02_extrair",
+      "palavras_chave": [
+        "extrair camadas",
+        "psd para png",
+        "layers do psd",
+        "lote de psd"
+      ],
+      "slash_command": "/legoloop-layers-extract",
+      "flag_cli": "extrair"
+    },
+    {
+      "id": "n03_e03_validar",
+      "palavras_chave": [
+        "validar extração",
+        "manifest.json",
+        "png vazio"
+      ],
+      "slash_command": "/legoloop-layers-extract",
+      "flag_cli": "validar"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

@@ -1,0 +1,2112 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_human": {
+      "authorized_tools": [
+        "approval_console"
+      ],
+      "execution_mode": "human_gated",
+      "lead_agent": "human_approver",
+      "role": "Aprovação humana com hash fixado",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-video-tutorial-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E00IntakeIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E01WorkspaceIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E00IntakeIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E02MarcaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E01WorkspaceIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E03FuncoesIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E01WorkspaceIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E04AprovarCatalogoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E02MarcaIR@1.0.0.valid",
+          "N04E03FuncoesIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E05aRoteiroShowroomIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E04AprovarCatalogoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07E05bRoteiroFuncoesIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E04AprovarCatalogoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N08E06VozIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06E05aRoteiroShowroomIR@1.0.0.valid",
+          "N07E05bRoteiroFuncoesIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N09E07aRenderShowroomIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N08E06VozIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N10E07bCapturaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N08E06VozIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N11E08MockupIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N10E07bCapturaIR@1.0.0.valid",
+          "N03E02MarcaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N12E09QaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N09E07aRenderShowroomIR@1.0.0.valid",
+          "N11E08MockupIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N13E10AprovarVideosIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N12E09QaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N14E11VitrineIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N13E10AprovarVideosIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N15E12ZipIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N14E11VitrineIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N16E13AprovarDeployIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N15E12ZipIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N17E14PublicarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N16E13AprovarDeployIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-11T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-11",
+      "description": "Produz o showroom e os tutoriais em vídeo de uma aplicação real, a partir da gravação do próprio app dentro de um mockup. Quatro paradas humanas protegem o catálogo, os vídeos, o deploy e o escopo. A saída é uma vitrine publicada no Studio Launcher.",
+      "execution_strategy": {
+        "default_timeout_sec": 300,
+        "execution_modes": [
+          "cli",
+          "agente",
+          "estudio"
+        ],
+        "harness_support": [
+          "any"
+        ],
+        "load": "lazy",
+        "max_parallel_workers": 2,
+        "os_support": [
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "requires": {
+          "class": "micro"
+        },
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "id": "legoloop-video-tutorial",
+      "name": "legoloop-video-tutorial",
+      "node_order": [
+        "e00_intake",
+        "e01_workspace",
+        "e02_marca",
+        "e03_funcoes",
+        "e04_aprovar_catalogo",
+        "e05a_roteiro_showroom",
+        "e05b_roteiro_funcoes",
+        "e06_voz",
+        "e07a_render_showroom",
+        "e07b_captura",
+        "e08_mockup",
+        "e09_qa",
+        "e10_aprovar_videos",
+        "e11_vitrine",
+        "e12_zip",
+        "e13_aprovar_deploy",
+        "e14_publicar"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {},
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-video-tutorial",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n01_e00_intake",
+      "input_contracts": [],
+      "legacy_id": "e00_intake",
+      "name": "Intake interativo da aplicação: origem, escopo e VPS",
+      "output_contracts": [
+        "N01E00IntakeIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('A aplicação, a origem do código, o escopo e a VPS de destino estão corretos?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/00_intake.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [],
+          "context_out": [
+            "out/00_intake.json"
+          ],
+          "depends_on": [],
+          "id": "e00_intake",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Intake interativo da aplicação: origem, escopo e VPS",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/00_intake.json",
+            "gate": "prompt('A aplicação, a origem do código, o escopo e a VPS de destino estão corretos?')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-01",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('A aplicação, a origem do código, o escopo e a VPS de destino estão corretos?')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/01_workspace.json",
+        "validar",
+        "workspace",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_e00_intake"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_e01_workspace",
+      "input_contracts": [
+        "N01E00IntakeIR@1.0.0"
+      ],
+      "legacy_id": "e01_workspace",
+      "name": "Isolar o código da app em leitura e validar a prévia",
+      "output_contracts": [
+        "N02E01WorkspaceIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_workspace.json') \u0026\u0026 has_pattern('out/01_workspace.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/01_workspace.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/01_workspace.json",
+            "validar",
+            "workspace",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/workspace.ir.json",
+            "out/00_intake.json"
+          ],
+          "context_out": [
+            "out/01_workspace.json"
+          ],
+          "depends_on": [
+            "e00_intake"
+          ],
+          "id": "e01_workspace",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Isolar o código da app em leitura e validar a prévia",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_workspace.json",
+            "gate": "file_exists('out/01_workspace.json') \u0026\u0026 has_pattern('out/01_workspace.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-02",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/01_workspace.json') \u0026\u0026 has_pattern('out/01_workspace.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/02_marca.json",
+        "validar",
+        "brand",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_e01_workspace"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_e02_marca",
+      "input_contracts": [
+        "N02E01WorkspaceIR@1.0.0"
+      ],
+      "legacy_id": "e02_marca",
+      "name": "Extrair o design system real e checar contraste AAA",
+      "output_contracts": [
+        "N03E02MarcaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_marca.json') \u0026\u0026 has_pattern('out/02_marca.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_marca.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/02_marca.json",
+            "validar",
+            "brand",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/brand.ir.json",
+            "out/01_workspace.json"
+          ],
+          "context_out": [
+            "out/02_marca.json"
+          ],
+          "depends_on": [
+            "e01_workspace"
+          ],
+          "id": "e02_marca",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Extrair o design system real e checar contraste AAA",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_marca.json",
+            "gate": "file_exists('out/02_marca.json') \u0026\u0026 has_pattern('out/02_marca.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-03",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/02_marca.json') \u0026\u0026 has_pattern('out/02_marca.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/03_funcoes.json",
+        "validar",
+        "features",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_e01_workspace"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_e03_funcoes",
+      "input_contracts": [
+        "N02E01WorkspaceIR@1.0.0"
+      ],
+      "legacy_id": "e03_funcoes",
+      "name": "Descobrir as funções reais com evidência do DOM",
+      "output_contracts": [
+        "N04E03FuncoesIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_funcoes.json') \u0026\u0026 has_pattern('out/03_funcoes.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_funcoes.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/03_funcoes.json",
+            "validar",
+            "features",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/features.ir.json",
+            "out/01_workspace.json"
+          ],
+          "context_out": [
+            "out/03_funcoes.json"
+          ],
+          "depends_on": [
+            "e01_workspace"
+          ],
+          "id": "e03_funcoes",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Descobrir as funções reais com evidência do DOM",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_funcoes.json",
+            "gate": "file_exists('out/03_funcoes.json') \u0026\u0026 has_pattern('out/03_funcoes.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-04",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/03_funcoes.json') \u0026\u0026 has_pattern('out/03_funcoes.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_e02_marca",
+        "n04_e03_funcoes"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n05_e04_aprovar_catalogo",
+      "input_contracts": [
+        "N03E02MarcaIR@1.0.0",
+        "N04E03FuncoesIR@1.0.0"
+      ],
+      "legacy_id": "e04_aprovar_catalogo",
+      "name": "Aprovação humana do escopo e do catálogo de funções",
+      "output_contracts": [
+        "N05E04AprovarCatalogoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova este catálogo de funções e a marca extraída para gerar os roteiros?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_aprovar_catalogo.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/02_marca.json",
+            "out/03_funcoes.json"
+          ],
+          "context_out": [
+            "out/04_aprovar_catalogo.json"
+          ],
+          "depends_on": [
+            "e02_marca",
+            "e03_funcoes"
+          ],
+          "id": "e04_aprovar_catalogo",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovação humana do escopo e do catálogo de funções",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/04_aprovar_catalogo.json",
+            "gate": "prompt('Aprova este catálogo de funções e a marca extraída para gerar os roteiros?')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-05",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova este catálogo de funções e a marca extraída para gerar os roteiros?')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/05_roteiro_showroom.json",
+        "validar",
+        "showroom_script",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e04_aprovar_catalogo"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_e05a_roteiro_showroom",
+      "input_contracts": [
+        "N05E04AprovarCatalogoIR@1.0.0"
+      ],
+      "legacy_id": "e05a_roteiro_showroom",
+      "name": "Roteirizar o vídeo Showroom com cenas do catálogo motion",
+      "output_contracts": [
+        "N06E05aRoteiroShowroomIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/05_roteiro_showroom.json') \u0026\u0026 has_pattern('out/05_roteiro_showroom.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/05_roteiro_showroom.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/05_roteiro_showroom.json",
+            "validar",
+            "showroom_script",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/showroom_script.ir.json",
+            "out/04_aprovar_catalogo.json"
+          ],
+          "context_out": [
+            "out/05_roteiro_showroom.json"
+          ],
+          "depends_on": [
+            "e04_aprovar_catalogo"
+          ],
+          "id": "e05a_roteiro_showroom",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Roteirizar o vídeo Showroom com cenas do catálogo motion",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/05_roteiro_showroom.json",
+            "gate": "file_exists('out/05_roteiro_showroom.json') \u0026\u0026 has_pattern('out/05_roteiro_showroom.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-06",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/05_roteiro_showroom.json') \u0026\u0026 has_pattern('out/05_roteiro_showroom.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/06_roteiro_funcoes.json",
+        "validar",
+        "function_scripts",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e04_aprovar_catalogo"
+      ],
+      "execution_type": "deterministic",
+      "id": "n07_e05b_roteiro_funcoes",
+      "input_contracts": [
+        "N05E04AprovarCatalogoIR@1.0.0"
+      ],
+      "legacy_id": "e05b_roteiro_funcoes",
+      "name": "Roteirizar os tutoriais de função de 30 a 45 segundos",
+      "output_contracts": [
+        "N07E05bRoteiroFuncoesIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_roteiro_funcoes.json') \u0026\u0026 has_pattern('out/06_roteiro_funcoes.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_roteiro_funcoes.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/06_roteiro_funcoes.json",
+            "validar",
+            "function_scripts",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/function_scripts.ir.json",
+            "out/04_aprovar_catalogo.json"
+          ],
+          "context_out": [
+            "out/06_roteiro_funcoes.json"
+          ],
+          "depends_on": [
+            "e04_aprovar_catalogo"
+          ],
+          "id": "e05b_roteiro_funcoes",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Roteirizar os tutoriais de função de 30 a 45 segundos",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_roteiro_funcoes.json",
+            "gate": "file_exists('out/06_roteiro_funcoes.json') \u0026\u0026 has_pattern('out/06_roteiro_funcoes.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-07",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/06_roteiro_funcoes.json') \u0026\u0026 has_pattern('out/06_roteiro_funcoes.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/07_voz.json",
+        "validar",
+        "audio",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_e05a_roteiro_showroom",
+        "n07_e05b_roteiro_funcoes"
+      ],
+      "execution_type": "deterministic",
+      "id": "n08_e06_voz",
+      "input_contracts": [
+        "N06E05aRoteiroShowroomIR@1.0.0",
+        "N07E05bRoteiroFuncoesIR@1.0.0"
+      ],
+      "legacy_id": "e06_voz",
+      "name": "Gerar a narração de 48 kHz e medir os timestamps",
+      "output_contracts": [
+        "N08E06VozIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/07_voz.json') \u0026\u0026 has_pattern('out/07_voz.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/07_voz.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/07_voz.json",
+            "validar",
+            "audio",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/audio.ir.json",
+            "out/05_roteiro_showroom.json",
+            "out/06_roteiro_funcoes.json"
+          ],
+          "context_out": [
+            "out/07_voz.json"
+          ],
+          "depends_on": [
+            "e05a_roteiro_showroom",
+            "e05b_roteiro_funcoes"
+          ],
+          "id": "e06_voz",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Gerar a narração de 48 kHz e medir os timestamps",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/07_voz.json",
+            "gate": "file_exists('out/07_voz.json') \u0026\u0026 has_pattern('out/07_voz.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-08",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/07_voz.json') \u0026\u0026 has_pattern('out/07_voz.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/08_render_showroom.json",
+        "validar",
+        "showroom_video",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n08_e06_voz"
+      ],
+      "execution_type": "deterministic",
+      "id": "n09_e07a_render_showroom",
+      "input_contracts": [
+        "N08E06VozIR@1.0.0"
+      ],
+      "legacy_id": "e07a_render_showroom",
+      "name": "Renderizar o Showroom em 16:9 com CRF 14",
+      "output_contracts": [
+        "N09E07aRenderShowroomIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/08_render_showroom.json') \u0026\u0026 has_pattern('out/08_render_showroom.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/08_render_showroom.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/08_render_showroom.json",
+            "validar",
+            "showroom_video",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/showroom_video.ir.json",
+            "out/07_voz.json"
+          ],
+          "context_out": [
+            "out/08_render_showroom.json"
+          ],
+          "depends_on": [
+            "e06_voz"
+          ],
+          "id": "e07a_render_showroom",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Renderizar o Showroom em 16:9 com CRF 14",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/08_render_showroom.json",
+            "gate": "file_exists('out/08_render_showroom.json') \u0026\u0026 has_pattern('out/08_render_showroom.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-09",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/08_render_showroom.json') \u0026\u0026 has_pattern('out/08_render_showroom.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/09_captura.json",
+        "validar",
+        "raw",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n08_e06_voz"
+      ],
+      "execution_type": "deterministic",
+      "id": "n10_e07b_captura",
+      "input_contracts": [
+        "N08E06VozIR@1.0.0"
+      ],
+      "legacy_id": "e07b_captura",
+      "name": "Gravar o vídeo real das funções sem trecho parado",
+      "output_contracts": [
+        "N10E07bCapturaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/09_captura.json') \u0026\u0026 has_pattern('out/09_captura.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/09_captura.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/09_captura.json",
+            "validar",
+            "raw",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/raw.ir.json",
+            "out/07_voz.json"
+          ],
+          "context_out": [
+            "out/09_captura.json"
+          ],
+          "depends_on": [
+            "e06_voz"
+          ],
+          "id": "e07b_captura",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Gravar o vídeo real das funções sem trecho parado",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/09_captura.json",
+            "gate": "file_exists('out/09_captura.json') \u0026\u0026 has_pattern('out/09_captura.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-10",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/09_captura.json') \u0026\u0026 has_pattern('out/09_captura.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/10_mockup.json",
+        "validar",
+        "tutorial_videos",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n10_e07b_captura",
+        "n03_e02_marca"
+      ],
+      "execution_type": "deterministic",
+      "id": "n11_e08_mockup",
+      "input_contracts": [
+        "N10E07bCapturaIR@1.0.0",
+        "N03E02MarcaIR@1.0.0"
+      ],
+      "legacy_id": "e08_mockup",
+      "name": "Compor o vídeo real no mockup com legenda sincronizada",
+      "output_contracts": [
+        "N11E08MockupIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/10_mockup.json') \u0026\u0026 has_pattern('out/10_mockup.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/10_mockup.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/10_mockup.json",
+            "validar",
+            "tutorial_videos",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/tutorial_videos.ir.json",
+            "out/09_captura.json",
+            "out/02_marca.json"
+          ],
+          "context_out": [
+            "out/10_mockup.json"
+          ],
+          "depends_on": [
+            "e07b_captura",
+            "e02_marca"
+          ],
+          "id": "e08_mockup",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Compor o vídeo real no mockup com legenda sincronizada",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/10_mockup.json",
+            "gate": "file_exists('out/10_mockup.json') \u0026\u0026 has_pattern('out/10_mockup.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-11",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/10_mockup.json') \u0026\u0026 has_pattern('out/10_mockup.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 7
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/11_qa.json",
+        "validar",
+        "qa",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n09_e07a_render_showroom",
+        "n11_e08_mockup"
+      ],
+      "execution_type": "deterministic",
+      "id": "n12_e09_qa",
+      "input_contracts": [
+        "N09E07aRenderShowroomIR@1.0.0",
+        "N11E08MockupIR@1.0.0"
+      ],
+      "legacy_id": "e09_qa",
+      "name": "Medir duração, áudio de 48 kHz e contraste da legenda",
+      "output_contracts": [
+        "N12E09QaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/11_qa.json') \u0026\u0026 has_pattern('out/11_qa.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/11_qa.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/11_qa.json",
+            "validar",
+            "qa",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/qa_report.ir.json",
+            "out/08_render_showroom.json",
+            "out/10_mockup.json"
+          ],
+          "context_out": [
+            "out/11_qa.json"
+          ],
+          "depends_on": [
+            "e07a_render_showroom",
+            "e08_mockup"
+          ],
+          "id": "e09_qa",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Medir duração, áudio de 48 kHz e contraste da legenda",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/11_qa.json",
+            "gate": "file_exists('out/11_qa.json') \u0026\u0026 has_pattern('out/11_qa.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-12",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/11_qa.json') \u0026\u0026 has_pattern('out/11_qa.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 8
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n12_e09_qa"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n13_e10_aprovar_videos",
+      "input_contracts": [
+        "N12E09QaIR@1.0.0"
+      ],
+      "legacy_id": "e10_aprovar_videos",
+      "name": "Aprovação humana dos vídeos produzidos",
+      "output_contracts": [
+        "N13E10AprovarVideosIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova todos os vídeos de out/ para entrar na vitrine?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/12_aprovar_videos.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/11_qa.json"
+          ],
+          "context_out": [
+            "out/12_aprovar_videos.json"
+          ],
+          "depends_on": [
+            "e09_qa"
+          ],
+          "id": "e10_aprovar_videos",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovação humana dos vídeos produzidos",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/12_aprovar_videos.json",
+            "gate": "prompt('Aprova todos os vídeos de out/ para entrar na vitrine?')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-13",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova todos os vídeos de out/ para entrar na vitrine?')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 9
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/13_vitrine.json",
+        "validar",
+        "vitrine",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n13_e10_aprovar_videos"
+      ],
+      "execution_type": "deterministic",
+      "id": "n14_e11_vitrine",
+      "input_contracts": [
+        "N13E10AprovarVideosIR@1.0.0"
+      ],
+      "legacy_id": "e11_vitrine",
+      "name": "Gerar a vitrine com tutorial.py e só vídeos aprovados",
+      "output_contracts": [
+        "N14E11VitrineIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/13_vitrine.json') \u0026\u0026 has_pattern('out/13_vitrine.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/13_vitrine.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/13_vitrine.json",
+            "validar",
+            "vitrine",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/vitrine.ir.json",
+            "out/12_aprovar_videos.json"
+          ],
+          "context_out": [
+            "out/13_vitrine.json"
+          ],
+          "depends_on": [
+            "e10_aprovar_videos"
+          ],
+          "id": "e11_vitrine",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Gerar a vitrine com tutorial.py e só vídeos aprovados",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/13_vitrine.json",
+            "gate": "file_exists('out/13_vitrine.json') \u0026\u0026 has_pattern('out/13_vitrine.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-14",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/13_vitrine.json') \u0026\u0026 has_pattern('out/13_vitrine.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 10
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/14_zip.json",
+        "validar",
+        "zip",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n14_e11_vitrine"
+      ],
+      "execution_type": "deterministic",
+      "id": "n15_e12_zip",
+      "input_contracts": [
+        "N14E11VitrineIR@1.0.0"
+      ],
+      "legacy_id": "e12_zip",
+      "name": "Empacotar o zip do Launcher sem .env nem segredo",
+      "output_contracts": [
+        "N15E12ZipIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/14_zip.json') \u0026\u0026 has_pattern('out/14_zip.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/14_zip.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/14_zip.json",
+            "validar",
+            "zip",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/zip.ir.json",
+            "out/13_vitrine.json"
+          ],
+          "context_out": [
+            "out/14_zip.json"
+          ],
+          "depends_on": [
+            "e11_vitrine"
+          ],
+          "id": "e12_zip",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Empacotar o zip do Launcher sem .env nem segredo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/14_zip.json",
+            "gate": "file_exists('out/14_zip.json') \u0026\u0026 has_pattern('out/14_zip.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-15",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/14_zip.json') \u0026\u0026 has_pattern('out/14_zip.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 11
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n15_e12_zip"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n16_e13_aprovar_deploy",
+      "input_contracts": [
+        "N15E12ZipIR@1.0.0"
+      ],
+      "legacy_id": "e13_aprovar_deploy",
+      "name": "Confirmação humana da VPS e do subdomínio",
+      "output_contracts": [
+        "N16E13AprovarDeployIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Confirma publicar este zip na VPS e no subdomínio escolhidos?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/15_aprovar_deploy.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/14_zip.json"
+          ],
+          "context_out": [
+            "out/15_aprovar_deploy.json"
+          ],
+          "depends_on": [
+            "e12_zip"
+          ],
+          "id": "e13_aprovar_deploy",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Confirmação humana da VPS e do subdomínio",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/15_aprovar_deploy.json",
+            "gate": "prompt('Confirma publicar este zip na VPS e no subdomínio escolhidos?')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-16",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Confirma publicar este zip na VPS e no subdomínio escolhidos?')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 12
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "--saida",
+        "out/16_publicar.json",
+        "validar",
+        "receipt",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n16_e13_aprovar_deploy"
+      ],
+      "execution_type": "deterministic",
+      "id": "n17_e14_publicar",
+      "input_contracts": [
+        "N16E13AprovarDeployIR@1.0.0"
+      ],
+      "legacy_id": "e14_publicar",
+      "name": "Publicar no Launcher e validar o HTTP 200 público",
+      "output_contracts": [
+        "N17E14PublicarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/16_publicar.json') \u0026\u0026 has_pattern('out/16_publicar.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/16_publicar.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+            "--saida",
+            "out/16_publicar.json",
+            "validar",
+            "receipt",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/receipt.ir.json",
+            "out/15_aprovar_deploy.json"
+          ],
+          "context_out": [
+            "out/16_publicar.json"
+          ],
+          "depends_on": [
+            "e13_aprovar_deploy"
+          ],
+          "id": "e14_publicar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Publicar no Launcher e validar o HTTP 200 público",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/16_publicar.json",
+            "gate": "file_exists('out/16_publicar.json') \u0026\u0026 has_pattern('out/16_publicar.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-tutorial",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "TUT-17",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/16_publicar.json') \u0026\u0026 has_pattern('out/16_publicar.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-tutorial",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 13
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 17 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 14 ondas.",
+    "complexity_tier": "standard",
+    "parallelism_opportunities_detected": true,
+    "requires_human_approval_gates": true,
+    "requires_independent_qa": false,
+    "source_process_summary": "Produz o showroom e os tutoriais em vídeo de uma aplicação real, a partir da gravação do próprio app dentro de um mockup. Quatro paradas humanas protegem o catálogo, os vídeos, o deploy e o escopo. A saída é uma vitrine publicada no Studio Launcher."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n17_e14_publicar"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

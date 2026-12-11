@@ -1,0 +1,210 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-tutorial",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-tutorial",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-video-tutorial/pipeline.dag.json",
+        "/legoloop-video-tutorial"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-video-tutorial",
+    "etapas": [
+      "n01_e00_intake",
+      "n02_e01_workspace",
+      "n03_e02_marca",
+      "n04_e03_funcoes",
+      "n05_e04_aprovar_catalogo",
+      "n06_e05a_roteiro_showroom",
+      "n07_e05b_roteiro_funcoes",
+      "n08_e06_voz",
+      "n09_e07a_render_showroom",
+      "n10_e07b_captura",
+      "n11_e08_mockup",
+      "n12_e09_qa",
+      "n13_e10_aprovar_videos",
+      "n14_e11_vitrine",
+      "n15_e12_zip",
+      "n16_e13_aprovar_deploy",
+      "n17_e14_publicar"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e00_intake",
+      "palavras_chave": [
+        "briefing do tutorial",
+        "origem do app",
+        "escopo do vídeo"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "intake"
+    },
+    {
+      "id": "n02_e01_workspace",
+      "palavras_chave": [
+        "isolar o código do app",
+        "prévia do app",
+        "workspace do tutorial"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "workspace"
+    },
+    {
+      "id": "n03_e02_marca",
+      "palavras_chave": [
+        "marca real do app",
+        "design tokens do app",
+        "contraste da marca"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "marca"
+    },
+    {
+      "id": "n04_e03_funcoes",
+      "palavras_chave": [
+        "funções do app",
+        "descobrir rotas",
+        "evidência do dom"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "funcoes"
+    },
+    {
+      "id": "n05_e04_aprovar_catalogo",
+      "palavras_chave": [
+        "aprovar catálogo",
+        "aprovar funções do tutorial"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "aprovar-catalogo"
+    },
+    {
+      "id": "n06_e05a_roteiro_showroom",
+      "palavras_chave": [
+        "roteiro do showroom",
+        "vídeo de lançamento",
+        "cenas do showroom"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "roteiro-showroom"
+    },
+    {
+      "id": "n07_e05b_roteiro_funcoes",
+      "palavras_chave": [
+        "roteiro dos tutoriais",
+        "passos do tutorial",
+        "tutorial de 30 segundos"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "roteiro-funcoes"
+    },
+    {
+      "id": "n08_e06_voz",
+      "palavras_chave": [
+        "narração do tutorial",
+        "timestamps da voz",
+        "wav de 48 khz"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "voz"
+    },
+    {
+      "id": "n09_e07a_render_showroom",
+      "palavras_chave": [
+        "renderizar showroom",
+        "vídeo showroom 16:9"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "render-showroom"
+    },
+    {
+      "id": "n10_e07b_captura",
+      "palavras_chave": [
+        "gravar o app em uso",
+        "captura com playwright",
+        "vídeo real do app"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "captura"
+    },
+    {
+      "id": "n11_e08_mockup",
+      "palavras_chave": [
+        "compor no mockup",
+        "legenda sincronizada",
+        "mixar áudio"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "mockup"
+    },
+    {
+      "id": "n12_e09_qa",
+      "palavras_chave": [
+        "qa dos vídeos",
+        "medir duração do tutorial",
+        "conferir áudio"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "qa"
+    },
+    {
+      "id": "n13_e10_aprovar_videos",
+      "palavras_chave": [
+        "aprovar vídeos",
+        "assistir prévias"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "aprovar-videos"
+    },
+    {
+      "id": "n14_e11_vitrine",
+      "palavras_chave": [
+        "vitrine de tutoriais",
+        "gerar vitrine",
+        "catálogo de vídeos"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "vitrine"
+    },
+    {
+      "id": "n15_e12_zip",
+      "palavras_chave": [
+        "pacote do launcher",
+        "zip do deploy",
+        "empacotar a vitrine"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "zip"
+    },
+    {
+      "id": "n16_e13_aprovar_deploy",
+      "palavras_chave": [
+        "confirmar deploy",
+        "confirmar subdomínio"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "aprovar-deploy"
+    },
+    {
+      "id": "n17_e14_publicar",
+      "palavras_chave": [
+        "publicar a vitrine",
+        "subir no launcher",
+        "validar http 200"
+      ],
+      "slash_command": "/legoloop-video-tutorial",
+      "flag_cli": "publicar"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

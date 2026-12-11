@@ -817,3 +817,15 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
 * **`legoloop-conexao-artes` v3 + Anatomia da Arte (2026-12-06) — PAUSADO PARA RETOMADA:** Conversa `116dc99e-6d30-4376-b663-7360920ae2d1`. E2E real com PhotoCraft CLI em `projetos/legoloop-conexao-artes/black-friday-v3-e2e` (14 PSDs, 42 pranchetas, zero heróis intrusos). Aplicadas correções em TDD (`17/17` testes verdes em `test_conexao_artes_v3.py` + `legoloop validate` 9 nós): `split_assimetrico` sem sobreposição, `leia-me.md` só na raiz/6 pastas principais, `2026-12-06_BRIEFING_CONFERENCIA.md` completo, substituição de `"—"` por `"•"`, novo nó `n03a_anatomia_arte` (H2a) com `2026-12-06_anatomia-arte.py` (sombra colada por contorno alfa, normalização `9:16`+`4:5`+`1:1`, plantas coloridas e catalogação FTS5 de arquétipos e componentes) e filetes topo/base corrigidos para gradiente metálico `FILL_FILETE_DOURADO`. Memória de execução do projeto pausada em `n03a_anatomia_arte` aguardando próximas colocações do usuário amanhã.
 
 * **Processo Canonizado `legoloop-dossie-pdf` (2026-12-10):** `skills/legoloop-dossie-pdf/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-layers-to-landing` (2026-12-11):** `skills/legoloop-layers-to-landing/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-layers-extract` (2026-12-11):** `skills/legoloop-layers-extract/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-github-publisher` (2026-12-11):** `skills/legoloop-github-publisher/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-generativo` (2026-12-11):** `skills/legoloop-video-generativo/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-artes-agnostico` (2026-12-11):** `skills/legoloop-artes-agnostico/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-tutorial` (2026-12-11):** `skills/legoloop-video-tutorial/SKILL.md` · `docs/reports/`

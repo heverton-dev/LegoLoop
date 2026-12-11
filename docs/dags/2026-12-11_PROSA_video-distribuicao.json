@@ -1,0 +1,152 @@
+{
+  "titulo": "Distribuição de vídeo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de distribuição de vídeo",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Sub01RevisaoIR@1.0.0": "O recibo da revisão. Diz se a análise de qualidade e conformidade foi feita com integridade verificada.",
+    "N02Sub02VitrineIR@1.0.0": "O recibo da vitrine. Diz se os títulos, capas e thumbnails foram gerados com integridade verificada.",
+    "N03Sub03AgendaIR@1.0.0": "O recibo da agenda. Diz se o agendamento via Postiz foi concluído com integridade verificada.",
+    "N04Sub04AprendizadoIR@1.0.0": "O veredito do aprendizado. Diz se as métricas foram coletadas e o aprendizado foi registrado com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('revisao.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: revisao.json, vitrine.json, agenda.json, acervo/aprendizado.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Análise de qualidade",
+      "resumo": "Analisa a qualidade e conformidade do vídeo renderizado.",
+      "nos": [
+        "n01_sub01_revisao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Vitrine e thumbnails",
+      "resumo": "Gera a vitrine, títulos, capas e thumbnails do vídeo.",
+      "nos": [
+        "n02_sub02_vitrine"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Agendamento",
+      "resumo": "Agenda a publicação via Postiz.",
+      "nos": [
+        "n03_sub03_agenda"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Métricas e aprendizado",
+      "resumo": "Coleta métricas e registra o aprendizado semanal.",
+      "nos": [
+        "n04_sub04_aprendizado"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_sub01_revisao": {
+      "leigo": "O sistema analisa a qualidade e a conformidade do vídeo renderizado.",
+      "como": "Executa legoloop-video-distribuicao-revisao, recebe render.mp4 e grava revisao.json.",
+      "gate": "O arquivo revisao.json existe.",
+      "atual": "Análise de qualidade feita pelo subprocesso legoloop-video-distribuicao-revisao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "render.mp4 com o vídeo final.",
+        "sai": "revisao.json com a análise de qualidade."
+      },
+      "motor": {
+        "faz": "Analisa a qualidade e a conformidade do vídeo.",
+        "onde": "subprocesso legoloop-video-distribuicao-revisao.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Subprocesso de distribuição (Ciclo 4). Analisa o vídeo renderizado em qualidade e conformidade. Recebe render.mp4 e grava revisao.json.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_sub02_vitrine": {
+      "leigo": "O sistema gera a vitrine, títulos, capas e thumbnails do vídeo.",
+      "como": "Executa legoloop-video-distribuicao-vitrine, depende de n01 e grava vitrine.json.",
+      "gate": "O arquivo vitrine.json existe.",
+      "atual": "Geração da vitrine feita pelo subprocesso legoloop-video-distribuicao-vitrine.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "revisao.json com a análise de qualidade.",
+        "sai": "vitrine.json com títulos, capas e thumbnails."
+      },
+      "motor": {
+        "faz": "Gera a vitrine, títulos, capas e thumbnails do vídeo.",
+        "onde": "subprocesso legoloop-video-distribuicao-vitrine.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Subprocesso de distribuição. Gera 5 títulos com nota, 3 capas por formato, descrição com capítulos, fontes, tags e rótulo de IA. Depende da revisão (n01).",
+      "regras": "Depende de n01_sub01_revisao. Gate: file_exists de vitrine.json."
+    },
+    "n03_sub03_agenda": {
+      "leigo": "O sistema agenda a publicação via Postiz.",
+      "como": "Executa legoloop-video-distribuicao-agenda, depende de n02 e grava agenda.json.",
+      "gate": "O arquivo agenda.json existe.",
+      "atual": "Agendamento feito pelo subprocesso legoloop-video-distribuicao-agenda.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "vitrine.json.",
+        "sai": "agenda.json com o agendamento de publicação."
+      },
+      "motor": {
+        "faz": "Agenda a publicação via Postiz.",
+        "onde": "subprocesso legoloop-video-distribuicao-agenda.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Subprocesso de distribuição. Agenda a publicação via Postiz com modos quente e perene. Depende da vitrine (n02).",
+      "regras": "Depende de n02_sub02_vitrine. Gate: file_exists de agenda.json."
+    },
+    "n04_sub04_aprendizado": {
+      "leigo": "O sistema coleta as métricas e registra o aprendizado semanal.",
+      "como": "Executa legoloop-video-distribuicao-aprendizado, depende de n03 e grava acervo/aprendizado.md.",
+      "gate": "O arquivo acervo/aprendizado.md existe.",
+      "atual": "Coleta de métricas feita pelo subprocesso legoloop-video-distribuicao-aprendizado.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "agenda.json.",
+        "sai": "acervo/aprendizado.md com as métricas e o aprendizado."
+      },
+      "motor": {
+        "faz": "Coleta métricas e registra o aprendizado semanal.",
+        "onde": "subprocesso legoloop-video-distribuicao-aprendizado.",
+        "como": "O orquestrador chama o subprocesso depois de n03."
+      },
+      "aprofundando": "Quarto nó da distribuição. Coleta métricas de comentários e grava acervo/aprendizado.md. Depende da agenda (n03).",
+      "regras": "Depende de n03_sub03_agenda. Gate: file_exists de acervo/aprendizado.md."
+    }
+  },
+  "glossario": {}
+}

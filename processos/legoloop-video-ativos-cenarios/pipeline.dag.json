@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "cenarios/cenarios_aprovados.json",
-        "gate": "file_exists('cenarios/cenarios_aprovados.json')"
+        "gate": "prompt('Você aprova os quadros-teste de cenário?')"
       },
       "routing": {
         "mode": "manual",

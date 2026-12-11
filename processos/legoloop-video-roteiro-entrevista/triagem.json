@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-roteiro-entrevista",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-roteiro-entrevista",
+      "comandos_cli": [
+        "legoloop legoloop-video-roteiro-entrevista"
+      ],
+      "artefatos_ativos": [
+        "projeto.json"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-roteiro-entrevista",
     "etapas": [
@@ -8,41 +22,27 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_entrevista",
       "id": "n01_entrevista",
       "palavras_chave": [
         "entrevista",
         "briefing",
         "marca"
       ],
-      "slash_command": "/legoloop-video-roteiro-entrevista-n01_entrevista"
+      "slash_command": "/legoloop-video-roteiro-entrevista-n01_entrevista",
+      "flag_cli": "--etapa n01_entrevista"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_config",
       "id": "n02_stop_gate_config",
       "palavras_chave": [
         "aprovacao config",
         "marca.json"
       ],
-      "slash_command": "/legoloop-video-roteiro-entrevista-n02_stop_gate_config"
+      "slash_command": "/legoloop-video-roteiro-entrevista-n02_stop_gate_config",
+      "flag_cli": "--etapa n02_stop_gate_config"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-roteiro-entrevista",
     "chat:/legoloop-video-roteiro-entrevista"
-  ],
-  "processo": "legoloop-video-roteiro-entrevista",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "projeto.json"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-roteiro-entrevista"
-      ],
-      "padrao_slug": "legoloop-video-roteiro-entrevista",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

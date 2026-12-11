@@ -1,0 +1,152 @@
+{
+  "titulo": "Engenharia reversa de canal explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de engenharia reversa de canal",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01CatalogarClusterizarIR@1.0.0": "O recibo da catalogação. Diz se o canal foi catalogado e clusterizado com integridade verificada.",
+    "N02DeepRedcDnaIR@1.0.0": "O recibo do DNA. Diz se o DNA visual e comportamental foi extraído com integridade verificada.",
+    "N03GerarProcessosMetodosIR@1.0.0": "O recibo dos processos. Diz se os métodos ensinados foram materializados em processos operacionais com integridade verificada.",
+    "N04GeradorBrandSwapIR@1.0.0": "O veredito do Brand Swap. Diz se os vídeos com marca personalizada foram gerados com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n02, seguem em paralelo: n03, n04."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('internal/redc/catalog.go')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: internal/redc/catalog.go, internal/redc/dna.go, internal/redc/processo_gen.go, internal/redc/brand_swap.go."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Catalogação e clusterização",
+      "resumo": "Faz a triagem, catalogação e clusterização das métricas do canal.",
+      "nos": [
+        "n01_catalogar_clusterizar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "DNA do canal",
+      "resumo": "Extrai o DNA visual e comportamental do canal (ganchos, tom, ritmo, tokens).",
+      "nos": [
+        "n02_deep_redc_dna"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Processos e métodos",
+      "resumo": "Materializa os métodos ensinados pelo canal em processos operacionais.",
+      "nos": [
+        "n03_gerar_processos_metodos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Brand Swap",
+      "resumo": "Gera novos vídeos aplicando a marca do usuário no estilo do canal.",
+      "nos": [
+        "n04_gerador_brand_swap"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_catalogar_clusterizar": {
+      "leigo": "O sistema cataloga e clusteriza os canais e as métricas dos vídeos.",
+      "como": "Executa legoloop canal redc internal/redc/catalog.go, grava internal/redc/catalog.go.",
+      "gate": "O arquivo internal/redc/catalog.go existe.",
+      "atual": "Catalogação feita pelo comando legoloop canal redc.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "métricas e transcrições do canal.",
+        "sai": "internal/redc/catalog.go com o catálogo de canais."
+      },
+      "motor": {
+        "faz": "Cataloga e clusteriza os canais e as métricas dos vídeos virais.",
+        "onde": "comando legoloop canal redc.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó da engenharia reversa de canal. Faz a triagem, catalogação e clusterização das métricas do canal.",
+      "regras": "Execução determinística sem LLM. Gate: file_exists de catalog.go."
+    },
+    "n02_deep_redc_dna": {
+      "leigo": "O sistema extrai o DNA visual e comportamental do canal (ganchos, tom, ritmo, tokens).",
+      "como": "Executa legoloop canal redc internal/redc/dna.go, depende de n01 e grava internal/redc/dna.go.",
+      "gate": "O arquivo internal/redc/dna.go existe.",
+      "atual": "Extração de DNA feita pelo comando legoloop canal redc.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "internal/redc/catalog.go.",
+        "sai": "internal/redc/dna.go com o dossiê de DNA do canal."
+      },
+      "motor": {
+        "faz": "Extrai forense de tom, ganchos e tokens de DNA.",
+        "onde": "comando legoloop canal redc.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó do REDC. Extração forense do tom de voz, ganchos virais e tokens de design/motion. Depende da catalogação (n01).",
+      "regras": "Depende de n01_catalogar_clusterizar. Gate: file_exists de dna.go."
+    },
+    "n03_gerar_processos_metodos": {
+      "leigo": "O sistema materializa os métodos ensinados pelo canal em processos operacionais.",
+      "como": "Executa legoloop canal gerar internal/redc/processo_gen.go, depende de n02 e grava internal/redc/processo_gen.go.",
+      "gate": "O arquivo internal/redc/processo_gen.go existe.",
+      "atual": "Geração de processos feita pelo comando legoloop canal gerar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "internal/redc/dna.go.",
+        "sai": "internal/redc/processo_gen.go com os processos dos métodos."
+      },
+      "motor": {
+        "faz": "Materializa os métodos ensinados em processos operacionais.",
+        "onde": "comando legoloop canal gerar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó do REDC. Gera os processos dos métodos ensinados pelo canal. Depende do DNA (n02).",
+      "regras": "Depende de n02_deep_redc_dna. Gate: file_exists de processo_gen.go."
+    },
+    "n04_gerador_brand_swap": {
+      "leigo": "O sistema gera novos vídeos aplicando a marca do usuário (Brand Swap) no estilo do canal.",
+      "como": "Executa legoloop canal gerar internal/redc/brand_swap.go, depende de n02 e grava internal/redc/brand_swap.go.",
+      "gate": "O arquivo internal/redc/brand_swap.go existe.",
+      "atual": "Geração de vídeo com Brand Swap feita pelo comando legoloop canal gerar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "internal/redc/dna.go e a marca do usuário.",
+        "sai": "internal/redc/brand_swap.go com o roteiro e a estrutura de vídeo com marca própria."
+      },
+      "motor": {
+        "faz": "Cria roteiros e estrutura de vídeo com marca personalizada.",
+        "onde": "comando legoloop canal gerar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Quarto nó do REDC. Cria vídeos estruturais com a marca do usuário, mantendo o esqueleto do canal clonado. Depende do DNA (n02).",
+      "regras": "Depende de n02_deep_redc_dna. Gate: file_exists de brand_swap.go."
+    }
+  },
+  "glossario": {}
+}

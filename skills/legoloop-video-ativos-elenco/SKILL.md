@@ -13,3 +13,8 @@ Execute este Processo via CLI ou despachante swarm:
 ```bash
 legoloop exec legoloop-video-ativos-elenco
 ```
+
+## Nós do processo
+
+- n01_gerar_elenco (Geracao de sprites de personagens), script. Gate: `file_exists('sprites/elenco.json')`.
+- n02_stop_gate_elenco (Aprovacao humana do elenco de personagens), parada humana. Gate: `prompt('Você aprova o elenco de personagens?')`.

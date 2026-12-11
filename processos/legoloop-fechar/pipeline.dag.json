@@ -234,17 +234,17 @@
       "id": "n01_manual_check",
       "input_contracts": [],
       "legacy_id": "n01_manual_check",
-      "name": "Auditoria e Geração do Manual Operacional",
+      "name": "Exigência do Dossiê PDF",
       "output_contracts": [
         "N01ManualCheckIR@1.1.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md')",
+        "expression": "file_exists('docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md",
+        "artifact_path": "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf",
         "legacy_node": {
           "cognitive_complexity": "simples",
           "command": [
@@ -255,10 +255,10 @@
             "--skip-build"
           ],
           "context_in": [
-            "docs/templates/TEMPLATE_MANUAL.md"
+            "skills/legoloop-dossie-pdf/modelos/prosa.exemplo-dag-v3.json"
           ],
           "context_out": [
-            "docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md"
+            "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf"
           ],
           "execution": {
             "mode": "isolated"
@@ -275,11 +275,11 @@
             "max_duration_sec": 180,
             "max_prompt_tokens": 8000
           },
-          "name": "Auditoria e Geração do Manual Operacional",
+          "name": "Exigência do Dossiê PDF",
           "nature": "micro",
           "output": {
-            "artifact": "docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md",
-            "gate": "file_exists('docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md')"
+            "artifact": "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf",
+            "gate": "file_exists('docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf')"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -302,7 +302,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md')"
+            "gate": "file_exists('docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf')"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -339,7 +339,7 @@
         "legacy_node": {
           "cognitive_complexity": "simples",
           "context_in": [
-            "docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md"
+            "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf"
           ],
           "context_out": [
             "docs/diagrams/fechar/src/fechar.html"
@@ -404,7 +404,7 @@
         "legoloop",
         "legopress",
         "auditar",
-        "docs/books/video-rea/2026-11-07_PROCESSO-VIDEO-REA.pdf"
+        "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -419,30 +419,30 @@
         "N02DiagramDesignIR@1.1.0"
       ],
       "legacy_id": "n03_book_legopress",
-      "name": "Auditoria Geométrica do Livro LegoPress",
+      "name": "Exigência da Prosa e Auditoria Geométrica do Dossiê",
       "output_contracts": [
         "N03BookLegopressIR@1.1.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('docs/books/video-rea/livro.json')",
+        "expression": "file_exists('docs/dags/2026-12-11_PROSA_layers-extract.json')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "docs/books/video-rea/livro.json",
+        "artifact_path": "docs/dags/2026-12-11_PROSA_layers-extract.json",
         "legacy_node": {
           "cognitive_complexity": "simples",
           "command": [
             "legoloop",
             "legopress",
             "auditar",
-            "docs/books/video-rea/2026-11-07_PROCESSO-VIDEO-REA.pdf"
+            "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf"
           ],
           "context_in": [
-            "docs/manuals/2026-11-07_MANUAL_FUNCAO_FECHAR_LEGOLOOP.md"
+            "docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf"
           ],
           "context_out": [
-            "docs/books/video-rea/livro.json"
+            "docs/dags/2026-12-11_PROSA_layers-extract.json"
           ],
           "depends_on": [
             "n02_diagram_design"
@@ -462,11 +462,11 @@
             "max_duration_sec": 180,
             "max_prompt_tokens": 8000
           },
-          "name": "Auditoria Geométrica do Livro LegoPress",
+          "name": "Exigência da Prosa e Auditoria Geométrica do Dossiê",
           "nature": "micro",
           "output": {
-            "artifact": "docs/books/video-rea/livro.json",
-            "gate": "file_exists('docs/books/video-rea/livro.json')"
+            "artifact": "docs/dags/2026-12-11_PROSA_layers-extract.json",
+            "gate": "file_exists('docs/dags/2026-12-11_PROSA_layers-extract.json')"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -489,7 +489,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('docs/books/video-rea/livro.json')"
+            "gate": "file_exists('docs/dags/2026-12-11_PROSA_layers-extract.json')"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -536,7 +536,7 @@
             "--dry-run"
           ],
           "context_in": [
-            "docs/books/video-rea/livro.json"
+            "docs/dags/2026-12-11_PROSA_layers-extract.json"
           ],
           "context_out": [
             "skills/legoloop-fechar/SKILL.md"

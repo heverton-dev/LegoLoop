@@ -1,0 +1,27 @@
+{
+ "definidos_no_texto": [
+  "DAG",
+  "SHA-256",
+  "TDD",
+  "agente",
+  "cluster",
+  "contrato IR",
+  "especialista",
+  "esquema JSON",
+  "gate",
+  "grupo de agentes",
+  "invariante",
+  "linter",
+  "líder",
+  "manifesto",
+  "motor",
+  "nó",
+  "orquestrador",
+  "parada humana",
+  "script",
+  "timeout"
+ ],
+ "so_rotulo_ou_codigo": [
+  "hash"
+ ]
+}

@@ -1,0 +1,216 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Engenharia de Aplicações de Estúdio explicado nó a nó</title><style>
+@page { size: A4; margin: 20mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #0F172A; margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8pt; background: #F1F5F9; padding: 0 3px; border-radius: 3px; color: #0B534C; word-break: break-all; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; color: #0F172A; }
+h2 { font-size: 16pt; margin: 0 0 4px; color: #0F172A; }
+h3 { font-size: 11pt; margin: 12px 0 4px; color: #0B534C; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; color: #0B534C; font-weight: 700; text-transform: uppercase; }
+.sub { color: #475569; font-size: 10pt; margin: 0 0 12px; }
+.cover { page-break-after: always; padding-top: 30mm; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 20pt; color: #0B534C; line-height: 1.1; }
+.kpi span { font-size: 8pt; color: #475569; }
+.meta { font-size: 8.2pt; color: #475569; margin-top: 14px; }
+.box { background: #EAF4F2; border: 1px solid #0B534C33; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.sec { page-break-before: always; }
+.fase { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0B534C; }
+.no { break-inside: avoid; border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 11px; overflow: hidden; }
+.nh { background: #0F172A; color: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.nh .id { background: #99F6E4; color: #0F172A; font-weight: 700; font-size: 8.5pt; padding: 1px 7px; border-radius: 10px; }
+.nh .nn { font-weight: 600; font-size: 10pt; flex: 1; }
+.nh .tp { font-size: 7.5pt; color: #CBD5E1; }
+.nh .tp.hum { color: #99F6E4; font-weight: 700; }
+.cl { background: #F1F5F9; font-size: 7.8pt; color: #475569; padding: 3px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th { width: 17%; text-align: left; vertical-align: top; font-size: 7.2pt; color: #0B534C; text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px 3px 9px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+td { vertical-align: top; padding: 3px 9px 3px 6px; border-top: 1px solid #E2E8F0; }
+tr.att td, tr.att th { background: #FFF7E6; color: #5B3A00; }
+tr.att th { color: #7A4E00; }
+tr.leigo td, tr.leigo th { background: #EAF4F2; }
+tr.prof td, tr.prof th { background: #F1F5F9; }
+.gt { font-weight: 600; }
+.gl { color: #0B534C; font-style: italic; font-size: 7.8pt; }
+.tb th { width: auto; text-transform: none; font-size: 8pt; }
+.tb td { font-size: 8.4pt; }
+.diag { break-inside: avoid; }
+ul { margin: 4px 0 4px 16px; padding: 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<div class="cover"><div class="eyebrow">Lego Loop · Dossiê de processo · LegoLoop</div><h1>Engenharia de Aplicações de Estúdio explicado nó a nó</h1>
+<p class="sub">Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual <span class="gt">motor</span> <span class="gl">(quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa)</span> usa, quais regras valem e o que entrega. Em linguagem de gente.</p><div class="kpis">
+<div class="kpi"><b>5</b><span>nós no grafo</span></div>
+<div class="kpi"><b>2</b><span>clusters declarados</span></div>
+<div class="kpi"><b>5</b><span>contratos IR</span></div>
+<div class="kpi"><b>0</b><span>paradas humanas</span></div>
+<div class="kpi"><b>0</b><span>nós de grupo de agentes</span></div>
+<div class="kpi"><b>5 de 5</b><span>nós com script declarado</span></div>
+</div>
+<div class="box"><b>Como este documento foi escrito.</b> Cada termo técnico é explicado na primeira vez que aparece, em itálico e entre parênteses, e todos reaparecem no glossário final. Cada ficha começa com uma frase em linguagem comum e termina com um bloco “Aprofundando” para quem quer o detalhe técnico.</div>
+<p class="meta">Fonte: <code>pipeline.dag.json</code> · <span class="gt">SHA-256</span> <span class="gl">(tipo de hash muito seguro, usado como selo de integridade)</span> <code>a8bb95f10d0dffa2e2dcb5f6077964b6535a54f6456f4a0054d13404ce069066</code><br>Gerado em 2026-12-11 21:52 UTC · Sem comparacao: primeiro desenho canônico deste processo.</p></div>
+<div class="sec" style="page-break-before:auto"><div class="eyebrow">SEÇÃO 01 · COMO LER</div><h2>Os campos de cada nó</h2>
+<p class="sub">Todo <span class="gt">nó</span> <span class="gl">(uma etapa do processo, uma caixa do mapa)</span> tem a mesma ficha. Assim você compara um nó com outro sem reaprender o formato.</p><table class="tb">
+<tr><th>Em uma frase</th><td>O nó explicado em linguagem comum, para qualquer leitor.</td></tr>
+<tr><th>O que recebe</th><td>Os arquivos de entrada e o <span class="gt">contrato</span> <span class="gl">(formato combinado de um arquivo que passa de um nó ao outro)</span> que eles precisam cumprir.</td></tr>
+<tr><th>Gatilho</th><td>O evento que inicia o nó: o fim das dependências ou a ação humana.</td></tr>
+<tr><th>Como processa</th><td>O trabalho do nó, em palavras simples.</td></tr>
+<tr><th>Dependências</th><td>Os nós que precisam terminar antes.</td></tr>
+<tr><th>Motor</th><td>O motor é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.</td></tr>
+<tr><th>Regras e validações</th><td>Contrato, <span class="gt">limite de tempo</span> <span class="gl">(tempo máximo que um nó pode levar antes de ser interrompido)</span>, tentativas e o que acontece na falha.</td></tr>
+<tr><th>Linters</th><td>Cada <span class="gt">linter</span> <span class="gl">(verificador automático de forma, que aponta erros sem executar o trabalho)</span> é um verificador automático de forma. Se a <span class="gt">DAG</span> <span class="gl">(mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás)</span> não declara nenhum, o campo diz isso.</td></tr>
+<tr><th>Gate da Etapa</th><td>O <span class="gt">gate</span> <span class="gl">(porteira: condição que precisa ser verdadeira para o nó contar como pronto)</span> é a condição que precisa ser verdadeira para o nó contar como pronto.</td></tr>
+<tr><th>O que entrega</th><td>Os arquivos de saída e o contrato que eles cumprem.</td></tr>
+<tr><th>Exemplo</th><td>Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.</td></tr>
+<tr><th>No processo atual</th><td>Como esse nó existe hoje.</td></tr>
+<tr><th>Aprofundando</th><td>O detalhe técnico para quem quer ir além da explicação comum.</td></tr>
+<tr><th>Atenção</th><td>Pontos que pedem decisão ou correção antes de implementar.</td></tr>
+</table><h3>Regras que valem para todos os nós</h3><ul>
+<li>O processo tem 5 nós e nenhuma <span class="gt">parada humana</span> <span class="gl">(ponto em que o processo para e espera uma pessoa decidir)</span>.</li>
+<li>Cada nó grava o arquivo que declara antes de liberar o próximo: porte.json, especificacao.md, fundacao.json, especificacao.json.</li>
+</ul>
+</div>
+<div class="sec diag"><div class="eyebrow">SEÇÃO 01 · MAPA DO PROCESSO</div><h2>O grafo inteiro numa página</h2>
+<p class="sub">Cada caixa é um nó. As linhas mostram quem precisa terminar antes de quem. Os nós na mesma linha horizontal podem rodar ao mesmo tempo.</p>
+<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:205mm;font-family:Segoe UI,Arial,sans-serif"><line x1="360.0" y1="68.0" x2="360.0" y2="82.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="360.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="360.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><rect x="294.0" y="40" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="52" font-size="8" font-weight="700" fill="#0F172A">n01</text><text x="299.0" y="63" font-size="6.6" fill="#334155">Classificação do porte: o porte …</text><rect x="294.0" y="82" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="94" font-size="8" font-weight="700" fill="#0F172A">n02</text><text x="299.0" y="105" font-size="6.6" fill="#334155">Especificação antes do código: o…</text><rect x="294.0" y="124" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n03</text><text x="299.0" y="147" font-size="6.6" fill="#334155">Fundação: grava o aprovo do oper…</text><rect x="294.0" y="166" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="178" font-size="8" font-weight="700" fill="#0F172A">n04</text><text x="299.0" y="189" font-size="6.6" fill="#334155">Implementação por fatia vertical…</text><rect x="294.0" y="208" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n05</text><text x="299.0" y="231" font-size="6.6" fill="#334155">Quality Gate de 13 checks e empa…</text><rect x="10" y="12" width="14" height="10" rx="2" fill="#99F6E4" stroke="#0B534C"/><text x="29" y="21" font-size="8" fill="#334155">Parada humana</text><rect x="97" y="12" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A"/><text x="116" y="21" font-size="8" fill="#334155">Grupo de agentes de IA</text><rect x="224" y="12" width="14" height="10" rx="2" fill="#E2E8F0" stroke="#475569"/><text x="243" y="21" font-size="8" fill="#334155">Script ou regra do orquestrador</text></svg>
+</div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · QUEM FAZ O QUÊ</div><h2>Os clusters e seus especialistas</h2>
+<p class="sub">Um <span class="gt">cluster</span> <span class="gl">(equipe de especialistas dedicada a um tema)</span> é uma equipe de <span class="gt">agentes</span> <span class="gl">(programa de IA que lê, decide e age dentro de limites definidos)</span> de IA dedicada a um tema. Cada nó de <span class="gt">grupo de agentes</span> <span class="gl">(nó executado por um líder e seus especialistas de IA)</span> chama o cluster certo. Abaixo, o que cada equipe faz e o que cada <span class="gt">especialista</span> <span class="gl">(agente de IA treinado em uma tarefa estreita)</span> faz dentro dela.</p><table class="tb"><tr><th>Cluster</th><th>O que faz</th><th>Líder e especialistas</th></tr>
+<tr><td><b>Equipe agêntica estéril</b></td><td>Execução agêntica em contexto estéril, sem fork de contexto.</td><td><b><span class="gt">Líder</span> <span class="gl">(o agente que coordena o cluster e responde pelo resultado)</span></b> <code>sterile_agent</code></td></tr>
+<tr><td><b>Equipe de <span class="gt">scripts</span> <span class="gl">(programa fixo que repete sempre os mesmos passos)</span> determinísticos</b></td><td>Execução determinística sem LLM, em isolamento hermetico.</td><td><b>Líder</b> <code>deterministic_runner</code></td></tr>
+</table></div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · CONTRATOS IR</div><h2>Os 5 contratos e quem os produz</h2>
+<p class="sub">Um contrato é o formato combinado de um arquivo. Quando vários nós escrevem o mesmo contrato, fica difícil saber quem é o dono do dado.</p><table class="tb"><tr><th>Contrato</th><th>O que é</th><th>Campos obrigatórios</th><th>Nós que produzem</th></tr>
+<tr><td><code>N01ClassificarIR@1.0.0</code></td><td>O recibo da classificação. Diz se o porte foi classificado com integridade verificada.</td><td>2</td><td>n01</td></tr>
+<tr><td><code>N02EspecificarIR@1.0.0</code></td><td>O recibo da especificação. Diz se a especificação foi escrita com integridade verificada.</td><td>2</td><td>n02</td></tr>
+<tr><td><code>N03FundacaoIR@1.0.0</code></td><td>O recibo da fundação. Diz se a fundação foi criada com integridade verificada.</td><td>2</td><td>n03</td></tr>
+<tr><td><code>N04FatiasIR@1.0.0</code></td><td>O recibo das fatias. Diz se a implementação por fatia vertical foi aprovada com integridade verificada.</td><td>2</td><td>n04</td></tr>
+<tr><td><code>N05GateEPacoteIR@1.0.0</code></td><td>O veredito do gate. Diz se o Quality Gate passou e o zip foi empacotado com integridade verificada.</td><td>2</td><td>n05</td></tr>
+</table></div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 1</div><h2>Classificação do porte</h2><div class="sub" style="margin:0">Classifica o porte do app; o porte decide o motor de persistência e a carga lazy das referências.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n01</span><span class="nn">Classificação do porte: o porte declarado decide o motor de persistência e a carga lazy das referências</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts determinísticos · Contrato de saída: <code>N01ClassificarIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema classifica o porte do app; o porte declara o motor de persistência e a carga lazy das referências.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: nenhum.</td></tr>
+<tr><th>Gatilho</th><td>É o primeiro nó. Começa quando você inicia a rodada e, por ser parada humana, espera a confirmação.</td></tr>
+<tr><th>Como processa</th><td>Executa legoloop studio-architect classificar --slug --porte --legado --spec-app --bastao --spec-mestre --dest . --json, grava porte.json.</td></tr>
+<tr><th>Dependências</th><td>nenhuma</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop studio-architect classificar</code>.<br><b>O que faz:</b> Classifica o porte do app e grava porte.json.<br><b>Onde vive:</b> comando legoloop studio-architect classificar.<br><b>Como entrega:</b> Grava <code>porte.json</code> e o <span class="gt">orquestrador</span> <span class="gl">(o programa que conduz o processo, chama cada nó e guarda o estado)</span> confere o contrato <code>N01ClassificarIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o script determinístico em isolamento.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: <span class="gt">esquema JSON</span> <span class="gl">(modelo que diz quais campos um arquivo precisa ter)</span> mais regras de significado do contrato. <span class="gt">Invariantes</span> <span class="gl">(regra que precisa ser verdadeira sempre, sem exceção)</span> de <code>N01ClassificarIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 30 s por tentativa, até 1 tentativa(s). Execução determinística sem LLM. Gate: exit_code == 0.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado na DAG.</td></tr>
+<tr><th>Gate da Etapa</th><td>O comando termina com exit_code igual a zero.<br><code>exit_code == 0</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>porte.json</code>. Contrato <code>N01ClassificarIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> slug, porte, legado, spec-app, bastao, spec-mestre.<br><b>Sai:</b> porte.json com o porte classificado.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Classificação feita pelo comando legoloop studio-architect classificar.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Primeiro nó do Studio Architect. Classifica o porte (micro, medio ou de maior porte); o porte decide o motor de persistência e a carga lazy das referências.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 2</div><h2>Especificação</h2><div class="sub" style="margin:0">Escreve a especificação com 4 seções e aguarda aprovação humana.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n02</span><span class="nn">Especificação antes do código: o modelo escreve especificacao.md e o aprovo do operador entra no n03 (APROVADO_POR)</span><span class="tp ">unit_no</span></div>
+<div class="cl">Cluster: Equipe agêntica estéril · Contrato de saída: <code>N02EspecificarIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema escreve a especificação com 4 seções (árvore VSA; entidades, erros de domínio e interfaces; persistência e migrações; rotas HTTP e studio-app.json).</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N01ClassificarIR@1.0.0</code>. Arquivos: <code>porte.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa legoloop studio-architect especificacao --dest ., depende de n01 e grava especificacao.md.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Classificação do porte: o porte declarado decide o motor de persistência e a carga lazy das referências</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-studio-architect</code>.<br><b>O que faz:</b> Escreve a especificação com 4 seções.<br><b>Onde vive:</b> skills/legoloop-studio-architect (a Skill do processo).<br><b>Como entrega:</b> Grava <code>especificacao.md</code> e o orquestrador confere o contrato <code>N02EspecificarIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador consome a Skill depois de n01.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N02EspecificarIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Depende de n01_classificar. Gate: exit_code == 0. Linter taxlinter.</td></tr>
+<tr><th>Linters</th><td>taxlinter (linter determinístico declarado no nó).</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo especificacao.md existe e exit_code igual a zero.<br><code>file_exists(&#x27;especificacao.md&#x27;) &amp;&amp; exit_code == 0</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>especificacao.md</code>. Contrato <code>N02EspecificarIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> porte.json.<br><b>Sai:</b> especificacao.md com as 4 seções da especificação.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Especificação feita pelo comando legoloop studio-architect especificacao.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Segundo nó do Studio Architect. Escreve especificacao.md com árvore VSA; entidades, erros de domínio e interfaces; persistência e migrações; rotas HTTP e studio-app.json. Com --legado, inclui a Matriz de Rastreabilidade.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 3</div><h2>Fundação</h2><div class="sub" style="margin:0">Cria os arquivos base do app (AGENTS.md, arch_test.go, gate_test.go, docker-stack.yml, studio-app.json, tokens.css, internal/platform/).</div></div>
+<section class="no">
+<div class="nh"><span class="id">n03</span><span class="nn">Fundação: grava o aprovo do operador (APROVADO_POR), valida a especificação e cria os 5 templates e internal/platform/ sem sobrescrever</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts determinísticos · Contrato de saída: <code>N03FundacaoIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema cria os arquivos base do app (AGENTS.md, arch_test.go, gate_test.go, docker-stack.yml, studio-app.json, tokens.css, internal/platform/).</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N02EspecificarIR@1.0.0</code>. Arquivos: <code>especificacao.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n02</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa legoloop studio-architect fundacao --slug --legado --dominio-base --aprovado-por --dest . --json, depende de n02 e grava fundacao.json.</td></tr>
+<tr><th>Dependências</th><td><b>n02</b> Especificação antes do código: o modelo escreve especificacao.md e o aprovo do operador entra no n03 (APROVADO_POR)</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop studio-architect fundacao</code>.<br><b>O que faz:</b> Cria os arquivos base do app, grava o aprovo do operador, valida a especificação e cria os 5 templates e internal/platform/.<br><b>Onde vive:</b> comando legoloop studio-architect fundacao.<br><b>Como entrega:</b> Grava <code>fundacao.json</code>, <code>especificacao.json</code>, <code>AGENTS.md</code>, <code>studio-app.json</code>, <code>arch_test.go</code>, <code>gate_test.go</code>, <code>docker-stack.yml</code>, <code>web/tokens/tokens.css</code>, <code>internal/platform/.gitkeep</code> e o orquestrador confere o contrato <code>N03FundacaoIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o script determinístico em isolamento, depois de n02.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N03FundacaoIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 60 s por tentativa, até 1 tentativa(s). Depende de n02_especificar. Gate: exit_code == 0.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado na DAG.</td></tr>
+<tr><th>Gate da Etapa</th><td>O comando termina com exit_code igual a zero.<br><code>exit_code == 0</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>fundacao.json</code>, <code>especificacao.json</code>, <code>AGENTS.md</code>, <code>studio-app.json</code>, <code>arch_test.go</code>, <code>gate_test.go</code>, <code>docker-stack.yml</code>, <code>web/tokens/tokens.css</code>, <code>internal/platform/.gitkeep</code>. Contrato <code>N03FundacaoIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> especificacao.md, porte.json, especificacao.json, AGENTS.md, studio-app.json, arch_test.go, gate_test.go, docker-stack.yml, web/tokens/tokens.css, internal/platform/.gitkeep.<br><b>Sai:</b> fundacao.json com a fundação criada.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Fundação feita pelo comando legoloop studio-architect fundacao.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Terceiro nó do Studio Architect. Grava o aprovo do operador (APROVADO_POR), valida a especificação e cria os 5 templates (arch_test.go, gate_test.go, docker-stack.yml, studio-app.json, web/tokens/tokens.css) e internal/platform/.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 4</div><h2>Implementação por fatia</h2><div class="sub" style="margin:0">Implementa uma fatia vertical por vez, com teste.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n04</span><span class="nn">Implementação por fatia vertical internal/&lt;dominio&gt;/, cmd/server/main.go, Dockerfile, go.mod (Go 1.24+), studio-app.json alinhado e Quality Gate verde</span><span class="tp ">unit_no</span></div>
+<div class="cl">Cluster: Equipe agêntica estéril · Contrato de saída: <code>N04FatiasIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema implementa uma fatia vertical por vez, com teste.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N03FundacaoIR@1.0.0</code>. Arquivos: <code>fundacao.json</code>, <code>especificacao.md</code>, <code>porte.json</code>, <code>AGENTS.md</code>, <code>studio-app.json</code>, <code>arch_test.go</code>, <code>gate_test.go</code>, <code>docker-stack.yml</code>, <code>web/tokens/tokens.css</code>, <code>internal/platform/.gitkeep</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n03</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa legoloop studio-architect fatia --fatia --dest ., depende de n03 e grava fatias.json.</td></tr>
+<tr><th>Dependências</th><td><b>n03</b> Fundação: grava o aprovo do operador (APROVADO_POR), valida a especificação e cria os 5 templates e internal/platform/ sem sobrescrever</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-studio-architect</code>.<br><b>O que faz:</b> Implementa uma fatia vertical por vez, com teste.<br><b>Onde vive:</b> skills/legoloop-studio-architect (a Skill do processo).<br><b>Como entrega:</b> Grava <code>fatias.json</code>, <code>gate.json</code>, <code>visual.json</code>, <code>embed.go</code>, <code>go.mod</code>, <code>go.sum</code>, <code>cmd/</code>, <code>internal/</code>, <code>web/</code>, <code>Dockerfile</code>, <code>.env.example</code>, <code>build.bat</code>, <code>build.sh</code>, <code>COMO_INSTALAR.md</code>, <code>studio-app.json</code>, <code>docker-stack.yml</code> e o orquestrador confere o contrato <code>N04FatiasIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador consome a Skill depois de n03.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N04FatiasIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Depende de n03_fundacao. Gate: exit_code == 0, fatias.json existe, status aprovado, não há reprovado, .env.example existe, build.bat existe, build.sh existe e COMO_INSTALAR.md existe. Linter taxlinter.</td></tr>
+<tr><th>Linters</th><td>taxlinter (linter determinístico declarado no nó).</td></tr>
+<tr><th>Gate da Etapa</th><td>exit_code igual a zero, fatias.json existe, status aprovado, não há reprovado, .env.example existe, build.bat existe, build.sh existe e COMO_INSTALAR.md existe.<br><code>exit_code == 0 &amp;&amp; file_exists(&#x27;fatias.json&#x27;) &amp;&amp; has_pattern(&#x27;fatias.json&#x27;, &#x27;&quot;status&quot;:\s*&quot;aprovado&quot;&#x27;) &amp;&amp; !has_pattern(&#x27;fatias.json&#x27;, &#x27;&quot;status&quot;:\s*&quot;reprovado&quot;&#x27;) &amp;&amp; file_exists(&#x27;.env.example&#x27;) &amp;&amp; file_exists(&#x27;build.bat&#x27;) &amp;&amp; file_exists(&#x27;build.sh&#x27;) &amp;&amp; file_exists(&#x27;COMO_INSTALAR.md&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>fatias.json</code>, <code>gate.json</code>, <code>visual.json</code>, <code>embed.go</code>, <code>go.mod</code>, <code>go.sum</code>, <code>cmd/</code>, <code>internal/</code>, <code>web/</code>, <code>Dockerfile</code>, <code>.env.example</code>, <code>build.bat</code>, <code>build.sh</code>, <code>COMO_INSTALAR.md</code>, <code>studio-app.json</code>, <code>docker-stack.yml</code>. Contrato <code>N04FatiasIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> fundacao.json, especificacao.md, porte.json, AGENTS.md, studio-app.json, arch_test.go, gate_test.go, docker-stack.yml, web/tokens/tokens.css, internal/platform/.gitkeep.<br><b>Sai:</b> fatias.json com a implementação por fatia aprovada.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Implementação por fatia feita pelo comando legoloop studio-architect fatia.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Quarto nó do Studio Architect. Implementa uma fatia vertical (handler.go, service.go, repository.go, model.go e service_test.go) por vez. Roda legoloop studio-architect fatia --fatia &lt;dominio&gt; e só segue com a fatia verde. O resultado acumula em fatias.json.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 5</div><h2>Quality Gate e empacotamento</h2><div class="sub" style="margin:0">Executa o Quality Gate de 13 checks e empacota studio-&lt;palavra&gt;.zip.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n05</span><span class="nn">Quality Gate de 13 checks e empacotamento de studio-&lt;palavra&gt;.zip sem pasta wrapper</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts determinísticos · Contrato de saída: <code>N05GateEPacoteIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa o Quality Gate de 13 checks e empacota studio-&lt;palavra&gt;.zip.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N04FatiasIR@1.0.0</code>. Arquivos: <code>fatias.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n04</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa legoloop studio-architect gate --slug --dest . --sem-vuln --sem-visual --com-visual --empacotar --json, depende de n04 e grava gate.json.</td></tr>
+<tr><th>Dependências</th><td><b>n04</b> Implementação por fatia vertical internal/&lt;dominio&gt;/, cmd/server/main.go, Dockerfile, go.mod (Go 1.24+), studio-app.json alinhado e Quality Gate verde</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop studio-architect gate</code>.<br><b>O que faz:</b> Executa o Quality Gate de 13 checks e empacota studio-&lt;palavra&gt;.zip.<br><b>Onde vive:</b> comando legoloop studio-architect gate.<br><b>Como entrega:</b> Grava <code>gate.json</code> e o orquestrador confere o contrato <code>N05GateEPacoteIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o script determinístico em isolamento, depois de n04.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N05GateEPacoteIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 600 s por tentativa, até 1 tentativa(s). Depende de n04_fatias. Gate: exit_code == 0.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado na DAG.</td></tr>
+<tr><th>Gate da Etapa</th><td>O comando termina com exit_code igual a zero.<br><code>exit_code == 0</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>gate.json</code>. Contrato <code>N05GateEPacoteIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> fatias.json.<br><b>Sai:</b> gate.json com o resultado do Quality Gate.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Quality Gate feito pelo comando legoloop studio-architect gate.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Quinto nó do Studio Architect. Roda 23 checks (go-vet, go-test-race, arch-vsa, web-modais, web-emoji, web-hex, <span class="gt">manifesto</span> <span class="gl">(lista oficial do que foi produzido, com tamanhos e códigos de conferência)</span>, stack, dockerfile, arquivos-proibidos, http-raiz, govulncheck, visual-1280-390, go-versao, web-cabecalho-sem-badge, web-rodape-sem-botao, web-botnav-svg-palavra, web-scrollbar, web-border-left, web-aria-live, rotas-manifesto, saude-pronto e pdf-cinza-estatico) e grava gate.json. Empacota studio-&lt;palavra&gt;.zip só com o gate aprovado.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="eyebrow">LEITURA PARA A DECISÃO</div><h2>O que lapidar antes de fabricar</h2><p class="sub">Estes pontos saem da leitura nó a nó. Cada um precisa de uma decisão.</p><ul>
+<li><b>Sem parada humana.</b> Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó.</li>
+<li><b>Ordem fixa.</b> Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar.</li>
+<li><b>O gate decide o avanço.</b> Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0.</li>
+</ul><div class="box"><b>Limite deste dossiê.</b> O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.</div></div><div class="sec"><div class="eyebrow">GLOSSÁRIO</div><h2>Os termos técnicos deste dossiê</h2><p class="sub">Todo termo explicado entre parênteses no texto aparece aqui, em ordem alfabética, com uma explicação mais completa.</p><table class="tb"><tr><th>Termo</th><th>Em uma frase</th><th>Explicação</th></tr>
+<tr><td><b>agente</b></td><td>programa de IA que lê, decide e age dentro de limites definidos</td><td>Um agente usa um modelo de linguagem para executar uma tarefa com ferramentas permitidas. Diferente de um script, ele interpreta o contexto; por isso o processo o cerca de regras, contratos e revisão independente.</td></tr>
+<tr><td><b>cluster</b></td><td>equipe de especialistas dedicada a um tema</td><td>Um cluster reúne um líder e vários especialistas de uma mesma área, por exemplo pesquisa, marca ou qualidade. É como um departamento de uma empresa: cada nó que precisa daquele saber chama o departamento certo.</td></tr>
+<tr><td><b>contrato IR</b></td><td>formato combinado de um arquivo que passa de um nó ao outro</td><td>IR vem de representação intermediária: um formato único que todos os nós entendem. O contrato lista os campos obrigatórios e as regras do arquivo. É como um formulário padrão: se faltar campo, o arquivo não passa.</td></tr>
+<tr><td><b>DAG</b></td><td>mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás</td><td>Sigla de grafo acíclico dirigido. É o mapa do processo: cada caixa é uma etapa e cada seta diz qual etapa precisa terminar antes de outra começar. Acíclico quer dizer que nenhuma seta volta ao começo, então o processo sempre chega ao fim.</td></tr>
+<tr><td><b>especialista</b></td><td>agente de IA treinado em uma tarefa estreita</td><td>Cada especialista cuida de uma tarefa pequena e bem definida, como verificar uma afirmação ou auditar a tipografia. Dividir o trabalho assim reduz erro, porque cada um faz só o que sabe fazer melhor.</td></tr>
+<tr><td><b>esquema JSON</b></td><td>modelo que diz quais campos um arquivo precisa ter</td><td>O esquema descreve campos, tipos e obrigatoriedade. O sistema compara o arquivo com o modelo e recusa o que não encaixa.</td></tr>
+<tr><td><b>gate</b></td><td>porteira: condição que precisa ser verdadeira para o nó contar como pronto</td><td>Um gate é uma checagem de passagem. Se a condição falha, o processo não avança. É como o portão de embarque: sem cartão válido, não entra.</td></tr>
+<tr><td><b>grupo de agentes</b></td><td>nó executado por um líder e seus especialistas de IA</td><td>Em vez de um script fixo, o trabalho do nó é feito por agentes de IA que colaboram. O resultado ainda passa por contrato e gate antes de seguir.</td></tr>
+<tr><td><b>hash</b><br><span class="gl">aparece em rótulo, mapa ou código</span></td><td>impressão digital de um arquivo: muda se o conteúdo mudar</td><td>Um hash é um código curto calculado a partir do conteúdo. Serve para saber se algo mudou sem comparar tudo, e para reaproveitar resultados prontos (cache).</td></tr>
+<tr><td><b>invariante</b></td><td>regra que precisa ser verdadeira sempre, sem exceção</td><td>Uma invariante não muda durante a execução. Se for violada, o processo para em vez de continuar com dado errado.</td></tr>
+<tr><td><b>linter</b></td><td>verificador automático de forma, que aponta erros sem executar o trabalho</td><td>Um linter lê o resultado e confere regras mecânicas, como margens, fontes ou campos obrigatórios. É um corretor ortográfico para qualquer tipo de arquivo.</td></tr>
+<tr><td><b>líder</b></td><td>o agente que coordena o cluster e responde pelo resultado</td><td>O líder divide o trabalho entre os especialistas, junta as respostas e entrega o resultado do nó. Equivale a um gerente de área.</td></tr>
+<tr><td><b>manifesto</b></td><td>lista oficial do que foi produzido, com tamanhos e códigos de conferência</td><td>Funciona como nota de entrega: diz o que existe no pacote e permite conferir se algo faltou ou mudou.</td></tr>
+<tr><td><b>motor</b></td><td>quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa</td><td>O motor é a parte que faz o trabalho. Pode ser um script (código que sempre produz o mesmo resultado), um grupo de agentes de IA ou um humano. O nó descreve o que deve acontecer; o motor faz acontecer.</td></tr>
+<tr><td><b>nó</b></td><td>uma etapa do processo, uma caixa do mapa</td><td>Cada nó é uma etapa com entrada, trabalho e saída bem definidos. Pense numa estação de uma linha de montagem: ela recebe peças, faz uma tarefa e passa o resultado adiante.</td></tr>
+<tr><td><b>orquestrador</b></td><td>o programa que conduz o processo, chama cada nó e guarda o estado</td><td>O orquestrador lê o mapa, decide quem roda agora, confere os resultados, pausa nas paradas humanas e retoma depois. É o maestro: não toca instrumento, mas garante que todos entrem na hora certa.</td></tr>
+<tr><td><b>parada humana</b></td><td>ponto em que o processo para e espera uma pessoa decidir</td><td>Nesses nós o sistema não decide sozinho. Uma pessoa vê o material, aprova ou pede ajuste, e só então o processo retoma do ponto onde parou.</td></tr>
+<tr><td><b>script</b></td><td>programa fixo que repete sempre os mesmos passos</td><td>Um script é um arquivo de código. Com a mesma entrada, produz sempre a mesma saída, o que o torna confiável e barato de repetir.</td></tr>
+<tr><td><b>SHA-256</b></td><td>tipo de hash muito seguro, usado como selo de integridade</td><td>Gera um código de 64 caracteres. Mudar uma vírgula no arquivo muda o código inteiro.</td></tr>
+<tr><td><b>timeout</b></td><td>tempo máximo que um nó pode levar antes de ser interrompido</td><td>Evita que uma etapa travada segure o processo para sempre.</td></tr>
+</table></div></body></html>

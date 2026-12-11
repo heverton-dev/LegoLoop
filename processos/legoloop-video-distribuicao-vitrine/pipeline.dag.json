@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "vitrine/copys_aprovadas.json",
-        "gate": "file_exists('vitrine/copys_aprovadas.json')"
+        "gate": "prompt('Você aprova a vitrine e as capas?')"
       },
       "routing": {
         "mode": "manual",

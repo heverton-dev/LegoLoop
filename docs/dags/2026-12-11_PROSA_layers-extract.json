@@ -1,0 +1,114 @@
+{
+  "titulo": "Extração de camadas PSD explicada nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 3 nós: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparação: este é o primeiro desenho canônico da extração. Antes dele existia só a skill, sem Processo.",
+  "cabecalho_direita": "LegoLoop · Extração de camadas PSD",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que só executa scripts. Não há agente de IA neste Processo. Cada nó roda um programa Python e escreve um arquivo de resposta."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01DepsIR@1.0.0": "O recibo da verificação de dependências. Diz se os quatro pacotes necessários estão instalados e quais faltam.",
+    "N02E02ExtrairIR@1.0.0": "O recibo da extração. Diz se o motor terminou sem erro. As camadas em si ficam na pasta de destino.",
+    "N03E03ValidarIR@1.0.0": "O veredito final. Diz se cada manifest.json passou nas três conferências."
+  },
+  "decisoes": [
+    {
+      "titulo": "Três nós, todos de script",
+      "texto": "A extração é mecânica e repetível. Por isso nenhum nó usa agente de IA. O resultado é o mesmo em toda rodada com o mesmo PSD."
+    },
+    {
+      "titulo": "Validar fora do motor",
+      "texto": "Quem extrai não confere o próprio trabalho. Um segundo script lê os manifestos e decide. Assim um erro silencioso do motor não passa."
+    }
+  ],
+  "regras_globais": [
+    "Nunca alterar o PSD de origem.",
+    "Nunca declarar a extração concluída sem errors igual a zero e PNGs não vazios.",
+    "Limpar uma pasta de destino já usada exige aprovação humana."
+  ],
+  "limite": "O validador confere contagens e arquivos. Ele não julga se o preview está fiel ao desenho. Essa conferência visual é humana.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Preparar",
+      "resumo": "Garante que a máquina tem tudo o que o motor precisa antes de tocar no PSD.",
+      "nos": ["n01_e01_deps"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Extrair",
+      "resumo": "Abre o PSD e grava cada camada e cada grupo como imagem PNG, mais o preview e o manifest.",
+      "nos": ["n02_e02_extrair"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Conferir",
+      "resumo": "Confere o resultado e emite o veredito que libera a próxima peça.",
+      "nos": ["n03_e03_validar"]
+    }
+  ],
+  "nos": {
+    "n01_e01_deps": {
+      "leigo": "Antes de abrir o arquivo de arte, o sistema confere se tem as ferramentas certas instaladas.",
+      "como": "O script check_deps.py tenta carregar quatro pacotes Python: psd_tools, aggdraw, PIL e numpy. Se algum falhar, ele anota o nome no arquivo de resposta e termina com erro. O pacote aggdraw merece atenção: sem ele, formas vetoriais e traçados não são desenhados e o motor quebra no meio do trabalho.",
+      "aprofundando": "O script roda sob uv run com a opção --with para cada pacote. Isso resolve as dependências de forma isolada, sem sujar o Python do sistema. A resposta vai para out/01_deps.json com os campos exit_code e missing.",
+      "exemplo": {
+        "entra": "Nada além do caminho do PSD, que ainda não é aberto.",
+        "sai": "Um arquivo 01_deps.json com exit_code 0 e a lista missing vazia."
+      },
+      "motor": {
+        "faz": "Tenta importar os quatro pacotes e registra o que faltou.",
+        "onde": "skills/legoloop-layers-extract/scripts/check_deps.py",
+        "como": "Roda pelo uv e grava o JSON de resposta."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes este passo era uma instrução em texto na skill. Agora é um script que o executor roda e prova.",
+      "atencao": ["Se faltar pacote, o Processo para aqui. Nada é extraído."],
+      "regras": "Sem aggdraw o motor não pode rodar.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02_extrair": {
+      "leigo": "O sistema abre o arquivo de arte e salva cada camada como uma imagem separada, com fundo transparente.",
+      "como": "O script extract_psd.py abre o PSD e percorre a árvore de camadas. Cada camada simples vira um PNG. Cada grupo vira uma pasta, mais uma imagem do grupo inteiro. Ao final ele salva um preview da arte completa e o manifest.json, que descreve posição, tamanho, opacidade, modo de mistura e texto de cada camada. Em lote, cada PSD ganha a sua subpasta e roda em paralelo.",
+      "aprofundando": "A composição usa layer_filter aberto e force igual a True. Sem isso, grupos ocultos geram PNG transparente que parece preto. Se o composto sai vazio, o script tenta a imagem crua da camada. O resultado do processo (exit_code) vai para out/02_extracao.json pela opção --saida. O exit_code vale 1 se qualquer camada der erro.",
+      "exemplo": {
+        "entra": "Uma pasta com um PSD de 64 por 64 pixels e duas camadas, vermelho e azul.",
+        "sai": "Uma subpasta com 2 PNGs, o preview completo, o manifest.json com errors 0 e o arquivo 02_extracao.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Abre o PSD, exporta camadas e grupos, grava preview e manifest.",
+        "onde": "skills/legoloop-layers-extract/scripts/extract_psd.py",
+        "como": "Usa as bibliotecas psd-tools, aggdraw, pillow e numpy, sob o uv."
+      },
+      "gate": "O arquivo de resposta existe e traz exit_code igual a 0.",
+      "atual": "O motor já existia na skill. A novidade é a opção --saida, que torna o resultado verificável pelo executor.",
+      "atencao": ["Nunca usar a opção --clean em pasta populada sem aprovação humana.", "O PSD de origem nunca é alterado."],
+      "regras": "Escrita apenas dentro da pasta de destino e da pasta out.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03_validar": {
+      "leigo": "Um segundo programa confere o trabalho do primeiro e diz se a extração está boa.",
+      "como": "O script validate_extract.py procura o manifest.json na pasta de saída, ou em cada subpasta no caso de lote. Em cada um ele confere três coisas: o contador de erros é zero, existe pelo menos um PNG com pixel visível e o arquivo de preview completo está lá. Se qualquer conferência falhar, o veredito é erro e a lista diz onde.",
+      "aprofundando": "O script aceita as duas formas de saída do motor. A resposta fica em out/03_validacao.json com exit_code, o total de manifestos lidos e a lista de erros. É esse arquivo que a peça seguinte do macro processo lê para decidir se pode começar.",
+      "exemplo": {
+        "entra": "A pasta de saída do passo anterior, com 1 manifest.json.",
+        "sai": "Um arquivo 03_validacao.json com exit_code 0, manifests 1 e erros vazio."
+      },
+      "motor": {
+        "faz": "Lê os manifestos e confere erros, PNGs não vazios e preview.",
+        "onde": "skills/legoloop-layers-extract/scripts/validate_extract.py",
+        "como": "Python puro, sem pacotes externos."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a validação era uma instrução em texto. Agora é um script que reprova de verdade.",
+      "atencao": ["O validador não julga a fidelidade visual do preview."],
+      "regras": "Pasta sem nenhum manifest.json reprova.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

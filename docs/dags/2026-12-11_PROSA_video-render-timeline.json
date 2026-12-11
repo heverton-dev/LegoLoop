@@ -1,0 +1,95 @@
+{
+  "titulo": "Timeline de animação explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de timeline de animação",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n02",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('timeline.json')."
+    },
+    {
+      "titulo": "Ferramentas externas declaradas",
+      "texto": "O processo declara estes requisitos: legoloop (obrigatório). A DAG informa como detectar cada um."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 2 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: timeline.json, timeline_aprovada.json.",
+    "Requisito obrigatório: legoloop.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Composicao da timeline",
+      "resumo": "Constrói a timeline de animação sincronizando cenas, sprites e timings.",
+      "nos": [
+        "n01_compor_timeline"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprovação da timeline",
+      "resumo": "Uma pessoa aprova ou rejeita a cena de 10s da timeline.",
+      "nos": [
+        "n02_stop_gate_timeline"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_compor_timeline": {
+      "leigo": "O sistema constrói a timeline de animação sincronizando cenas, sprites e timings.",
+      "como": "Executa legoloop video-render executar --projeto ., recebe cenas.json e timings.json das etapas anteriores e grava timeline.json.",
+      "gate": "O arquivo timeline.json existe.",
+      "atual": "Composição da timeline feita pelo comando legoloop video-render executar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "cenas.json e timings.json e o projeto atual.",
+        "sai": "timeline.json com a timeline de animação."
+      },
+      "motor": {
+        "faz": "Compõe matematicamente a timeline de animação.",
+        "onde": "comando legoloop video-render executar.",
+        "como": "O orquestrador executa o comando no projeto."
+      },
+      "aprofundando": "Etapa 7 do vídeo animado. Constrói timeline.json sincronizando cenas, sprites e timings. Requer o binário legoloop no PATH.",
+      "regras": "O binário legoloop deve estar instalado no PATH."
+    },
+    "n02_stop_gate_timeline": {
+      "leigo": "Uma pessoa vê a cena de 10s da timeline e aprova ou rejeita antes de seguir.",
+      "como": "Para e espera a aprovação humana da timeline. Se aprovado, grava timeline_aprovada.json.",
+      "gate": "O arquivo timeline_aprovada.json existe.",
+      "atual": "Aprovação humana da cena de 10s da timeline.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "timeline.json.",
+        "sai": "timeline_aprovada.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Mostra a timeline à pessoa e registra a decisão.",
+        "onde": "Fora do sistema: a pessoa responde pela tela ou pelo terminal.",
+        "como": "O orquestrador pausa e retoma somente após a resposta explícita."
+      },
+      "aprofundando": "Parada humana tipo stop_gate. Depende da composição da timeline. Sem aprovação, a próxima etapa não inicia.",
+      "regras": "Sem aprovação registrada, a próxima etapa não inicia."
+    }
+  },
+  "glossario": {}
+}

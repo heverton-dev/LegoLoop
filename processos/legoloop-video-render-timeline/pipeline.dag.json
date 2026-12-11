@@ -46,7 +46,7 @@
       "nature": "micro",
       "output": {
         "artifact": "timeline_aprovada.json",
-        "gate": "file_exists('timeline_aprovada.json')"
+        "gate": "prompt('Você aprova a cena de 10s da timeline?')"
       },
       "routing": {
         "mode": "manual",

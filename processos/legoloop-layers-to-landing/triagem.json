@@ -1,0 +1,96 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-layers-to-landing",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-layers-to-landing",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-layers-to-landing/pipeline.dag.json",
+        "/legoloop-layers-to-landing"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-layers-to-landing",
+    "etapas": [
+      "n01_e01_ingest",
+      "n02_e02_media",
+      "n03_e03_landing",
+      "n04_e04_backend",
+      "n05_e05_swarm",
+      "n06_e06_gauntlet"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e01_ingest",
+      "palavras_chave": [
+        "layers psd",
+        "landing page de psd",
+        "camadas exportadas",
+        "manifest layers"
+      ],
+      "slash_command": "/legoloop-layers-to-landing",
+      "flag_cli": "ingest"
+    },
+    {
+      "id": "n02_e02_media",
+      "palavras_chave": [
+        "otimizar assets",
+        "palco unificado",
+        "webp hero",
+        "favicon"
+      ],
+      "slash_command": "/legoloop-layers-to-landing",
+      "flag_cli": "media"
+    },
+    {
+      "id": "n03_e03_landing",
+      "palavras_chave": [
+        "site config",
+        "landing responsiva",
+        "contraste aaa",
+        "lgpd lead"
+      ],
+      "slash_command": "/legoloop-layers-to-landing",
+      "flag_cli": "landing"
+    },
+    {
+      "id": "n04_e04_backend",
+      "palavras_chave": [
+        "studio admin",
+        "mcp nativo",
+        "backend go landing"
+      ],
+      "slash_command": "/legoloop-layers-to-landing",
+      "flag_cli": "backend"
+    },
+    {
+      "id": "n05_e05_swarm",
+      "palavras_chave": [
+        "docker stack",
+        "swarm traefik",
+        "pacote vps"
+      ],
+      "slash_command": "/legoloop-layers-to-landing",
+      "flag_cli": "swarm"
+    },
+    {
+      "id": "n06_e06_gauntlet",
+      "palavras_chave": [
+        "gauntlet",
+        "validar pacote landing",
+        "preview autocontido"
+      ],
+      "slash_command": "/legoloop-layers-to-landing",
+      "flag_cli": "gauntlet"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

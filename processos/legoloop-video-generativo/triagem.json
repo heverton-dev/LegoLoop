@@ -1,0 +1,135 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-generativo",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-generativo",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-video-generativo/pipeline.dag.json",
+        "/legoloop-video-generativo"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-video-generativo",
+    "etapas": [
+      "n01_e01_intake",
+      "n02_e02_roteiro",
+      "n03_e03_biblia",
+      "n04_e04_keyframes",
+      "n05_e05_aprovar_rascunho",
+      "n06_e06_audio",
+      "n07_e07_cenas",
+      "n08_e08_qc",
+      "n09_e09_montar",
+      "n10_e10_aprovar_entrega"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e01_intake",
+      "palavras_chave": [
+        "briefing do vídeo",
+        "escolher backend",
+        "cota do flow"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "intake"
+    },
+    {
+      "id": "n02_e02_roteiro",
+      "palavras_chave": [
+        "roteiro do vídeo",
+        "cenas de 10 segundos",
+        "falas das cenas"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "roteiro"
+    },
+    {
+      "id": "n03_e03_biblia",
+      "palavras_chave": [
+        "bíblia visual",
+        "folha de modelo",
+        "dna do personagem"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "biblia"
+    },
+    {
+      "id": "n04_e04_keyframes",
+      "palavras_chave": [
+        "keyframes",
+        "quadro inicial",
+        "imagem de partida"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "keyframes"
+    },
+    {
+      "id": "n05_e05_aprovar_rascunho",
+      "palavras_chave": [
+        "aprovar rascunho",
+        "aprovar antes de gastar cota"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "aprovar-rascunho"
+    },
+    {
+      "id": "n06_e06_audio",
+      "palavras_chave": [
+        "vozes do vídeo",
+        "trilha e sfx",
+        "lip-sync"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "audio"
+    },
+    {
+      "id": "n07_e07_cenas",
+      "palavras_chave": [
+        "gerar cenas",
+        "produzir cenas",
+        "clipes do vídeo"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "cenas"
+    },
+    {
+      "id": "n08_e08_qc",
+      "palavras_chave": [
+        "qc das cenas",
+        "auditar continuidade",
+        "ssim"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "qc"
+    },
+    {
+      "id": "n09_e09_montar",
+      "palavras_chave": [
+        "montar o vídeo",
+        "cadeia contínua",
+        "normalizar áudio"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "montar"
+    },
+    {
+      "id": "n10_e10_aprovar_entrega",
+      "palavras_chave": [
+        "aprovar entrega",
+        "aprovar vídeo final"
+      ],
+      "slash_command": "/legoloop-video-generativo",
+      "flag_cli": "aprovar-entrega"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

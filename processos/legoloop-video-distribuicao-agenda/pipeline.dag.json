@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "agendamento_confirmado.json",
-        "gate": "file_exists('agendamento_confirmado.json')"
+        "gate": "prompt('Você confirma a publicação pública do vídeo?')"
       },
       "routing": {
         "mode": "manual",

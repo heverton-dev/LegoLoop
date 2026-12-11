@@ -1,0 +1,95 @@
+{
+  "titulo": "Síntese de voz de vídeo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de sintese de voz",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n02",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('audio/voice.wav')."
+    },
+    {
+      "titulo": "Ferramentas externas declaradas",
+      "texto": "O processo declara estes requisitos: edge-tts (opcional). A DAG informa como detectar cada um."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 2 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: audio/voice.wav, timings.json.",
+    "Requisito opcional: edge-tts.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Sintese de voz",
+      "resumo": "Sintetiza a fala do roteiro em áudio e gera os marcadores de tempo.",
+      "nos": [
+        "n01_sintetizar_voz"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprovação do áudio",
+      "resumo": "Uma pessoa ouve o áudio gerado e aprova ou rejeita antes de seguir.",
+      "nos": [
+        "n02_stop_gate_voz"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_sintetizar_voz": {
+      "leigo": "O sistema sintetiza a fala do roteiro em áudio e gera os marcadores de tempo.",
+      "como": "Executa legoloop video-render executar --projeto ., recebe script.json da etapa de roteiro e grava audio/voice.wav.",
+      "gate": "O arquivo audio/voice.wav existe.",
+      "atual": "Síntese de voz feita pelo comando legoloop video-render executar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "script.json e o projeto atual.",
+        "sai": "audio/voice.wav com a locução sintetizada."
+      },
+      "motor": {
+        "faz": "Sintetiza a locução e os marcadores fonéticos.",
+        "onde": "comando legoloop video-render executar.",
+        "como": "O orquestrador executa o comando no projeto."
+      },
+      "aprofundando": "Etapa 6 do vídeo animado. Sintetiza voz com edge-tts e gera audio/voice.wav e timings.json. Requer o binário edge-tts no PATH.",
+      "regras": "O binário edge-tts deve estar instalado no PATH."
+    },
+    "n02_stop_gate_voz": {
+      "leigo": "Uma pessoa ouve o áudio gerado e aprova ou rejeita antes de seguir.",
+      "como": "Para e espera a aprovação humana do áudio. Se aprovado, grava timings.json.",
+      "gate": "O arquivo timings.json existe.",
+      "atual": "Aprovação humana do áudio gerado.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "audio/voice.wav.",
+        "sai": "timings.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Mostra o áudio à pessoa e registra a decisão.",
+        "onde": "Fora do sistema: a pessoa responde pela tela ou pelo terminal.",
+        "como": "O orquestrador pausa e retoma somente após a resposta explícita."
+      },
+      "aprofundando": "Parada humana tipo stop_gate. Depende da síntese de voz. Sem aprovação, a próxima etapa não inicia.",
+      "regras": "Sem aprovação registrada, a próxima etapa não inicia."
+    }
+  },
+  "glossario": {}
+}

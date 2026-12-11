@@ -277,18 +277,14 @@ func prepararProcessoCanonico(t *testing.T, repo, canon string) string {
 func TestFecharPrefereDiretoriosCanonicos(t *testing.T) {
 	repo := t.TempDir()
 	prepararProcessoCanonico(t, repo, "legoloop-foo")
-	livro := filepath.Join(repo, "docs", "books", "legoloop-foo")
-	if err := os.MkdirAll(livro, 0o755); err != nil {
-		t.Fatal(err)
-	}
 	rodarFecharSimples(t, repo, "foo")
 	for _, dup := range []string{filepath.Join(repo, caminhos.DirLoops, "foo"), filepath.Join(repo, "docs", "books", "foo")} {
 		if _, err := os.Stat(dup); err == nil {
 			t.Errorf("pasta duplicada criada: %s", dup)
 		}
 	}
-	if _, err := os.Stat(filepath.Join(livro, "livro.json")); err != nil {
-		t.Errorf("livro.json deveria estar em docs/books/legoloop-foo: %v", err)
+	if _, err := os.Stat(filepath.Join(repo, "docs", "dossies", "2026-12-11_DOSSIE_foo.pdf")); err != nil {
+		t.Errorf("o dossiê deveria estar em docs/dossies: %v", err)
 	}
 }
 

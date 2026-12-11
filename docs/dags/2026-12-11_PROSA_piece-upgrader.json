@@ -1,0 +1,126 @@
+{
+  "titulo": "Elevação de peça para o Padrão Ouro explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de elevação de peça",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01DiagnosticoIR@1.0.0": "O recibo do diagnóstico. Diz se as lacunas da peça foram apontadas e a nota atual foi coletada com integridade verificada.",
+    "N02ElevarPecaIR@1.0.0": "O recibo da elevação. Diz se a peça foi reescrita para o Padrão Ouro com integridade verificada.",
+    "N03AplicarGateIR@1.0.0": "O veredito do gate. Diz se a peça foi aprovada no Padrão Ouro (Score >= 0.85) com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/01_diagnostico_upgrade.json, out/02_peca_elevada.md, out/upgrade_result.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Diagnóstico",
+      "resumo": "Executa o diagnóstico mecânico de lacunas e aponta a nota atual da peça.",
+      "nos": [
+        "n01_diagnostico"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Elevação da peça",
+      "resumo": "Reescreve a peça para o Padrão Ouro (Score >= 0,85).",
+      "nos": [
+        "n02_elevar_peca"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Aplicação do gate",
+      "resumo": "Aplica o gate mecânico de aprovação do Padrão Ouro.",
+      "nos": [
+        "n03_aplicar_gate"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_diagnostico": {
+      "leigo": "O sistema diagnostica as lacunas da peça e aponta a nota atual.",
+      "como": "Executa legoloop upgrade $ALVO --diagnose --json, recebe o template da peça unidade e grava out/01_diagnostico_upgrade.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Diagnóstico feito pelo comando legoloop upgrade --diagnose.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "caminho da peça e o template da peça unidade.",
+        "sai": "out/01_diagnostico_upgrade.json com o diagnóstico de lacunas."
+      },
+      "motor": {
+        "faz": "Executa o diagnóstico mecânico de lacunas da peça.",
+        "onde": "comando legoloop upgrade --diagnose.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó da elevação de peça. Executa o diagnóstico mecânico, coleta o inventário integral SHA-256 e chama craft-anything-cli sem gastar tokens de LLM.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_elevar_peca": {
+      "leigo": "O sistema reescreve a peça e a eleva para o Padrão Ouro.",
+      "como": "Executa a Skill de elevação de peça, depende de n01 e grava out/02_peca_elevada.md.",
+      "gate": "O arquivo out/02_peca_elevada.md existe.",
+      "atual": "Elevação de peça feita pela Skill legoloop-piece-upgrader.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "out/01_diagnostico_upgrade.json e o template da peça unidade.",
+        "sai": "out/02_peca_elevada.md com a peça elevada."
+      },
+      "motor": {
+        "faz": "Reescreve a peça e a eleva para o Padrão Ouro.",
+        "onde": "skills/legoloop-piece-upgrader (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n01."
+      },
+      "aprofundando": "Segundo nó da elevação de peça. Reescreve a peça para o Padrão Ouro (Score >= 0,85). Depende do diagnóstico (n01).",
+      "regras": "Depende de n01_diagnostico. Gate: file_exists de 02_peca_elevada.md. Linter taxlinter."
+    },
+    "n03_aplicar_gate": {
+      "leigo": "O sistema aplica o gate mecânico de aprovação do Padrão Ouro.",
+      "como": "Executa legoloop upgrade $ALVO --apply --json, depende de n02 e grava out/upgrade_result.json.",
+      "gate": "O arquivo out/upgrade_result.json existe e exit_code igual a zero.",
+      "atual": "Aplicação do gate feita pelo comando legoloop upgrade --apply.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/02_peca_elevada.md.",
+        "sai": "out/upgrade_result.json com o resultado do gate de aprovação."
+      },
+      "motor": {
+        "faz": "Aplica o gate mecânico de aprovação do Padrão Ouro.",
+        "onde": "comando legoloop upgrade --apply.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da elevação de peça. Aplica o gate mecânico final. Depende da reescrita (n02). Se o score for >= 0,85, a peça é consagrada no cofre canônico.",
+      "regras": "Depende de n02_elevar_peca. Gate: file_exists de upgrade_result.json e exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

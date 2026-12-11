@@ -1,0 +1,180 @@
+{
+  "titulo": "Vídeo animado explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de vídeo animado",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01VideoRoteiroIR@1.0.0": "O recibo do roteiro. Diz se o vídeo-roteiro foi executado com integridade verificada.",
+    "N02VideoAtivosIR@1.0.0": "O recibo dos ativos. Diz se os ativos (storyboard) foram gerados com integridade verificada.",
+    "N03VideoRenderIR@1.0.0": "O recibo da renderização. Diz se o vídeo 9:16 foi renderizado com integridade verificada.",
+    "N04VideoDistribuicaoIR@1.0.0": "O recibo da distribuição. Diz se a distribuição e publicação foram feitas com integridade verificada.",
+    "N05ProvaReproducaoIR@1.0.0": "O veredito da prova. Diz se a prova de reprodução em vídeo real foi aprovada com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('script.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: projeto.json, marca.json, script.json, plano.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Roteiro",
+      "resumo": "P1: Subprocesso legoloop-video-roteiro (Configuracao, Pautas e Roteiro).",
+      "nos": [
+        "n01_video_roteiro"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Ativos",
+      "resumo": "P2: Subprocesso legoloop-video-ativos (Inventario, Elenco Vetorial, Cenarios e Storyboard).",
+      "nos": [
+        "n02_video_ativos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Renderização",
+      "resumo": "P3: Subprocesso legoloop-video-render (Voz, Whisper, Timeline, Mix e Render 9:16).",
+      "nos": [
+        "n03_video_render"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Distribuição",
+      "resumo": "P4: Subprocesso legoloop-video-distribuicao (Revisão sem Contexto, Vitrine, Agenda e Publicacao).",
+      "nos": [
+        "n04_video_distribuicao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Prova de reprodução",
+      "resumo": "Gate final de prova e reprodução em vídeo real com ritmo no alvo (12 a 21 cortes/min).",
+      "nos": [
+        "n05_prova_reproducao"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_video_roteiro": {
+      "leigo": "O sistema executa o roteiro do vídeo: coleta configurações com o usuário, descobre pautas e gera projeto.json, marca.json, script.json e plano.md.",
+      "como": "Executa legoloop-video-roteiro, grava script.json.",
+      "gate": "O arquivo script.json existe.",
+      "atual": "Roteiro feito pelo subprocesso legoloop-video-roteiro.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "tema do vídeo (coletado na Etapa 0).",
+        "sai": "script.json com o roteiro gerado."
+      },
+      "motor": {
+        "faz": "Executa o subprocesso de roteiro: coleta configurações, descobre pautas e gera projeto.json, marca.json, script.json e plano.md.",
+        "onde": "subprocesso legoloop-video-roteiro.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Primeiro nó do vídeo animado. Executa o subprocesso P1 de roteiro: Etapa 0 (configuração), Etapa 1 (pautas) e Etapa 2 (roteiro).",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_video_ativos": {
+      "leigo": "O sistema seleciona estilo no inventário, gera elenco vetorial, cenários e valida storyboard estrito.",
+      "como": "Executa legoloop-video-ativos, depende de n01 e grava cenas.json.",
+      "gate": "O arquivo cenas.json existe.",
+      "atual": "Geração de ativos feita pelo subprocesso legoloop-video-ativos.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "script.json, inventário de estilo.",
+        "sai": "cenas.json com o storyboard validado."
+      },
+      "motor": {
+        "faz": "Seleciona estilo no inventário, gera elenco vetorial, cenários e valida storyboard estrito.",
+        "onde": "subprocesso legoloop-video-ativos.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Segundo nó do vídeo animado. Executa o subprocesso P2 de ativos: seleciona estilo no inventário, gera elenco vetorial, cenários e valida storyboard estrito gerando cenas.json. Depende do roteiro (n01).",
+      "regras": "Depende de n01_video_roteiro. Gate: file_exists de cenas.json."
+    },
+    "n03_video_render": {
+      "leigo": "O sistema executa voz neural com conferência Whisper, timeline com gate de ritmo, mixagem sonora com ducking e render vertical 9:16 pelo motor portado.",
+      "como": "Executa legoloop-video-render, depende de n02 e grava render.mp4.",
+      "gate": "O arquivo render.mp4 existe.",
+      "atual": "Renderização feita pelo subprocesso legoloop-video-render.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "cenas.json.",
+        "sai": "render.mp4 com o vídeo renderizado em 9:16."
+      },
+      "motor": {
+        "faz": "Executa voz neural com conferência Whisper, timeline com gate de ritmo, mixagem sonora com ducking e render vertical 9:16 pelo motor portado.",
+        "onde": "subprocesso legoloop-video-render.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Terceiro nó do vídeo animado. Executa o subprocesso P3 de render: voz neural com conferência Whisper, timeline com gate de ritmo, mixagem sonora com ducking e render vertical 9:16 pelo motor portado (motor-local, licença MIT). Depende dos ativos (n02).",
+      "regras": "Depende de n02_video_ativos. Gate: file_exists de render.mp4."
+    },
+    "n04_video_distribuicao": {
+      "leigo": "O sistema monta pacote de revisão sem contexto, parecer de envio, vitrine, agenda e envio pelo Postiz.",
+      "como": "Executa legoloop-video-distribuicao, depende de n03 e grava acervo/aprendizado.md.",
+      "gate": "O arquivo acervo/aprendizado.md existe.",
+      "atual": "Distribuição feita pelo subprocesso legoloop-video-distribuicao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "render.mp4, script.json.",
+        "sai": "acervo/aprendizado.md com o aprendizado da distribuição."
+      },
+      "motor": {
+        "faz": "Monta pacote de revisão sem contexto, parecer de envio, vitrine, agenda e envio pelo Postiz.",
+        "onde": "subprocesso legoloop-video-distribuicao.",
+        "como": "O orquestrador chama o subprocesso depois de n03."
+      },
+      "aprofundando": "Quarto nó do vídeo animado. Executa o subprocesso P4 de distribuição: monta pacote de revisão sem contexto, parecer de envio, vitrine, agenda e envio pelo Postiz (dry-run por padrão). Depende da renderização (n03).",
+      "regras": "Depende de n03_video_render. Gate: file_exists de acervo/aprendizado.md."
+    },
+    "n05_prova_reproducao": {
+      "leigo": "O sistema executa o gate final de prova e reprodução em vídeo real com ritmo no alvo (12 a 21 cortes por minuto).",
+      "como": "Executa legoloop video-render executar --projeto ., depende de n04.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Prova de reprodução feita pelo comando legoloop video-render executar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "render.mp4, timeline.json.",
+        "sai": "prova de reprodução aprovada."
+      },
+      "motor": {
+        "faz": "Executa o gate final de prova e reprodução em vídeo real com ritmo no alvo (12 a 21 cortes por minuto).",
+        "onde": "comando legoloop video-render executar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n04."
+      },
+      "aprofundando": "Quinto nó do vídeo animado. Executa o gate final de prova e reprodução em vídeo real com ritmo no alvo (12 a 21 cortes por minuto). Depende da distribuição (n04).",
+      "regras": "Depende de n04_video_distribuicao. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

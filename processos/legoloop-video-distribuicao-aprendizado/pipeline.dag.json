@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "aprendizado.md",
-        "gate": "file_exists('aprendizado.md')"
+        "gate": "prompt('Você aprova a consolidação do aprendizado?')"
       },
       "routing": {
         "mode": "manual",

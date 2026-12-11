@@ -1,0 +1,42 @@
+[
+  {
+    "legacy_id": "e01_intake",
+    "id": "n01_e01_intake"
+  },
+  {
+    "legacy_id": "e02_brandspec",
+    "id": "n02_e02_brandspec"
+  },
+  {
+    "legacy_id": "e03_ativos",
+    "id": "n03_e03_ativos"
+  },
+  {
+    "legacy_id": "e04_conceito",
+    "id": "n04_e04_conceito"
+  },
+  {
+    "legacy_id": "e05_aprovar_rascunho",
+    "id": "n05_e05_aprovar_rascunho"
+  },
+  {
+    "legacy_id": "e06_producao",
+    "id": "n06_e06_producao"
+  },
+  {
+    "legacy_id": "e07_qa",
+    "id": "n07_e07_qa"
+  },
+  {
+    "legacy_id": "e08_exportar",
+    "id": "n08_e08_exportar"
+  },
+  {
+    "legacy_id": "e09_retrospectiva",
+    "id": "n09_e09_retrospectiva"
+  },
+  {
+    "legacy_id": "e10_aprovar_entrega",
+    "id": "n10_e10_aprovar_entrega"
+  }
+]

@@ -86,8 +86,8 @@ func TestOndaUmV5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 31 {
-		t.Fatalf("a onda 1 deveria ter 31 Processos (o legoloop-fabricar passou a ter 8 nós e foi para a onda 2), veio %d", len(slugs))
+	if len(slugs) != 34 {
+		t.Fatalf("a onda 1 deveria ter 34 Processos (o legoloop-fabricar foi para a onda 2; legoloop-layers-to-landing, legoloop-layers-extract e legoloop-github-publisher entraram), veio %d", len(slugs))
 	}
 	for _, slug := range slugs {
 		provarGravado(t, slug)
@@ -100,8 +100,8 @@ func TestOndaDoisV5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 9 {
-		t.Fatalf("a onda 2 deveria ter 9 Processos (8 + legoloop-fabricar, com 8 nós desde o ciclo 12), veio %d: %v", len(slugs), slugs)
+	if len(slugs) != 12 {
+		t.Fatalf("a onda 2 deveria ter 12 Processos (8 + legoloop-fabricar, com 8 nós desde o ciclo 12, + legoloop-video-generativo e legoloop-artes-agnostico, com 10 nós cada, + legoloop-video-tutorial, com 17 nós), veio %d: %v", len(slugs), slugs)
 	}
 	for _, slug := range slugs {
 		provarGravado(t, slug)

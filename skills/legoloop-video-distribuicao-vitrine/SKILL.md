@@ -13,3 +13,8 @@ Execute este Processo via CLI ou despachante swarm:
 ```bash
 legoloop exec legoloop-video-distribuicao-vitrine
 ```
+
+## Nós do processo
+
+- n01_gerar_vitrine (Criacao de variantes de titulos e copys), script. Gate: `file_exists('vitrine/copys.json')`.
+- n02_stop_gate_vitrine (Aprovacao humana da vitrine e capas), parada humana. Gate: `prompt('Você aprova a vitrine e as capas?')`.

@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-ativos-storyboard",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-ativos-storyboard",
+      "comandos_cli": [
+        "legoloop legoloop-video-ativos-storyboard"
+      ],
+      "artefatos_ativos": [
+        "cenas.json"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-ativos-storyboard",
     "etapas": [
@@ -8,40 +22,26 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_montar_storyboard",
       "id": "n01_montar_storyboard",
       "palavras_chave": [
         "montar storyboard",
         "cenas.json"
       ],
-      "slash_command": "/legoloop-video-ativos-storyboard-n01_montar_storyboard"
+      "slash_command": "/legoloop-video-ativos-storyboard-n01_montar_storyboard",
+      "flag_cli": "--etapa n01_montar_storyboard"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_storyboard",
       "id": "n02_stop_gate_storyboard",
       "palavras_chave": [
         "aprovacao storyboard",
         "storyboard aprovado"
       ],
-      "slash_command": "/legoloop-video-ativos-storyboard-n02_stop_gate_storyboard"
+      "slash_command": "/legoloop-video-ativos-storyboard-n02_stop_gate_storyboard",
+      "flag_cli": "--etapa n02_stop_gate_storyboard"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-ativos-storyboard",
     "chat:/legoloop-video-ativos-storyboard"
-  ],
-  "processo": "legoloop-video-ativos-storyboard",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "cenas.json"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-ativos-storyboard"
-      ],
-      "padrao_slug": "legoloop-video-ativos-storyboard",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

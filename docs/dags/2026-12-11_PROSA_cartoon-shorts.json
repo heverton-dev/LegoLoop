@@ -1,0 +1,124 @@
+{
+  "titulo": "Shorts animados cartoon explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de shorts animados",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ScriptEngineIR@1.0.0": "O recibo do roteiro gerado. Diz se o script.json de curiosidades foi produzido com integridade verificada.",
+    "N02EdgeTtsIR@1.0.0": "O recibo da voz sintetizada. Diz se o voice.mp3 da narração Edge-TTS foi gerado com integridade verificada.",
+    "N03ThreejsRenderIR@1.0.0": "O veredito da renderização. Diz se o vídeo final fixture_3s.mp4 foi produzido com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/videorea/legoloop-cartoon-shorts/scratch/script.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/videorea/legoloop-cartoon-shorts/scratch/script.json, docs/videorea/legoloop-cartoon-shorts/scratch/voice.mp3, docs/videorea/legoloop-cartoon-shorts/processo/fixture_3s.mp4."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Roteiro de curiosidades",
+      "resumo": "Gera o roteiro cronometrado com tags de emoção.",
+      "nos": [
+        "n01_script_engine"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Síntese de voz",
+      "resumo": "Sintetiza a narração neural Edge-TTS pt-BR.",
+      "nos": [
+        "n02_edge_tts"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Renderização final",
+      "resumo": "Renderiza o vídeo Three.js e faz o muxing com FFmpeg.",
+      "nos": [
+        "n03_threejs_render"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_script_engine": {
+      "leigo": "O sistema gera o roteiro de curiosidades com tags de emoção para o curta animado.",
+      "como": "Executa go test -run TestBuildCartoonScript, recebe a especificação e grava scratch/script.json.",
+      "gate": "O arquivo scratch/script.json existe.",
+      "atual": "Geração de roteiro feita pelo teste de unidade do motor de roteiro.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "especificação do curta e o tema da curiosidade.",
+        "sai": "scratch/script.json com o roteiro cronometrado e as tags de emoção."
+      },
+      "motor": {
+        "faz": "Gera o roteiro de curiosidades com tags de emoção.",
+        "onde": "teste de unidade TestBuildCartoonScript em internal/videorea/.",
+        "como": "O orquestrador executa o nó agêntico estéril em isolamento."
+      },
+      "aprofundando": "Nó agêntico em cluster estéril. Gera o roteiro cronometrado a 3.7 palavras/s com gancho e reviravolta. Requer o binário Go e os testes de unidade.",
+      "regras": "Execução agêntica em contexto estéril. Linter determinístico taxlinter declarado."
+    },
+    "n02_edge_tts": {
+      "leigo": "O sistema sintetiza a narração em português brasileiro com Edge-TTS.",
+      "como": "Executa go test -run TestSynthesizeEdgeTTS, recebe scratch/script.json e grava scratch/voice.mp3.",
+      "gate": "O arquivo scratch/voice.mp3 existe.",
+      "atual": "Síntese de voz feita pelo teste de unidade Edge-TTS.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "scratch/script.json com o roteiro.",
+        "sai": "scratch/voice.mp3 com a narração neural pt-BR."
+      },
+      "motor": {
+        "faz": "Sintetiza a voz neural Edge-TTS pt-BR com tags de emoção.",
+        "onde": "teste de unidade TestSynthesizeEdgeTTS em internal/videorea/.",
+        "como": "O orquestrador executa o nó agêntico estéril, depois de n01."
+      },
+      "aprofundando": "Nó agêntico em cluster estéril. Sintetiza a narração neural gratuita em pt-BR com anotações expressivas. Depende do roteiro (n01).",
+      "regras": "Depende de n01_script_engine. Gate: file_exists de voice.mp3. Linter taxlinter."
+    },
+    "n03_threejs_render": {
+      "leigo": "O sistema renderiza o vídeo final em 1080x1920 30fps com Three.js e FFmpeg.",
+      "como": "Executa go test -run TestRenderCartoonScenes, recebe script.json e voice.mp3 e grava processo/fixture_3s.mp4.",
+      "gate": "O arquivo processo/fixture_3s.mp4 existe.",
+      "atual": "Renderização feita pelo teste de unidade de renderização cartoon.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "scratch/script.json e scratch/voice.mp3.",
+        "sai": "processo/fixture_3s.mp4 com o curta animado vertical."
+      },
+      "motor": {
+        "faz": "Renderiza o vídeo Three.js e faz o muxing determinístico com FFmpeg.",
+        "onde": "teste de unidade TestRenderCartoonScenes em internal/videorea/.",
+        "como": "O orquestrador executa o nó agêntico estéril, depois de n02."
+      },
+      "aprofundando": "Nó agêntico em cluster estéril. Renderiza o curta 1080x1920 30fps com trilha a -6 dB e loudness -14 LUFS. Depende da voz (n02).",
+      "regras": "Depende de n02_edge_tts. Gate: file_exists de fixture_3s.mp4. Linter taxlinter."
+    }
+  },
+  "glossario": {}
+}

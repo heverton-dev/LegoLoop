@@ -1,0 +1,95 @@
+{
+  "titulo": "Redação de roteiro de vídeo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de redacao de roteiro",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n02",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('script.json')."
+    },
+    {
+      "titulo": "Ferramentas externas declaradas",
+      "texto": "O processo declara estes requisitos: legoloop (obrigatório). A DAG informa como detectar cada um."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 2 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: script.json, plano.md.",
+    "Requisito obrigatório: legoloop.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Redacao do roteiro",
+      "resumo": "Redige o script.json e o plano.md com base na pauta aprovada.",
+      "nos": [
+        "n01_redacao_roteiro"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprovação do roteiro",
+      "resumo": "Uma pessoa aprova ou rejeita o roteiro e o plano de cenas.",
+      "nos": [
+        "n02_stop_gate_roteiro"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_redacao_roteiro": {
+      "leigo": "O sistema redige o script.json e o plano.md com base na pauta aprovada.",
+      "como": "Executa a Skill de redação, recebe pauta.json da etapa anterior, redige o roteiro epistemico e grava script.json.",
+      "gate": "O arquivo script.json existe.",
+      "atual": "Redação de roteiro feita pela Skill do processo.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "pauta.json.",
+        "sai": "script.json com o roteiro redigido."
+      },
+      "motor": {
+        "faz": "Redige o roteiro epistemico de script.json com base na pauta aprovada.",
+        "onde": "skills/legoloop-video-roteiro-redacao (a Skill do processo).",
+        "como": "O orquestrador consome a Skill e grava os artefatos de saída."
+      },
+      "aprofundando": "Etapa 2 do vídeo animado. Redige script.json e plano.md com base na pauta aprovada. A redação epistemica busca fundamentar cada afirmação.",
+      "regras": "A Skill é o motor deste nó e não declara linter na DAG."
+    },
+    "n02_stop_gate_roteiro": {
+      "leigo": "Uma pessoa vê o roteiro e o plano de cenas e aprova ou rejeita antes de seguir.",
+      "como": "Para e espera a aprovação humana do roteiro. Se aprovado, grava plano.md.",
+      "gate": "O arquivo plano.md existe.",
+      "atual": "Aprovação humana do roteiro e plano de cenas.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "script.json.",
+        "sai": "plano.md com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Mostra o roteiro à pessoa e registra a decisão.",
+        "onde": "Fora do sistema: a pessoa responde pela tela ou pelo terminal.",
+        "como": "O orquestrador pausa e retoma somente após a resposta explícita."
+      },
+      "aprofundando": "Parada humana tipo stop_gate. Depende da redação do roteiro. Sem aprovação, a próxima etapa não inicia.",
+      "regras": "Sem aprovação registrada, a próxima etapa não inicia."
+    }
+  },
+  "glossario": {}
+}

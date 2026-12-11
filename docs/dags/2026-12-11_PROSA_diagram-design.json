@@ -1,0 +1,216 @@
+{
+  "titulo": "Criacao de diagramas deterministica, no a no",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: este eh o primeiro desenho canonico da criacao de diagramas. Antes dele existia so a skill, sem Processo.",
+  "cabecalho_direita": "LegoLoop · Criacao de Diagramas",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que so executa scripts deterministas. Não ha agente de IA neste Processo. Cada no roda um programa do LegoLoop e escreve um arquivo de resposta."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01IR@2.2.0": "O recibo da inicializacao. Confirma que o slug existe, o manifesto e os anticorpos foram criados.",
+    "N02E02IR@2.2.0": "O recibo da ingestao. Confirma que os quadrantes foram gerados com pelo menos 30 palavras.",
+    "N03E03IR@2.2.0": "O recibo da geracao. Confirma que o HTML do diagrama existe, tem pelo menos 50 palavras e uma tag svg.",
+    "N04E04IR@2.2.0": "O recibo da micro-animacao. Confirma que o arquivo composition.tsx existe e tem pelo menos 10 palavras.",
+    "N05E05IR@2.2.0": "O recibo da exportacao. Confirma que o SVG existe e tem pelo menos 20 palavras.",
+    "N06E06IR@2.2.0": "O recibo do fechamento. Confirma que o relatorio de fechamento existe e tem pelo menos 30 palavras."
+  },
+  "decisoes": [
+    {
+      "titulo": "Seis ondas, uma por no",
+      "texto": "Os nos formam uma cadeia linear. Cada no so comeca depois que o anterior entrega seu arquivo."
+    },
+    {
+      "titulo": "Nenhum agente de IA",
+      "texto": "Todos os seis nos sao scripts deterministas. O resultado eh o mesmo em toda rodada com a mesma entrada."
+    }
+  ],
+  "regras_globais": [
+    "Não pular ondas: cada no depende do anterior.",
+    "O SVG de saída deve ter pelo menos 20 palavras.",
+    "O relatorio de fechamento deve ter pelo menos 30 palavras."
+  ],
+  "limite": "O gerador confere a existencia dos arquivos e o número de palavras. Ele não julga se o diagrama esta claro. Essa conferencia eh humana.",
+  "etapas": [
+    {
+      "secao": "SECAO 02 · ETAPA 1",
+      "titulo": "Inicializar",
+      "resumo": "Cria o slug, o manifesto e os anticorpos do diagrama.",
+      "nos": [
+        "n01_e01"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 2",
+      "titulo": "Ingerir quadrantes",
+      "resumo": "Le o manifesto e gera os quadrantes do diagrama.",
+      "nos": [
+        "n02_e02"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 3",
+      "titulo": "Gerar HTML-SVG",
+      "resumo": "Converte os quadrantes em um diagrama HTML com SVG.",
+      "nos": [
+        "n03_e03"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 4",
+      "titulo": "Micro-animacao",
+      "resumo": "Cria o arquivo de animacao a partir do diagrama.",
+      "nos": [
+        "n04_e04"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 5",
+      "titulo": "Exportar SVG",
+      "resumo": "Exporta o diagrama como arquivo SVG final.",
+      "nos": [
+        "n05_e05"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 6",
+      "titulo": "Fechar e relatar",
+      "resumo": "Gera o relatorio de fechamento com os anticorpos.",
+      "nos": [
+        "n06_e06"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_e01": {
+      "leigo": "Antes de desenhar qualquer coisa, o sistema prepara a pasta do diagrama, cria o manifesto e grava os anticorpos que guiam o restante do trabalho.",
+      "como": "O script init_diagrama.py recebe o nome do processo, cria a pasta docs/diagrams/legoloop-diagram-design/, grava o arquivo manifest.json e a pasta anticorpos com o arquivo anticorpos.json. Sem esses arquivos, o próximo no não comeca.",
+      "aprofundando": "O no roda sob o orquestrador legoloop, em isolamento hermetico, sem agente de IA. O contrato de saída eh N01E01IR@2.2.0. A porta de qualidade confere que manifest.json e anticorpos/anticorpos.json existem.",
+      "exemplo": {
+        "entra": "O nome legoloop-diagram-design.",
+        "sai": "A pasta docs/diagrams/legoloop-diagram-design/ com manifest.json e anticorpos/anticorpos.json."
+      },
+      "motor": {
+        "faz": "Cria a pasta do diagrama, o manifesto e os anticorpos.",
+        "onde": "skills/legoloop-diagram-design/scripts/init_diagrama.py",
+        "como": "Roda via legoloop exec, sem LLM."
+      },
+      "gate": "O arquivo manifest.json existe e o arquivo anticorpos/anticorpos.json existe.",
+      "atual": "Antes este passo era uma instrucao na skill. Agora e um script que o executor roda e prova.",
+      "atencao": [
+        "Sem manifesto, nenhum no seguinte pode iniciar."
+      ],
+      "regras": "Escrita apenas dentro da pasta docs/diagrams/legoloop-diagram-design/.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02": {
+      "leigo": "O sistema le o manifesto e transforma seu conteúdo em quadrantes, que sao as secoes do diagrama.",
+      "como": "O script gerar_quadrantes.py le o manifest.json e grava o arquivo quadrantes.json com pelo menos 30 palavras. Esse arquivo e a entrada do diagrama.",
+      "aprofundando": "O no depende de n01_e01. O contrato de saída eh N02E02IR@2.2.0. A porta de qualidade confere que quadrantes.json existe e tem pelo menos 30 palavras.",
+      "exemplo": {
+        "entra": "O arquivo manifest.json da etapa anterior.",
+        "sai": "O arquivo quadrantes.json com pelo menos 30 palavras."
+      },
+      "motor": {
+        "faz": "Le o manifesto e gera os quadrantes do diagrama.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_quadrantes.py",
+        "como": "Roda via legoloop exec, recebendo o caminho do manifesto."
+      },
+      "gate": "O arquivo quadrantes.json existe e tem pelo menos 30 palavras.",
+      "atual": "O motor ja existia na skill. A novidade e o contrato verificavel de quadrantes.",
+      "atencao": [
+        "Se o manifesto faltar, este no para."
+      ],
+      "regras": "Escrita apenas dentro da pasta docs/diagrams/legoloop-diagram-design/.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03": {
+      "leigo": "O sistema converte os quadrantes em um arquivo HTML que contem o diagrama desenhado em SVG.",
+      "como": "O script gerar_diagrama.py le quadrantes.json e grava o arquivo src/2026-11-18_LEGOLOOP_DIAGRAM_DESIGN.html com pelo menos 50 palavras e uma tag svg.",
+      "aprofundando": "O no depende de n02_e02. O contrato de saída eh N03E03IR@2.2.0. O campo script_ref do DAG e lacuna_declarada, ou seja, nenhum script especifico e nomeado alem da skill. A porta de qualidade confere a existencia, o número de palavras e a tag svg.",
+      "exemplo": {
+        "entra": "O arquivo quadrantes.json.",
+        "sai": "O arquivo HTML do diagrama com SVG."
+      },
+      "motor": {
+        "faz": "Converte quadrantes em diagrama HTML com SVG.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_diagrama.py",
+        "como": "Roda via legoloop exec."
+      },
+      "gate": "O arquivo HTML existe, tem pelo menos 50 palavras e contem a tag svg.",
+      "atual": "Antes este passo era uma instrucao na skill. Agora e um script que o executor roda e prova.",
+      "atencao": [
+        "Sem quadrantes, não ha diagrama."
+      ],
+      "regras": "Escrita apenas dentro da pasta docs/diagrams/legoloop-diagram-design/.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e04": {
+      "leigo": "O sistema adiciona uma micro-animacao ao diagrama HTML, gerando um arquivo TypeScript de composicao.",
+      "como": "O script gerar_animacao.py le o HTML do diagrama e grava animation/composition.tsx com pelo menos 10 palavras.",
+      "aprofundando": "O no depende de n03_e03. O contrato de saída eh N04E04IR@2.2.0. A porta de qualidade confere a existencia e o número de palavras.",
+      "exemplo": {
+        "entra": "O arquivo HTML do diagrama.",
+        "sai": "O arquivo composition.tsx com a animacao."
+      },
+      "motor": {
+        "faz": "Cria o arquivo de composicao da animacao.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_animacao.py",
+        "como": "Roda via legoloop exec."
+      },
+      "gate": "O arquivo composition.tsx existe e tem pelo menos 10 palavras.",
+      "atual": "O motor ja existia na skill. A novidade e o contrato verificavel da animacao.",
+      "atencao": [
+        "Sem o HTML do diagrama, não ha animacao."
+      ],
+      "regras": "Escrita apenas dentro da pasta docs/diagrams/legoloop-diagram-design/.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e05": {
+      "leigo": "O sistema exporta o diagrama como um arquivo SVG, pronto para uso em outros documentos.",
+      "como": "O script export_svg.py le o HTML do diagrama e grava export/legoloop-diagram-design.svg com pelo menos 20 palavras.",
+      "aprofundando": "O no depende de n04_e04. E um no do tipo nano, o mais leve do Processo. O contrato de saída eh N05E05IR@2.2.0. O campo script_ref do DAG e lacuna_declarada.",
+      "exemplo": {
+        "entra": "O arquivo HTML do diagrama.",
+        "sai": "O arquivo SVG do diagrama."
+      },
+      "motor": {
+        "faz": "Exporta o diagrama como arquivo SVG.",
+        "onde": "skills/legoloop-diagram-design/scripts/export_svg.py",
+        "como": "Roda via legoloop exec."
+      },
+      "gate": "O arquivo SVG existe e tem pelo menos 20 palavras.",
+      "atual": "Antes este passo era uma instrucao na skill. Agora e um script que o executor roda e prova.",
+      "atencao": [
+        "Sem a animacao, a exportacao usa o diagrama base."
+      ],
+      "regras": "Escrita apenas dentro da pasta docs/diagrams/legoloop-diagram-design/.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e06": {
+      "leigo": "O sistema fecha o processo e escreve um relatorio final com os anticorpos e o SVG do diagrama.",
+      "como": "O script gerar_relatorio.py le o SVG e os anticorpos e grava docs/reports/2026-11-18_REPORT_DIAGRAM_DESIGN.md com pelo menos 30 palavras.",
+      "aprofundando": "O no depende de n05_e05. O contrato de saída eh N06E06IR@2.2.0. O DAG aplica a politica de TDD neste estagio, com fail_fast_on_contract_violation verdadeiro e o runner legoloop_gate.",
+      "exemplo": {
+        "entra": "O arquivo SVG e os anticorpos.",
+        "sai": "O relatorio de fechamento em Markdown."
+      },
+      "motor": {
+        "faz": "Gera o relatorio de fechamento do processo.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_relatorio.py",
+        "como": "Roda via legoloop exec."
+      },
+      "gate": "O arquivo de relatorio existe e tem pelo menos 30 palavras.",
+      "atual": "Antes este passo era uma instrucao na skill. Agora e um script que o executor roda e prova.",
+      "atencao": [
+        "Sem o SVG, o relatorio fica incompleto."
+      ],
+      "regras": "Escrita apenas dentro da pasta docs/reports/.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

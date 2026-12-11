@@ -13,3 +13,8 @@ Execute este Processo via CLI ou despachante swarm:
 ```bash
 legoloop exec legoloop-video-render-mix
 ```
+
+## Nós do processo
+
+- n01_render_video_mix (Renderizacao e mixagem audiovisual via ffmpeg), script. Gate: `file_exists('renders/v1.mp4')`.
+- n02_stop_gate_mix (Aprovacao humana do video renderizado), parada humana. Gate: `prompt('Você aprova o vídeo renderizado?')`.

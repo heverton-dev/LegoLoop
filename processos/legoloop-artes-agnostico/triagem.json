@@ -1,0 +1,134 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-artes-agnostico",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-artes-agnostico",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-artes-agnostico/pipeline.dag.json",
+        "/legoloop-artes-agnostico"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-artes-agnostico",
+    "etapas": [
+      "n01_e01_intake",
+      "n02_e02_brandspec",
+      "n03_e03_ativos",
+      "n04_e04_conceito",
+      "n05_e05_aprovar_rascunho",
+      "n06_e06_producao",
+      "n07_e07_qa",
+      "n08_e08_exportar",
+      "n09_e09_retrospectiva",
+      "n10_e10_aprovar_entrega"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e01_intake",
+      "palavras_chave": [
+        "briefing das artes",
+        "peças da campanha",
+        "formatos da arte"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "intake"
+    },
+    {
+      "id": "n02_e02_brandspec",
+      "palavras_chave": [
+        "brandspec",
+        "design system da marca",
+        "contraste aaa"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "brandspec"
+    },
+    {
+      "id": "n03_e03_ativos",
+      "palavras_chave": [
+        "inventário de ativos",
+        "ativos visuais",
+        "sha-256 dos ativos"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "ativos"
+    },
+    {
+      "id": "n04_e04_conceito",
+      "palavras_chave": [
+        "rotas de conceito",
+        "prévia da arte",
+        "conceito visual"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "conceito"
+    },
+    {
+      "id": "n05_e05_aprovar_rascunho",
+      "palavras_chave": [
+        "aprovar conceito",
+        "aprovar antes do psd"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "aprovar-rascunho"
+    },
+    {
+      "id": "n06_e06_producao",
+      "palavras_chave": [
+        "produzir psd",
+        "cache por hash",
+        "produção das artes"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "producao"
+    },
+    {
+      "id": "n07_e07_qa",
+      "palavras_chave": [
+        "qa das artes",
+        "auditar marca",
+        "revisar copy"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "qa"
+    },
+    {
+      "id": "n08_e08_exportar",
+      "palavras_chave": [
+        "exportar artes",
+        "entrega das artes",
+        "manifesto de entrega"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "exportar"
+    },
+    {
+      "id": "n09_e09_retrospectiva",
+      "palavras_chave": [
+        "retrospectiva das artes",
+        "lições aprendidas"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "retrospectiva"
+    },
+    {
+      "id": "n10_e10_aprovar_entrega",
+      "palavras_chave": [
+        "aprovar entrega",
+        "aprovar artes finais"
+      ],
+      "slash_command": "/legoloop-artes-agnostico",
+      "flag_cli": "aprovar-entrega"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "review/v1_aprovado.json",
-        "gate": "file_exists('review/v1_aprovado.json')"
+        "gate": "prompt('Você aprova a publicação final (parecer ENVIAR)?')"
       },
       "routing": {
         "mode": "manual",

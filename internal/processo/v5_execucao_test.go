@@ -10,10 +10,10 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/processo"
 )
 
-// TestProcessosExistentes: os 5 processos do repositório seguem válidos e a contagem de etapas é a registrada na SPEC.
+// TestProcessosExistentes: os 7 processos do repositório seguem válidos e a contagem de etapas é a registrada na SPEC.
 func TestProcessosExistentes(t *testing.T) {
 	esperado := map[string]int{
-		"legoloop-canonizar": 2, "legoloop-fabricar": 8, "legoloop-fabricar-peca-unica": 1,
+		"legoloop-layers-extract": 3, "legoloop-canonizar": 2, "legoloop-fabricar": 8, "legoloop-fabricar-peca-unica": 1, "legoloop-layers-to-landing": 6, "legoloop-github-publisher": 6, "legoloop-video-generativo": 10, "legoloop-artes-agnostico": 10, "legoloop-video-tutorial": 17,
 		"legoloop-video-rea-relatorio": 1, "legoloop-video-rea-transcrever": 1,
 	}
 	arqs, err := filepath.Glob("../../processos/*.processo.json")

@@ -34,7 +34,7 @@
       "nature": "micro",
       "output": {
         "artifact": "plano.md",
-        "gate": "file_exists('plano.md')"
+        "gate": "prompt('Você aprova o roteiro e o plano de cenas?')"
       },
       "routing": {
         "mode": "manual",

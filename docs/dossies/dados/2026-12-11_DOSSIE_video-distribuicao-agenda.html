@@ -1,0 +1,142 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Agendamento de publicacao explicado nó a nó</title><style>
+@page { size: A4; margin: 20mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #0F172A; margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8pt; background: #F1F5F9; padding: 0 3px; border-radius: 3px; color: #0B534C; word-break: break-all; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; color: #0F172A; }
+h2 { font-size: 16pt; margin: 0 0 4px; color: #0F172A; }
+h3 { font-size: 11pt; margin: 12px 0 4px; color: #0B534C; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; color: #0B534C; font-weight: 700; text-transform: uppercase; }
+.sub { color: #475569; font-size: 10pt; margin: 0 0 12px; }
+.cover { page-break-after: always; padding-top: 30mm; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 20pt; color: #0B534C; line-height: 1.1; }
+.kpi span { font-size: 8pt; color: #475569; }
+.meta { font-size: 8.2pt; color: #475569; margin-top: 14px; }
+.box { background: #EAF4F2; border: 1px solid #0B534C33; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.sec { page-break-before: always; }
+.fase { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0B534C; }
+.no { break-inside: avoid; border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 11px; overflow: hidden; }
+.nh { background: #0F172A; color: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.nh .id { background: #99F6E4; color: #0F172A; font-weight: 700; font-size: 8.5pt; padding: 1px 7px; border-radius: 10px; }
+.nh .nn { font-weight: 600; font-size: 10pt; flex: 1; }
+.nh .tp { font-size: 7.5pt; color: #CBD5E1; }
+.nh .tp.hum { color: #99F6E4; font-weight: 700; }
+.cl { background: #F1F5F9; font-size: 7.8pt; color: #475569; padding: 3px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th { width: 17%; text-align: left; vertical-align: top; font-size: 7.2pt; color: #0B534C; text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px 3px 9px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+td { vertical-align: top; padding: 3px 9px 3px 6px; border-top: 1px solid #E2E8F0; }
+tr.att td, tr.att th { background: #FFF7E6; color: #5B3A00; }
+tr.att th { color: #7A4E00; }
+tr.leigo td, tr.leigo th { background: #EAF4F2; }
+tr.prof td, tr.prof th { background: #F1F5F9; }
+.gt { font-weight: 600; }
+.gl { color: #0B534C; font-style: italic; font-size: 7.8pt; }
+.tb th { width: auto; text-transform: none; font-size: 8pt; }
+.tb td { font-size: 8.4pt; }
+.diag { break-inside: avoid; }
+ul { margin: 4px 0 4px 16px; padding: 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<div class="cover"><div class="eyebrow">Lego Loop · Dossiê de processo · LegoLoop</div><h1>Agendamento de publicacao explicado nó a nó</h1>
+<p class="sub">Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual <span class="gt">motor</span> <span class="gl">(quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa)</span> usa, quais regras valem e o que entrega. Em linguagem de gente.</p><div class="kpis">
+<div class="kpi"><b>2</b><span>nós no grafo</span></div>
+<div class="kpi"><b>0</b><span>clusters declarados</span></div>
+<div class="kpi"><b>0</b><span>contratos IR</span></div>
+<div class="kpi"><b>0</b><span>paradas humanas</span></div>
+<div class="kpi"><b>0</b><span>nós de grupo de agentes</span></div>
+<div class="kpi"><b>1 de 2</b><span>nós com script declarado</span></div>
+</div>
+<div class="box"><b>Como este documento foi escrito.</b> Cada termo técnico é explicado na primeira vez que aparece, em itálico e entre parênteses, e todos reaparecem no glossário final. Cada ficha começa com uma frase em linguagem comum e termina com um bloco “Aprofundando” para quem quer o detalhe técnico.</div>
+<p class="meta">Fonte: <code>pipeline.dag.json</code> · <span class="gt">SHA-256</span> <span class="gl">(tipo de hash muito seguro, usado como selo de integridade)</span> <code>358c0e88d327347f3bce17fab94a4e1e5b20ceda027083ccaa75581a8a3111d8</code><br>Gerado em 2026-12-11 22:11 UTC · Sem comparacao: primeiro desenho canônico deste processo.</p></div>
+<div class="sec" style="page-break-before:auto"><div class="eyebrow">SEÇÃO 01 · COMO LER</div><h2>Os campos de cada nó</h2>
+<p class="sub">Todo <span class="gt">nó</span> <span class="gl">(uma etapa do processo, uma caixa do mapa)</span> tem a mesma ficha. Assim você compara um nó com outro sem reaprender o formato.</p><table class="tb">
+<tr><th>Em uma frase</th><td>O nó explicado em linguagem comum, para qualquer leitor.</td></tr>
+<tr><th>O que recebe</th><td>Os arquivos de entrada e o <span class="gt">contrato</span> <span class="gl">(formato combinado de um arquivo que passa de um nó ao outro)</span> que eles precisam cumprir.</td></tr>
+<tr><th>Gatilho</th><td>O evento que inicia o nó: o fim das dependências ou a ação humana.</td></tr>
+<tr><th>Como processa</th><td>O trabalho do nó, em palavras simples.</td></tr>
+<tr><th>Dependências</th><td>Os nós que precisam terminar antes.</td></tr>
+<tr><th>Motor</th><td>O motor é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.</td></tr>
+<tr><th>Regras e validações</th><td>Contrato, <span class="gt">limite de tempo</span> <span class="gl">(tempo máximo que um nó pode levar antes de ser interrompido)</span>, tentativas e o que acontece na falha.</td></tr>
+<tr><th>Linters</th><td>Cada <span class="gt">linter</span> <span class="gl">(verificador automático de forma, que aponta erros sem executar o trabalho)</span> é um verificador automático de forma. Se a <span class="gt">DAG</span> <span class="gl">(mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás)</span> não declara nenhum, o campo diz isso.</td></tr>
+<tr><th>Gate da Etapa</th><td>O <span class="gt">gate</span> <span class="gl">(porteira: condição que precisa ser verdadeira para o nó contar como pronto)</span> é a condição que precisa ser verdadeira para o nó contar como pronto.</td></tr>
+<tr><th>O que entrega</th><td>Os arquivos de saída e o contrato que eles cumprem.</td></tr>
+<tr><th>Exemplo</th><td>Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.</td></tr>
+<tr><th>No processo atual</th><td>Como esse nó existe hoje.</td></tr>
+<tr><th>Aprofundando</th><td>O detalhe técnico para quem quer ir além da explicação comum.</td></tr>
+<tr><th>Atenção</th><td>Pontos que pedem decisão ou correção antes de implementar.</td></tr>
+</table><h3>Regras que valem para todos os nós</h3><ul>
+<li>O processo tem 2 nós e 1 <span class="gt">parada humana</span> <span class="gl">(ponto em que o processo para e espera uma pessoa decidir)</span>.</li>
+<li>Cada nó grava o arquivo que declara antes de liberar o próximo: agendamento.json, agendamento_confirmado.json.</li>
+<li>Requisito obrigatório: legoloop.</li>
+<li>Disparo do processo: manual.</li>
+</ul>
+</div>
+<div class="sec diag"><div class="eyebrow">SEÇÃO 01 · MAPA DO PROCESSO</div><h2>O grafo inteiro numa página</h2>
+<p class="sub">Cada caixa é um nó. As linhas mostram quem precisa terminar antes de quem. Os nós na mesma linha horizontal podem rodar ao mesmo tempo.</p>
+<svg viewBox="0 0 720 134" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:205mm;font-family:Segoe UI,Arial,sans-serif"><line x1="360.0" y1="68.0" x2="360.0" y2="82.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><rect x="294.0" y="40" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="52" font-size="8" font-weight="700" fill="#0F172A">n01</text><text x="299.0" y="63" font-size="6.6" fill="#334155">Agendamento seguro em modo rascu…</text><rect x="294.0" y="82" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="94" font-size="8" font-weight="700" fill="#0F172A">n02</text><text x="299.0" y="105" font-size="6.6" fill="#334155">Trava dupla para publicacao publ…</text><rect x="10" y="12" width="14" height="10" rx="2" fill="#99F6E4" stroke="#0B534C"/><text x="29" y="21" font-size="8" fill="#334155">Parada humana</text><rect x="97" y="12" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A"/><text x="116" y="21" font-size="8" fill="#334155">Grupo de agentes de IA</text><rect x="224" y="12" width="14" height="10" rx="2" fill="#E2E8F0" stroke="#475569"/><text x="243" y="21" font-size="8" fill="#334155">Script ou regra do orquestrador</text></svg>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 1</div><h2>Agendamento privado</h2><div class="sub" style="margin:0">Agenda a publicação no Postiz como rascunho privado.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n01</span><span class="nn">Agendamento seguro em modo rascunho privado</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: </div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema agenda a publicação no Postiz como rascunho privado.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: nenhum.</td></tr>
+<tr><th>Gatilho</th><td>É o primeiro nó. Começa quando você inicia a rodada e, por ser parada humana, espera a confirmação.</td></tr>
+<tr><th>Como processa</th><td>Executa legoloop video-distribuicao publicar --projeto ., recebe vitrine/copys.json da etapa anterior e grava agendamento.json.</td></tr>
+<tr><th>Dependências</th><td>nenhuma</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> <span class="gt">Script</span> <span class="gl">(programa fixo que repete sempre os mesmos passos)</span> <code>legoloop video-distribuicao publicar</code>.<br><b>O que faz:</b> Agenda a publicação no Postiz em modo rascunho privado.<br><b>Onde vive:</b> comando legoloop video-distribuicao publicar.<br><b>Como entrega:</b> Grava <code>agendamento.json</code>. O <span class="gt">orquestrador</span> <span class="gl">(o programa que conduz o processo, chama cada nó e guarda o estado)</span> executa o comando no projeto.</td></tr>
+<tr><th>Regras e validações</th><td>O binário legoloop deve estar instalado no PATH.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado na DAG.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo agendamento.json existe.<br><code>file_exists(&#x27;agendamento.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>agendamento.json</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> vitrine/copys.json e o projeto atual.<br><b>Sai:</b> agendamento.json com o agendamento privado.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Agendamento feito pelo comando legoloop video-distribuicao publicar.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Etapa 11 do vídeo animado. Agenda publicação no Postiz, privado por padrão, com trava dupla para publicação pública. Requer o binário legoloop no PATH.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 2</div><h2>Trava dupla</h2><div class="sub" style="margin:0">Uma pessoa confirma a publicação pública depois do agendamento privado.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n02</span><span class="nn">Trava dupla para publicacao publica</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: </div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa confirma a publicação pública depois do agendamento privado.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: nenhum.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Para e espera a confirmação explícita da pessoa para publicar publicamente. Se aprovado, grava agendamento_confirmado.json.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Agendamento seguro em modo rascunho privado</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Mostra o agendamento à pessoa e registra a confirmação de publicação pública.<br><b>Onde vive:</b> Fora do sistema: a pessoa responde pela tela ou pelo terminal.<br><b>Como entrega:</b> Grava <code>agendamento_confirmado.json</code>. O orquestrador pausa e retoma somente após a resposta explícita.</td></tr>
+<tr><th>Regras e validações</th><td>Sem confirmação registrada, a publicação pública não ocorre.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado na DAG.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo agendamento_confirmado.json existe.<br><code>prompt(&#x27;Você confirma a publicação pública do vídeo?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>agendamento_confirmado.json</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> agendamento.json.<br><b>Sai:</b> agendamento_confirmado.json com a confirmação da pessoa.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Trava dupla para publicação pública.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Parada humana tipo stop_gate (trava dupla). Depende do agendamento privado. Sem confirmação, a publicação pública não ocorre.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="eyebrow">LEITURA PARA A DECISÃO</div><h2>O que lapidar antes de fabricar</h2><p class="sub">Estes pontos saem da leitura nó a nó. Cada um precisa de uma decisão.</p><ul>
+<li><b>Motores ausentes.</b> Só 1 dos 2 nós declaram script. Os outros 1 precisam de adaptador.</li>
+<li><b>Aprovação humana no nó n02.</b> O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo.</li>
+<li><b>Ordem fixa.</b> Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar.</li>
+<li><b>O gate decide o avanço.</b> Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists(&#x27;agendamento.json&#x27;).</li>
+<li><b>Ferramentas externas declaradas.</b> O processo declara estes requisitos: legoloop (obrigatório). A DAG informa como detectar cada um.</li>
+</ul><div class="box"><b>Limite deste dossiê.</b> O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.</div></div><div class="sec"><div class="eyebrow">GLOSSÁRIO</div><h2>Os termos técnicos deste dossiê</h2><p class="sub">Todo termo explicado entre parênteses no texto aparece aqui, em ordem alfabética, com uma explicação mais completa.</p><table class="tb"><tr><th>Termo</th><th>Em uma frase</th><th>Explicação</th></tr>
+<tr><td><b>agente</b><br><span class="gl">aparece em rótulo, mapa ou código</span></td><td>programa de IA que lê, decide e age dentro de limites definidos</td><td>Um agente usa um modelo de linguagem para executar uma tarefa com ferramentas permitidas. Diferente de um script, ele interpreta o contexto; por isso o processo o cerca de regras, contratos e revisão independente.</td></tr>
+<tr><td><b>cluster</b><br><span class="gl">aparece em rótulo, mapa ou código</span></td><td>equipe de especialistas dedicada a um tema</td><td>Um cluster reúne um líder e vários especialistas de uma mesma área, por exemplo pesquisa, marca ou qualidade. É como um departamento de uma empresa: cada nó que precisa daquele saber chama o departamento certo.</td></tr>
+<tr><td><b>contrato IR</b></td><td>formato combinado de um arquivo que passa de um nó ao outro</td><td>IR vem de representação intermediária: um formato único que todos os nós entendem. O contrato lista os campos obrigatórios e as regras do arquivo. É como um formulário padrão: se faltar campo, o arquivo não passa.</td></tr>
+<tr><td><b>DAG</b></td><td>mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás</td><td>Sigla de grafo acíclico dirigido. É o mapa do processo: cada caixa é uma etapa e cada seta diz qual etapa precisa terminar antes de outra começar. Acíclico quer dizer que nenhuma seta volta ao começo, então o processo sempre chega ao fim.</td></tr>
+<tr><td><b>gate</b></td><td>porteira: condição que precisa ser verdadeira para o nó contar como pronto</td><td>Um gate é uma checagem de passagem. Se a condição falha, o processo não avança. É como o portão de embarque: sem cartão válido, não entra.</td></tr>
+<tr><td><b>grupo de agentes</b><br><span class="gl">aparece em rótulo, mapa ou código</span></td><td>nó executado por um líder e seus especialistas de IA</td><td>Em vez de um script fixo, o trabalho do nó é feito por agentes de IA que colaboram. O resultado ainda passa por contrato e gate antes de seguir.</td></tr>
+<tr><td><b>hash</b><br><span class="gl">aparece em rótulo, mapa ou código</span></td><td>impressão digital de um arquivo: muda se o conteúdo mudar</td><td>Um hash é um código curto calculado a partir do conteúdo. Serve para saber se algo mudou sem comparar tudo, e para reaproveitar resultados prontos (cache).</td></tr>
+<tr><td><b>linter</b></td><td>verificador automático de forma, que aponta erros sem executar o trabalho</td><td>Um linter lê o resultado e confere regras mecânicas, como margens, fontes ou campos obrigatórios. É um corretor ortográfico para qualquer tipo de arquivo.</td></tr>
+<tr><td><b>motor</b></td><td>quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa</td><td>O motor é a parte que faz o trabalho. Pode ser um script (código que sempre produz o mesmo resultado), um grupo de agentes de IA ou um humano. O nó descreve o que deve acontecer; o motor faz acontecer.</td></tr>
+<tr><td><b>nó</b></td><td>uma etapa do processo, uma caixa do mapa</td><td>Cada nó é uma etapa com entrada, trabalho e saída bem definidos. Pense numa estação de uma linha de montagem: ela recebe peças, faz uma tarefa e passa o resultado adiante.</td></tr>
+<tr><td><b>orquestrador</b></td><td>o programa que conduz o processo, chama cada nó e guarda o estado</td><td>O orquestrador lê o mapa, decide quem roda agora, confere os resultados, pausa nas paradas humanas e retoma depois. É o maestro: não toca instrumento, mas garante que todos entrem na hora certa.</td></tr>
+<tr><td><b>parada humana</b></td><td>ponto em que o processo para e espera uma pessoa decidir</td><td>Nesses nós o sistema não decide sozinho. Uma pessoa vê o material, aprova ou pede ajuste, e só então o processo retoma do ponto onde parou.</td></tr>
+<tr><td><b>script</b></td><td>programa fixo que repete sempre os mesmos passos</td><td>Um script é um arquivo de código. Com a mesma entrada, produz sempre a mesma saída, o que o torna confiável e barato de repetir.</td></tr>
+<tr><td><b>SHA-256</b></td><td>tipo de hash muito seguro, usado como selo de integridade</td><td>Gera um código de 64 caracteres. Mudar uma vírgula no arquivo muda o código inteiro.</td></tr>
+<tr><td><b>timeout</b></td><td>tempo máximo que um nó pode levar antes de ser interrompido</td><td>Evita que uma etapa travada segure o processo para sempre.</td></tr>
+</table></div></body></html>

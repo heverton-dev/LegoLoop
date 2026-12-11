@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-roteiro-descoberta",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-roteiro-descoberta",
+      "comandos_cli": [
+        "legoloop legoloop-video-roteiro-descoberta"
+      ],
+      "artefatos_ativos": [
+        "acervo/temas.json"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-roteiro-descoberta",
     "etapas": [
@@ -8,41 +22,27 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_sonda_fontes",
       "id": "n01_sonda_fontes",
       "palavras_chave": [
         "sonda fontes",
         "temas",
         "acervo"
       ],
-      "slash_command": "/legoloop-video-roteiro-descoberta-n01_sonda_fontes"
+      "slash_command": "/legoloop-video-roteiro-descoberta-n01_sonda_fontes",
+      "flag_cli": "--etapa n01_sonda_fontes"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_pauta",
       "id": "n02_stop_gate_pauta",
       "palavras_chave": [
         "escolha pauta",
         "aprovacao pauta"
       ],
-      "slash_command": "/legoloop-video-roteiro-descoberta-n02_stop_gate_pauta"
+      "slash_command": "/legoloop-video-roteiro-descoberta-n02_stop_gate_pauta",
+      "flag_cli": "--etapa n02_stop_gate_pauta"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-roteiro-descoberta",
     "chat:/legoloop-video-roteiro-descoberta"
-  ],
-  "processo": "legoloop-video-roteiro-descoberta",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "acervo/temas.json"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-roteiro-descoberta"
-      ],
-      "padrao_slug": "legoloop-video-roteiro-descoberta",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

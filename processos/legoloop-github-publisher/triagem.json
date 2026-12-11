@@ -1,0 +1,93 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-github-publisher",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-github-publisher",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-github-publisher/pipeline.dag.json",
+        "/legoloop-github-publisher"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-github-publisher",
+    "etapas": [
+      "n01_e01_classificar",
+      "n02_e02_isolar",
+      "n03_e03_auditar",
+      "n04_e04_sala_limpa",
+      "n05_e05_aprovar_hash",
+      "n06_e06_publicar"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e01_classificar",
+      "palavras_chave": [
+        "classificar arquivos",
+        "o que publicar",
+        "arquivos locais"
+      ],
+      "slash_command": "/legoloop-github-publisher",
+      "flag_cli": "classificar"
+    },
+    {
+      "id": "n02_e02_isolar",
+      "palavras_chave": [
+        "isolar arquivos",
+        "gitignore",
+        "env example"
+      ],
+      "slash_command": "/legoloop-github-publisher",
+      "flag_cli": "isolar"
+    },
+    {
+      "id": "n03_e03_auditar",
+      "palavras_chave": [
+        "auditar segredos",
+        "vazamento no histórico",
+        "manifest sha256"
+      ],
+      "slash_command": "/legoloop-github-publisher",
+      "flag_cli": "auditar"
+    },
+    {
+      "id": "n04_e04_sala_limpa",
+      "palavras_chave": [
+        "sala limpa",
+        "clean room",
+        "validar cópia limpa"
+      ],
+      "slash_command": "/legoloop-github-publisher",
+      "flag_cli": "sala-limpa"
+    },
+    {
+      "id": "n05_e05_aprovar_hash",
+      "palavras_chave": [
+        "aprovar publicação",
+        "aprovar hash"
+      ],
+      "slash_command": "/legoloop-github-publisher",
+      "flag_cli": "aprovar"
+    },
+    {
+      "id": "n06_e06_publicar",
+      "palavras_chave": [
+        "publicar no github",
+        "subir no github",
+        "git push limpo",
+        "abrir o código"
+      ],
+      "slash_command": "/legoloop-github-publisher",
+      "flag_cli": "publicar"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

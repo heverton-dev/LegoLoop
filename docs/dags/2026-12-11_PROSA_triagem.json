@@ -1,0 +1,180 @@
+{
+  "titulo": "Triagem universal explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de triagem universal",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01T1MotorTriagemIR@1.0.0": "O recibo do motor. Diz se o motor de triagem foi executado com integridade verificada.",
+    "N02T2Fabricar13ArtefatosIR@1.0.0": "O recibo dos artefatos. Diz se os 13 artefatos canônicos de triagem foram gerados com integridade verificada.",
+    "N03T3PontosEntradaIR@1.0.0": "O recibo dos pontos de entrada. Diz se a integração com CLI e comandos de chat foi feita com integridade verificada.",
+    "N04T4SaneamentoProcessosIR@1.0.0": "O recibo do saneamento. Diz se os processos legados foram limpos e alinhados com integridade verificada.",
+    "N05T5PortoesFechamentoIR@1.0.0": "O veredito do fechamento. Diz se a validação mecânica e o fechamento do ciclo de triagem foram feitos com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n01, seguem em paralelo: n02, n03."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: internal/triagem, internal/fabricar, cmd/legoloop, processos/."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Motor de triagem",
+      "resumo": "Classifica a entrada em 4 camadas de precisão.",
+      "nos": [
+        "n01_t1_motor_triagem"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Fabricar 13 artefatos",
+      "resumo": "Gera os manifestos canônicos de triagem.",
+      "nos": [
+        "n02_t2_fabricar_13_artefatos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Pontos de entrada",
+      "resumo": "Integra a triagem com CLI e comandos de chat.",
+      "nos": [
+        "n03_t3_pontos_entrada"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Saneamento de processos",
+      "resumo": "Limpa e alinha processos legados.",
+      "nos": [
+        "n04_t4_saneamento_processos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Portões e fechamento",
+      "resumo": "Executa validação mecânica e fecha o ciclo de triagem.",
+      "nos": [
+        "n05_t5_portoes_fechamento"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_t1_motor_triagem": {
+      "leigo": "O sistema classifica a entrada em 4 camadas de precisão.",
+      "como": "Executa go test -count=1 ./internal/triagem/... .",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Motor de triagem feito pelo comando go test ./internal/triagem/... .",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "entrada em linguagem natural e contexto do workspace.",
+        "sai": "classificação em 4 camadas de precisão."
+      },
+      "motor": {
+        "faz": "Classifica a entrada em 4 camadas de precisão.",
+        "onde": "comando go test ./internal/triagem/... .",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó da triagem. Classifica a entrada em linguagem natural em 4 camadas de precisão.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_t2_fabricar_13_artefatos": {
+      "leigo": "O sistema gera os 13 artefatos canônicos de triagem.",
+      "como": "Executa go test -count=1 ./internal/fabricar/... ./internal/processo/... , depende de n01.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Fabricação de 13 artefatos feita pelo comando go test ./internal/fabricar/... ./internal/processo/... .",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "resultados do motor de triagem.",
+        "sai": "13 artefatos canônicos de triagem gerados."
+      },
+      "motor": {
+        "faz": "Gera os 13 artefatos canônicos de triagem.",
+        "onde": "comando go test ./internal/fabricar/... ./internal/processo/... .",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó da triagem. Gera os 13 artefatos canônicos de triagem. Depende do motor de triagem (n01).",
+      "regras": "Depende de n01_t1_motor_triagem. Gate: exit_code == 0."
+    },
+    "n03_t3_pontos_entrada": {
+      "leigo": "O sistema integra a triagem com CLI e comandos de chat.",
+      "como": "Executa go test -count=1 ./cmd/legoloop/... ./internal/studio/... , depende de n01 e n02.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Pontos de entrada feitos pelo comando go test ./cmd/legoloop/... ./internal/studio/... .",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "resultados da triagem e dos artefatos.",
+        "sai": "integração da triagem com CLI e comandos de chat."
+      },
+      "motor": {
+        "faz": "Integra a triagem com CLI e comandos de chat.",
+        "onde": "comando go test ./cmd/legoloop/... ./internal/studio/... .",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01 e n02."
+      },
+      "aprofundando": "Terceiro nó da triagem. Integra a triagem com CLI e comandos de chat. Depende do motor de triagem (n01) e dos 13 artefatos (n02).",
+      "regras": "Depende de n01_t1_motor_triagem e n02_t2_fabricar_13_artefatos. Gate: exit_code == 0."
+    },
+    "n04_t4_saneamento_processos": {
+      "leigo": "O sistema limpa e alinha processos legados.",
+      "como": "Executa go run ./cmd/legoloop migrar-processos --apply, depende de n03.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Saneamento de processos feito pelo comando go run ./cmd/legoloop migrar-processos --apply.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "resultados dos pontos de entrada.",
+        "sai": "processos legados limpos e alinhados."
+      },
+      "motor": {
+        "faz": "Limpa e alinha processos legados.",
+        "onde": "comando go run ./cmd/legoloop migrar-processos --apply .",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n03."
+      },
+      "aprofundando": "Quarto nó da triagem. Limpa e alinha processos legados. Depende dos pontos de entrada (n03).",
+      "regras": "Depende de n03_t3_pontos_entrada. Gate: exit_code == 0."
+    },
+    "n05_t5_portoes_fechamento": {
+      "leigo": "O sistema executa a validação mecânica e fecha o ciclo de triagem.",
+      "como": "Executa go test -count=1 ./... && go vet ./... && go build -o bin/legoloop.exe ./cmd/legoloop, depende de n04.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Portões e fechamento feitos pelo comando go test -count=1 ./... && go vet ./... && go build -o bin/legoloop.exe ./cmd/legoloop.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "resultados do saneamento de processos.",
+        "sai": "ciclo de triagem fechado com validação mecânica."
+      },
+      "motor": {
+        "faz": "Executa a validação mecânica e fecha o ciclo de triagem.",
+        "onde": "comando go test -count=1 ./... && go vet ./... && go build -o bin/legoloop.exe ./cmd/legoloop .",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n04."
+      },
+      "aprofundando": "Quinto nó da triagem. Executa a validação mecânica e fecha o ciclo de triagem. Depende do saneamento (n04).",
+      "regras": "Depende de n04_t4_saneamento_processos. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

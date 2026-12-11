@@ -1,0 +1,152 @@
+{
+  "titulo": "Recriação de estilo de motion explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de estilo de motion",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01DecodificarEstiloIR@1.0.0": "O recibo da decodificação. Diz se o estilo visual, ritmo e transições foram extraídos com integridade verificada.",
+    "N02PlanejarMarcaBrandIR@1.0.0": "O recibo do plano de cenas. Diz se o BRAND.md foi aplicado e o plano de cenas foi gerado com integridade verificada.",
+    "N03ConstruirRemotionAudioIR@1.0.0": "O recibo do bundle. Diz se o bundle Remotion e os stems WAV 48kHz foram construídos com integridade verificada.",
+    "N04AuditarCorrigirVisualIR@1.0.0": "O veredito da auditoria visual. Diz se a nota é maior ou igual a 8/10 com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: ${DATA}_STYLE_${TEMA}.json, ${DATA}_SCENE_PLAN_${TEMA}.json, ${DATA}_AUDIO_MUSIC_${TEMA}.wav, ${DATA}_AUDIO_SFX_${TEMA}.wav."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Decodificar estilo",
+      "resumo": "Extrai ritmo, transições e estrutura de motion do vídeo ou URL de referência.",
+      "nos": [
+        "n01_decodificar_estilo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Planejar marca com BRAND.md",
+      "resumo": "Aplica paleta hex, tipografia, energia, som e tempo de leitura às cenas.",
+      "nos": [
+        "n02_planejar_marca_brand"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Construir Remotion e áudio 48kHz",
+      "resumo": "Gera o bundle Remotion e os stems WAV 16-bit 48000Hz separados.",
+      "nos": [
+        "n03_construir_remotion_audio"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Auditar e corrigir visual",
+      "resumo": "Executa auditoria visual multimodal com nota mínima 8/10 e teto de 2 rodadas.",
+      "nos": [
+        "n04_auditar_corrigir_visual"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_decodificar_estilo": {
+      "leigo": "O sistema decodifica o estilo visual, ritmo, transições e paleta de um vídeo ou URL de referência.",
+      "como": "Executa legoloop motion-style --source --style --out --json, recebe a fonte e grava o arquivo de estilo.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Decodificação de estilo feita pelo comando legoloop motion-style.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "vídeo ou URL de referência.",
+        "sai": "arquivo de estilo com ritmo, transições e paleta."
+      },
+      "motor": {
+        "faz": "Decodifica o estilo visual, ritmo, transições e paleta da referência.",
+        "onde": "comando legoloop motion-style.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó do motion-style. Extrai ritmo, transições, hierarquia de movimento e arquivo de estilo da referência.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_planejar_marca_brand": {
+      "leigo": "O sistema aplica o BRAND.md e planeja as cenas com tempo de leitura.",
+      "como": "Executa legoloop motion-style --source --brand --style --script --out --json, depende de n01 e grava o plano de cenas.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Planejamento de marca feito pelo comando legoloop motion-style.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "arquivo de estilo e BRAND.md.",
+        "sai": "plano de cenas com cores, tipografia, energia e som."
+      },
+      "motor": {
+        "faz": "Aplica o BRAND.md e planeja as cenas com tempo de leitura.",
+        "onde": "comando legoloop motion-style.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó do motion-style. Carrega o BRAND.md e gera o plano de cenas respeitando tempo de leitura (>= 0.3s/palavra e mínimo 0.8s por cena). Depende do estilo (n01).",
+      "regras": "Depende de n01_decodificar_estilo. Gate: exit_code == 0."
+    },
+    "n03_construir_remotion_audio": {
+      "leigo": "O sistema constrói o bundle Remotion e sintetiza os stems de áudio WAV 16-bit 48000Hz separados.",
+      "como": "Executa legoloop motion-style --source --brand --style --script --out --json, depende de n02 e grava os stems de áudio.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Construção do bundle Remotion feita pelo comando legoloop motion-style.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "plano de cenas.",
+        "sai": "bundle Remotion e stems WAV de música e SFX separados."
+      },
+      "motor": {
+        "faz": "Constrói o bundle Remotion e sintetiza os stems de áudio WAV 16-bit 48000Hz.",
+        "onde": "comando legoloop motion-style.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó do motion-style. Constrói o projeto Remotion e sintetiza stems de áudio WAV PCM 16-bit 48000Hz separados (música e SFX). Depende do plano de cenas (n02).",
+      "regras": "Depende de n02_planejar_marca_brand. Gate: exit_code == 0."
+    },
+    "n04_auditar_corrigir_visual": {
+      "leigo": "O sistema executa a auditoria visual multimodal com nota mínima 8/10 e corrige em até 2 rodadas.",
+      "como": "Executa legoloop motion-style --source --brand --style --script --out --json, depende de n03 e grava o recibo de motion.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Auditoria visual feita pelo comando legoloop motion-style.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "stems de áudio e bundle Remotion.",
+        "sai": "recibo de motion com a nota da auditoria visual."
+      },
+      "motor": {
+        "faz": "Executa a auditoria visual multimodal e aplica correção cirúrgica se necessário.",
+        "onde": "comando legoloop motion-style.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n03."
+      },
+      "aprofundando": "Quarto nó do motion-style. Executa auditoria visual focada em motion e layout, exigindo nota >= 8.0/10 em no máximo 2 rodadas de correção.",
+      "regras": "Depende de n03_construir_remotion_audio. Gate: exit_code == 0. Teto rígido de 2 rodadas de correção."
+    }
+  },
+  "glossario": {}
+}

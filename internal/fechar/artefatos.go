@@ -5,15 +5,12 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 )
 
 const (
 	// minLinhasSkill separa a Skill real do stub de três linhas que o fechar gravava.
 	minLinhasSkill = 10
-	// minChavesLivro separa o livro.json real do stub de duas chaves (nome_base e titulo).
-	minChavesLivro = 3
 )
 
 func relativo(repoDir, caminho string) string {
@@ -29,38 +26,6 @@ func erroAusente(repoDir, rotulo, caminho string) error {
 
 func erroStub(repoDir, rotulo, caminho, motivo string) error {
 	return fmt.Errorf("%w: %s em %s (%s)", ErrArtefatoStub, rotulo, relativo(repoDir, caminho), motivo)
-}
-
-// exigirManual aceita só o manual deste processo: o nome termina em _MANUAL[_FUNCAO]_<SLUG>[_LEGOLOOP].md.
-func exigirManual(repoDir, slug string) (string, error) {
-	dir := filepath.Join(repoDir, "docs", "manuals")
-	padrao := `_MANUAL(_FUNCAO)?_` + regexp.QuoteMeta(upperSlug(slug)) + `(_LEGOLOOP)?\.md$`
-	re := regexp.MustCompile(padrao)
-	entradas, _ := os.ReadDir(dir)
-	for _, e := range entradas {
-		if !e.IsDir() && re.MatchString(e.Name()) {
-			return filepath.Join(dir, e.Name()), nil
-		}
-	}
-	alvo := filepath.Join(dir, "<data>_MANUAL_"+upperSlug(slug)+".md")
-	return alvo, erroAusente(repoDir, "manual operacional", alvo)
-}
-
-// exigirLivro recusa o livro ausente e o livro.json que só tem o par nome_base e titulo.
-func exigirLivro(repoDir, dir string) (string, error) {
-	manifesto := filepath.Join(dir, "livro.json")
-	dados, err := os.ReadFile(manifesto)
-	if err != nil {
-		return dir, erroAusente(repoDir, "livro didático (livro.json)", manifesto)
-	}
-	var obj map[string]json.RawMessage
-	if err := json.Unmarshal(dados, &obj); err != nil {
-		return dir, erroStub(repoDir, "livro didático", manifesto, "JSON inválido")
-	}
-	if len(obj) < minChavesLivro {
-		return dir, erroStub(repoDir, "livro didático", manifesto, fmt.Sprintf("%d chaves, mínimo %d", len(obj), minChavesLivro))
-	}
-	return dir, nil
 }
 
 // exigirSkill recusa a Skill ausente e a Skill com menos de minLinhasSkill linhas.

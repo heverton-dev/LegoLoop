@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-render-timeline",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-render-timeline",
+      "comandos_cli": [
+        "legoloop legoloop-video-render-timeline"
+      ],
+      "artefatos_ativos": [
+        "timeline.json"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-render-timeline",
     "etapas": [
@@ -8,41 +22,27 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_compor_timeline",
       "id": "n01_compor_timeline",
       "palavras_chave": [
         "timeline",
         "sincronia",
         "animacao"
       ],
-      "slash_command": "/legoloop-video-render-timeline-n01_compor_timeline"
+      "slash_command": "/legoloop-video-render-timeline-n01_compor_timeline",
+      "flag_cli": "--etapa n01_compor_timeline"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_timeline",
       "id": "n02_stop_gate_timeline",
       "palavras_chave": [
         "aprovacao timeline",
         "cena 10s"
       ],
-      "slash_command": "/legoloop-video-render-timeline-n02_stop_gate_timeline"
+      "slash_command": "/legoloop-video-render-timeline-n02_stop_gate_timeline",
+      "flag_cli": "--etapa n02_stop_gate_timeline"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-render-timeline",
     "chat:/legoloop-video-render-timeline"
-  ],
-  "processo": "legoloop-video-render-timeline",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "timeline.json"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-render-timeline"
-      ],
-      "padrao_slug": "legoloop-video-render-timeline",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

@@ -1,0 +1,195 @@
+{
+  "titulo": "Fronteira AI-driven, no a no",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: este eh o primeiro desenho canonico da fronteira AI-driven. Antes dele existia so a skill, sem Processo.",
+  "cabecalho_direita": "LegoLoop · Fronteira AI-driven",
+  "clusters": {
+    "cluster_agentic": "Equipe de agentes estéreis"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "A equipe de agentes de IA que opera em contexto estéril. Cada no produz um arquivo de código ou relatorio e e verificado por testes Go."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01T01IR@1.0.0": "O recibo do construtor de prompts. Confirma que internal/orchestrix/prompt.go foi produzido.",
+    "N02T02IR@1.0.0": "O recibo do roteamento. Confirma que a pasta internal/router/ foi produzida.",
+    "N03T03IR@1.0.0": "O recibo da execução isolada. Confirma que internal/runner/isolated.go foi produzido.",
+    "N04T05IR@1.0.0": "O recibo do relatorio de homologacao. Confirma que docs/reports/2026-11-14_FRONTEIRA_AI_DRIVEN.md foi produzido.",
+    "N05T04IR@1.0.0": "O recibo dos portoes de fechamento. Confirma que a pasta internal/fechar/ foi produzida.",
+    "N06T06IR@1.0.0": "O recibo da entrada CLI. Confirma que internal/cli/cli.go foi produzido."
+  },
+  "decisoes": [
+    {
+      "titulo": "Quatro ondas, seis nos",
+      "texto": "Os primeiros dois nos rodam em paralelo na onda 0. Os nos do meio dependem do primeiro no. O último no aguarda o segundo, o quarto e o quinto no."
+    },
+    {
+      "titulo": "Linter taxlinter em todos os nos",
+      "texto": "Todos os seis nos declaram o linter deterministico taxlinter, que confere a taxonomia ASD-STE100 do texto produzido."
+    }
+  ],
+  "regras_globais": [
+    "Cada no eh do tipo unit_nao, sem agente de supervision externa alem do adaptador de tempo de execucao.",
+    "A porta de qualidade de cada no e exit_code igual a zero.",
+    "O contexto de cada no e destruido após a saída do IR."
+  ],
+  "limite": "O gerador confere a existencia dos artefatos e o código de saída zero. Ele não julga a qualidade do codigo. Essa conferencia eh humana.",
+  "etapas": [
+    {
+      "secao": "SECAO 02 · ETAPA 1",
+      "titulo": "Construtor de prompts e roteamento",
+      "resumo": "Produz o construtor de prompts esteril e o roteamento de modelos, em paralelo.",
+      "nos": [
+        "n01_t_01",
+        "n02_t_02"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 2",
+      "titulo": "Execução isolada e relatorio",
+      "resumo": "Produz a execução isolada hermetica e o relatorio de homologacao da fronteira.",
+      "nos": [
+        "n03_t_03",
+        "n04_t_05"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 3",
+      "titulo": "Portoes e entrada CLI",
+      "resumo": "Produz os portoes de fechamento e o ponto de entrada CLI.",
+      "nos": [
+        "n05_t_04",
+        "n06_t_06"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_t_01": {
+      "leigo": "O primeiro no constroi o construtor de prompts e a orquestracao esteril da fronteira.",
+      "como": "O no T-01 produz o arquivo internal/orchestrix/prompt.go. Sem dependencias, roda na onda 0. O contrato de saída eh N01T01IR@1.0.0. A verificacao roda go test ./internal/orchestrix/... .",
+      "aprofundando": "O no eh do tipo unit_nao, com complexidade cognitiva media. O contexto de entrada e docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "A especificacao da fronteira.",
+        "sai": "O arquivo internal/orchestrix/prompt.go."
+      },
+      "motor": {
+        "faz": "Construi o construtor de prompts e a orquestracao esteril.",
+        "onde": "internal/orchestrix/prompt.go",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o construtor de prompts, o no T-03 não tem entrada."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n02_t_02": {
+      "leigo": "O segundo no constroi o roteamento de modelos e os fallbacks da fronteira.",
+      "como": "O no T-02 produz a pasta internal/router/. Sem dependencias, roda na onda 0 em paralelo com T-01. O contrato de saída eh N02T02IR@1.0.0. A verificacao roda go test ./internal/router/... .",
+      "aprofundando": "O no eh do tipo unit_nao, com complexidade cognitiva media. O contexto de entrada e a especificacao da fronteira. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "A especificacao da fronteira.",
+        "sai": "A pasta internal/router/."
+      },
+      "motor": {
+        "faz": "Construi o roteamento de modelos e os fallbacks.",
+        "onde": "internal/router/",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o roteamento, o no T-06 não tem entrada."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n03_t_03": {
+      "leigo": "O terceiro no constroi a execução isolada e hermetica da fronteira.",
+      "como": "O no T-03 produz o arquivo internal/runner/isolated.go. Depende de T-01, roda na onda 1. O contrato de saída eh N03T03IR@1.0.0. A verificacao roda go test ./internal/runner/... .",
+      "aprofundando": "O no eh do tipo unit_nao, com complexidade cognitiva alta. O contexto de entrada e a especificacao da fronteira. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo prompt.go de T-01.",
+        "sai": "O arquivo internal/runner/isolated.go."
+      },
+      "motor": {
+        "faz": "Construi a execução isolada hermetica.",
+        "onde": "internal/runner/isolated.go",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem T-01, este no não comeca."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n04_t_05": {
+      "leigo": "O quarto no produz o relatorio de homologacao da fronteira AI-driven.",
+      "como": "O no T-05 produz o arquivo docs/reports/2026-11-14_FRONTEIRA_AI_DRIVEN.md. Depende de T-01, roda na onda 1. O contrato de saída eh N04T05IR@1.0.0. A verificacao roda go test ./internal/orchestrix/... ./internal/runner/... .",
+      "aprofundando": "O no eh do tipo unit_nao, com complexidade cognitiva alta. O contexto de entrada e a especificacao da fronteira. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo prompt.go de T-01.",
+        "sai": "O relatorio de homologacao da fronteira."
+      },
+      "motor": {
+        "faz": "Escreve o relatorio de homologacao da fronteira AI-driven.",
+        "onde": "docs/reports/2026-11-14_FRONTEIRA_AI_DRIVEN.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem T-01, este no não comeca."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n05_t_04": {
+      "leigo": "O quinto no constroi os portoes de fechamento canonico da fronteira.",
+      "como": "O no T-04 produz a pasta internal/fechar/. Depende de T-03, roda na onda 2. O contrato de saída eh N05T04IR@1.0.0. A verificacao roda go test ./internal/fechar/... .",
+      "aprofundando": "O no eh do tipo unit_nao, com complexidade cognitiva alta. O contexto de entrada e a especificacao da fronteira. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo isolated.go de T-03.",
+        "sai": "A pasta internal/fechar/."
+      },
+      "motor": {
+        "faz": "Construi os portoes de fechamento canonico.",
+        "onde": "internal/fechar/",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem T-03, este no não comeca."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n06_t_06": {
+      "leigo": "O sexto no produz o ponto de entrada CLI e os comandos da fronteira.",
+      "como": "O no T-06 produz o arquivo internal/cli/cli.go. Depende de T-02, T-04 e T-05, roda na onda 3. O contrato de saída eh N06T06IR@1.0.0. A verificacao roda go test -count=1 ./... . A politica de TDD e aplicada neste estagio.",
+      "aprofundando": "O no eh do tipo unit_nao, com complexidade cognitiva baixa. O contexto de entrada e a especificacao da fronteira. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "A pasta internal/router/ e a pasta internal/fechar/.",
+        "sai": "O arquivo internal/cli/cli.go."
+      },
+      "motor": {
+        "faz": "Construi o ponto de entrada CLI e os comandos.",
+        "onde": "internal/cli/cli.go",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem T-02, T-04 ou T-05, este no não comeca."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    }
+  }
+}

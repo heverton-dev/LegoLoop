@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-render-cortes",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-render-cortes",
+      "comandos_cli": [
+        "legoloop legoloop-video-render-cortes"
+      ],
+      "artefatos_ativos": [
+        "renders/shorts/corte_01.mp4"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-render-cortes",
     "etapas": [
@@ -8,41 +22,27 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_cortes_verticais",
       "id": "n01_cortes_verticais",
       "palavras_chave": [
         "cortes verticais",
         "shorts",
         "9:16"
       ],
-      "slash_command": "/legoloop-video-render-cortes-n01_cortes_verticais"
+      "slash_command": "/legoloop-video-render-cortes-n01_cortes_verticais",
+      "flag_cli": "--etapa n01_cortes_verticais"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_cortes",
       "id": "n02_stop_gate_cortes",
       "palavras_chave": [
         "aprovacao cortes",
         "shorts aprovados"
       ],
-      "slash_command": "/legoloop-video-render-cortes-n02_stop_gate_cortes"
+      "slash_command": "/legoloop-video-render-cortes-n02_stop_gate_cortes",
+      "flag_cli": "--etapa n02_stop_gate_cortes"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-render-cortes",
     "chat:/legoloop-video-render-cortes"
-  ],
-  "processo": "legoloop-video-render-cortes",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "renders/shorts/corte_01.mp4"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-render-cortes"
-      ],
-      "padrao_slug": "legoloop-video-render-cortes",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

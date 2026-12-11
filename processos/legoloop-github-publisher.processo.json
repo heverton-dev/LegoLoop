@@ -1,0 +1,69 @@
+{
+  "nome": "legoloop-github-publisher",
+  "versao": "1.0.0",
+  "natureza": "build",
+  "objetivo": "Publicar um projeto no GitHub sem vazar segredo, histórico sensível nem arquivo de agente. Classifica, isola sem apagar do disco, audita, valida em sala limpa, pede aprovação humana presa a um hash e só então envia ao remoto.",
+  "criado_em": "2026-12-11T20:00:00.0000000Z",
+  "etapas": [
+    {
+      "id": "e01_classificar",
+      "titulo": "Classificar arquivos em essenciais, a sanitizar e locais",
+      "tipo": "script",
+      "peca": "legoloop-github-publisher",
+      "consome": ["${REPO_DIR}"],
+      "produz": {"caminho": "out/01_classificacao.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/01_classificacao.json') && has_pattern('out/01_classificacao.json', '\"exit_code\":\\s*0')",
+      "depende": []
+    },
+    {
+      "id": "e02_isolar",
+      "titulo": "Isolar arquivos locais sem apagar do disco",
+      "tipo": "script",
+      "peca": "legoloop-github-publisher",
+      "consome": ["${REPO_DIR}", "out/01_classificacao.json"],
+      "produz": {"caminho": "out/02_isolamento.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/02_isolamento.json') && has_pattern('out/02_isolamento.json', '\"exit_code\":\\s*0')",
+      "depende": ["e01_classificar"]
+    },
+    {
+      "id": "e03_auditar",
+      "titulo": "Auditar segredos, artefatos proibidos e histórico",
+      "tipo": "script",
+      "peca": "legoloop-github-publisher",
+      "consome": ["${REPO_DIR}", "out/02_isolamento.json"],
+      "produz": {"caminho": "out/03_auditoria.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/03_auditoria.json') && has_pattern('out/03_auditoria.json', '\"exit_code\":\\s*0')",
+      "depende": ["e02_isolar"]
+    },
+    {
+      "id": "e04_sala_limpa",
+      "titulo": "Validar a cópia limpa com vet, compilação e JSON",
+      "tipo": "script",
+      "peca": "legoloop-github-publisher",
+      "consome": ["${REPO_DIR}", "out/03_auditoria.json"],
+      "produz": {"caminho": "out/04_sala_limpa.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/04_sala_limpa.json') && has_pattern('out/04_sala_limpa.json', '\"exit_code\":\\s*0')",
+      "depende": ["e03_auditar"]
+    },
+    {
+      "id": "e05_aprovar_hash",
+      "titulo": "Aprovação humana do manifest_sha256",
+      "tipo": "stop_gate",
+      "peca": "legoloop-github-publisher",
+      "consome": ["out/03_auditoria.json", "out/04_sala_limpa.json"],
+      "produz": {"caminho": "out/05_aprovacao.json", "tipo": "json", "promete": false},
+      "gate": "prompt('Aprova publicar os arquivos com o manifest_sha256 de out/03_auditoria.json?')",
+      "depende": ["e04_sala_limpa"]
+    },
+    {
+      "id": "e06_publicar",
+      "titulo": "Conferir o hash, fazer o commit e enviar ao remoto",
+      "tipo": "script",
+      "peca": "legoloop-github-publisher",
+      "consome": ["${REPO_DIR}", "${EXPECTED_HASH}", "out/03_auditoria.json"],
+      "produz": {"caminho": "out/06_publicacao.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/06_publicacao.json') && has_pattern('out/06_publicacao.json', '\"exit_code\":\\s*0')",
+      "depende": ["e05_aprovar_hash"]
+    }
+  ]
+}

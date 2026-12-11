@@ -1,0 +1,1314 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_human": {
+      "authorized_tools": [
+        "approval_console"
+      ],
+      "execution_mode": "human_gated",
+      "lead_agent": "human_approver",
+      "role": "Aprovação humana com hash fixado",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-video-generativo-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01IntakeIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02RoteiroIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01IntakeIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03BibliaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02RoteiroIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04KeyframesIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03BibliaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05AprovarRascunhoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04KeyframesIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E06AudioIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E05AprovarRascunhoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07E07CenasIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06E06AudioIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N08E08QcIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N07E07CenasIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N09E09MontarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N08E08QcIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N10E10AprovarEntregaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N09E09MontarIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-11T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-11",
+      "description": "Produz vídeo animado por IA com personagem consistente em várias cenas. Oito clusters ligados por contratos IR, backend escolhido entre muse, flow, vids e local, QC de 5 pontos por cena, aprovação humana antes de gastar cota e montagem final em cadeia contínua.",
+      "execution_strategy": {
+        "default_timeout_sec": 300,
+        "execution_modes": [
+          "cli",
+          "agente",
+          "estudio"
+        ],
+        "harness_support": [
+          "any"
+        ],
+        "load": "lazy",
+        "max_parallel_workers": 1,
+        "os_support": [
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "requires": {
+          "class": "micro"
+        },
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "id": "legoloop-video-generativo",
+      "name": "legoloop-video-generativo",
+      "node_order": [
+        "e01_intake",
+        "e02_roteiro",
+        "e03_biblia",
+        "e04_keyframes",
+        "e05_aprovar_rascunho",
+        "e06_audio",
+        "e07_cenas",
+        "e08_qc",
+        "e09_montar",
+        "e10_aprovar_entrega"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {},
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-video-generativo",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/01_intake.json",
+        "intake",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_e01_intake",
+      "input_contracts": [],
+      "legacy_id": "e01_intake",
+      "name": "Validar o intake e escolher o backend",
+      "output_contracts": [
+        "N01E01IntakeIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_intake.json') \u0026\u0026 has_pattern('out/01_intake.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/01_intake.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/01_intake.json",
+            "intake",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/intake.ir.json"
+          ],
+          "context_out": [
+            "out/01_intake.json"
+          ],
+          "depends_on": [],
+          "id": "e01_intake",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 120
+          },
+          "name": "Validar o intake e escolher o backend",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_intake.json",
+            "gate": "file_exists('out/01_intake.json') \u0026\u0026 has_pattern('out/01_intake.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-01",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/01_intake.json') \u0026\u0026 has_pattern('out/01_intake.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/02_roteiro.json",
+        "validar",
+        "story",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_e01_intake"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_e02_roteiro",
+      "input_contracts": [
+        "N01E01IntakeIR@1.0.0"
+      ],
+      "legacy_id": "e02_roteiro",
+      "name": "Validar o roteiro em cenas de 6 a 10 segundos",
+      "output_contracts": [
+        "N02E02RoteiroIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_roteiro.json') \u0026\u0026 has_pattern('out/02_roteiro.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_roteiro.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/02_roteiro.json",
+            "validar",
+            "story",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/story.ir.json",
+            "out/01_intake.json"
+          ],
+          "context_out": [
+            "out/02_roteiro.json"
+          ],
+          "depends_on": [
+            "e01_intake"
+          ],
+          "id": "e02_roteiro",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Validar o roteiro em cenas de 6 a 10 segundos",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_roteiro.json",
+            "gate": "file_exists('out/02_roteiro.json') \u0026\u0026 has_pattern('out/02_roteiro.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-02",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/02_roteiro.json') \u0026\u0026 has_pattern('out/02_roteiro.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/03_biblia.json",
+        "validar",
+        "bible",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_e02_roteiro"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_e03_biblia",
+      "input_contracts": [
+        "N02E02RoteiroIR@1.0.0"
+      ],
+      "legacy_id": "e03_biblia",
+      "name": "Validar a bíblia visual e a folha de modelo",
+      "output_contracts": [
+        "N03E03BibliaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_biblia.json') \u0026\u0026 has_pattern('out/03_biblia.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_biblia.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/03_biblia.json",
+            "validar",
+            "bible",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/bible.ir.json",
+            "out/02_roteiro.json"
+          ],
+          "context_out": [
+            "out/03_biblia.json"
+          ],
+          "depends_on": [
+            "e02_roteiro"
+          ],
+          "id": "e03_biblia",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Validar a bíblia visual e a folha de modelo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_biblia.json",
+            "gate": "file_exists('out/03_biblia.json') \u0026\u0026 has_pattern('out/03_biblia.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-03",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/03_biblia.json') \u0026\u0026 has_pattern('out/03_biblia.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/04_keyframes.json",
+        "validar",
+        "art",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_e03_biblia"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_e04_keyframes",
+      "input_contracts": [
+        "N03E03BibliaIR@1.0.0"
+      ],
+      "legacy_id": "e04_keyframes",
+      "name": "Validar os keyframes na resolução alvo",
+      "output_contracts": [
+        "N04E04KeyframesIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_keyframes.json') \u0026\u0026 has_pattern('out/04_keyframes.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_keyframes.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/04_keyframes.json",
+            "validar",
+            "art",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/art.ir.json",
+            "out/03_biblia.json"
+          ],
+          "context_out": [
+            "out/04_keyframes.json"
+          ],
+          "depends_on": [
+            "e03_biblia"
+          ],
+          "id": "e04_keyframes",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Validar os keyframes na resolução alvo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_keyframes.json",
+            "gate": "file_exists('out/04_keyframes.json') \u0026\u0026 has_pattern('out/04_keyframes.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-04",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/04_keyframes.json') \u0026\u0026 has_pattern('out/04_keyframes.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n04_e04_keyframes"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n05_e05_aprovar_rascunho",
+      "input_contracts": [
+        "N04E04KeyframesIR@1.0.0"
+      ],
+      "legacy_id": "e05_aprovar_rascunho",
+      "name": "Aprovação humana do rascunho antes de gastar cota",
+      "output_contracts": [
+        "N05E05AprovarRascunhoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova gastar cota gerando as cenas com este roteiro, esta bíblia e estes keyframes?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/05_aprovacao_rascunho.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/02_roteiro.json",
+            "out/03_biblia.json",
+            "out/04_keyframes.json"
+          ],
+          "context_out": [
+            "out/05_aprovacao_rascunho.json"
+          ],
+          "depends_on": [
+            "e04_keyframes"
+          ],
+          "id": "e05_aprovar_rascunho",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovação humana do rascunho antes de gastar cota",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/05_aprovacao_rascunho.json",
+            "gate": "prompt('Aprova gastar cota gerando as cenas com este roteiro, esta bíblia e estes keyframes?')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-05",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova gastar cota gerando as cenas com este roteiro, esta bíblia e estes keyframes?')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/06_audio.json",
+        "validar",
+        "audio",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e05_aprovar_rascunho"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_e06_audio",
+      "input_contracts": [
+        "N05E05AprovarRascunhoIR@1.0.0"
+      ],
+      "legacy_id": "e06_audio",
+      "name": "Validar vozes, SFX e trilha",
+      "output_contracts": [
+        "N06E06AudioIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_audio.json') \u0026\u0026 has_pattern('out/06_audio.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_audio.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/06_audio.json",
+            "validar",
+            "audio",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}/audio.ir.json",
+            "out/05_aprovacao_rascunho.json"
+          ],
+          "context_out": [
+            "out/06_audio.json"
+          ],
+          "depends_on": [
+            "e05_aprovar_rascunho"
+          ],
+          "id": "e06_audio",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Validar vozes, SFX e trilha",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_audio.json",
+            "gate": "file_exists('out/06_audio.json') \u0026\u0026 has_pattern('out/06_audio.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-06",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/06_audio.json') \u0026\u0026 has_pattern('out/06_audio.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/07_cenas.json",
+        "validar",
+        "scene",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_e06_audio"
+      ],
+      "execution_type": "deterministic",
+      "id": "n07_e07_cenas",
+      "input_contracts": [
+        "N06E06AudioIR@1.0.0"
+      ],
+      "legacy_id": "e07_cenas",
+      "name": "Validar os contratos das cenas geradas",
+      "output_contracts": [
+        "N07E07CenasIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/07_cenas.json') \u0026\u0026 has_pattern('out/07_cenas.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/07_cenas.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/07_cenas.json",
+            "validar",
+            "scene",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}",
+            "out/06_audio.json"
+          ],
+          "context_out": [
+            "out/07_cenas.json"
+          ],
+          "depends_on": [
+            "e06_audio"
+          ],
+          "id": "e07_cenas",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 120
+          },
+          "name": "Validar os contratos das cenas geradas",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/07_cenas.json",
+            "gate": "file_exists('out/07_cenas.json') \u0026\u0026 has_pattern('out/07_cenas.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-07",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/07_cenas.json') \u0026\u0026 has_pattern('out/07_cenas.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/08_qc.json",
+        "qc-lote",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n07_e07_cenas"
+      ],
+      "execution_type": "deterministic",
+      "id": "n08_e08_qc",
+      "input_contracts": [
+        "N07E07CenasIR@1.0.0"
+      ],
+      "legacy_id": "e08_qc",
+      "name": "Auditar cada cena com SSIM e 5 pontos",
+      "output_contracts": [
+        "N08E08QcIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/08_qc.json') \u0026\u0026 has_pattern('out/08_qc.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/08_qc.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/08_qc.json",
+            "qc-lote",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}",
+            "out/07_cenas.json"
+          ],
+          "context_out": [
+            "out/08_qc.json"
+          ],
+          "depends_on": [
+            "e07_cenas"
+          ],
+          "id": "e08_qc",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 600
+          },
+          "name": "Auditar cada cena com SSIM e 5 pontos",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/08_qc.json",
+            "gate": "file_exists('out/08_qc.json') \u0026\u0026 has_pattern('out/08_qc.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-08",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/08_qc.json') \u0026\u0026 has_pattern('out/08_qc.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 7
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "--saida",
+        "out/09_master.json",
+        "montar",
+        "--ir-dir",
+        "${IR_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n08_e08_qc"
+      ],
+      "execution_type": "deterministic",
+      "id": "n09_e09_montar",
+      "input_contracts": [
+        "N08E08QcIR@1.0.0"
+      ],
+      "legacy_id": "e09_montar",
+      "name": "Montar a cadeia contínua e normalizar o áudio",
+      "output_contracts": [
+        "N09E09MontarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/09_master.json') \u0026\u0026 has_pattern('out/09_master.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/09_master.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+            "--saida",
+            "out/09_master.json",
+            "montar",
+            "--ir-dir",
+            "${IR_DIR}"
+          ],
+          "context_in": [
+            "${IR_DIR}",
+            "out/08_qc.json"
+          ],
+          "context_out": [
+            "out/09_master.json"
+          ],
+          "depends_on": [
+            "e08_qc"
+          ],
+          "id": "e09_montar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Montar a cadeia contínua e normalizar o áudio",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/09_master.json",
+            "gate": "file_exists('out/09_master.json') \u0026\u0026 has_pattern('out/09_master.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-09",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/09_master.json') \u0026\u0026 has_pattern('out/09_master.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 8
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n09_e09_montar"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n10_e10_aprovar_entrega",
+      "input_contracts": [
+        "N09E09MontarIR@1.0.0"
+      ],
+      "legacy_id": "e10_aprovar_entrega",
+      "name": "Aprovação humana do vídeo final",
+      "output_contracts": [
+        "N10E10AprovarEntregaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova entregar o master.mp4 de out/09_master.json?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/10_aprovacao_entrega.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/09_master.json"
+          ],
+          "context_out": [
+            "out/10_aprovacao_entrega.json"
+          ],
+          "depends_on": [
+            "e09_montar"
+          ],
+          "id": "e10_aprovar_entrega",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovação humana do vídeo final",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/10_aprovacao_entrega.json",
+            "gate": "prompt('Aprova entregar o master.mp4 de out/09_master.json?')"
+          },
+          "ref": "skills/legoloop-video-generativo",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "VGE-10",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova entregar o master.mp4 de out/09_master.json?')"
+          }
+        },
+        "script_ref": "skills/legoloop-video-generativo",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 9
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 10 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 10 ondas.",
+    "complexity_tier": "standard",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": true,
+    "requires_independent_qa": false,
+    "source_process_summary": "Produz vídeo animado por IA com personagem consistente em várias cenas. Oito clusters ligados por contratos IR, backend escolhido entre muse, flow, vids e local, QC de 5 pontos por cena, aprovação humana antes de gastar cota e montagem final em cadeia contínua."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n10_e10_aprovar_entrega"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

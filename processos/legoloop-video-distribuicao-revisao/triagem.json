@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-distribuicao-revisao",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-distribuicao-revisao",
+      "comandos_cli": [
+        "legoloop legoloop-video-distribuicao-revisao"
+      ],
+      "artefatos_ativos": [
+        "review/v1_parecer.json"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-distribuicao-revisao",
     "etapas": [
@@ -8,40 +22,26 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_analise_qualidade",
       "id": "n01_analise_qualidade",
       "palavras_chave": [
         "revisao qualidade",
         "inspecao"
       ],
-      "slash_command": "/legoloop-video-distribuicao-revisao-n01_analise_qualidade"
+      "slash_command": "/legoloop-video-distribuicao-revisao-n01_analise_qualidade",
+      "flag_cli": "--etapa n01_analise_qualidade"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_revisao",
       "id": "n02_stop_gate_revisao",
       "palavras_chave": [
         "parecer enviar",
         "aprovacao final"
       ],
-      "slash_command": "/legoloop-video-distribuicao-revisao-n02_stop_gate_revisao"
+      "slash_command": "/legoloop-video-distribuicao-revisao-n02_stop_gate_revisao",
+      "flag_cli": "--etapa n02_stop_gate_revisao"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-distribuicao-revisao",
     "chat:/legoloop-video-distribuicao-revisao"
-  ],
-  "processo": "legoloop-video-distribuicao-revisao",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "review/v1_parecer.json"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-distribuicao-revisao"
-      ],
-      "padrao_slug": "legoloop-video-distribuicao-revisao",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

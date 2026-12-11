@@ -1,0 +1,769 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_agentic": {
+      "authorized_tools": [
+        "authorized_tools"
+      ],
+      "execution_mode": "agentic_sterile",
+      "lead_agent": "sterile_agent",
+      "role": "Execução agêntica em contexto estéril",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-layers-to-landing-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01IngestIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02MediaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01IngestIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03LandingIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02MediaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04BackendIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03LandingIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05SwarmIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04BackendIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E06GauntletIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E05SwarmIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-11T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-11",
+      "description": "Transforma layers exportadas de PSD em landing page responsiva, binario Go unico com Studio Admin, servidor MCP nativo e pacote Docker Swarm.",
+      "execution_strategy": {
+        "default_timeout_sec": 300,
+        "execution_modes": [
+          "cli",
+          "agente",
+          "estudio"
+        ],
+        "harness_support": [
+          "any"
+        ],
+        "load": "lazy",
+        "max_parallel_workers": 1,
+        "os_support": [
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "requires": {
+          "class": "micro"
+        },
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "id": "legoloop-layers-to-landing",
+      "name": "legoloop-layers-to-landing",
+      "node_order": [
+        "e01_ingest",
+        "e02_media",
+        "e03_landing",
+        "e04_backend",
+        "e05_swarm",
+        "e06_gauntlet"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {},
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-layers-to-landing",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n01_e01_ingest",
+      "input_contracts": [],
+      "legacy_id": "e01_ingest",
+      "name": "Coleta das layers e contrato da campanha",
+      "output_contracts": [
+        "N01E01IngestIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_campaign_brief.json') \u0026\u0026 has_pattern('out/01_campaign_brief.json', '^\\s*[\\{\\[]')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/01_campaign_brief.json",
+        "legacy_node": {
+          "context_in": [
+            "manifest.json"
+          ],
+          "context_out": [
+            "out/01_campaign_brief.json"
+          ],
+          "depends_on": [],
+          "id": "e01_ingest",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 16000
+          },
+          "name": "Coleta das layers e contrato da campanha",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_campaign_brief.json",
+            "gate": "file_exists('out/01_campaign_brief.json') \u0026\u0026 has_pattern('out/01_campaign_brief.json', '^\\s*[\\{\\[]')"
+          },
+          "ref": "skills/legoloop-layers-to-landing",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "t-chat-128k",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "L2L-01",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('out/01_campaign_brief.json') \u0026\u0026 has_pattern('out/01_campaign_brief.json', '^\\s*[\\{\\[]')"
+          }
+        },
+        "script_ref": "skills/legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n01_e01_ingest"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n02_e02_media",
+      "input_contracts": [
+        "N01E01IngestIR@1.0.0"
+      ],
+      "legacy_id": "e02_media",
+      "name": "Otimização WebP e palco unificado 960x835",
+      "output_contracts": [
+        "N02E02MediaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_media.json') \u0026\u0026 has_pattern('out/02_media.json', '^\\s*[\\{\\[]')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_media.json",
+        "legacy_node": {
+          "context_in": [
+            "out/01_campaign_brief.json"
+          ],
+          "context_out": [
+            "out/02_media.json"
+          ],
+          "depends_on": [
+            "e01_ingest"
+          ],
+          "id": "e02_media",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 16000
+          },
+          "name": "Otimização WebP e palco unificado 960x835",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_media.json",
+            "gate": "file_exists('out/02_media.json') \u0026\u0026 has_pattern('out/02_media.json', '^\\s*[\\{\\[]')"
+          },
+          "ref": "skills/legoloop-layers-to-landing",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "t-chat-128k",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "L2L-02",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('out/02_media.json') \u0026\u0026 has_pattern('out/02_media.json', '^\\s*[\\{\\[]')"
+          }
+        },
+        "script_ref": "skills/legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n02_e02_media"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n03_e03_landing",
+      "input_contracts": [
+        "N02E02MediaIR@1.0.0"
+      ],
+      "legacy_id": "e03_landing",
+      "name": "Configuração dinâmica e frontend com contraste AAA",
+      "output_contracts": [
+        "N03E03LandingIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_landing.json') \u0026\u0026 has_pattern('out/03_landing.json', '^\\s*[\\{\\[]')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_landing.json",
+        "legacy_node": {
+          "context_in": [
+            "out/01_campaign_brief.json",
+            "out/02_media.json"
+          ],
+          "context_out": [
+            "out/03_landing.json"
+          ],
+          "depends_on": [
+            "e02_media"
+          ],
+          "id": "e03_landing",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 16000
+          },
+          "name": "Configuração dinâmica e frontend com contraste AAA",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_landing.json",
+            "gate": "file_exists('out/03_landing.json') \u0026\u0026 has_pattern('out/03_landing.json', '^\\s*[\\{\\[]')"
+          },
+          "ref": "skills/legoloop-layers-to-landing",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "t-chat-128k",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "L2L-03",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('out/03_landing.json') \u0026\u0026 has_pattern('out/03_landing.json', '^\\s*[\\{\\[]')"
+          }
+        },
+        "script_ref": "skills/legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n03_e03_landing"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n04_e04_backend",
+      "input_contracts": [
+        "N03E03LandingIR@1.0.0"
+      ],
+      "legacy_id": "e04_backend",
+      "name": "Backend Go, Studio Admin e servidor MCP nativo",
+      "output_contracts": [
+        "N04E04BackendIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_backend.json') \u0026\u0026 has_pattern('out/04_backend.json', '^\\s*[\\{\\[]')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_backend.json",
+        "legacy_node": {
+          "context_in": [
+            "out/03_landing.json"
+          ],
+          "context_out": [
+            "out/04_backend.json"
+          ],
+          "depends_on": [
+            "e03_landing"
+          ],
+          "id": "e04_backend",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 16000
+          },
+          "name": "Backend Go, Studio Admin e servidor MCP nativo",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_backend.json",
+            "gate": "file_exists('out/04_backend.json') \u0026\u0026 has_pattern('out/04_backend.json', '^\\s*[\\{\\[]')"
+          },
+          "ref": "skills/legoloop-layers-to-landing",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "t-chat-128k",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "L2L-04",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('out/04_backend.json') \u0026\u0026 has_pattern('out/04_backend.json', '^\\s*[\\{\\[]')"
+          }
+        },
+        "script_ref": "skills/legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n04_e04_backend"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n05_e05_swarm",
+      "input_contracts": [
+        "N04E04BackendIR@1.0.0"
+      ],
+      "legacy_id": "e05_swarm",
+      "name": "Dockerfile e docker-stack.yml para o Launcher",
+      "output_contracts": [
+        "N05E05SwarmIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/05_swarm.json') \u0026\u0026 has_pattern('out/05_swarm.json', '^\\s*[\\{\\[]')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/05_swarm.json",
+        "legacy_node": {
+          "context_in": [
+            "out/04_backend.json"
+          ],
+          "context_out": [
+            "out/05_swarm.json"
+          ],
+          "depends_on": [
+            "e04_backend"
+          ],
+          "id": "e05_swarm",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_output_tokens": 16000
+          },
+          "name": "Dockerfile e docker-stack.yml para o Launcher",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/05_swarm.json",
+            "gate": "file_exists('out/05_swarm.json') \u0026\u0026 has_pattern('out/05_swarm.json', '^\\s*[\\{\\[]')"
+          },
+          "ref": "skills/legoloop-layers-to-landing",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "medium",
+            "fallback": "t-chat-128k",
+            "harness": "claude",
+            "mode": "suggested",
+            "model": "sonnet",
+            "via": "oficial"
+          },
+          "spec_ref": "L2L-05",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "skill",
+          "verification": {
+            "gate": "file_exists('out/05_swarm.json') \u0026\u0026 has_pattern('out/05_swarm.json', '^\\s*[\\{\\[]')"
+          }
+        },
+        "script_ref": "skills/legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-layers-to-landing/scripts/gauntlet_validate.py",
+        "${BUILD}",
+        "--saida",
+        "out/06_gauntlet.json"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e05_swarm"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_e06_gauntlet",
+      "input_contracts": [
+        "N05E05SwarmIR@1.0.0"
+      ],
+      "legacy_id": "e06_gauntlet",
+      "name": "Gate determinístico e entrega dupla (preview e zip VPS)",
+      "output_contracts": [
+        "N06E06GauntletIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_gauntlet.json') \u0026\u0026 has_pattern('out/06_gauntlet.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_gauntlet.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-layers-to-landing/scripts/gauntlet_validate.py",
+            "${BUILD}",
+            "--saida",
+            "out/06_gauntlet.json"
+          ],
+          "context_in": [
+            "out/05_swarm.json"
+          ],
+          "context_out": [
+            "out/06_gauntlet.json"
+          ],
+          "depends_on": [
+            "e05_swarm"
+          ],
+          "id": "e06_gauntlet",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Gate determinístico e entrega dupla (preview e zip VPS)",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_gauntlet.json",
+            "gate": "file_exists('out/06_gauntlet.json') \u0026\u0026 has_pattern('out/06_gauntlet.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-layers-to-landing",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "L2L-06",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/06_gauntlet.json') \u0026\u0026 has_pattern('out/06_gauntlet.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 6 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 6 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Transforma layers exportadas de PSD em landing page responsiva, binario Go unico com Studio Admin, servidor MCP nativo e pacote Docker Swarm."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n06_e06_gauntlet"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

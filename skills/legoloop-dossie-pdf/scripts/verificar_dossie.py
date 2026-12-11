@@ -1,6 +1,6 @@
 # Verifica o dossiê gerado, por texto e geometria (não por imagem). Versão 1.1.
 # Uso: python -I verificar_dossie.py DOSSIE.pdf DAG.json [prosa.json]  (exit 0 = tudo certo)
-import importlib.util, json, os, re, sys
+import importlib.util, json, os, re, subprocess, sys
 import fitz
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -34,6 +34,133 @@ def norm(s):
 def rx_termo(t):
     pad = re.escape(t)
     return re.compile(r'(?<![\w-])' + (('(?i:%s)' % pad) if t == t.lower() else pad) + r'(?![\w-])')
+
+
+SEM_ACENTO = ['nao', 'voce', 'funcao', 'funcoes', 'validacao', 'informacao', 'execucao', 'producao', 'descricao',
+              'aprovacao', 'geracao', 'selecao', 'decisao', 'revisao', 'conteudo', 'codigo', 'pagina', 'tecnico',
+              'usuario', 'numero', 'tambem', 'apos', 'proximo', 'ultimo', 'minimo', 'maximo', 'saida']
+TRIVIAL = ('echo', 'true', ':', 'exit', 'pass', 'noop')
+EXT_SCRIPT = re.compile(r'\.(py|ps1|sh|js|ts|go)$')
+CAMINHO_NO_GATE = re.compile(r"['\"]((?:[\w.-]+/)+[\w.-]+\.\w{1,5})['\"]")
+
+
+AVISO_SEM_PERGUNTA = 'A DAG não registra a pergunta feita à pessoa. O gate só confere se o arquivo existe.'
+
+
+def aviso_comando_ausente(arq):
+    return 'O comando aponta para %s, que não existe no repositório.' % arq
+
+
+def achar_raiz(dag):
+    # sobe da DAG até a pasta com go.mod; sem ela, as checagens de arquivo são puladas
+    p = os.path.dirname(os.path.abspath(dag))
+    while True:
+        if os.path.exists(os.path.join(p, 'go.mod')):
+            return p
+        pai = os.path.dirname(p)
+        if pai == p:
+            return None
+        p = pai
+
+
+def vazio(v):
+    return v in (None, '', [], {}) or (isinstance(v, str) and not v.strip())
+
+
+def folhas(v):
+    if isinstance(v, dict):
+        for x in v.values():
+            yield from folhas(x)
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            yield from folhas(x)
+    elif isinstance(v, str):
+        yield v
+
+
+def fidelidade(d, nos, prosa, todo, raiz):
+    # confere o que o PDF afirma contra o que a DAG e o disco provam
+    erros = []
+    sem_esp = re.sub(r'\s+', '', todo)
+    pn = prosa.get('nos') or {}
+    for n in nos:
+        c = n['id'].split('_')[0]
+        t = n.get('type')
+        saida_v2 = n.get('output') or {}
+        gate = (n.get('verification') or {}).get('gate') or saida_v2.get('gate')
+        saidas = {str(x).replace('\\', '/') for x in (n.get('context_out') or ([saida_v2['artifact']] if saida_v2.get('artifact') else []))}
+        entradas = {str(x).replace('\\', '/') for x in (n.get('context_in') or [])}
+        if gate:
+            if re.sub(r'\s+', '', str(gate)) not in sem_esp:
+                erros.append('%s: o gate da DAG não aparece no PDF' % c)
+            for cam in CAMINHO_NO_GATE.findall(str(gate)):
+                if cam.replace('\\', '/') not in saidas | entradas:
+                    erros.append('%s: o gate cita %s, que o nó não declara em context_in nem context_out' % (c, cam))
+        elif t in ('script', 'transform'):
+            erros.append('%s: nó de %s sem gate verificável' % (c, t))
+        if t in ('human_gate', 'stop_gate') and gate and 'prompt(' not in str(gate):
+            if re.sub(r'\s+', '', AVISO_SEM_PERGUNTA) not in sem_esp:
+                erros.append('%s: parada humana sem pergunta prompt() e o PDF não declara o defeito' % c)
+        cmd = [x for x in (n.get('command') or []) if isinstance(x, str)]
+        if t == 'script':
+            if not cmd:
+                erros.append('%s: nó de script sem comando' % c)
+            elif os.path.basename(cmd[0]).lower().split('.')[0] in TRIVIAL:
+                erros.append('%s: o comando %r não executa trabalho real' % (c, cmd[0]))
+        exe = os.path.join(raiz, 'bin', 'legoloop.exe') if raiz else None
+        if exe and os.path.exists(exe) and cmd and os.path.basename(cmd[0]).lower().split('.')[0] == 'legoloop':
+            toks = []
+            for x in cmd[1:]:
+                if x.startswith('-') or re.search(r'[{}$]', x):
+                    break
+                toks.append(x)
+            if toks:
+                try:
+                    r = subprocess.run([exe] + toks[:2] + ['--help'], stdin=subprocess.DEVNULL, capture_output=True,
+                                       text=True, encoding='utf-8', errors='replace', timeout=20)
+                    if 'desconhecido' in ((r.stdout or '') + (r.stderr or '')).lower():
+                        erros.append('%s: o CLI não conhece o comando legoloop %s' % (c, ' '.join(toks[:2])))
+                except subprocess.TimeoutExpired:
+                    erros.append('%s: o comando legoloop %s não respondeu a --help em 20 s' % (c, ' '.join(toks[:2])))
+        if raiz:
+            for x in cmd:
+                if EXT_SCRIPT.search(x) and not re.search(r'[{}$*]', x):
+                    if not os.path.exists(os.path.join(raiz, x)):
+                        if re.sub(r'\s+', '', aviso_comando_ausente(x)) not in sem_esp:
+                            erros.append('%s: o comando aponta para %s, que não existe, e o PDF não declara o defeito' % (c, x))
+            onde = ((pn.get(n['id']) or {}).get('motor') or {})
+            onde = onde.get('onde') if isinstance(onde, dict) else None
+            if isinstance(onde, str) and ' ' not in onde.strip() and re.search(r'[/\\]', onde) and EXT_SCRIPT.search(onde):
+                if not os.path.exists(os.path.join(raiz, onde)):
+                    erros.append('%s: a prosa diz que o motor vive em %s, que não existe' % (c, onde))
+        p = pn.get(n['id']) or {}
+        for k in ('leigo', 'como', 'gate', 'atual'):
+            if vazio(p.get(k)):
+                erros.append('%s: prosa sem o campo %s' % (c, k))
+        ex = p.get('exemplo')
+        if not isinstance(ex, dict) or vazio(ex.get('entra')) or vazio(ex.get('sai')):
+            erros.append('%s: prosa sem exemplo com entra e sai' % c)
+        mo = p.get('motor')
+        if not isinstance(mo, dict) or vazio(mo.get('faz')):
+            erros.append('%s: prosa sem motor.faz' % c)
+    for k in ('subtitulo', 'decisoes', 'regras_globais', 'limite'):
+        if vazio(prosa.get(k)):
+            erros.append('prosa com a seção %s vazia' % k)
+    contr = (d.get('ir') or {}).get('contract_registry') or {}
+    ce = prosa.get('contratos_explica') or {}
+    for k in contr:
+        if vazio(ce.get(k)):
+            erros.append('contrato %s sem explicação na prosa' % k)
+    cle = prosa.get('clusters_explica') or {}
+    for c in d.get('clusters') or []:
+        if vazio(cle.get(c['id'])):
+            erros.append('cluster %s sem explicação na prosa' % c['id'])
+    texto_prosa = ' '.join(folhas(prosa))
+    for w in SEM_ACENTO:
+        m = re.search(r'(?<![\w./-])%s(?![\w./-])' % w, texto_prosa, flags=re.I)
+        if m:
+            erros.append('acento perdido na prosa: "%s"' % m.group(0))
+    return erros
 
 
 def main():
@@ -114,12 +241,17 @@ def main():
             if rx_termo(t).search(corpo) and not any(t.lower() == k.lower() for k in base):
                 erros.append('termo técnico sem entrada no glossário: %s' % t)
 
+    if prosa:
+        dv5 = carregar_dag_v5()
+        dv5.ajustar_prosa(prosa, d)
+        erros += fidelidade(d, nos, prosa, todo, achar_raiz(dag))
+
     print('páginas: %d | nós: %d | palavras: ~%d' % (total, len(nos), len(flat.split())))
     if erros:
         print('FALHOU:')
         for x in erros: print(' -', x)
         sys.exit(1)
-    print('OK: nós, rótulos, mapa, clusters, glossário, cabeçalho e rodapé conferem.')
+    print('OK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé' + (', gate, comando e prosa conferem.' if prosa else ' conferem.'))
 
 
 if __name__ == '__main__':

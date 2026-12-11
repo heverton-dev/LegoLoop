@@ -1,0 +1,216 @@
+{
+  "titulo": "Rigor de engenharia Lauren Tan, no a no",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: este eh o primeiro desenho canonico do rigor de engenharia Lauren Tan. Antes dele existia so a skill, sem Processo.",
+  "cabecalho_direita": "LegoLoop · Lauren Tan pstack",
+  "clusters": {
+    "cluster_agentic": "Equipe de engenharia rigorosa"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "A equipe de agentes de IA que opera em contexto esteril. Cada no produz um arquivo de intento, especificacao, plano, relatorio ou retro e e verificado por testes Go."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Subprocesso1IntencaoDominioIR@1.0.0": "O recibo da intencao. Confirma que docs/intents/DATA_INTENT_TEMA.md foi produzido.",
+    "N02Subprocesso2ArquiteturaExploracaoIR@1.0.0": "O recibo da arquitetura. Confirma que docs/specs/DATA_SPEC_TEMA.md foi produzido.",
+    "N03Subprocesso3DecomposicaoVerificavelIR@1.0.0": "O recibo da decomposicao. Confirma que docs/plans/DATA_PLAN_TEMA.md foi produzido.",
+    "N04Subprocesso4ConstrucaoTddIR@1.0.0": "O recibo da construcao TDD. Confirma que docs/reports/TDD_REPORT.md foi produzido.",
+    "N05Subprocesso5VerificacaoArtefatoRealIR@1.0.0": "O recibo da verificacao formal. Confirma que docs/reports/REPORT.md foi produzido.",
+    "N06Subprocesso6UnslopShipIR@1.0.0": "O recibo da higiene e ship. Confirma que docs/reports/RETRO.md foi produzido."
+  },
+  "decisoes": [
+    {
+      "titulo": "Seis ondas, uma por no",
+      "texto": "Os nos formam uma cadeia linear. Cada no so comeca depois que o anterior entrega seu arquivo."
+    },
+    {
+      "titulo": "Nomes de arquivo com data e tema",
+      "texto": "Os arquivos de intento, especificacao e plano usam os marcadores DATA e TEMA, preenchidos na execucao."
+    }
+  ],
+  "regras_globais": [
+    "Cada no eh do tipo skill, com complexidade cognitiva media ou alta, exceto o último que e baixa.",
+    "A porta de qualidade de cada no confere a existencia do seu arquivo de saida.",
+    "A politica de TDD e aplicada no último estagio."
+  ],
+  "limite": "O gerador confere a existencia dos arquivos de saida. Ele não julga a rigorosidade da engenharia. Essa conferencia eh humana.",
+  "etapas": [
+    {
+      "secao": "SECAO 02 · ETAPA 1",
+      "titulo": "Intencao e modelagem de dominio",
+      "resumo": "Define a intencao e modela o dominio do problema.",
+      "nos": [
+        "n01_subprocesso_1_intencao_dominio"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 2",
+      "titulo": "Arquitetura e exploracao competitiva",
+      "resumo": "Projeta a arquitetura e explora solucoes concorrentes.",
+      "nos": [
+        "n02_subprocesso_2_arquitetura_exploracao"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 3",
+      "titulo": "Decomposicao em unidades verificaveis",
+      "resumo": "Quebra o plano em unidades que podem ser testadas.",
+      "nos": [
+        "n03_subprocesso_3_decomposicao_verificavel"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 4",
+      "titulo": "Construcao rigorosa TDD",
+      "resumo": "Construi o código seguindo testes primeiro.",
+      "nos": [
+        "n04_subprocesso_4_construcao_tdd"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 5",
+      "titulo": "Verificacao formal no artefato real",
+      "resumo": "Verifica formalmente o artefato produzido.",
+      "nos": [
+        "n05_subprocesso_5_verificacao_artefato_real"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 6",
+      "titulo": "Higiene de código e ship",
+      "resumo": "Remove código inchado e libera o artefato.",
+      "nos": [
+        "n06_subprocesso_6_unslop_ship"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_subprocesso_1_intencao_dominio": {
+      "leigo": "O primeiro no define a intencao do problema e modela o dominio em um arquivo de intento.",
+      "como": "O no subprocesso-1-intencao-dominio produz docs/intents/DATA_INTENT_TEMA.md. Sem dependencias, roda na onda 0. O contrato de saída eh N01Subprocesso1IntencaoDominioIR@1.0.0. A porta de qualidade confere que o arquivo existe. A verificacao roda go test -count=1 ./... .",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e docs/intents/. A referencia e skills/aidd-lauren. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "A pasta docs/intents/.",
+        "sai": "O arquivo docs/intents/DATA_INTENT_TEMA.md."
+      },
+      "motor": {
+        "faz": "Define a intencao e modela o dominio.",
+        "onde": "docs/intents/DATA_INTENT_TEMA.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "O arquivo docs/intents/DATA_INTENT_TEMA.md existe.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem contexto de intencao, a modelagem fica limitada."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n02_subprocesso_2_arquitetura_exploracao": {
+      "leigo": "O segundo no projeta a arquitetura e explora solucoes concorrentes.",
+      "como": "O no subprocesso-2-arquitetura-exploracao produz docs/specs/DATA_SPEC_TEMA.md. Depende de n01_subprocesso_1_intencao_dominio, roda na onda 1. O contrato de saída eh N02Subprocesso2ArquiteturaExploracaoIR@1.0.0. A porta de qualidade confere que o arquivo existe.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva alta. O contexto de entrada e o arquivo de intento. A referencia e skills/aidd-lauren. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo docs/intents/DATA_INTENT_TEMA.md.",
+        "sai": "O arquivo docs/specs/DATA_SPEC_TEMA.md."
+      },
+      "motor": {
+        "faz": "Projeta a arquitetura e explora solucoes concorrentes.",
+        "onde": "docs/specs/DATA_SPEC_TEMA.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "O arquivo docs/specs/DATA_SPEC_TEMA.md existe.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o intento, não ha arquitetura."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n03_subprocesso_3_decomposicao_verificavel": {
+      "leigo": "O terceiro no quebra o plano em unidades que podem ser testadas.",
+      "como": "O no subprocesso-3-decomposicao-verificavel produz docs/plans/DATA_PLAN_TEMA.md. Depende de n02_subprocesso_2_arquitetura_exploracao, roda na onda 2. O contrato de saída eh N03Subprocesso3DecomposicaoVerificavelIR@1.0.0. A porta de qualidade confere que o arquivo existe.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e a especificacao. A referencia e skills/aidd-lauren. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo docs/specs/DATA_SPEC_TEMA.md.",
+        "sai": "O arquivo docs/plans/DATA_PLAN_TEMA.md."
+      },
+      "motor": {
+        "faz": "Quebra o plano em unidades verificaveis.",
+        "onde": "docs/plans/DATA_PLAN_TEMA.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "O arquivo docs/plans/DATA_PLAN_TEMA.md existe.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem a especificacao, não ha decomposicao."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n04_subprocesso_4_construcao_tdd": {
+      "leigo": "O quarto no constroi o código seguindo a disciplina de testes primeiro.",
+      "como": "O no subprocesso-4-construcao-tdd produz docs/reports/TDD_REPORT.md. Depende de n03_subprocesso_3_decomposicao_verificavel, roda na onda 3. O contrato de saída eh N04Subprocesso4ConstrucaoTddIR@1.0.0. A porta de qualidade confere que o arquivo existe.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva alta. O contexto de entrada e o plano. A referencia e skills/aidd-lauren. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo docs/plans/DATA_PLAN_TEMA.md.",
+        "sai": "O arquivo docs/reports/TDD_REPORT.md."
+      },
+      "motor": {
+        "faz": "Construi o código seguindo testes primeiro.",
+        "onde": "docs/reports/TDD_REPORT.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "O arquivo docs/reports/TDD_REPORT.md existe.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o plano, não ha construcao TDD."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n05_subprocesso_5_verificacao_artefato_real": {
+      "leigo": "O quinto no verifica formalmente o artefato real produzido.",
+      "como": "O no subprocesso-5-verificacao-artefato-real produz docs/reports/REPORT.md. Depende de n04_subprocesso_4_construcao_tdd, roda na onda 4. O contrato de saída eh N05Subprocesso5VerificacaoArtefatoRealIR@1.0.0. A porta de qualidade confere que o arquivo existe.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva alta. O contexto de entrada e o relatorio TDD. A referencia e skills/aidd-lauren. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo docs/reports/TDD_REPORT.md.",
+        "sai": "O arquivo docs/reports/REPORT.md."
+      },
+      "motor": {
+        "faz": "Verifica formalmente o artefato real.",
+        "onde": "docs/reports/REPORT.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "O arquivo docs/reports/REPORT.md existe.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o relatorio TDD, não ha verificacao formal."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n06_subprocesso_6_unslop_ship": {
+      "leigo": "O sexto no remove o código inchado e libera o artefato final.",
+      "como": "O no subprocesso-6-unslop-ship produz docs/reports/RETRO.md. Depende de n05_subprocesso_5_verificacao_artefato_real, roda na onda 5. O contrato de saída eh N06Subprocesso6UnslopShipIR@1.0.0. A porta de qualidade confere que o arquivo existe. A politica de TDD e aplicada neste estagio.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva baixa. O contexto de entrada e docs/reports/REPORT.md. A referencia e skills/aidd-lauren. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo docs/reports/REPORT.md.",
+        "sai": "O arquivo docs/reports/RETRO.md."
+      },
+      "motor": {
+        "faz": "Remove código inchado e libera o artefato.",
+        "onde": "docs/reports/RETRO.md",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por go test."
+      },
+      "gate": "O arquivo docs/reports/RETRO.md existe.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o relatorio de verificacao, o retro fica incompleto."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    }
+  }
+}

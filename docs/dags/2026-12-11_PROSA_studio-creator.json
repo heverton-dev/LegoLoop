@@ -1,0 +1,90 @@
+{
+  "titulo": "Criacao de aplicacoes no Gemini explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Criacao de aplicacoes no Gemini",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 2 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: prevoo.json, CREATOR_RECEIPT.json.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Pre-voo do bastão",
+      "resumo": "Confere os três arquivos de referência e extrai o prompt da seção 0.2 do bastão.",
+      "nos": [
+        "n01_prevoo_bastao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Execução no Gemini",
+      "resumo": "Envia arquivos e prompt ao Gemini e grava o recibo auditável.",
+      "nos": [
+        "n02_executar_gemini"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_prevoo_bastao": {
+      "leigo": "O sistema confere os três arquivos de referência e extrai o prompt da seção 0.2 do bastão de handoff.",
+      "como": "Executa legoloop studio-creator --dry-run com alvo, bastão, especificação, especificação mestre, saída e JSON, e grava prevoo.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Pré-voo feito pelo comando legoloop studio-creator --dry-run.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "alvo chrome, bastão, especificação e especificação mestre.",
+        "sai": "prevoo.json com o resultado da conferência."
+      },
+      "motor": {
+        "faz": "Confere os três arquivos e extrai o prompt da seção 0.2 do bastão.",
+        "onde": "comando legoloop studio-creator --dry-run.",
+        "como": "O orquestrador executa em isolamento com timeout de 60 segundos."
+      },
+      "aprofundando": "Modo pré-voo sem alterar nada. Lê o bastão de handoff, a especificação individual e a especificação mestre, e extrai o prompt da seção 0.2.",
+      "regras": "Na primeira aplicação da onda são necessários dois arquivos: especificação e especificação mestre."
+    },
+    "n02_executar_gemini": {
+      "leigo": "O sistema envia os três arquivos e o prompt ao Gemini, via Chrome ou aplicativo desktop, e grava o recibo.",
+      "como": "Executa legoloop studio-creator com alvo, bastão, especificação, especificação mestre, saída e JSON, depende do pré-voo, e grava CREATOR_RECEIPT.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Execução feita pelo comando legoloop studio-creator via Chrome CDP 9222 ou Gemini.exe UIA.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "prevoo.json e os três arquivos de referência.",
+        "sai": "CREATOR_RECEIPT.json com o recibo auditável."
+      },
+      "motor": {
+        "faz": "Envia arquivos e prompt ao Gemini e grava o recibo.",
+        "onde": "comando legoloop studio-creator.",
+        "como": "O orquestrador executa em isolamento com timeout de 900 segundos."
+      },
+      "aprofundando": "Apoia Chrome CDP na porta 9222 e Gemini.exe via Windows UI Automation. Em modo lote, encadeia bastões da onda com limite definido.",
+      "regras": "Se houver tela de login ou verificação humana, o Processo interrompe sem tentar contornar."
+    }
+  },
+  "glossario": {}
+}

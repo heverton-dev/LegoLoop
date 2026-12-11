@@ -9,6 +9,39 @@ import fitz
 AQUI = os.path.dirname(os.path.abspath(__file__))
 
 
+EXT_SCRIPT = re.compile(r'\.(py|ps1|sh|js|ts|go)$')
+AVISO_SEM_PERGUNTA = 'A DAG não registra a pergunta feita à pessoa. O gate só confere se o arquivo existe.'
+
+
+def aviso_comando_ausente(arq):
+    return 'O comando aponta para %s, que não existe no repositório.' % arq
+
+
+def achar_raiz(dag):
+    # sobe da DAG até a pasta com go.mod; sem ela, a checagem de arquivo é pulada
+    p = os.path.dirname(os.path.abspath(dag))
+    while True:
+        if os.path.exists(os.path.join(p, 'go.mod')):
+            return p
+        pai = os.path.dirname(p)
+        if pai == p:
+            return None
+        p = pai
+
+
+def avisos_de_fidelidade(n, raiz):
+    # avisos que a DAG e o disco provam sobre um nó; o verificador exige que estejam no PDF
+    out = []
+    gate = (n.get('verification') or {}).get('gate') or (n.get('output') or {}).get('gate')
+    if n.get('type') in ('human_gate', 'stop_gate') and gate and 'prompt(' not in str(gate):
+        out.append(AVISO_SEM_PERGUNTA)
+    if raiz:
+        for x in n.get('command') or []:
+            if isinstance(x, str) and EXT_SCRIPT.search(x) and not re.search(r'[{}$*]', x) and not os.path.exists(os.path.join(raiz, x)):
+                out.append(aviso_comando_ausente(x))
+    return out
+
+
 def carregar_dag_v5():
     # python -I não importa arquivo vizinho: carrega o adaptador por caminho, sem criar __pycache__
     sys.dont_write_bytecode = True
@@ -165,6 +198,7 @@ def main():
     ap.add_argument('--sem-verificar', action='store_true', help='não roda verificar_dossie.py no fim')
     a = ap.parse_args()
 
+    RAIZ_REPO = achar_raiz(a.dag)
     raw_bytes = open(a.dag, 'rb').read()
     SHA = hashlib.sha256(raw_bytes).hexdigest()
     DV5 = carregar_dag_v5()
@@ -176,6 +210,12 @@ def main():
     for x in avisos:
         print('AVISO:', x)
     NOS = d['nodes']
+    for n in NOS:  # DAG legado (v2) guarda gate e saída em output; sem isto o PDF diria "nada" e omitiria o gate real
+        o = n.get('output') or {}
+        if o.get('artifact') and not n.get('context_out'):
+            n['context_out'] = [o['artifact']]
+        if o.get('gate') and not (n.get('verification') or {}).get('gate'):
+            n['verification'] = dict(n.get('verification') or {}, gate=o['gate'])
     POR_ID = {n['id']: n for n in NOS}
     CONTR = (d.get('ir') or {}).get('contract_registry') or {}
     ES = d.get('execution_strategy') or {}
@@ -330,6 +370,9 @@ def main():
         pl = PN[n['id']].get('linters')
         return e(texto(pl)) if pl else 'Nenhum linter declarado na DAG. Só há validação de contrato.'
 
+    def avisos_do_no(n):
+        return avisos_de_fidelidade(n, RAIZ_REPO)
+
     def primeira_frase(s):
         m = re.match(r'(.+?[.!?])(\s|$)', s.strip())
         return m.group(1) if m else s
@@ -366,8 +409,11 @@ def main():
         rows.append(('No processo atual', e(texto(pn.get('atual', 'Não informado.')))))
         if pn.get('aprofundando'):
             rows.append(('Aprofundando', e(texto(pn['aprofundando']))))
-        if pn.get('atencao'):
-            rows.append(('Atenção', e(texto(pn['atencao']))))
+        aten = texto(pn['atencao']) if pn.get('atencao') else ''
+        for av in avisos_do_no(n):  # defeitos que a DAG e o disco provam; o dossiê não os esconde
+            aten = (aten + ' ' if aten else '') + av
+        if aten:
+            rows.append(('Atenção', e(aten)))
         h.append('<table>')
         for k, v in rows:
             cls = ' class="att"' if k == 'Atenção' else (' class="leigo"' if k == 'Em uma frase' else (' class="prof"' if k == 'Aprofundando' else ''))

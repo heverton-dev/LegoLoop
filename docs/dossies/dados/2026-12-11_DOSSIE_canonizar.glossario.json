@@ -1,0 +1,22 @@
+{
+ "definidos_no_texto": [
+  "DAG",
+  "SHA-256",
+  "TDD",
+  "contrato IR",
+  "gate",
+  "linter",
+  "motor",
+  "nó",
+  "orquestrador",
+  "parada humana",
+  "script",
+  "timeout"
+ ],
+ "so_rotulo_ou_codigo": [
+  "agente",
+  "cluster",
+  "grupo de agentes",
+  "hash"
+ ]
+}

@@ -1,0 +1,429 @@
+{
+  "titulo": "Vídeos tutoriais de um aplicativo real explicados nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 17 nós: o que recebe, o que confere, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Um vídeo de demonstração feito à mão, em que alguém grava a tela, narra e edita sem conferência. Este Processo grava o aplicativo real, mede a mídia pronta e pede aprovação humana em 4 pontos antes de publicar.",
+  "cabecalho_direita": "LegoLoop · Vídeo tutorial de aplicativo real",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que só executa scripts. Cada nó roda um programa Python que confere um contrato, mede um arquivo de vídeo ou de áudio e escreve um arquivo de resposta.",
+    "cluster_human": "Uma pessoa decide em 4 pontos: o pedido, o catálogo de funções, os vídeos prontos e o deploy. Sem o aval dela o Processo para."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E00IntakeIR@1.0.0": "O recibo do pedido. Traz o aplicativo, de onde vem o código, o escopo do vídeo e a VPS de destino.",
+    "N02E01WorkspaceIR@1.0.0": "O recibo da cópia de trabalho. Diz que o código ficou somente leitura e que a prévia respondeu HTTP 200.",
+    "N03E02MarcaIR@1.0.0": "O recibo da marca real do aplicativo. Traz as cores, a fonte, o logo e a razão de contraste do texto da marca.",
+    "N04E03FuncoesIR@1.0.0": "O rascunho do catálogo. Lista cada função com a rota, a evidência do DOM e a estimativa de 30 segundos.",
+    "N05E04AprovarCatalogoIR@1.0.0": "A decisão humana sobre o catálogo. Registra quem aprovou, quais funções entram e se o showroom entra.",
+    "N06E05aRoteiroShowroomIR@1.0.0": "O roteiro do vídeo de lançamento. Traz cada cena com a voz, o texto de tela e a cena do catálogo motion.",
+    "N07E05bRoteiroFuncoesIR@1.0.0": "Os roteiros dos tutoriais. Traz um roteiro por função aprovada, com 30 a 45 segundos e passos reais.",
+    "N08E06VozIR@1.0.0": "O recibo da narração. Traz os arquivos WAV de 48 kHz e o tempo de início e fim de cada passo.",
+    "N09E07aRenderShowroomIR@1.0.0": "O recibo do showroom. Traz o MP4 16:9, a duração, o CRF 14 e as cores usadas.",
+    "N10E07bCapturaIR@1.0.0": "O recibo da gravação. Traz os vídeos brutos do aplicativo e o registro de cada ação com o seu tempo.",
+    "N11E08MockupIR@1.0.0": "O recibo dos tutoriais prontos. Traz os MP4, as prévias e as legendas SRT, todos no mockup do dispositivo.",
+    "N12E09QaIR@1.0.0": "O veredito do QA. Traz a menor duração, a taxa de áudio verificada e o contraste da legenda.",
+    "N13E10AprovarVideosIR@1.0.0": "A decisão humana sobre os vídeos. Registra quem aprovou e quais vídeos foram aprovados.",
+    "N14E11VitrineIR@1.0.0": "O recibo da vitrine. Traz os JSON de empresa e de catálogo, a pasta dist e o index.html.",
+    "N15E12ZipIR@1.0.0": "O recibo do pacote do Launcher. Traz o zip e os 4 arquivos que ele precisa conter.",
+    "N16E13AprovarDeployIR@1.0.0": "A decisão humana sobre o deploy. Registra a VPS, o subdomínio, o hash do zip e quem confirmou.",
+    "N17E14PublicarIR@1.0.0": "O recibo da vitrine no ar. Traz a URL pública, o HTTP 200 e o identificador do aplicativo no Launcher."
+  },
+  "decisoes": [
+    {
+      "titulo": "Gravar o aplicativo real",
+      "texto": "O tutorial mostra o aplicativo funcionando, não uma imagem estática. Por isso o Processo mede o vídeo bruto e recusa trecho parado por mais de 2 segundos."
+    },
+    {
+      "titulo": "A evidência do DOM vem antes do roteiro",
+      "texto": "Uma função só entra no catálogo se o DOM do aplicativo a prova. Assim o roteiro nunca descreve um botão que não existe."
+    },
+    {
+      "titulo": "Quatro paradas humanas",
+      "texto": "A pessoa decide o pedido, o catálogo, os vídeos e o deploy. Cada parada vem antes de um passo caro ou irreversível."
+    },
+    {
+      "titulo": "Nenhuma credencial no pacote",
+      "texto": "O zip do Launcher nunca leva .env nem segredo. O script abre o zip e recusa o pacote se achar um deles."
+    },
+    {
+      "titulo": "Deploy só no confirmado",
+      "texto": "O deploy usa a VPS do briefing e o hash do zip que a pessoa confirmou. Outra VPS ou outro hash para o Processo."
+    }
+  ],
+  "regras_globais": [
+    "Código-fonte do aplicativo somente leitura.",
+    "Nenhuma credencial em arquivo, no zip ou no log.",
+    "Contraste de pelo menos 7 para 1 no texto da marca e na legenda.",
+    "Tutorial de 30 a 45 segundos, com áudio de 48 kHz.",
+    "Nenhum trecho parado por mais de 2 segundos no vídeo.",
+    "A vitrine só publica vídeo aprovado por uma pessoa."
+  ],
+  "limite": "Os scripts não gravam, não narram e não editam o vídeo. O agente produz a mídia e grava o contrato. O script mede a mídia com ffprobe e ffmpeg e confere o contrato. O gerador da vitrine, tutorial.py vitrine, não está neste repositório. O script só exige que o contrato declare esse gerador.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Receber e preparar",
+      "resumo": "Define o pedido, isola o código do aplicativo e lê a marca real.",
+      "nos": ["n01_e00_intake", "n02_e01_workspace", "n03_e02_marca"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Descobrir e aprovar as funções",
+      "resumo": "Acha as funções no DOM e uma pessoa escolhe quais viram tutorial.",
+      "nos": ["n04_e03_funcoes", "n05_e04_aprovar_catalogo"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Roteirizar e narrar",
+      "resumo": "Escreve os roteiros do showroom e dos tutoriais e gera a narração.",
+      "nos": ["n06_e05a_roteiro_showroom", "n07_e05b_roteiro_funcoes", "n08_e06_voz"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Gravar e compor",
+      "resumo": "Renderiza o showroom, grava o aplicativo e compõe os tutoriais no mockup.",
+      "nos": ["n09_e07a_render_showroom", "n10_e07b_captura", "n11_e08_mockup"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Conferir e aprovar os vídeos",
+      "resumo": "Mede os vídeos prontos e uma pessoa os aprova.",
+      "nos": ["n12_e09_qa", "n13_e10_aprovar_videos"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Publicar",
+      "resumo": "Monta a vitrine, empacota o zip, pede o aval do deploy e confere a página no ar.",
+      "nos": ["n14_e11_vitrine", "n15_e12_zip", "n16_e13_aprovar_deploy", "n17_e14_publicar"]
+    }
+  ],
+  "nos": {
+    "n01_e00_intake": {
+      "leigo": "Uma pessoa diz de onde vem o aplicativo, o que o vídeo cobre e em qual servidor a vitrine vai ficar.",
+      "como": "O agente pergunta a origem do código, o escopo e a VPS. A origem é pasta local, zip ou URL do GitHub. O escopo é showroom, funções ou ambos. A VPS é empresarial ou pessoal.",
+      "aprofundando": "O nó seguinte confere esses campos. Valor fora da lista reprova o Processo. O briefing manda em todo o resto, inclusive na escolha da VPS do deploy.",
+      "exemplo": {
+        "entra": "Um aplicativo numa pasta local, escopo ambos e VPS empresarial.",
+        "sai": "Um arquivo 00_intake.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Sem esta parada, o Processo adivinharia o escopo e a VPS.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e01_workspace": {
+      "leigo": "O sistema confere se a cópia de trabalho do aplicativo está protegida e se a prévia abre sem erro.",
+      "como": "O script abre o workspace.ir.json e roda de novo a conferência do briefing. Exige o aplicativo, a pasta, a URL da prévia e a marca de somente leitura. Exige HTTP 200 na prévia. Varre todos os IR atrás de credencial.",
+      "aprofundando": "A varredura usa um padrão para secret, password, senha, token e api key com valor. Achou um valor, o nó reprova e nomeia o arquivo. O briefing herdado também precisa estar válido.",
+      "exemplo": {
+        "entra": "Uma cópia somente leitura, com a prévia respondendo 200.",
+        "sai": "Um arquivo 01_workspace.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida o briefing, a prévia e a ausência de credencial.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar workspace, rodado pelo uv. Python puro."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, uma credencial poderia chegar ao vídeo ou ao pacote sem aviso.",
+      "atencao": ["Prévia com HTTP 500 reprova.", "Credencial em qualquer IR reprova o Processo."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e02_marca": {
+      "leigo": "O sistema confere se as cores e o logo do aplicativo foram lidos de verdade e se o texto da marca é legível.",
+      "como": "O script abre o brand.ir.json. Exige a cor primária, o destaque, o fundo, a fonte e a cor do texto da marca, todas no formato #RRGGBB. Exige o logo ou um fallback neutro declarado. Exige o arquivo design-tokens.json. Calcula o contraste entre o fundo e o texto.",
+      "aprofundando": "O contraste segue a fórmula WCAG com luminância relativa. O mínimo é 7 para 1, nível AAA. Marca escura com texto escuro reprova, e a correção é trocar a cor do texto, não a regra.",
+      "exemplo": {
+        "entra": "Fundo azul escuro, texto branco, logo e design-tokens.json.",
+        "sai": "Um arquivo 02_marca.json com a razão de contraste e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida as cores, o logo e o contraste AAA da marca.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar brand."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, o vídeo usaria cores inventadas em vez das cores do aplicativo.",
+      "atencao": ["Contraste 2,54 reprova.", "Sem logo, o IR precisa declarar o fallback neutro."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e03_funcoes": {
+      "leigo": "O sistema confere se cada função do catálogo existe de verdade na tela do aplicativo.",
+      "como": "O script abre o features.ir.json. Cada função precisa de id único, de rota ou seletor e de evidência do DOM. A estimativa precisa ter pelo menos 30 segundos.",
+      "aprofundando": "A evidência do DOM prova que o elemento existe. Uma função sem evidência reprova o nó. A estimativa de 30 segundos garante material para um tutorial completo.",
+      "exemplo": {
+        "entra": "2 funções com rota, evidência do DOM e estimativa de 35 segundos.",
+        "sai": "Um arquivo 03_funcoes.json com 2 funções e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida o id, a rota, a evidência do DOM e a estimativa.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar features."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, o roteiro poderia citar uma função que o aplicativo não tem.",
+      "atencao": ["Estimativa de 20 segundos reprova.", "Id repetido reprova."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e04_aprovar_catalogo": {
+      "leigo": "Uma pessoa escolhe quais funções viram tutorial e se o vídeo de lançamento entra.",
+      "como": "O agente mostra o rascunho do catálogo. A pessoa responde sim ou não. Com o sim, o agente grava as funções aprovadas, quem aprovou e a opção do showroom.",
+      "aprofundando": "Os nós de roteiro conferem esta decisão: cada função aprovada precisa estar no rascunho e ter jornada e perfil. Aprovar aqui é barato. Corrigir depois da gravação custa muito.",
+      "exemplo": {
+        "entra": "O rascunho com 2 funções.",
+        "sai": "Um arquivo 04_aprovar_catalogo.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Sem esta parada, o Processo gravaria funções que ninguém pediu.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e05a_roteiro_showroom": {
+      "leigo": "O sistema confere se o roteiro do vídeo de lançamento usa cenas reais da biblioteca de motion e não repete a voz na tela.",
+      "como": "O script abre o showroom_script.ir.json e roda de novo a conferência do catálogo aprovado. Abre o catalog.json do motion e lê a lista components. Cada cena precisa de texto de voz, texto de tela e um motion_id dessa lista.",
+      "aprofundando": "Voz igual ao texto de tela reprova, porque o espectador leria e ouviria a mesma frase. Cena com motion_id fora do catálogo reprova, porque o render não acharia a peça.",
+      "exemplo": {
+        "entra": "2 cenas, cada uma com voz, texto de tela e um motion_id do catálogo.",
+        "sai": "Um arquivo 05a_roteiro_showroom.json com 2 cenas e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida as cenas contra o catálogo motion e a voz contra a tela.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar showroom_script."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, o showroom poderia pedir uma cena que não existe na biblioteca.",
+      "atencao": ["O catálogo motion vem de docs/motion-style/library/catalog.json."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_e05b_roteiro_funcoes": {
+      "leigo": "O sistema confere se cada função aprovada tem um roteiro de 30 a 45 segundos com passos reais.",
+      "como": "O script abre o function_scripts.ir.json e roda de novo a conferência do catálogo aprovado. Cada tutorial precisa de duração entre 30 e 45 segundos e de passos com seletor e ação. Compara os roteiros com as funções aprovadas, nos dois sentidos.",
+      "aprofundando": "Função aprovada sem roteiro reprova. Roteiro de função não aprovada também reprova. Um passo com e-mail, CPF ou telefone real reprova, para o vídeo não expor dado pessoal.",
+      "exemplo": {
+        "entra": "2 roteiros de 35 segundos, com passos que têm seletor e ação.",
+        "sai": "Um arquivo 05b_roteiro_funcoes.json com 2 roteiros e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida a duração, os passos e a cobertura das funções aprovadas.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar function_scripts."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, uma função aprovada ficaria sem tutorial e ninguém perceberia.",
+      "atencao": ["Duração de 60 segundos reprova.", "Dado pessoal real num passo reprova."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_e06_voz": {
+      "leigo": "O sistema mede o áudio da narração e confere se cada passo tem o seu tempo de início e fim.",
+      "como": "O script abre o audio.ir.json. Mede cada arquivo WAV com o ffprobe e exige 48 kHz. Exige que cada passo tenha dois tempos em milissegundos, com o início menor que o fim.",
+      "aprofundando": "A taxa de 48 kHz é a mesma do vídeo final. Um WAV de 44,1 kHz reprova, para o áudio não sofrer reamostragem. Os tempos dos passos guiam a gravação do aplicativo no nó seguinte.",
+      "exemplo": {
+        "entra": "1 arquivo WAV de 48 kHz e os tempos de 2 passos.",
+        "sai": "Um arquivo 06_voz.json com a taxa medida e exit_code 0."
+      },
+      "motor": {
+        "faz": "Mede a taxa dos WAV e confere os tempos dos passos.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar audio. Usa o ffprobe."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, o áudio errado só apareceria depois da edição.",
+      "atencao": ["A síntese da voz acontece fora do script.", "Tempo invertido reprova."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_e07a_render_showroom": {
+      "leigo": "O sistema mede o vídeo de lançamento pronto e confere o formato, a qualidade e as cores.",
+      "como": "O script abre o showroom_video.ir.json. Mede o MP4 com o ffprobe. Exige proporção 16:9, duração igual à declarada com 1 segundo de margem e CRF 14. Exige o ducking de áudio declarado. Compara as cores usadas com as da marca.",
+      "aprofundando": "O ducking baixa a música quando a voz fala. Uma cor fora da paleta da marca reprova, para o showroom não fugir da identidade do aplicativo.",
+      "exemplo": {
+        "entra": "Um MP4 de 1280 por 720 com CRF 14 e só cores da marca.",
+        "sai": "Um arquivo 07a_render_showroom.json com a medida e exit_code 0."
+      },
+      "motor": {
+        "faz": "Mede a proporção e a duração e confere o CRF, o ducking e as cores.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar showroom_video. Usa o ffprobe."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, um showroom em 4:3 ou com CRF alto passaria direto.",
+      "atencao": ["A renderização acontece fora do script, no Remotion.", "CRF 23 reprova."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_e07b_captura": {
+      "leigo": "O sistema confere se a gravação da tela não tem trecho parado e se as ações aconteceram na hora da fala.",
+      "como": "O script abre o raw.ir.json. Roda o ffmpeg com o filtro freezedetect em cada vídeo bruto. Qualquer trecho parado por 2 segundos ou mais reprova. Compara o tempo de cada ação com o tempo do passo na narração, com tolerância de 250 milissegundos.",
+      "aprofundando": "O freezedetect compara quadros vizinhos. Tela parada indica um aplicativo travado ou uma gravação que esperou demais. A ação fora do tempo faria o cursor clicar antes ou depois da voz.",
+      "exemplo": {
+        "entra": "Um vídeo bruto em movimento e 2 ações dentro de 250 milissegundos da voz.",
+        "sai": "Um arquivo 07b_captura.json com 0 trechos parados e exit_code 0."
+      },
+      "motor": {
+        "faz": "Detecta trecho parado e compara a hora das ações com a voz.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar raw. Usa o ffmpeg."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, um vídeo congelado seguiria até a edição final.",
+      "atencao": ["A gravação com Playwright acontece fora do script.", "Ação sem narração no passo reprova."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n11_e08_mockup": {
+      "leigo": "O sistema confere se os tutoriais foram compostos no mockup do dispositivo e se as legendas seguem o tempo certo.",
+      "como": "O script abre o tutorial_videos.ir.json. Exige que o mockup seja o arquivo DeviceMockups.tsx. Exige que cada MP4 e cada prévia exista. Exige um SRT para cada tutorial, com tempos crescentes.",
+      "aprofundando": "Um SRT com início depois do fim, ou fora de ordem, reprova. Mockup diferente de DeviceMockups.tsx reprova, para todo vídeo usar a mesma moldura.",
+      "exemplo": {
+        "entra": "2 MP4, 2 prévias e 2 SRT com tempos em ordem.",
+        "sai": "Um arquivo 08_mockup.json com 2 tutoriais e exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere o mockup, os arquivos e a ordem dos tempos das legendas.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar tutorial_videos."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, uma legenda fora de sincronia chegaria ao QA sem aviso.",
+      "atencao": ["A composição acontece fora do script, no Remotion.", "Quantidade de SRT diferente da de tutoriais reprova."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n12_e09_qa": {
+      "leigo": "O sistema mede de novo cada tutorial pronto e confere duração, áudio, imagem parada e contraste da legenda.",
+      "como": "O script abre o qa_report.ir.json e mede cada tutorial com o ffprobe. Exige 30 segundos ou mais e áudio de 48 kHz. Roda o freezedetect. Com escopo showroom ou ambos, mede também o áudio do showroom. Calcula o contraste da legenda e exige o relatório aprovado.",
+      "aprofundando": "O QA não confia no relatório do agente. Ele mede os arquivos de novo. Um tutorial de 10 segundos, um áudio de 44,1 kHz ou uma legenda com contraste 1,26 reprovam o nó.",
+      "exemplo": {
+        "entra": "2 tutoriais de 30 segundos ou mais, a 48 kHz, e legenda com contraste AAA.",
+        "sai": "Um arquivo 09_qa.json com a menor duração medida e exit_code 0."
+      },
+      "motor": {
+        "faz": "Mede a duração, a taxa de áudio, a imagem parada e o contraste da legenda.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar qa. Usa o ffprobe e o ffmpeg."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, o QA seria só a palavra do agente.",
+      "atencao": ["O script não julga se o tutorial ficou claro. A pessoa faz isso no nó seguinte."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n13_e10_aprovar_videos": {
+      "leigo": "Uma pessoa assiste aos vídeos prontos e diz se podem ir para a vitrine.",
+      "como": "O agente mostra as prévias dos tutoriais e do showroom. A pessoa responde sim ou não. Com o sim, o agente grava a lista de vídeos aprovados, a data e quem aprovou.",
+      "aprofundando": "A vitrine só aceita vídeo desta lista. O nó da vitrine confere se todos os tutoriais, e o showroom do escopo, estão aprovados. Vídeo sem aprovação reprova a vitrine.",
+      "exemplo": {
+        "entra": "2 prévias de tutorial e o showroom.",
+        "sai": "Um arquivo 10_aprovar_videos.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Sem esta parada, nenhuma pessoa veria os vídeos antes de eles irem ao ar.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n14_e11_vitrine": {
+      "leigo": "O sistema confere se a vitrine foi gerada pela ferramenta e se ela só mostra vídeos aprovados.",
+      "como": "O script abre o vitrine.ir.json e roda de novo a conferência da aprovação dos vídeos. Exige o JSON da empresa, o JSON do catálogo, a pasta dist e o index.html. Exige que o contrato declare tutorial.py vitrine como gerador e a edição manual como falsa. Confere cada vídeo do catálogo contra a lista aprovada.",
+      "aprofundando": "Uma vitrine editada à mão reprova, porque ninguém a poderia reproduzir. Um vídeo no catálogo que a pessoa não aprovou reprova. O gerador tutorial.py vitrine fica fora deste repositório.",
+      "exemplo": {
+        "entra": "Uma vitrine gerada pela ferramenta, com só os 2 vídeos aprovados.",
+        "sai": "Um arquivo 11_vitrine.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere os JSON, o gerador declarado e os vídeos aprovados.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar vitrine."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, um vídeo reprovado poderia entrar na vitrine.",
+      "atencao": ["O script confere a declaração do gerador. Ele não executa o gerador."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n15_e12_zip": {
+      "leigo": "O sistema abre o zip do Launcher e confere se ele tem os arquivos certos e nenhum segredo.",
+      "como": "O script abre o zip e calcula o seu SHA-256. Exige 4 arquivos: Dockerfile, docker-stack.yml, .env.example e studio-app.json. Recusa qualquer .env e qualquer .env com sufixo, exceto .env.example. Lê os arquivos de texto atrás de segredo.",
+      "aprofundando": "A regra AC-ZIP-001 proíbe credencial no pacote. Um .env dentro do zip reprova. Um Dockerfile com senha escrita também reprova. O hash calculado aqui é o que a pessoa confirma no deploy.",
+      "exemplo": {
+        "entra": "Um zip com os 4 arquivos obrigatórios e sem .env.",
+        "sai": "Um arquivo 12_zip.json com o SHA-256 do zip e exit_code 0."
+      },
+      "motor": {
+        "faz": "Abre o zip, confere os arquivos obrigatórios e recusa segredo.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar zip."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, um .env poderia seguir para o servidor dentro do zip.",
+      "atencao": ["Falta de um dos 4 arquivos reprova.", ".env.example é permitido. Os demais .env não."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n16_e13_aprovar_deploy": {
+      "leigo": "Uma pessoa confirma o servidor, o endereço e o pacote antes de a vitrine subir.",
+      "como": "O agente mostra a VPS, o subdomínio e o hash do zip. A pessoa responde sim ou não. Com o sim, o agente grava esses três valores e quem confirmou.",
+      "aprofundando": "O nó de publicação confere se a VPS é a do briefing, se o subdomínio é válido e se o hash é o do zip. Deploy é a ação que expõe a vitrine na internet, por isso fica com uma pessoa.",
+      "exemplo": {
+        "entra": "A VPS empresarial, o subdomínio tutoriais.exemplo.test e o hash do zip.",
+        "sai": "Um arquivo 13_aprovar_deploy.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Sem esta parada, o deploy sairia sem confirmação de servidor e de endereço.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n17_e14_publicar": {
+      "leigo": "O sistema confere se a vitrine abriu no endereço confirmado e se o Launcher a registrou.",
+      "como": "O script abre o receipt.ir.json e roda de novo a conferência do deploy. Exige a URL pública, o HTTP 200, o identificador no Launcher e a data. Exige que a URL contenha o subdomínio confirmado.",
+      "aprofundando": "O deploy confirmado precisa usar a VPS do briefing e o hash do zip. HTTP 502 reprova. URL de outro subdomínio também reprova, porque não seria a vitrine que a pessoa aprovou.",
+      "exemplo": {
+        "entra": "A URL https://tutoriais.exemplo.test com HTTP 200 e o identificador no Launcher.",
+        "sai": "Um arquivo 16_publicar.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere o HTTP 200, o subdomínio e o registro no Launcher.",
+        "onde": "skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py",
+        "como": "Subcomando validar receipt."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Sem este nó, o Processo daria a vitrine por publicada sem abrir a página.",
+      "atencao": ["O script lê o status gravado. A consulta HTTP acontece fora do script."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

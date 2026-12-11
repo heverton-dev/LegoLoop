@@ -11,19 +11,19 @@ import (
 	"github.com/heverton-dev/LegoLoop/internal/fechar"
 )
 
-// semearDocs grava o manual, o livro e a Skill reais mínimos de um processo no repositório de teste.
+// semearDocs grava o dossiê PDF, a prosa e a Skill reais mínimos de um processo no repositório de teste.
 func semearDocs(t *testing.T, repo, slug string) {
 	t.Helper()
 	canon := "legoloop-" + slug
-	manual := filepath.Join(repo, "docs", "manuals", "2026-11-15_MANUAL_"+strings.ToUpper(strings.ReplaceAll(slug, "-", "_"))+".md")
-	livro := filepath.Join(repo, "docs", "books", canon, "livro.json")
+	dossie := filepath.Join(repo, "docs", "dossies", "2026-12-11_DOSSIE_"+slug+".pdf")
+	prosa := filepath.Join(repo, "docs", "dags", "2026-12-11_PROSA_"+slug+".json")
 	skill := filepath.Join(repo, "skills", canon, "SKILL.md")
 	corpoSkill := "---\nname: " + canon + "\ndescription: Skill de teste\n---\n# " + canon + "\n" +
 		"Nós do DAG citados: 01-alfa, 02-beta, e01.\n" +
 		strings.Repeat("Passo operacional com resultado verificável.\n", 12)
 	arquivos := map[string]string{
-		manual: "# Manual\n" + strings.Repeat("Instrução operacional.\n", 12),
-		livro:  `{"titulo":"Livro de teste","slug":"` + slug + `","capitulos":[{"id":"e01"}]}`,
+		dossie: "%PDF-1.7\n" + strings.Repeat("conteúdo do dossiê\n", 12),
+		prosa:  `{"titulo":"Prosa de teste","subtitulo":"s","nos":{"01-alfa":{}}}`,
 		skill:  corpoSkill,
 	}
 	for caminho, conteudo := range arquivos {
@@ -82,7 +82,7 @@ func TestFecharSemArtefatosFalhaENaoGravaStub(t *testing.T) {
 	for etapa := 1; etapa <= 4; etapa++ {
 		exigirEtapaComErro(t, res, etapa, "artefato obrigatório ausente")
 	}
-	for _, rel := range []string{"skills", dirDialetoAntigo, caminhos.DirProcessos, "docs/manuals", "docs/books"} {
+	for _, rel := range []string{"skills", dirDialetoAntigo, caminhos.DirProcessos, "docs/dossies", "docs/dags"} {
 		if _, err := os.Stat(filepath.Join(repo, rel)); err == nil {
 			t.Errorf("fechar gravou stub em %s", rel)
 		}
@@ -98,12 +98,12 @@ func TestFecharRecusaSkillStub(t *testing.T) {
 	exigirEtapaComErro(t, fecharSlug(t, repo, "curta"), 3, "stub")
 }
 
-func TestFecharRecusaLivroStub(t *testing.T) {
+func TestFecharRecusaProsaStub(t *testing.T) {
 	repo := t.TempDir()
 	semearDocs(t, repo, "magro")
 	semearDAG(t, repo, "magro")
-	escrever(t, filepath.Join(repo, "docs", "books", "legoloop-magro", "livro.json"),
-		`{"nome_base": "magro", "titulo": "legoloop-magro"}`)
+	escrever(t, filepath.Join(repo, "docs", "dags", "2026-12-11_PROSA_magro.json"),
+		`{"titulo": "magro"}`)
 	exigirEtapaComErro(t, fecharSlug(t, repo, "magro"), 2, "stub")
 }
 
@@ -115,12 +115,12 @@ func TestFecharRecusaDAGSemNos(t *testing.T) {
 	exigirEtapaComErro(t, fecharSlug(t, repo, "vazio"), 4, "stub")
 }
 
-func TestFecharManualDeOutroProcessoNaoConta(t *testing.T) {
+func TestFecharDossieDeOutroProcessoNaoConta(t *testing.T) {
 	repo := t.TempDir()
 	semearDocs(t, repo, "video-rea-transcrever")
 	semearDAG(t, repo, "video-rea")
 	semearDocs(t, repo, "video-rea")
-	if err := os.Remove(filepath.Join(repo, "docs", "manuals", "2026-11-15_MANUAL_VIDEO_REA.md")); err != nil {
+	if err := os.Remove(filepath.Join(repo, "docs", "dossies", "2026-12-11_DOSSIE_video-rea.pdf")); err != nil {
 		t.Fatal(err)
 	}
 	exigirEtapaComErro(t, fecharSlug(t, repo, "video-rea"), 1, "artefato obrigatório ausente")
@@ -145,7 +145,7 @@ func TestFecharDryRunTambemRecusaArtefatoAusente(t *testing.T) {
 	exigirEtapaComErro(t, res, 3, "artefato obrigatório ausente")
 }
 
-func TestFecharAuditoriaDoLivroReprovadaFalhaEtapa2(t *testing.T) {
+func TestFecharAuditoriaDoDossieReprovadaFalhaEtapa1(t *testing.T) {
 	casos := []struct {
 		nome    string
 		auditor func(string) (bool, error)
@@ -167,7 +167,7 @@ func TestFecharAuditoriaDoLivroReprovadaFalhaEtapa2(t *testing.T) {
 				t.Fatal(err)
 			}
 			if c.falha {
-				exigirEtapaComErro(t, res, 2, "auditoria do livro")
+				exigirEtapaComErro(t, res, 1, "auditoria do dossiê")
 			} else if !res.Sucesso {
 				t.Fatalf("auditoria aprovada deveria fechar: %+v", res.Etapas)
 			}

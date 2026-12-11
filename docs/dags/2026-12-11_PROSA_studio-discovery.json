@@ -1,0 +1,152 @@
+{
+  "titulo": "Descoberta de estúdio explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de descoberta de estúdio",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01PlanejarOndaIR@1.0.0": "O recibo da onda. Diz se o plano de descoberta foi gerado com integridade verificada.",
+    "N02RanquearCandidatosIR@1.0.0": "O recibo do ranqueamento. Diz se os 50 candidatos foram reduzidos ao Top 10 com integridade verificada.",
+    "N03GerarManifestoOndaIR@1.0.0": "O recibo do manifesto. Diz se o wave_manifest.json foi gerado com integridade verificada.",
+    "N04AuditarLoteIR@1.0.0": "O veredito da auditoria. Diz se os N+1 arquivos foram auditados com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: plano_descoberta.json, ranking_top10.json, wave_manifest.json, DISCOVERY_RECEIPT.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Planejamento da onda",
+      "resumo": "Prepara a onda de descoberta e verifica opcionalmente a sessão Chrome 9222.",
+      "nos": [
+        "n01_planejar_onda"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Ranqueamento",
+      "resumo": "Ranqueia 50 candidatos para o Top 10 com fórmula 30/30/20/20.",
+      "nos": [
+        "n02_ranquear_candidatos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Manifesto da onda",
+      "resumo": "Gera o wave_manifest.json com taxonomia, cores WCAG AAA e sub-lotes seguros.",
+      "nos": [
+        "n03_gerar_manifesto_onda"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Auditoria do lote",
+      "resumo": "Audita os N+1 arquivos e grava o DISCOVERY_RECEIPT.json.",
+      "nos": [
+        "n04_auditar_lote"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_planejar_onda": {
+      "leigo": "O sistema prepara a onda de descoberta e verifica opcionalmente a sessão Chrome 9222.",
+      "como": "Executa legoloop studio-discovery planejar --vertical --categoria --ancora --json, grava plano_descoberta.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Planejamento da onda feito pelo comando legoloop studio-discovery planejar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "vertical, categoria e âncora da onda.",
+        "sai": "plano_descoberta.json com o plano de descoberta."
+      },
+      "motor": {
+        "faz": "Prepara a onda de descoberta e verifica opcionalmente a sessão Chrome 9222.",
+        "onde": "comando legoloop studio-discovery planejar.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó da descoberta. Prepara a onda (vertical, categoria, âncora) e verifica opcionalmente a sessão Chrome na porta 9222.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_ranquear_candidatos": {
+      "leigo": "O sistema ranqueia 50 candidatos para o Top 10 com fórmula 30/30/20/20.",
+      "como": "Executa legoloop studio-discovery ranquear --entrada --limite 10 --json, depende de n01 e grava ranking_top10.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Ranqueamento feito pelo comando legoloop studio-discovery ranquear.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "plano_descoberta.json com os candidatos.",
+        "sai": "ranking_top10.json com os 10 melhores candidatos."
+      },
+      "motor": {
+        "faz": "Ranqueia 50 candidatos para o Top 10 e remove duplicatas.",
+        "onde": "comando legoloop studio-discovery ranquear.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó da descoberta. Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para o Top 10. Depende do planejamento (n01).",
+      "regras": "Depende de n01_planejar_onda. Gate: exit_code == 0."
+    },
+    "n03_gerar_manifesto_onda": {
+      "leigo": "O sistema gera o wave_manifest.json com taxonomia, cores WCAG AAA e sub-lotes seguros.",
+      "como": "Executa legoloop studio-discovery manifesto --entrada ranking_top10.json --saida --json, depende de n02 e grava wave_manifest.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Geração do manifesto feita pelo comando legoloop studio-discovery manifesto.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "ranking_top10.json.",
+        "sai": "wave_manifest.json com o manifesto da onda."
+      },
+      "motor": {
+        "faz": "Gera o wave_manifest.json com taxonomia, cores sRGB AAA e sub-lotes seguros.",
+        "onde": "comando legoloop studio-discovery manifesto.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da descoberta. Gera o manifesto da onda com taxonomia AC-TAXONOMY-001, cores sRGB WCAG AAA e sub-lotes de no máximo 5 especificações mais 1 sub-lote para o bastão de handoff. Depende do ranqueamento (n02).",
+      "regras": "Depende de n02_ranquear_candidatos. Gate: exit_code == 0."
+    },
+    "n04_auditar_lote": {
+      "leigo": "O sistema audita os N+1 arquivos e grava o DISCOVERY_RECEIPT.json.",
+      "como": "Executa legoloop studio-discovery auditar --dir --manifesto wave_manifest.json --json, depende de n03 e grava DISCOVERY_RECEIPT.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Auditoria do lote feita pelo comando legoloop studio-discovery auditar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "wave_manifest.json e o diretório da onda.",
+        "sai": "DISCOVERY_RECEIPT.json com o recibo da auditoria."
+      },
+      "motor": {
+        "faz": "Audita os N+1 arquivos e grava o recibo da descoberta.",
+        "onde": "comando legoloop studio-discovery auditar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n03."
+      },
+      "aprofundando": "Quarto nó da descoberta. Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json. Depende do manifesto (n03).",
+      "regras": "Depende de n03_gerar_manifesto_onda. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

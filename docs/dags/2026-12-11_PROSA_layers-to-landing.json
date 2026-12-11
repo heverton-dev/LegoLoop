@@ -1,0 +1,218 @@
+{
+  "titulo": "Landing page a partir de layers PSD, no a no",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: este eh o primeiro desenho canonico da transformacao de layers em landing page. Antes dele existia so a skill, sem Processo.",
+  "cabecalho_direita": "LegoLoop · Layers to Landing",
+  "clusters": {
+    "cluster_agentic": "Equipe de agentes de landing",
+    "cluster_deterministic": "Equipe de scripts de gate"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "A equipe de agentes de IA que opera em contexto esteril. Cada no produz um arquivo JSON de saida.",
+    "cluster_deterministic": "O sexto no roda um script Python sob uv, sem LLM, e produz o arquivo out/06_gauntlet.json."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01IngestIR@1.0.0": "O recibo da ingestao. Confirma que out/01_campaign_brief.json foi produzido.",
+    "N02E02MediaIR@1.0.0": "O recibo da otimizacao de midia. Confirma que out/02_media.json foi produzido.",
+    "N03E03LandingIR@1.0.0": "O recibo da configuracao da landing. Confirma que out/03_landing.json foi produzido.",
+    "N04E04BackendIR@1.0.0": "O recibo do backend. Confirma que out/04_backend.json foi produzido.",
+    "N05E05SwarmIR@1.0.0": "O recibo do swarm. Confirma que out/05_swarm.json foi produzido.",
+    "N06E06GauntletIR@1.0.0": "O recibo do gate. Confirma que out/06_gauntlet.json foi produzido com exit_code igual a zero."
+  },
+  "decisoes": [
+    {
+      "titulo": "Seis ondas, uma por no",
+      "texto": "Os nos formam uma cadeia linear. Cada no so comeca depois que o anterior entrega seu arquivo JSON."
+    },
+    {
+      "titulo": "Gate deterministico no último no",
+      "texto": "O sexto no roda um script Python sob uv, sem LLM, e exige exit_code igual a zero em out/06_gauntlet.json."
+    }
+  ],
+  "regras_globais": [
+    "Os cinco primeiros nos sao do tipo skill, o sexto e do tipo script.",
+    "A porta de qualidade de cada no confere a existencia do arquivo JSON e o padrao de abertura de chaves ou colchetes.",
+    "O gate do sexto no exige a saída exit_code igual a zero."
+  ],
+  "limite": "O gerador confere a existencia dos arquivos JSON e o padrao de saida. Ele não julga se a landing page fica bonita. Essa conferencia eh humana.",
+  "etapas": [
+    {
+      "secao": "SECAO 02 · ETAPA 1",
+      "titulo": "Ingestao",
+      "resumo": "Coleta as layers e o contrato da campanha.",
+      "nos": [
+        "n01_e01_ingest"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 2",
+      "titulo": "Midia",
+      "resumo": "Otimiza as imagens WebP e define o palco unificado.",
+      "nos": [
+        "n02_e02_media"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 3",
+      "titulo": "Landing",
+      "resumo": "Configura o frontend da landing com contraste AAA.",
+      "nos": [
+        "n03_e03_landing"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 4",
+      "titulo": "Backend",
+      "resumo": "Cria o backend Go, o Studio Admin e o servidor MCP nativo.",
+      "nos": [
+        "n04_e04_backend"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 5",
+      "titulo": "Swarm",
+      "resumo": "Gera o Dockerfile e o docker-stack.yml para o Launcher.",
+      "nos": [
+        "n05_e05_swarm"
+      ]
+    },
+    {
+      "secao": "SECAO 02 · ETAPA 6",
+      "titulo": "Gate e entrega",
+      "resumo": "Roda o gate deterministico e entrega o preview e o zip para o VPS.",
+      "nos": [
+        "n06_e06_gauntlet"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_e01_ingest": {
+      "leigo": "O primeiro no coleta as layers exportadas de PSD e o contrato da campanha em um breve JSON.",
+      "como": "O no e01_ingest produz out/01_campaign_brief.json. Sem dependencias, roda na onda 0. O contrato de saída eh N01E01IngestIR@1.0.0. A porta de qualidade confere que o arquivo existe e começa com chaves ou colchetes.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e o arquivo manifest.json. A referencia e skills/legoloop-layers-to-landing. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo manifest.json com as layers.",
+        "sai": "O arquivo out/01_campaign_brief.json."
+      },
+      "motor": {
+        "faz": "Coleta as layers e o contrato da campanha.",
+        "onde": "out/01_campaign_brief.json",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por gate de arquivo."
+      },
+      "gate": "O arquivo out/01_campaign_brief.json existe e começa com chaves ou colchetes.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o manifest.json, a ingestao não tem entrada."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n02_e02_media": {
+      "leigo": "O segundo no otimiza as imagens em WebP e define o palco unificado de 960 por 835 pixels.",
+      "como": "O no e02_media produz out/02_media.json. Depende de n01_e01_ingest, roda na onda 1. O contrato de saída eh N02E02MediaIR@1.0.0. A porta de qualidade confere que o arquivo existe e começa com chaves ou colchetes.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e out/01_campaign_brief.json. A referencia e skills/legoloop-layers-to-landing. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo out/01_campaign_brief.json.",
+        "sai": "O arquivo out/02_media.json."
+      },
+      "motor": {
+        "faz": "Otimiza as imagens WebP e define o palco unificado.",
+        "onde": "out/02_media.json",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por gate de arquivo."
+      },
+      "gate": "O arquivo out/02_media.json existe e começa com chaves ou colchetes.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o breve da campanha, não ha otimizacao de midia."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n03_e03_landing": {
+      "leigo": "O terceiro no configura o frontend da landing page com contraste AAA.",
+      "como": "O no e03_landing produz out/03_landing.json. Depende de n02_e02_media, roda na onda 2. O contrato de saída eh N03E03LandingIR@1.0.0. A porta de qualidade confere que o arquivo existe e começa com chaves ou colchetes.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e out/01_campaign_brief.json e out/02_media.json. A referencia e skills/legoloop-layers-to-landing. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo out/02_media.json.",
+        "sai": "O arquivo out/03_landing.json."
+      },
+      "motor": {
+        "faz": "Configura o frontend da landing com contraste AAA.",
+        "onde": "out/03_landing.json",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por gate de arquivo."
+      },
+      "gate": "O arquivo out/03_landing.json existe e começa com chaves ou colchetes.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem a midia otimizada, não ha configuracao da landing."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n04_e04_backend": {
+      "leigo": "O quarto no cria o backend em Go, o Studio Admin e o servidor MCP nativo.",
+      "como": "O no e04_backend produz out/04_backend.json. Depende de n03_e03_landing, roda na onda 3. O contrato de saída eh N04E04BackendIR@1.0.0. A porta de qualidade confere que o arquivo existe e começa com chaves ou colchetes.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e out/03_landing.json. A referencia e skills/legoloop-layers-to-landing. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo out/03_landing.json.",
+        "sai": "O arquivo out/04_backend.json."
+      },
+      "motor": {
+        "faz": "Cria o backend Go, o Studio Admin e o servidor MCP nativo.",
+        "onde": "out/04_backend.json",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por gate de arquivo."
+      },
+      "gate": "O arquivo out/04_backend.json existe e começa com chaves ou colchetes.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem a configuracao da landing, não ha backend."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n05_e05_swarm": {
+      "leigo": "O quinto no gera o Dockerfile e o docker-stack.yml para o Launcher.",
+      "como": "O no e05_swarm produz out/05_swarm.json. Depende de n04_e04_backend, roda na onda 4. O contrato de saída eh N05E05SwarmIR@1.0.0. A porta de qualidade confere que o arquivo existe e começa com chaves ou colchetes.",
+      "aprofundando": "O no eh do tipo skill, com complexidade cognitiva media. O contexto de entrada e out/04_backend.json. A referencia e skills/legoloop-layers-to-landing. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo out/04_backend.json.",
+        "sai": "O arquivo out/05_swarm.json."
+      },
+      "motor": {
+        "faz": "Gera o Dockerfile e o docker-stack.yml.",
+        "onde": "out/05_swarm.json",
+        "como": "Roda via adaptador de tempo de execução do LegoLoop, verificado por gate de arquivo."
+      },
+      "gate": "O arquivo out/05_swarm.json existe e começa com chaves ou colchetes.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o backend, não ha pacote swarm."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    },
+    "n06_e06_gauntlet": {
+      "leigo": "O sexto no roda o gate deterministico e entrega o preview e o zip para o VPS.",
+      "como": "O no e06_gauntlet produz out/06_gauntlet.json. Depende de n05_e05_swarm, roda na onda 5. O contrato de saída eh N06E06GauntletIR@1.0.0. A porta de qualidade confere que o arquivo existe e contem exit_code igual a zero. O comando roda uv run python -I com o script gauntlet_validate.py.",
+      "aprofundando": "O no eh do tipo script, de cluster deterministico, sem LLM. O contexto de entrada e out/05_swarm.json. A referencia e skills/legoloop-layers-to-landing. O linter declarado no DAG e taxlinter.",
+      "exemplo": {
+        "entra": "O arquivo out/05_swarm.json.",
+        "sai": "O arquivo out/06_gauntlet.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Roda o gate deterministico e entrega o preview e o zip.",
+        "onde": "skills/legoloop-layers-to-landing/scripts/gauntlet_validate.py",
+        "como": "Roda via uv run python -I, sem LLM."
+      },
+      "gate": "O arquivo out/06_gauntlet.json existe e contem exit_code igual a zero.",
+      "atual": "O no ja existia na skill. Agora e um no canonico da DAG v5 com contrato de saida.",
+      "atencao": [
+        "Sem o swarm, o gate não tem entrada."
+      ],
+      "regras": "Nenhum linter declarado alem do taxlinter do DAG.",
+      "linters": "taxlinter (declarado no DAG)."
+    }
+  }
+}

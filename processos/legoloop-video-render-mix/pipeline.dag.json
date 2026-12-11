@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "legenda.srt",
-        "gate": "file_exists('legenda.srt')"
+        "gate": "prompt('Você aprova o vídeo renderizado?')"
       },
       "routing": {
         "mode": "manual",

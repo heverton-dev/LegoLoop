@@ -1,0 +1,119 @@
+{
+  "dag_version": "5.0",
+  "slug": "legoloop-layers-to-landing",
+  "name": "LegoLoop Layers-to-Landing Pipeline",
+  "portability": "harness-agnostic / agent-agnostic",
+  "governance": {
+    "token_budget_per_node": "2k-5k",
+    "circuit_breaker": "andon_cord_jidoka",
+    "verification": [
+      "deterministic_static_gates",
+      "wcag_aaa_math_gate",
+      "visual_inspection"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "N1_INGEST_LAYERS",
+      "role": "Ingestao de PSD/Layers e Contrato de Campanha",
+      "depends_on": [],
+      "consumes": [
+        "layers_dir_or_cloud_folder",
+        "domain",
+        "whatsapp",
+        "admin_credentials"
+      ],
+      "produces": [
+        "raw_layers_dir",
+        "campaign_brief.json"
+      ],
+      "gate": "Todas as camadas PNG + manifest.json verificadas e textos 100% fundamentados nas artes."
+    },
+    {
+      "id": "N2_PREPARE_MEDIA",
+      "role": "Otimizacao WebP e Palco Unificado 960x835",
+      "depends_on": [
+        "N1_INGEST_LAYERS"
+      ],
+      "consumes": [
+        "raw_layers_dir"
+      ],
+      "produces": [
+        "web/assets/*.webp",
+        "web/assets/favicon.png",
+        "web/favicon.ico",
+        "web/assets/og-cover.jpg"
+      ],
+      "gate": "Palco 960x835 alinhado sem sobreposicao e favicon full-bleed gerado."
+    },
+    {
+      "id": "N3_BUILD_CONFIG_AND_LANDING",
+      "role": "Config Dinamica + Frontend Zero-Shift WCAG AAA",
+      "depends_on": [
+        "N2_PREPARE_MEDIA"
+      ],
+      "consumes": [
+        "campaign_brief.json",
+        "web/assets/*"
+      ],
+      "produces": [
+        "web/site-config.json",
+        "web/index.html"
+      ],
+      "gate": "WCAG AAA >= 7.0:1, zero travessoes, anti-orfas >= 3 palavras, simetria mobile <= 767px, marquee infinito, LGPD e lead obrigatorio."
+    },
+    {
+      "id": "N4_BUILD_ADMIN_AND_MCP",
+      "role": "Backend Go + Super Admin Studio + Servidor MCP Nativo",
+      "depends_on": [
+        "N3_BUILD_CONFIG_AND_LANDING"
+      ],
+      "consumes": [
+        "web/site-config.json",
+        "web/index.html"
+      ],
+      "produces": [
+        "main.go",
+        "mcp.go",
+        "go.mod",
+        "web/admin.html"
+      ],
+      "gate": "Go stdlib CGO_ENABLED=0 limpo, credenciais isoladas <APP>_ADMIN_*, migracao automatica de /data, /studio-admin 4 abas e POST /mcp JSON-RPC 2.0."
+    },
+    {
+      "id": "N5_BUILD_SWARM_STACK",
+      "role": "Manifesto Docker Swarm + Traefik",
+      "depends_on": [
+        "N4_BUILD_ADMIN_AND_MCP"
+      ],
+      "consumes": [
+        "main.go",
+        "mcp.go",
+        "go.mod",
+        "domain"
+      ],
+      "produces": [
+        "Dockerfile",
+        "docker-stack.yml",
+        ".env.example",
+        "README.md"
+      ],
+      "gate": "docker-stack.yml presente com network_conexao, websecure, letsencryptresolver, healthcheck e ausencia de docker-compose.yml."
+    },
+    {
+      "id": "N6_GAUNTLET_PACKAGE",
+      "role": "Gauntlet Deterministico e Empacotamento Duplo",
+      "depends_on": [
+        "N5_BUILD_SWARM_STACK"
+      ],
+      "consumes": [
+        "vps_build/*"
+      ],
+      "produces": [
+        "output/<app>-preview.html",
+        "output/<app>-vps.zip"
+      ],
+      "gate": "scripts/gauntlet_validate.py retorna exit code 0 e entrega sem senhas em texto puro."
+    }
+  ]
+}

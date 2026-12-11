@@ -1,0 +1,14 @@
+{
+  "versao_manifesto": "1.0",
+  "titulo": "Extração de Camadas PSD: processo LegoLoop de ponta a ponta",
+  "nome_base": "2026-12-11_LIVRO_LEGOLOOP_LAYERS_EXTRACT",
+  "pasta_partes": "partes",
+  "partes": [
+    "00-frontmatter.md",
+    "01-macro-visao-geral.md",
+    "02-micro-nos-e-validacao.md"
+  ],
+  "revisoes": [],
+  "hash_fonte": "layers-extract-v1",
+  "ultima_compilacao": "2026-12-11"
+}

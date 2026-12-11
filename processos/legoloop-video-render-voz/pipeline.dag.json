@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "timings.json",
-        "gate": "file_exists('timings.json')"
+        "gate": "prompt('Você aprova o áudio gerado?')"
       },
       "routing": {
         "mode": "manual",

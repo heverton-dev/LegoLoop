@@ -1,0 +1,156 @@
+{
+  "titulo": "Concepção e alinhamento de intenção explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de concepção",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico.",
+    "cluster_human": "Aprovação humana com hash fixado"
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01EntrevistaSocraticaIR@1.0.0": "O recibo da entrevista. Diz se a entrevista socrática foi conduzida com integridade verificada.",
+    "N02InterviewGravadaIR@1.0.0": "O recibo da gravação. Diz se a entrevista e o Espelho Canônico foram persistidos com integridade verificada.",
+    "N03MaterializarIntentIR@1.0.0": "O recibo da materialização. Diz se a INTENT canônica foi gravada com integridade verificada.",
+    "N04StopGate01IR@1.0.0": "O veredito da aprovação. Diz se o humano aprovou a INTENT com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n04",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/intents/${DATA}_INTERVIEW_${TEMA}.md, docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md, docs/intents/${DATA}_INTENT_${TEMA}.md, docs/intents/${DATA}_INTENT_APROVADA_${TEMA}.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Entrevista socrática",
+      "resumo": "Conduz a entrevista investigativa até confiança maior ou igual a 95% com Espelho Canônico.",
+      "nos": [
+        "n01_entrevista_socratica"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Gravar a entrevista",
+      "resumo": "Persiste a entrevista e consolida o Espelho Canônico em registro.",
+      "nos": [
+        "n02_interview_gravada"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Materializar a INTENT",
+      "resumo": "Gera a INTENT canônica em docs/intents/ a partir do Espelho Canônico.",
+      "nos": [
+        "n03_materializar_intent"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Stop-Gate 01",
+      "resumo": "Uma pessoa aprova ou rejeita a INTENT materializada.",
+      "nos": [
+        "n04_stop_gate_01"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_entrevista_socratica": {
+      "leigo": "O sistema conduz uma entrevista socrática com o usuário até atingir confiança de pelo menos 95% na intenção.",
+      "como": "Executa legoloop fabricar entrevista iniciar, lê o contexto do projeto e grava docs/intents/${DATA}_INTERVIEW_${TEMA}.md.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Entrevista socrática feita pelo comando legoloop fabricar entrevista iniciar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "ideia inicial do usuário em linguagem natural.",
+        "sai": "docs/intents/AAAA-MM-DD_INTERVIEW_TEMA.md com a entrevista gravada."
+      },
+      "motor": {
+        "faz": "Conduz a entrevista socrática e grava o contexto da sessão.",
+        "onde": "comando legoloop fabricar entrevista iniciar.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó da concepção. Conduz o diálogo investigativo socrático e consolida o espelho. Requer confiança de pelo menos 95% antes de seguir.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_interview_gravada": {
+      "leigo": "O sistema grava a entrevista no cofre e consolida o Espelho Canônico em registro.",
+      "como": "Executa o nó agêntico estéril, recebe docs/intents/${DATA}_INTERVIEW_${TEMA}.md e grava docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md.",
+      "gate": "O arquivo docs/intents/${DATA}_ESPELHO_CANONICO_${TEMA}.md existe.",
+      "atual": "Gravação da entrevista feita pelo nó de engenharia estéril.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "docs/intents/AAAA-MM-DD_INTERVIEW_TEMA.md.",
+        "sai": "docs/intents/AAAA-MM-DD_ESPELHO_CANONICO_TEMA.md com o espelho consolidado."
+      },
+      "motor": {
+        "faz": "Grava a entrevista e consolida o Espelho Canônico.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n01."
+      },
+      "aprofundando": "Segundo nó da concepção. Consolida o Espelho Canônico com resultado esperado, quem se beneficia, por que agora, critério de sucesso, restrições e fora de escopo. Depende da entrevista (n01).",
+      "regras": "Depende de n01_entrevista_socratica. Gate: file_exists do Espelho Canônico. Linter taxlinter."
+    },
+    "n03_materializar_intent": {
+      "leigo": "O sistema gera a INTENT canônica em docs/intents/ a partir do Espelho Canônico.",
+      "como": "Executa legoloop fabricar entrevista intent, depende de n02 e grava docs/intents/${DATA}_INTENT_${TEMA}.md.",
+      "gate": "O arquivo docs/intents/${DATA}_INTENT_${TEMA}.md existe.",
+      "atual": "Materialização da INTENT feita pelo comando legoloop fabricar entrevista intent.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "docs/intents/AAAA-MM-DD_ESPELHO_CANONICO_TEMA.md.",
+        "sai": "docs/intents/AAAA-MM-DD_INTENT_TEMA.md com a INTENT materializada."
+      },
+      "motor": {
+        "faz": "Materializa a INTENT em docs/intents/ a partir do Espelho Canônico.",
+        "onde": "comando legoloop fabricar entrevista intent.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da concepção. Sintetiza o documento INTENT com nome datado a partir do Espelho Canônico. Depende da gravação (n02).",
+      "regras": "Depende de n02_interview_gravada. Gate: file_exists da INTENT."
+    },
+    "n04_stop_gate_01": {
+      "leigo": "Uma pessoa vê a INTENT materializada e aprova ou rejeita antes de qualquer outra etapa.",
+      "como": "Para e espera a aprovação humana explícita da INTENT. Se aprovado, grava docs/intents/${DATA}_INTENT_APROVADA_${TEMA}.md.",
+      "gate": "A pessoa responde sim à pergunta de aprovação da INTENT.",
+      "atual": "Stop-Gate humano de aprovação da INTENT.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "docs/intents/AAAA-MM-DD_INTENT_TEMA.md.",
+        "sai": "docs/intents/AAAA-MM-DD_INTENT_APROVADA_TEMA.md com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Mostra a INTENT à pessoa e registra a decisão de aprovação.",
+        "onde": "Fora do sistema: a pessoa responde pelo terminal ou pela tela.",
+        "como": "O orquestrador pausa e retoma somente após a resposta explícita, depois de n03."
+      },
+      "aprofundando": "Quarto nó da concepção. Parada humana (Stop-Gate) com hash fixado. Depende da materialização (n03). Sem aprovação, SPEC, PLAN ou execução não começam.",
+      "regras": "Depende de n03_materializar_intent. Gate: confirmação explícita da pessoa."
+    }
+  },
+  "glossario": {}
+}

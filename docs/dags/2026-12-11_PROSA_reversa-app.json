@@ -1,0 +1,126 @@
+{
+  "titulo": "Engenharia reversa de app explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de engenharia reversa de app",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ClassificarEInventariarIR@1.0.0": "O recibo da classificação e inventário. Diz se o alvo foi classificado e o inventário integral SHA-256 foi coletado com integridade verificada.",
+    "N02AprofundarEvidenciasIR@1.0.0": "O recibo do aprofundamento de evidências. Diz se a matriz de paridade foi gerada com integridade verificada.",
+    "N03ValidarGatesParidadeIR@1.0.0": "O veredito dos gates de paridade. Diz se a leitura integral, zero casca e a quebra de vendor-lock foram validadas com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: FILE_INVENTORY.json, EVIDENCE_ENVELOPE.json, PARITY_MATRIX.json, EVIDENCE_ENVELOPE.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Classificar e inventariar",
+      "resumo": "Executa o Gate 1 e a extração determinística via Craft Anything CLI com inventário integral SHA-256.",
+      "nos": [
+        "n01_classificar_e_inventariar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprofundar evidências",
+      "resumo": "Aprofunda evidências rastreáveis via Craft CLI, Ghidra e MCP REA.",
+      "nos": [
+        "n02_aprofundar_evidencias"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Validar gates de paridade",
+      "resumo": "Executa o Gate 2 e o Gate 3: leitura integral, zero casca e prova de quebra de vendor-lock.",
+      "nos": [
+        "n03_validar_gates_paridade"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_classificar_e_inventariar": {
+      "leigo": "O sistema classifica o alvo de engenharia reversa e faz o inventário integral dos arquivos com SHA-256.",
+      "como": "Executa legoloop studio-apps preparar-onda --onda --json, coleta FILE_INVENTORY.json integral e grava EVIDENCE_ENVELOPE.json.",
+      "gate": "O arquivo EVIDENCE_ENVELOPE.json existe.",
+      "atual": "Gate 1 e extração determinística feita pelo comando legoloop studio-apps preparar-onda.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "O alvo (repositório, binário, APK, Electron, Tauri, imagem ou URL).",
+        "sai": "EVIDENCE_ENVELOPE.json com o inventário integral SHA-256."
+      },
+      "motor": {
+        "faz": "Classifica o alvo deterministicamente e grava o envelope de evidências.",
+        "onde": "comando legoloop studio-apps preparar-onda.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Gate 1 da engenharia reversa profunda. Classifica o alvo, coleta o inventário integral SHA-256 e chama craft-anything-cli sem gastar tokens de LLM.",
+      "regras": "Gate 1 com base legal (software próprio, interoperabilidade de licença ou pesquisa autorizada). Gate: file_exists de EVIDENCE_ENVELOPE.json."
+    },
+    "n02_aprofundar_evidencias": {
+      "leigo": "O sistema aprofunda as evidências rastreáveis com Craft CLI, Ghidra e MCP REA.",
+      "como": "Executa o nó agêntico estéril, recebe EVIDENCE_ENVELOPE.json e grava PARITY_MATRIX.json.",
+      "gate": "O arquivo PARITY_MATRIX.json existe.",
+      "atual": "Análise profunda feita pelo nó de engenharia reversa com Ghidra e MCP REA.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "EVIDENCE_ENVELOPE.json com as evidências rastreadas.",
+        "sai": "PARITY_MATRIX.json com a matriz de paridade."
+      },
+      "motor": {
+        "faz": "Aprofunda evidências rastreáveis com Craft CLI, Ghidra e MCP REA.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n01."
+      },
+      "aprofundando": "Análise profunda com evidências rastreáveis. Preenche PARITY_MATRIX.json usando Craft CLI, Ghidra e MCP REA. Depende da extração (n01).",
+      "regras": "Depende de n01_classificar_e_inventariar. Gate: file_exists de PARITY_MATRIX.json. Linter taxlinter."
+    },
+    "n03_validar_gates_paridade": {
+      "leigo": "O sistema executa os gates estritos de leitura integral, zero casca e prova de quebra de vendor-lock.",
+      "como": "Executa go test -count=1 ./internal/reversa, depende de n02 e grava out/reversa_veredito.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Validação de gates de paridade feita pelo teste de unidade de engenharia reversa.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "EVIDENCE_ENVELOPE.json e PARITY_MATRIX.json.",
+        "sai": "out/reversa_veredito.json com o veredito dos gates de paridade."
+      },
+      "motor": {
+        "faz": "Executa a leitura integral, zero casca e prova de quebra de vendor-lock.",
+        "onde": "teste de unidade em internal/reversa.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Gate 2 e Gate 3 estritos. Valida leitura cem por cento, zero casca e prova de quebra de vendor-lock. Depende da análise profunda (n02).",
+      "regras": "Depende de n02_aprofundar_evidencias. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

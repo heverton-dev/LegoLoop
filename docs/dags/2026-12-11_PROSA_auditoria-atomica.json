@@ -1,0 +1,180 @@
+{
+  "titulo": "Auditoria atômica explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de auditoria atômica",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01DissecaoIR@1.0.0": "O recibo da dissecação. Diz se o alvo foi dissecado com integridade verificada.",
+    "N02E02LacunasIR@1.0.0": "O recibo das lacunas. Diz se as lacunas do alvo foram listadas com integridade verificada.",
+    "N03E03TicketsIR@1.0.0": "O recibo dos tickets. Diz se os tickets das lacunas foram gerados com integridade verificada.",
+    "N04E04RefatoracaoIR@1.0.0": "O recibo da refatoração. Diz se a refatoração sugerida foi registrada com integridade verificada.",
+    "N05E05VereditoIR@1.0.0": "O veredito da auditoria. Diz se o veredito binário com evidências foi emitido com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('out/01_dissecao.md') && word_count('out/01_dissecao.md') >= 30 && !has_pattern('out/01_dissecao.md', '\\{\\{')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/01_dissecao.md, out/02_lacunas.md, out/03_tickets.md, out/04_refatoracao.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Dissecar o alvo",
+      "resumo": "Disseca o alvo da auditoria.",
+      "nos": [
+        "n01_e01_dissecao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Listar lacunas",
+      "resumo": "Lista as lacunas do alvo.",
+      "nos": [
+        "n02_e02_lacunas"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Gerar tickets",
+      "resumo": "Gera os tickets das lacunas.",
+      "nos": [
+        "n03_e03_tickets"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Sugerir refatoração",
+      "resumo": "Sugere a refatoração do alvo.",
+      "nos": [
+        "n04_e04_refatoracao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Emitir veredito",
+      "resumo": "Emite o veredito binário com evidências.",
+      "nos": [
+        "n05_e05_veredito"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_e01_dissecao": {
+      "leigo": "O sistema disseca o alvo da auditoria.",
+      "como": "Executa a Skill de auditoria atômica, grava out/01_dissecao.md.",
+      "gate": "O arquivo out/01_dissecao.md existe, tem pelo menos 30 palavras e não contém placeholders {{ }}.",
+      "atual": "Dissecação feita pela Skill legoloop-auditoria-atomica.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "alvo da auditoria.",
+        "sai": "out/01_dissecao.md com a dissecação do alvo."
+      },
+      "motor": {
+        "faz": "Disseca o alvo da auditoria.",
+        "onde": "skills/legoloop-auditoria-atomica (a Skill do processo).",
+        "como": "O orquestrador consome a Skill e grava o artefato de saída."
+      },
+      "aprofundando": "Primeiro nó da auditoria atômica. Disseca o alvo com critério binário e grava o relatório de dissecação.",
+      "regras": "Execução agêntica em contexto estéril. Gate: arquivo existe, contagem de palavras >= 30 e sem placeholders. Linter taxlinter."
+    },
+    "n02_e02_lacunas": {
+      "leigo": "O sistema lista as lacunas do alvo.",
+      "como": "Executa a Skill de auditoria atômica, depende de n01 e grava out/02_lacunas.md.",
+      "gate": "O arquivo out/02_lacunas.md existe, tem pelo menos 30 palavras e não contém placeholders {{ }}.",
+      "atual": "Listagem de lacunas feita pela Skill legoloop-auditoria-atomica.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "out/01_dissecao.md.",
+        "sai": "out/02_lacunas.md com as lacunas do alvo."
+      },
+      "motor": {
+        "faz": "Lista as lacunas do alvo.",
+        "onde": "skills/legoloop-auditoria-atomica (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n01."
+      },
+      "aprofundando": "Segundo nó da auditoria atômica. Lista as lacunas identificadas na dissecação. Depende da dissecação (n01).",
+      "regras": "Depende de n01_e01_dissecao. Gate: arquivo existe, contagem de palavras >= 30 e sem placeholders. Linter taxlinter."
+    },
+    "n03_e03_tickets": {
+      "leigo": "O sistema gera os tickets das lacunas.",
+      "como": "Executa a Skill de auditoria atômica, depende de n02 e grava out/03_tickets.md.",
+      "gate": "O arquivo out/03_tickets.md existe, tem pelo menos 30 palavras e não contém placeholders {{ }}.",
+      "atual": "Geração de tickets feita pela Skill legoloop-auditoria-atomica.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "out/02_lacunas.md.",
+        "sai": "out/03_tickets.md com os tickets das lacunas."
+      },
+      "motor": {
+        "faz": "Gera os tickets das lacunas.",
+        "onde": "skills/legoloop-auditoria-atomica (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n02."
+      },
+      "aprofundando": "Terceiro nó da auditoria atômica. Gera tickets a partir das lacunas listadas. Depende das lacunas (n02).",
+      "regras": "Depende de n02_e02_lacunas. Gate: arquivo existe, contagem de palavras >= 30 e sem placeholders. Linter taxlinter."
+    },
+    "n04_e04_refatoracao": {
+      "leigo": "O sistema sugere a refatoração do alvo.",
+      "como": "Executa a Skill de auditoria atômica, depende de n03 e grava out/04_refatoracao.md.",
+      "gate": "O arquivo out/04_refatoracao.md existe, tem pelo menos 30 palavras e não contém placeholders {{ }}.",
+      "atual": "Sugestão de refatoração feita pela Skill legoloop-auditoria-atomica.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "out/03_tickets.md.",
+        "sai": "out/04_refatoracao.md com a sugestão de refatoração."
+      },
+      "motor": {
+        "faz": "Sugere a refatoração do alvo.",
+        "onde": "skills/legoloop-auditoria-atomica (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n03."
+      },
+      "aprofundando": "Quarto nó da auditoria atômica. Sugere a refatoração do alvo com base nos tickets. Depende dos tickets (n03).",
+      "regras": "Depende de n03_e03_tickets. Gate: arquivo existe, contagem de palavras >= 30 e sem placeholders. Linter taxlinter."
+    },
+    "n05_e05_veredito": {
+      "leigo": "O sistema emite o veredito binário com evidências.",
+      "como": "Executa a Skill de auditoria atômica, depende de n04 e grava out/05_veredito.md.",
+      "gate": "O arquivo out/05_veredito.md existe, tem pelo menos 30 palavras e não contém placeholders {{ }}.",
+      "atual": "Veredito emitido pela Skill legoloop-auditoria-atomica.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "out/04_refatoracao.md.",
+        "sai": "out/05_veredito.md com o veredito binário e as evidências."
+      },
+      "motor": {
+        "faz": "Emite o veredito binário com evidências.",
+        "onde": "skills/legoloop-auditoria-atomica (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n04."
+      },
+      "aprofundando": "Quinto nó da auditoria atômica. Emite o veredito binário com as evidências da auditoria. Depende da refatoração (n04).",
+      "regras": "Depende de n04_e04_refatoracao. Gate: arquivo existe, contagem de palavras >= 30 e sem placeholders. Linter taxlinter."
+    }
+  },
+  "glossario": {}
+}

@@ -1,0 +1,186 @@
+{
+  "titulo": "Publicação limpa no GitHub explicada nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparação: este é o primeiro desenho canônico da publicação. Antes dele existia a skill clean-github-publisher, fora do LegoLoop e sem Processo.",
+  "cabecalho_direita": "LegoLoop · Publicação limpa no GitHub",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que só executa scripts. Não há agente de IA decidindo nada. Cada nó roda um programa Python e escreve um arquivo de resposta.",
+    "cluster_human": "Uma pessoa lê o resumo da auditoria e aprova o hash. Sem essa aprovação nada é enviado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01ClassificarIR@1.0.0": "O recibo da classificação. Lista quantos arquivos são essenciais, quais precisam de limpeza e quais são só locais.",
+    "N02E02IsolarIR@1.0.0": "O recibo do isolamento. Diz o que saiu do índice do Git e se o arquivo de exemplo das variáveis foi criado.",
+    "N03E03AuditarIR@1.0.0": "O veredito da auditoria. Traz a lista de bloqueios e avisos e o hash que identifica o conjunto de arquivos.",
+    "N04E04SalaLimpaIR@1.0.0": "O veredito da sala limpa. Diz se a cópia só com arquivos publicáveis passa nas verificações.",
+    "N05E05AprovarHashIR@1.0.0": "A decisão humana. Registra que a pessoa viu o hash e autorizou o envio.",
+    "N06E06PublicarIR@1.0.0": "O recibo da publicação. Traz o commit criado, o remoto e o hash que foi conferido antes do envio."
+  },
+  "decisoes": [
+    {
+      "titulo": "Isolar sem apagar",
+      "texto": "O isolamento tira os arquivos locais do índice do Git e os esconde no .gitignore. Nenhum arquivo some do disco. O trabalho local fica intacto."
+    },
+    {
+      "titulo": "Hash preso à aprovação",
+      "texto": "A pessoa aprova um hash, não uma impressão geral. Se qualquer arquivo mudar depois da aprovação, o hash muda e o envio recusa."
+    },
+    {
+      "titulo": "Histórico sujo pede snapshot",
+      "texto": "Limpar o presente não apaga o passado. Se o histórico já vazou segredo, a auditoria reprova. A saída é girar as credenciais ou publicar um histórico novo, só com arquivos limpos."
+    },
+    {
+      "titulo": "Script de Python, não de Go",
+      "texto": "O portão usa só a biblioteca padrão do Python e roda em qualquer máquina. O porte para Go fica como melhoria futura."
+    }
+  ],
+  "regras_globais": [
+    "Nunca apagar arquivo do disco.",
+    "Nunca enviar ao remoto sem o hash aprovado e conferido.",
+    "No máximo 3 ciclos de correção na auditoria.",
+    "Nunca usar force push nem pular verificações sem pedido explícito.",
+    "Nunca imprimir o valor de um segredo achado."
+  ],
+  "limite": "A auditoria acha padrões conhecidos de segredo e de caminho local. Ela não acha um segredo com formato novo. A leitura humana do resumo continua necessária.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Separar",
+      "resumo": "Descobre o que é código do projeto e o que é arquivo local. Depois tira o local do caminho sem apagar nada.",
+      "nos": ["n01_e01_classificar", "n02_e02_isolar"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Auditar",
+      "resumo": "Procura segredo, caminho local e vazamento no histórico. Depois prova que a cópia limpa compila.",
+      "nos": ["n03_e03_auditar", "n04_e04_sala_limpa"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Publicar",
+      "resumo": "Uma pessoa aprova o hash. O sistema confere o hash e envia.",
+      "nos": ["n05_e05_aprovar_hash", "n06_e06_publicar"]
+    }
+  ],
+  "nos": {
+    "n01_e01_classificar": {
+      "leigo": "O sistema olha a pasta do projeto e separa o que deve subir do que deve ficar só na sua máquina.",
+      "como": "O script percorre a pasta, ignorando .git e node_modules. Cada arquivo cai em um de três grupos: essencial, a sanitizar (o .env, que tem segredos) ou local (pastas de agente, logs, chaves). Ele não muda nada. Ele só conta e lista.",
+      "aprofundando": "A regra de classificação é a mesma da auditoria: pastas como .claude e .cursor, arquivos como *.pem, *.log e .env. O campo tem_env_sem_exemplo avisa quando existe .env mas não existe .env.example. A resposta vai para out/01_classificacao.json.",
+      "exemplo": {
+        "entra": "Uma pasta com src/app.py, README.md, .env, run.log e .claude/regra.md.",
+        "sai": "Um arquivo 01_classificacao.json com 3 essenciais, .env a sanitizar, 2 locais e exit_code 0."
+      },
+      "motor": {
+        "faz": "Percorre a pasta e classifica cada arquivo pelas regras de exclusão.",
+        "onde": "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "como": "Subcomando classificar, rodado pelo uv. Python puro."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a separação era feita a olho pelo agente. Agora é um script que gera a lista.",
+      "atencao": ["Este nó não altera nada. Ele só lê."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02_isolar": {
+      "leigo": "O sistema esconde do Git os arquivos locais, mas deixa todos eles no seu computador.",
+      "como": "O script acrescenta ao .gitignore um grupo de regras bem marcado, uma vez só. Depois roda git rm --cached nos arquivos locais que o Git já acompanhava. Se existir .env sem .env.example, ele cria o exemplo com os nomes das variáveis e valores falsos.",
+      "aprofundando": "O git rm --cached tira o arquivo só do índice. O arquivo continua no disco. O grupo de regras tem marcas de início e fim, por isso rodar de novo não duplica nada. Sem a opção --aplicar o script só mostra o plano.",
+      "exemplo": {
+        "entra": "O mesmo projeto, com .env, run.log e .claude já acompanhados pelo Git.",
+        "sai": "Os três fora do índice, ainda no disco, um .gitignore novo e um .env.example com API_KEY=your_api_key_here."
+      },
+      "motor": {
+        "faz": "Atualiza o .gitignore, tira itens do índice e gera o .env.example.",
+        "onde": "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "como": "Subcomando isolar com a opção --aplicar."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o agente editava o .gitignore na mão. Agora o script faz de forma repetível e segura.",
+      "atencao": ["Nunca apaga arquivo do disco.", "Isolar não limpa o histórico. Quem trata o histórico é a auditoria."],
+      "regras": "Escrita só no .gitignore, no .env.example e no índice do Git.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03_auditar": {
+      "leigo": "O sistema faz uma inspeção de segurança e calcula a impressão digital dos arquivos que vão subir.",
+      "como": "O script monta a lista de arquivos que o Git publicaria. Ele reprova arquivos proibidos, segredos no texto (chaves da AWS, tokens do GitHub, chaves privadas e outros), falta de .gitignore e .env sem .env.example. Ele também varre o histórico inteiro atrás de arquivos sensíveis que já foram enviados um dia. Caminhos como C:\\Users aparecem como aviso. No fim, ele calcula o hash do conjunto.",
+      "aprofundando": "O hash (manifest_sha256) junta, em ordem, uma linha caminho:hash para cada arquivo. Mudar um byte de um arquivo muda o hash. A auditoria pode rodar até 3 ciclos: corrige, roda de novo. Se o histórico vazou, o nó reprova até haver rotação de credenciais ou snapshot.",
+      "exemplo": {
+        "entra": "O projeto já isolado, com o histórico limpo.",
+        "sai": "Um arquivo 03_auditoria.json com status PASS, nenhum bloqueio e o manifest_sha256."
+      },
+      "motor": {
+        "faz": "Procura problemas e calcula o hash do conjunto.",
+        "onde": "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "como": "Subcomando audit. Python puro e somente leitura."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a auditoria era uma lista de conferir em texto. Agora um script reprova de verdade.",
+      "atencao": ["O relatório nunca mostra o valor do segredo.", "No máximo 3 ciclos de correção."],
+      "regras": "Somente leitura. Histórico com vazamento sempre reprova.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e04_sala_limpa": {
+      "leigo": "O sistema copia só o que vai subir para uma pasta temporária e testa se aquilo funciona sozinho.",
+      "como": "O script copia os arquivos publicáveis para uma pasta temporária. Lá ele roda go vet se existir go.mod, confere a sintaxe de cada arquivo Python, confere se cada JSON abre e, se pedido, roda o build do npm. A pasta some no fim.",
+      "aprofundando": "Esta etapa prova que o projeto não depende de um arquivo que ficou de fora, como um .env ou uma pasta de agente. Se faltasse algo, o build quebraria aqui e não no GitHub.",
+      "exemplo": {
+        "entra": "O projeto auditado, com 5 arquivos publicáveis.",
+        "sai": "Um arquivo 04_sala_limpa.json com exit_code 0 e as verificações de Python e JSON aprovadas."
+      },
+      "motor": {
+        "faz": "Exporta os arquivos limpos e roda as verificações da pilha detectada.",
+        "onde": "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "como": "Subcomando clean-room."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes ninguém provava que a cópia limpa compilava. Agora o script prova.",
+      "atencao": ["O build do npm só roda com a opção --run-npm-build."],
+      "regras": "Trabalha só numa cópia temporária. O projeto original não muda.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e05_aprovar_hash": {
+      "leigo": "Uma pessoa lê o resumo e diz sim ou não. O sistema só envia o que ela viu.",
+      "como": "O agente mostra o status da auditoria, a lista de arquivos e o manifest_sha256. A pessoa responde. Se aprovar, o hash vira o valor esperado do passo seguinte. Se recusar, o Processo para.",
+      "aprofundando": "Este é um nó de parada humana. Ele não roda comando. O gate é uma pergunta. A aprovação fica presa ao hash: se um arquivo mudar depois, o passo seguinte recusa.",
+      "exemplo": {
+        "entra": "O arquivo 03_auditoria.json com status PASS e o hash.",
+        "sai": "A resposta “aprovado” com o hash copiado para a variável EXPECTED_HASH."
+      },
+      "motor": {
+        "faz": "Pergunta ao humano e registra a resposta.",
+        "onde": "Console de aprovação do agente ou do Studio.",
+        "como": "Gate do tipo prompt, sem comando."
+      },
+      "gate": "A pessoa responde sim à pergunta do gate.",
+      "atual": "Antes a aprovação era uma frase no texto da skill. Agora é um nó do Processo, com hash fixado.",
+      "atencao": ["A pessoa deve ver o hash e a lista de arquivos antes de aprovar."],
+      "regras": "Sem aprovação, nada é enviado.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e06_publicar": {
+      "leigo": "O sistema confere se nada mudou desde a aprovação e só então envia o código ao GitHub.",
+      "como": "O script recalcula o hash do disco e compara com o aprovado. Se for diferente, para e não envia nada. Se for igual, ele faz o git add e o commit e roda git push para o remoto e o ramo escolhidos. A resposta traz o commit criado.",
+      "aprofundando": "O commit só acontece depois do hash conferido. Sem a opção --push o script faz só o commit local. O script nunca usa force push.",
+      "exemplo": {
+        "entra": "O hash aprovado, o remoto origin e o ramo main.",
+        "sai": "Um arquivo 06_publicacao.json com exit_code 0, o commit e push_feito verdadeiro."
+      },
+      "motor": {
+        "faz": "Confere o hash, faz o commit e envia.",
+        "onde": "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "como": "Subcomando publicar com a opção --push."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o push era um comando solto. Agora ele só roda com o hash conferido.",
+      "atencao": ["Se o espaço de trabalho mudar após a aprovação, o envio recusa e é preciso auditar de novo.", "O remoto precisa existir e aceitar o push."],
+      "regras": "Sem force push. Sem pular verificações.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

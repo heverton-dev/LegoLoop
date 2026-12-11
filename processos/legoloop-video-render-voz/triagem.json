@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-render-voz",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-render-voz",
+      "comandos_cli": [
+        "legoloop legoloop-video-render-voz"
+      ],
+      "artefatos_ativos": [
+        "audio/voice.wav"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-render-voz",
     "etapas": [
@@ -8,41 +22,27 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_sintetizar_voz",
       "id": "n01_sintetizar_voz",
       "palavras_chave": [
         "sintese voz",
         "locucao",
         "edge-tts"
       ],
-      "slash_command": "/legoloop-video-render-voz-n01_sintetizar_voz"
+      "slash_command": "/legoloop-video-render-voz-n01_sintetizar_voz",
+      "flag_cli": "--etapa n01_sintetizar_voz"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_voz",
       "id": "n02_stop_gate_voz",
       "palavras_chave": [
         "aprovacao audio",
         "voz aprovada"
       ],
-      "slash_command": "/legoloop-video-render-voz-n02_stop_gate_voz"
+      "slash_command": "/legoloop-video-render-voz-n02_stop_gate_voz",
+      "flag_cli": "--etapa n02_stop_gate_voz"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-render-voz",
     "chat:/legoloop-video-render-voz"
-  ],
-  "processo": "legoloop-video-render-voz",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "audio/voice.wav"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-render-voz"
-      ],
-      "padrao_slug": "legoloop-video-render-voz",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

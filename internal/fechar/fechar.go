@@ -2,7 +2,6 @@ package fechar
 
 import (
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/heverton-dev/LegoLoop/internal/caminhos"
@@ -75,11 +74,11 @@ func Executar(ctx context.Context, req Request, deps Deps) (*Result, error) {
 }
 
 func executarEtapas(ctx context.Context, d *Deps, slug, canon, sessaoID string, dry bool, res *Result) {
-	runEtapa(d, res, 1, "Manual Operacional", func() (string, error) {
-		return fecharManual(d, slug)
+	runEtapa(d, res, 1, "Dossiê PDF", func() (string, error) {
+		return fecharDossie(d, slug)
 	})
-	runEtapa(d, res, 2, "Livro Didático LegoPress", func() (string, error) {
-		return fecharLivro(d, slug, canon)
+	runEtapa(d, res, 2, "Prosa do Dossiê", func() (string, error) {
+		return fecharProsa(d, slug)
 	})
 	runEtapa(d, res, 3, "Skill Canônica Universal", func() (string, error) {
 		return fecharSkill(d, canon)
@@ -120,46 +119,6 @@ func runEtapa(d *Deps, res *Result, num int, nome string, fn func() (string, err
 		Duracao:  d.Clock().Sub(t0).Milliseconds(),
 		Detalhe:  det,
 	})
-}
-
-func fecharManual(d *Deps, slug string) (string, error) {
-	return exigirManual(d.RepoDir, slug)
-}
-
-func resolverPDFLivro(dir string) string {
-	manifesto := filepath.Join(dir, "livro.json")
-	dados, err := os.ReadFile(manifesto)
-	if err != nil {
-		return filepath.Join(dir, fmt.Sprintf("%s.pdf", filepath.Base(dir)))
-	}
-	var m struct {
-		NomeBase  string `json:"nome_base"`
-		OutputPDF string `json:"output_pdf"`
-	}
-	if err := json.Unmarshal(dados, &m); err == nil {
-		if m.OutputPDF != "" {
-			return filepath.Join(dir, m.OutputPDF)
-		}
-		if m.NomeBase != "" {
-			return filepath.Join(dir, m.NomeBase+".pdf")
-		}
-	}
-	return filepath.Join(dir, fmt.Sprintf("%s.pdf", filepath.Base(dir)))
-}
-
-func fecharLivro(d *Deps, slug, canon string) (string, error) {
-	dir := resolverDirLivro(d.RepoDir, slug, canon)
-	if _, err := exigirLivro(d.RepoDir, dir); err != nil {
-		return dir, err
-	}
-	if d.Auditor == nil {
-		return dir, nil
-	}
-	pdf := resolverPDFLivro(dir)
-	if ok, err := d.Auditor(pdf); err != nil || !ok {
-		return dir, fmt.Errorf("%w: auditoria do livro %s (ok=%v, err=%v)", ErrPortaoFalhou, relativo(d.RepoDir, pdf), ok, err)
-	}
-	return dir, nil
 }
 
 func fecharSkill(d *Deps, canon string) (string, error) {

@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "storyboard_aprovado.json",
-        "gate": "file_exists('storyboard_aprovado.json')"
+        "gate": "prompt('Você aprova o storyboard de cenas?')"
       },
       "routing": {
         "mode": "manual",

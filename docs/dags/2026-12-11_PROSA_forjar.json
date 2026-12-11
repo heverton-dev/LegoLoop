@@ -1,0 +1,180 @@
+{
+  "titulo": "Forja de ambiente explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de forja",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01IR@1.0.0": "O recibo da detecção. Diz se os harnesses foram detectados com integridade verificada.",
+    "N02E02IR@1.0.0": "O recibo da simulação. Diz se a simulação da forja foi feita com integridade verificada.",
+    "N03E03IR@1.0.0": "O recibo da aplicação. Diz se a forja foi aplicada com integridade verificada.",
+    "N04E04IR@1.0.0": "O recibo do orçamento. Diz se o orçamento de tokens foi verificado com integridade verificada.",
+    "N05E05IR@1.0.0": "O veredito do relatório. Diz se o relatório da forja foi emitido com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: forja/deteccao.json, forja/simulacao.json, forja/aplicacao.json, forja/orcamento.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Detectar harnesses",
+      "resumo": "Detecta os harnesses ativos no HOME.",
+      "nos": [
+        "n01_e01"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Simular forja",
+      "resumo": "Pré-visualiza as alterações pendentes sem gravar nada no disco.",
+      "nos": [
+        "n02_e02"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Aplicar forja",
+      "resumo": "Aplica a forja ao ambiente do usuário.",
+      "nos": [
+        "n03_e03"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Verificar orçamento",
+      "resumo": "Confirma que nenhum harness excedeu o teto de tokens.",
+      "nos": [
+        "n04_e04"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Emitir relatório",
+      "resumo": "Emite o relatório da forja.",
+      "nos": [
+        "n05_e05"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_e01": {
+      "leigo": "O sistema detecta os harnesses ativos no ambiente do usuário.",
+      "como": "Executa legoloop forjar --dry-run --json, grava forja/deteccao.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Detecção de harnesses feita pelo comando legoloop forjar --dry-run.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "ambiente HOME do usuário.",
+        "sai": "forja/deteccao.json com os harnesses detectados."
+      },
+      "motor": {
+        "faz": "Detecta os harnesses ativos no ambiente do usuário.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico."
+      },
+      "aprofundando": "Primeiro nó da forja. Detecta os harnesses ativos no HOME e valida o contrato. Requer o orçamento de tokens em docs/governanca/orcamento_tokens.json.",
+      "regras": "Execução agêntica em contexto estéril. Gate: exit_code == 0. Linter taxlinter."
+    },
+    "n02_e02": {
+      "leigo": "O sistema pré-visualiza todas as alterações pendentes da forja sem gravar nada no disco.",
+      "como": "Executa legoloop forjar --dry-run --perfil padrao --json, depende de n01 e grava forja/simulacao.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Simulação de forja feita pelo comando legoloop forjar --dry-run.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "forja/deteccao.json.",
+        "sai": "forja/simulacao.json com a pré-visualização das alterações."
+      },
+      "motor": {
+        "faz": "Pré-visualiza as alterações pendentes da forja.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n01."
+      },
+      "aprofundando": "Segundo nó da forja. Simula a forja com perfil padrão, mostrando todas as alterações antes de aplicar. Depende da detecção (n01).",
+      "regras": "Depende de n01_e01. Gate: exit_code == 0. Linter taxlinter."
+    },
+    "n03_e03": {
+      "leigo": "O sistema aplica a forja ao ambiente do usuário após autorização.",
+      "como": "Executa legoloop forjar --apply --perfil padrao --json, depende de n02 e grava forja/aplicacao.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Aplicação de forja feita pelo comando legoloop forjar --apply.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "forja/simulacao.json.",
+        "sai": "forja/aplicacao.json com a aplicação da forja."
+      },
+      "motor": {
+        "faz": "Aplica a forja ao ambiente do usuário.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da forja. Aplica a forja após autorização explícita no Stop-Gate. Grava backup prévio com MANIFESTO.tsv. Depende da simulação (n02).",
+      "regras": "Depende de n02_e02. Gate: exit_code == 0. Linter taxlinter."
+    },
+    "n04_e04": {
+      "leigo": "O sistema confere que nenhum harness excedeu o teto de tokens.",
+      "como": "Executa legoloop forjar --verificar --orcamento docs/governanca/orcamento_tokens.json --json, depende de n03 e grava forja/orcamento.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Verificação de orçamento feita pelo comando legoloop forjar --verificar.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "forja/aplicacao.json e docs/governanca/orcamento_tokens.json.",
+        "sai": "forja/orcamento.json com o veredito do orçamento."
+      },
+      "motor": {
+        "faz": "Confere que nenhum harness excedeu o teto de tokens.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n03."
+      },
+      "aprofundando": "Quarto nó da forja. Verifica o orçamento de tokens e confirma que nenhum harness excedeu o teto. Depende da aplicação (n03).",
+      "regras": "Depende de n03_e03. Gate: exit_code == 0. Linter taxlinter."
+    },
+    "n05_e05": {
+      "leigo": "O sistema emite o relatório da forja.",
+      "como": "Executa legoloop forjar --dry-run --json, depende de n04 e grava forja/RELATORIO.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Emissão de relatório feita pelo comando legoloop forjar --dry-run.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "forja/aplicacao.json e forja/orcamento.json.",
+        "sai": "forja/RELATORIO.json com o relatório da forja."
+      },
+      "motor": {
+        "faz": "Emite o relatório da forja.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n04."
+      },
+      "aprofundando": "Quinto nó da forja. Emite o relatório final com o veredito OK e entrega os caminhos de relatório e backup ao usuário. Depende da verificação de orçamento (n04).",
+      "regras": "Depende de n04_e04. Gate: exit_code == 0. Linter taxlinter."
+    }
+  },
+  "glossario": {}
+}

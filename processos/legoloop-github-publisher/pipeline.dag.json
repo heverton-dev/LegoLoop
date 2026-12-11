@@ -1,0 +1,880 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_human": {
+      "authorized_tools": [
+        "approval_console"
+      ],
+      "execution_mode": "human_gated",
+      "lead_agent": "human_approver",
+      "role": "Aprovação humana com hash fixado",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-github-publisher-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01ClassificarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02IsolarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01ClassificarIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03AuditarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02IsolarIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04SalaLimpaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03AuditarIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05AprovarHashIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04SalaLimpaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E06PublicarIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E05AprovarHashIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-11T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-11",
+      "description": "Publica um projeto no GitHub sem vazar segredo, histórico sensível nem arquivo de agente. Classifica, isola sem apagar, audita, valida em sala limpa, pede aprovação humana presa a um hash e só então envia.",
+      "execution_strategy": {
+        "default_timeout_sec": 300,
+        "execution_modes": [
+          "cli",
+          "agente",
+          "estudio"
+        ],
+        "harness_support": [
+          "any"
+        ],
+        "load": "lazy",
+        "max_parallel_workers": 1,
+        "os_support": [
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "requires": {
+          "class": "micro"
+        },
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "id": "legoloop-github-publisher",
+      "name": "legoloop-github-publisher",
+      "node_order": [
+        "e01_classificar",
+        "e02_isolar",
+        "e03_auditar",
+        "e04_sala_limpa",
+        "e05_aprovar_hash",
+        "e06_publicar"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {},
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-github-publisher",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "--saida",
+        "out/01_classificacao.json",
+        "classificar",
+        "--repo-dir",
+        "${REPO_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_e01_classificar",
+      "input_contracts": [],
+      "legacy_id": "e01_classificar",
+      "name": "Classificar arquivos em essenciais, a sanitizar e locais",
+      "output_contracts": [
+        "N01E01ClassificarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_classificacao.json') \u0026\u0026 has_pattern('out/01_classificacao.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/01_classificacao.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+            "--saida",
+            "out/01_classificacao.json",
+            "classificar",
+            "--repo-dir",
+            "${REPO_DIR}"
+          ],
+          "context_in": [
+            "${REPO_DIR}"
+          ],
+          "context_out": [
+            "out/01_classificacao.json"
+          ],
+          "depends_on": [],
+          "id": "e01_classificar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Classificar arquivos em essenciais, a sanitizar e locais",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_classificacao.json",
+            "gate": "file_exists('out/01_classificacao.json') \u0026\u0026 has_pattern('out/01_classificacao.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-github-publisher",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "GHP-01",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/01_classificacao.json') \u0026\u0026 has_pattern('out/01_classificacao.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "--saida",
+        "out/02_isolamento.json",
+        "isolar",
+        "--repo-dir",
+        "${REPO_DIR}",
+        "--aplicar"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_e01_classificar"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_e02_isolar",
+      "input_contracts": [
+        "N01E01ClassificarIR@1.0.0"
+      ],
+      "legacy_id": "e02_isolar",
+      "name": "Isolar arquivos locais sem apagar do disco",
+      "output_contracts": [
+        "N02E02IsolarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_isolamento.json') \u0026\u0026 has_pattern('out/02_isolamento.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_isolamento.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+            "--saida",
+            "out/02_isolamento.json",
+            "isolar",
+            "--repo-dir",
+            "${REPO_DIR}",
+            "--aplicar"
+          ],
+          "context_in": [
+            "${REPO_DIR}",
+            "out/01_classificacao.json"
+          ],
+          "context_out": [
+            "out/02_isolamento.json"
+          ],
+          "depends_on": [
+            "e01_classificar"
+          ],
+          "id": "e02_isolar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Isolar arquivos locais sem apagar do disco",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_isolamento.json",
+            "gate": "file_exists('out/02_isolamento.json') \u0026\u0026 has_pattern('out/02_isolamento.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-github-publisher",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "GHP-02",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/02_isolamento.json') \u0026\u0026 has_pattern('out/02_isolamento.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "--saida",
+        "out/03_auditoria.json",
+        "audit",
+        "--repo-dir",
+        "${REPO_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_e02_isolar"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_e03_auditar",
+      "input_contracts": [
+        "N02E02IsolarIR@1.0.0"
+      ],
+      "legacy_id": "e03_auditar",
+      "name": "Auditar segredos, artefatos proibidos e histórico",
+      "output_contracts": [
+        "N03E03AuditarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_auditoria.json') \u0026\u0026 has_pattern('out/03_auditoria.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_auditoria.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+            "--saida",
+            "out/03_auditoria.json",
+            "audit",
+            "--repo-dir",
+            "${REPO_DIR}"
+          ],
+          "context_in": [
+            "${REPO_DIR}",
+            "out/02_isolamento.json"
+          ],
+          "context_out": [
+            "out/03_auditoria.json"
+          ],
+          "depends_on": [
+            "e02_isolar"
+          ],
+          "id": "e03_auditar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 3,
+            "timeout_seconds": 300
+          },
+          "name": "Auditar segredos, artefatos proibidos e histórico",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_auditoria.json",
+            "gate": "file_exists('out/03_auditoria.json') \u0026\u0026 has_pattern('out/03_auditoria.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-github-publisher",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "GHP-03",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/03_auditoria.json') \u0026\u0026 has_pattern('out/03_auditoria.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "--saida",
+        "out/04_sala_limpa.json",
+        "clean-room",
+        "--repo-dir",
+        "${REPO_DIR}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_e03_auditar"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_e04_sala_limpa",
+      "input_contracts": [
+        "N03E03AuditarIR@1.0.0"
+      ],
+      "legacy_id": "e04_sala_limpa",
+      "name": "Validar a cópia limpa com vet, compilação e JSON",
+      "output_contracts": [
+        "N04E04SalaLimpaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_sala_limpa.json') \u0026\u0026 has_pattern('out/04_sala_limpa.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_sala_limpa.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+            "--saida",
+            "out/04_sala_limpa.json",
+            "clean-room",
+            "--repo-dir",
+            "${REPO_DIR}"
+          ],
+          "context_in": [
+            "${REPO_DIR}",
+            "out/03_auditoria.json"
+          ],
+          "context_out": [
+            "out/04_sala_limpa.json"
+          ],
+          "depends_on": [
+            "e03_auditar"
+          ],
+          "id": "e04_sala_limpa",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Validar a cópia limpa com vet, compilação e JSON",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_sala_limpa.json",
+            "gate": "file_exists('out/04_sala_limpa.json') \u0026\u0026 has_pattern('out/04_sala_limpa.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-github-publisher",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "GHP-04",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/04_sala_limpa.json') \u0026\u0026 has_pattern('out/04_sala_limpa.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n04_e04_sala_limpa"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n05_e05_aprovar_hash",
+      "input_contracts": [
+        "N04E04SalaLimpaIR@1.0.0"
+      ],
+      "legacy_id": "e05_aprovar_hash",
+      "name": "Aprovação humana do manifest_sha256",
+      "output_contracts": [
+        "N05E05AprovarHashIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova publicar os arquivos com o manifest_sha256 de out/03_auditoria.json?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/05_aprovacao.json",
+        "legacy_node": {
+          "command": [],
+          "context_in": [
+            "out/03_auditoria.json",
+            "out/04_sala_limpa.json"
+          ],
+          "context_out": [
+            "out/05_aprovacao.json"
+          ],
+          "depends_on": [
+            "e04_sala_limpa"
+          ],
+          "id": "e05_aprovar_hash",
+          "isolation": {
+            "executor": "local_process",
+            "subagents_allowed": false,
+            "write_boundary": "none"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Aprovação humana do manifest_sha256",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/05_aprovacao.json",
+            "gate": "prompt('Aprova publicar os arquivos com o manifest_sha256 de out/03_auditoria.json?')"
+          },
+          "ref": "skills/legoloop-github-publisher",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "humano",
+            "via": "oficial"
+          },
+          "spec_ref": "GHP-05",
+          "status": "APPROVED",
+          "stop_gate": true,
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "human"
+          },
+          "type": "stop_gate",
+          "verification": {
+            "gate": "prompt('Aprova publicar os arquivos com o manifest_sha256 de out/03_auditoria.json?')"
+          }
+        },
+        "script_ref": "skills/legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+        "--saida",
+        "out/06_publicacao.json",
+        "publicar",
+        "--repo-dir",
+        "${REPO_DIR}",
+        "--expected-hash",
+        "${EXPECTED_HASH}",
+        "--remote",
+        "${REMOTE}",
+        "--branch",
+        "${BRANCH}",
+        "--push"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e05_aprovar_hash"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_e06_publicar",
+      "input_contracts": [
+        "N05E05AprovarHashIR@1.0.0"
+      ],
+      "legacy_id": "e06_publicar",
+      "name": "Conferir o hash, fazer o commit e enviar ao remoto",
+      "output_contracts": [
+        "N06E06PublicarIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_publicacao.json') \u0026\u0026 has_pattern('out/06_publicacao.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_publicacao.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-github-publisher/scripts/clean_publish_gate.py",
+            "--saida",
+            "out/06_publicacao.json",
+            "publicar",
+            "--repo-dir",
+            "${REPO_DIR}",
+            "--expected-hash",
+            "${EXPECTED_HASH}",
+            "--remote",
+            "${REMOTE}",
+            "--branch",
+            "${BRANCH}",
+            "--push"
+          ],
+          "context_in": [
+            "${REPO_DIR}",
+            "${EXPECTED_HASH}",
+            "out/03_auditoria.json"
+          ],
+          "context_out": [
+            "out/06_publicacao.json"
+          ],
+          "depends_on": [
+            "e05_aprovar_hash"
+          ],
+          "id": "e06_publicar",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Conferir o hash, fazer o commit e enviar ao remoto",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_publicacao.json",
+            "gate": "file_exists('out/06_publicacao.json') \u0026\u0026 has_pattern('out/06_publicacao.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-github-publisher",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "GHP-06",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/06_publicacao.json') \u0026\u0026 has_pattern('out/06_publicacao.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 6 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 6 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": true,
+    "requires_independent_qa": false,
+    "source_process_summary": "Publica um projeto no GitHub sem vazar segredo, histórico sensível nem arquivo de agente. Classifica, isola sem apagar, audita, valida em sala limpa, pede aprovação humana presa a um hash e só então envia."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n06_e06_publicar"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

@@ -1,0 +1,182 @@
+{
+  "titulo": "Engenharia de Aplicações de Estúdio explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de Arquiteto de Estúdio",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ClassificarIR@1.0.0": "O recibo da classificação. Diz se o porte foi classificado com integridade verificada.",
+    "N02EspecificarIR@1.0.0": "O recibo da especificação. Diz se a especificação foi escrita com integridade verificada.",
+    "N03FundacaoIR@1.0.0": "O recibo da fundação. Diz se a fundação foi criada com integridade verificada.",
+    "N04FatiasIR@1.0.0": "O recibo das fatias. Diz se a implementação por fatia vertical foi aprovada com integridade verificada.",
+    "N05GateEPacoteIR@1.0.0": "O veredito do gate. Diz se o Quality Gate passou e o zip foi empacotado com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: porte.json, especificacao.md, fundacao.json, especificacao.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Classificação do porte",
+      "resumo": "Classifica o porte do app; o porte decide o motor de persistência e a carga lazy das referências.",
+      "nos": [
+        "n01_classificar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Especificação",
+      "resumo": "Escreve a especificação com 4 seções e aguarda aprovação humana.",
+      "nos": [
+        "n02_especificar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Fundação",
+      "resumo": "Cria os arquivos base do app (AGENTS.md, arch_test.go, gate_test.go, docker-stack.yml, studio-app.json, tokens.css, internal/platform/).",
+      "nos": [
+        "n03_fundacao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Implementação por fatia",
+      "resumo": "Implementa uma fatia vertical por vez, com teste.",
+      "nos": [
+        "n04_fatias"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Quality Gate e empacotamento",
+      "resumo": "Executa o Quality Gate de 13 checks e empacota studio-<palavra>.zip.",
+      "nos": [
+        "n05_gate_e_pacote"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_classificar": {
+      "leigo": "O sistema classifica o porte do app; o porte declara o motor de persistência e a carga lazy das referências.",
+      "como": "Executa legoloop studio-architect classificar --slug --porte --legado --spec-app --bastao --spec-mestre --dest . --json, grava porte.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Classificação feita pelo comando legoloop studio-architect classificar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "slug, porte, legado, spec-app, bastao, spec-mestre.",
+        "sai": "porte.json com o porte classificado."
+      },
+      "motor": {
+        "faz": "Classifica o porte do app e grava porte.json.",
+        "onde": "comando legoloop studio-architect classificar.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó do Studio Architect. Classifica o porte (micro, medio ou de maior porte); o porte decide o motor de persistência e a carga lazy das referências.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_especificar": {
+      "leigo": "O sistema escreve a especificação com 4 seções (árvore VSA; entidades, erros de domínio e interfaces; persistência e migrações; rotas HTTP e studio-app.json).",
+      "como": "Executa legoloop studio-architect especificacao --dest ., depende de n01 e grava especificacao.md.",
+      "gate": "O arquivo especificacao.md existe e exit_code igual a zero.",
+      "atual": "Especificação feita pelo comando legoloop studio-architect especificacao.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "porte.json.",
+        "sai": "especificacao.md com as 4 seções da especificação."
+      },
+      "motor": {
+        "faz": "Escreve a especificação com 4 seções.",
+        "onde": "skills/legoloop-studio-architect (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n01."
+      },
+      "aprofundando": "Segundo nó do Studio Architect. Escreve especificacao.md com árvore VSA; entidades, erros de domínio e interfaces; persistência e migrações; rotas HTTP e studio-app.json. Com --legado, inclui a Matriz de Rastreabilidade.",
+      "regras": "Depende de n01_classificar. Gate: exit_code == 0. Linter taxlinter."
+    },
+    "n03_fundacao": {
+      "leigo": "O sistema cria os arquivos base do app (AGENTS.md, arch_test.go, gate_test.go, docker-stack.yml, studio-app.json, tokens.css, internal/platform/).",
+      "como": "Executa legoloop studio-architect fundacao --slug --legado --dominio-base --aprovado-por --dest . --json, depende de n02 e grava fundacao.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Fundação feita pelo comando legoloop studio-architect fundacao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "especificacao.md, porte.json, especificacao.json, AGENTS.md, studio-app.json, arch_test.go, gate_test.go, docker-stack.yml, web/tokens/tokens.css, internal/platform/.gitkeep.",
+        "sai": "fundacao.json com a fundação criada."
+      },
+      "motor": {
+        "faz": "Cria os arquivos base do app, grava o aprovo do operador, valida a especificação e cria os 5 templates e internal/platform/.",
+        "onde": "comando legoloop studio-architect fundacao.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó do Studio Architect. Grava o aprovo do operador (APROVADO_POR), valida a especificação e cria os 5 templates (arch_test.go, gate_test.go, docker-stack.yml, studio-app.json, web/tokens/tokens.css) e internal/platform/.",
+      "regras": "Depende de n02_especificar. Gate: exit_code == 0."
+    },
+    "n04_fatias": {
+      "leigo": "O sistema implementa uma fatia vertical por vez, com teste.",
+      "como": "Executa legoloop studio-architect fatia --fatia --dest ., depende de n03 e grava fatias.json.",
+      "gate": "exit_code igual a zero, fatias.json existe, status aprovado, não há reprovado, .env.example existe, build.bat existe, build.sh existe e COMO_INSTALAR.md existe.",
+      "atual": "Implementação por fatia feita pelo comando legoloop studio-architect fatia.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "fundacao.json, especificacao.md, porte.json, AGENTS.md, studio-app.json, arch_test.go, gate_test.go, docker-stack.yml, web/tokens/tokens.css, internal/platform/.gitkeep.",
+        "sai": "fatias.json com a implementação por fatia aprovada."
+      },
+      "motor": {
+        "faz": "Implementa uma fatia vertical por vez, com teste.",
+        "onde": "skills/legoloop-studio-architect (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n03."
+      },
+      "aprofundando": "Quarto nó do Studio Architect. Implementa uma fatia vertical (handler.go, service.go, repository.go, model.go e service_test.go) por vez. Roda legoloop studio-architect fatia --fatia <dominio> e só segue com a fatia verde. O resultado acumula em fatias.json.",
+      "regras": "Depende de n03_fundacao. Gate: exit_code == 0, fatias.json existe, status aprovado, não há reprovado, .env.example existe, build.bat existe, build.sh existe e COMO_INSTALAR.md existe. Linter taxlinter."
+    },
+    "n05_gate_e_pacote": {
+      "leigo": "O sistema executa o Quality Gate de 13 checks e empacota studio-<palavra>.zip.",
+      "como": "Executa legoloop studio-architect gate --slug --dest . --sem-vuln --sem-visual --com-visual --empacotar --json, depende de n04 e grava gate.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Quality Gate feito pelo comando legoloop studio-architect gate.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "fatias.json.",
+        "sai": "gate.json com o resultado do Quality Gate."
+      },
+      "motor": {
+        "faz": "Executa o Quality Gate de 13 checks e empacota studio-<palavra>.zip.",
+        "onde": "comando legoloop studio-architect gate.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n04."
+      },
+      "aprofundando": "Quinto nó do Studio Architect. Roda 23 checks (go-vet, go-test-race, arch-vsa, web-modais, web-emoji, web-hex, manifesto, stack, dockerfile, arquivos-proibidos, http-raiz, govulncheck, visual-1280-390, go-versao, web-cabecalho-sem-badge, web-rodape-sem-botao, web-botnav-svg-palavra, web-scrollbar, web-border-left, web-aria-live, rotas-manifesto, saude-pronto e pdf-cinza-estatico) e grava gate.json. Empacota studio-<palavra>.zip só com o gate aprovado.",
+      "regras": "Depende de n04_fatias. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

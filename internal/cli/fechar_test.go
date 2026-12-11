@@ -19,12 +19,11 @@ func semearRepoFechar(t *testing.T, slug string) string {
 	t.Helper()
 	repo := t.TempDir()
 	canon := "legoloop-" + slug
-	manual := "2026-11-15_MANUAL_" + strings.ToUpper(strings.ReplaceAll(slug, "-", "_")) + ".md"
 	skill := "---\nname: " + canon + "\n---\nNós do DAG citados: n01.\n" + strings.Repeat("Passo operacional.\n", 12)
 	dag := `{"name":"` + canon + `","version":"1.0.0","nodes":[{"id":"n01"}]}`
 	arquivos := map[string]string{
-		filepath.Join("docs", "manuals", manual):                                 "# Manual\n",
-		filepath.Join("docs", "books", canon, "livro.json"):                      `{"titulo":"t","slug":"s","capitulos":[]}`,
+		filepath.Join("docs", "dossies", "2026-12-11_DOSSIE_"+slug+".pdf"):       "%PDF-1.7\n",
+		filepath.Join("docs", "dags", "2026-12-11_PROSA_"+slug+".json"):          `{"titulo":"t","subtitulo":"s","nos":{}}`,
 		filepath.Join("skills", canon, "SKILL.md"):                               skill,
 		filepath.Join(caminhos.DirProcessos, canon, caminhos.ArquivoProcessoDAG): dag,
 	}

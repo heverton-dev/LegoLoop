@@ -1,0 +1,180 @@
+{
+  "titulo": "Deploy Kraften explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de deploy Kraften",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01PreflightZipIR@1.0.0": "O recibo do preflight. Diz se o pacote passou na extração anti-zip-slip e nos 3 artefatos universais com integridade verificada.",
+    "N02SyncMetadataIR@1.0.0": "O recibo da sincronização. Diz se o CNAME Cloudflare foi criado e os metadados registrados com integridade verificada.",
+    "N03DeployStreamIR@1.0.0": "O recibo do deploy. Diz se o .zip foi enviado e o deploy-job chegou ao status done com integridade verificada.",
+    "N04VerifyGatesIR@1.0.0": "O veredito dos gates. Diz se CF_OLD=0, CF_NEW=1, TLS=0 e HTTP=200 foram provados com integridade verificada.",
+    "N05ReceiptIR@1.0.0": "O recibo de deploy. Diz se o DEPLOY_RECEIPT.json foi emitido com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: preflight.json, sync.json, deploy.json, gates.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Preflight do pacote",
+      "resumo": "Extração anti-zip-slip e validação dos 3 artefatos universais.",
+      "nos": [
+        "n01_preflight_zip"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Sincronização de metadados",
+      "resumo": "Cria o CNAME Cloudflare idempotente e registra os metadados no Launcher.",
+      "nos": [
+        "n02_sync_metadata"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Envio do deploy",
+      "resumo": "Envia o .zip e acompanha o deploy-job até status done.",
+      "nos": [
+        "n03_deploy_stream"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Gates binários",
+      "resumo": "Prova CF_OLD=0, CF_NEW=1, TLS=0 e HTTP=200.",
+      "nos": [
+        "n04_verify_gates"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Recibo de deploy",
+      "resumo": "Emite o DEPLOY_RECEIPT.json auditável.",
+      "nos": [
+        "n05_receipt"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_preflight_zip": {
+      "leigo": "O sistema faz a extração anti-zip-slip e valida os 3 artefatos universais do pacote.",
+      "como": "Executa legoloop kraften-deploy preflight --zip --dest, grava preflight.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Preflight feito pelo comando legoloop kraften-deploy preflight.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "pacote .zip com Dockerfile, docker-stack.yml e .env.example.",
+        "sai": "preflight.json com a validação dos artefatos."
+      },
+      "motor": {
+        "faz": "Faz a extração anti-zip-slip e valida os 3 artefatos universais.",
+        "onde": "comando legoloop kraften-deploy preflight.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó do deploy Kraften. Extração anti-zip-slip (nomes validados antes de gravar qualquer byte) e validação dos 3 artefatos universais (Dockerfile com HEALTHCHECK, docker-stack.yml com networks, .env.example com ADMIN_USER/ADMIN_PASS).",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_sync_metadata": {
+      "leigo": "O sistema cria o CNAME Cloudflare de forma idempotente e registra os metadados no Studio Launcher.",
+      "como": "Executa legoloop kraften-deploy sync --app --subdominio --alvo --launcher --user --pass --cloudflare --zone --token --dest, depende de n01 e grava sync.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Sincronização de metadados feita pelo comando legoloop kraften-deploy sync.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "preflight.json e os parâmetros de app, subdomínio e provedor.",
+        "sai": "sync.json com os metadados sincronizados."
+      },
+      "motor": {
+        "faz": "Cria o CNAME Cloudflare idempotente e registra os metadados no Studio Launcher.",
+        "onde": "comando legoloop kraften-deploy sync.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó do deploy Kraften. Sincroniza metadados e cria o CNAME Cloudflare antes de qualquer consulta DNS. Depende do preflight (n01).",
+      "regras": "Depende de n01_preflight_zip. Gate: exit_code == 0."
+    },
+    "n03_deploy_stream": {
+      "leigo": "O sistema envia o .zip e acompanha o deploy-job até o status done.",
+      "como": "Executa legoloop kraften-deploy deploy --app --zip --launcher --user --pass --acao --dest, depende de n02 e grava deploy.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Envio do deploy feito pelo comando legoloop kraften-deploy deploy.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "sync.json e o pacote .zip.",
+        "sai": "deploy.json com o status done do deploy-job."
+      },
+      "motor": {
+        "faz": "Envia o .zip e acompanha o deploy-job até o status done.",
+        "onde": "comando legoloop kraften-deploy deploy.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó do deploy Kraften. Envia o .zip (update-zip ou install-zip) e acompanha o deploy-job até status done. Depende da sincronização (n02).",
+      "regras": "Depende de n02_sync_metadata. Gate: exit_code == 0."
+    },
+    "n04_verify_gates": {
+      "leigo": "O sistema prova que CF_OLD=0, CF_NEW=1, TLS=0 e HTTP=200.",
+      "como": "Executa legoloop kraften-deploy gates --health --host-novo --host-antigo --cloudflare --zone --token --dest, depende de n03 e grava gates.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Verificação de gates feita pelo comando legoloop kraften-deploy gates.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "deploy.json e os parâmetros de saúde, hosts e Cloudflare.",
+        "sai": "gates.json com as provas binárias dos gates."
+      },
+      "motor": {
+        "faz": "Executa os gates binários de verificação: CF_OLD=0, CF_NEW=1, TLS=0 e HTTP=200.",
+        "onde": "comando legoloop kraften-deploy gates.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n03."
+      },
+      "aprofundando": "Quarto nó do deploy Kraften. Prova matematicamente os gates binários CF_OLD=0, CF_NEW=1, TLS=0, HTTP=200 e REDE=1 (rede compartilhada anexada no Swarm). Depende do deploy (n03).",
+      "regras": "Depende de n03_deploy_stream. Gate: exit_code == 0."
+    },
+    "n05_receipt": {
+      "leigo": "O sistema emite o DEPLOY_RECEIPT.json auditável com as provas consolidadas.",
+      "como": "Executa legoloop kraften-deploy receipt --app --dest, depende de n04 e grava DEPLOY_RECEIPT.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Emissão de recibo feita pelo comando legoloop kraften-deploy receipt.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "gates.json com as provas binárias.",
+        "sai": "DEPLOY_RECEIPT.json com o recibo de deploy auditável."
+      },
+      "motor": {
+        "faz": "Emite o recibo DEPLOY_RECEIPT.json com as provas consolidadas dos gates.",
+        "onde": "comando legoloop kraften-deploy receipt.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n04."
+      },
+      "aprofundando": "Quinto nó do deploy Kraften. Consolida deploy.json e gates.json no DEPLOY_RECEIPT.json. Sem gates verdes não há recibo de sucesso. Depende da verificação de gates (n04).",
+      "regras": "Depende de n04_verify_gates. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

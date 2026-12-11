@@ -1,0 +1,272 @@
+{
+  "titulo": "Vídeo por IA com personagem consistente explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 10 nós: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "A skill de vídeo do Muse, que era uma peça única presa a um só serviço. Este Processo separa o contrato de cada cluster do serviço que executa, e pede aprovação humana antes de gastar cota.",
+  "cabecalho_direita": "LegoLoop · Vídeo por IA com contratos IR",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que só executa scripts. Cada nó roda um programa Python que confere um contrato ou mede um vídeo com o ffmpeg e escreve um arquivo de resposta.",
+    "cluster_human": "Uma pessoa vê o rascunho antes de gastar cota e vê o vídeo final antes da entrega. Sem esse aval o Processo para."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01IntakeIR@1.0.0": "O recibo do briefing. Traz o número de cenas, a resolução alvo, o backend escolhido e o backend reserva.",
+    "N02E02RoteiroIR@1.0.0": "O veredito do roteiro. Diz se cada cena dura de 6 a 10 segundos, tem 1 só falante e evita ações que quebram o modelo.",
+    "N03E03BibliaIR@1.0.0": "O veredito da bíblia visual. Diz se cada personagem tem descrição fixa, escala e voz, e se a folha de modelo existe.",
+    "N04E04KeyframesIR@1.0.0": "O veredito dos keyframes. Diz se cada imagem existe e tem a resolução exata do vídeo.",
+    "N05E05AprovarRascunhoIR@1.0.0": "A decisão humana sobre o rascunho. Registra que a pessoa autorizou gastar cota.",
+    "N06E06AudioIR@1.0.0": "O veredito do áudio. Diz se cada cena tem fala e se a trilha e os efeitos têm modo declarado.",
+    "N07E07CenasIR@1.0.0": "O veredito das cenas geradas. Diz se cada cena tem prompt, quadro inicial, vídeo e ponto de saída, dentro de 3 tentativas.",
+    "N08E08QcIR@1.0.0": "O veredito da auditoria. Lista as cenas aprovadas e as reprovadas pelo QC de 5 pontos.",
+    "N09E09MontarIR@1.0.0": "O recibo do vídeo final. Traz a duração, a sonoridade e a diferença entre som e imagem.",
+    "N10E10AprovarEntregaIR@1.0.0": "A decisão humana sobre o vídeo final. Registra que a pessoa assistiu e aprovou a entrega."
+  },
+  "decisoes": [
+    {
+      "titulo": "Contrato separado do serviço",
+      "texto": "Cada cluster entrega um arquivo IR com formato fixo. Quem gera a imagem ou o vídeo pode ser o Muse, o Flow, o Vids ou o motor local. O contrato não muda."
+    },
+    {
+      "titulo": "Aprovar antes de gastar",
+      "texto": "O roteiro, a bíblia e os keyframes custam pouco ou nada. O vídeo custa cota. Por isso a aprovação humana fica entre os dois."
+    },
+    {
+      "titulo": "QC e montagem sempre locais",
+      "texto": "A medição de qualidade e a montagem rodam na máquina com ffmpeg, qualquer que seja o backend. Isso dá o mesmo critério para todos."
+    },
+    {
+      "titulo": "Local não gera difusão",
+      "texto": "O backend local só renderiza cena determinística, como Remotion ou Three.js. Quem pede imagem de IA precisa de Muse, Flow ou Vids."
+    }
+  ],
+  "regras_globais": [
+    "Nunca gastar cota sem cota verificada e sem aprovação do rascunho.",
+    "No máximo 1 falante por cena de 6 a 10 segundos.",
+    "Todo keyframe com a resolução exata do vídeo.",
+    "Nenhuma cena entra na montagem sem QC aprovado.",
+    "No máximo 3 tentativas por cena."
+  ],
+  "limite": "Os scripts não chamam Muse, Flow nem Vids. O agente chama o serviço e grava o contrato. O script confere o contrato e mede o vídeo com ffmpeg. A inspeção visual dos 5 pontos continua com o agente e com a pessoa.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Planejar",
+      "resumo": "Define o pedido, escreve o roteiro, trava a aparência dos personagens e prepara as imagens de partida.",
+      "nos": ["n01_e01_intake", "n02_e02_roteiro", "n03_e03_biblia", "n04_e04_keyframes"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprovar o rascunho",
+      "resumo": "Uma pessoa vê o plano inteiro antes de qualquer gasto de cota.",
+      "nos": ["n05_e05_aprovar_rascunho"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Produzir e auditar",
+      "resumo": "Prepara o áudio, gera as cenas e mede cada cena. A cena ruim volta para nova tentativa.",
+      "nos": ["n06_e06_audio", "n07_e07_cenas", "n08_e08_qc"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Entregar",
+      "resumo": "Junta as cenas aprovadas em um vídeo contínuo. Uma pessoa assiste e aprova.",
+      "nos": ["n09_e09_montar", "n10_e10_aprovar_entrega"]
+    }
+  ],
+  "nos": {
+    "n01_e01_intake": {
+      "leigo": "O sistema lê o pedido do vídeo e decide quantas cenas serão, que tamanho de imagem usar e qual serviço vai gerar.",
+      "como": "O script abre o intake.ir.json e confere os campos: tema, estilo, formato, duração, idioma, personagens e backend. Calcula o número de cenas como a duração dividida por 10, arredondada para cima. Procura a resolução do formato na tabela do backend e escolhe o backend reserva.",
+      "aprofundando": "O backend local com pedido de difusão é recusado. Muse, Flow e Vids exigem cota_verificada igual a verdadeiro, o que significa que alguém já consultou a cota. O Muse só aceita 9:16 e 16:9. A resposta vai para out/01_intake.json.",
+      "exemplo": {
+        "entra": "Um pedido de 20 segundos em 9:16 com dois cachorros, backend muse e cota verificada.",
+        "sai": "Um arquivo 01_intake.json com 2 cenas, resolução 704 por 1248, reserva flow e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida o intake e calcula cenas, resolução e reserva.",
+        "onde": "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "como": "Subcomando intake, rodado pelo uv. Python puro."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o agente escolhia o serviço e o tamanho de cabeça. Agora o script decide pela tabela.",
+      "atencao": ["A resolução do Flow e do Vids vem da tabela do script. Confira se o serviço mudou os tamanhos."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02_roteiro": {
+      "leigo": "O sistema confere se o roteiro cabe nas regras que os geradores de vídeo aguentam.",
+      "como": "O script abre o story.ir.json e confere cada cena. A duração fica entre 6 e 10 segundos. Há no máximo 1 falante. A fala existe, salvo vídeo mudo. A transição é corte ou cadeia. A ação não cita câmera 360, confete, faísca, multidão ou objeto trocando de mão.",
+      "aprofundando": "A regra de 1 falante evita que a boca do personagem mudo se mexa junto com a fala. A lista de ações proibidas vem dos defeitos que os modelos de vídeo repetem. O número de cenas precisa bater com o do intake.",
+      "exemplo": {
+        "entra": "Um roteiro com uma cena de 12 segundos, 2 falantes e câmera 360.",
+        "sai": "Um arquivo 02_roteiro.json com 3 erros listados e exit_code 1."
+      },
+      "motor": {
+        "faz": "Valida as cenas do roteiro contra as regras do modelo.",
+        "onde": "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "como": "Subcomando validar story."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o roteiro era conferido a olho. Agora o script lista cada violação.",
+      "atencao": ["A lista de termos proibidos é curta. Ela não cobre toda quebra possível.", "O script mostra só o primeiro termo achado em cada cena."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03_biblia": {
+      "leigo": "O sistema confere se cada personagem tem uma descrição fixa e uma folha de modelo, para a aparência não mudar de cena em cena.",
+      "como": "O script abre o bible.ir.json. Cada personagem do intake precisa de uma entidade com nome, descrição de pelo menos 20 caracteres, escala e voz. Precisa existir ao menos um cenário. O arquivo folha_modelo.png precisa existir.",
+      "aprofundando": "A escala é relativa. O personagem maior vale 1 e o menor recebe a fração dele. Isso evita que o menor dobre de tamanho no meio da cena.",
+      "exemplo": {
+        "entra": "Uma bíblia com Teteco e Golias, escalas 0,25 e 1,0, e a folha de modelo.",
+        "sai": "Um arquivo 03_biblia.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida entidades, cenários e a folha de modelo.",
+        "onde": "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "como": "Subcomando validar bible."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a descrição do personagem vivia solta no prompt. Agora é um contrato com campos obrigatórios.",
+      "atencao": ["O script confere que a folha existe. Ele não julga se a folha está bonita."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e04_keyframes": {
+      "leigo": "O sistema confere se as imagens de partida têm exatamente o tamanho do vídeo.",
+      "como": "O script abre o art.ir.json e a lista de imagens. Cada arquivo precisa existir. Para PNG, o script lê a largura e a altura no cabeçalho e compara com a resolução do backend.",
+      "aprofundando": "Uma imagem 3:2 num vídeo 9:16 ganha barras cinza e encolhe os rostos. Esse defeito já derrubou um piloto. Arquivos que não são PNG só passam pela checagem de existência.",
+      "exemplo": {
+        "entra": "Duas imagens PNG de 704 por 1248 para um vídeo do Muse em 9:16.",
+        "sai": "Um arquivo 04_keyframes.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere a existência e a resolução de cada imagem.",
+        "onde": "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "como": "Subcomando validar art."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a proporção era conferida depois que o vídeo já tinha gasto cota.",
+      "atencao": ["A checagem de resolução cobre só PNG."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e05_aprovar_rascunho": {
+      "leigo": "Uma pessoa vê o roteiro, os personagens e as imagens de partida e diz se pode começar a gastar cota.",
+      "como": "O agente mostra o roteiro, a bíblia e os keyframes. A pessoa responde sim ou não. O Processo só segue com o sim.",
+      "aprofundando": "Este é o Draft-First Gate. Tudo que veio antes custa pouco ou nada. Tudo que vem depois consome cota ou tempo. Corrigir aqui é barato.",
+      "exemplo": {
+        "entra": "O roteiro de 2 cenas, a bíblia de 2 personagens e 2 imagens de partida.",
+        "sai": "Um arquivo 05_aprovacao_rascunho.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Antes não havia parada. O agente gerava as cenas assim que o roteiro ficava pronto.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e06_audio": {
+      "leigo": "O sistema confere se cada cena tem sua fala e se a música e os efeitos têm um plano.",
+      "como": "O script abre o audio.ir.json. Precisa haver uma fala para cada cena, salvo vídeo mudo. Os campos trilha.modo e sfx.modo precisam estar preenchidos.",
+      "aprofundando": "No Muse a voz nasce dentro do vídeo. No Flow e no Vids pode haver um arquivo de voz separado. O modo declarado diz de onde o som vem. O Vids gera música à parte. O Flow não.",
+      "exemplo": {
+        "entra": "Falas das cenas 1 e 2, trilha nenhuma e efeitos nativos.",
+        "sai": "Um arquivo 06_audio.json com exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida falas por cena e os modos de trilha e efeitos.",
+        "onde": "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "como": "Subcomando validar audio."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o áudio era decidido no meio da geração de cada cena.",
+      "atencao": ["O script não escuta o som. Ele confere o plano."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_e07_cenas": {
+      "leigo": "O sistema confere se cada cena gerada tem o vídeo, o quadro de partida e o prompt certos.",
+      "como": "O script procura os arquivos scene-NN.ir.json. A quantidade precisa bater com o intake. Cada um precisa de cena, backend, prompt, quadro inicial, vídeo e ponto de saída. As tentativas ficam em 3 ou menos. No Muse, o prompt começa com a frase de âncora.",
+      "aprofundando": "A frase de âncora manda o modelo animar exatamente a imagem anexa. Sem ela, o Muse tende a ignorar o quadro inicial e gerar outro tamanho. O ponto de saída é o segundo em que a cena acaba, com os olhos abertos, e serve de partida da cena seguinte.",
+      "exemplo": {
+        "entra": "Duas cenas com vídeo e quadro inicial, prompt de âncora e 1 tentativa cada.",
+        "sai": "Um arquivo 07_cenas.json com 2 cenas e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida o contrato de cada cena gerada.",
+        "onde": "skills/legoloop-video-generativo/scripts/video_ir_gate.py",
+        "como": "Subcomando validar scene."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes cada cena era aceita assim que o vídeo baixava.",
+      "atencao": ["A geração em si acontece fora, no serviço escolhido.", "Na quarta tentativa de uma cena o Processo para."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_e08_qc": {
+      "leigo": "O sistema mede cada cena e reprova a que mudou de aparência ou perdeu o som.",
+      "como": "Para cada cena, o script roda o QC de 5 pontos. Ele confere a resolução contra o quadro inicial, a presença de áudio e a semelhança do primeiro quadro com a imagem de partida. Extrai 7 quadros e monta uma folha para inspeção. Grava um qc-NN.ir.json com APPROVED ou REJECTED.",
+      "aprofundando": "A semelhança usa o índice SSIM, com mínimo de 0,85. O script também compara os quadros de 0,0 e 0,2 segundo. A inspeção visual da folha de quadros continua necessária, porque o número não vê um acessório que sumiu.",
+      "exemplo": {
+        "entra": "Duas cenas de 704 por 1248 com áudio e primeiro quadro igual à imagem de partida.",
+        "sai": "Um arquivo 08_qc.json com aprovadas 1 e 2, reprovadas nenhuma e exit_code 0."
+      },
+      "motor": {
+        "faz": "Roda o QC de 5 pontos em cada cena e grava o veredito.",
+        "onde": "skills/legoloop-video-generativo/scripts/qc_5pontos.py",
+        "como": "Subcomando qc-lote, que chama o QC com ffmpeg e ffprobe."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes só o último quadro era olhado, e a mutação no meio da cena passava.",
+      "atencao": ["Uma cena reprovada volta ao nó das cenas.", "O número não substitui o olhar sobre a folha de quadros."],
+      "regras": "Escrita só na pasta de trabalho do vídeo.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_e09_montar": {
+      "leigo": "O sistema junta as cenas aprovadas em um só vídeo, sem cortes bruscos e com o volume nivelado.",
+      "como": "O script confirma que toda cena está aprovada. Monta a lista de trechos, cada um do início até o ponto de saída. Chama o montador, que junta os vídeos sem transição, aplica uma entrada e saída suaves de 30 milissegundos no áudio e nivela o volume pela mediana das cenas.",
+      "aprofundando": "O montador usa concat, sem xfade, para manter a continuidade quadro a quadro. Ele calcula a diferença entre a duração do vídeo e a do áudio. Se ela passa de 0,1 segundo, o resultado é reprovado.",
+      "exemplo": {
+        "entra": "Duas cenas aprovadas de 3,5 segundos úteis cada.",
+        "sai": "Um master.mp4 de 7 segundos, um 09_master.json com diferença de sincronia abaixo de 0,1 e exit_code 0."
+      },
+      "motor": {
+        "faz": "Junta as cenas aprovadas e normaliza o áudio.",
+        "onde": "skills/legoloop-video-generativo/scripts/montar_cadeia.py",
+        "como": "Subcomando montar, que chama o montador com ffmpeg."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a montagem usava transições que escondiam cortes ruins.",
+      "atencao": ["O script recusa montar se houver cena não aprovada."],
+      "regras": "Escrita só na pasta de trabalho do vídeo.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_e10_aprovar_entrega": {
+      "leigo": "Uma pessoa assiste ao vídeo final e diz se pode entregar.",
+      "como": "O agente mostra o caminho do master.mp4 e os números da montagem. A pessoa responde sim ou não.",
+      "aprofundando": "Nenhuma máquina decide se a história ficou boa. Esta parada deixa essa decisão com uma pessoa.",
+      "exemplo": {
+        "entra": "O master.mp4 e o arquivo 09_master.json.",
+        "sai": "Um arquivo 10_aprovacao_entrega.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Antes o vídeo era dado como pronto assim que a montagem terminava.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

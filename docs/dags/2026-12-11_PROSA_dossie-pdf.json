@@ -1,0 +1,128 @@
+{
+  "titulo": "Dossie PDF de processo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de dossie PDF",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico.",
+    "cluster_human": "Aprovação humana com hash fixado"
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ProsaIR@1.1.0": "O recibo da prosa. Diz se o arquivo prosa.json foi escrito com integridade verificada.",
+    "N02GerarPdfIR@1.1.0": "O recibo da geração de PDF. Diz se o dossiê foi gerado, carimbado e verificado com integridade verificada.",
+    "N03AprovacaoIR@1.1.0": "O veredito da aprovação. Diz se o humano abriu o PDF e aprovou o dossiê com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n03",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('${PROSA}')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: ${PROSA}, ${Saída}, ${Saída}.aprovacao.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Escrever a prosa",
+      "resumo": "O agente escreve o prosa.json a partir da DAG do processo.",
+      "nos": [
+        "n01_prosa"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Gerar e verificar o PDF",
+      "resumo": "O script monta e carimba o PDF e roda o verificador automático.",
+      "nos": [
+        "n02_gerar_pdf"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Aprovação humana",
+      "resumo": "Uma pessoa abre o PDF e aprova ou rejeita o dossiê.",
+      "nos": [
+        "n03_aprovacao"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_prosa": {
+      "leigo": "O agente escreve o arquivo prosa.json a partir da DAG do processo, descrevendo cada nó em linguagem humana.",
+      "como": "Executa a Skill de dossiê PDF, lê a DAG e grava o arquivo prosa.json com a explicação nó a nó.",
+      "gate": "O arquivo prosa.json existe.",
+      "atual": "Escrita do prosa feita pela Skill legoloop-dossie-pdf.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "DAG do processo.",
+        "sai": "prosa.json com a prosa de cada nó."
+      },
+      "motor": {
+        "faz": "Escreve o prosa.json a partir da DAG.",
+        "onde": "skills/legoloop-dossie-pdf (a Skill do processo).",
+        "como": "O orquestrador consome a Skill em contexto estéril."
+      },
+      "aprofundando": "Primeiro nó do dossiê PDF. O agente lê a DAG inteira e escreve o prosa.json que explica cada nó em linguagem humana. Linter determinístico taxlinter declarado.",
+      "regras": "Execução agêntica em contexto estéril. Gate: file_exists do prosa.json. Linter taxlinter."
+    },
+    "n02_gerar_pdf": {
+      "leigo": "O sistema gera o dossiê em PDF, carimba com SHA-256 e roda o verificador automático.",
+      "como": "Executa uv run --with pymupdf python -I gerar_dossie.py, depende de n01 e grava o PDF final.",
+      "gate": "O arquivo do PDF existe.",
+      "atual": "Geração e verificação do PDF feitas pelo script gerar_dossie.py.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "DAG e prosa.json.",
+        "sai": "PDF do dossiê com mapa, fichas e glossário."
+      },
+      "motor": {
+        "faz": "Gera o PDF e roda o verificador no fim.",
+        "onde": "comando uv run --with pymupdf python -I gerar_dossie.py.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó do dossiê PDF. Gera o PDF em prosa, carimba cada página com SHA-256 da fonte e roda verificar_dossie.py. Depende do prosa (n01).",
+      "regras": "Depende de n01_prosa. Gate: file_exists do PDF."
+    },
+    "n03_aprovacao": {
+      "leigo": "Uma pessoa abre o PDF e aprova ou rejeita o dossiê.",
+      "como": "Para e espera a aprovação humana explícita. Se aprovado, grava o arquivo de aprovação.",
+      "gate": "A pessoa responde sim à pergunta de aprovação.",
+      "atual": "Aprovação humana do dossiê PDF.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "PDF do dossiê.",
+        "sai": "arquivo de aprovação com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Mostra o PDF à pessoa e registra a decisão de aprovação.",
+        "onde": "Fora do sistema: a pessoa responde pelo terminal ou pela tela.",
+        "como": "O orquestrador pausa e retoma somente após a resposta explícita, depois de n02."
+      },
+      "aprofundando": "Terceiro nó do dossiê PDF. Parada humana (Stop-Gate) com hash fixado. Depende da geração do PDF (n02). Sem aprovação, o dossiê não fica pronto.",
+      "regras": "Depende de n02_gerar_pdf. Gate: confirmação explícita da pessoa."
+    }
+  },
+  "glossario": {}
+}

@@ -1,0 +1,152 @@
+{
+  "titulo": "Renderização de vídeo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de renderização de vídeo",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Sub01VozIR@1.0.0": "O recibo da voz. Diz se o áudio neural foi sintetizado com integridade verificada.",
+    "N02Sub02TimelineIR@1.0.0": "O recibo da timeline. Diz se a timeline foi composta com integridade verificada.",
+    "N03Sub03MixIR@1.0.0": "O recibo da mixagem. Diz se o áudio final foi mixado com integridade verificada.",
+    "N04Sub04CortesIR@1.0.0": "O veredito dos cortes. Diz se os cortes verticais 9:16 foram gerados com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('voz.mp3')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: voz.mp3, timeline.json, mix.mp3, renders/shorts/corte_01.mp4."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Síntese de voz",
+      "resumo": "Sintetiza a voz neural a partir do script do vídeo.",
+      "nos": [
+        "n01_sub01_voz"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Timeline e cortes",
+      "resumo": "Compõe a timeline com a voz e as cenas do vídeo.",
+      "nos": [
+        "n02_sub02_timeline"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Renderização e mixagem",
+      "resumo": "Renderiza o vídeo e faz a mixagem de áudio.",
+      "nos": [
+        "n03_sub03_mix"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Cortes verticais",
+      "resumo": "Gera os cortes verticais 9:16 do vídeo para shorts.",
+      "nos": [
+        "n04_sub04_cortes"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_sub01_voz": {
+      "leigo": "O sistema sintetiza a voz neural a partir do script do vídeo.",
+      "como": "Executa legoloop-video-render-voz, recebe script.json e grava voz.mp3.",
+      "gate": "O arquivo voz.mp3 existe.",
+      "atual": "Síntese de voz feita pelo subprocesso legoloop-video-render-voz.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "script.json com o roteiro.",
+        "sai": "voz.mp3 com a narração neural."
+      },
+      "motor": {
+        "faz": "Sintetiza a voz neural a partir do script.",
+        "onde": "subprocesso legoloop-video-render-voz.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Subprocesso de renderização (P3 do vídeo animado). Sintetiza a voz neural com conferência Whisper e grava voz.mp3 e data/timings.json. Depende do script do roteiro.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_sub02_timeline": {
+      "leigo": "O sistema compõe a timeline com a voz e as cenas do vídeo.",
+      "como": "Executa legoloop-video-render-timeline, depende de n01 e grava timeline.json.",
+      "gate": "O arquivo timeline.json existe.",
+      "atual": "Composição de timeline feita pelo subprocesso legoloop-video-render-timeline.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "voz.mp3 e cenas.json.",
+        "sai": "timeline.json com a timeline composta."
+      },
+      "motor": {
+        "faz": "Compõe a timeline com a voz e as cenas.",
+        "onde": "subprocesso legoloop-video-render-timeline.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Subprocesso de renderização. Compõe a timeline e aplica o gate de ritmo. Depende da voz (n01).",
+      "regras": "Depende de n01_sub01_voz. Gate: file_exists de timeline.json."
+    },
+    "n03_sub03_mix": {
+      "leigo": "O sistema renderiza o vídeo e faz a mixagem de áudio.",
+      "como": "Executa legoloop-video-render-mix, depende de n02 e grava mix.mp3.",
+      "gate": "O arquivo mix.mp3 existe.",
+      "atual": "Renderização e mixagem feitas pelo subprocesso legoloop-video-render-mix.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "timeline.json.",
+        "sai": "mix.mp3 com a mixagem de áudio."
+      },
+      "motor": {
+        "faz": "Renderiza o vídeo e faz a mixagem de áudio.",
+        "onde": "subprocesso legoloop-video-render-mix.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Subprocesso de renderização. Renderiza o vídeo e faz a mixagem de voz, SFX e trilha com loudness medido. Depende da timeline (n02).",
+      "regras": "Depende de n02_sub02_timeline. Gate: file_exists de mix.mp3."
+    },
+    "n04_sub04_cortes": {
+      "leigo": "O sistema gera os cortes verticais 9:16 do vídeo para shorts.",
+      "como": "Executa legoloop-video-render-cortes, depende de n03 e grava renders/shorts/corte_01.mp4.",
+      "gate": "O arquivo renders/shorts/corte_01.mp4 existe.",
+      "atual": "Geração de cortes feita pelo subprocesso legoloop-video-render-cortes.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "timeline.json.",
+        "sai": "renders/shorts/corte_01.mp4 com o corte vertical 9:16."
+      },
+      "motor": {
+        "faz": "Gera os cortes verticais 9:16 do vídeo.",
+        "onde": "subprocesso legoloop-video-render-cortes.",
+        "como": "O orquestrador chama o subprocesso depois de n03."
+      },
+      "aprofundando": "Subprocesso de renderização. Gera cortes verticais 9:16 a partir da mixagem. Depende do mix (n03).",
+      "regras": "Depende de n03_sub03_mix. Gate: file_exists de renders/shorts/corte_01.mp4."
+    }
+  },
+  "glossario": {}
+}

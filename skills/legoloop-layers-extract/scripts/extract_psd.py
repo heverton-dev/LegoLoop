@@ -154,7 +154,16 @@ def main() -> int:
     parser.add_argument("--workers", type=int, default=4, help="Processos paralelos para modo lote (padrao: 4)")
     parser.add_argument("--recursive", action="store_true", help="Buscar .psd recursivamente quando --input for pasta")
     parser.add_argument("--clean", action="store_true", help="Limpar pasta de saida antes de extrair")
+    parser.add_argument("--saida", default="", help="Arquivo JSON com o resultado {exit_code, ...} (gate do Processo)")
     args = parser.parse_args()
+    codigo = _executar(args)
+    if args.saida:
+        Path(args.saida).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.saida).write_text(json.dumps({"exit_code": codigo}, ensure_ascii=False, indent=2), encoding="utf-8")
+    return codigo
+
+
+def _executar(args) -> int:
 
     src = Path(args.input).resolve()
     dst = Path(args.output).resolve()

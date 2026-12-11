@@ -1,0 +1,95 @@
+{
+  "titulo": "Vitrine de vídeo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os dois nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de geração de sprites",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n02",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 2 nós rodam em sequência, na ordem n01, n02. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('vitrine/copys.json')."
+    },
+    {
+      "titulo": "Ferramentas externas declaradas",
+      "texto": "O processo declara estes requisitos: legoloop (obrigatório). A DAG informa como detectar cada um."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 2 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: vitrine/copys.json, vitrine/copys_aprovadas.json.",
+    "Requisito obrigatório: legoloop.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Geração da vitrine",
+      "resumo": "Cria variantes de títulos, descrições e capas para a vitrine do vídeo.",
+      "nos": [
+        "n01_gerar_vitrine"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprovação da vitrine",
+      "resumo": "Uma pessoa aprova ou rejeita a vitrine e as capas.",
+      "nos": [
+        "n02_stop_gate_vitrine"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_gerar_vitrine": {
+      "leigo": "O sistema cria variantes de títulos, descrições e capas para a vitrine do vídeo.",
+      "como": "Executa legoloop video-distribuicao publicar --projeto ., recebe review/v1_parecer.json da etapa anterior e grava vitrine/copys.json.",
+      "gate": "O arquivo vitrine/copys.json existe.",
+      "atual": "Criação de vitrine feita pelo comando legoloop video-distribuicao publicar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "review/v1_parecer.json e o projeto atual.",
+        "sai": "vitrine/copys.json com títulos, descrições e capas."
+      },
+      "motor": {
+        "faz": "Cria variantes de títulos e copys.",
+        "onde": "comando legoloop video-distribuicao publicar.",
+        "como": "O orquestrador executa o comando no projeto."
+      },
+      "aprofundando": "Etapa 10 do vídeo animado. Elabora títulos de alto clique, descrições e capas. Requer o binário legoloop no PATH.",
+      "regras": "O binário legoloop deve estar instalado no PATH."
+    },
+    "n02_stop_gate_vitrine": {
+      "leigo": "Uma pessoa vê a vitrine e as capas e aprova ou rejeita antes de publicar.",
+      "como": "Para e espera a aprovação humana da vitrine. Se aprovado, grava vitrine/copys_aprovadas.json.",
+      "gate": "O arquivo vitrine/copys_aprovadas.json existe.",
+      "atual": "Aprovação humana da vitrine e capas.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "vitrine/copys.json.",
+        "sai": "vitrine/copys_aprovadas.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Mostra a vitrine à pessoa e registra a decisão.",
+        "onde": "Fora do sistema: a pessoa responde pela tela ou pelo terminal.",
+        "como": "O orquestrador pausa e retoma somente após a resposta explícita."
+      },
+      "aprofundando": "Parada humana tipo stop_gate. Depende da geração da vitrine. Sem aprovação, a publicação não ocorre.",
+      "regras": "Sem aprovação registrada, a publicação não ocorre."
+    }
+  },
+  "glossario": {}
+}

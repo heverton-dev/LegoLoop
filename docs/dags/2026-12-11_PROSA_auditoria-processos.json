@@ -1,0 +1,154 @@
+{
+  "titulo": "Auditoria de processos explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de auditoria de processos",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril",
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto.",
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01VisaoGeralIR@1.0.0": "O recibo da visão geral. Diz se o caderno de auditoria foi aberto com integridade verificada.",
+    "N02AuditoriaNosIR@1.0.0": "O recibo da inspeção por nó. Diz se os achados e anticorpos foram registrados com integridade verificada.",
+    "N03RefatoracaoLoteIR@1.0.0": "O recibo da refatoração em lote. Diz se as correções, anticorpos e documentação foram aplicados com integridade verificada.",
+    "N04GatesValidacaoIR@1.0.0": "O veredito final da auditoria. Diz se os portões mecânicos da espinha passaram com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/sessions/${DATA}_CADERNO_AUDITORIA_${TEMA}.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/sessions/${DATA}_CADERNO_AUDITORIA_${TEMA}.md, out/02_achados_nos.md, out/03_lote_aplicado.md, out/04_auditoria_processo_veredito.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Visão geral",
+      "resumo": "Faz a leitura estrutural e abre o caderno de auditoria.",
+      "nos": [
+        "n01_visao_geral"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Inspeção por nó",
+      "resumo": "Inspeciona cada nó do processo de forma real e registra achados e anticorpos.",
+      "nos": [
+        "n02_auditoria_nos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Refatoração em lote",
+      "resumo": "Aplica em lote correções, anticorpos e documentação.",
+      "nos": [
+        "n03_refatoracao_lote"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Portões de validação",
+      "resumo": "Executa os portões mecânicos da espinha e a validação final.",
+      "nos": [
+        "n04_gates_validacao"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_visao_geral": {
+      "leigo": "O sistema faz a leitura estrutural do processo auditado e abre o caderno de auditoria.",
+      "como": "Executa a Skill de auditoria de processos, recebe o template DAG e grava o caderno de auditoria.",
+      "gate": "O arquivo do caderno de auditoria existe.",
+      "atual": "Leitura estrutural feita pela Skill legoloop-auditoria-processos.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "docs/templates/TEMPLATE_DAG.json.",
+        "sai": "caderno de auditoria com a visão geral do processo."
+      },
+      "motor": {
+        "faz": "Faz a leitura estrutural e abre o caderno de auditoria.",
+        "onde": "skills/legoloop-auditoria-processos (a Skill do processo).",
+        "como": "O orquestrador consome a Skill e grava o artefato de saída."
+      },
+      "aprofundando": "Primeiro nó da auditoria assistida. Lê o grafo DAG, triagem.json e anticorpos.json do processo auditado e abre o caderno vivo.",
+      "regras": "Execução agêntica em contexto estéril. Gate: file_exists do caderno de auditoria. Linter taxlinter."
+    },
+    "n02_auditoria_nos": {
+      "leigo": "O sistema inspeciona cada nó do processo de forma real e registra achados e anticorpos.",
+      "como": "Executa a Skill de auditoria de processos, depende de n01 e grava out/02_achados_nos.md.",
+      "gate": "O arquivo out/02_achados_nos.md existe.",
+      "atual": "Inspeção nó a nó feita pela Skill legoloop-auditoria-processos.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "caderno de auditoria.",
+        "sai": "out/02_achados_nos.md com os achados e anticorpos por nó."
+      },
+      "motor": {
+        "faz": "Inspeciona cada nó de forma real e registra achados e anticorpos.",
+        "onde": "skills/legoloop-auditoria-processos (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n01."
+      },
+      "aprofundando": "Segundo nó da auditoria. Inspeção real nó a nó com registro de achados e anticorpos no caderno vivo. Depende da visão geral (n01).",
+      "regras": "Depende de n01_visao_geral. Gate: file_exists de 02_achados_nos.md. Linter taxlinter."
+    },
+    "n03_refatoracao_lote": {
+      "leigo": "O sistema aplica em lote as correções, anticorpos e documentação.",
+      "como": "Executa a Skill de auditoria de processos, depende de n02 e grava out/03_lote_aplicado.md.",
+      "gate": "O arquivo out/03_lote_aplicado.md existe.",
+      "atual": "Refatoração em lote feita pela Skill legoloop-auditoria-processos.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "out/02_achados_nos.md.",
+        "sai": "out/03_lote_aplicado.md com as correções aplicadas."
+      },
+      "motor": {
+        "faz": "Aplica correções, anticorpos e documentação em lote.",
+        "onde": "skills/legoloop-auditoria-processos (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n02."
+      },
+      "aprofundando": "Terceiro nó da auditoria. Aplica em lote correções, anticorpos e documentação. Depende da inspeção (n02).",
+      "regras": "Depende de n02_auditoria_nos. Gate: file_exists de 03_lote_aplicado.md. Linter taxlinter."
+    },
+    "n04_gates_validacao": {
+      "leigo": "O sistema executa os portões mecânicos da espinha e a validação final.",
+      "como": "Executa legoloop espinha verificar --json, depende de n03 e grava out/04_auditoria_processo_veredito.json.",
+      "gate": "O comando termina com exit_code igual a zero.",
+      "atual": "Execução dos portões feita pelo comando legoloop espinha verificar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/03_lote_aplicado.md.",
+        "sai": "out/04_auditoria_processo_veredito.json com o veredito final."
+      },
+      "motor": {
+        "faz": "Executa os portões mecânicos da espinha e valida o processo auditado.",
+        "onde": "comando legoloop espinha verificar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n03."
+      },
+      "aprofundando": "Quarto nó da auditoria. Executa legoloop espinha verificar e grava o veredito final do processo auditado. Depende da refatoração (n03).",
+      "regras": "Depende de n03_refatoracao_lote. Gate: exit_code == 0."
+    }
+  },
+  "glossario": {}
+}

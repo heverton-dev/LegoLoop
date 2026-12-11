@@ -1,0 +1,70 @@
+[
+  {
+    "legacy_id": "e00_intake",
+    "id": "n01_e00_intake"
+  },
+  {
+    "legacy_id": "e01_workspace",
+    "id": "n02_e01_workspace"
+  },
+  {
+    "legacy_id": "e02_marca",
+    "id": "n03_e02_marca"
+  },
+  {
+    "legacy_id": "e03_funcoes",
+    "id": "n04_e03_funcoes"
+  },
+  {
+    "legacy_id": "e04_aprovar_catalogo",
+    "id": "n05_e04_aprovar_catalogo"
+  },
+  {
+    "legacy_id": "e05a_roteiro_showroom",
+    "id": "n06_e05a_roteiro_showroom"
+  },
+  {
+    "legacy_id": "e05b_roteiro_funcoes",
+    "id": "n07_e05b_roteiro_funcoes"
+  },
+  {
+    "legacy_id": "e06_voz",
+    "id": "n08_e06_voz"
+  },
+  {
+    "legacy_id": "e07a_render_showroom",
+    "id": "n09_e07a_render_showroom"
+  },
+  {
+    "legacy_id": "e07b_captura",
+    "id": "n10_e07b_captura"
+  },
+  {
+    "legacy_id": "e08_mockup",
+    "id": "n11_e08_mockup"
+  },
+  {
+    "legacy_id": "e09_qa",
+    "id": "n12_e09_qa"
+  },
+  {
+    "legacy_id": "e10_aprovar_videos",
+    "id": "n13_e10_aprovar_videos"
+  },
+  {
+    "legacy_id": "e11_vitrine",
+    "id": "n14_e11_vitrine"
+  },
+  {
+    "legacy_id": "e12_zip",
+    "id": "n15_e12_zip"
+  },
+  {
+    "legacy_id": "e13_aprovar_deploy",
+    "id": "n16_e13_aprovar_deploy"
+  },
+  {
+    "legacy_id": "e14_publicar",
+    "id": "n17_e14_publicar"
+  }
+]

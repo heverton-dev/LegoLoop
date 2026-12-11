@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "e01_ingest",
+    "id": "n01_e01_ingest"
+  },
+  {
+    "legacy_id": "e02_media",
+    "id": "n02_e02_media"
+  },
+  {
+    "legacy_id": "e03_landing",
+    "id": "n03_e03_landing"
+  },
+  {
+    "legacy_id": "e04_backend",
+    "id": "n04_e04_backend"
+  },
+  {
+    "legacy_id": "e05_swarm",
+    "id": "n05_e05_swarm"
+  },
+  {
+    "legacy_id": "e06_gauntlet",
+    "id": "n06_e06_gauntlet"
+  }
+]

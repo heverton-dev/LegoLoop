@@ -1,0 +1,272 @@
+{
+  "titulo": "Artes para qualquer marca explicadas nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 10 nós: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "O Processo legoloop-conexao-artes, que nasceu para uma só marca. Este Processo tira a marca do código, recebe o design system como entrada e pede aprovação humana antes de produzir o PSD.",
+  "cabecalho_direita": "LegoLoop · Artes agnósticas à marca",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que só executa scripts. Cada nó roda um programa Python que confere um contrato, calcula um contraste ou um hash e escreve um arquivo de resposta.",
+    "cluster_human": "Uma pessoa vê o conceito antes de gastar tempo com o PSD e vê as artes finais antes da entrega. Sem esse aval o Processo para."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01IntakeIR@1.0.0": "O recibo do briefing. Traz a marca, o número de peças e os formatos pedidos.",
+    "N02E02BrandspecIR@1.0.0": "O recibo do design system. Traz a razão de contraste do texto e do destaque e o hash que congela as cores e as fontes.",
+    "N03E03AtivosIR@1.0.0": "O veredito do inventário. Diz quantos ativos existem e se cada arquivo bate com o seu SHA-256.",
+    "N04E04ConceitoIR@1.0.0": "O veredito do conceito. Diz se há 3 rotas, se a rota escolhida existe e se o conceito usa o BrandSpec congelado.",
+    "N05E05AprovarRascunhoIR@1.0.0": "A decisão humana sobre o conceito. Registra que a pessoa autorizou produzir os PSDs.",
+    "N06E06ProducaoIR@1.0.0": "O veredito da produção. Diz se cada peça e formato tem PSD e se a chave de cache bate com o conteúdo.",
+    "N07E07QaIR@1.0.0": "O veredito do QA. Diz se as 4 frentes, visual, marca, técnico e copy, estão aprovadas.",
+    "N08E08ExportarIR@1.0.0": "O recibo da entrega. Diz se cada arquivo tem a largura, a altura e o SHA-256 certos.",
+    "N09E09RetrospectivaIR@1.0.0": "O registro das lições. Guarda o que a campanha ensinou para a próxima.",
+    "N10E10AprovarEntregaIR@1.0.0": "A decisão humana sobre a entrega. Registra que a pessoa conferiu as artes e aprovou."
+  },
+  "decisoes": [
+    {
+      "titulo": "A marca entra só pelo BrandSpec",
+      "texto": "Nenhuma cor, fonte ou logo fica no código. O mesmo Processo atende qualquer marca. A Conexão Implantes é a marca piloto, e não uma regra do Processo."
+    },
+    {
+      "titulo": "Congelar por hash",
+      "texto": "O hash do BrandSpec vai para o conceito e para a chave de cache. Se o design system mudar no meio do caminho, o Processo avisa e para."
+    },
+    {
+      "titulo": "Aprovar antes do PSD",
+      "texto": "A prévia custa pouco. O PSD e as correções custam muito. Por isso a pessoa aprova o conceito antes de produzir."
+    },
+    {
+      "titulo": "Cache pelo conteúdo",
+      "texto": "A chave de cache usa o BrandSpec, a peça, o formato e o texto. Ela nunca usa o número da execução. Assim, rodar de novo reaproveita o que não mudou."
+    }
+  ],
+  "regras_globais": [
+    "Nenhum valor de marca no código.",
+    "Contraste de pelo menos 7 para 1 entre texto ou destaque e o fundo.",
+    "Nenhum PSD antes da aprovação do conceito.",
+    "No máximo 3 PSDs ao mesmo tempo.",
+    "Entrega só com as 4 frentes de QA aprovadas."
+  ],
+  "limite": "Os scripts não desenham a arte nem chamam o PhotoCraft. O agente produz o PSD e grava o contrato. O script confere o contrato, calcula o contraste e os hashes. O julgamento estético continua com o agente e com a pessoa.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Preparar",
+      "resumo": "Define o pedido, congela o design system, inventaria os ativos e propõe o conceito.",
+      "nos": ["n01_e01_intake", "n02_e02_brandspec", "n03_e03_ativos", "n04_e04_conceito"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Aprovar o conceito",
+      "resumo": "Uma pessoa vê o conceito inteiro antes de qualquer PSD.",
+      "nos": ["n05_e05_aprovar_rascunho"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Produzir e auditar",
+      "resumo": "Gera os PSDs com cache por conteúdo e audita em 4 frentes.",
+      "nos": ["n06_e06_producao", "n07_e07_qa"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Entregar e aprender",
+      "resumo": "Confere os arquivos de saída, registra as lições e pede o aval final.",
+      "nos": ["n08_e08_exportar", "n09_e09_retrospectiva", "n10_e10_aprovar_entrega"]
+    }
+  ],
+  "nos": {
+    "n01_e01_intake": {
+      "leigo": "O sistema lê o pedido da campanha e confere se cada peça tem texto e se os formatos existem.",
+      "como": "O script abre o intake.ir.json e confere marca, campanha, peças e formatos. Cada peça precisa de um id único e de um texto. Cada formato precisa estar na tabela: 9x16, 4x5 ou 1x1.",
+      "aprofundando": "O formato padrão é 9x16. Os outros dois ficam disponíveis, mas só entram se o pedido citar. A resposta vai para out/01_intake.json.",
+      "exemplo": {
+        "entra": "Uma campanha com 2 peças, cada uma com texto, no formato 9x16.",
+        "sai": "Um arquivo 01_intake.json com 2 peças e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida o briefing, as peças e os formatos.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando intake, rodado pelo uv. Python puro."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o briefing vivia numa planilha e numa conversa. Agora é um contrato com campos obrigatórios.",
+      "atencao": ["Uma peça sem texto reprova o nó."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02_brandspec": {
+      "leigo": "O sistema confere as cores e as fontes da marca e trava essas escolhas para não mudarem no meio do trabalho.",
+      "como": "O script abre o brandspec.ir.json. Confere marca, cores, fontes e logo. Calcula a razão de contraste do texto e do destaque contra o fundo. Calcula o SHA-256 das cores e das fontes.",
+      "aprofundando": "A razão de contraste segue a fórmula WCAG, com luminância relativa. O mínimo é 7 para 1, o nível AAA. O hash que o script devolve é a identidade do design system. Se o arquivo trouxer um hash e ele não bater, o design system mudou.",
+      "exemplo": {
+        "entra": "Fundo azul escuro, texto branco, destaque verde e duas fontes.",
+        "sai": "Um arquivo 02_brandspec.json com contrastes 18,28 e 8,02, o hash e exit_code 0."
+      },
+      "motor": {
+        "faz": "Calcula o contraste AAA e o hash do BrandSpec.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar brandspec."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes as cores da marca ficavam dentro dos scripts. Agora entram como dado.",
+      "atencao": ["Marca clara com texto cinza reprova. Ajuste a cor, não a regra."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03_ativos": {
+      "leigo": "O sistema confere se cada imagem usada na campanha existe e é a mesma de sempre.",
+      "como": "O script abre o assets.ir.json. Cada ativo precisa de id único, arquivo existente e SHA-256. O script calcula o hash do arquivo e compara.",
+      "aprofundando": "O hash prova que o arquivo não mudou desde o inventário. Um ativo trocado sem aviso apareceria como hash divergente.",
+      "exemplo": {
+        "entra": "Um ativo com o arquivo e o seu SHA-256.",
+        "sai": "Um arquivo 03_ativos.json com 1 ativo e exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere a existência e o hash de cada ativo.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar assets."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a escolha dos ativos era visual e sem prova de integridade.",
+      "atencao": ["O script não julga se o ativo é bonito. Ele prova que é o mesmo arquivo."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e04_conceito": {
+      "leigo": "O sistema confere se o conceito tem 3 rotas, uma escolhida e uma prévia, tudo preso ao design system travado.",
+      "como": "O script abre o concept.ir.json. Exige 3 rotas ou mais, a rota escolhida entre elas, a prévia e o hash do BrandSpec. Recalcula o hash do BrandSpec atual e compara.",
+      "aprofundando": "Se o conceito foi feito com outro design system, o hash difere e o nó reprova. Isso evita aprovar uma arte com cores que depois mudaram.",
+      "exemplo": {
+        "entra": "3 rotas, a rota r2 escolhida e uma prévia.",
+        "sai": "Um arquivo 04_conceito.json com 3 rotas e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida as rotas, a escolha e o vínculo com o BrandSpec.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar concept."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o conceito era comparado a olho, sem prova de qual design system usou.",
+      "atencao": ["O script confere o contrato. A escolha da rota continua humana."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e05_aprovar_rascunho": {
+      "leigo": "Uma pessoa vê o design system, os ativos e a rota escolhida e diz se pode produzir os PSDs.",
+      "como": "O agente mostra o BrandSpec, o inventário e a prévia. A pessoa responde sim ou não. O Processo só segue com o sim.",
+      "aprofundando": "Tudo que veio antes custa pouco. Produzir PSDs e corrigir PNGs custa muito. Corrigir aqui é barato.",
+      "exemplo": {
+        "entra": "O BrandSpec, 1 ativo e a prévia da rota r2.",
+        "sai": "Um arquivo 05_aprovacao_rascunho.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Antes a pessoa só via a arte depois do PSD pronto.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e06_producao": {
+      "leigo": "O sistema confere se cada peça e cada formato tem o seu PSD e se o cache foi calculado do jeito certo.",
+      "como": "O script abre o production.ir.json e o briefing. Exige um item para cada par de peça e formato, sem sobra e sem falta. Recalcula a chave de cache de cada item e compara. Recusa paralelismo acima de 3.",
+      "aprofundando": "A chave é o SHA-256 do hash do BrandSpec, da peça, do formato e do texto. Se nada mudou, a chave é a mesma e o PSD pode ser reaproveitado. O limite de 3 vem da medição do PhotoCraft.",
+      "exemplo": {
+        "entra": "2 itens para 2 peças em 9x16, com as chaves corretas e paralelismo 3.",
+        "sai": "Um arquivo 06_producao.json com 2 itens e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida a cobertura, a chave de cache e o paralelismo.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar production."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a chave de cache incluía o número da execução e nunca reaproveitava nada.",
+      "atencao": ["A geração do PSD acontece fora, no PhotoCraft.", "Mudar o texto de uma peça muda só a chave dela."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_e07_qa": {
+      "leigo": "O sistema confere se a arte passou em 4 revisões: visual, marca, técnica e de texto.",
+      "como": "O script abre o qa.ir.json. Exige as 4 frentes. Cada uma precisa trazer aprovado igual a verdadeiro. Se alguma reprovar, o script lista os achados.",
+      "aprofundando": "A frente de marca confere o uso do design system. A técnica confere tamanho e arquivo. A de copy confere o texto. A visual confere a composição. Nenhuma frente aprova pelas outras.",
+      "exemplo": {
+        "entra": "As 4 frentes aprovadas.",
+        "sai": "Um arquivo 07_qa.json com as 4 frentes e exit_code 0."
+      },
+      "motor": {
+        "faz": "Valida que as 4 frentes existem e estão aprovadas.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar qa."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a revisão era uma só e misturava os critérios.",
+      "atencao": ["O script lê o veredito. Quem revisa é o agente, com a pessoa."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_e08_exportar": {
+      "leigo": "O sistema confere se cada arte entregue tem o tamanho certo e uma impressão digital do arquivo.",
+      "como": "O script abre o export.ir.json. Exige um arquivo para cada par de peça e formato. Compara a largura e a altura com a tabela do formato. Exige o SHA-256 e o manifesto.",
+      "aprofundando": "O 9x16 mede 1080 por 1920. O 4x5 mede 1080 por 1350. O 1x1 mede 1080 por 1080. O manifesto lista tudo o que saiu.",
+      "exemplo": {
+        "entra": "2 arquivos em 1080 por 1920 com SHA-256 e o manifesto.",
+        "sai": "Um arquivo 08_exportar.json com 2 arquivos e exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere dimensão, hash e manifesto da entrega.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar export."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes o tamanho era conferido a olho depois de entregar.",
+      "atencao": ["Uma peça faltando em algum formato reprova o nó."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_e09_retrospectiva": {
+      "leigo": "O sistema guarda o que a campanha ensinou para a próxima ser mais rápida.",
+      "como": "O script abre o retro.ir.json e conta as lições que têm texto. Exige pelo menos uma.",
+      "aprofundando": "As lições alimentam os anticorpos e as próximas campanhas. Uma retrospectiva vazia reprova, para o aprendizado não ficar de fora.",
+      "exemplo": {
+        "entra": "Uma lição: congelar o BrandSpec antes do conceito evita retrabalho.",
+        "sai": "Um arquivo 09_retrospectiva.json com 1 lição e exit_code 0."
+      },
+      "motor": {
+        "faz": "Confere que há ao menos uma lição registrada.",
+        "onde": "skills/legoloop-artes-agnostico/scripts/artes_ir_gate.py",
+        "como": "Subcomando validar retro."
+      },
+      "gate": "O arquivo existe e traz exit_code igual a 0.",
+      "atual": "Antes a retrospectiva era opcional e quase nunca saía.",
+      "atencao": ["O script não avalia a qualidade da lição."],
+      "regras": "Somente leitura.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_e10_aprovar_entrega": {
+      "leigo": "Uma pessoa confere as artes finais e diz se pode entregar.",
+      "como": "O agente mostra o manifesto e as artes. A pessoa responde sim ou não.",
+      "aprofundando": "Nenhuma máquina decide se a arte ficou boa para a marca. Esta parada deixa essa decisão com uma pessoa.",
+      "exemplo": {
+        "entra": "O manifesto de entrega e as 2 artes.",
+        "sai": "Um arquivo 10_aprovacao_entrega.json com a decisão da pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a resposta.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Antes a entrega era dada como pronta assim que os arquivos saíam.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Nenhuma escrita além do registro da decisão.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

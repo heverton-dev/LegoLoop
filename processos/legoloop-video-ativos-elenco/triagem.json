@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-video-ativos-elenco",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-video-ativos-elenco",
+      "comandos_cli": [
+        "legoloop legoloop-video-ativos-elenco"
+      ],
+      "artefatos_ativos": [
+        "sprites/elenco.json"
+      ],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-video-ativos-elenco",
     "etapas": [
@@ -8,41 +22,27 @@
   },
   "etapas": [
     {
-      "flag_cli": "--etapa n01_gerar_elenco",
       "id": "n01_gerar_elenco",
       "palavras_chave": [
         "gerar elenco",
         "sprites",
         "personagens"
       ],
-      "slash_command": "/legoloop-video-ativos-elenco-n01_gerar_elenco"
+      "slash_command": "/legoloop-video-ativos-elenco-n01_gerar_elenco",
+      "flag_cli": "--etapa n01_gerar_elenco"
     },
     {
-      "flag_cli": "--etapa n02_stop_gate_elenco",
       "id": "n02_stop_gate_elenco",
       "palavras_chave": [
         "aprovacao elenco",
         "elenco aprovado"
       ],
-      "slash_command": "/legoloop-video-ativos-elenco-n02_stop_gate_elenco"
+      "slash_command": "/legoloop-video-ativos-elenco-n02_stop_gate_elenco",
+      "flag_cli": "--etapa n02_stop_gate_elenco"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop legoloop-video-ativos-elenco",
     "chat:/legoloop-video-ativos-elenco"
-  ],
-  "processo": "legoloop-video-ativos-elenco",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [
-        "sprites/elenco.json"
-      ],
-      "comandos_cli": [
-        "legoloop legoloop-video-ativos-elenco"
-      ],
-      "padrao_slug": "legoloop-video-ativos-elenco",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

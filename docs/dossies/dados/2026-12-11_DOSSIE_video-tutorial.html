@@ -1,0 +1,473 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Vídeos tutoriais de um aplicativo real explicados nó a nó</title><style>
+@page { size: A4; margin: 20mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #0F172A; margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8pt; background: #F1F5F9; padding: 0 3px; border-radius: 3px; color: #0B534C; word-break: break-all; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; color: #0F172A; }
+h2 { font-size: 16pt; margin: 0 0 4px; color: #0F172A; }
+h3 { font-size: 11pt; margin: 12px 0 4px; color: #0B534C; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; color: #0B534C; font-weight: 700; text-transform: uppercase; }
+.sub { color: #475569; font-size: 10pt; margin: 0 0 12px; }
+.cover { page-break-after: always; padding-top: 30mm; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 20pt; color: #0B534C; line-height: 1.1; }
+.kpi span { font-size: 8pt; color: #475569; }
+.meta { font-size: 8.2pt; color: #475569; margin-top: 14px; }
+.box { background: #EAF4F2; border: 1px solid #0B534C33; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.sec { page-break-before: always; }
+.fase { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0B534C; }
+.no { break-inside: avoid; border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 11px; overflow: hidden; }
+.nh { background: #0F172A; color: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.nh .id { background: #99F6E4; color: #0F172A; font-weight: 700; font-size: 8.5pt; padding: 1px 7px; border-radius: 10px; }
+.nh .nn { font-weight: 600; font-size: 10pt; flex: 1; }
+.nh .tp { font-size: 7.5pt; color: #CBD5E1; }
+.nh .tp.hum { color: #99F6E4; font-weight: 700; }
+.cl { background: #F1F5F9; font-size: 7.8pt; color: #475569; padding: 3px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th { width: 17%; text-align: left; vertical-align: top; font-size: 7.2pt; color: #0B534C; text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px 3px 9px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+td { vertical-align: top; padding: 3px 9px 3px 6px; border-top: 1px solid #E2E8F0; }
+tr.att td, tr.att th { background: #FFF7E6; color: #5B3A00; }
+tr.att th { color: #7A4E00; }
+tr.leigo td, tr.leigo th { background: #EAF4F2; }
+tr.prof td, tr.prof th { background: #F1F5F9; }
+.gt { font-weight: 600; }
+.gl { color: #0B534C; font-style: italic; font-size: 7.8pt; }
+.tb th { width: auto; text-transform: none; font-size: 8pt; }
+.tb td { font-size: 8.4pt; }
+.diag { break-inside: avoid; }
+ul { margin: 4px 0 4px 16px; padding: 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<div class="cover"><div class="eyebrow">Lego Loop · Dossiê de processo · LegoLoop</div><h1>Vídeos tutoriais de um aplicativo real explicados nó a nó</h1>
+<p class="sub">Para cada um dos 17 <span class="gt">nós</span> <span class="gl">(uma etapa do processo, uma caixa do mapa)</span>: o que recebe, o que confere, como processa, de quem depende, qual <span class="gt">motor</span> <span class="gl">(quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa)</span> usa, quais regras valem e o que entrega. Em linguagem de gente.</p><div class="kpis">
+<div class="kpi"><b>17</b><span>nós no grafo</span></div>
+<div class="kpi"><b>2</b><span>clusters declarados</span></div>
+<div class="kpi"><b>17</b><span>contratos IR</span></div>
+<div class="kpi"><b>0</b><span>paradas humanas</span></div>
+<div class="kpi"><b>0</b><span>nós de grupo de agentes</span></div>
+<div class="kpi"><b>13 de 17</b><span>nós com script declarado</span></div>
+</div>
+<div class="box"><b>Como este documento foi escrito.</b> Cada termo técnico é explicado na primeira vez que aparece, em itálico e entre parênteses, e todos reaparecem no glossário final. Cada ficha começa com uma frase em linguagem comum e termina com um bloco “Aprofundando” para quem quer o detalhe técnico.</div>
+<p class="meta">Fonte: <code>pipeline.dag.json</code> · <span class="gt">SHA-256</span> <span class="gl">(tipo de hash muito seguro, usado como selo de integridade)</span> <code>5a36b47b3ab5588cfda7253449bc050c8a11c1817bc733603f0b21806d0acfd6</code><br>Gerado em 2026-12-11 21:19 UTC · Um vídeo de demonstração feito à mão, em que alguém grava a tela, narra e edita sem conferência. Este Processo grava o aplicativo real, mede a mídia pronta e pede aprovação humana em 4 pontos antes de publicar.</p></div>
+<div class="sec" style="page-break-before:auto"><div class="eyebrow">SEÇÃO 01 · COMO LER</div><h2>Os campos de cada nó</h2>
+<p class="sub">Todo nó tem a mesma ficha. Assim você compara um nó com outro sem reaprender o formato.</p><table class="tb">
+<tr><th>Em uma frase</th><td>O nó explicado em linguagem comum, para qualquer leitor.</td></tr>
+<tr><th>O que recebe</th><td>Os arquivos de entrada e o <span class="gt">contrato</span> <span class="gl">(formato combinado de um arquivo que passa de um nó ao outro)</span> que eles precisam cumprir.</td></tr>
+<tr><th>Gatilho</th><td>O evento que inicia o nó: o fim das dependências ou a ação humana.</td></tr>
+<tr><th>Como processa</th><td>O trabalho do nó, em palavras simples.</td></tr>
+<tr><th>Dependências</th><td>Os nós que precisam terminar antes.</td></tr>
+<tr><th>Motor</th><td>O motor é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.</td></tr>
+<tr><th>Regras e validações</th><td>Contrato, <span class="gt">limite de tempo</span> <span class="gl">(tempo máximo que um nó pode levar antes de ser interrompido)</span>, tentativas e o que acontece na falha.</td></tr>
+<tr><th>Linters</th><td>Cada <span class="gt">linter</span> <span class="gl">(verificador automático de forma, que aponta erros sem executar o trabalho)</span> é um verificador automático de forma. Se a <span class="gt">DAG</span> <span class="gl">(mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás)</span> não declara nenhum, o campo diz isso.</td></tr>
+<tr><th>Gate da Etapa</th><td>O <span class="gt">gate</span> <span class="gl">(porteira: condição que precisa ser verdadeira para o nó contar como pronto)</span> é a condição que precisa ser verdadeira para o nó contar como pronto.</td></tr>
+<tr><th>O que entrega</th><td>Os arquivos de saída e o contrato que eles cumprem.</td></tr>
+<tr><th>Exemplo</th><td>Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.</td></tr>
+<tr><th>No processo atual</th><td>Como esse nó existe hoje.</td></tr>
+<tr><th>Aprofundando</th><td>O detalhe técnico para quem quer ir além da explicação comum.</td></tr>
+<tr><th>Atenção</th><td>Pontos que pedem decisão ou correção antes de implementar.</td></tr>
+</table><h3>Regras que valem para todos os nós</h3><ul>
+<li>Código-fonte do aplicativo somente leitura.</li>
+<li>Nenhuma credencial em arquivo, no zip ou no log.</li>
+<li>Contraste de pelo menos 7 para 1 no texto da marca e na legenda.</li>
+<li>Tutorial de 30 a 45 segundos, com áudio de 48 kHz.</li>
+<li>Nenhum trecho parado por mais de 2 segundos no vídeo.</li>
+<li>A vitrine só publica vídeo aprovado por uma pessoa.</li>
+</ul>
+</div>
+<div class="sec diag"><div class="eyebrow">SEÇÃO 01 · MAPA DO PROCESSO</div><h2>O grafo inteiro numa página</h2>
+<p class="sub">Cada caixa é um nó. As linhas mostram quem precisa terminar antes de quem. Os nós na mesma linha horizontal podem rodar ao mesmo tempo.</p>
+<svg viewBox="0 0 720 638" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:205mm;font-family:Segoe UI,Arial,sans-serif"><line x1="360.0" y1="68.0" x2="360.0" y2="82.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="290.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="430.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="290.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="430.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="236.0" x2="360.0" y2="250.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="236.0" x2="360.0" y2="250.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="290.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="430.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="320.0" x2="360.0" y2="334.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="152.0" x2="360.0" y2="334.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="320.0" x2="360.0" y2="376.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="362.0" x2="360.0" y2="376.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="404.0" x2="360.0" y2="418.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="446.0" x2="360.0" y2="460.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="488.0" x2="360.0" y2="502.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="530.0" x2="360.0" y2="544.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="572.0" x2="360.0" y2="586.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><rect x="294.0" y="40" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="52" font-size="8" font-weight="700" fill="#0F172A">n01</text><text x="299.0" y="63" font-size="6.6" fill="#334155">Intake interativo da aplicação: …</text><rect x="294.0" y="82" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="94" font-size="8" font-weight="700" fill="#0F172A">n02</text><text x="299.0" y="105" font-size="6.6" fill="#334155">Isolar o código da app em leitur…</text><rect x="224.0" y="124" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="229.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n03</text><text x="229.0" y="147" font-size="6.6" fill="#334155">Extrair o design system real e c…</text><rect x="364.0" y="124" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="369.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n04</text><text x="369.0" y="147" font-size="6.6" fill="#334155">Descobrir as funções reais com e…</text><rect x="294.0" y="166" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="178" font-size="8" font-weight="700" fill="#0F172A">n05</text><text x="299.0" y="189" font-size="6.6" fill="#334155">Aprovação humana do escopo e do …</text><rect x="224.0" y="208" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="229.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n06</text><text x="229.0" y="231" font-size="6.6" fill="#334155">Roteirizar o vídeo Showroom com …</text><rect x="364.0" y="208" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="369.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n07</text><text x="369.0" y="231" font-size="6.6" fill="#334155">Roteirizar os tutoriais de funçã…</text><rect x="294.0" y="250" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="262" font-size="8" font-weight="700" fill="#0F172A">n08</text><text x="299.0" y="273" font-size="6.6" fill="#334155">Gerar a narração de 48 kHz e med…</text><rect x="224.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="229.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n09</text><text x="229.0" y="315" font-size="6.6" fill="#334155">Renderizar o Showroom em 16:9 co…</text><rect x="364.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="369.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n10</text><text x="369.0" y="315" font-size="6.6" fill="#334155">Gravar o vídeo real das funções …</text><rect x="294.0" y="334" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="346" font-size="8" font-weight="700" fill="#0F172A">n11</text><text x="299.0" y="357" font-size="6.6" fill="#334155">Compor o vídeo real no mockup co…</text><rect x="294.0" y="376" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="388" font-size="8" font-weight="700" fill="#0F172A">n12</text><text x="299.0" y="399" font-size="6.6" fill="#334155">Medir duração, áudio de 48 kHz e…</text><rect x="294.0" y="418" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="430" font-size="8" font-weight="700" fill="#0F172A">n13</text><text x="299.0" y="441" font-size="6.6" fill="#334155">Aprovação humana dos vídeos prod…</text><rect x="294.0" y="460" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="472" font-size="8" font-weight="700" fill="#0F172A">n14</text><text x="299.0" y="483" font-size="6.6" fill="#334155">Gerar a vitrine com tutorial.py …</text><rect x="294.0" y="502" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="514" font-size="8" font-weight="700" fill="#0F172A">n15</text><text x="299.0" y="525" font-size="6.6" fill="#334155">Empacotar o zip do Launcher sem …</text><rect x="294.0" y="544" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="556" font-size="8" font-weight="700" fill="#0F172A">n16</text><text x="299.0" y="567" font-size="6.6" fill="#334155">Confirmação humana da VPS e do s…</text><rect x="294.0" y="586" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="598" font-size="8" font-weight="700" fill="#0F172A">n17</text><text x="299.0" y="609" font-size="6.6" fill="#334155">Publicar no Launcher e validar o…</text><rect x="10" y="12" width="14" height="10" rx="2" fill="#99F6E4" stroke="#0B534C"/><text x="29" y="21" font-size="8" fill="#334155">Parada humana</text><rect x="97" y="12" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A"/><text x="116" y="21" font-size="8" fill="#334155">Grupo de agentes de IA</text><rect x="224" y="12" width="14" height="10" rx="2" fill="#E2E8F0" stroke="#475569"/><text x="243" y="21" font-size="8" fill="#334155">Script ou regra do orquestrador</text></svg>
+</div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · QUEM FAZ O QUÊ</div><h2>Os clusters e seus especialistas</h2>
+<p class="sub">Um <span class="gt">cluster</span> <span class="gl">(equipe de especialistas dedicada a um tema)</span> é uma equipe de <span class="gt">agentes</span> <span class="gl">(programa de IA que lê, decide e age dentro de limites definidos)</span> de IA dedicada a um tema. Cada nó de <span class="gt">grupo de agentes</span> <span class="gl">(nó executado por um líder e seus especialistas de IA)</span> chama o cluster certo. Abaixo, o que cada equipe faz e o que cada <span class="gt">especialista</span> <span class="gl">(agente de IA treinado em uma tarefa estreita)</span> faz dentro dela.</p><table class="tb"><tr><th>Cluster</th><th>O que faz</th><th>Líder e especialistas</th></tr>
+<tr><td><b>Equipe de <span class="gt">scripts</span> <span class="gl">(programa fixo que repete sempre os mesmos passos)</span></b></td><td>A equipe que só executa scripts. Cada nó roda um programa Python que confere um contrato, mede um arquivo de vídeo ou de áudio e escreve um arquivo de resposta.</td><td><b><span class="gt">Líder</span> <span class="gl">(o agente que coordena o cluster e responde pelo resultado)</span></b> <code>deterministic_runner</code></td></tr>
+<tr><td><b>Equipe de aprovação humana</b></td><td>Uma pessoa decide em 4 pontos: o pedido, o catálogo de funções, os vídeos prontos e o deploy. Sem o aval dela o Processo para.</td><td><b>Líder</b> <code>human_approver</code></td></tr>
+</table></div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · CONTRATOS IR</div><h2>Os 17 contratos e quem os produz</h2>
+<p class="sub">Um contrato é o formato combinado de um arquivo. Quando vários nós escrevem o mesmo contrato, fica difícil saber quem é o dono do dado.</p><table class="tb"><tr><th>Contrato</th><th>O que é</th><th>Campos obrigatórios</th><th>Nós que produzem</th></tr>
+<tr><td><code>N01E00IntakeIR@1.0.0</code></td><td>O recibo do pedido. Traz o aplicativo, de onde vem o código, o escopo do vídeo e a VPS de destino.</td><td>2</td><td>n01</td></tr>
+<tr><td><code>N02E01WorkspaceIR@1.0.0</code></td><td>O recibo da cópia de trabalho. Diz que o código ficou somente leitura e que a prévia respondeu HTTP 200.</td><td>2</td><td>n02</td></tr>
+<tr><td><code>N03E02MarcaIR@1.0.0</code></td><td>O recibo da marca real do aplicativo. Traz as cores, a fonte, o logo e a razão de contraste do texto da marca.</td><td>2</td><td>n03</td></tr>
+<tr><td><code>N04E03FuncoesIR@1.0.0</code></td><td>O rascunho do catálogo. Lista cada função com a rota, a evidência do DOM e a estimativa de 30 segundos.</td><td>2</td><td>n04</td></tr>
+<tr><td><code>N05E04AprovarCatalogoIR@1.0.0</code></td><td>A decisão humana sobre o catálogo. Registra quem aprovou, quais funções entram e se o showroom entra.</td><td>2</td><td>n05</td></tr>
+<tr><td><code>N06E05aRoteiroShowroomIR@1.0.0</code></td><td>O roteiro do vídeo de lançamento. Traz cada cena com a voz, o texto de tela e a cena do catálogo motion.</td><td>2</td><td>n06</td></tr>
+<tr><td><code>N07E05bRoteiroFuncoesIR@1.0.0</code></td><td>Os roteiros dos tutoriais. Traz um roteiro por função aprovada, com 30 a 45 segundos e passos reais.</td><td>2</td><td>n07</td></tr>
+<tr><td><code>N08E06VozIR@1.0.0</code></td><td>O recibo da narração. Traz os arquivos WAV de 48 kHz e o tempo de início e fim de cada passo.</td><td>2</td><td>n08</td></tr>
+<tr><td><code>N09E07aRenderShowroomIR@1.0.0</code></td><td>O recibo do showroom. Traz o MP4 16:9, a duração, o CRF 14 e as cores usadas.</td><td>2</td><td>n09</td></tr>
+<tr><td><code>N10E07bCapturaIR@1.0.0</code></td><td>O recibo da gravação. Traz os vídeos brutos do aplicativo e o registro de cada ação com o seu tempo.</td><td>2</td><td>n10</td></tr>
+<tr><td><code>N11E08MockupIR@1.0.0</code></td><td>O recibo dos tutoriais prontos. Traz os MP4, as prévias e as legendas SRT, todos no mockup do dispositivo.</td><td>2</td><td>n11</td></tr>
+<tr><td><code>N12E09QaIR@1.0.0</code></td><td>O veredito do <span class="gt">QA</span> <span class="gl">(garantia de qualidade: revisão que procura defeitos antes da entrega)</span>. Traz a menor duração, a taxa de áudio verificada e o contraste da legenda.</td><td>2</td><td>n12</td></tr>
+<tr><td><code>N13E10AprovarVideosIR@1.0.0</code></td><td>A decisão humana sobre os vídeos. Registra quem aprovou e quais vídeos foram aprovados.</td><td>2</td><td>n13</td></tr>
+<tr><td><code>N14E11VitrineIR@1.0.0</code></td><td>O recibo da vitrine. Traz os JSON de empresa e de catálogo, a pasta dist e o index.html.</td><td>2</td><td>n14</td></tr>
+<tr><td><code>N15E12ZipIR@1.0.0</code></td><td>O recibo do pacote do Launcher. Traz o zip e os 4 arquivos que ele precisa conter.</td><td>2</td><td>n15</td></tr>
+<tr><td><code>N16E13AprovarDeployIR@1.0.0</code></td><td>A decisão humana sobre o deploy. Registra a VPS, o subdomínio, o <span class="gt">hash</span> <span class="gl">(impressão digital de um arquivo: muda se o conteúdo mudar)</span> do zip e quem confirmou.</td><td>2</td><td>n16</td></tr>
+<tr><td><code>N17E14PublicarIR@1.0.0</code></td><td>O recibo da vitrine no ar. Traz a URL pública, o HTTP 200 e o identificador do aplicativo no Launcher.</td><td>2</td><td>n17</td></tr>
+</table></div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 1</div><h2>Receber e preparar</h2><div class="sub" style="margin:0">Define o pedido, isola o código do aplicativo e lê a marca real.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n01</span><span class="nn">Intake interativo da aplicação: origem, escopo e VPS</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Equipe de aprovação humana · Contrato de saída: <code>N01E00IntakeIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa diz de onde vem o aplicativo, o que o vídeo cobre e em qual servidor a vitrine vai ficar.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: nenhum.</td></tr>
+<tr><th>Gatilho</th><td>É o primeiro nó. Começa quando você inicia a rodada e, por ser <span class="gt">parada humana</span> <span class="gl">(ponto em que o processo para e espera uma pessoa decidir)</span>, espera a confirmação.</td></tr>
+<tr><th>Como processa</th><td>O agente pergunta a origem do código, o escopo e a VPS. A origem é pasta local, zip ou URL do GitHub. O escopo é showroom, funções ou ambos. A VPS é empresarial ou pessoal.</td></tr>
+<tr><th>Dependências</th><td>nenhuma</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-video-tutorial</code>.<br><b>O que faz:</b> Pergunta à pessoa e registra a resposta.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>out/00_intake.json</code> e o <span class="gt">orquestrador</span> <span class="gl">(o programa que conduz o processo, chama cada nó e guarda o estado)</span> confere o contrato <code>N01E00IntakeIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: <span class="gt">esquema JSON</span> <span class="gl">(modelo que diz quais campos um arquivo precisa ter)</span> mais regras de significado do contrato. <span class="gt">Invariantes</span> <span class="gl">(regra que precisa ser verdadeira sempre, sem exceção)</span> de <code>N01E00IntakeIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 1 tentativa(s). Nenhuma escrita além do registro da decisão.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>A pessoa responde sim à pergunta do nó.<br><code>prompt(&#x27;A aplicação, a origem do código, o escopo e a VPS de destino estão corretos?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/00_intake.json</code>. Contrato <code>N01E00IntakeIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Um aplicativo numa pasta local, escopo ambos e VPS empresarial.<br><b>Sai:</b> Um arquivo 00_intake.json com a decisão da pessoa.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem esta parada, o Processo adivinharia o escopo e a VPS.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O nó seguinte confere esses campos. Valor fora da lista reprova o Processo. O briefing manda em todo o resto, inclusive na escolha da VPS do deploy.</td></tr>
+<tr class="att"><th>Atenção</th><td>Sem resposta, o Processo fica parado.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n02</span><span class="nn">Isolar o código da app em leitura e validar a prévia</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N02E01WorkspaceIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se a cópia de trabalho do aplicativo está protegida e se a prévia abre sem erro.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N01E00IntakeIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/workspace.ir.json</code>, <code>out/00_intake.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O script abre o workspace.ir.json e roda de novo a conferência do briefing. Exige o aplicativo, a pasta, a URL da prévia e a marca de somente leitura. Exige HTTP 200 na prévia. Varre todos os IR atrás de credencial.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Intake interativo da aplicação: origem, escopo e VPS</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Valida o briefing, a prévia e a ausência de credencial.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/01_workspace.json</code> e o orquestrador confere o contrato <code>N02E01WorkspaceIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar workspace, rodado pelo uv. Python puro.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N02E01WorkspaceIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/01_workspace.json&#x27;) &amp;&amp; has_pattern(&#x27;out/01_workspace.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/01_workspace.json</code>. Contrato <code>N02E01WorkspaceIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Uma cópia somente leitura, com a prévia respondendo 200.<br><b>Sai:</b> Um arquivo 01_workspace.json com exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, uma credencial poderia chegar ao vídeo ou ao pacote sem aviso.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>A varredura usa um padrão para secret, password, senha, token e api key com valor. Achou um valor, o nó reprova e nomeia o arquivo. O briefing herdado também precisa estar válido.</td></tr>
+<tr class="att"><th>Atenção</th><td>Prévia com HTTP 500 reprova. Credencial em qualquer IR reprova o Processo.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n03</span><span class="nn">Extrair o design system real e checar contraste AAA</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N03E02MarcaIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se as cores e o logo do aplicativo foram lidos de verdade e se o texto da marca é legível.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N02E01WorkspaceIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/brand.ir.json</code>, <code>out/01_workspace.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n02</b> terminam e seus contratos validam. É um <span class="gt">fan-out</span> <span class="gl">(um nó abre vários caminhos que rodam ao mesmo tempo)</span>: roda ao mesmo tempo que n04.</td></tr>
+<tr><th>Como processa</th><td>O script abre o brand.ir.json. Exige a cor primária, o destaque, o fundo, a fonte e a cor do texto da marca, todas no formato #RRGGBB. Exige o logo ou um fallback neutro declarado. Exige o arquivo design-tokens.json. Calcula o contraste entre o fundo e o texto.</td></tr>
+<tr><th>Dependências</th><td><b>n02</b> Isolar o código da app em leitura e validar a prévia</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Valida as cores, o logo e o contraste AAA da marca.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/02_marca.json</code> e o orquestrador confere o contrato <code>N03E02MarcaIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar brand.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N03E02MarcaIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/02_marca.json&#x27;) &amp;&amp; has_pattern(&#x27;out/02_marca.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/02_marca.json</code>. Contrato <code>N03E02MarcaIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Fundo azul escuro, texto branco, logo e design-tokens.json.<br><b>Sai:</b> Um arquivo 02_marca.json com a razão de contraste e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, o vídeo usaria cores inventadas em vez das cores do aplicativo.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O contraste segue a fórmula WCAG com luminância relativa. O mínimo é 7 para 1, nível AAA. Marca escura com texto escuro reprova, e a correção é trocar a cor do texto, não a regra.</td></tr>
+<tr class="att"><th>Atenção</th><td>Contraste 2,54 reprova. Sem logo, o IR precisa declarar o fallback neutro.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 2</div><h2>Descobrir e aprovar as funções</h2><div class="sub" style="margin:0">Acha as funções no DOM e uma pessoa escolhe quais viram tutorial.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n04</span><span class="nn">Descobrir as funções reais com evidência do DOM</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N04E03FuncoesIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se cada função do catálogo existe de verdade na tela do aplicativo.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N02E01WorkspaceIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/features.ir.json</code>, <code>out/01_workspace.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n02</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n03.</td></tr>
+<tr><th>Como processa</th><td>O script abre o features.ir.json. Cada função precisa de id único, de rota ou seletor e de evidência do DOM. A estimativa precisa ter pelo menos 30 segundos.</td></tr>
+<tr><th>Dependências</th><td><b>n02</b> Isolar o código da app em leitura e validar a prévia</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Valida o id, a rota, a evidência do DOM e a estimativa.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/03_funcoes.json</code> e o orquestrador confere o contrato <code>N04E03FuncoesIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar features.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N04E03FuncoesIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/03_funcoes.json&#x27;) &amp;&amp; has_pattern(&#x27;out/03_funcoes.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/03_funcoes.json</code>. Contrato <code>N04E03FuncoesIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 2 funções com rota, evidência do DOM e estimativa de 35 segundos.<br><b>Sai:</b> Um arquivo 03_funcoes.json com 2 funções e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, o roteiro poderia citar uma função que o aplicativo não tem.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>A evidência do DOM prova que o elemento existe. Uma função sem evidência reprova o nó. A estimativa de 30 segundos garante material para um tutorial completo.</td></tr>
+<tr class="att"><th>Atenção</th><td>Estimativa de 20 segundos reprova. Id repetido reprova.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n05</span><span class="nn">Aprovação humana do escopo e do catálogo de funções</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Equipe de aprovação humana · Contrato de saída: <code>N05E04AprovarCatalogoIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa escolhe quais funções viram tutorial e se o vídeo de lançamento entra.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N03E02MarcaIR@1.0.0</code>. Arquivos: <code>out/02_marca.json</code>, <code>out/03_funcoes.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n03</b>, <b>n04</b> terminam e seus contratos validam. É um <span class="gt">fan-in</span> <span class="gl">(um nó só começa quando todos os caminhos anteriores terminarem)</span>: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>O agente mostra o rascunho do catálogo. A pessoa responde sim ou não. Com o sim, o agente grava as funções aprovadas, quem aprovou e a opção do showroom.</td></tr>
+<tr><th>Dependências</th><td><b>n03</b> Extrair o <span class="gt">design system</span> <span class="gl">(conjunto oficial de regras visuais de uma marca: cores, fontes, espaçamentos e componentes)</span> real e checar contraste AAA, <b>n04</b> Descobrir as funções reais com evidência do DOM</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-video-tutorial</code>.<br><b>O que faz:</b> Pergunta à pessoa e registra a resposta.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>out/04_aprovar_catalogo.json</code> e o orquestrador confere o contrato <code>N05E04AprovarCatalogoIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N05E04AprovarCatalogoIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 1 tentativa(s). Nenhuma escrita além do registro da decisão.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>A pessoa responde sim à pergunta do nó.<br><code>prompt(&#x27;Aprova este catálogo de funções e a marca extraída para gerar os roteiros?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/04_aprovar_catalogo.json</code>. Contrato <code>N05E04AprovarCatalogoIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> O rascunho com 2 funções.<br><b>Sai:</b> Um arquivo 04_aprovar_catalogo.json com a decisão da pessoa.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem esta parada, o Processo gravaria funções que ninguém pediu.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Os nós de roteiro conferem esta decisão: cada função aprovada precisa estar no rascunho e ter jornada e perfil. Aprovar aqui é barato. Corrigir depois da gravação custa muito.</td></tr>
+<tr class="att"><th>Atenção</th><td>Sem resposta, o Processo fica parado.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 3</div><h2>Roteirizar e narrar</h2><div class="sub" style="margin:0">Escreve os roteiros do showroom e dos tutoriais e gera a narração.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n06</span><span class="nn">Roteirizar o vídeo Showroom com cenas do catálogo motion</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N06E05aRoteiroShowroomIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se o roteiro do vídeo de lançamento usa cenas reais da biblioteca de motion e não repete a voz na tela.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N05E04AprovarCatalogoIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/showroom_script.ir.json</code>, <code>out/04_aprovar_catalogo.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n05</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n07.</td></tr>
+<tr><th>Como processa</th><td>O script abre o showroom_script.ir.json e roda de novo a conferência do catálogo aprovado. Abre o catalog.json do motion e lê a lista components. Cada cena precisa de texto de voz, texto de tela e um motion_id dessa lista.</td></tr>
+<tr><th>Dependências</th><td><b>n05</b> Aprovação humana do escopo e do catálogo de funções</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Valida as cenas contra o catálogo motion e a voz contra a tela.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/05_roteiro_showroom.json</code> e o orquestrador confere o contrato <code>N06E05aRoteiroShowroomIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar showroom_script.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N06E05aRoteiroShowroomIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/05_roteiro_showroom.json&#x27;) &amp;&amp; has_pattern(&#x27;out/05_roteiro_showroom.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/05_roteiro_showroom.json</code>. Contrato <code>N06E05aRoteiroShowroomIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 2 cenas, cada uma com voz, texto de tela e um motion_id do catálogo.<br><b>Sai:</b> Um arquivo 05a_roteiro_showroom.json com 2 cenas e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, o showroom poderia pedir uma cena que não existe na biblioteca.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Voz igual ao texto de tela reprova, porque o espectador leria e ouviria a mesma frase. Cena com motion_id fora do catálogo reprova, porque o render não acharia a peça.</td></tr>
+<tr class="att"><th>Atenção</th><td>O catálogo motion vem de docs/motion-style/library/catalog.json.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n07</span><span class="nn">Roteirizar os tutoriais de função de 30 a 45 segundos</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N07E05bRoteiroFuncoesIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se cada função aprovada tem um roteiro de 30 a 45 segundos com passos reais.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N05E04AprovarCatalogoIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/function_scripts.ir.json</code>, <code>out/04_aprovar_catalogo.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n05</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n06.</td></tr>
+<tr><th>Como processa</th><td>O script abre o function_scripts.ir.json e roda de novo a conferência do catálogo aprovado. Cada tutorial precisa de duração entre 30 e 45 segundos e de passos com seletor e ação. Compara os roteiros com as funções aprovadas, nos dois sentidos.</td></tr>
+<tr><th>Dependências</th><td><b>n05</b> Aprovação humana do escopo e do catálogo de funções</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Valida a duração, os passos e a cobertura das funções aprovadas.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/06_roteiro_funcoes.json</code> e o orquestrador confere o contrato <code>N07E05bRoteiroFuncoesIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar function_scripts.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N07E05bRoteiroFuncoesIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/06_roteiro_funcoes.json&#x27;) &amp;&amp; has_pattern(&#x27;out/06_roteiro_funcoes.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/06_roteiro_funcoes.json</code>. Contrato <code>N07E05bRoteiroFuncoesIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 2 roteiros de 35 segundos, com passos que têm seletor e ação.<br><b>Sai:</b> Um arquivo 05b_roteiro_funcoes.json com 2 roteiros e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, uma função aprovada ficaria sem tutorial e ninguém perceberia.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Função aprovada sem roteiro reprova. Roteiro de função não aprovada também reprova. Um passo com e-mail, CPF ou telefone real reprova, para o vídeo não expor dado pessoal.</td></tr>
+<tr class="att"><th>Atenção</th><td>Duração de 60 segundos reprova. Dado pessoal real num passo reprova.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n08</span><span class="nn">Gerar a narração de 48 kHz e medir os timestamps</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N08E06VozIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema mede o áudio da narração e confere se cada passo tem o seu tempo de início e fim.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N06E05aRoteiroShowroomIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/audio.ir.json</code>, <code>out/05_roteiro_showroom.json</code>, <code>out/06_roteiro_funcoes.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n06</b>, <b>n07</b> terminam e seus contratos validam. É um fan-in: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>O script abre o audio.ir.json. Mede cada arquivo WAV com o ffprobe e exige 48 kHz. Exige que cada passo tenha dois tempos em milissegundos, com o início menor que o fim.</td></tr>
+<tr><th>Dependências</th><td><b>n06</b> Roteirizar o vídeo Showroom com cenas do catálogo motion, <b>n07</b> Roteirizar os tutoriais de função de 30 a 45 segundos</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Mede a taxa dos WAV e confere os tempos dos passos.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/07_voz.json</code> e o orquestrador confere o contrato <code>N08E06VozIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar audio. Usa o ffprobe.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N08E06VozIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/07_voz.json&#x27;) &amp;&amp; has_pattern(&#x27;out/07_voz.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/07_voz.json</code>. Contrato <code>N08E06VozIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 1 arquivo WAV de 48 kHz e os tempos de 2 passos.<br><b>Sai:</b> Um arquivo 06_voz.json com a taxa medida e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, o áudio errado só apareceria depois da edição.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>A taxa de 48 kHz é a mesma do vídeo final. Um WAV de 44,1 kHz reprova, para o áudio não sofrer reamostragem. Os tempos dos passos guiam a gravação do aplicativo no nó seguinte.</td></tr>
+<tr class="att"><th>Atenção</th><td>A síntese da voz acontece fora do script. Tempo invertido reprova.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 4</div><h2>Gravar e compor</h2><div class="sub" style="margin:0">Renderiza o showroom, grava o aplicativo e compõe os tutoriais no mockup.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n09</span><span class="nn">Renderizar o Showroom em 16:9 com CRF 14</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N09E07aRenderShowroomIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema mede o vídeo de lançamento pronto e confere o formato, a qualidade e as cores.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N08E06VozIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/showroom_video.ir.json</code>, <code>out/07_voz.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n08</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n10.</td></tr>
+<tr><th>Como processa</th><td>O script abre o showroom_video.ir.json. Mede o MP4 com o ffprobe. Exige proporção 16:9, duração igual à declarada com 1 segundo de margem e CRF 14. Exige o ducking de áudio declarado. Compara as cores usadas com as da marca.</td></tr>
+<tr><th>Dependências</th><td><b>n08</b> Gerar a narração de 48 kHz e medir os timestamps</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Mede a proporção e a duração e confere o CRF, o ducking e as cores.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/08_render_showroom.json</code> e o orquestrador confere o contrato <code>N09E07aRenderShowroomIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar showroom_video. Usa o ffprobe.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N09E07aRenderShowroomIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/08_render_showroom.json&#x27;) &amp;&amp; has_pattern(&#x27;out/08_render_showroom.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/08_render_showroom.json</code>. Contrato <code>N09E07aRenderShowroomIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Um MP4 de 1280 por 720 com CRF 14 e só cores da marca.<br><b>Sai:</b> Um arquivo 07a_render_showroom.json com a medida e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, um showroom em 4:3 ou com CRF alto passaria direto.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O ducking baixa a música quando a voz fala. Uma cor fora da paleta da marca reprova, para o showroom não fugir da identidade do aplicativo.</td></tr>
+<tr class="att"><th>Atenção</th><td>A renderização acontece fora do script, no Remotion. CRF 23 reprova.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n10</span><span class="nn">Gravar o vídeo real das funções sem trecho parado</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N10E07bCapturaIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se a gravação da tela não tem trecho parado e se as ações aconteceram na hora da fala.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N08E06VozIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/raw.ir.json</code>, <code>out/07_voz.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n08</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n09.</td></tr>
+<tr><th>Como processa</th><td>O script abre o raw.ir.json. Roda o ffmpeg com o filtro freezedetect em cada vídeo bruto. Qualquer trecho parado por 2 segundos ou mais reprova. Compara o tempo de cada ação com o tempo do passo na narração, com tolerância de 250 milissegundos.</td></tr>
+<tr><th>Dependências</th><td><b>n08</b> Gerar a narração de 48 kHz e medir os timestamps</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Detecta trecho parado e compara a hora das ações com a voz.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/09_captura.json</code> e o orquestrador confere o contrato <code>N10E07bCapturaIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar raw. Usa o ffmpeg.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N10E07bCapturaIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/09_captura.json&#x27;) &amp;&amp; has_pattern(&#x27;out/09_captura.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/09_captura.json</code>. Contrato <code>N10E07bCapturaIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Um vídeo bruto em movimento e 2 ações dentro de 250 milissegundos da voz.<br><b>Sai:</b> Um arquivo 07b_captura.json com 0 trechos parados e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, um vídeo congelado seguiria até a edição final.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O freezedetect compara quadros vizinhos. Tela parada indica um aplicativo travado ou uma gravação que esperou demais. A ação fora do tempo faria o cursor clicar antes ou depois da voz.</td></tr>
+<tr class="att"><th>Atenção</th><td>A gravação com Playwright acontece fora do script. Ação sem narração no passo reprova.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n11</span><span class="nn">Compor o vídeo real no mockup com legenda sincronizada</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N11E08MockupIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se os tutoriais foram compostos no mockup do dispositivo e se as legendas seguem o tempo certo.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N10E07bCapturaIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/tutorial_videos.ir.json</code>, <code>out/09_captura.json</code>, <code>out/02_marca.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n10</b>, <b>n03</b> terminam e seus contratos validam. É um fan-in: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>O script abre o tutorial_videos.ir.json. Exige que o mockup seja o arquivo DeviceMockups.tsx. Exige que cada MP4 e cada prévia exista. Exige um SRT para cada tutorial, com tempos crescentes.</td></tr>
+<tr><th>Dependências</th><td><b>n10</b> Gravar o vídeo real das funções sem trecho parado, <b>n03</b> Extrair o design system real e checar contraste AAA</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Confere o mockup, os arquivos e a ordem dos tempos das legendas.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/10_mockup.json</code> e o orquestrador confere o contrato <code>N11E08MockupIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar tutorial_videos.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N11E08MockupIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/10_mockup.json&#x27;) &amp;&amp; has_pattern(&#x27;out/10_mockup.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/10_mockup.json</code>. Contrato <code>N11E08MockupIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 2 MP4, 2 prévias e 2 SRT com tempos em ordem.<br><b>Sai:</b> Um arquivo 08_mockup.json com 2 tutoriais e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, uma legenda fora de sincronia chegaria ao QA sem aviso.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Um SRT com início depois do fim, ou fora de ordem, reprova. Mockup diferente de DeviceMockups.tsx reprova, para todo vídeo usar a mesma moldura.</td></tr>
+<tr class="att"><th>Atenção</th><td>A composição acontece fora do script, no Remotion. Quantidade de SRT diferente da de tutoriais reprova.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 5</div><h2>Conferir e aprovar os vídeos</h2><div class="sub" style="margin:0">Mede os vídeos prontos e uma pessoa os aprova.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n12</span><span class="nn">Medir duração, áudio de 48 kHz e contraste da legenda</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N12E09QaIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema mede de novo cada tutorial pronto e confere duração, áudio, imagem parada e contraste da legenda.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N09E07aRenderShowroomIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/qa_report.ir.json</code>, <code>out/08_render_showroom.json</code>, <code>out/10_mockup.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n09</b>, <b>n11</b> terminam e seus contratos validam. É um fan-in: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>O script abre o qa_report.ir.json e mede cada tutorial com o ffprobe. Exige 30 segundos ou mais e áudio de 48 kHz. Roda o freezedetect. Com escopo showroom ou ambos, mede também o áudio do showroom. Calcula o contraste da legenda e exige o relatório aprovado.</td></tr>
+<tr><th>Dependências</th><td><b>n09</b> Renderizar o Showroom em 16:9 com CRF 14, <b>n11</b> Compor o vídeo real no mockup com legenda sincronizada</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Mede a duração, a taxa de áudio, a imagem parada e o contraste da legenda.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/11_qa.json</code> e o orquestrador confere o contrato <code>N12E09QaIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar qa. Usa o ffprobe e o ffmpeg.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N12E09QaIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/11_qa.json&#x27;) &amp;&amp; has_pattern(&#x27;out/11_qa.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/11_qa.json</code>. Contrato <code>N12E09QaIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 2 tutoriais de 30 segundos ou mais, a 48 kHz, e legenda com contraste AAA.<br><b>Sai:</b> Um arquivo 09_qa.json com a menor duração medida e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, o QA seria só a palavra do agente.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O QA não confia no relatório do agente. Ele mede os arquivos de novo. Um tutorial de 10 segundos, um áudio de 44,1 kHz ou uma legenda com contraste 1,26 reprovam o nó.</td></tr>
+<tr class="att"><th>Atenção</th><td>O script não julga se o tutorial ficou claro. A pessoa faz isso no nó seguinte.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n13</span><span class="nn">Aprovação humana dos vídeos produzidos</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Equipe de aprovação humana · Contrato de saída: <code>N13E10AprovarVideosIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa assiste aos vídeos prontos e diz se podem ir para a vitrine.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N12E09QaIR@1.0.0</code>. Arquivos: <code>out/11_qa.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n12</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O agente mostra as prévias dos tutoriais e do showroom. A pessoa responde sim ou não. Com o sim, o agente grava a lista de vídeos aprovados, a data e quem aprovou.</td></tr>
+<tr><th>Dependências</th><td><b>n12</b> Medir duração, áudio de 48 kHz e contraste da legenda</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-video-tutorial</code>.<br><b>O que faz:</b> Pergunta à pessoa e registra a resposta.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>out/12_aprovar_videos.json</code> e o orquestrador confere o contrato <code>N13E10AprovarVideosIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N13E10AprovarVideosIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 1 tentativa(s). Nenhuma escrita além do registro da decisão.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>A pessoa responde sim à pergunta do nó.<br><code>prompt(&#x27;Aprova todos os vídeos de out/ para entrar na vitrine?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/12_aprovar_videos.json</code>. Contrato <code>N13E10AprovarVideosIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 2 prévias de tutorial e o showroom.<br><b>Sai:</b> Um arquivo 10_aprovar_videos.json com a decisão da pessoa.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem esta parada, nenhuma pessoa veria os vídeos antes de eles irem ao ar.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>A vitrine só aceita vídeo desta lista. O nó da vitrine confere se todos os tutoriais, e o showroom do escopo, estão aprovados. Vídeo sem aprovação reprova a vitrine.</td></tr>
+<tr class="att"><th>Atenção</th><td>Sem resposta, o Processo fica parado.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 6</div><h2>Publicar</h2><div class="sub" style="margin:0">Monta a vitrine, empacota o zip, pede o aval do deploy e confere a página no ar.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n14</span><span class="nn">Gerar a vitrine com tutorial.py e só vídeos aprovados</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N14E11VitrineIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se a vitrine foi gerada pela ferramenta e se ela só mostra vídeos aprovados.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N13E10AprovarVideosIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/vitrine.ir.json</code>, <code>out/12_aprovar_videos.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n13</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O script abre o vitrine.ir.json e roda de novo a conferência da aprovação dos vídeos. Exige o JSON da empresa, o JSON do catálogo, a pasta dist e o index.html. Exige que o contrato declare tutorial.py vitrine como gerador e a edição manual como falsa. Confere cada vídeo do catálogo contra a lista aprovada.</td></tr>
+<tr><th>Dependências</th><td><b>n13</b> Aprovação humana dos vídeos produzidos</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Confere os JSON, o gerador declarado e os vídeos aprovados.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/13_vitrine.json</code> e o orquestrador confere o contrato <code>N14E11VitrineIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar vitrine.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N14E11VitrineIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/13_vitrine.json&#x27;) &amp;&amp; has_pattern(&#x27;out/13_vitrine.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/13_vitrine.json</code>. Contrato <code>N14E11VitrineIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Uma vitrine gerada pela ferramenta, com só os 2 vídeos aprovados.<br><b>Sai:</b> Um arquivo 11_vitrine.json com exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, um vídeo reprovado poderia entrar na vitrine.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Uma vitrine editada à mão reprova, porque ninguém a poderia reproduzir. Um vídeo no catálogo que a pessoa não aprovou reprova. O gerador tutorial.py vitrine fica fora deste repositório.</td></tr>
+<tr class="att"><th>Atenção</th><td>O script confere a declaração do gerador. Ele não executa o gerador.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n15</span><span class="nn">Empacotar o zip do Launcher sem .env nem segredo</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N15E12ZipIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema abre o zip do Launcher e confere se ele tem os arquivos certos e nenhum segredo.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N14E11VitrineIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/zip.ir.json</code>, <code>out/13_vitrine.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n14</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O script abre o zip e calcula o seu SHA-256. Exige 4 arquivos: Dockerfile, docker-stack.yml, .env.example e studio-app.json. Recusa qualquer .env e qualquer .env com sufixo, exceto .env.example. Lê os arquivos de texto atrás de segredo.</td></tr>
+<tr><th>Dependências</th><td><b>n14</b> Gerar a vitrine com tutorial.py e só vídeos aprovados</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Abre o zip, confere os arquivos obrigatórios e recusa segredo.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/14_zip.json</code> e o orquestrador confere o contrato <code>N15E12ZipIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar zip.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N15E12ZipIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/14_zip.json&#x27;) &amp;&amp; has_pattern(&#x27;out/14_zip.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/14_zip.json</code>. Contrato <code>N15E12ZipIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Um zip com os 4 arquivos obrigatórios e sem .env.<br><b>Sai:</b> Um arquivo 12_zip.json com o SHA-256 do zip e exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, um .env poderia seguir para o servidor dentro do zip.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>A regra AC-ZIP-001 proíbe credencial no pacote. Um .env dentro do zip reprova. Um Dockerfile com senha escrita também reprova. O hash calculado aqui é o que a pessoa confirma no deploy.</td></tr>
+<tr class="att"><th>Atenção</th><td>Falta de um dos 4 arquivos reprova. .env.example é permitido. Os demais .env não.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n16</span><span class="nn">Confirmação humana da VPS e do subdomínio</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Equipe de aprovação humana · Contrato de saída: <code>N16E13AprovarDeployIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa confirma o servidor, o endereço e o pacote antes de a vitrine subir.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N15E12ZipIR@1.0.0</code>. Arquivos: <code>out/14_zip.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n15</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O agente mostra a VPS, o subdomínio e o hash do zip. A pessoa responde sim ou não. Com o sim, o agente grava esses três valores e quem confirmou.</td></tr>
+<tr><th>Dependências</th><td><b>n15</b> Empacotar o zip do Launcher sem .env nem segredo</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-video-tutorial</code>.<br><b>O que faz:</b> Pergunta à pessoa e registra a resposta.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>out/15_aprovar_deploy.json</code> e o orquestrador confere o contrato <code>N16E13AprovarDeployIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N16E13AprovarDeployIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 1 tentativa(s). Nenhuma escrita além do registro da decisão.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>A pessoa responde sim à pergunta do nó.<br><code>prompt(&#x27;Confirma publicar este zip na VPS e no subdomínio escolhidos?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/15_aprovar_deploy.json</code>. Contrato <code>N16E13AprovarDeployIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> A VPS empresarial, o subdomínio tutoriais.exemplo.test e o hash do zip.<br><b>Sai:</b> Um arquivo 13_aprovar_deploy.json com a decisão da pessoa.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem esta parada, o deploy sairia sem confirmação de servidor e de endereço.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O nó de publicação confere se a VPS é a do briefing, se o subdomínio é válido e se o hash é o do zip. Deploy é a ação que expõe a vitrine na internet, por isso fica com uma pessoa.</td></tr>
+<tr class="att"><th>Atenção</th><td>Sem resposta, o Processo fica parado.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n17</span><span class="nn">Publicar no Launcher e validar o HTTP 200 público</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Equipe de scripts · Contrato de saída: <code>N17E14PublicarIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema confere se a vitrine abriu no endereço confirmado e se o Launcher a registrou.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N16E13AprovarDeployIR@1.0.0</code>. Arquivos: <code>${IR_DIR}/receipt.ir.json</code>, <code>out/15_aprovar_deploy.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n16</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O script abre o receipt.ir.json e roda de novo a conferência do deploy. Exige a URL pública, o HTTP 200, o identificador no Launcher e a data. Exige que a URL contenha o subdomínio confirmado.</td></tr>
+<tr><th>Dependências</th><td><b>n16</b> Confirmação humana da VPS e do subdomínio</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>tutorial_ir_gate.py</code>.<br><b>O que faz:</b> Confere o HTTP 200, o subdomínio e o registro no Launcher.<br><b>Onde vive:</b> skills/legoloop-video-tutorial/scripts/tutorial_ir_gate.py<br><b>Como entrega:</b> Grava <code>out/16_publicar.json</code> e o orquestrador confere o contrato <code>N17E14PublicarIR@1.0.0</code> antes de liberar os nós seguintes. Subcomando validar receipt.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N17E14PublicarIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 120 s por tentativa, até 3 tentativa(s). Somente leitura.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O arquivo existe e traz exit_code igual a 0.<br><code>file_exists(&#x27;out/16_publicar.json&#x27;) &amp;&amp; has_pattern(&#x27;out/16_publicar.json&#x27;, &#x27;&quot;exit_code&quot;:\s*0&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>out/16_publicar.json</code>. Contrato <code>N17E14PublicarIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> A URL https://tutoriais.exemplo.test com HTTP 200 e o identificador no Launcher.<br><b>Sai:</b> Um arquivo 16_publicar.json com exit_code 0.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Sem este nó, o Processo daria a vitrine por publicada sem abrir a página.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>O deploy confirmado precisa usar a VPS do briefing e o hash do zip. HTTP 502 reprova. URL de outro subdomínio também reprova, porque não seria a vitrine que a pessoa aprovou.</td></tr>
+<tr class="att"><th>Atenção</th><td>O script lê o status gravado. A consulta HTTP acontece fora do script.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="eyebrow">LEITURA PARA A DECISÃO</div><h2>O que lapidar antes de fabricar</h2><p class="sub">Estes pontos saem da leitura nó a nó. Cada um precisa de uma decisão.</p><ul>
+<li><b>Motores ausentes.</b> Só 13 dos 17 nós declaram script. Os outros 4 precisam de adaptador.</li>
+<li><b>Gravar o aplicativo real.</b> O tutorial mostra o aplicativo funcionando, não uma imagem estática. Por isso o Processo mede o vídeo bruto e recusa trecho parado por mais de 2 segundos.</li>
+<li><b>A evidência do DOM vem antes do roteiro.</b> Uma função só entra no catálogo se o DOM do aplicativo a prova. Assim o roteiro nunca descreve um botão que não existe.</li>
+<li><b>Quatro paradas humanas.</b> A pessoa decide o pedido, o catálogo, os vídeos e o deploy. Cada parada vem antes de um passo caro ou irreversível.</li>
+<li><b>Nenhuma credencial no pacote.</b> O zip do Launcher nunca leva .env nem segredo. O script abre o zip e recusa o pacote se achar um deles.</li>
+<li><b>Deploy só no confirmado.</b> O deploy usa a VPS do briefing e o hash do zip que a pessoa confirmou. Outra VPS ou outro hash para o Processo.</li>
+</ul><div class="box"><b>Limite deste dossiê.</b> Os scripts não gravam, não narram e não editam o vídeo. O agente produz a mídia e grava o contrato. O script mede a mídia com ffprobe e ffmpeg e confere o contrato. O gerador da vitrine, tutorial.py vitrine, não está neste repositório. O script só exige que o contrato declare esse gerador.</div></div><div class="sec"><div class="eyebrow">GLOSSÁRIO</div><h2>Os termos técnicos deste dossiê</h2><p class="sub">Todo termo explicado entre parênteses no texto aparece aqui, em ordem alfabética, com uma explicação mais completa.</p><table class="tb"><tr><th>Termo</th><th>Em uma frase</th><th>Explicação</th></tr>
+<tr><td><b>agente</b></td><td>programa de IA que lê, decide e age dentro de limites definidos</td><td>Um agente usa um modelo de linguagem para executar uma tarefa com ferramentas permitidas. Diferente de um script, ele interpreta o contexto; por isso o processo o cerca de regras, contratos e revisão independente.</td></tr>
+<tr><td><b>cluster</b></td><td>equipe de especialistas dedicada a um tema</td><td>Um cluster reúne um líder e vários especialistas de uma mesma área, por exemplo pesquisa, marca ou qualidade. É como um departamento de uma empresa: cada nó que precisa daquele saber chama o departamento certo.</td></tr>
+<tr><td><b>contrato IR</b></td><td>formato combinado de um arquivo que passa de um nó ao outro</td><td>IR vem de representação intermediária: um formato único que todos os nós entendem. O contrato lista os campos obrigatórios e as regras do arquivo. É como um formulário padrão: se faltar campo, o arquivo não passa.</td></tr>
+<tr><td><b>DAG</b></td><td>mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás</td><td>Sigla de grafo acíclico dirigido. É o mapa do processo: cada caixa é uma etapa e cada seta diz qual etapa precisa terminar antes de outra começar. Acíclico quer dizer que nenhuma seta volta ao começo, então o processo sempre chega ao fim.</td></tr>
+<tr><td><b>design system</b></td><td>conjunto oficial de regras visuais de uma marca: cores, fontes, espaçamentos e componentes</td><td>Permite que qualquer pessoa ou programa produza peças com a cara da marca sem inventar estilo.</td></tr>
+<tr><td><b>especialista</b></td><td>agente de IA treinado em uma tarefa estreita</td><td>Cada especialista cuida de uma tarefa pequena e bem definida, como verificar uma afirmação ou auditar a tipografia. Dividir o trabalho assim reduz erro, porque cada um faz só o que sabe fazer melhor.</td></tr>
+<tr><td><b>esquema JSON</b></td><td>modelo que diz quais campos um arquivo precisa ter</td><td>O esquema descreve campos, tipos e obrigatoriedade. O sistema compara o arquivo com o modelo e recusa o que não encaixa.</td></tr>
+<tr><td><b>fan-in</b></td><td>um nó só começa quando todos os caminhos anteriores terminarem</td><td>Fan-in é o oposto do fan-out: vários caminhos se juntam num único ponto. O nó de junção espera todos os resultados obrigatórios; se um faltar, ele não inicia.</td></tr>
+<tr><td><b>fan-out</b></td><td>um nó abre vários caminhos que rodam ao mesmo tempo</td><td>Fan-out significa abrir em leque: ao terminar uma etapa, várias outras começam juntas. Ganha-se tempo porque tarefas independentes não esperam umas pelas outras.</td></tr>
+<tr><td><b>gate</b></td><td>porteira: condição que precisa ser verdadeira para o nó contar como pronto</td><td>Um gate é uma checagem de passagem. Se a condição falha, o processo não avança. É como o portão de embarque: sem cartão válido, não entra.</td></tr>
+<tr><td><b>grupo de agentes</b></td><td>nó executado por um líder e seus especialistas de IA</td><td>Em vez de um script fixo, o trabalho do nó é feito por agentes de IA que colaboram. O resultado ainda passa por contrato e gate antes de seguir.</td></tr>
+<tr><td><b>hash</b></td><td>impressão digital de um arquivo: muda se o conteúdo mudar</td><td>Um hash é um código curto calculado a partir do conteúdo. Serve para saber se algo mudou sem comparar tudo, e para reaproveitar resultados prontos (cache).</td></tr>
+<tr><td><b>invariante</b></td><td>regra que precisa ser verdadeira sempre, sem exceção</td><td>Uma invariante não muda durante a execução. Se for violada, o processo para em vez de continuar com dado errado.</td></tr>
+<tr><td><b>linter</b></td><td>verificador automático de forma, que aponta erros sem executar o trabalho</td><td>Um linter lê o resultado e confere regras mecânicas, como margens, fontes ou campos obrigatórios. É um corretor ortográfico para qualquer tipo de arquivo.</td></tr>
+<tr><td><b>líder</b></td><td>o agente que coordena o cluster e responde pelo resultado</td><td>O líder divide o trabalho entre os especialistas, junta as respostas e entrega o resultado do nó. Equivale a um gerente de área.</td></tr>
+<tr><td><b>motor</b></td><td>quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa</td><td>O motor é a parte que faz o trabalho. Pode ser um script (código que sempre produz o mesmo resultado), um grupo de agentes de IA ou um humano. O nó descreve o que deve acontecer; o motor faz acontecer.</td></tr>
+<tr><td><b>nó</b></td><td>uma etapa do processo, uma caixa do mapa</td><td>Cada nó é uma etapa com entrada, trabalho e saída bem definidos. Pense numa estação de uma linha de montagem: ela recebe peças, faz uma tarefa e passa o resultado adiante.</td></tr>
+<tr><td><b>orquestrador</b></td><td>o programa que conduz o processo, chama cada nó e guarda o estado</td><td>O orquestrador lê o mapa, decide quem roda agora, confere os resultados, pausa nas paradas humanas e retoma depois. É o maestro: não toca instrumento, mas garante que todos entrem na hora certa.</td></tr>
+<tr><td><b>parada humana</b></td><td>ponto em que o processo para e espera uma pessoa decidir</td><td>Nesses nós o sistema não decide sozinho. Uma pessoa vê o material, aprova ou pede ajuste, e só então o processo retoma do ponto onde parou.</td></tr>
+<tr><td><b>QA</b></td><td>garantia de qualidade: revisão que procura defeitos antes da entrega</td><td>Sigla de quality assurance. Quem revisa não pode ser quem criou, para não aprovar o próprio erro.</td></tr>
+<tr><td><b>script</b></td><td>programa fixo que repete sempre os mesmos passos</td><td>Um script é um arquivo de código. Com a mesma entrada, produz sempre a mesma saída, o que o torna confiável e barato de repetir.</td></tr>
+<tr><td><b>SHA-256</b></td><td>tipo de hash muito seguro, usado como selo de integridade</td><td>Gera um código de 64 caracteres. Mudar uma vírgula no arquivo muda o código inteiro.</td></tr>
+<tr><td><b>timeout</b></td><td>tempo máximo que um nó pode levar antes de ser interrompido</td><td>Evita que uma etapa travada segure o processo para sempre.</td></tr>
+</table></div></body></html>

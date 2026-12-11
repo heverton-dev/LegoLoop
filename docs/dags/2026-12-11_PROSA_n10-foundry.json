@@ -1,0 +1,152 @@
+{
+  "titulo": "Fundição autônoma de software explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os quatro nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de fundição N10",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ContractsAndSchemasIR@1.0.0": "O recibo dos schemas. Diz se os schemas foram saneados e a proveniência de contexto foi registrada com integridade verificada.",
+    "N02AndonAndSbarIR@1.0.0": "O recibo do disjuntor. Diz se o mecanismo de parada imediata e o formatador SBAR foram aplicados com integridade verificada.",
+    "N03N10FrontierEnginesIR@1.0.0": "O recibo dos motores. Diz se os motores de fronteira industrial N10 foram acionados com integridade verificada.",
+    "N04DoubleSurfaceIR@1.0.0": "O veredito da dupla superfície. Diz se a integração da superfície de execução com geração documental foi feita com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 4 nós rodam em sequência, na ordem n01, n02, n03, n04. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0 && file_exists('schemas/dag.v1.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 4 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: schemas/dag.v1.json, internal/runner/retry.go, internal/runner/redteam_blueteam.go, internal/cli/autopilot.go."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Saneamento de schemas",
+      "resumo": "Saneia os schemas e registra a proveniência de contexto.",
+      "nos": [
+        "n01_contracts_and_schemas"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Disjuntor Andon Cord",
+      "resumo": "Aplica o mecanismo de parada imediata e o formatador SBAR.",
+      "nos": [
+        "n02_andon_and_sbar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Motores de fronteira",
+      "resumo": "Aciona os motores de fronteira industrial N10.",
+      "nos": [
+        "n03_n10_frontier_engines"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Dupla superfície",
+      "resumo": "Integra a superfície de execução com a geração documental (Autopilot e LegoPress).",
+      "nos": [
+        "n04_double_surface"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_contracts_and_schemas": {
+      "leigo": "O sistema sana os schemas e registra a proveniência de contexto do processo.",
+      "como": "Executa o nó agêntico estéril, grava schemas/dag.v1.json.",
+      "gate": "exit_code igual a zero e o arquivo schemas/dag.v1.json existe.",
+      "atual": "Saneamento de schemas feito pelo nó da fundição N10.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "nenhuma entrada obrigatória.",
+        "sai": "schemas/dag.v1.json com os schemas saneados."
+      },
+      "motor": {
+        "faz": "Sanea schemas e registra a proveniência de contexto.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico."
+      },
+      "aprofundando": "Primeiro nó da fundição N10. Valida contratos, proveniência e integridade semântica dos schemas.",
+      "regras": "Execução agêntica em contexto estéril. Gate: exit_code == 0 e arquivo schemas/dag.v1.json existe. Linter taxlinter."
+    },
+    "n02_andon_and_sbar": {
+      "leigo": "O sistema aplica o mecanismo de parada imediata (Andon Cord) e o formatador SBAR.",
+      "como": "Executa o nó agêntico estéril, depende de n01 e grava internal/runner/retry.go.",
+      "gate": "exit_code igual a zero e o arquivo internal/runner/retry.go existe.",
+      "atual": "Disjuntor Andon Cord feito pelo nó da fundição N10.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "schemas/dag.v1.json.",
+        "sai": "internal/runner/retry.go com o disjuntor e o formatador SBAR."
+      },
+      "motor": {
+        "faz": "Aplica o disjuntor Jidoka Andon Cord e o formatador SBAR.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n01."
+      },
+      "aprofundando": "Segundo nó da fundição N10. Mecanismo de parada imediata e escalonamento padronizado em SBAR (Situação, Contexto, Avaliação, Recomendação). Depende dos schemas (n01).",
+      "regras": "Depende de n01_contracts_and_schemas. Gate: exit_code == 0 e arquivo internal/runner/retry.go existe. Linter taxlinter."
+    },
+    "n03_n10_frontier_engines": {
+      "leigo": "O sistema aciona os motores de fronteira industrial N10.",
+      "como": "Executa a Skill de fundição N10, depende de n02 e grava internal/runner/redteam_blueteam.go.",
+      "gate": "O arquivo internal/runner/redteam_blueteam.go existe.",
+      "atual": "Motores de fronteira feitos pela Skill legoloop-n10-foundry.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "internal/runner/retry.go.",
+        "sai": "internal/runner/redteam_blueteam.go com os motores N10."
+      },
+      "motor": {
+        "faz": "Aciona os motores de fronteira industrial N10.",
+        "onde": "skills/legoloop-n10-foundry (a Skill do processo).",
+        "como": "O orquestrador consome a Skill depois de n02."
+      },
+      "aprofundando": "Terceiro nó da fundição N10. Aciona os motores autônomos de engenharia N10 (Anti-Reward Hacking, Compilador AST, Sistema Imunológico, FinOps Especulativo, Caixa-Preta OTel, Fuzzing Nativo). Depende do disjuntor (n02).",
+      "regras": "Depende de n02_andon_and_sbar. Gate: arquivo internal/runner/redteam_blueteam.go existe. Linter taxlinter."
+    },
+    "n04_double_surface": {
+      "leigo": "O sistema integra a superfície de execução com a geração documental (Autopilot e LegoPress).",
+      "como": "Executa o nó agêntico estéril, depende de n03 e grava internal/cli/autopilot.go.",
+      "gate": "exit_code igual a zero e o arquivo internal/cli/autopilot.go existe.",
+      "atual": "Dupla superfície feita pelo nó da fundição N10.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "internal/runner/redteam_blueteam.go.",
+        "sai": "internal/cli/autopilot.go com a dupla superfície."
+      },
+      "motor": {
+        "faz": "Integra a superfície de execução com a geração documental.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n03."
+      },
+      "aprofundando": "Quarto nó da fundição N10. Integra a superfície de execução (Autopilot) com a geração documental (LegoPress). Depende dos motores de fronteira (n03).",
+      "regras": "Depende de n03_n10_frontier_engines. Gate: exit_code == 0 e arquivo internal/cli/autopilot.go existe. Linter taxlinter."
+    }
+  },
+  "glossario": {}
+}

@@ -1,0 +1,124 @@
+{
+  "titulo": "Roteiro de vídeo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de roteiro de vídeo",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Sub01EntrevistaIR@1.0.0": "O recibo da entrevista. Diz se o projeto.json foi produzido com integridade verificada.",
+    "N02Sub02DescobertaIR@1.0.0": "O recibo da descoberta. Diz se as pautas foram produzidas com integridade verificada.",
+    "N03Sub03RedacaoIR@1.0.0": "O veredito da redação. Diz se script.json e plano.md foram produzidos com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('projeto.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: projeto.json, pautas.json, script.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Entrevista e briefing",
+      "resumo": "Executa a entrevista e o briefing do roteiro de vídeo.",
+      "nos": [
+        "n01_sub01_entrevista"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Descoberta de pautas",
+      "resumo": "Descobre pautas gratuitas por perfis de fonte e filtra o acervo de temas.",
+      "nos": [
+        "n02_sub02_descoberta"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Redação do roteiro",
+      "resumo": "Redige o roteiro e o plano de cenas com validação epistêmica.",
+      "nos": [
+        "n03_sub03_redacao"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_sub01_entrevista": {
+      "leigo": "O sistema executa a entrevista e o briefing do roteiro de vídeo.",
+      "como": "Executa legoloop-video-roteiro-entrevista, grava projeto.json.",
+      "gate": "O arquivo projeto.json existe.",
+      "atual": "Entrevista e briefing feitos pelo subprocesso legoloop-video-roteiro-entrevista.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "respostas do usuário sobre nicho e fontes.",
+        "sai": "projeto.json com a configuração do roteiro."
+      },
+      "motor": {
+        "faz": "Executa a entrevista e o briefing e grava o projeto.",
+        "onde": "subprocesso legoloop-video-roteiro-entrevista.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Subprocesso de roteiro de vídeo (Ciclo 1). Valida projeto.json e marca.json e coleta pautas gratuitas. Depende da configuração guiada (Etapa 0).",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_sub02_descoberta": {
+      "leigo": "O sistema descobre as pautas para o roteiro de vídeo.",
+      "como": "Executa legoloop-video-roteiro-descoberta, depende de n01 e grava pautas.json.",
+      "gate": "O arquivo pautas.json existe.",
+      "atual": "Descoberta de pautas feita pelo subprocesso legoloop-video-roteiro-descoberta.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "projeto.json.",
+        "sai": "pautas.json com as pautas descobertas."
+      },
+      "motor": {
+        "faz": "Descobre pautas gratuitas por perfis de fonte e filtra o acervo de temas.",
+        "onde": "subprocesso legoloop-video-roteiro-descoberta.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Subprocesso de descoberta de pautas. Coleta pautas gratuitas filtradas por perfis_fonte sem repetir acervo/temas.json. Depende da entrevista (n01).",
+      "regras": "Depende de n01_sub01_entrevista. Gate: file_exists de pautas.json."
+    },
+    "n03_sub03_redacao": {
+      "leigo": "O sistema redige o roteiro de vídeo e o plano de cenas.",
+      "como": "Executa legoloop-video-roteiro-redacao, depende de n02 e grava script.json.",
+      "gate": "O arquivo script.json existe.",
+      "atual": "Redação de roteiro feita pelo subprocesso legoloop-video-roteiro-redacao.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "pautas.json.",
+        "sai": "script.json com o roteiro redigido e validado epistemicamente."
+      },
+      "motor": {
+        "faz": "Redige o roteiro e o plano de cenas com validação epistêmica universal.",
+        "onde": "subprocesso legoloop-video-roteiro-redacao.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Subprocesso de redação de roteiro. Gera script.json e plano.md a partir da pauta aprovada, com gate epistêmico (fonte A ou 2 fontes B). Depende da descoberta (n02).",
+      "regras": "Depende de n02_sub02_descoberta. Gate: file_exists de script.json."
+    }
+  },
+  "glossario": {}
+}

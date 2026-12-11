@@ -1,0 +1,26 @@
+[
+  {
+    "legacy_id": "e01_classificar",
+    "id": "n01_e01_classificar"
+  },
+  {
+    "legacy_id": "e02_isolar",
+    "id": "n02_e02_isolar"
+  },
+  {
+    "legacy_id": "e03_auditar",
+    "id": "n03_e03_auditar"
+  },
+  {
+    "legacy_id": "e04_sala_limpa",
+    "id": "n04_e04_sala_limpa"
+  },
+  {
+    "legacy_id": "e05_aprovar_hash",
+    "id": "n05_e05_aprovar_hash"
+  },
+  {
+    "legacy_id": "e06_publicar",
+    "id": "n06_e06_publicar"
+  }
+]

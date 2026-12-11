@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "sprites/elenco_aprovado.json",
-        "gate": "file_exists('sprites/elenco_aprovado.json')"
+        "gate": "prompt('Você aprova o elenco de personagens?')"
       },
       "routing": {
         "mode": "manual",

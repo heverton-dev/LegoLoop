@@ -41,7 +41,7 @@
       "nature": "micro",
       "output": {
         "artifact": "pauta.json",
-        "gate": "file_exists('pauta.json')"
+        "gate": "prompt('Você aprova a pauta escolhida?')"
       },
       "routing": {
         "mode": "manual",

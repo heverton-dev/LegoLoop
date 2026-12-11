@@ -1,0 +1,42 @@
+[
+  {
+    "legacy_id": "e01_intake",
+    "id": "n01_e01_intake"
+  },
+  {
+    "legacy_id": "e02_roteiro",
+    "id": "n02_e02_roteiro"
+  },
+  {
+    "legacy_id": "e03_biblia",
+    "id": "n03_e03_biblia"
+  },
+  {
+    "legacy_id": "e04_keyframes",
+    "id": "n04_e04_keyframes"
+  },
+  {
+    "legacy_id": "e05_aprovar_rascunho",
+    "id": "n05_e05_aprovar_rascunho"
+  },
+  {
+    "legacy_id": "e06_audio",
+    "id": "n06_e06_audio"
+  },
+  {
+    "legacy_id": "e07_cenas",
+    "id": "n07_e07_cenas"
+  },
+  {
+    "legacy_id": "e08_qc",
+    "id": "n08_e08_qc"
+  },
+  {
+    "legacy_id": "e09_montar",
+    "id": "n09_e09_montar"
+  },
+  {
+    "legacy_id": "e10_aprovar_entrega",
+    "id": "n10_e10_aprovar_entrega"
+  }
+]

@@ -1,0 +1,124 @@
+{
+  "titulo": "Ativos de vídeo animado explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os tres nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de ativos de vídeo",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Sub01ElencoIR@1.0.0": "O recibo do elenco. Diz se as fichas de elenco e os sprites recortados foram gerados com integridade verificada.",
+    "N02Sub02CenariosIR@1.0.0": "O recibo dos cenários. Diz se os quadros de cenário foram produzidos com integridade verificada.",
+    "N03Sub03StoryboardIR@1.0.0": "O veredito do storyboard. Diz se cenas.json foi compilado com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('elenco.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: elenco.json, cenarios.json, cenas.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Geração do elenco",
+      "resumo": "Gera as fichas de elenco e recorta os sprites para o vídeo animado.",
+      "nos": [
+        "n01_sub01_elenco"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Geração de cenarios",
+      "resumo": "Gera os quadros de cenário para o vídeo animado.",
+      "nos": [
+        "n02_sub02_cenarios"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Montagem do storyboard",
+      "resumo": "Monta o storyboard e compila cenas.json com script, sprites e cenários.",
+      "nos": [
+        "n03_sub03_storyboard"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_sub01_elenco": {
+      "leigo": "O sistema gera as fichas de elenco e recorta os sprites para o vídeo animado.",
+      "como": "Executa legoloop-video-ativos-elenco, recebe script.json e grava elenco.json.",
+      "gate": "O arquivo elenco.json existe.",
+      "atual": "Geração de elenco feita pelo subprocesso legoloop-video-ativos-elenco.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "script.json com o roteiro aprovado.",
+        "sai": "elenco.json com as fichas de elenco e sprites recortados."
+      },
+      "motor": {
+        "faz": "Gera fichas de elenco e recorta sprites (rembg e despill verde).",
+        "onde": "subprocesso legoloop-video-ativos-elenco.",
+        "como": "O orquestrador chama o subprocesso em isolamento."
+      },
+      "aprofundando": "Subprocesso de ativos do vídeo (Ciclo 2). Gera elenco, sprites (rembg + despill verde) e cenários nos modos código, flow e híbrido. Depende do script do Ciclo 1.",
+      "regras": "Execução determinística sem LLM. Subprocesso chamado pelo orquestrador em isolamento."
+    },
+    "n02_sub02_cenarios": {
+      "leigo": "O sistema gera os quadros de cenário para o vídeo animado.",
+      "como": "Executa legoloop-video-ativos-cenarios, depende de n01 e grava cenarios.json.",
+      "gate": "O arquivo cenarios.json existe.",
+      "atual": "Geração de cenários feita pelo subprocesso legoloop-video-ativos-cenarios.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "elenco.json.",
+        "sai": "cenarios.json com os quadros de cenário."
+      },
+      "motor": {
+        "faz": "Gera os cenários do vídeo animado.",
+        "onde": "subprocesso legoloop-video-ativos-cenarios.",
+        "como": "O orquestrador chama o subprocesso depois de n01."
+      },
+      "aprofundando": "Subprocesso de geração de cenários. Produz cenários nos modos código, flow e híbrido. Depende do elenco (n01).",
+      "regras": "Depende de n01_sub01_elenco. Gate: file_exists de cenarios.json."
+    },
+    "n03_sub03_storyboard": {
+      "leigo": "O sistema monta o storyboard e compila cenas.json com script, sprites e cenários.",
+      "como": "Executa legoloop-video-ativos-storyboard, depende de n02 e grava cenas.json.",
+      "gate": "O arquivo cenas.json existe.",
+      "atual": "Montagem de storyboard feita pelo subprocesso legoloop-video-ativos-storyboard.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "cenarios.json e elenco.json.",
+        "sai": "cenas.json com o storyboard compilado."
+      },
+      "motor": {
+        "faz": "Monta o storyboard e compila cenas.json.",
+        "onde": "subprocesso legoloop-video-ativos-storyboard.",
+        "como": "O orquestrador chama o subprocesso depois de n02."
+      },
+      "aprofundando": "Subprocesso de storyboard. Compila script, sprites e cenários em cenas.json. Depende dos cenários (n02).",
+      "regras": "Depende de n02_sub02_cenarios. Gate: file_exists de cenas.json."
+    }
+  },
+  "glossario": {}
+}

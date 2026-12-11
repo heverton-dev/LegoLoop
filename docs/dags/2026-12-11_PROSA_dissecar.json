@@ -1,0 +1,208 @@
+{
+  "titulo": "Dissecação anatômica explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os seis nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de dissecação anatômica",
+  "clusters": {
+    "cluster_agentic": "Equipe agêntica estéril"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril, sem fork de contexto."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ResolverAlvoIR@2.2.0": "O recibo da resolução do alvo. Diz se o alvo foi localizado e validado com integridade verificada.",
+    "N02ExtrairAstMetricasIR@2.2.0": "O recibo da extração de AST. Diz se as métricas da árvore sintática foram geradas com integridade verificada.",
+    "N03AuditarGovernancaIR@2.2.0": "O recibo da auditoria de governança. Diz se a aderência aos padrões foi auditada com integridade verificada.",
+    "N04SintetizarDagReversoIR@2.2.0": "O recibo do DAG reverso. Diz se o grafo de dependências foi mapeado com integridade verificada.",
+    "N05SintetizarTriadeMotionIR@2.2.0": "O recibo da tríade de motion. Diz se os gráficos de arquitetura foram gerados com integridade verificada.",
+    "N06CompilarRelatorioFinalIR@2.2.0": "O veredito do relatório final. Diz se a ficha anatômica e a documentação foram consolidadas com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('target_resolved.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: target_resolved.json, ast_metrics.json, governance_audit.json, dag.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Resolver alvo",
+      "resumo": "Localiza e valida o alvo a ser dissecado.",
+      "nos": [
+        "n01_resolver_alvo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Extrair AST e métricas",
+      "resumo": "Varre a árvore sintática e calcula métricas de complexidade.",
+      "nos": [
+        "n02_extrair_ast_metricas"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Auditar governança",
+      "resumo": "Avalia a aderência aos padrões de código e convenções.",
+      "nos": [
+        "n03_auditar_governanca"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Sintetizar DAG reverso",
+      "resumo": "Mapeia as dependências e o processo de dados em um grafo acíclico dirigido.",
+      "nos": [
+        "n04_sintetizar_dag_reverso"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Sintetizar tríade de motion",
+      "resumo": "Gera visualizações gráficas e diagramas da arquitetura.",
+      "nos": [
+        "n05_sintetizar_triade_motion"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Compilar relatório final",
+      "resumo": "Consolida a ficha anatômica e a documentação completa.",
+      "nos": [
+        "n06_compilar_relatorio_final"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_resolver_alvo": {
+      "leigo": "O sistema localiza e valida a integridade física do alvo a ser dissecado.",
+      "como": "Executa o nó agêntico estéril, recebe o alvo como parâmetro e grava target_resolved.json.",
+      "gate": "O arquivo target_resolved.json existe.",
+      "atual": "Resolução de alvo feita pelo nó de engenharia reversa estática.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "O alvo a ser dissecado (repositório, código ou peça).",
+        "sai": "target_resolved.json com o alvo localizado e validado."
+      },
+      "motor": {
+        "faz": "Localiza e valida a integridade física do alvo.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico."
+      },
+      "aprofundando": "Primeiro nó da dissecação. Resolve o alvo sem modificá-lo (dissecação só de leitura). Requer o binário legoloop no PATH.",
+      "regras": "Dissecação só de leitura: o alvo nunca é alterado em disco. Gate: file_exists de target_resolved.json. Linter taxlinter."
+    },
+    "n02_extrair_ast_metricas": {
+      "leigo": "O sistema varre a árvore sintática e calcula métricas de complexidade do código.",
+      "como": "Executa o nó agêntico estéril, recebe target_resolved.json e grava ast_metrics.json.",
+      "gate": "O arquivo ast_metrics.json existe.",
+      "atual": "Extração de AST feita pelo nó de engenharia reversa estática.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "target_resolved.json com o alvo validado.",
+        "sai": "ast_metrics.json com complexidade ciclomática, linhas e dependências."
+      },
+      "motor": {
+        "faz": "Varre a árvore sintática e calcula métricas de código.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n01."
+      },
+      "aprofundando": "Segundo nó da dissecação. Calcula complexidade ciclomática, contagem de linhas e dependências. Depende da resolução do alvo (n01).",
+      "regras": "Depende de n01_resolver_alvo. Gate: file_exists de ast_metrics.json. Linter taxlinter."
+    },
+    "n03_auditar_governanca": {
+      "leigo": "O sistema avalia a aderência do código aos padrões e convenções de nomenclatura.",
+      "como": "Executa o nó agêntico estéril, recebe ast_metrics.json e grava governance_audit.json.",
+      "gate": "O arquivo governance_audit.json existe.",
+      "atual": "Auditoria de governança feita pelo nó de engenharia reversa estática.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "ast_metrics.json com as métricas de código.",
+        "sai": "governance_audit.json com a aderência aos padrões."
+      },
+      "motor": {
+        "faz": "Avalia a aderência às leis invioláveis e padrões de código.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da dissecação. Audita governança estática e convenções de nomenclatura. Depende das métricas de AST (n02).",
+      "regras": "Depende de n02_extrair_ast_metricas. Gate: file_exists de governance_audit.json. Linter taxlinter."
+    },
+    "n04_sintetizar_dag_reverso": {
+      "leigo": "O sistema mapeia as dependências e o processo de dados em um grafo acíclico dirigido formal.",
+      "como": "Executa o nó agêntico estéril, recebe ast_metrics.json e governance_audit.json e grava dag.json.",
+      "gate": "O arquivo dag.json existe.",
+      "atual": "Síntese de DAG reverso feita pelo nó de engenharia reversa estática.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "ast_metrics.json e governance_audit.json.",
+        "sai": "dag.json com o grafo de dependências do processo."
+      },
+      "motor": {
+        "faz": "Mapeia dependências e processo de dados em um DAG formal.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n03."
+      },
+      "aprofundando": "Quarto nó da dissecação. Sintetiza o DAG reverso a partir das métricas e auditoria. Depende da auditoria (n03).",
+      "regras": "Depende de n03_auditar_governanca. Gate: file_exists de dag.json. Linter taxlinter."
+    },
+    "n05_sintetizar_triade_motion": {
+      "leigo": "O sistema gera visualizações gráficas e diagramas da arquitetura.",
+      "como": "Executa o nó agêntico estéril, recebe dag.json e grava motion_graph.json, anatomia.html e anatomia.svg.",
+      "gate": "Os arquivos motion_graph.json, anatomia.html e anatomia.svg existem.",
+      "atual": "Síntese de tríade de motion feita pelo nó de engenharia reversa estática.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "dag.json com o grafo de dependências.",
+        "sai": "motion_graph.json, anatomia.html e anatomia.svg com as visualizações da arquitetura."
+      },
+      "motor": {
+        "faz": "Gera gráficos de arquitetura e diagramas de motion.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n04."
+      },
+      "aprofundando": "Quinto nó da dissecação. Gera a tríade de motion graphics (gráfico de movimento, anatomia em HTML e SVG). Depende do DAG reverso (n04).",
+      "regras": "Depende de n04_sintetizar_dag_reverso. Gate: file_exists de motion_graph.json, anatomia.html e anatomia.svg. Linter taxlinter."
+    },
+    "n06_compilar_relatorio_final": {
+      "leigo": "O sistema consolida a ficha anatômica estruturada e a documentação completa.",
+      "como": "Executa o nó agêntico estéril, recebe governance_audit.json e motion_graph.json e grava ficha_anatomica.json e ANATOMIA.md.",
+      "gate": "Os arquivos ficha_anatomica.json e ANATOMIA.md existem.",
+      "atual": "Compilação do relatório final feita pelo nó de engenharia reversa estática.",
+      "atencao": [],
+      "linters": "taxlinter (linter determinístico declarado no nó).",
+      "exemplo": {
+        "entra": "governance_audit.json e motion_graph.json.",
+        "sai": "ficha_anatomica.json e ANATOMIA.md com o relatório anatômico completo."
+      },
+      "motor": {
+        "faz": "Consolida a ficha anatômica e a documentação completa.",
+        "onde": "nó agêntico estéril em cluster_agentic.",
+        "como": "O orquestrador executa o nó em isolamento hermetico, depois de n05."
+      },
+      "aprofundando": "Sexto e último nó da dissecação. Consolida a ficha anatômica estruturada e a documentação em ANATOMIA.md. Depende da tríade de motion (n05).",
+      "regras": "Depende de n05_sintetizar_triade_motion. Gate: file_exists de ficha_anatomica.json e ANATOMIA.md. Linter taxlinter."
+    }
+  },
+  "glossario": {}
+}

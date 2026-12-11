@@ -1,0 +1,180 @@
+{
+  "titulo": "Gestão da Matriz de Peças explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para os cinco nos: o que recebe, o que dispara, como processa, de quem depende, qual motor usa, quais regras valem e o que entrega. Em linguagem de gente.",
+  "comparado_com": "Sem comparacao: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Dossie de Matriz de Peças",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts determinísticos"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM, em isolamento hermetico."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01StatusIR@1.0.0": "O recibo do status. Diz se o status e a defasagem das peças foram consultados com integridade verificada.",
+    "N02GerarIR@1.0.0": "O recibo da geração. Diz se a matriz de peças foi gerada com integridade verificada.",
+    "N03VocabIR@1.0.0": "O recibo do vocabulário. Diz se os termos foram listados com integridade verificada.",
+    "N04PerfilIR@1.0.0": "O recibo do perfil. Diz se o perfil da peça foi definido com integridade verificada.",
+    "N05VerIR@1.0.0": "O veredito da consulta. Diz se a consulta e visão da matriz foram realizadas com integridade verificada."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 5 nós rodam em sequência, na ordem n01, n02, n03, n04, n05. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/matriz_status.json, out/matriz_gerada.json, out/matriz_vocab.json, out/matriz_perfil.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Não executei o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Status e Defasagem",
+      "resumo": "Consulta o status e a defasagem das peças do cofre canônico.",
+      "nos": [
+        "n01_status"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Geração da Matriz",
+      "resumo": "Gera a matriz de peças a partir do status consultado.",
+      "nos": [
+        "n02_gerar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Vocabulário",
+      "resumo": "Lista os termos do vocabulário da matriz gerada.",
+      "nos": [
+        "n03_vocab"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Perfil de Peça",
+      "resumo": "Define o perfil de uma peça (etapa, natureza e caso).",
+      "nos": [
+        "n04_perfil"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Consulta e Visão",
+      "resumo": "Consulta e visualiza a matriz por tier ouro.",
+      "nos": [
+        "n05_ver"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_status": {
+      "leigo": "O sistema consulta o status e a defasagem das peças do cofre canônico.",
+      "como": "Executa legoloop matriz status, lê o SKILL.md da matriz e grava out/matriz_status.json.",
+      "gate": "O arquivo out/matriz_status.json existe.",
+      "atual": "Status e defasagem feitos pelo comando legoloop matriz status.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "SKILL.md da matriz.",
+        "sai": "out/matriz_status.json com o status e defasagem das peças."
+      },
+      "motor": {
+        "faz": "Consulta o status e a defasagem das peças e grava o arquivo de status.",
+        "onde": "comando legoloop matriz status.",
+        "como": "O orquestrador executa o script determinístico em isolamento."
+      },
+      "aprofundando": "Primeiro nó da matriz. Consulta o cofre de peças canônicas em ~/.aidd/canonical/ e grava o status e a defasagem.",
+      "regras": "Execução determinística sem LLM. Gate: exit_code == 0."
+    },
+    "n02_gerar": {
+      "leigo": "O sistema gera a matriz de peças a partir do status.",
+      "como": "Executa legoloop matriz gerar --sem-cerebro, depende de n01 e grava out/matriz_gerada.json.",
+      "gate": "O arquivo out/matriz_gerada.json existe.",
+      "atual": "Geração da matriz feita pelo comando legoloop matriz gerar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/matriz_status.json.",
+        "sai": "out/matriz_gerada.json com a matriz gerada."
+      },
+      "motor": {
+        "faz": "Gera a matriz de peças a partir do status.",
+        "onde": "comando legoloop matriz gerar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n01."
+      },
+      "aprofundando": "Segundo nó da matriz. Gera a matriz de peças a partir do status da peça. Depende do status (n01).",
+      "regras": "Depende de n01_status. Gate: file_exists de out/matriz_gerada.json."
+    },
+    "n03_vocab": {
+      "leigo": "O sistema lista os termos do vocabulário da matriz.",
+      "como": "Executa legoloop matriz vocab listar, depende de n02 e grava out/matriz_vocab.json.",
+      "gate": "O arquivo out/matriz_vocab.json existe.",
+      "atual": "Listagem do vocabulário feita pelo comando legoloop matriz vocab listar.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/matriz_gerada.json.",
+        "sai": "out/matriz_vocab.json com os termos do vocabulário."
+      },
+      "motor": {
+        "faz": "Lista os termos do vocabulário da matriz.",
+        "onde": "comando legoloop matriz vocab listar.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n02."
+      },
+      "aprofundando": "Terceiro nó da matriz. Lista os termos do vocabulário da matriz gerada. Depende da geração (n02).",
+      "regras": "Depende de n02_gerar. Gate: file_exists de out/matriz_vocab.json."
+    },
+    "n04_perfil": {
+      "leigo": "O sistema define o perfil de uma peça (etapa, natureza e caso).",
+      "como": "Executa legoloop matriz perfil definir, depende de n03 e grava out/matriz_perfil.json.",
+      "gate": "O arquivo out/matriz_perfil.json existe.",
+      "atual": "Perfil de peça feito pelo comando legoloop matriz perfil definir.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/matriz_vocab.json.",
+        "sai": "out/matriz_perfil.json com o perfil da peça definido."
+      },
+      "motor": {
+        "faz": "Define o perfil de uma peça (etapa, natureza e caso).",
+        "onde": "comando legoloop matriz perfil definir.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n03."
+      },
+      "aprofundando": "Quarto nó da matriz. Define o perfil de uma peça por etapa, natureza e caso. Depende do vocabulário (n03).",
+      "regras": "Depende de n03_vocab. Gate: file_exists de out/matriz_perfil.json."
+    },
+    "n05_ver": {
+      "leigo": "O sistema consulta e visualiza a matriz por tier ouro.",
+      "como": "Executa legoloop matriz ver --tier ouro, depende de n04 e grava out/matriz_ver.json.",
+      "gate": "O arquivo out/matriz_ver.json existe.",
+      "atual": "Consulta e visão feita pelo comando legoloop matriz ver.",
+      "atencao": [],
+      "linters": "Nenhum linter declarado na DAG.",
+      "exemplo": {
+        "entra": "out/matriz_perfil.json.",
+        "sai": "out/matriz_ver.json com a consulta e visão da matriz."
+      },
+      "motor": {
+        "faz": "Consulta e visualiza a matriz por tier ouro.",
+        "onde": "comando legoloop matriz ver.",
+        "como": "O orquestrador executa o script determinístico em isolamento, depois de n04."
+      },
+      "aprofundando": "Quinto nó da matriz. Consulta e visualiza a matriz por tier ouro. Depende do perfil (n04).",
+      "regras": "Depende de n04_perfil. Gate: file_exists de out/matriz_ver.json."
+    }
+  },
+  "glossario": {}
+}

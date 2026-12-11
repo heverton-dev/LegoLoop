@@ -1,0 +1,14 @@
+{
+  "versao_manifesto": "1.0",
+  "titulo": "Das Layers à Landing: processo LegoLoop de construção da aplicação",
+  "nome_base": "2026-12-11_LIVRO_LEGOLOOP_LAYERS_TO_LANDING",
+  "pasta_partes": "partes",
+  "partes": [
+    "00-frontmatter.md",
+    "01-macro-visao-geral.md",
+    "02-micro-nos-e-gauntlet.md"
+  ],
+  "revisoes": [],
+  "hash_fonte": "layers-to-landing-v1",
+  "ultima_compilacao": "2026-12-11"
+}

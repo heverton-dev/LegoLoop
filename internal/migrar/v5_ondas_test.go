@@ -79,8 +79,8 @@ func TestOndasV5AcervoReal(t *testing.T) {
 		t.Fatalf("piloto %q (erro %v)", piloto, err)
 	}
 	onda, err := SelecionarOndaUm(raiz)
-	if err != nil || len(onda) != 31 {
-		t.Fatalf("onda 1 com %d Processos (erro %v), esperado 31", len(onda), err)
+	if err != nil || len(onda) != 34 {
+		t.Fatalf("onda 1 com %d Processos (erro %v), esperado 34", len(onda), err)
 	}
 	if slices.Contains(onda, "legoloop-fabricar") {
 		t.Error("o legoloop-fabricar tem 8 nós e deveria estar na onda 2")
