@@ -1,0 +1,481 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Macroprocesso Composto de Tutoriais e Vitrine</title><style>
+@page { size: A4; margin: 20mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #0F172A; margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8pt; background: #F1F5F9; padding: 0 3px; border-radius: 3px; color: #0B534C; word-break: break-all; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; color: #0F172A; }
+h2 { font-size: 16pt; margin: 0 0 4px; color: #0F172A; }
+h3 { font-size: 11pt; margin: 12px 0 4px; color: #0B534C; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; color: #0B534C; font-weight: 700; text-transform: uppercase; }
+.sub { color: #475569; font-size: 10pt; margin: 0 0 12px; }
+.cover { page-break-after: always; padding-top: 30mm; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 20pt; color: #0B534C; line-height: 1.1; }
+.kpi span { font-size: 8pt; color: #475569; }
+.meta { font-size: 8.2pt; color: #475569; margin-top: 14px; }
+.box { background: #EAF4F2; border: 1px solid #0B534C33; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.sec { page-break-before: always; }
+.fase { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0B534C; }
+.no { break-inside: avoid; border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 11px; overflow: hidden; }
+.nh { background: #0F172A; color: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.nh .id { background: #99F6E4; color: #0F172A; font-weight: 700; font-size: 8.5pt; padding: 1px 7px; border-radius: 10px; }
+.nh .nn { font-weight: 600; font-size: 10pt; flex: 1; }
+.nh .tp { font-size: 7.5pt; color: #CBD5E1; }
+.nh .tp.hum { color: #99F6E4; font-weight: 700; }
+.cl { background: #F1F5F9; font-size: 7.8pt; color: #475569; padding: 3px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th { width: 17%; text-align: left; vertical-align: top; font-size: 7.2pt; color: #0B534C; text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px 3px 9px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+td { vertical-align: top; padding: 3px 9px 3px 6px; border-top: 1px solid #E2E8F0; }
+tr.att td, tr.att th { background: #FFF7E6; color: #5B3A00; }
+tr.att th { color: #7A4E00; }
+tr.leigo td, tr.leigo th { background: #EAF4F2; }
+tr.prof td, tr.prof th { background: #F1F5F9; }
+.gt { font-weight: 600; }
+.gl { color: #0B534C; font-style: italic; font-size: 7.8pt; }
+.tb th { width: auto; text-transform: none; font-size: 8pt; }
+.tb td { font-size: 8.4pt; }
+.diag { break-inside: avoid; }
+ul { margin: 4px 0 4px 16px; padding: 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<div class="cover"><div class="eyebrow">Lego Loop · Dossiê de processo · LegoLoop · Studio Apps</div><h1>Macroprocesso Composto de Tutoriais e Vitrine</h1>
+<p class="sub">Especificação <span class="gt">nó</span> <span class="gl">(uma etapa do processo, uma caixa do mapa)</span> a nó dos 3 processos integrados (<span class="gt">Showroom</span> <span class="gl">(vídeo panorâmico de apresentação e lançamento da aplicação)</span>, Tutoriais de Função em vídeo real de 30–45s e <span class="gt">Vitrine Netflix</span> <span class="gl">(portal web em trilhos horizontais gerado por tutorial.py vitrine)</span> no <span class="gt">Studio Launcher</span> <span class="gl">(painel que hospeda e publica pacotes .zip no Docker Swarm)</span>) antes de executar legoloop fabricar.</p><div class="kpis">
+<div class="kpi"><b>17</b><span>nós no grafo</span></div>
+<div class="kpi"><b>7</b><span>clusters declarados</span></div>
+<div class="kpi"><b>17</b><span>contratos IR</span></div>
+<div class="kpi"><b>4</b><span>paradas humanas</span></div>
+<div class="kpi"><b>4</b><span>nós de grupo de agentes</span></div>
+<div class="kpi"><b>9 de 17</b><span>nós com script declarado</span></div>
+</div>
+<div class="box"><b>Aviso de status.</b> Proposta de composição <span class="gt">DAG</span> <span class="gl">(mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás)</span> v5.3 aguardando revisão e aprovação humana.</div>
+<div class="box"><b>Como este documento foi escrito.</b> Cada termo técnico é explicado na primeira vez que aparece, em itálico e entre parênteses, e todos reaparecem no glossário final. Cada ficha começa com uma frase em linguagem comum e termina com um bloco “Aprofundando” para quem quer o detalhe técnico.</div>
+<p class="meta">Fonte: <code>2026-12-11_PROPOSTA_DAG_video-tutorial-pipeline.json</code> · <span class="gt">SHA-256</span> <span class="gl">(tipo de hash muito seguro, usado como selo de integridade)</span> <code>df115519e93ab2142cf6bf7a19c165d71275feb2b49593f035984c9b667569a0</code><br>Gerado em 2026-12-11 11:00 UTC · Compara e integra legoloop-video-explicativo v1.0.0, legoloop-video-feature v1.0.0, aidd-tutorial-creator (tutorial.py vitrine) e o deploy AC-ZIP-001 do studio-launcher-go.</p></div>
+<div class="sec" style="page-break-before:auto"><div class="eyebrow">SEÇÃO 01 · COMO LER</div><h2>Os campos de cada nó</h2>
+<p class="sub">Todo nó tem a mesma ficha. Assim você compara um nó com outro sem reaprender o formato.</p><table class="tb">
+<tr><th>Em uma frase</th><td>O nó explicado em linguagem comum, para qualquer leitor.</td></tr>
+<tr><th>O que recebe</th><td>Os arquivos de entrada e o <span class="gt">contrato</span> <span class="gl">(formato combinado de um arquivo que passa de um nó ao outro)</span> que eles precisam cumprir.</td></tr>
+<tr><th>Gatilho</th><td>O evento que inicia o nó: o fim das dependências ou a ação humana.</td></tr>
+<tr><th>Como processa</th><td>O trabalho do nó, em palavras simples.</td></tr>
+<tr><th>Dependências</th><td>Os nós que precisam terminar antes.</td></tr>
+<tr><th>Motor</th><td>O <span class="gt">motor</span> <span class="gl">(quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa)</span> é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.</td></tr>
+<tr><th>Regras e validações</th><td>Contrato, <span class="gt">limite de tempo</span> <span class="gl">(tempo máximo que um nó pode levar antes de ser interrompido)</span>, tentativas e o que acontece na falha.</td></tr>
+<tr><th>Linters</th><td>Cada <span class="gt">linter</span> <span class="gl">(verificador automático de forma, que aponta erros sem executar o trabalho)</span> é um verificador automático de forma. Se a DAG não declara nenhum, o campo diz isso.</td></tr>
+<tr><th>Gate da Etapa</th><td>O <span class="gt">gate</span> <span class="gl">(porteira: condição que precisa ser verdadeira para o nó contar como pronto)</span> é a condição que precisa ser verdadeira para o nó contar como pronto.</td></tr>
+<tr><th>O que entrega</th><td>Os arquivos de saída e o contrato que eles cumprem.</td></tr>
+<tr><th>Exemplo</th><td>Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.</td></tr>
+<tr><th>No processo atual</th><td>Como esse nó existe hoje.</td></tr>
+<tr><th>Aprofundando</th><td>O detalhe técnico para quem quer ir além da explicação comum.</td></tr>
+<tr><th>Atenção</th><td>Pontos que pedem decisão ou correção antes de implementar.</td></tr>
+</table><h3>Regras que valem para todos os nós</h3><ul>
+<li>Proibido fabricar ou simular telas falsas: toda captura de função deve vir da aplicação real em execução.</li>
+<li>Duração de tutoriais de função: mínimo rígido de 30 segundos, alvo recomendado de até 45 segundos.</li>
+<li>Nenhuma credencial, token ou arquivo .env entra no código gerado ou no pacote .zip de deploy.</li>
+</ul>
+</div>
+<div class="sec diag"><div class="eyebrow">SEÇÃO 01 · MAPA DO PROCESSO</div><h2>O grafo inteiro numa página</h2>
+<p class="sub">Cada caixa é um nó. As linhas mostram quem precisa terminar antes de quem. Os nós na mesma linha horizontal podem rodar ao mesmo tempo.</p>
+<svg viewBox="0 0 720 638" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:205mm;font-family:Segoe UI,Arial,sans-serif"><line x1="360.0" y1="68.0" x2="360.0" y2="82.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="290.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="430.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="290.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="430.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="236.0" x2="360.0" y2="250.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="236.0" x2="360.0" y2="250.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="290.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="430.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="320.0" x2="360.0" y2="334.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="152.0" x2="360.0" y2="334.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="320.0" x2="360.0" y2="376.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="362.0" x2="360.0" y2="376.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="404.0" x2="360.0" y2="418.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="446.0" x2="360.0" y2="460.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="488.0" x2="360.0" y2="502.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="530.0" x2="360.0" y2="544.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="572.0" x2="360.0" y2="586.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><rect x="294.0" y="40" width="132.0" height="28" rx="5" fill="#99F6E4" stroke="#0B534C" stroke-width="1.6"/><text x="299.0" y="52" font-size="8" font-weight="700" fill="#0F172A">n00</text><text x="299.0" y="63" font-size="6.6" fill="#334155">Intake interativo da aplicação</text><rect x="294.0" y="82" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="94" font-size="8" font-weight="700" fill="#0F172A">n01</text><text x="299.0" y="105" font-size="6.6" fill="#334155">Normalizar e isolar workspace da…</text><rect x="224.0" y="124" width="132.0" height="28" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.0"/><text x="229.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n02</text><text x="229.0" y="147" font-size="6.6" fill="#334155">Extrair Design System real da app</text><rect x="364.0" y="124" width="132.0" height="28" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.0"/><text x="369.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n03</text><text x="369.0" y="147" font-size="6.6" fill="#334155">Descobrir funções reais da aplic…</text><rect x="294.0" y="166" width="132.0" height="28" rx="5" fill="#99F6E4" stroke="#0B534C" stroke-width="1.6"/><text x="299.0" y="178" font-size="8" font-weight="700" fill="#0F172A">n04</text><text x="299.0" y="189" font-size="6.6" fill="#334155">Aprovar escopo e catálogo de fun…</text><rect x="224.0" y="208" width="132.0" height="28" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.0"/><text x="229.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n05a</text><text x="229.0" y="231" font-size="6.6" fill="#334155">Roteirizar vídeo Showroom de lan…</text><rect x="364.0" y="208" width="132.0" height="28" rx="5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.0"/><text x="369.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n05b</text><text x="369.0" y="231" font-size="6.6" fill="#334155">Roteirizar tutoriais de função (…</text><rect x="294.0" y="250" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="262" font-size="8" font-weight="700" fill="#0F172A">n06</text><text x="299.0" y="273" font-size="6.6" fill="#334155">Gerar narração PT-BR e medir tim…</text><rect x="224.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="229.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n07a</text><text x="229.0" y="315" font-size="6.6" fill="#334155">Renderizar Showroom via legoloop…</text><rect x="364.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="369.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n07b</text><text x="369.0" y="315" font-size="6.6" fill="#334155">Gravar vídeo real das funções em…</text><rect x="294.0" y="334" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="346" font-size="8" font-weight="700" fill="#0F172A">n08</text><text x="299.0" y="357" font-size="6.6" fill="#334155">Compor vídeo real no mockup e mi…</text><rect x="294.0" y="376" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="388" font-size="8" font-weight="700" fill="#0F172A">n09</text><text x="299.0" y="399" font-size="6.6" fill="#334155">Auditar duração (&gt;=30s), áudio e…</text><rect x="294.0" y="418" width="132.0" height="28" rx="5" fill="#99F6E4" stroke="#0B534C" stroke-width="1.6"/><text x="299.0" y="430" font-size="8" font-weight="700" fill="#0F172A">n10</text><text x="299.0" y="441" font-size="6.6" fill="#334155">Aprovação humana dos vídeos prod…</text><rect x="294.0" y="460" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="472" font-size="8" font-weight="700" fill="#0F172A">n11</text><text x="299.0" y="483" font-size="6.6" fill="#334155">Gerar vitrine Netflix com tutori…</text><rect x="294.0" y="502" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="514" font-size="8" font-weight="700" fill="#0F172A">n12</text><text x="299.0" y="525" font-size="6.6" fill="#334155">Empacotar .zip Swarm para Studio…</text><rect x="294.0" y="544" width="132.0" height="28" rx="5" fill="#99F6E4" stroke="#0B534C" stroke-width="1.6"/><text x="299.0" y="556" font-size="8" font-weight="700" fill="#0F172A">n13</text><text x="299.0" y="567" font-size="6.6" fill="#334155">Confirmar publicação na VPS esco…</text><rect x="294.0" y="586" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="598" font-size="8" font-weight="700" fill="#0F172A">n14</text><text x="299.0" y="609" font-size="6.6" fill="#334155">Subir vitrine via Studio Launche…</text><rect x="10" y="12" width="14" height="10" rx="2" fill="#99F6E4" stroke="#0B534C"/><text x="29" y="21" font-size="8" fill="#334155">Parada humana</text><rect x="97" y="12" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A"/><text x="116" y="21" font-size="8" fill="#334155">Grupo de agentes de IA</text><rect x="224" y="12" width="14" height="10" rx="2" fill="#E2E8F0" stroke="#475569"/><text x="243" y="21" font-size="8" fill="#334155">Script ou regra do orquestrador</text></svg>
+</div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · QUEM FAZ O QUÊ</div><h2>Os clusters e seus especialistas</h2>
+<p class="sub">Um <span class="gt">cluster</span> <span class="gl">(equipe de especialistas dedicada a um tema)</span> é uma equipe de <span class="gt">agentes</span> <span class="gl">(programa de IA que lê, decide e age dentro de limites definidos)</span> de IA dedicada a um tema. Cada nó de <span class="gt">grupo de agentes</span> <span class="gl">(nó executado por um líder e seus especialistas de IA)</span> chama o cluster certo. Abaixo, o que cada equipe faz e o que cada <span class="gt">especialista</span> <span class="gl">(agente de IA treinado em uma tarefa estreita)</span> faz dentro dela.</p><table class="tb"><tr><th>Cluster</th><th>O que faz</th><th>Líder e especialistas</th></tr>
+<tr><td><b>C01 Intake e Governança</b></td><td>Recebe a origem da aplicação, escopo e VPS de destino, isola o código e controla as <span class="gt">paradas humanas</span> <span class="gl">(ponto em que o processo para e espera uma pessoa decidir)</span>.</td><td><b><span class="gt">Líder</span> <span class="gl">(o agente que coordena o cluster e responde pelo resultado)</span></b> <code>intake_orchestrator</code> (Conduz a entrevista inicial e congela o TutorialBrief.)<br><code>workspace_sanitizer</code> (Isola o código em scratch e impede vazamento de segredos.)</td></tr>
+<tr><td><b>C02 Inteligência de Marca</b></td><td>Extrai automaticamente cores, fontes, logo e favicon reais da aplicação para travar a identidade visual.</td><td><b>Líder</b> <code>brand_design_extractor</code> (Lê tokens CSS, logo e favicon da aplicação real para montar o BrandTheme.)</td></tr>
+<tr><td><b>C03 Descoberta e Roteiro</b></td><td>Audita as funções reais no DOM e escreve roteiros separados para Showroom e Tutoriais de Função.</td><td><b>Líder</b> <code>discovery_architect</code> (Lidera a auditoria de funcionalidades reais e garante escopo mínimo de 30s por tutorial.)<br><code>route_dom_auditor</code> (Inspeciona rotas e elementos clicáveis reais no navegador ou código-fonte.)<br><code>journey_classifier</code> (Agrupa funções por jornada e perfil de usuário para o catálogo da vitrine.)<br><code>showroom_copywriter</code> (Escreve roteiro de lançamento dinâmico compatível com a biblioteca de motion graphics.)<br><code>tutorial_director</code> (Coordena o roteiro e a coreografia exata de cliques de cada função.)<br><code>step_script_writer</code> (Redige narração clara e curta em PT-BR visando 30 a 45 segundos.)<br><code>action_choreographer</code> (Mapeia cada frase falada para uma ação real (clique, scroll, digitação) no navegador.)</td></tr>
+<tr><td><b>C04 Voz Neural e Sincronia</b></td><td>Gera a narração em português do Brasil primeiro e mede cada milissegundo de corte com ffprobe.</td><td><b>Líder</b> <code>tts_sync_runner</code> (Executa Edge-TTS PT-BR 48 kHz e mede tempos com ffprobe.)</td></tr>
+<tr><td><b>C05 Captura em Vídeo Real</b></td><td>Opera a aplicação de verdade no navegador e grava vídeo real sincronizado aos tempos da narração.</td><td><b>Líder</b> <code>playwright_video_capturer</code> (Grava vídeo contínuo da aplicação real sincronizado aos timestamps.)</td></tr>
+<tr><td><b>C06 Render, <span class="gt">Mockup</span> <span class="gl">(moldura visual de celular, tablet ou desktop ao redor do vídeo real)</span> e <span class="gt">QA</span> <span class="gl">(garantia de qualidade: revisão que procura defeitos antes da entrega)</span></b></td><td>Enquadra vídeos reais no mockup do dispositivo, renderiza o Showroom, mixa áudio e audita duração mínima de 30s.</td><td><b>Líder</b> <code>render_qa_engineer</code> (Compõe mockup Remotion, mixa FFmpeg e valida &gt;= 30s.)</td></tr>
+<tr><td><b>C07 Vitrine Netflix e Deploy</b></td><td>Compila a página estilo Netflix com tutorial.py vitrine, empacota para Docker Swarm e publica no Studio Launcher.</td><td><b>Líder</b> <code>vitrine_deploy_engineer</code> (Compila tutorial.py vitrine, empacota AC-ZIP-001 e publica no Launcher.)</td></tr>
+</table></div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · CONTRATOS IR</div><h2>Os 17 contratos e quem os produz</h2>
+<p class="sub">Um contrato é o formato combinado de um arquivo. Quando vários nós escrevem o mesmo contrato, fica difícil saber quem é o dono do dado.</p><table class="tb"><tr><th>Contrato</th><th>O que é</th><th>Campos obrigatórios</th><th>Nós que produzem</th></tr>
+<tr><td><code>TutorialBrief.v1</code></td><td>Ficha inicial com origem da app, escopo escolhido e VPS de destino.</td><td>5</td><td>n00</td></tr>
+<tr><td><code>NormalizedWorkspace.v1</code></td><td>Ambiente isolado com código acessível e URL de preview validada.</td><td>4</td><td>n01</td></tr>
+<tr><td><code>BrandTheme.v1</code></td><td>Pacote oficial de cores, tipografia, logo e favicon da aplicação.</td><td>5</td><td>n02</td></tr>
+<tr><td><code>FeatureCatalogDraft.v1</code></td><td>Lista bruta de funções reais descobertas com seletores e estimativa de tempo.</td><td>4</td><td>n03</td></tr>
+<tr><td><code>ApprovedCatalog.v1</code></td><td>Catálogo fechado e aprovado pelo humano antes da produção.</td><td>4</td><td>n04</td></tr>
+<tr><td><code>ShowroomScript.v1</code></td><td>Roteiro de lançamento por cenas compatíveis com motion design.</td><td>4</td><td>n05a</td></tr>
+<tr><td><code>FunctionScripts.v1</code></td><td>Roteiros passo a passo com ações reais para tutoriais de 30 a 45 segundos.</td><td>4</td><td>n05b</td></tr>
+<tr><td><code>AudioTimestamps.v1</code></td><td>Áudios WAV 48 kHz e tabela exata de tempos por passo e cena.</td><td>3</td><td>n06</td></tr>
+<tr><td><code>ShowroomVideo.v1</code></td><td>Vídeo panorâmico de lançamento pronto com motion graphics e branding.</td><td>4</td><td>n07a</td></tr>
+<tr><td><code>RawScreenVideos.v1</code></td><td>Gravações em vídeo real da aplicação executando cada função sem cortes falsos.</td><td>3</td><td>n07b</td></tr>
+<tr><td><code>TutorialVideos.v1</code></td><td>Vídeos finais de função dentro do mockup do dispositivo com legendas.</td><td>4</td><td>n08</td></tr>
+<tr><td><code>QAReport.v1</code></td><td>Laudo técnico provando duração &gt;= 30s, áudio 48 kHz e contraste.</td><td>4</td><td>n09</td></tr>
+<tr><td><code>ApprovedVideos.v1</code></td><td>Aceite humano de todos os vídeos antes de montar o portal.</td><td>3</td><td>n10</td></tr>
+<tr><td><code>VitrineStaticSite.v1</code></td><td>Portal estilo Netflix gerado por tutorial.py vitrine com Showroom e funções.</td><td>4</td><td>n11</td></tr>
+<tr><td><code>LauncherZipPackage.v1</code></td><td>Pacote .zip pronto para Docker Swarm no padrão AC-ZIP-001.</td><td>5</td><td>n12</td></tr>
+<tr><td><code>DeployConfirmation.v1</code></td><td>Autorização final de subdomínio e VPS (Empresarial ou Pessoal).</td><td>4</td><td>n13</td></tr>
+<tr><td><code>LiveVitrineReceipt.v1</code></td><td>Comprovante de publicação no Studio Launcher com HTTP 200 no ar.</td><td>4</td><td>n14</td></tr>
+</table></div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 1</div><h2>Intake e Design System</h2><div class="sub" style="margin:0">Captura o pedido, isola o projeto e extrai a identidade visual real da aplicação.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n00</span><span class="nn">Intake interativo da aplicação</span><span class="tp hum">Parada humana</span></div>
+<div class="cl">Cluster: C01 Intake e Governança · Contrato de saída: <code>TutorialBrief.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Você escolhe o aplicativo, diz se quer vídeo Showroom, tutoriais de funções ou ambos, e aponta em qual VPS publicar.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: nenhum.</td></tr>
+<tr><th>Gatilho</th><td>É o primeiro nó. Começa quando você inicia a rodada e, por ser parada humana, espera a confirmação.</td></tr>
+<tr><th>Como processa</th><td>Abre uma entrevista guiada com uma pergunta por vez. Recebe o caminho da pasta, arquivo .zip ou link do GitHub, o escopo de vídeos desejado e a VPS alvo (Empresarial ou Pessoal). Se o app tiver login, orienta conectar via Chrome em depuração remota na porta 9222 sem salvar senhas.</td></tr>
+<tr><th>Dependências</th><td>nenhuma</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Uma pessoa. Nenhum programa decide: o processo para e espera a resposta.<br><b>O que faz:</b> Coleta origem, escopo e VPS alvo em diálogo curto.<br><b>Onde vive:</b> Terminal ou chat do agente.<br><b>Como entrega:</b> Grava <code>00-briefing/intake-bruto.json</code> e o <span class="gt">orquestrador</span> <span class="gl">(o programa que conduz o processo, chama cada nó e guarda o estado)</span> confere o contrato <code>TutorialBrief.v1</code> antes de liberar os nós seguintes. Salva 00-briefing/intake-bruto.json.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: <span class="gt">esquema JSON</span> <span class="gl">(modelo que diz quais campos um arquivo precisa ter)</span> mais regras de significado do contrato. <span class="gt">Invariantes</span> <span class="gl">(regra que precisa ser verdadeira sempre, sem exceção)</span> de <code>TutorialBrief.v1</code>: origem_app informada (pasta_local, zip ou github_url); escopo definido em [showroom, funcoes, ambos]; vps_alvo definido em [empresarial, pessoal]. Sem limite de tempo: espera o humano. Uma tentativa.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Todos os campos de origem, escopo e VPS destino preenchidos e confirmados.<br><code>brief_campos_obrigatorios_preenchidos</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>00-briefing/intake-bruto.json</code>. Contrato <code>TutorialBrief.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Pasta studio-mapas, escopo ambos, VPS Empresarial (laucher.vpsconexao.org).<br><b>Sai:</b> Arquivo 00-briefing/intake-bruto.json congelado após confirmação.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Não existe intake unificado; hoje o operador configura manualmente caminhos em cada processo.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Emite TutorialBrief.v1 sem inferir caminhos nem armazenar credenciais. Define flags de execução seletiva para que o DAG pule o ramo Showroom ou o ramo Funções quando o usuário escolher apenas um deles.</td></tr>
+<tr class="att"><th>Atenção</th><td>Se a app exigir login, o usuário deve autenticar no Chrome porta 9222 antes do nó n07b.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n01</span><span class="nn">Normalizar e isolar workspace da app</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C01 Intake e Governança · Contrato de saída: <code>NormalizedWorkspace.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Prepara uma cópia limpa do aplicativo num espaço isolado para que nenhum arquivo original seja alterado.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>TutorialBrief.v1</code>. Arquivos: <code>00-briefing/intake-bruto.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n00</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Extrai o .zip ou clona o repositório numa pasta scratch isolada, verifica se a URL local ou pública responde HTTP 200 e grava o briefing congelado. Remove ou bloqueia leitura de arquivos .env locais.</td></tr>
+<tr><th>Dependências</th><td><b>n00</b> Intake interativo da aplicação</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> <span class="gt">Script</span> <span class="gl">(programa fixo que repete sempre os mesmos passos)</span> <code>n01_normalizar_brief.py</code>.<br><b>O que faz:</b> Valida origem, sobe preview se necessário e trava o brief.<br><b>Onde vive:</b> scripts/n01_normalizar_brief.py<br><b>Como entrega:</b> Grava <code>00-briefing/brief-congelado.json</code>, <code>scratch/app-source/</code> e o orquestrador confere o contrato <code>NormalizedWorkspace.v1</code> antes de liberar os nós seguintes. Emite NormalizedWorkspace.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>NormalizedWorkspace.v1</code>: codigo_fonte acessivel somente leitura; url_preview_ou_producao validada HTTP 200; zero_credenciais_gravadas_em_disco. Limite de tempo (timeout): 300 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td><code>check_no_secrets_in_brief</code></td></tr>
+<tr><th>Gate da Etapa</th><td>Workspace acessível e URL respondendo HTTP 200.<br><code>file_exists(&#x27;00-briefing/brief-congelado.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>00-briefing/brief-congelado.json</code>, <code>scratch/app-source/</code>. Contrato <code>NormalizedWorkspace.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> intake-bruto.json apontando para C:\Users\...\studio-mapas.<br><b>Sai:</b> 00-briefing/brief-congelado.json e preview local ativo.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Cada processo antigo fazia sua própria extração em pastas scratch distintas.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Garante fronteira hermeticamente isolada para leitura de tokens e execução <span class="gt">Playwright</span> <span class="gl">(automação de navegador que opera a app real e grava vídeo)</span>. Se o alvo for um pacote Go com embed, inicia o binário localmente em porta efêmera apenas durante a captura.</td></tr>
+<tr class="att"><th>Atenção</th><td>Nunca altera arquivos do projeto original.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n02</span><span class="nn">Extrair Design System real da app</span><span class="tp ">Grupo de agentes</span></div>
+<div class="cl">Cluster: C02 Inteligência de Marca · Contrato de saída: <code>BrandTheme.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Lê as cores, fontes e logotipo do próprio aplicativo para que todos os vídeos tenham a cara exata da marca.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>NormalizedWorkspace.v1</code>. Arquivos: <code>00-briefing/brief-congelado.json</code>, <code>scratch/app-source/</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam. É um <span class="gt">fan-out</span> <span class="gl">(um nó abre vários caminhos que rodam ao mesmo tempo)</span>: roda ao mesmo tempo que n03.</td></tr>
+<tr><th>Como processa</th><td>Inspeciona o CSS computado no navegador real e os arquivos estáticos da app para extrair cor primária, cor de destaque, fundo, tipografia, logo e favicon. Converte tudo para design-tokens.json e brand.json.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Normalizar e isolar workspace da app</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Agente de IA especialista em <code>brand_design_extractor</code> (Lê tokens CSS, logo e favicon da aplicação real para montar o BrandTheme.). Modelo: o melhor modelo disponível que entende imagem. Ferramentas que pode usar: <code>read_file</code>, <code>playwright_inspect</code>, <code>css_token_parser</code>.<br><b>O que faz:</b> Extrai paleta, fontes e ativos visuais reais.<br><b>Onde vive:</b> Cluster C02_design_intelligence.<br><b>Como entrega:</b> Grava <code>01-marca/design-tokens.json</code>, <code>01-marca/brand.json</code>, <code>01-marca/assets/</code> e o orquestrador confere o contrato <code>BrandTheme.v1</code> antes de liberar os nós seguintes. Grava 01-marca/design-tokens.json e brand.json.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>BrandTheme.v1</code>: cores primarias e de contraste extraidas da app real; logo e favicon copiados ou fallback neutro declarado; design-tokens.json valido para Remotion e Vitrine. Limite de tempo (timeout): 300 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td><code>wcag_contrast_check</code></td></tr>
+<tr><th>Gate da Etapa</th><td>Identidade visual validada e aprovada pela auditoria de marca.<br><code>tutorial_audit_brand_pass</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>01-marca/design-tokens.json</code>, <code>01-marca/brand.json</code>, <code>01-marca/assets/</code>. Contrato <code>BrandTheme.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Preview do Studio Mapas.<br><b>Sai:</b> brand.json com azul #034C8C, fonte Inter/Poppins, logo e favicon.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Parcialmente presente em legoloop-video-explicativo e tutorial.py design-tokens.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Garante que Showroom (Remotion), overlays do Mockup e a Vitrine Netflix usem exatamente as mesmas variáveis CSS sem hardcode de cores da concorrência.</td></tr>
+<tr class="att"><th>Atenção</th><td>Se a app não tiver logo próprio, usa fallback declarado sem inventar marca.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 03 · ETAPA 2</div><h2>Descoberta e Roteirização</h2><div class="sub" style="margin:0">Mapeia funções reais, pede aprovação do catálogo e escreve os roteiros em paralelo.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n03</span><span class="nn">Descobrir funções reais da aplicação</span><span class="tp ">Grupo de agentes</span></div>
+<div class="cl">Cluster: C03 Descoberta e Roteiro · Contrato de saída: <code>FeatureCatalogDraft.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Navega pelo aplicativo e lista quais funcionalidades reais merecem um vídeo tutorial próprio.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>NormalizedWorkspace.v1</code>. Arquivos: <code>00-briefing/brief-congelado.json</code>, <code>scratch/app-source/</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n02.</td></tr>
+<tr><th>Como processa</th><td>Analisa rotas, botões, modais e fluxos do aplicativo no código e no DOM real. Agrupa ações relacionadas para que cada tutorial tenha conteúdo suficiente para pelo menos 30 segundos, evitando microvídeos vazios.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Normalizar e isolar workspace da app</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Grupo de agentes de IA. Líder: <code>discovery_architect</code> (Lidera a auditoria de funcionalidades reais e garante escopo mínimo de 30s por tutorial.). Especialistas: <code>route_dom_auditor</code> (Inspeciona rotas e elementos clicáveis reais no navegador ou código-fonte.); <code>journey_classifier</code> (Agrupa funções por jornada e perfil de usuário para o catálogo da vitrine.). Modelo: o melhor modelo de raciocínio disponível. Ferramentas que pode usar: <code>read_file</code>, <code>playwright_dom_snapshot</code>.<br><b>O que faz:</b> Audita rotas e agrupa fluxos reais por jornada.<br><b>Onde vive:</b> Cluster C03_discovery_roteiro.<br><b>Como entrega:</b> Grava <code>02-descoberta/funcoes-candidatas.json</code> e o orquestrador confere o contrato <code>FeatureCatalogDraft.v1</code> antes de liberar os nós seguintes. Grava 02-descoberta/funcoes-candidatas.json.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>FeatureCatalogDraft.v1</code>: cada funcao mapeada possui seletor/rota real comprovada; estimativa &gt;= 30s por tutorial de funcao. Limite de tempo (timeout): 420 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Cada função listada possui prova real de rota ou seletor no DOM.<br><code>every_feature_has_real_dom_evidence</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>02-descoberta/funcoes-candidatas.json</code>. Contrato <code>FeatureCatalogDraft.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Código e DOM do Studio Mapas.<br><b>Sai:</b> Lista com 6 funções: Buscar por proximidade, Zoom por estado, Ficha de canal, Gestão de marca, etc.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Antes era feito manualmente em entrevistas antes de gravar.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Aplica regra de granularidade mínima: ações triviais isoladas (ex.: apenas trocar tema) são agrupadas em um fluxo completo (ex.: Personalizar tema e identidade visual) para respeitar o piso de 30s.</td></tr>
+<tr class="att"><th>Atenção</th><td>Funções sem evidência real no DOM são descartadas.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n04</span><span class="nn">Aprovar escopo e catálogo de funções</span><span class="tp hum">Parada humana</span></div>
+<div class="cl">Cluster: C01 Intake e Governança · Contrato de saída: <code>ApprovedCatalog.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Você revisa a lista de vídeos sugeridos, escolhe quais quer produzir e aprova os títulos e categorias.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>FeatureCatalogDraft.v1</code>. Arquivos: <code>01-marca/design-tokens.json</code>, <code>02-descoberta/funcoes-candidatas.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n02</b>, <b>n03</b> terminam e seus contratos validam. É um <span class="gt">fan-in</span> <span class="gl">(um nó só começa quando todos os caminhos anteriores terminarem)</span>: o nó espera todos os caminhos anteriores. Depois para e espera a confirmação explícita do humano, que retoma o processo do mesmo ponto.</td></tr>
+<tr><th>Como processa</th><td>Exibe a identidade extraída e a tabela de funções agrupadas por jornada e perfil de usuário. O processo para aqui até você confirmar quais vídeos seguirão para roteiro e gravação.</td></tr>
+<tr><th>Dependências</th><td><b>n02</b> Extrair <span class="gt">Design System</span> <span class="gl">(conjunto oficial de regras visuais de uma marca: cores, fontes, espaçamentos e componentes)</span> real da app, <b>n03</b> Descobrir funções reais da aplicação</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Uma pessoa. Nenhum programa decide: o processo para e espera a resposta.<br><b>O que faz:</b> Aguarda decisão humana sobre o catálogo.<br><b>Onde vive:</b> Parada humana.<br><b>Como entrega:</b> Grava <code>02-descoberta/catalogo-aprovado.json</code> e o orquestrador confere o contrato <code>ApprovedCatalog.v1</code> antes de liberar os nós seguintes. Emite ApprovedCatalog.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>ApprovedCatalog.v1</code>: lista de funcoes aprovada pelo humano; jornada e perfil definidos para cada tutorial. Sem limite de tempo: espera o humano. Uma tentativa.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Aprovação explícita do usuário sobre escopo e lista final.<br><code>human_approved_catalog</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>02-descoberta/catalogo-aprovado.json</code>. Contrato <code>ApprovedCatalog.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 6 funções candidatas.<br><b>Sai:</b> catalogo-aprovado.json com 5 funções confirmadas e Showroom ativo.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Equivalente ao gate P1/P2 do aidd-tutorial-creator.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Funciona como Stop-Gate econômico: evita gastar renderização Remotion e TTS em funções que o operador não deseja publicar na vitrine.</td></tr>
+<tr class="att"><th>Atenção</th><td>Após esta parada, o ramo de roteiros dispara em paralelo.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n05a</span><span class="nn">Roteirizar vídeo Showroom de lançamento</span><span class="tp ">Grupo de agentes</span></div>
+<div class="cl">Cluster: C03 Descoberta e Roteiro · Contrato de saída: <code>ShowroomScript.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Escreve o roteiro empolgante do vídeo de lançamento mostrando o que o app resolve e seus diferenciais.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>ApprovedCatalog.v1</code>. Arquivos: <code>02-descoberta/catalogo-aprovado.json</code>, <code>01-marca/brand.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n04</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n05b.</td></tr>
+<tr><th>Como processa</th><td>Redige o texto falado em PT-BR e o texto curto de tela, escolhendo cenas de motion graphics do catálogo oficial (intro de marca, showcase 3D de tela, cards e CTA) para criar um vídeo de showroom dinâmico.</td></tr>
+<tr><th>Dependências</th><td><b>n04</b> Aprovar escopo e catálogo de funções</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Agente de IA especialista em <code>showroom_copywriter</code> (Escreve roteiro de lançamento dinâmico compatível com a biblioteca de motion graphics.). Modelo: o melhor modelo de raciocínio disponível. Ferramentas que pode usar: <code>read_file</code>, <code>motion_catalog_lookup</code>.<br><b>O que faz:</b> Cria copy de lançamento alinhada a motion graphics.<br><b>Onde vive:</b> Cluster C03_discovery_roteiro.<br><b>Como entrega:</b> Grava <code>03-roteiros/roteiro-showroom.json</code> e o orquestrador confere o contrato <code>ShowroomScript.v1</code> antes de liberar os nós seguintes. Grava roteiro-showroom.json.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>ShowroomScript.v1</code>: cenas alinhadas a docs/motion-style/library/catalog.json; texto_voz separado de texto_tela. Limite de tempo (timeout): 300 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Todas as cenas mapeadas para componentes válidos do catálogo.<br><code>scenes_match_motion_catalog</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>03-roteiros/roteiro-showroom.json</code>. Contrato <code>ShowroomScript.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> catalogo-aprovado.json e brand.json.<br><b>Sai:</b> 03-roteiros/roteiro-showroom.json com 5 cenas.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Já implementado no nó N01 de legoloop-video-explicativo.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Separa texto_voz (com ajustes fonéticos quando necessário) de texto_tela para que a pronúncia neural soe natural sem alterar a grafia exibida.</td></tr>
+<tr class="att"><th>Atenção</th><td>Se o usuário escolheu apenas tutoriais de função no intake, este nó é pulado automaticamente.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n05b</span><span class="nn">Roteirizar tutoriais de função (30–45s)</span><span class="tp ">Grupo de agentes</span></div>
+<div class="cl">Cluster: C03 Descoberta e Roteiro · Contrato de saída: <code>FunctionScripts.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Escreve o passo a passo narrado de cada função junto com os cliques exatos que o robô fará na tela.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>ApprovedCatalog.v1</code>. Arquivos: <code>02-descoberta/catalogo-aprovado.json</code>, <code>02-descoberta/funcoes-candidatas.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n04</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n05a.</td></tr>
+<tr><th>Como processa</th><td>Para cada função aprovada, cria um roteiro objetivo entre 30 e 45 segundos (~75 a 115 palavras) ligando cada frase falada a uma ação real no aplicativo (abrir menu, clicar botão, preencher campo, validar resultado).</td></tr>
+<tr><th>Dependências</th><td><b>n04</b> Aprovar escopo e catálogo de funções</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Grupo de agentes de IA. Líder: <code>tutorial_director</code> (Coordena o roteiro e a coreografia exata de cliques de cada função.). Especialistas: <code>step_script_writer</code> (Redige narração clara e curta em PT-BR visando 30 a 45 segundos.); <code>action_choreographer</code> (Mapeia cada frase falada para uma ação real (clique, scroll, digitação) no navegador.). Modelo: o melhor modelo de raciocínio disponível. Ferramentas que pode usar: <code>read_file</code>, <code>dom_action_validator</code>.<br><b>O que faz:</b> Coreografa fala e ações reais por função.<br><b>Onde vive:</b> Cluster C03_discovery_roteiro.<br><b>Como entrega:</b> Grava <code>03-roteiros/roteiro-funcoes.json</code> e o orquestrador confere o contrato <code>FunctionScripts.v1</code> antes de liberar os nós seguintes. Grava 03-roteiros/roteiro-funcoes.json.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>FunctionScripts.v1</code>: passos amarrados a seletores/acoes reais; duracao alvo entre 30s e 45s por funcao. Limite de tempo (timeout): 420 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td><code>check_privacy_placeholders</code></td></tr>
+<tr><th>Gate da Etapa</th><td>Estimativa entre 30s e 45s e seletores validados.<br><code>estimated_duration_between_30s_and_45s</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>03-roteiros/roteiro-funcoes.json</code>. Contrato <code>FunctionScripts.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Função &#x27;Buscar canal mais próximo&#x27;.<br><b>Sai:</b> Roteiro de 38s com 6 passos sincronizados de clique no rodapé, radar e abertura da ficha.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Evolui o spec.json de aidd-tutorial-creator para focar em vídeo contínuo em vez de fotos estáticas.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Cada passo carrega viewport alvo (mobile 390x844, tablet 768x1024 ou desktop 1280x800), seletor Playwright, pausa dramática e texto de legenda com quebra manual opcional.</td></tr>
+<tr class="att"><th>Atenção</th><td>O limite de 45s é flexível se a função exigir mais passos para ser explicada por completo, mas nunca abaixo de 30s.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 04 · ETAPA 3</div><h2>Voz Neural e Timestamps</h2><div class="sub" style="margin:0">Gera a narração PT-BR em 48 kHz e mede os tempos exatos de cada ação.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n06</span><span class="nn">Gerar narração PT-BR e medir timestamps</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C04 Voz Neural e Sincronia · Contrato de saída: <code>AudioTimestamps.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Transforma os roteiros em voz humana em português e marca o segundo exato de cada frase.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>FunctionScripts.v1</code>. Arquivos: <code>03-roteiros/roteiro-showroom.json</code>, <code>03-roteiros/roteiro-funcoes.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n05a</b>, <b>n05b</b> terminam e seus contratos validam. É um fan-in: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>Aplica o dicionário de pronúncia PT-BR, gera os arquivos de áudio WAV em 48 kHz com Edge-TTS e usa ffprobe para medir a duração exata de cada bloco falado, montando a linha do tempo <span class="gt">Audio-First</span> <span class="gl">(método em que a voz gravada define o tempo exato das cenas e cliques)</span>.</td></tr>
+<tr><th>Dependências</th><td><b>n05a</b> Roteirizar vídeo Showroom de lançamento, <b>n05b</b> Roteirizar tutoriais de função (30–45s)</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n06_tts_e_timestamps.py</code>.<br><b>O que faz:</b> Sintetiza voz neural PT-BR e mede durações com ffprobe.<br><b>Onde vive:</b> scripts/n06_tts_e_timestamps.py<br><b>Como entrega:</b> Grava <code>04-audio/wav48k/</code>, <code>04-audio/timestamps.json</code> e o orquestrador confere o contrato <code>AudioTimestamps.v1</code> antes de liberar os nós seguintes. Emite AudioTimestamps.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>AudioTimestamps.v1</code>: audio WAV 48 kHz gerado via edge-tts PT-BR; start_ms e end_ms medidos por ffprobe por passo. Limite de tempo (timeout): 600 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Áudios 48 kHz válidos e timestamps calculados sem erro.<br><code>ffprobe_audio_48khz_and_nonempty</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>04-audio/wav48k/</code>, <code>04-audio/timestamps.json</code>. Contrato <code>AudioTimestamps.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> roteiro-funcoes.json.<br><b>Sai:</b> timestamps.json dizendo que o clique 2 ocorre aos 7.420 ms.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Reaproveita os nós N02, N03 e N04 de legoloop-video-explicativo.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Este é o coração do sincronismo: ao medir start_ms e end_ms antes de abrir o navegador, o script de captura sabe exatamente quantos milissegundos esperar entre um clique e outro.</td></tr>
+<tr class="att"><th>Atenção</th><td>Nenhuma captura ou renderização roda antes deste nó fechar.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 05 · ETAPA 4</div><h2>Captura Real e Renderização</h2><div class="sub" style="margin:0">Renderiza o Showroom em motion design e grava vídeo real das funções em mockup.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n07a</span><span class="nn">Renderizar Showroom via legoloop-video-explicativo</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C06 Render, Mockup e QA · Contrato de saída: <code>ShowroomVideo.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Produz o vídeo principal de lançamento com animações modernas, movimento de tela e música de fundo.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>AudioTimestamps.v1</code>. Arquivos: <code>03-roteiros/roteiro-showroom.json</code>, <code>04-audio/timestamps.json</code>, <code>01-marca/brand.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n06</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n07b.</td></tr>
+<tr><th>Como processa</th><td>Aciona o processo canônico legoloop-video-explicativo passando o roteiro, os áudios medidos e o BrandTheme da aplicação para renderizar o vídeo Showroom 16:9 em Remotion e mixar com ducking em FFmpeg.</td></tr>
+<tr><th>Dependências</th><td><b>n06</b> Gerar narração PT-BR e medir timestamps</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Executa sub-loop legoloop-video-explicativo.<br><b>Onde vive:</b> processos/legoloop-video-explicativo/<br><b>Como entrega:</b> Grava <code>06-renders/showroom.mp4</code> e o orquestrador confere o contrato <code>ShowroomVideo.v1</code> antes de liberar os nós seguintes. Emite ShowroomVideo.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>ShowroomVideo.v1</code>: MP4 16:9 renderizado em --crf=14 com ducking FFmpeg; branding 100% derivado de BrandTheme.v1. Limite de tempo (timeout): 900 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Arquivo showroom.mp4 válido e verificado por ffprobe.<br><code>ffprobe_video_valid(&#x27;06-renders/showroom.mp4&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>06-renders/showroom.mp4</code>. Contrato <code>ShowroomVideo.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> roteiro-showroom.json + wav48k + brand.json.<br><b>Sai:</b> 06-renders/showroom.mp4 pronto.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Chama diretamente o processo já canonizado legoloop-video-explicativo.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Mantém reuso total de processo LegoLoop existente sem duplicar código Remotion.</td></tr>
+<tr class="att"><th>Atenção</th><td>Roda em paralelo com a gravação real das funções.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n07b</span><span class="nn">Gravar vídeo real das funções em uso</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C05 Captura em Vídeo Real · Contrato de saída: <code>RawScreenVideos.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Um robô abre o aplicativo de verdade e grava em vídeo tudo o que está sendo explicado na narração.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>AudioTimestamps.v1</code>. Arquivos: <code>03-roteiros/roteiro-funcoes.json</code>, <code>04-audio/timestamps.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n06</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n07a.</td></tr>
+<tr><th>Como processa</th><td>Abre o Chromium via Playwright no tamanho de tela escolhido (mobile 390x844, tablet ou desktop) com gravação de vídeo ativa. Executa cada clique, digitação e rolagem nos milissegundos exatos da tabela de timestamps, gravando o uso real.</td></tr>
+<tr><th>Dependências</th><td><b>n06</b> Gerar narração PT-BR e medir timestamps</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n07b_playwright_record.py</code>.<br><b>O que faz:</b> Opera o app real e grava vídeo sincronizado.<br><b>Onde vive:</b> scripts/n07b_playwright_record.py<br><b>Como entrega:</b> Grava <code>05-capturas/raw-videos/</code>, <code>05-capturas/action-trace.json</code> e o orquestrador confere o contrato <code>RawScreenVideos.v1</code> antes de liberar os nós seguintes. Emite RawScreenVideos.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>RawScreenVideos.v1</code>: gravacao em video real via Playwright sem telas ficticias; acoes executadas nos timestamps exatos da narracao. Limite de tempo (timeout): 900 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Todos os vídeos brutos gravados sem telas congeladas.<br><code>all_raw_videos_recorded_and_nonfrozen</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>05-capturas/raw-videos/</code>, <code>05-capturas/action-trace.json</code>. Contrato <code>RawScreenVideos.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> timestamps.json e preview local.<br><b>Sai:</b> 05-capturas/raw-videos/01-mais-proximo.webm (41s).<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Substitui a captura de PNGs estáticos usada anteriormente em legoloop-video-feature.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Aplica suavização de transição de cursor/toque via injeção discreta de overlay de foco apenas se configurado, preservando a interface 100% real do aplicativo em execução.</td></tr>
+<tr class="att"><th>Atenção</th><td>Nunca usa imagens simuladas ou telas editadas à mão.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n08</span><span class="nn">Compor vídeo real no mockup e mixar áudio</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C06 Render, Mockup e QA · Contrato de saída: <code>TutorialVideos.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Coloca a gravação real dentro da moldura do celular ou computador, adiciona legendas e junta com a voz.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>RawScreenVideos.v1</code>. Arquivos: <code>05-capturas/raw-videos/</code>, <code>04-audio/wav48k/</code>, <code>01-marca/design-tokens.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n07b</b>, <b>n02</b> terminam e seus contratos validam. É um fan-in: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>Carrega o vídeo real gravado dentro dos componentes DeviceMockups.tsx no Remotion, aplica o fundo com as cores da marca, renderiza com --crf=14, queima legendas estilizadas e executa o mux final em FFmpeg com ducking de música.</td></tr>
+<tr><th>Dependências</th><td><b>n07b</b> Gravar vídeo real das funções em uso, <b>n02</b> Extrair Design System real da app</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n08_remotion_mockup_mux.py</code>.<br><b>O que faz:</b> Enquadra em mockup, renderiza e mixa áudio/legendas.<br><b>Onde vive:</b> scripts/n08_remotion_mockup_mux.py<br><b>Como entrega:</b> Grava <code>06-renders/funcoes/</code>, <code>06-renders/previas/</code> e o orquestrador confere o contrato <code>TutorialVideos.v1</code> antes de liberar os nós seguintes. Emite TutorialVideos.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>TutorialVideos.v1</code>: video real enquadrado em DeviceMockups.tsx; legendas .srt e burned-in sincronizadas. Limite de tempo (timeout): 1200 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Vídeos finais gerados com -c:v copy e legendas .srt.<br><code>ffmpeg_mux_copy_video_and_srt_burned</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>06-renders/funcoes/</code>, <code>06-renders/previas/</code>. Contrato <code>TutorialVideos.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 01-mais-proximo.webm + wav48k + brand.json.<br><b>Sai:</b> 06-renders/funcoes/01-mais-proximo.mp4 e previas/01-mais-proximo.mp4.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Integra DeviceMockups.tsx do LegoLoop com o motor de legendas.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Gera também uma prévia curta em baixa resolução para o card da Vitrine Netflix tocar ao passar o mouse, exatamente como no portal tutoriais.vpsconexao.org.</td></tr>
+<tr class="att"><th>Atenção</th><td>No mux final nunca re-codifica o vídeo Remotion (-c:v copy).</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 06 · ETAPA 5</div><h2>QA Técnico e Aprovação</h2><div class="sub" style="margin:0">Audita duração mínima de 30s, áudio e qualidade antes da aprovação humana.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n09</span><span class="nn">Auditar duração (&gt;=30s), áudio e contraste</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C06 Render, Mockup e QA · Contrato de saída: <code>QAReport.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Confere automaticamente se todos os vídeos têm som limpo, imagem nítida e duração mínima de 30 segundos.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>TutorialVideos.v1</code>. Arquivos: <code>06-renders/showroom.mp4</code>, <code>06-renders/funcoes/</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n07a</b>, <b>n08</b> terminam e seus contratos validam. É um fan-in: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>Executa ffprobe em cada arquivo MP4 para validar taxa de áudio em 48 kHz, resolução correta e duração &gt;= 30s nos tutoriais de função. Extrai frames-chave para conferência rápida de legendas e enquadramento.</td></tr>
+<tr><th>Dependências</th><td><b>n07a</b> Renderizar Showroom via legoloop-video-explicativo, <b>n08</b> Compor vídeo real no mockup e mixar áudio</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n09_qa_videos.py</code>.<br><b>O que faz:</b> Roda bateria técnica de ffprobe e extração de frames.<br><b>Onde vive:</b> scripts/n09_qa_videos.py<br><b>Como entrega:</b> Grava <code>07-qa/qa-report.json</code>, <code>07-qa/frames/</code> e o orquestrador confere o contrato <code>QAReport.v1</code> antes de liberar os nós seguintes. Emite QAReport.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>QAReport.v1</code>: ffprobe confirma &gt;= 30s em todos os tutoriais de funcao; audio 48 kHz e zero frames congelados. Limite de tempo (timeout): 300 s por tentativa, até 1 tentativa(s).</td></tr>
+<tr><th>Linters</th><td><code>ffprobe_duration_gate</code>, <code>wcag_subtitle_check</code></td></tr>
+<tr><th>Gate da Etapa</th><td>Zero falhas de duração, áudio ou resolução no relatório.<br><code>all_function_videos_ge_30s_and_48khz</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>07-qa/qa-report.json</code>, <code>07-qa/frames/</code>. Contrato <code>QAReport.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> showroom.mp4 e 5 vídeos de função.<br><b>Sai:</b> 07-qa/qa-report.json com status PASS em todos.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Unifica audit final do tutorial.py com ValidateMobilePNG/ffprobe.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Se algum tutorial de função ficar abaixo de 30s, bloqueia o gate e sinaliza para enriquecer o roteiro no nó n05b.</td></tr>
+<tr class="att"><th>Atenção</th><td>Duração mínima de 30s é obrigatória para vídeos de função.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n10</span><span class="nn">Aprovação humana dos vídeos produzidos</span><span class="tp hum">Parada humana</span></div>
+<div class="cl">Cluster: C06 Render, Mockup e QA · Contrato de saída: <code>ApprovedVideos.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Você assiste aos vídeos prontos e confirma se ficaram claros antes de montar o portal.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>QAReport.v1</code>. Arquivos: <code>07-qa/qa-report.json</code>, <code>06-renders/</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n09</b> terminam e seus contratos validam. Depois para e espera a confirmação explícita do humano, que retoma o processo do mesmo ponto.</td></tr>
+<tr><th>Como processa</th><td>Apresenta os links/arquivos locais do Showroom e de cada tutorial de função junto com o relatório de QA. Só avança para gerar a página Netflix após seu OK.</td></tr>
+<tr><th>Dependências</th><td><b>n09</b> Auditar duração (&gt;=30s), áudio e contraste</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Uma pessoa. Nenhum programa decide: o processo para e espera a resposta.<br><b>O que faz:</b> Aguarda revisão humana dos vídeos.<br><b>Onde vive:</b> Parada humana.<br><b>Como entrega:</b> Grava <code>07-qa/aprovacao-videos.json</code> e o orquestrador confere o contrato <code>ApprovedVideos.v1</code> antes de liberar os nós seguintes. Emite ApprovedVideos.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>ApprovedVideos.v1</code>: aprovacao explicita do humano apos assistir as previas. Sem limite de tempo: espera o humano. Uma tentativa.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Aceite explícito dos vídeos produzidos.<br><code>human_approved_all_videos</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>07-qa/aprovacao-videos.json</code>. Contrato <code>ApprovedVideos.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> qa-report.json e pasta 06-renders/.<br><b>Sai:</b> 07-qa/aprovacao-videos.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Equivalente ao gate P6 de aidd-tutorial-creator.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Permite reprovar apenas um vídeo específico sem precisar regravar os demais já aprovados.</td></tr>
+<tr class="att"><th>Atenção</th><td>Nenhuma publicação acontece antes desta aprovação.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 07 · ETAPA 6</div><h2>Vitrine Netflix e Deploy Launcher</h2><div class="sub" style="margin:0">Gera a página Netflix, empacota para Docker Swarm e publica na VPS escolhida.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n11</span><span class="nn">Gerar vitrine Netflix com tutorial.py</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C07 Vitrine Netflix e Deploy · Contrato de saída: <code>VitrineStaticSite.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Monta o site estilo Netflix reunindo o Showroom no destaque e os tutoriais organizados por categoria.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>ApprovedVideos.v1</code>. Arquivos: <code>07-qa/aprovacao-videos.json</code>, <code>01-marca/design-tokens.json</code>, <code>06-renders/</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n10</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Gera empresa.json e catalogo.json com os metadados, jornadas, perfis, vídeos e prévias aprovados, e executa tutorial.py vitrine para compilar o portal HTML/CSS/JS com as cores da marca.</td></tr>
+<tr><th>Dependências</th><td><b>n10</b> Aprovação humana dos vídeos produzidos</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n11_gerar_vitrine.py</code>.<br><b>O que faz:</b> Gera JSONs de catálogo e chama tutorial.py vitrine.<br><b>Onde vive:</b> scripts/n11_gerar_vitrine.py<br><b>Como entrega:</b> Grava <code>08-vitrine/empresa.json</code>, <code>08-vitrine/catalogo.json</code>, <code>08-vitrine/dist/index.html</code> e o orquestrador confere o contrato <code>VitrineStaticSite.v1</code> antes de liberar os nós seguintes. Emite VitrineStaticSite.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>VitrineStaticSite.v1</code>: empresa.json e catalogo.json validos; HTML gerado por tutorial.py vitrine sem edicao manual. Limite de tempo (timeout): 300 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Portal compilado com sucesso e players funcionais.<br><code>file_exists(&#x27;08-vitrine/dist/index.html&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>08-vitrine/empresa.json</code>, <code>08-vitrine/catalogo.json</code>, <code>08-vitrine/dist/index.html</code>. Contrato <code>VitrineStaticSite.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Videos aprovados e design-tokens.json.<br><b>Sai:</b> 08-vitrine/dist/index.html + assets + mp4.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Usa diretamente o subcomando vitrine de aidd-tutorial-creator/scripts/tutorial.py.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Garante que o visual do portal siga exatamente o padrão comprovado de tutoriais.vpsconexao.org sem editar HTML à mão.</td></tr>
+<tr class="att"><th>Atenção</th><td>O código HTML nunca é editado manualmente após a geração.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n12</span><span class="nn">Empacotar .zip Swarm para Studio Launcher</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C07 Vitrine Netflix e Deploy · Contrato de saída: <code>LauncherZipPackage.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Empacota o site da vitrine num arquivo .zip pronto para subir no servidor sem expor senhas.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>VitrineStaticSite.v1</code>. Arquivos: <code>08-vitrine/dist/</code>, <code>00-briefing/brief-congelado.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n11</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Cria Dockerfile leve (Nginx Alpine servindo os arquivos estáticos e MP4 com Range requests), docker-stack.yml com rótulos Traefik para tutoriais-&lt;app&gt;.&lt;dominio&gt;, .env.example e studio-app.json, compactando tudo em .zip.</td></tr>
+<tr><th>Dependências</th><td><b>n11</b> Gerar vitrine Netflix com tutorial.py</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n12_empacotar_zip.py</code>.<br><b>O que faz:</b> Gera arquivos Docker Swarm e compacta o .zip.<br><b>Onde vive:</b> scripts/n12_empacotar_zip.py<br><b>Como entrega:</b> Grava <code>09-deploy/tutoriais-app.zip</code> e o orquestrador confere o contrato <code>LauncherZipPackage.v1</code> antes de liberar os nós seguintes. Emite LauncherZipPackage.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>LauncherZipPackage.v1</code>: Dockerfile, docker-stack.yml, .env.example e studio-app.json presentes; zero arquivo .env dentro do pacote .zip (AC-ZIP-001). Limite de tempo (timeout): 300 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td><code>verify_zip_no_secrets</code></td></tr>
+<tr><th>Gate da Etapa</th><td>Pacote aprovado nas regras AC-ZIP-001 do Studio Launcher.<br><code>ac_zip_001_dockerfile_stack_env_example_no_dotenv</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>09-deploy/tutoriais-app.zip</code>. Contrato <code>LauncherZipPackage.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> 08-vitrine/dist/ e slug &#x27;mapas&#x27;.<br><b>Sai:</b> 09-deploy/tutoriais-app.zip pronto para tutoriais-mapas.vpsconexao.org.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Novo elo de integração direta entre tutorial.py vitrine e studio-launcher-go.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Atende 100% os testes internos do studio-launcher-go (internal/gate/gate.go:125), garantindo suporte a HTTP Range para streaming fluido de vídeo MP4 no navegador.</td></tr>
+<tr class="att"><th>Atenção</th><td>Nginx precisa suportar Accept-Ranges para seek em vídeo MP4.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n13</span><span class="nn">Confirmar publicação na VPS escolhida</span><span class="tp hum">Parada humana</span></div>
+<div class="cl">Cluster: C07 Vitrine Netflix e Deploy · Contrato de saída: <code>DeployConfirmation.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Confirmação final antes de enviar o portal de tutoriais para o ar na VPS escolhida.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>LauncherZipPackage.v1</code>. Arquivos: <code>09-deploy/tutoriais-app.zip</code>, <code>00-briefing/brief-congelado.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n12</b> terminam e seus contratos validam. Depois para e espera a confirmação explícita do humano, que retoma o processo do mesmo ponto.</td></tr>
+<tr><th>Como processa</th><td>Mostra o subdomínio exato (ex.: tutoriais-mapas.vpsconexao.org ou tutoriais-mapas.hevertonperes.org), o tamanho do .zip e o Launcher destino, pedindo confirmação final antes de publicar.</td></tr>
+<tr><th>Dependências</th><td><b>n12</b> Empacotar .zip Swarm para Studio Launcher</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Uma pessoa. Nenhum programa decide: o processo para e espera a resposta.<br><b>O que faz:</b> Solicita autorização final de publicação.<br><b>Onde vive:</b> Parada humana.<br><b>Como entrega:</b> Grava <code>09-deploy/deploy-autorizado.json</code> e o orquestrador confere o contrato <code>DeployConfirmation.v1</code> antes de liberar os nós seguintes. Emite DeployConfirmation.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>DeployConfirmation.v1</code>: subdominio e VPS alvo confirmados pelo humano. Sem limite de tempo: espera o humano. Uma tentativa.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Confirmação humana explícita para publicar.<br><code>human_confirmed_vps_and_subdomain</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>09-deploy/deploy-autorizado.json</code>. Contrato <code>DeployConfirmation.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> tutoriais-app.zip para VPS Empresarial.<br><b>Sai:</b> deploy-autorizado.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Stop-Gate de segurança para evitar publicação acidental em produção.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Protege ambientes empresariais e pessoais garantindo que o usuário valide o subdomínio final antes do deploy no Swarm.</td></tr>
+<tr class="att"><th>Atenção</th><td>Ação externa em servidor só ocorre após este gate.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n14</span><span class="nn">Subir vitrine via Studio Launcher e validar</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: C07 Vitrine Netflix e Deploy · Contrato de saída: <code>LiveVitrineReceipt.v1</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Envia o pacote ao Studio Launcher, coloca o portal no ar e testa se abriu no navegador.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>DeployConfirmation.v1</code>. Arquivos: <code>09-deploy/tutoriais-app.zip</code>, <code>09-deploy/deploy-autorizado.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n13</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Autentica no Studio Launcher escolhido (Empresarial ou Pessoal) usando credencial segura fora do repositório, envia o .zip pela rota de instalação/atualização, aguarda o Docker Swarm subir e verifica HTTP 200 na URL pública.</td></tr>
+<tr><th>Dependências</th><td><b>n13</b> Confirmar publicação na VPS escolhida</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>n14_publicar_launcher.py</code>.<br><b>O que faz:</b> Executa deploy via API do Studio Launcher e valida URL.<br><b>Onde vive:</b> scripts/n14_publicar_launcher.py<br><b>Como entrega:</b> Grava <code>09-deploy/recibo-publicacao.json</code> e o orquestrador confere o contrato <code>LiveVitrineReceipt.v1</code> antes de liberar os nós seguintes. Emite LiveVitrineReceipt.v1.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>LiveVitrineReceipt.v1</code>: HTTP 200 na URL publica da vitrine apos deploy no Swarm; registro ativo no Studio Launcher selecionado. Limite de tempo (timeout): 600 s por tentativa, até 2 tentativa(s).</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>Portal respondendo HTTP 200 no subdomínio público e listado no Launcher.<br><code>http_200_live_subdomain_and_launcher_catalog</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>09-deploy/recibo-publicacao.json</code>. Contrato <code>LiveVitrineReceipt.v1</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> tutoriais-app.zip + deploy-autorizado.json.<br><b>Sai:</b> https://tutoriais-mapas.vpsconexao.org/ no ar com HTTP 200.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Automatiza o upload manual feito hoje na aba Apps &amp; Deploy do Studio Launcher.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Registra recibo final com <span class="gt">hash</span> <span class="gl">(impressão digital de um arquivo: muda se o conteúdo mudar)</span> do .zip, URL pública ativa e confirmação de visibilidade no catálogo do Launcher.</td></tr>
+<tr class="att"><th>Atenção</th><td>Credenciais de deploy são lidas apenas em <span class="gt">tempo de execução</span> <span class="gl">(o ambiente onde o programa de fato roda)</span> e nunca gravadas.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="eyebrow">LEITURA PARA A DECISÃO</div><h2>O que lapidar antes de fabricar</h2><p class="sub">Estes pontos saem da leitura nó a nó. Cada um precisa de uma decisão.</p><ul>
+<li><b>Motores ausentes.</b> Só 9 dos 17 nós declaram script. Os outros 8 precisam de adaptador.</li>
+<li><b>Aprovar topologia de 17 nós e 7 clusters.</b> Confirmar se a divisão entre Showroom (legoloop-video-explicativo), Funções (vídeo real 30–45s) e Vitrine/Deploy cobre todas as necessidades.</li>
+<li><b>Definir padrão de subdomínio.</b> Validar a convenção tutoriais-&lt;app&gt;.vpsconexao.org (VPS empresarial) e tutoriais-&lt;app&gt;.hevertonperes.org (VPS pessoal).</li>
+<li><b>Autorizar execução de legoloop fabricar.</b> Após o aceite deste dossiê, executar legoloop fabricar para gerar INTENT, SPEC, PLAN, ROUTE e pipeline.dag.json oficial.</li>
+</ul><div class="box"><b>Limite deste dossiê.</b> Este documento descreve a arquitetura proposta antes da materialização via legoloop fabricar; os scripts Python indicados nos nós serão gerados na etapa de implementação.</div></div><div class="sec"><div class="eyebrow">GLOSSÁRIO</div><h2>Os termos técnicos deste dossiê</h2><p class="sub">Todo termo explicado entre parênteses no texto aparece aqui, em ordem alfabética, com uma explicação mais completa.</p><table class="tb"><tr><th>Termo</th><th>Em uma frase</th><th>Explicação</th></tr>
+<tr><td><b>agente</b></td><td>programa de IA que lê, decide e age dentro de limites definidos</td><td>Um agente usa um modelo de linguagem para executar uma tarefa com ferramentas permitidas. Diferente de um script, ele interpreta o contexto; por isso o processo o cerca de regras, contratos e revisão independente.</td></tr>
+<tr><td><b>Audio-First</b></td><td>método em que a voz gravada define o tempo exato das cenas e cliques</td><td>Em vez de tentar encaixar a fala num vídeo corrido, primeiro gravamos a narração e depois cronometramos cada clique no milissegundo exato da fala.</td></tr>
+<tr><td><b>cluster</b></td><td>equipe de especialistas dedicada a um tema</td><td>Um cluster reúne um líder e vários especialistas de uma mesma área, por exemplo pesquisa, marca ou qualidade. É como um departamento de uma empresa: cada nó que precisa daquele saber chama o departamento certo.</td></tr>
+<tr><td><b>contrato IR</b></td><td>formato combinado de um arquivo que passa de um nó ao outro</td><td>IR vem de representação intermediária: um formato único que todos os nós entendem. O contrato lista os campos obrigatórios e as regras do arquivo. É como um formulário padrão: se faltar campo, o arquivo não passa.</td></tr>
+<tr><td><b>DAG</b></td><td>mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás</td><td>Sigla de grafo acíclico dirigido. É o mapa do processo: cada caixa é uma etapa e cada seta diz qual etapa precisa terminar antes de outra começar. Acíclico quer dizer que nenhuma seta volta ao começo, então o processo sempre chega ao fim.</td></tr>
+<tr><td><b>design system</b></td><td>conjunto oficial de regras visuais de uma marca: cores, fontes, espaçamentos e componentes</td><td>Permite que qualquer pessoa ou programa produza peças com a cara da marca sem inventar estilo.</td></tr>
+<tr><td><b>especialista</b></td><td>agente de IA treinado em uma tarefa estreita</td><td>Cada especialista cuida de uma tarefa pequena e bem definida, como verificar uma afirmação ou auditar a tipografia. Dividir o trabalho assim reduz erro, porque cada um faz só o que sabe fazer melhor.</td></tr>
+<tr><td><b>esquema JSON</b></td><td>modelo que diz quais campos um arquivo precisa ter</td><td>O esquema descreve campos, tipos e obrigatoriedade. O sistema compara o arquivo com o modelo e recusa o que não encaixa.</td></tr>
+<tr><td><b>fan-in</b></td><td>um nó só começa quando todos os caminhos anteriores terminarem</td><td>Fan-in é o oposto do fan-out: vários caminhos se juntam num único ponto. O nó de junção espera todos os resultados obrigatórios; se um faltar, ele não inicia.</td></tr>
+<tr><td><b>fan-out</b></td><td>um nó abre vários caminhos que rodam ao mesmo tempo</td><td>Fan-out significa abrir em leque: ao terminar uma etapa, várias outras começam juntas. Ganha-se tempo porque tarefas independentes não esperam umas pelas outras.</td></tr>
+<tr><td><b>gate</b></td><td>porteira: condição que precisa ser verdadeira para o nó contar como pronto</td><td>Um gate é uma checagem de passagem. Se a condição falha, o processo não avança. É como o portão de embarque: sem cartão válido, não entra.</td></tr>
+<tr><td><b>grupo de agentes</b></td><td>nó executado por um líder e seus especialistas de IA</td><td>Em vez de um script fixo, o trabalho do nó é feito por agentes de IA que colaboram. O resultado ainda passa por contrato e gate antes de seguir.</td></tr>
+<tr><td><b>hash</b></td><td>impressão digital de um arquivo: muda se o conteúdo mudar</td><td>Um hash é um código curto calculado a partir do conteúdo. Serve para saber se algo mudou sem comparar tudo, e para reaproveitar resultados prontos (cache).</td></tr>
+<tr><td><b>invariante</b></td><td>regra que precisa ser verdadeira sempre, sem exceção</td><td>Uma invariante não muda durante a execução. Se for violada, o processo para em vez de continuar com dado errado.</td></tr>
+<tr><td><b>linter</b></td><td>verificador automático de forma, que aponta erros sem executar o trabalho</td><td>Um linter lê o resultado e confere regras mecânicas, como margens, fontes ou campos obrigatórios. É um corretor ortográfico para qualquer tipo de arquivo.</td></tr>
+<tr><td><b>líder</b></td><td>o agente que coordena o cluster e responde pelo resultado</td><td>O líder divide o trabalho entre os especialistas, junta as respostas e entrega o resultado do nó. Equivale a um gerente de área.</td></tr>
+<tr><td><b>Mockup</b></td><td>moldura visual de celular, tablet ou desktop ao redor do vídeo real</td><td>Como um porta-retrato com formato de smartphone que envolve a gravação real da tela para deixar claro em qual aparelho a função roda.</td></tr>
+<tr><td><b>motor</b></td><td>quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa</td><td>O motor é a parte que faz o trabalho. Pode ser um script (código que sempre produz o mesmo resultado), um grupo de agentes de IA ou um humano. O nó descreve o que deve acontecer; o motor faz acontecer.</td></tr>
+<tr><td><b>nó</b></td><td>uma etapa do processo, uma caixa do mapa</td><td>Cada nó é uma etapa com entrada, trabalho e saída bem definidos. Pense numa estação de uma linha de montagem: ela recebe peças, faz uma tarefa e passa o resultado adiante.</td></tr>
+<tr><td><b>orquestrador</b></td><td>o programa que conduz o processo, chama cada nó e guarda o estado</td><td>O orquestrador lê o mapa, decide quem roda agora, confere os resultados, pausa nas paradas humanas e retoma depois. É o maestro: não toca instrumento, mas garante que todos entrem na hora certa.</td></tr>
+<tr><td><b>parada humana</b></td><td>ponto em que o processo para e espera uma pessoa decidir</td><td>Nesses nós o sistema não decide sozinho. Uma pessoa vê o material, aprova ou pede ajuste, e só então o processo retoma do ponto onde parou.</td></tr>
+<tr><td><b>Playwright</b></td><td>automação de navegador que opera a app real e grava vídeo</td><td>Um robô que abre o Chrome de verdade, clica nos botões reais da aplicação e filma tudo em vídeo sem precisar de edição manual.</td></tr>
+<tr><td><b>QA</b></td><td>garantia de qualidade: revisão que procura defeitos antes da entrega</td><td>Sigla de quality assurance. Quem revisa não pode ser quem criou, para não aprovar o próprio erro.</td></tr>
+<tr><td><b>runtime</b></td><td>o ambiente onde o programa de fato roda</td><td>Dizer em runtime é dizer na hora da execução, e não só no papel. Uma DAG pode estar bem escrita e ainda não ter sido testada em runtime.</td></tr>
+<tr><td><b>script</b></td><td>programa fixo que repete sempre os mesmos passos</td><td>Um script é um arquivo de código. Com a mesma entrada, produz sempre a mesma saída, o que o torna confiável e barato de repetir.</td></tr>
+<tr><td><b>SHA-256</b></td><td>tipo de hash muito seguro, usado como selo de integridade</td><td>Gera um código de 64 caracteres. Mudar uma vírgula no arquivo muda o código inteiro.</td></tr>
+<tr><td><b>Showroom</b></td><td>vídeo panorâmico de apresentação e lançamento da aplicação</td><td>Funciona como o trailer de estreia de um produto: mostra valor, movimento de tela e identidade visual em poucos segundos.</td></tr>
+<tr><td><b>Studio Launcher</b></td><td>painel que hospeda e publica pacotes .zip no Docker Swarm</td><td>Funciona como a loja e torre de controle dos servidores: recebe o .zip da aplicação, configura o domínio e sobe o container no ar.</td></tr>
+<tr><td><b>timeout</b></td><td>tempo máximo que um nó pode levar antes de ser interrompido</td><td>Evita que uma etapa travada segure o processo para sempre.</td></tr>
+<tr><td><b>Vitrine Netflix</b></td><td>portal web em trilhos horizontais gerado por tutorial.py vitrine</td><td>É uma página de streaming corporativa onde o usuário escolhe o aplicativo, assiste ao showroom no topo e navega pelos tutoriais de cada função.</td></tr>
+</table></div></body></html>

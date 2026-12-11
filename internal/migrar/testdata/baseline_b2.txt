@@ -82,12 +82,6 @@ cf0a46b8f11e2f693b8c517e3f6b1d002451724442a67c9e82754772fa9f4f62  docs/dags/2026
 7c1c9afdfbe0e52871f77b750db24678aa0b0ace2c8a8c51a129013b74c62c65  docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-4.json
 2488d1ac76e7db4c1f7f9a64df86de29c5af0e036747f18104fc96633acb3ea7  docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-5.json
 5feba0ef0aa309f5d725ecf5c6578cccd0073f7b2efaf8496a10f4f75be0b63f  docs/dags/2026-12-10_DAG_adequacao-dag-v5-fase-6.json
-24854d3f647208607df344688e5288f848619c066a08db77895f00fa5a36592b  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-1.json
-08f042391a33d14002971daac2d10191c4f28478fcd93d51f3d9a982ac608612  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-2.json
-def17c1e7fb11937d272459883787ed986127d086ad5ffae70be8a7ffd9700be  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-3.json
-71c025dc45ce12541dd17a0b3b266966ed955566bb15dc30ccba4f6b554d7a56  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-4.json
-502a8eea71da73538427d21a8d47f9524217c18698b2163efd1368d7c77751d2  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-5.json
-8728bdb38fea4db41b3369d687758417149a454cad16407a6d199c7931e4e1c2  docs/dags/2026-12-10_DAG_adequacao-dag-v5-plano-b-ciclo-6.json
 9c0648666d47ce0d068ca477f5e52680f4edc9d7b3df345dc6fae3ed69a0ca60  docs/dags/2026-12-10_DAG_adequacao-dag-v5.json
 8273e06a0fd519ac619d0e48a8fe421c92a2b3aa3c507f0b909e96c99a8fc4a5  processos/legoloop-addy-osmani/anticorpos.json
 dae47705263a7837f9ed81f1c1a39c8c9d632877788853298c3478b59089f98e  processos/legoloop-addy-osmani/memoria_execucao.json

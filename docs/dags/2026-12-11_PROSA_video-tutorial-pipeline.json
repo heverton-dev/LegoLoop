@@ -1,0 +1,476 @@
+{
+  "titulo": "Macroprocesso Composto de Tutoriais e Vitrine",
+  "marca": "LegoLoop · Studio Apps",
+  "subtitulo": "Especificação nó a nó dos 3 processos integrados (Showroom, Tutoriais de Função em vídeo real de 30–45s e Vitrine Netflix no Studio Launcher) antes de executar legoloop fabricar.",
+  "comparado_com": "Compara e integra legoloop-video-explicativo v1.0.0, legoloop-video-feature v1.0.0, aidd-tutorial-creator (tutorial.py vitrine) e o deploy AC-ZIP-001 do studio-launcher-go.",
+  "cabecalho_direita": "LegoLoop · Tutoriais & Vitrine (Proposta v1)",
+  "clusters": {
+    "C01_intake_governanca": "C01 Intake e Governança",
+    "C02_design_intelligence": "C02 Inteligência de Marca",
+    "C03_discovery_roteiro": "C03 Descoberta e Roteiro",
+    "C04_audio_sincronia": "C04 Voz Neural e Sincronia",
+    "C05_captura_real": "C05 Captura em Vídeo Real",
+    "C06_motion_render_qa": "C06 Render, Mockup e QA",
+    "C07_vitrine_deploy": "C07 Vitrine Netflix e Deploy"
+  },
+  "clusters_explica": {
+    "C01_intake_governanca": "Recebe a origem da aplicação, escopo e VPS de destino, isola o código e controla as paradas humanas.",
+    "C02_design_intelligence": "Extrai automaticamente cores, fontes, logo e favicon reais da aplicação para travar a identidade visual.",
+    "C03_discovery_roteiro": "Audita as funções reais no DOM e escreve roteiros separados para Showroom e Tutoriais de Função.",
+    "C04_audio_sincronia": "Gera a narração em português do Brasil primeiro e mede cada milissegundo de corte com ffprobe.",
+    "C05_captura_real": "Opera a aplicação de verdade no navegador e grava vídeo real sincronizado aos tempos da narração.",
+    "C06_motion_render_qa": "Enquadra vídeos reais no mockup do dispositivo, renderiza o Showroom, mixa áudio e audita duração mínima de 30s.",
+    "C07_vitrine_deploy": "Compila a página estilo Netflix com tutorial.py vitrine, empacota para Docker Swarm e publica no Studio Launcher."
+  },
+  "especialistas": {
+    "brand_design_extractor": "Lê tokens CSS, logo e favicon da aplicação real para montar o BrandTheme.",
+    "discovery_architect": "Lidera a auditoria de funcionalidades reais e garante escopo mínimo de 30s por tutorial.",
+    "route_dom_auditor": "Inspeciona rotas e elementos clicáveis reais no navegador ou código-fonte.",
+    "journey_classifier": "Agrupa funções por jornada e perfil de usuário para o catálogo da vitrine.",
+    "showroom_copywriter": "Escreve roteiro de lançamento dinâmico compatível com a biblioteca de motion graphics.",
+    "tutorial_director": "Coordena o roteiro e a coreografia exata de cliques de cada função.",
+    "step_script_writer": "Redige narração clara e curta em PT-BR visando 30 a 45 segundos.",
+    "action_choreographer": "Mapeia cada frase falada para uma ação real (clique, scroll, digitação) no navegador.",
+    "intake_orchestrator": "Conduz a entrevista inicial e congela o TutorialBrief.",
+    "workspace_sanitizer": "Isola o código em scratch e impede vazamento de segredos.",
+    "tts_sync_runner": "Executa Edge-TTS PT-BR 48 kHz e mede tempos com ffprobe.",
+    "playwright_video_capturer": "Grava vídeo contínuo da aplicação real sincronizado aos timestamps.",
+    "render_qa_engineer": "Compõe mockup Remotion, mixa FFmpeg e valida >= 30s.",
+    "vitrine_deploy_engineer": "Compila tutorial.py vitrine, empacota AC-ZIP-001 e publica no Launcher."
+  },
+  "contratos_explica": {
+    "TutorialBrief.v1": "Ficha inicial com origem da app, escopo escolhido e VPS de destino.",
+    "NormalizedWorkspace.v1": "Ambiente isolado com código acessível e URL de preview validada.",
+    "BrandTheme.v1": "Pacote oficial de cores, tipografia, logo e favicon da aplicação.",
+    "FeatureCatalogDraft.v1": "Lista bruta de funções reais descobertas com seletores e estimativa de tempo.",
+    "ApprovedCatalog.v1": "Catálogo fechado e aprovado pelo humano antes da produção.",
+    "ShowroomScript.v1": "Roteiro de lançamento por cenas compatíveis com motion design.",
+    "FunctionScripts.v1": "Roteiros passo a passo com ações reais para tutoriais de 30 a 45 segundos.",
+    "AudioTimestamps.v1": "Áudios WAV 48 kHz e tabela exata de tempos por passo e cena.",
+    "ShowroomVideo.v1": "Vídeo panorâmico de lançamento pronto com motion graphics e branding.",
+    "RawScreenVideos.v1": "Gravações em vídeo real da aplicação executando cada função sem cortes falsos.",
+    "TutorialVideos.v1": "Vídeos finais de função dentro do mockup do dispositivo com legendas.",
+    "QAReport.v1": "Laudo técnico provando duração >= 30s, áudio 48 kHz e contraste.",
+    "ApprovedVideos.v1": "Aceite humano de todos os vídeos antes de montar o portal.",
+    "VitrineStaticSite.v1": "Portal estilo Netflix gerado por tutorial.py vitrine com Showroom e funções.",
+    "LauncherZipPackage.v1": "Pacote .zip pronto para Docker Swarm no padrão AC-ZIP-001.",
+    "DeployConfirmation.v1": "Autorização final de subdomínio e VPS (Empresarial ou Pessoal).",
+    "LiveVitrineReceipt.v1": "Comprovante de publicação no Studio Launcher com HTTP 200 no ar."
+  },
+  "glossario": {
+    "Showroom": {
+      "curto": "vídeo panorâmico de apresentação e lançamento da aplicação",
+      "longo": "Funciona como o trailer de estreia de um produto: mostra valor, movimento de tela e identidade visual em poucos segundos."
+    },
+    "Vitrine Netflix": {
+      "curto": "portal web em trilhos horizontais gerado por tutorial.py vitrine",
+      "longo": "É uma página de streaming corporativa onde o usuário escolhe o aplicativo, assiste ao showroom no topo e navega pelos tutoriais de cada função."
+    },
+    "Studio Launcher": {
+      "curto": "painel que hospeda e publica pacotes .zip no Docker Swarm",
+      "longo": "Funciona como a loja e torre de controle dos servidores: recebe o .zip da aplicação, configura o domínio e sobe o container no ar."
+    },
+    "Mockup": {
+      "curto": "moldura visual de celular, tablet ou desktop ao redor do vídeo real",
+      "longo": "Como um porta-retrato com formato de smartphone que envolve a gravação real da tela para deixar claro em qual aparelho a função roda."
+    },
+    "Audio-First": {
+      "curto": "método em que a voz gravada define o tempo exato das cenas e cliques",
+      "longo": "Em vez de tentar encaixar a fala num vídeo corrido, primeiro gravamos a narração e depois cronometramos cada clique no milissegundo exato da fala."
+    },
+    "Playwright": {
+      "curto": "automação de navegador que opera a app real e grava vídeo",
+      "longo": "Um robô que abre o Chrome de verdade, clica nos botões reais da aplicação e filma tudo em vídeo sem precisar de edição manual."
+    }
+  },
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Intake e Design System",
+      "resumo": "Captura o pedido, isola o projeto e extrai a identidade visual real da aplicação.",
+      "nos": [
+        "n00_intake_interativo",
+        "n01_normalizar_brief",
+        "n02_design_tokens"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 03 · ETAPA 2",
+      "titulo": "Descoberta e Roteirização",
+      "resumo": "Mapeia funções reais, pede aprovação do catálogo e escreve os roteiros em paralelo.",
+      "nos": [
+        "n03_mapeamento_funcoes",
+        "n04_aprovacao_catalogo",
+        "n05a_roteiro_showroom",
+        "n05b_roteiro_funcoes"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 04 · ETAPA 3",
+      "titulo": "Voz Neural e Timestamps",
+      "resumo": "Gera a narração PT-BR em 48 kHz e mede os tempos exatos de cada ação.",
+      "nos": [
+        "n06_voz_e_timestamps"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 05 · ETAPA 4",
+      "titulo": "Captura Real e Renderização",
+      "resumo": "Renderiza o Showroom em motion design e grava vídeo real das funções em mockup.",
+      "nos": [
+        "n07a_render_showroom",
+        "n07b_captura_video_real",
+        "n08_composicao_mockup"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 06 · ETAPA 5",
+      "titulo": "QA Técnico e Aprovação",
+      "resumo": "Audita duração mínima de 30s, áudio e qualidade antes da aprovação humana.",
+      "nos": [
+        "n09_qa_videos",
+        "n10_aprovacao_videos"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 07 · ETAPA 6",
+      "titulo": "Vitrine Netflix e Deploy Launcher",
+      "resumo": "Gera a página Netflix, empacota para Docker Swarm e publica na VPS escolhida.",
+      "nos": [
+        "n11_gerar_vitrine_netflix",
+        "n12_empacotar_launcher_zip",
+        "n13_aprovacao_deploy",
+        "n14_publicar_launcher"
+      ]
+    }
+  ],
+  "decisoes": [
+    {
+      "titulo": "Aprovar topologia de 17 nós e 7 clusters",
+      "texto": "Confirmar se a divisão entre Showroom (legoloop-video-explicativo), Funções (vídeo real 30–45s) e Vitrine/Deploy cobre todas as necessidades."
+    },
+    {
+      "titulo": "Definir padrão de subdomínio",
+      "texto": "Validar a convenção tutoriais-<app>.vpsconexao.org (VPS empresarial) e tutoriais-<app>.hevertonperes.org (VPS pessoal)."
+    },
+    {
+      "titulo": "Autorizar execução de legoloop fabricar",
+      "texto": "Após o aceite deste dossiê, executar legoloop fabricar para gerar INTENT, SPEC, PLAN, ROUTE e pipeline.dag.json oficial."
+    }
+  ],
+  "regras_globais": [
+    "Proibido fabricar ou simular telas falsas: toda captura de função deve vir da aplicação real em execução.",
+    "Duração de tutoriais de função: mínimo rígido de 30 segundos, alvo recomendado de até 45 segundos.",
+    "Nenhuma credencial, token ou arquivo .env entra no código gerado ou no pacote .zip de deploy."
+  ],
+  "limite": "Este documento descreve a arquitetura proposta antes da materialização via legoloop fabricar; os scripts Python indicados nos nós serão gerados na etapa de implementação.",
+  "aviso": "Proposta de composição DAG v5.3 aguardando revisão e aprovação humana.",
+  "nos": {
+    "n00_intake_interativo": {
+      "leigo": "Você escolhe o aplicativo, diz se quer vídeo Showroom, tutoriais de funções ou ambos, e aponta em qual VPS publicar.",
+      "como": "Abre uma entrevista guiada com uma pergunta por vez. Recebe o caminho da pasta, arquivo .zip ou link do GitHub, o escopo de vídeos desejado e a VPS alvo (Empresarial ou Pessoal). Se o app tiver login, orienta conectar via Chrome em depuração remota na porta 9222 sem salvar senhas.",
+      "gate": "Todos os campos de origem, escopo e VPS destino preenchidos e confirmados.",
+      "atual": "Não existe intake unificado; hoje o operador configura manualmente caminhos em cada processo.",
+      "aprofundando": "Emite TutorialBrief.v1 sem inferir caminhos nem armazenar credenciais. Define flags de execução seletiva para que o DAG pule o ramo Showroom ou o ramo Funções quando o usuário escolher apenas um deles.",
+      "exemplo": {
+        "entra": "Pasta studio-mapas, escopo ambos, VPS Empresarial (laucher.vpsconexao.org).",
+        "sai": "Arquivo 00-briefing/intake-bruto.json congelado após confirmação."
+      },
+      "motor": {
+        "faz": "Coleta origem, escopo e VPS alvo em diálogo curto.",
+        "onde": "Terminal ou chat do agente.",
+        "como": "Salva 00-briefing/intake-bruto.json."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Se a app exigir login, o usuário deve autenticar no Chrome porta 9222 antes do nó n07b."
+    },
+    "n01_normalizar_brief": {
+      "leigo": "Prepara uma cópia limpa do aplicativo num espaço isolado para que nenhum arquivo original seja alterado.",
+      "como": "Extrai o .zip ou clona o repositório numa pasta scratch isolada, verifica se a URL local ou pública responde HTTP 200 e grava o briefing congelado. Remove ou bloqueia leitura de arquivos .env locais.",
+      "gate": "Workspace acessível e URL respondendo HTTP 200.",
+      "atual": "Cada processo antigo fazia sua própria extração em pastas scratch distintas.",
+      "aprofundando": "Garante fronteira hermeticamente isolada para leitura de tokens e execução Playwright. Se o alvo for um pacote Go com embed, inicia o binário localmente em porta efêmera apenas durante a captura.",
+      "exemplo": {
+        "entra": "intake-bruto.json apontando para C:\\Users\\...\\studio-mapas.",
+        "sai": "00-briefing/brief-congelado.json e preview local ativo."
+      },
+      "motor": {
+        "faz": "Valida origem, sobe preview se necessário e trava o brief.",
+        "onde": "scripts/n01_normalizar_brief.py",
+        "como": "Emite NormalizedWorkspace.v1."
+      },
+      "linters": "check_no_secrets_in_brief impede vazamento de senhas ou tokens.",
+      "atencao": "Nunca altera arquivos do projeto original."
+    },
+    "n02_design_tokens": {
+      "leigo": "Lê as cores, fontes e logotipo do próprio aplicativo para que todos os vídeos tenham a cara exata da marca.",
+      "como": "Inspeciona o CSS computado no navegador real e os arquivos estáticos da app para extrair cor primária, cor de destaque, fundo, tipografia, logo e favicon. Converte tudo para design-tokens.json e brand.json.",
+      "gate": "Identidade visual validada e aprovada pela auditoria de marca.",
+      "atual": "Parcialmente presente em legoloop-video-explicativo e tutorial.py design-tokens.",
+      "aprofundando": "Garante que Showroom (Remotion), overlays do Mockup e a Vitrine Netflix usem exatamente as mesmas variáveis CSS sem hardcode de cores da concorrência.",
+      "exemplo": {
+        "entra": "Preview do Studio Mapas.",
+        "sai": "brand.json com azul #034C8C, fonte Inter/Poppins, logo e favicon."
+      },
+      "motor": {
+        "faz": "Extrai paleta, fontes e ativos visuais reais.",
+        "onde": "Cluster C02_design_intelligence.",
+        "como": "Grava 01-marca/design-tokens.json e brand.json."
+      },
+      "linters": "wcag_contrast_check verifica legibilidade mínima para legendas e callouts.",
+      "atencao": "Se a app não tiver logo próprio, usa fallback declarado sem inventar marca."
+    },
+    "n03_mapeamento_funcoes": {
+      "leigo": "Navega pelo aplicativo e lista quais funcionalidades reais merecem um vídeo tutorial próprio.",
+      "como": "Analisa rotas, botões, modais e fluxos do aplicativo no código e no DOM real. Agrupa ações relacionadas para que cada tutorial tenha conteúdo suficiente para pelo menos 30 segundos, evitando microvídeos vazios.",
+      "gate": "Cada função listada possui prova real de rota ou seletor no DOM.",
+      "atual": "Antes era feito manualmente em entrevistas antes de gravar.",
+      "aprofundando": "Aplica regra de granularidade mínima: ações triviais isoladas (ex.: apenas trocar tema) são agrupadas em um fluxo completo (ex.: Personalizar tema e identidade visual) para respeitar o piso de 30s.",
+      "exemplo": {
+        "entra": "Código e DOM do Studio Mapas.",
+        "sai": "Lista com 6 funções: Buscar por proximidade, Zoom por estado, Ficha de canal, Gestão de marca, etc."
+      },
+      "motor": {
+        "faz": "Audita rotas e agrupa fluxos reais por jornada.",
+        "onde": "Cluster C03_discovery_roteiro.",
+        "como": "Grava 02-descoberta/funcoes-candidatas.json."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Funções sem evidência real no DOM são descartadas."
+    },
+    "n04_aprovacao_catalogo": {
+      "leigo": "Você revisa a lista de vídeos sugeridos, escolhe quais quer produzir e aprova os títulos e categorias.",
+      "como": "Exibe a identidade extraída e a tabela de funções agrupadas por jornada e perfil de usuário. O processo para aqui até você confirmar quais vídeos seguirão para roteiro e gravação.",
+      "gate": "Aprovação explícita do usuário sobre escopo e lista final.",
+      "atual": "Equivalente ao gate P1/P2 do aidd-tutorial-creator.",
+      "aprofundando": "Funciona como Stop-Gate econômico: evita gastar renderização Remotion e TTS em funções que o operador não deseja publicar na vitrine.",
+      "exemplo": {
+        "entra": "6 funções candidatas.",
+        "sai": "catalogo-aprovado.json com 5 funções confirmadas e Showroom ativo."
+      },
+      "motor": {
+        "faz": "Aguarda decisão humana sobre o catálogo.",
+        "onde": "Parada humana.",
+        "como": "Emite ApprovedCatalog.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Após esta parada, o ramo de roteiros dispara em paralelo."
+    },
+    "n05a_roteiro_showroom": {
+      "leigo": "Escreve o roteiro empolgante do vídeo de lançamento mostrando o que o app resolve e seus diferenciais.",
+      "como": "Redige o texto falado em PT-BR e o texto curto de tela, escolhendo cenas de motion graphics do catálogo oficial (intro de marca, showcase 3D de tela, cards e CTA) para criar um vídeo de showroom dinâmico.",
+      "gate": "Todas as cenas mapeadas para componentes válidos do catálogo.",
+      "atual": "Já implementado no nó N01 de legoloop-video-explicativo.",
+      "aprofundando": "Separa texto_voz (com ajustes fonéticos quando necessário) de texto_tela para que a pronúncia neural soe natural sem alterar a grafia exibida.",
+      "exemplo": {
+        "entra": "catalogo-aprovado.json e brand.json.",
+        "sai": "03-roteiros/roteiro-showroom.json com 5 cenas."
+      },
+      "motor": {
+        "faz": "Cria copy de lançamento alinhada a motion graphics.",
+        "onde": "Cluster C03_discovery_roteiro.",
+        "como": "Grava roteiro-showroom.json."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Se o usuário escolheu apenas tutoriais de função no intake, este nó é pulado automaticamente."
+    },
+    "n05b_roteiro_funcoes": {
+      "leigo": "Escreve o passo a passo narrado de cada função junto com os cliques exatos que o robô fará na tela.",
+      "como": "Para cada função aprovada, cria um roteiro objetivo entre 30 e 45 segundos (~75 a 115 palavras) ligando cada frase falada a uma ação real no aplicativo (abrir menu, clicar botão, preencher campo, validar resultado).",
+      "gate": "Estimativa entre 30s e 45s e seletores validados.",
+      "atual": "Evolui o spec.json de aidd-tutorial-creator para focar em vídeo contínuo em vez de fotos estáticas.",
+      "aprofundando": "Cada passo carrega viewport alvo (mobile 390x844, tablet 768x1024 ou desktop 1280x800), seletor Playwright, pausa dramática e texto de legenda com quebra manual opcional.",
+      "exemplo": {
+        "entra": "Função 'Buscar canal mais próximo'.",
+        "sai": "Roteiro de 38s com 6 passos sincronizados de clique no rodapé, radar e abertura da ficha."
+      },
+      "motor": {
+        "faz": "Coreografa fala e ações reais por função.",
+        "onde": "Cluster C03_discovery_roteiro.",
+        "como": "Grava 03-roteiros/roteiro-funcoes.json."
+      },
+      "linters": "check_privacy_placeholders garante dados fictícios em formulários.",
+      "atencao": "O limite de 45s é flexível se a função exigir mais passos para ser explicada por completo, mas nunca abaixo de 30s."
+    },
+    "n06_voz_e_timestamps": {
+      "leigo": "Transforma os roteiros em voz humana em português e marca o segundo exato de cada frase.",
+      "como": "Aplica o dicionário de pronúncia PT-BR, gera os arquivos de áudio WAV em 48 kHz com Edge-TTS e usa ffprobe para medir a duração exata de cada bloco falado, montando a linha do tempo Audio-First.",
+      "gate": "Áudios 48 kHz válidos e timestamps calculados sem erro.",
+      "atual": "Reaproveita os nós N02, N03 e N04 de legoloop-video-explicativo.",
+      "aprofundando": "Este é o coração do sincronismo: ao medir start_ms e end_ms antes de abrir o navegador, o script de captura sabe exatamente quantos milissegundos esperar entre um clique e outro.",
+      "exemplo": {
+        "entra": "roteiro-funcoes.json.",
+        "sai": "timestamps.json dizendo que o clique 2 ocorre aos 7.420 ms."
+      },
+      "motor": {
+        "faz": "Sintetiza voz neural PT-BR e mede durações com ffprobe.",
+        "onde": "scripts/n06_tts_e_timestamps.py",
+        "como": "Emite AudioTimestamps.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Nenhuma captura ou renderização roda antes deste nó fechar."
+    },
+    "n07a_render_showroom": {
+      "leigo": "Produz o vídeo principal de lançamento com animações modernas, movimento de tela e música de fundo.",
+      "como": "Aciona o processo canônico legoloop-video-explicativo passando o roteiro, os áudios medidos e o BrandTheme da aplicação para renderizar o vídeo Showroom 16:9 em Remotion e mixar com ducking em FFmpeg.",
+      "gate": "Arquivo showroom.mp4 válido e verificado por ffprobe.",
+      "atual": "Chama diretamente o processo já canonizado legoloop-video-explicativo.",
+      "aprofundando": "Mantém reuso total de processo LegoLoop existente sem duplicar código Remotion.",
+      "exemplo": {
+        "entra": "roteiro-showroom.json + wav48k + brand.json.",
+        "sai": "06-renders/showroom.mp4 pronto."
+      },
+      "motor": {
+        "faz": "Executa sub-loop legoloop-video-explicativo.",
+        "onde": "processos/legoloop-video-explicativo/",
+        "como": "Emite ShowroomVideo.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Roda em paralelo com a gravação real das funções."
+    },
+    "n07b_captura_video_real": {
+      "leigo": "Um robô abre o aplicativo de verdade e grava em vídeo tudo o que está sendo explicado na narração.",
+      "como": "Abre o Chromium via Playwright no tamanho de tela escolhido (mobile 390x844, tablet ou desktop) com gravação de vídeo ativa. Executa cada clique, digitação e rolagem nos milissegundos exatos da tabela de timestamps, gravando o uso real.",
+      "gate": "Todos os vídeos brutos gravados sem telas congeladas.",
+      "atual": "Substitui a captura de PNGs estáticos usada anteriormente em legoloop-video-feature.",
+      "aprofundando": "Aplica suavização de transição de cursor/toque via injeção discreta de overlay de foco apenas se configurado, preservando a interface 100% real do aplicativo em execução.",
+      "exemplo": {
+        "entra": "timestamps.json e preview local.",
+        "sai": "05-capturas/raw-videos/01-mais-proximo.webm (41s)."
+      },
+      "motor": {
+        "faz": "Opera o app real e grava vídeo sincronizado.",
+        "onde": "scripts/n07b_playwright_record.py",
+        "como": "Emite RawScreenVideos.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Nunca usa imagens simuladas ou telas editadas à mão."
+    },
+    "n08_composicao_mockup": {
+      "leigo": "Coloca a gravação real dentro da moldura do celular ou computador, adiciona legendas e junta com a voz.",
+      "como": "Carrega o vídeo real gravado dentro dos componentes DeviceMockups.tsx no Remotion, aplica o fundo com as cores da marca, renderiza com --crf=14, queima legendas estilizadas e executa o mux final em FFmpeg com ducking de música.",
+      "gate": "Vídeos finais gerados com -c:v copy e legendas .srt.",
+      "atual": "Integra DeviceMockups.tsx do LegoLoop com o motor de legendas.",
+      "aprofundando": "Gera também uma prévia curta em baixa resolução para o card da Vitrine Netflix tocar ao passar o mouse, exatamente como no portal tutoriais.vpsconexao.org.",
+      "exemplo": {
+        "entra": "01-mais-proximo.webm + wav48k + brand.json.",
+        "sai": "06-renders/funcoes/01-mais-proximo.mp4 e previas/01-mais-proximo.mp4."
+      },
+      "motor": {
+        "faz": "Enquadra em mockup, renderiza e mixa áudio/legendas.",
+        "onde": "scripts/n08_remotion_mockup_mux.py",
+        "como": "Emite TutorialVideos.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "No mux final nunca re-codifica o vídeo Remotion (-c:v copy)."
+    },
+    "n09_qa_videos": {
+      "leigo": "Confere automaticamente se todos os vídeos têm som limpo, imagem nítida e duração mínima de 30 segundos.",
+      "como": "Executa ffprobe em cada arquivo MP4 para validar taxa de áudio em 48 kHz, resolução correta e duração >= 30s nos tutoriais de função. Extrai frames-chave para conferência rápida de legendas e enquadramento.",
+      "gate": "Zero falhas de duração, áudio ou resolução no relatório.",
+      "atual": "Unifica audit final do tutorial.py com ValidateMobilePNG/ffprobe.",
+      "aprofundando": "Se algum tutorial de função ficar abaixo de 30s, bloqueia o gate e sinaliza para enriquecer o roteiro no nó n05b.",
+      "exemplo": {
+        "entra": "showroom.mp4 e 5 vídeos de função.",
+        "sai": "07-qa/qa-report.json com status PASS em todos."
+      },
+      "motor": {
+        "faz": "Roda bateria técnica de ffprobe e extração de frames.",
+        "onde": "scripts/n09_qa_videos.py",
+        "como": "Emite QAReport.v1."
+      },
+      "linters": "ffprobe_duration_gate e wcag_subtitle_check.",
+      "atencao": "Duração mínima de 30s é obrigatória para vídeos de função."
+    },
+    "n10_aprovacao_videos": {
+      "leigo": "Você assiste aos vídeos prontos e confirma se ficaram claros antes de montar o portal.",
+      "como": "Apresenta os links/arquivos locais do Showroom e de cada tutorial de função junto com o relatório de QA. Só avança para gerar a página Netflix após seu OK.",
+      "gate": "Aceite explícito dos vídeos produzidos.",
+      "atual": "Equivalente ao gate P6 de aidd-tutorial-creator.",
+      "aprofundando": "Permite reprovar apenas um vídeo específico sem precisar regravar os demais já aprovados.",
+      "exemplo": {
+        "entra": "qa-report.json e pasta 06-renders/.",
+        "sai": "07-qa/aprovacao-videos.json."
+      },
+      "motor": {
+        "faz": "Aguarda revisão humana dos vídeos.",
+        "onde": "Parada humana.",
+        "como": "Emite ApprovedVideos.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Nenhuma publicação acontece antes desta aprovação."
+    },
+    "n11_gerar_vitrine_netflix": {
+      "leigo": "Monta o site estilo Netflix reunindo o Showroom no destaque e os tutoriais organizados por categoria.",
+      "como": "Gera empresa.json e catalogo.json com os metadados, jornadas, perfis, vídeos e prévias aprovados, e executa tutorial.py vitrine para compilar o portal HTML/CSS/JS com as cores da marca.",
+      "gate": "Portal compilado com sucesso e players funcionais.",
+      "atual": "Usa diretamente o subcomando vitrine de aidd-tutorial-creator/scripts/tutorial.py.",
+      "aprofundando": "Garante que o visual do portal siga exatamente o padrão comprovado de tutoriais.vpsconexao.org sem editar HTML à mão.",
+      "exemplo": {
+        "entra": "Videos aprovados e design-tokens.json.",
+        "sai": "08-vitrine/dist/index.html + assets + mp4."
+      },
+      "motor": {
+        "faz": "Gera JSONs de catálogo e chama tutorial.py vitrine.",
+        "onde": "scripts/n11_gerar_vitrine.py",
+        "como": "Emite VitrineStaticSite.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "O código HTML nunca é editado manualmente após a geração."
+    },
+    "n12_empacotar_launcher_zip": {
+      "leigo": "Empacota o site da vitrine num arquivo .zip pronto para subir no servidor sem expor senhas.",
+      "como": "Cria Dockerfile leve (Nginx Alpine servindo os arquivos estáticos e MP4 com Range requests), docker-stack.yml com rótulos Traefik para tutoriais-<app>.<dominio>, .env.example e studio-app.json, compactando tudo em .zip.",
+      "gate": "Pacote aprovado nas regras AC-ZIP-001 do Studio Launcher.",
+      "atual": "Novo elo de integração direta entre tutorial.py vitrine e studio-launcher-go.",
+      "aprofundando": "Atende 100% os testes internos do studio-launcher-go (internal/gate/gate.go:125), garantindo suporte a HTTP Range para streaming fluido de vídeo MP4 no navegador.",
+      "exemplo": {
+        "entra": "08-vitrine/dist/ e slug 'mapas'.",
+        "sai": "09-deploy/tutoriais-app.zip pronto para tutoriais-mapas.vpsconexao.org."
+      },
+      "motor": {
+        "faz": "Gera arquivos Docker Swarm e compacta o .zip.",
+        "onde": "scripts/n12_empacotar_zip.py",
+        "como": "Emite LauncherZipPackage.v1."
+      },
+      "linters": "verify_zip_no_secrets garante ausência de .env ou chaves.",
+      "atencao": "Nginx precisa suportar Accept-Ranges para seek em vídeo MP4."
+    },
+    "n13_aprovacao_deploy": {
+      "leigo": "Confirmação final antes de enviar o portal de tutoriais para o ar na VPS escolhida.",
+      "como": "Mostra o subdomínio exato (ex.: tutoriais-mapas.vpsconexao.org ou tutoriais-mapas.hevertonperes.org), o tamanho do .zip e o Launcher destino, pedindo confirmação final antes de publicar.",
+      "gate": "Confirmação humana explícita para publicar.",
+      "atual": "Stop-Gate de segurança para evitar publicação acidental em produção.",
+      "aprofundando": "Protege ambientes empresariais e pessoais garantindo que o usuário valide o subdomínio final antes do deploy no Swarm.",
+      "exemplo": {
+        "entra": "tutoriais-app.zip para VPS Empresarial.",
+        "sai": "deploy-autorizado.json."
+      },
+      "motor": {
+        "faz": "Solicita autorização final de publicação.",
+        "onde": "Parada humana.",
+        "como": "Emite DeployConfirmation.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Ação externa em servidor só ocorre após este gate."
+    },
+    "n14_publicar_launcher": {
+      "leigo": "Envia o pacote ao Studio Launcher, coloca o portal no ar e testa se abriu no navegador.",
+      "como": "Autentica no Studio Launcher escolhido (Empresarial ou Pessoal) usando credencial segura fora do repositório, envia o .zip pela rota de instalação/atualização, aguarda o Docker Swarm subir e verifica HTTP 200 na URL pública.",
+      "gate": "Portal respondendo HTTP 200 no subdomínio público e listado no Launcher.",
+      "atual": "Automatiza o upload manual feito hoje na aba Apps & Deploy do Studio Launcher.",
+      "aprofundando": "Registra recibo final com hash do .zip, URL pública ativa e confirmação de visibilidade no catálogo do Launcher.",
+      "exemplo": {
+        "entra": "tutoriais-app.zip + deploy-autorizado.json.",
+        "sai": "https://tutoriais-mapas.vpsconexao.org/ no ar com HTTP 200."
+      },
+      "motor": {
+        "faz": "Executa deploy via API do Studio Launcher e valida URL.",
+        "onde": "scripts/n14_publicar_launcher.py",
+        "como": "Emite LiveVitrineReceipt.v1."
+      },
+      "linters": "Nenhum linter declarado.",
+      "atencao": "Credenciais de deploy são lidas apenas em tempo de execução e nunca gravadas."
+    }
+  }
+}

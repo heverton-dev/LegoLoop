@@ -28,9 +28,20 @@ func caminhosLegados(t *testing.T) []string {
 		if err != nil {
 			t.Fatal(err)
 		}
-		todos = append(todos, achados...)
+		todos = append(todos, semDagDePlano(achados)...)
 	}
 	return todos
+}
+
+// semDagDePlano tira os DAGs que `fabricar plano` gera por ciclo: não são legado de Processo (ciclo 7, D1).
+func semDagDePlano(caminhos []string) []string {
+	var uteis []string
+	for _, c := range caminhos {
+		if !strings.Contains(filepath.Base(c), marcaDagDePlano) {
+			uteis = append(uteis, c)
+		}
+	}
+	return uteis
 }
 
 // hashesLegados devolve o SHA-256 de cada DAG legado, com o caminho relativo à raiz como chave.

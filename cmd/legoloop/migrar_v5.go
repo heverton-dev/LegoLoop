@@ -17,7 +17,8 @@ const usoMigrarV5 = "uso: legoloop migrar-v5 inventario [--raiz .] [--saida arqu
 	"     legoloop migrar-v5 <slug> --gravar [--regravar] [--dir processos]\n" +
 	"     legoloop migrar-v5 <slug> --swap [--dir processos]\n" +
 	"     legoloop migrar-v5 <slug> --reverter [--dir processos]\n" +
-	"     legoloop migrar-v5 onda <0|1> [--dir processos] [--gravar [--regravar]]\n"
+	"     legoloop migrar-v5 onda <0|1|2|3> [--dir processos] [--gravar [--regravar]]\n" +
+	"     legoloop migrar-v5 onda <0|1|2|3> --swap|--reverter [--dir processos]\n"
 
 // runMigrarV5 despacha o comando migrar-v5. Códigos: 0 aceito, 1 reprovou, 2 uso errado.
 func runMigrarV5(args []string, stdout, stderr io.Writer) int {

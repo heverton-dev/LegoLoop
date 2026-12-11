@@ -2,5 +2,16 @@
   "schema_version": "anticorpos.v1",
   "processo": "legoloop-dossie-pdf",
   "globais": [],
-  "dominio": []
+  "dominio": 1,
+  "anticorpos": [
+    {
+      "id": "AC-DOSSIE-001",
+      "escopo": "dominio",
+      "severidade": "alta",
+      "regra": "Toda DAG entregue ao gerar_dossie.py deve declarar `clusters` (lista com id, role, leader, specialists) na raiz e `required` (lista de campos obrigatorios) em cada contrato de `ir.contract_registry`.",
+      "causa_raiz": "Uso apenas de `invariants` nos contratos e omissao da lista `clusters` na raiz gerou tabela de contratos com 0 campos obrigatorios e ocultou a secao de clusters.",
+      "criado_em": "2026-12-11"
+    }
+  ],
+  "total_anticorpos": 1
 }

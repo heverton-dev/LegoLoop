@@ -1,0 +1,170 @@
+{
+  "schema": "progresso.v1",
+  "iniciativa": "2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-7.md",
+  "plano": "docs/plans/2026-12-11_PLAN_adequacao-dag-v5-plano-b-ciclo-7.md",
+  "atualizado_em": "2026-12-11T11:06:10Z",
+  "resumo": {
+    "total": 9,
+    "aprovados": 9,
+    "em_andamento": 0,
+    "reprovados": 0,
+    "bloqueados": 0,
+    "pendentes": 0
+  },
+  "tickets": [
+    {
+      "id": "TICK-00.1",
+      "epico": "E00",
+      "titulo": "Hash de referencia de processos/ e dos baselines antes do ciclo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaselineB ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.178s |",
+      "alvos": [
+        "internal/migrar/testdata"
+      ],
+      "criterios": [
+        "AC-F00.1"
+      ],
+      "atualizado_em": "2026-12-11T10:50:24Z"
+    },
+    {
+      "id": "TICK-01.1",
+      "epico": "E01",
+      "titulo": "Teste vermelho: B1, B2 e B3 nao listam DAG de plano",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "! go test -count=1 -run TestBaselinesIgnoramDagDePlano ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "--- FAIL: TestBaselinesIgnoramDagDePlano (0.14s) |     baseline_plano_test.go:17: a coleta dos baselines inclui o DAG de plano docs/dags/2026-12-11_DAG_adequacao-dag-v5-plano-b-ciclo-7.json |     baseline_plano_test.g...",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T10:50:47Z"
+    },
+    {
+      "id": "TICK-01.2",
+      "epico": "E01",
+      "titulo": "Excluir DAG de plano de B1, B2 e B3 e regravar com diff",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run TestBaseline ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t0.253s |",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F01.1"
+      ],
+      "atualizado_em": "2026-12-11T10:51:07Z"
+    },
+    {
+      "id": "TICK-02.1",
+      "epico": "E02",
+      "titulo": "Testes vermelhos do swap em lote em copia temporaria",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "! go test -count=1 -run 'TestSwapLote|TestReverterLote' ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "# github.com/heverton-dev/LegoLoop/internal/migrar [github.com/heverton-dev/LegoLoop/internal/migrar.test] | internal\\migrar\\v5_swap_lote_test.go:70:14: undefined: SwapLoteV5 | internal\\migrar\\v5_swap_lote_test.go:88:...",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F02.1"
+      ],
+      "atualizado_em": "2026-12-11T10:51:38Z"
+    },
+    {
+      "id": "TICK-02.2",
+      "epico": "E02",
+      "titulo": "internal/migrar: SwapLoteV5 e ReverterLoteV5, tudo ou nada",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 -run 'TestSwapLote|TestReverterLote' ./internal/migrar/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/internal/migrar\t1.394s |",
+      "alvos": [
+        "internal/migrar"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T10:52:37Z"
+    },
+    {
+      "id": "TICK-02.3",
+      "epico": "E02",
+      "titulo": "cmd/legoloop: migrar-v5 onda com --swap e --reverter",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go test -count=1 ./cmd/legoloop/",
+      "exit_code": 0,
+      "prova": "ok  \tgithub.com/heverton-dev/LegoLoop/cmd/legoloop\t0.421s |",
+      "alvos": [
+        "cmd/legoloop"
+      ],
+      "criterios": [
+        "AC-F03.1"
+      ],
+      "atualizado_em": "2026-12-11T10:53:51Z"
+    },
+    {
+      "id": "TICK-03.1",
+      "epico": "E03",
+      "titulo": "Prova funcional do skill legoloop-dossie-pdf sobre o exemplo",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "test -s C:/Users/trcnologia/AppData/Local/Temp/claude/c--Users-trcnologia-Desktop-LegoLoop/6006bf89-2228-4d8e-bd8f-a5e0ed36f30f/scratchpad/dossie-c7/saida.pdf",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "skills/legoloop-dossie-pdf"
+      ],
+      "criterios": [
+        "AC-F04.1"
+      ],
+      "atualizado_em": "2026-12-11T10:56:44Z"
+    },
+    {
+      "id": "TICK-04.1",
+      "epico": "E04",
+      "titulo": "vet, gofmt, funclen e build nos arquivos tocados",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "go vet ./internal/migrar/ ./cmd/legoloop/ \u0026\u0026 test -z \"$(gofmt -l internal/migrar cmd/legoloop)\" \u0026\u0026 go build ./...",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "internal/migrar",
+        "cmd/legoloop"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T11:05:06Z"
+    },
+    {
+      "id": "TICK-04.2",
+      "epico": "E04",
+      "titulo": "REPORT do ciclo 7 e producao intacta",
+      "estado": "PASSED",
+      "responsavel": "claude",
+      "comando": "git diff --exit-code -- internal/runtimev5 internal/migrar/migrar.go",
+      "exit_code": 0,
+      "prova": "",
+      "alvos": [
+        "docs/reports/2026-12-11_REPORT_adequacao-dag-v5-plano-b-ciclo-7.md"
+      ],
+      "criterios": [
+        "AC-NF.1"
+      ],
+      "atualizado_em": "2026-12-11T11:06:10Z"
+    }
+  ]
+}

@@ -1,0 +1,834 @@
+{
+  "dag_id": "legoloop-video-tutorial-proposta-v1",
+  "version": "1.0.0-proposta",
+  "compatibility": {
+    "status": "proposta — aguarda legoloop fabricar"
+  },
+  "execution_strategy": {
+    "mode": "multi_cluster_dag_v5",
+    "default_isolation": "worktree_e_scratch_isolados",
+    "rollback_policy": "abort_and_preserve_scratch"
+  },
+  "ir": {
+    "contract_registry": {
+      "TutorialBrief.v1": {
+        "invariants": [
+          "origem_app informada (pasta_local, zip ou github_url)",
+          "escopo definido em [showroom, funcoes, ambos]",
+          "vps_alvo definido em [empresarial, pessoal]"
+        ],
+        "required": [
+          "app_slug",
+          "source_type",
+          "source_location",
+          "scope",
+          "target_vps"
+        ]
+      },
+      "NormalizedWorkspace.v1": {
+        "invariants": [
+          "codigo_fonte acessivel somente leitura",
+          "url_preview_ou_producao validada HTTP 200",
+          "zero_credenciais_gravadas_em_disco"
+        ],
+        "required": [
+          "app_slug",
+          "workspace_dir",
+          "preview_url",
+          "read_only"
+        ]
+      },
+      "BrandTheme.v1": {
+        "invariants": [
+          "cores primarias e de contraste extraidas da app real",
+          "logo e favicon copiados ou fallback neutro declarado",
+          "design-tokens.json valido para Remotion e Vitrine"
+        ],
+        "required": [
+          "primary_color",
+          "accent_color",
+          "background_color",
+          "font_family",
+          "logo_path"
+        ]
+      },
+      "FeatureCatalogDraft.v1": {
+        "invariants": [
+          "cada funcao mapeada possui seletor/rota real comprovada",
+          "estimativa >= 30s por tutorial de funcao"
+        ],
+        "required": [
+          "app_slug",
+          "features",
+          "dom_evidence",
+          "estimated_seconds"
+        ]
+      },
+      "ApprovedCatalog.v1": {
+        "invariants": [
+          "lista de funcoes aprovada pelo humano",
+          "jornada e perfil definidos para cada tutorial"
+        ],
+        "required": [
+          "app_slug",
+          "approved_features",
+          "include_showroom",
+          "approved_by"
+        ]
+      },
+      "ShowroomScript.v1": {
+        "invariants": [
+          "cenas alinhadas a docs/motion-style/library/catalog.json",
+          "texto_voz separado de texto_tela"
+        ],
+        "required": [
+          "app_slug",
+          "scenes",
+          "texto_voz",
+          "texto_tela"
+        ]
+      },
+      "FunctionScripts.v1": {
+        "invariants": [
+          "passos amarrados a seletores/acoes reais",
+          "duracao alvo entre 30s e 45s por funcao"
+        ],
+        "required": [
+          "app_slug",
+          "tutorials",
+          "steps",
+          "target_duration_sec"
+        ]
+      },
+      "AudioTimestamps.v1": {
+        "invariants": [
+          "audio WAV 48 kHz gerado via edge-tts PT-BR",
+          "start_ms e end_ms medidos por ffprobe por passo"
+        ],
+        "required": [
+          "wav_files",
+          "sample_rate_hz",
+          "step_timestamps_ms"
+        ]
+      },
+      "ShowroomVideo.v1": {
+        "invariants": [
+          "MP4 16:9 renderizado em --crf=14 com ducking FFmpeg",
+          "branding 100% derivado de BrandTheme.v1"
+        ],
+        "required": [
+          "mp4_path",
+          "duration_sec",
+          "crf",
+          "resolution"
+        ]
+      },
+      "RawScreenVideos.v1": {
+        "invariants": [
+          "gravacao em video real via Playwright sem telas ficticias",
+          "acoes executadas nos timestamps exatos da narracao"
+        ],
+        "required": [
+          "video_files",
+          "viewport",
+          "action_trace"
+        ]
+      },
+      "TutorialVideos.v1": {
+        "invariants": [
+          "video real enquadrado em DeviceMockups.tsx",
+          "legendas .srt e burned-in sincronizadas"
+        ],
+        "required": [
+          "mp4_files",
+          "preview_mp4_files",
+          "srt_files",
+          "mockup_component"
+        ]
+      },
+      "QAReport.v1": {
+        "invariants": [
+          "ffprobe confirma >= 30s em todos os tutoriais de funcao",
+          "audio 48 kHz e zero frames congelados"
+        ],
+        "required": [
+          "passed",
+          "min_duration_sec",
+          "audio_hz_verified",
+          "frame_samples"
+        ]
+      },
+      "ApprovedVideos.v1": {
+        "invariants": [
+          "aprovacao explicita do humano apos assistir as previas"
+        ],
+        "required": [
+          "approved_items",
+          "approved_at",
+          "approved_by"
+        ]
+      },
+      "VitrineStaticSite.v1": {
+        "invariants": [
+          "empresa.json e catalogo.json validos",
+          "HTML gerado por tutorial.py vitrine sem edicao manual"
+        ],
+        "required": [
+          "empresa_json",
+          "catalogo_json",
+          "dist_dir",
+          "index_html"
+        ]
+      },
+      "LauncherZipPackage.v1": {
+        "invariants": [
+          "Dockerfile, docker-stack.yml, .env.example e studio-app.json presentes",
+          "zero arquivo .env dentro do pacote .zip (AC-ZIP-001)"
+        ],
+        "required": [
+          "zip_path",
+          "dockerfile",
+          "docker_stack_yml",
+          "env_example",
+          "studio_app_json"
+        ]
+      },
+      "DeployConfirmation.v1": {
+        "invariants": [
+          "subdominio e VPS alvo confirmados pelo humano"
+        ],
+        "required": [
+          "target_vps",
+          "subdomain",
+          "zip_sha256",
+          "confirmed_by"
+        ]
+      },
+      "LiveVitrineReceipt.v1": {
+        "invariants": [
+          "HTTP 200 na URL publica da vitrine apos deploy no Swarm",
+          "registro ativo no Studio Launcher selecionado"
+        ],
+        "required": [
+          "public_url",
+          "http_status",
+          "launcher_app_id",
+          "deployed_at"
+        ]
+      }
+    }
+  },
+  "nodes": [
+    {
+      "id": "n00_intake_interativo",
+      "name": "Intake interativo da aplicação",
+      "type": "human_gate",
+      "cluster": "C01_intake_governanca",
+      "depends_on": [],
+      "context_in": [],
+      "context_out": [
+        "00-briefing/intake-bruto.json"
+      ],
+      "ir_contract": {
+        "output": "TutorialBrief.v1"
+      },
+      "limits": {
+        "max_attempts": 1
+      },
+      "verification": {
+        "gate": "brief_campos_obrigatorios_preenchidos"
+      }
+    },
+    {
+      "id": "n01_normalizar_brief",
+      "name": "Normalizar e isolar workspace da app",
+      "type": "script",
+      "cluster": "C01_intake_governanca",
+      "depends_on": [
+        "n00_intake_interativo"
+      ],
+      "command": [
+        "python",
+        "scripts/n01_normalizar_brief.py"
+      ],
+      "context_in": [
+        "00-briefing/intake-bruto.json"
+      ],
+      "context_out": [
+        "00-briefing/brief-congelado.json",
+        "scratch/app-source/"
+      ],
+      "ir_contract": {
+        "input": "TutorialBrief.v1",
+        "output": "NormalizedWorkspace.v1"
+      },
+      "limits": {
+        "timeout_seconds": 300,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "file_exists('00-briefing/brief-congelado.json')",
+        "linters": [
+          "check_no_secrets_in_brief"
+        ]
+      }
+    },
+    {
+      "id": "n02_design_tokens",
+      "name": "Extrair Design System real da app",
+      "type": "agent_cluster",
+      "cluster": "C02_design_intelligence",
+      "depends_on": [
+        "n01_normalizar_brief"
+      ],
+      "cluster_policy": {
+        "specialty": "brand_design_extractor",
+        "model_policy": "best_available_multimodal_model",
+        "tools_allowlist": [
+          "read_file",
+          "playwright_inspect",
+          "css_token_parser"
+        ]
+      },
+      "context_in": [
+        "00-briefing/brief-congelado.json",
+        "scratch/app-source/"
+      ],
+      "context_out": [
+        "01-marca/design-tokens.json",
+        "01-marca/brand.json",
+        "01-marca/assets/"
+      ],
+      "ir_contract": {
+        "input": "NormalizedWorkspace.v1",
+        "output": "BrandTheme.v1"
+      },
+      "limits": {
+        "timeout_seconds": 300,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "tutorial_audit_brand_pass",
+        "linters": [
+          "wcag_contrast_check"
+        ]
+      }
+    },
+    {
+      "id": "n03_mapeamento_funcoes",
+      "name": "Descobrir funções reais da aplicação",
+      "type": "agent_cluster",
+      "cluster": "C03_discovery_roteiro",
+      "depends_on": [
+        "n01_normalizar_brief"
+      ],
+      "cluster_policy": {
+        "leader": "discovery_architect",
+        "specialists": [
+          "route_dom_auditor",
+          "journey_classifier"
+        ],
+        "model_policy": "best_available_reasoning_model",
+        "tools_allowlist": [
+          "read_file",
+          "playwright_dom_snapshot"
+        ]
+      },
+      "context_in": [
+        "00-briefing/brief-congelado.json",
+        "scratch/app-source/"
+      ],
+      "context_out": [
+        "02-descoberta/funcoes-candidatas.json"
+      ],
+      "ir_contract": {
+        "input": "NormalizedWorkspace.v1",
+        "output": "FeatureCatalogDraft.v1"
+      },
+      "limits": {
+        "timeout_seconds": 420,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "every_feature_has_real_dom_evidence"
+      }
+    },
+    {
+      "id": "n04_aprovacao_catalogo",
+      "name": "Aprovar escopo e catálogo de funções",
+      "type": "human_gate",
+      "cluster": "C01_intake_governanca",
+      "depends_on": [
+        "n02_design_tokens",
+        "n03_mapeamento_funcoes"
+      ],
+      "context_in": [
+        "01-marca/design-tokens.json",
+        "02-descoberta/funcoes-candidatas.json"
+      ],
+      "context_out": [
+        "02-descoberta/catalogo-aprovado.json"
+      ],
+      "ir_contract": {
+        "input": "FeatureCatalogDraft.v1",
+        "output": "ApprovedCatalog.v1"
+      },
+      "limits": {
+        "max_attempts": 1
+      },
+      "verification": {
+        "gate": "human_approved_catalog"
+      }
+    },
+    {
+      "id": "n05a_roteiro_showroom",
+      "name": "Roteirizar vídeo Showroom de lançamento",
+      "type": "agent_cluster",
+      "cluster": "C03_discovery_roteiro",
+      "depends_on": [
+        "n04_aprovacao_catalogo"
+      ],
+      "cluster_policy": {
+        "specialty": "showroom_copywriter",
+        "model_policy": "best_available_reasoning_model",
+        "tools_allowlist": [
+          "read_file",
+          "motion_catalog_lookup"
+        ]
+      },
+      "context_in": [
+        "02-descoberta/catalogo-aprovado.json",
+        "01-marca/brand.json"
+      ],
+      "context_out": [
+        "03-roteiros/roteiro-showroom.json"
+      ],
+      "ir_contract": {
+        "input": "ApprovedCatalog.v1",
+        "output": "ShowroomScript.v1"
+      },
+      "limits": {
+        "timeout_seconds": 300,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "scenes_match_motion_catalog"
+      }
+    },
+    {
+      "id": "n05b_roteiro_funcoes",
+      "name": "Roteirizar tutoriais de função (30–45s)",
+      "type": "agent_cluster",
+      "cluster": "C03_discovery_roteiro",
+      "depends_on": [
+        "n04_aprovacao_catalogo"
+      ],
+      "cluster_policy": {
+        "leader": "tutorial_director",
+        "specialists": [
+          "step_script_writer",
+          "action_choreographer"
+        ],
+        "model_policy": "best_available_reasoning_model",
+        "tools_allowlist": [
+          "read_file",
+          "dom_action_validator"
+        ]
+      },
+      "context_in": [
+        "02-descoberta/catalogo-aprovado.json",
+        "02-descoberta/funcoes-candidatas.json"
+      ],
+      "context_out": [
+        "03-roteiros/roteiro-funcoes.json"
+      ],
+      "ir_contract": {
+        "input": "ApprovedCatalog.v1",
+        "output": "FunctionScripts.v1"
+      },
+      "limits": {
+        "timeout_seconds": 420,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "estimated_duration_between_30s_and_45s",
+        "linters": [
+          "check_privacy_placeholders"
+        ]
+      }
+    },
+    {
+      "id": "n06_voz_e_timestamps",
+      "name": "Gerar narração PT-BR e medir timestamps",
+      "type": "script",
+      "cluster": "C04_audio_sincronia",
+      "depends_on": [
+        "n05a_roteiro_showroom",
+        "n05b_roteiro_funcoes"
+      ],
+      "command": [
+        "python",
+        "scripts/n06_tts_e_timestamps.py"
+      ],
+      "context_in": [
+        "03-roteiros/roteiro-showroom.json",
+        "03-roteiros/roteiro-funcoes.json"
+      ],
+      "context_out": [
+        "04-audio/wav48k/",
+        "04-audio/timestamps.json"
+      ],
+      "ir_contract": {
+        "input": "FunctionScripts.v1",
+        "output": "AudioTimestamps.v1"
+      },
+      "limits": {
+        "timeout_seconds": 600,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "ffprobe_audio_48khz_and_nonempty"
+      }
+    },
+    {
+      "id": "n07a_render_showroom",
+      "name": "Renderizar Showroom via legoloop-video-explicativo",
+      "type": "script",
+      "cluster": "C06_motion_render_qa",
+      "depends_on": [
+        "n06_voz_e_timestamps"
+      ],
+      "command": [
+        "legoloop",
+        "run",
+        "legoloop-video-explicativo"
+      ],
+      "context_in": [
+        "03-roteiros/roteiro-showroom.json",
+        "04-audio/timestamps.json",
+        "01-marca/brand.json"
+      ],
+      "context_out": [
+        "06-renders/showroom.mp4"
+      ],
+      "ir_contract": {
+        "input": "AudioTimestamps.v1",
+        "output": "ShowroomVideo.v1"
+      },
+      "limits": {
+        "timeout_seconds": 900,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "ffprobe_video_valid('06-renders/showroom.mp4')"
+      }
+    },
+    {
+      "id": "n07b_captura_video_real",
+      "name": "Gravar vídeo real das funções em uso",
+      "type": "script",
+      "cluster": "C05_captura_real",
+      "depends_on": [
+        "n06_voz_e_timestamps"
+      ],
+      "command": [
+        "python",
+        "scripts/n07b_playwright_record.py"
+      ],
+      "context_in": [
+        "03-roteiros/roteiro-funcoes.json",
+        "04-audio/timestamps.json"
+      ],
+      "context_out": [
+        "05-capturas/raw-videos/",
+        "05-capturas/action-trace.json"
+      ],
+      "ir_contract": {
+        "input": "AudioTimestamps.v1",
+        "output": "RawScreenVideos.v1"
+      },
+      "limits": {
+        "timeout_seconds": 900,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "all_raw_videos_recorded_and_nonfrozen"
+      }
+    },
+    {
+      "id": "n08_composicao_mockup",
+      "name": "Compor vídeo real no mockup e mixar áudio",
+      "type": "script",
+      "cluster": "C06_motion_render_qa",
+      "depends_on": [
+        "n07b_captura_video_real",
+        "n02_design_tokens"
+      ],
+      "command": [
+        "python",
+        "scripts/n08_remotion_mockup_mux.py"
+      ],
+      "context_in": [
+        "05-capturas/raw-videos/",
+        "04-audio/wav48k/",
+        "01-marca/design-tokens.json"
+      ],
+      "context_out": [
+        "06-renders/funcoes/",
+        "06-renders/previas/"
+      ],
+      "ir_contract": {
+        "input": "RawScreenVideos.v1",
+        "output": "TutorialVideos.v1"
+      },
+      "limits": {
+        "timeout_seconds": 1200,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "ffmpeg_mux_copy_video_and_srt_burned"
+      }
+    },
+    {
+      "id": "n09_qa_videos",
+      "name": "Auditar duração (>=30s), áudio e contraste",
+      "type": "script",
+      "cluster": "C06_motion_render_qa",
+      "depends_on": [
+        "n07a_render_showroom",
+        "n08_composicao_mockup"
+      ],
+      "command": [
+        "python",
+        "scripts/n09_qa_videos.py"
+      ],
+      "context_in": [
+        "06-renders/showroom.mp4",
+        "06-renders/funcoes/"
+      ],
+      "context_out": [
+        "07-qa/qa-report.json",
+        "07-qa/frames/"
+      ],
+      "ir_contract": {
+        "input": "TutorialVideos.v1",
+        "output": "QAReport.v1"
+      },
+      "limits": {
+        "timeout_seconds": 300,
+        "max_attempts": 1
+      },
+      "verification": {
+        "gate": "all_function_videos_ge_30s_and_48khz",
+        "linters": [
+          "ffprobe_duration_gate",
+          "wcag_subtitle_check"
+        ]
+      }
+    },
+    {
+      "id": "n10_aprovacao_videos",
+      "name": "Aprovação humana dos vídeos produzidos",
+      "type": "human_gate",
+      "cluster": "C06_motion_render_qa",
+      "depends_on": [
+        "n09_qa_videos"
+      ],
+      "context_in": [
+        "07-qa/qa-report.json",
+        "06-renders/"
+      ],
+      "context_out": [
+        "07-qa/aprovacao-videos.json"
+      ],
+      "ir_contract": {
+        "input": "QAReport.v1",
+        "output": "ApprovedVideos.v1"
+      },
+      "limits": {
+        "max_attempts": 1
+      },
+      "verification": {
+        "gate": "human_approved_all_videos"
+      }
+    },
+    {
+      "id": "n11_gerar_vitrine_netflix",
+      "name": "Gerar vitrine Netflix com tutorial.py",
+      "type": "script",
+      "cluster": "C07_vitrine_deploy",
+      "depends_on": [
+        "n10_aprovacao_videos"
+      ],
+      "command": [
+        "python",
+        "scripts/n11_gerar_vitrine.py"
+      ],
+      "context_in": [
+        "07-qa/aprovacao-videos.json",
+        "01-marca/design-tokens.json",
+        "06-renders/"
+      ],
+      "context_out": [
+        "08-vitrine/empresa.json",
+        "08-vitrine/catalogo.json",
+        "08-vitrine/dist/index.html"
+      ],
+      "ir_contract": {
+        "input": "ApprovedVideos.v1",
+        "output": "VitrineStaticSite.v1"
+      },
+      "limits": {
+        "timeout_seconds": 300,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "file_exists('08-vitrine/dist/index.html')"
+      }
+    },
+    {
+      "id": "n12_empacotar_launcher_zip",
+      "name": "Empacotar .zip Swarm para Studio Launcher",
+      "type": "script",
+      "cluster": "C07_vitrine_deploy",
+      "depends_on": [
+        "n11_gerar_vitrine_netflix"
+      ],
+      "command": [
+        "python",
+        "scripts/n12_empacotar_zip.py"
+      ],
+      "context_in": [
+        "08-vitrine/dist/",
+        "00-briefing/brief-congelado.json"
+      ],
+      "context_out": [
+        "09-deploy/tutoriais-app.zip"
+      ],
+      "ir_contract": {
+        "input": "VitrineStaticSite.v1",
+        "output": "LauncherZipPackage.v1"
+      },
+      "limits": {
+        "timeout_seconds": 300,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "ac_zip_001_dockerfile_stack_env_example_no_dotenv",
+        "linters": [
+          "verify_zip_no_secrets"
+        ]
+      }
+    },
+    {
+      "id": "n13_aprovacao_deploy",
+      "name": "Confirmar publicação na VPS escolhida",
+      "type": "human_gate",
+      "cluster": "C07_vitrine_deploy",
+      "depends_on": [
+        "n12_empacotar_launcher_zip"
+      ],
+      "context_in": [
+        "09-deploy/tutoriais-app.zip",
+        "00-briefing/brief-congelado.json"
+      ],
+      "context_out": [
+        "09-deploy/deploy-autorizado.json"
+      ],
+      "ir_contract": {
+        "input": "LauncherZipPackage.v1",
+        "output": "DeployConfirmation.v1"
+      },
+      "limits": {
+        "max_attempts": 1
+      },
+      "verification": {
+        "gate": "human_confirmed_vps_and_subdomain"
+      }
+    },
+    {
+      "id": "n14_publicar_launcher",
+      "name": "Subir vitrine via Studio Launcher e validar",
+      "type": "script",
+      "cluster": "C07_vitrine_deploy",
+      "depends_on": [
+        "n13_aprovacao_deploy"
+      ],
+      "command": [
+        "python",
+        "scripts/n14_publicar_launcher.py"
+      ],
+      "context_in": [
+        "09-deploy/tutoriais-app.zip",
+        "09-deploy/deploy-autorizado.json"
+      ],
+      "context_out": [
+        "09-deploy/recibo-publicacao.json"
+      ],
+      "ir_contract": {
+        "input": "DeployConfirmation.v1",
+        "output": "LiveVitrineReceipt.v1"
+      },
+      "limits": {
+        "timeout_seconds": 600,
+        "max_attempts": 2
+      },
+      "verification": {
+        "gate": "http_200_live_subdomain_and_launcher_catalog"
+      }
+    }
+  ],
+  "clusters": [
+    {
+      "id": "C01_intake_governanca",
+      "role": "Intake interativo, isolamento e paradas humanas",
+      "leader": "intake_orchestrator",
+      "specialists": [
+        "workspace_sanitizer"
+      ]
+    },
+    {
+      "id": "C02_design_intelligence",
+      "role": "Extração de tokens CSS, logo e favicon reais",
+      "leader": "brand_design_extractor",
+      "specialists": []
+    },
+    {
+      "id": "C03_discovery_roteiro",
+      "role": "Auditoria de rotas reais e roteiros Showroom + Funções",
+      "leader": "discovery_architect",
+      "specialists": [
+        "route_dom_auditor",
+        "journey_classifier",
+        "showroom_copywriter",
+        "tutorial_director",
+        "step_script_writer",
+        "action_choreographer"
+      ]
+    },
+    {
+      "id": "C04_audio_sincronia",
+      "role": "Narração neural PT-BR 48 kHz e timestamps Audio-First",
+      "leader": "tts_sync_runner",
+      "specialists": []
+    },
+    {
+      "id": "C05_captura_real",
+      "role": "Gravação de vídeo real sincronizado via Playwright",
+      "leader": "playwright_video_capturer",
+      "specialists": []
+    },
+    {
+      "id": "C06_motion_render_qa",
+      "role": "Render Remotion, Mockup, FFmpeg mux e QA >=30s",
+      "leader": "render_qa_engineer",
+      "specialists": []
+    },
+    {
+      "id": "C07_vitrine_deploy",
+      "role": "Vitrine Netflix, pacote AC-ZIP-001 e deploy no Launcher",
+      "leader": "vitrine_deploy_engineer",
+      "specialists": []
+    }
+  ]
+}
