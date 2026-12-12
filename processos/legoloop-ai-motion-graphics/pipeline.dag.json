@@ -1937,7 +1937,7 @@
             "docs/videorea/ai-motion-graphics-10-repos/curation.json"
           ],
           "context_out": [
-            "docs/books/ai-motion-graphics/"
+            "docs/books/ai-motion-graphics/livro.json"
           ],
           "depends_on": [
             "t11_skill"

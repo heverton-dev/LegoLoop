@@ -23,6 +23,10 @@ type Opcoes struct {
 	Cofre string
 	// Instalacao troca o rebuild e a instalação reais (nil = real; usado em testes).
 	Instalacao *Instalacao
+	// NoGate pula o gate do publisher que roda antes do push.
+	NoGate bool
+	// Gate troca a auditoria real (nil = clean_publish_gate.py audit; usado em testes).
+	Gate FuncaoGate
 }
 
 // errPush marca falha de push: o commit existe, então o rebuild ainda roda.
@@ -38,7 +42,8 @@ func Executar(ctx context.Context, stdout, stderr io.Writer, opt Opcoes) error {
 	}
 	errCommit := commitarEEnviar(ctx, stdout, opt)
 	var falhaPush errPush
-	if errCommit != nil && !errors.As(errCommit, &falhaPush) {
+	var falhaGate errGate
+	if errCommit != nil && !errors.As(errCommit, &falhaPush) && !errors.As(errCommit, &falhaGate) {
 		return errCommit
 	}
 	errs := []error{errCommit}
@@ -90,6 +95,15 @@ func commitarEEnviar(ctx context.Context, stdout io.Writer, opt Opcoes) error {
 	fmt.Fprintf(stdout, "Commit realizado com sucesso: %s\n", msg)
 	if opt.NoPush {
 		return nil
+	}
+	if !opt.NoGate {
+		raiz, err := raizDoRepo(ctx)
+		if err != nil {
+			return errGate{err: err}
+		}
+		if err := rodarGate(ctx, stdout, raiz, opt.Gate); err != nil {
+			return err
+		}
 	}
 	if err := rodarPush(ctx, stdout); err != nil {
 		return errPush{err: err}

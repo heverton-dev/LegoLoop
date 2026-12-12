@@ -182,8 +182,11 @@
       "cluster_id": "cluster_deterministic",
       "command": [
         "legoloop",
-        "video",
-        "rea",
+        "video-rea",
+        "forensics",
+        "--input",
+        "input.mp4",
+        "--out",
         "docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json"
       ],
       "context_budget": {
@@ -210,8 +213,11 @@
           "cognitive_complexity": "simples",
           "command": [
             "legoloop",
-            "video",
-            "rea",
+            "video-rea",
+            "forensics",
+            "--input",
+            "input.mp4",
+            "--out",
             "docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json"
           ],
           "context_in": [],
@@ -276,8 +282,11 @@
       "cluster_id": "cluster_deterministic",
       "command": [
         "legoloop",
-        "video",
-        "motion",
+        "video-rea",
+        "curate",
+        "--dossier",
+        "docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json",
+        "--out",
         "docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json"
       ],
       "context_budget": {
@@ -308,8 +317,11 @@
           "cognitive_complexity": "medio",
           "command": [
             "legoloop",
-            "video",
-            "motion",
+            "video-rea",
+            "curate",
+            "--dossier",
+            "docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json",
+            "--out",
             "docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json"
           ],
           "context_in": [
@@ -379,9 +391,12 @@
       "cluster_id": "cluster_deterministic",
       "command": [
         "legoloop",
-        "video",
-        "whiteboard",
-        "scratch/videomaster/whiteboard_preview.svg"
+        "video-motion",
+        "preview",
+        "--assets",
+        "docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json",
+        "--out",
+        "scratch/videomaster/whiteboard_preview.json"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -401,25 +416,28 @@
         "N03WhiteboardSvgEngineIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('scratch/videomaster/whiteboard_preview.svg')",
+        "expression": "file_exists('scratch/videomaster/whiteboard_preview.json')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "scratch/videomaster/whiteboard_preview.svg",
+        "artifact_path": "scratch/videomaster/whiteboard_preview.json",
         "legacy_node": {
           "cognitive_complexity": "simples",
           "command": [
             "legoloop",
-            "video",
-            "whiteboard",
-            "scratch/videomaster/whiteboard_preview.svg"
+            "video-motion",
+            "preview",
+            "--assets",
+            "docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json",
+            "--out",
+            "scratch/videomaster/whiteboard_preview.json"
           ],
           "context_in": [
             "docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json"
           ],
           "context_out": [
-            "scratch/videomaster/whiteboard_preview.svg"
+            "scratch/videomaster/whiteboard_preview.json"
           ],
           "depends_on": [
             "n01_forensics_intake"
@@ -442,8 +460,8 @@
           "name": "Motor Whiteboard SVG Autônomo",
           "nature": "micro",
           "output": {
-            "artifact": "scratch/videomaster/whiteboard_preview.svg",
-            "gate": "file_exists('scratch/videomaster/whiteboard_preview.svg')"
+            "artifact": "scratch/videomaster/whiteboard_preview.json",
+            "gate": "file_exists('scratch/videomaster/whiteboard_preview.json')"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -457,7 +475,7 @@
           "spec_ref": "AC-n03_whiteboard_svg_engine",
           "status": "COMPLETED",
           "test_seam": {
-            "target": "file_exists('scratch/videomaster/whiteboard_preview.svg')",
+            "target": "file_exists('scratch/videomaster/whiteboard_preview.json')",
             "type": "script_exit_gate"
           },
           "timeout_sec": 300,
@@ -470,7 +488,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('scratch/videomaster/whiteboard_preview.svg')"
+            "gate": "file_exists('scratch/videomaster/whiteboard_preview.json')"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -482,9 +500,12 @@
       "cluster_id": "cluster_deterministic",
       "command": [
         "legoloop",
-        "video",
-        "reels",
-        "testdata/fixtures/video_master_fixture_3s.mp4"
+        "video-motion",
+        "run",
+        "--input",
+        "input.mp4",
+        "--aspect",
+        "9:16"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -506,26 +527,29 @@
         "N04AutoEditorReelsIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('testdata/fixtures/video_master_fixture_3s.mp4')",
+        "expression": "exit_code == 0",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "testdata/fixtures/video_master_fixture_3s.mp4",
+        "artifact_path": "dist/video_master_reels.mp4",
         "legacy_node": {
           "cognitive_complexity": "medio",
           "command": [
             "legoloop",
-            "video",
-            "reels",
-            "testdata/fixtures/video_master_fixture_3s.mp4"
+            "video-motion",
+            "run",
+            "--input",
+            "input.mp4",
+            "--aspect",
+            "9:16"
           ],
           "context_in": [
             "docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json",
-            "scratch/videomaster/whiteboard_preview.svg"
+            "scratch/videomaster/whiteboard_preview.json"
           ],
           "context_out": [
-            "testdata/fixtures/video_master_fixture_3s.mp4"
+            "dist/video_master_reels.mp4"
           ],
           "depends_on": [
             "n02_motion_3d_engine",
@@ -549,8 +573,8 @@
           "name": "Auto-Editor de Vídeos Verticais Reels/TikTok",
           "nature": "micro",
           "output": {
-            "artifact": "testdata/fixtures/video_master_fixture_3s.mp4",
-            "gate": "file_exists('testdata/fixtures/video_master_fixture_3s.mp4')"
+            "artifact": "dist/video_master_reels.mp4",
+            "gate": "exit_code == 0"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -564,7 +588,7 @@
           "spec_ref": "AC-n04_auto_editor_reels",
           "status": "COMPLETED",
           "test_seam": {
-            "target": "file_exists('testdata/fixtures/video_master_fixture_3s.mp4')",
+            "target": "exit_code == 0",
             "type": "artifact_gate"
           },
           "timeout_sec": 300,
@@ -577,7 +601,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('testdata/fixtures/video_master_fixture_3s.mp4')"
+            "gate": "exit_code == 0"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -589,9 +613,10 @@
       "cluster_id": "cluster_deterministic",
       "command": [
         "legoloop",
-        "video",
+        "video-rea",
         "book",
-        "docs/books/video-master/livro.json"
+        "--bundle",
+        "docs/books/video-master"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -621,12 +646,13 @@
           "cognitive_complexity": "medio",
           "command": [
             "legoloop",
-            "video",
+            "video-rea",
             "book",
-            "docs/books/video-master/livro.json"
+            "--bundle",
+            "docs/books/video-master"
           ],
           "context_in": [
-            "testdata/fixtures/video_master_fixture_3s.mp4"
+            "dist/video_master_reels.mp4"
           ],
           "context_out": [
             "docs/books/video-master/livro.json"

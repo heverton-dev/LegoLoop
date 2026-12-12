@@ -34,3 +34,10 @@
 * **Gates:** `legoloop espinha verificar`, `go run ./tools/cobertura|mutar`, `go test -count=1 -tags e2e ./internal/e2e/...`.
 * **Processos & Lazy:** `legoloop fabricar|matriz|listar|refinar|remover|compor|fechar|progresso|renomear`, `skills-custo|skills-migrar|sync-harnesses|instalar-skills`, `stept`, `studio-apps --onda`.
 * **Referências:** `docs/PROCESSOS_CANONIZADOS.md` (congelado), `docs/DEMANDAS_ANTERIORES.md`, `MEMORY.md`, `docs/reports/`, `docs/manuals/`.
+
+## 3. Invariantes de canonização (learn 2026-12-12)
+
+* **Contadores:** skill ou Processo novo obriga subir `instalar_skills_test.go`, `onda_real_test.go`, `paridade_v5_test.go` e `baseline_b3_test.go`; regravar baselines com `GRAVAR_BASELINE=1` só se a mudança for intencional.
+* **Termo proibido:** nenhuma skill contém "loop" (`TestSkillsSemTermoProibido`).
+* **Processo novo:** exige `espinha/registro.json` e `ANTICORPOS.md`.
+* **DAG v5 já migrado:** editar o legado em `.legoloop-bak/`, rodar `migrar-v5 <slug> --gravar --regravar`, mover `pipeline.dag.v5.json` sobre `pipeline.dag.json`, depois `fechar <slug> --skip-build`.

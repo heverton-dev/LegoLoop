@@ -183,9 +183,7 @@ def scan_file_contents(repo_dir: Path, rel_path: str) -> Tuple[List[Dict[str, An
         for rule_name, pattern in SECRET_PATTERNS:
             if pattern.search(line):
                 lowered = line.lower()
-                if rel_path.endswith(".env.example") or any(
-                    tok in lowered for tok in ("your_", "example", "placeholder", "changeme", "xxx")
-                ):
+                if any(tok in lowered for tok in ("your_", "example", "placeholder", "changeme", "xxx")):
                     continue
                 blockers.append({"type": "secret_leak", "rule": rule_name, "file": rel_path, "line": lineno})
         for rule_name, pattern in LOCAL_PATH_PATTERNS:
@@ -335,8 +333,11 @@ def cmd_gen_env_example(env_file: Path, output_file: Path) -> Resultado:
     sanitized: List[str] = []
     keys_count = 0
     for line in env_file.read_text(encoding="utf-8", errors="replace").splitlines():
-        if not line.strip() or line.strip().startswith("#") or "=" not in line:
+        if not line.strip():
             sanitized.append(line)
+            continue
+        # Comentario ou linha sem NOME=valor pode carregar segredo (chave privada, curl com token): descarta.
+        if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*\s*=", line):
             continue
         clean_key = line.split("=", 1)[0].strip()
         sanitized.append(f"{clean_key}=your_{clean_key.lower()}_here")

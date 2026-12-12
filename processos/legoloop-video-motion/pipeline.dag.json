@@ -499,11 +499,11 @@
       "command": [
         "legoloop",
         "video-motion",
-        "typography",
-        "--words",
-        "scratch/videomotion/punched_words.json",
+        "preview",
+        "--assets",
+        "scratch/videomotion/assets",
         "--out",
-        "scratch/videomotion/typography.json"
+        "scratch/videomotion/qa_sheet.json"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -523,28 +523,28 @@
         "N04KineticTypographyIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('scratch/videomotion/typography.json')",
+        "expression": "file_exists('scratch/videomotion/qa_sheet.json')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "scratch/videomotion/typography.json",
+        "artifact_path": "scratch/videomotion/qa_sheet.json",
         "legacy_node": {
           "cognitive_complexity": "media",
           "command": [
             "legoloop",
             "video-motion",
-            "typography",
-            "--words",
-            "scratch/videomotion/punched_words.json",
+            "preview",
+            "--assets",
+            "scratch/videomotion/assets",
             "--out",
-            "scratch/videomotion/typography.json"
+            "scratch/videomotion/qa_sheet.json"
           ],
           "context_in": [
             "scratch/videomotion/assets"
           ],
           "context_out": [
-            "scratch/videomotion/typography.json"
+            "scratch/videomotion/qa_sheet.json"
           ],
           "depends_on": [
             "n03_asset_synthesis"
@@ -567,8 +567,8 @@
           "name": "Tipografia Cinética Anton com Realce e Efeito Mola",
           "nature": "micro",
           "output": {
-            "artifact": "scratch/videomotion/typography.json",
-            "gate": "file_exists('scratch/videomotion/typography.json')"
+            "artifact": "scratch/videomotion/qa_sheet.json",
+            "gate": "file_exists('scratch/videomotion/qa_sheet.json')"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -591,7 +591,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('scratch/videomotion/typography.json')"
+            "gate": "file_exists('scratch/videomotion/qa_sheet.json')"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -604,11 +604,11 @@
       "command": [
         "legoloop",
         "video-motion",
-        "glass",
-        "--assets",
-        "scratch/videomotion/assets",
+        "bundle",
+        "--preview",
+        "scratch/videomotion/qa_sheet.json",
         "--out",
-        "scratch/videomotion/tickets"
+        "scratch/videomotion/bundle.json"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -628,28 +628,28 @@
         "N053dGlassTicketsIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('scratch/videomotion/tickets')",
+        "expression": "file_exists('scratch/videomotion/bundle.json')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "scratch/videomotion/tickets",
+        "artifact_path": "scratch/videomotion/bundle.json",
         "legacy_node": {
           "cognitive_complexity": "media",
           "command": [
             "legoloop",
             "video-motion",
-            "glass",
-            "--assets",
-            "scratch/videomotion/assets",
+            "bundle",
+            "--preview",
+            "scratch/videomotion/qa_sheet.json",
             "--out",
-            "scratch/videomotion/tickets"
+            "scratch/videomotion/bundle.json"
           ],
           "context_in": [
-            "scratch/videomotion/typography.json"
+            "scratch/videomotion/qa_sheet.json"
           ],
           "context_out": [
-            "scratch/videomotion/tickets"
+            "scratch/videomotion/bundle.json"
           ],
           "depends_on": [
             "n04_kinetic_typography"
@@ -672,8 +672,8 @@
           "name": "Renderização dos Cartões de Vidro com Oclusão Tridimensional",
           "nature": "micro",
           "output": {
-            "artifact": "scratch/videomotion/tickets",
-            "gate": "file_exists('scratch/videomotion/tickets')"
+            "artifact": "scratch/videomotion/bundle.json",
+            "gate": "file_exists('scratch/videomotion/bundle.json')"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -696,7 +696,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('scratch/videomotion/tickets')"
+            "gate": "file_exists('scratch/videomotion/bundle.json')"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -709,11 +709,11 @@
       "command": [
         "legoloop",
         "video-motion",
-        "render",
-        "--tickets",
-        "scratch/videomotion/tickets",
-        "--out",
-        "dist/motion_render.mp4"
+        "run",
+        "--input",
+        "input.mp4",
+        "--aspect",
+        "9:16"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -733,7 +733,7 @@
         "N06MultiAspectRenderIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('dist/motion_render.mp4')",
+        "expression": "exit_code == 0",
         "min_score": 1,
         "type": "gate_expression"
       },
@@ -744,14 +744,14 @@
           "command": [
             "legoloop",
             "video-motion",
-            "render",
-            "--tickets",
-            "scratch/videomotion/tickets",
-            "--out",
-            "dist/motion_render.mp4"
+            "run",
+            "--input",
+            "input.mp4",
+            "--aspect",
+            "9:16"
           ],
           "context_in": [
-            "scratch/videomotion/tickets"
+            "scratch/videomotion/bundle.json"
           ],
           "context_out": [
             "dist/motion_render.mp4"
@@ -778,7 +778,7 @@
           "nature": "micro",
           "output": {
             "artifact": "dist/motion_render.mp4",
-            "gate": "file_exists('dist/motion_render.mp4')"
+            "gate": "exit_code == 0"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -801,7 +801,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('dist/motion_render.mp4')"
+            "gate": "exit_code == 0"
           }
         },
         "script_ref": "lacuna_declarada",

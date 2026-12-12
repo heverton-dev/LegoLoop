@@ -168,7 +168,10 @@
         "legoloop",
         "canal",
         "redc",
-        "internal/redc/catalog.go"
+        "${ORIGEM_CANAL}",
+        "--canal",
+        "${CANAL}",
+        "--json"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -184,23 +187,29 @@
         "N01CatalogarClusterizarIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('internal/redc/catalog.go')",
+        "expression": "exit_code == 0",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "internal/redc/catalog.go",
+        "artifact_path": "docs/channels/${CANAL}/repc/01_dossie_dna.json",
         "legacy_node": {
           "cognitive_complexity": "simples",
           "command": [
             "legoloop",
             "canal",
             "redc",
-            "internal/redc/catalog.go"
+            "${ORIGEM_CANAL}",
+            "--canal",
+            "${CANAL}",
+            "--json"
           ],
-          "context_in": [],
+          "context_in": [
+            "${ORIGEM_CANAL}/metricas.json"
+          ],
           "context_out": [
-            "internal/redc/catalog.go"
+            "docs/channels/${CANAL}/repc/01_dossie_dna.json",
+            "docs/channels/${CANAL}/processos/"
           ],
           "id": "n01_catalogar_clusterizar",
           "isolation": {
@@ -217,8 +226,8 @@
           "name": "Catalogação e Clusterização de Canais",
           "nature": "micro",
           "output": {
-            "artifact": "internal/redc/catalog.go",
-            "gate": "file_exists('internal/redc/catalog.go')"
+            "artifact": "docs/channels/${CANAL}/repc/01_dossie_dna.json",
+            "gate": "exit_code == 0"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -230,9 +239,9 @@
             "via": "oficial"
           },
           "spec_ref": "AC-E01.1",
-          "status": "COMPLETED",
+          "status": "PENDING",
           "test_seam": {
-            "target": "file_exists('internal/redc/catalog.go')",
+            "target": "exit_code == 0",
             "type": "unit_test_gate"
           },
           "timeout_sec": 300,
@@ -245,7 +254,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('internal/redc/catalog.go')"
+            "gate": "exit_code == 0"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -256,10 +265,9 @@
     {
       "cluster_id": "cluster_deterministic",
       "command": [
-        "legoloop",
-        "canal",
-        "redc",
-        "internal/redc/dna.go"
+        "test",
+        "-s",
+        "docs/channels/${CANAL}/repc/04_matriz_ganchos.md"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -279,25 +287,24 @@
         "N02DeepRedcDnaIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('internal/redc/dna.go')",
+        "expression": "exit_code == 0",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "internal/redc/dna.go",
+        "artifact_path": "docs/channels/${CANAL}/repc/04_matriz_ganchos.md",
         "legacy_node": {
           "cognitive_complexity": "medio",
           "command": [
-            "legoloop",
-            "canal",
-            "redc",
-            "internal/redc/dna.go"
+            "test",
+            "-s",
+            "docs/channels/${CANAL}/repc/04_matriz_ganchos.md"
           ],
           "context_in": [
-            "internal/redc/catalog.go"
+            "docs/channels/${CANAL}/repc/01_dossie_dna.json"
           ],
           "context_out": [
-            "internal/redc/dna.go"
+            "docs/channels/${CANAL}/repc/04_matriz_ganchos.md"
           ],
           "depends_on": [
             "n01_catalogar_clusterizar"
@@ -317,8 +324,8 @@
           "name": "Engenharia Reversa Profunda \u0026 DNA",
           "nature": "micro",
           "output": {
-            "artifact": "internal/redc/dna.go",
-            "gate": "file_exists('internal/redc/dna.go')"
+            "artifact": "docs/channels/${CANAL}/repc/04_matriz_ganchos.md",
+            "gate": "exit_code == 0"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -330,9 +337,9 @@
             "via": "oficial"
           },
           "spec_ref": "AC-E02.1",
-          "status": "COMPLETED",
+          "status": "PENDING",
           "test_seam": {
-            "target": "file_exists('internal/redc/dna.go')",
+            "target": "exit_code == 0",
             "type": "unit_test_gate"
           },
           "timeout_sec": 300,
@@ -345,7 +352,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('internal/redc/dna.go')"
+            "gate": "exit_code == 0"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -356,10 +363,9 @@
     {
       "cluster_id": "cluster_deterministic",
       "command": [
-        "legoloop",
-        "canal",
-        "gerar",
-        "internal/redc/processo_gen.go"
+        "test",
+        "-d",
+        "docs/channels/${CANAL}/processos"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -379,25 +385,24 @@
         "N03GerarProcessosMetodosIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('internal/redc/processo_gen.go')",
+        "expression": "exit_code == 0",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "internal/redc/processo_gen.go",
+        "artifact_path": "docs/channels/${CANAL}/processos/",
         "legacy_node": {
           "cognitive_complexity": "medio",
           "command": [
-            "legoloop",
-            "canal",
-            "gerar",
-            "internal/redc/processo_gen.go"
+            "test",
+            "-d",
+            "docs/channels/${CANAL}/processos"
           ],
           "context_in": [
-            "internal/redc/dna.go"
+            "docs/channels/${CANAL}/repc/04_matriz_ganchos.md"
           ],
           "context_out": [
-            "internal/redc/processo_gen.go"
+            "docs/channels/${CANAL}/processos/"
           ],
           "depends_on": [
             "n02_deep_redc_dna"
@@ -417,8 +422,8 @@
           "name": "Gerador de Processos \u0026 Métodos",
           "nature": "micro",
           "output": {
-            "artifact": "internal/redc/processo_gen.go",
-            "gate": "file_exists('internal/redc/processo_gen.go')"
+            "artifact": "docs/channels/${CANAL}/processos/",
+            "gate": "exit_code == 0"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -430,9 +435,9 @@
             "via": "oficial"
           },
           "spec_ref": "AC-E03.1",
-          "status": "COMPLETED",
+          "status": "PENDING",
           "test_seam": {
-            "target": "file_exists('internal/redc/processo_gen.go')",
+            "target": "exit_code == 0",
             "type": "unit_test_gate"
           },
           "timeout_sec": 300,
@@ -445,7 +450,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('internal/redc/processo_gen.go')"
+            "gate": "exit_code == 0"
           }
         },
         "script_ref": "lacuna_declarada",
@@ -459,7 +464,14 @@
         "legoloop",
         "canal",
         "gerar",
-        "internal/redc/brand_swap.go"
+        "${CANAL}",
+        "--tema",
+        "${TEMA}",
+        "--nome-marca",
+        "${MARCA}",
+        "--cor-primaria",
+        "${COR}",
+        "--json"
       ],
       "context_budget": {
         "llm_tokens_budget": 0,
@@ -479,25 +491,32 @@
         "N04GeradorBrandSwapIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('internal/redc/brand_swap.go')",
+        "expression": "exit_code == 0",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "internal/redc/brand_swap.go",
+        "artifact_path": "docs/channels/${CANAL}/outputs/",
         "legacy_node": {
           "cognitive_complexity": "medio",
           "command": [
             "legoloop",
             "canal",
             "gerar",
-            "internal/redc/brand_swap.go"
+            "${CANAL}",
+            "--tema",
+            "${TEMA}",
+            "--nome-marca",
+            "${MARCA}",
+            "--cor-primaria",
+            "${COR}",
+            "--json"
           ],
           "context_in": [
-            "internal/redc/dna.go"
+            "docs/channels/${CANAL}/repc/01_dossie_dna.json"
           ],
           "context_out": [
-            "internal/redc/brand_swap.go"
+            "docs/channels/${CANAL}/outputs/"
           ],
           "depends_on": [
             "n02_deep_redc_dna"
@@ -517,8 +536,8 @@
           "name": "Gerador de Vídeos com Brand Swap",
           "nature": "micro",
           "output": {
-            "artifact": "internal/redc/brand_swap.go",
-            "gate": "file_exists('internal/redc/brand_swap.go')"
+            "artifact": "docs/channels/${CANAL}/outputs/",
+            "gate": "exit_code == 0"
           },
           "rollback_strategy": "stash_changes",
           "routing": {
@@ -530,9 +549,9 @@
             "via": "oficial"
           },
           "spec_ref": "AC-E03.2",
-          "status": "COMPLETED",
+          "status": "PENDING",
           "test_seam": {
-            "target": "file_exists('internal/redc/brand_swap.go')",
+            "target": "exit_code == 0",
             "type": "unit_test_gate"
           },
           "timeout_sec": 300,
@@ -545,7 +564,7 @@
           },
           "type": "script",
           "verification": {
-            "gate": "file_exists('internal/redc/brand_swap.go')"
+            "gate": "exit_code == 0"
           }
         },
         "script_ref": "lacuna_declarada",

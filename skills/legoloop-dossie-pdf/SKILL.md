@@ -109,3 +109,11 @@ Chrome roda com perfil temporário, apagado no fim, e com timeout de 90 s.
 - [ ] O usuário abriu o PDF e aprovou (Stop-Gate humano).
 
 Layout, paleta e os campos da ficha: `referencias/layout.md`.
+
+## Ordem dos scripts quando o verificador reprova
+
+O verificador reprova contrato ou cluster sem explicação na prosa. Refaça na ordem:
+
+1. `gerar_prosa_base.py --dag D --saida P --forcar`
+2. `completar_prosa.py --dag D --prosa P --gravar`
+3. `gerar_dossie.py --dag D --prosa P --saida PDF`

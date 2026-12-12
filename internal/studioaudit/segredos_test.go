@@ -25,7 +25,7 @@ func TestChecarSegredosAchaOsPadroesSemVazarOValor(t *testing.T) {
 		{"chave privada", "internal/app/k.go", "package app\n\nconst k = `" + chavePrivadaFalsa() + "`\n", "MIIBOgIBAAJBAKj34", "chave-privada"},
 		{"token github", "internal/app/t.go", "package app\n\nconst t = \"" + tokenFalso() + "\"\n", tokenFalso(), "token"},
 		{"senha literal", "cmd/server/main.go", "package main\n\nvar db = map[string]string{\"password\": \"" + senhaFalsa() + "\"}\n", senhaFalsa(), "senha-literal"},
-		{"chave aws", "web/app.js", "const k = 'AKIA" + "ABCDEFGHIJKLMNOP';\n", "AKIAABCDEFGHIJKLMNOP", "token"},
+		{"chave aws", "web/app.js", "const k = 'AKIA" + "ABCDEFGHIJKLMNOP';\n", "AKIA" + "ABCDEFGHIJKLMNOP", "token"},
 	}
 	for _, c := range casos {
 		dest := t.TempDir()

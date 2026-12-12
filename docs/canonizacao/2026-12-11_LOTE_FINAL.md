@@ -41,3 +41,11 @@
 - Termo proibido removido da skill `legoloop-swarm` (linha 20).
 - Provas: `go test ./...` com 104 de 104 pacotes sem falha; `gofmt` limpo; `go vet` limpo; `espinha verificar` rc=0; `fechar` dos 9 processos afetados rc=0.
 - Defeitos de DAG declarados nos dossiês e sem correção: canal-redc (n03), video-motion (n04 a n06), video-master (n01 a n05), gate do ai-motion-graphics n16. Cada um exige decisão de projeto do processo.
+
+## Correção dos 4 defeitos de DAG (2026-12-12)
+- canal-redc: comandos usam `${ORIGEM_CANAL}`, `${CANAL}`, `${TEMA}`, `${MARCA}`, `${COR}`; artefatos em `docs/channels/${CANAL}/`; status PENDING.
+- video-motion: n04 usa `preview`, n05 usa `bundle`, n06 usa `run`; a CLI não tem `typography`, `glass` nem `render`.
+- video-master: n01 usa `video-rea forensics`, n02 `video-rea curate`, n03 `video-motion preview`, n04 `video-motion run`, n05 `video-rea book --bundle`.
+- ai-motion-graphics n16: `context_out` declara `livro.json`, o mesmo arquivo do gate.
+- Prova: `go test` de migrar, golden, runner, fechar, espinha, dag e route2dag com ok; `fechar` dos 4 com sucesso.
+- Limite honesto: `preview`, `bundle`, `run` e `assets` da CLI gravam JSON de status, não vídeo real.

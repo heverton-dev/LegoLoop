@@ -1,6 +1,6 @@
 async function testGateway() {
   const url = "http://127.0.0.1:20128/v1/chat/completions";
-  const apiKey = "sk-4bc1e878b525f20a-qo8rt7-7ca55e91";
+  const apiKey = process.env.GATEWAY_KEY || "";
 
   const problematicTools = [
     {
