@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-listar",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-listar",
+      "comandos_cli": [
+        "legoloop legoloop-listar",
+        "/legoloop-listar"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o processo legoloop-listar",
     "etapas": [
@@ -7,75 +20,116 @@
       "e03",
       "e04",
       "e05",
-      "e06"
+      "e06",
+      "n01_e01",
+      "n02_e02",
+      "n03_e03",
+      "n04_e04",
+      "n05_e05",
+      "n06_e06"
     ]
   },
   "etapas": [
     {
-      "flag_cli": "--etapa e01",
       "id": "e01",
       "palavras_chave": [
         "e01"
       ],
-      "slash_command": "/listar-e01"
+      "slash_command": "/listar-e01",
+      "flag_cli": "--etapa e01"
     },
     {
-      "flag_cli": "--etapa e02",
       "id": "e02",
       "palavras_chave": [
         "e02"
       ],
-      "slash_command": "/listar-e02"
+      "slash_command": "/listar-e02",
+      "flag_cli": "--etapa e02"
     },
     {
-      "flag_cli": "--etapa e03",
       "id": "e03",
       "palavras_chave": [
         "e03"
       ],
-      "slash_command": "/listar-e03"
+      "slash_command": "/listar-e03",
+      "flag_cli": "--etapa e03"
     },
     {
-      "flag_cli": "--etapa e04",
       "id": "e04",
       "palavras_chave": [
         "e04"
       ],
-      "slash_command": "/listar-e04"
+      "slash_command": "/listar-e04",
+      "flag_cli": "--etapa e04"
     },
     {
-      "flag_cli": "--etapa e05",
       "id": "e05",
       "palavras_chave": [
         "e05"
       ],
-      "slash_command": "/listar-e05"
+      "slash_command": "/listar-e05",
+      "flag_cli": "--etapa e05"
     },
     {
-      "flag_cli": "--etapa e06",
       "id": "e06",
       "palavras_chave": [
         "e06"
       ],
-      "slash_command": "/listar-e06"
+      "slash_command": "/listar-e06",
+      "flag_cli": "--etapa e06"
+    },
+    {
+      "id": "n01_e01",
+      "palavras_chave": [
+        "e01"
+      ],
+      "slash_command": "/legoloop-listar-e01",
+      "flag_cli": "--etapa n01_e01"
+    },
+    {
+      "id": "n02_e02",
+      "palavras_chave": [
+        "e02"
+      ],
+      "slash_command": "/legoloop-listar-e02",
+      "flag_cli": "--etapa n02_e02"
+    },
+    {
+      "id": "n03_e03",
+      "palavras_chave": [
+        "e03"
+      ],
+      "slash_command": "/legoloop-listar-e03",
+      "flag_cli": "--etapa n03_e03"
+    },
+    {
+      "id": "n04_e04",
+      "palavras_chave": [
+        "e04"
+      ],
+      "slash_command": "/legoloop-listar-e04",
+      "flag_cli": "--etapa n04_e04"
+    },
+    {
+      "id": "n05_e05",
+      "palavras_chave": [
+        "e05"
+      ],
+      "slash_command": "/legoloop-listar-e05",
+      "flag_cli": "--etapa n05_e05"
+    },
+    {
+      "id": "n06_e06",
+      "palavras_chave": [
+        "e06"
+      ],
+      "slash_command": "/legoloop-listar-e06",
+      "flag_cli": "--etapa n06_e06"
     }
   ],
   "pontos_entrada": [
     "cli",
     "chat",
     "studio"
-  ],
-  "processo": "legoloop-listar",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": null,
-      "comandos_cli": [
-        "legoloop legoloop-listar",
-        "/legoloop-listar"
-      ],
-      "padrao_slug": "legoloop-listar",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

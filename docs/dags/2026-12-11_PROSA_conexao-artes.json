@@ -1,0 +1,246 @@
+{
+  "titulo": "Artes promocionais da Conexão Implantes explicadas nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 9 nós: o que recebe, o que dispara, como processa, qual script usa e o que entrega. Do briefing da campanha até a entrega e a retrospectiva.",
+  "comparado_com": "O Processo legoloop-artes-agnostico, que tira a marca do código. Este Processo nasceu para uma só marca, a Conexão Implantes, e guarda a produção em PSD com 3 pranchetas por peça.",
+  "cabecalho_direita": "LegoLoop · Artes da Conexão Implantes",
+  "clusters": {
+    "cluster_deterministic": "Equipe de scripts",
+    "cluster_human": "Equipe de aprovação humana"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "A equipe que só executa scripts Python. Cada nó roda um programa, lê os arquivos da etapa anterior e escreve o arquivo da etapa seguinte.",
+    "cluster_human": "Uma pessoa confirma os dados iniciais da campanha. Sem essa confirmação, o Processo não começa."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01EntrevistaIR@2.0.0": "O recibo da entrevista. Guarda os dados iniciais e as referências da campanha, já confirmados pela pessoa.",
+    "N02BriefingIR@2.0.0": "O recibo do briefing. Guarda o resultado do pré-voo de fontes, a planilha e a capa.",
+    "N03SelecaoAtivosIR@2.0.0": "O recibo da seleção de ativos. Guarda os produtos escolhidos na folha visual.",
+    "N04N03aAnatomiaArteIR@2.0.0": "O recibo da anatomia da arte. Guarda as plantas 9:16 e o índice de busca.",
+    "N05ConceitoIR@2.0.0": "O recibo do conceito. Guarda a rota visual escolhida entre as 3 propostas.",
+    "N06ArteFinalIR@2.0.0": "O recibo da produção. Guarda a auditoria dos PSDs e dos gates G01 a G22.",
+    "N07RefinamentoIR@2.0.0": "O recibo do refinamento. Guarda o PSD revisado, camada por camada.",
+    "N08ExportacaoEntregaIR@2.0.0": "O recibo da entrega. Guarda o manifesto e o PDF para a diretoria.",
+    "N09RetrospectivaProcessoIR@2.0.0": "O registro das lições e das métricas de auditoria da campanha."
+  },
+  "decisoes": [
+    {
+      "titulo": "Um PSD com 3 pranchetas por peça",
+      "texto": "Cada peça sai em um único PSD com 3 pranchetas. O refinamento e a entrega partem desse arquivo."
+    },
+    {
+      "titulo": "Gates G01 a G22 na produção",
+      "texto": "O nó de arte final audita a campanha com os gates G01 a G22. O resultado vai para o arquivo de auditoria."
+    },
+    {
+      "titulo": "Pessoa confirma antes de começar",
+      "texto": "O primeiro nó é uma parada humana. A pessoa confirma os dados iniciais e as referências antes de qualquer script rodar."
+    }
+  ],
+  "regras_globais": [
+    "Os nós rodam em ordem, um de cada vez.",
+    "Cada nó lê só o arquivo do nó anterior.",
+    "Cada script recebe a pasta do projeto como argumento."
+  ],
+  "limite": "A descrição do Processo cita paradas humanas P1 a P7, mas a DAG declara uma parada humana só, no nó n01. Os outros 8 nós são scripts com o gate exit_code igual a 0. Este dossiê não executou o Processo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Briefing",
+      "resumo": "Coleta os dados da campanha, roda o pré-voo de fontes e monta a planilha e a capa.",
+      "nos": ["n01_entrevista", "n02_briefing"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Ativos e conceito",
+      "resumo": "Seleciona os produtos, desmonta a anatomia da arte e propõe 3 rotas de conceito.",
+      "nos": ["n03_selecao_ativos", "n04_n03a_anatomia_arte", "n05_conceito"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Produção e refinamento",
+      "resumo": "Produz as artes em PSD e refina camada por camada.",
+      "nos": ["n06_arte_final", "n07_refinamento"]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Entrega e aprendizado",
+      "resumo": "Exporta as pranchetas, monta o PDF da diretoria e registra a retrospectiva.",
+      "nos": ["n08_exportacao_entrega", "n09_retrospectiva_processo"]
+    }
+  ],
+  "nos": {
+    "n01_entrevista": {
+      "leigo": "Uma pessoa informa os dados iniciais da campanha e as referências, e confirma que estão certos.",
+      "como": "O agente coleta as entradas pela linha de comando, pelo chat ou pelo Studio. A pessoa responde à pergunta de confirmação. O resultado vai para 00-briefing/inputs-entrevista.json.",
+      "aprofundando": "Este é o único nó com parada humana. Ele grava também as métricas de auditoria da entrevista na pasta 05-processo.",
+      "exemplo": {
+        "entra": "Os dados de uma campanha e as imagens de referência.",
+        "sai": "Um arquivo inputs-entrevista.json confirmado pela pessoa."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra as entradas.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "A entrevista alimenta o briefing com dados confirmados.",
+      "atencao": ["Sem resposta, o Processo fica parado."],
+      "regras": "Escreve só em 00-briefing e 05-processo.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_briefing": {
+      "leigo": "O sistema confere as fontes da campanha, reinterpreta o pedido e monta a planilha e a capa.",
+      "como": "O script lê inputs-entrevista.json, roda o pré-voo de fontes e a reinterpretação 0R, e grava 00-briefing/briefing.json.",
+      "aprofundando": "O nó usa as bibliotecas pillow e openpyxl, instaladas na hora pelo uv. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "O arquivo inputs-entrevista.json.",
+        "sai": "Um arquivo briefing.json, a planilha e a capa."
+      },
+      "motor": {
+        "faz": "Faz o pré-voo de fontes e gera o briefing.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_preparar-briefing.py",
+        "como": "Python rodado pelo uv, com pillow e openpyxl."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "O briefing sai de um script e de um arquivo, e não de uma conversa solta.",
+      "atencao": ["O gate confere o código de saída. Ele não julga o conteúdo do briefing."],
+      "regras": "Escreve só em 00-briefing.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_selecao_ativos": {
+      "leigo": "O sistema monta uma folha visual com os produtos, uma sugestão técnica e um destaque verde.",
+      "como": "O script lê briefing.json, gera a folha de ativos e grava 01-selecao-ativos/selecao-produtos.json.",
+      "aprofundando": "A folha serve para a pessoa escolher os produtos que aparecem na campanha.",
+      "exemplo": {
+        "entra": "O arquivo briefing.json.",
+        "sai": "A folha visual e o arquivo selecao-produtos.json."
+      },
+      "motor": {
+        "faz": "Gera a folha visual de seleção de ativos.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-folha-ativos.py",
+        "como": "Python rodado pelo uv, com pillow e openpyxl."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "A seleção de produtos fica registrada em um arquivo.",
+      "atencao": ["O gate confere o código de saída. A escolha do produto continua humana."],
+      "regras": "Escreve só em 01-selecao-ativos.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_n03a_anatomia_arte": {
+      "leigo": "O sistema desmonta uma arte pronta em plantas, para entender onde cada elemento fica.",
+      "como": "O script lê o briefing e a seleção de produtos, gera plantas 9:16 e um índice de busca FTS5, e grava 02-conceito/anatomia-aprovada.json.",
+      "aprofundando": "O nó usa pillow e numpy. É a engenharia reversa da anatomia da arte.",
+      "exemplo": {
+        "entra": "Os arquivos briefing.json e selecao-produtos.json.",
+        "sai": "As plantas 9:16 e o arquivo anatomia-aprovada.json."
+      },
+      "motor": {
+        "faz": "Gera as plantas da anatomia e o índice FTS5.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-06_anatomia-arte.py",
+        "como": "Python rodado pelo uv, com pillow e numpy."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "A anatomia da arte vira um dado pesquisável.",
+      "atencao": ["O nome do arquivo de saída diz aprovada, mas o gate só confere o código de saída."],
+      "regras": "Escreve só em 02-conceito.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_conceito": {
+      "leigo": "O sistema propõe 3 rotas visuais e monta uma prancha para comparar.",
+      "como": "O script lê o briefing, a seleção e a anatomia, gera a prévia do conceito com 3 rotas via PhotoCraft e grava 02-conceito/rota-escolhida.json.",
+      "aprofundando": "O limite de tempo deste nó é de 600 segundos, o dobro dos nós simples.",
+      "exemplo": {
+        "entra": "Os arquivos briefing.json, selecao-produtos.json e anatomia-aprovada.json.",
+        "sai": "A prancha comparativa e o arquivo rota-escolhida.json."
+      },
+      "motor": {
+        "faz": "Gera a prévia do conceito com 3 rotas.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_gerar-previa-conceito.py",
+        "como": "Python rodado pelo uv, com pillow e openpyxl."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "As 3 rotas ficam lado a lado numa só prancha.",
+      "atencao": ["O gate confere o código de saída. A escolha da rota é uma decisão humana."],
+      "regras": "Escreve só em 02-conceito.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_arte_final": {
+      "leigo": "O sistema produz a capa e as peças promocionais em PSD e audita o resultado.",
+      "como": "O script lê o briefing, a seleção e a rota escolhida, monta o PSD com 3 pranchetas por peça, aplica os gates G01 a G22 e grava 03-producao/auditoria-campanha.json.",
+      "aprofundando": "É o nó mais longo. O limite de tempo é de 900 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos briefing.json, selecao-produtos.json e rota-escolhida.json.",
+        "sai": "Os PSDs e o arquivo auditoria-campanha.json."
+      },
+      "motor": {
+        "faz": "Produz os PSDs e roda os gates G01 a G22.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_produzir-campanha.py",
+        "como": "Python rodado pelo uv, com pillow e openpyxl."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "A produção e a auditoria acontecem no mesmo nó.",
+      "atencao": ["O gate do nó confere o código de saída do script."],
+      "regras": "Escreve só em 03-producao.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_refinamento": {
+      "leigo": "O sistema refina a arte camada por camada e mostra uma prancha de antes e depois.",
+      "como": "O script lê auditoria-campanha.json, refina o PSD e grava 03-producao/psd-revisado.json.",
+      "aprofundando": "A prancha de antes e depois deixa a pessoa ver o que mudou em cada camada.",
+      "exemplo": {
+        "entra": "O arquivo auditoria-campanha.json.",
+        "sai": "O PSD revisado e a prancha de antes e depois."
+      },
+      "motor": {
+        "faz": "Refina as camadas e compara antes e depois.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_refinar-e-comparar.py",
+        "como": "Python rodado pelo uv, com pillow e openpyxl."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "O refinamento deixa um registro visual do que mudou.",
+      "atencao": ["O gate confere o código de saída. A pessoa decide se o refinamento basta."],
+      "regras": "Escreve só em 03-producao.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_exportacao_entrega": {
+      "leigo": "O sistema exporta as pranchetas, monta o storyboard ampliado e gera o PDF de 7 páginas para a diretoria.",
+      "como": "O script lê psd-revisado.json, exporta as pranchetas em PNG e JPG com qualidade 90 e grava o manifesto de entrega e 04-entrega/apresentacao-diretoria.pdf.",
+      "aprofundando": "A entrega sai por versão e por formato. O manifesto leva a data da execução no nome.",
+      "exemplo": {
+        "entra": "O arquivo psd-revisado.json.",
+        "sai": "As pranchetas em PNG e JPG, o manifesto e o PDF da diretoria."
+      },
+      "motor": {
+        "faz": "Exporta as pranchetas e monta o PDF executivo.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_empacotar-entrega.py",
+        "como": "Python rodado pelo uv, com pillow e openpyxl."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "A entrega reúne arquivos e PDF num só nó.",
+      "atencao": ["O gate confere o código de saída. Nenhuma pessoa aprova a entrega dentro da DAG."],
+      "regras": "Escreve só em 04-entrega.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_retrospectiva_processo": {
+      "leigo": "O sistema registra o que a campanha ensinou e as métricas da auditoria.",
+      "como": "O script lê o manifesto de entrega e grava a retrospectiva, as métricas em JSON e o relatório de métricas em Markdown na pasta 05-processo.",
+      "aprofundando": "Os 3 arquivos levam a data da execução no nome.",
+      "exemplo": {
+        "entra": "O manifesto de entrega.",
+        "sai": "A retrospectiva, as métricas de auditoria e o relatório."
+      },
+      "motor": {
+        "faz": "Grava a retrospectiva e as métricas de auditoria.",
+        "onde": "skills/legoloop-conexao-artes/scripts/2026-12-05_retrospectiva-processo.py",
+        "como": "Python rodado pelo uv."
+      },
+      "gate": "O script termina com exit_code igual a 0.",
+      "atual": "A retrospectiva faz parte do Processo e não fica opcional.",
+      "atencao": ["O gate confere o código de saída. Ele não avalia a qualidade das lições."],
+      "regras": "Escreve só em 05-processo.",
+      "linters": "Nenhum linter declarado."
+    }
+  }
+}

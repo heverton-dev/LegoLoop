@@ -1,0 +1,1 @@
+erro: compor: processo não encontrado: O processo legoloop-artes-landing não existe no cofre C:\Users\trcnologia\.aidd\canonical. Veja os processos com legoloop listar.

@@ -1,44 +1,12 @@
 {
   "schema_version": "triagem.v1",
   "processo": "legoloop-studio-apps",
-  "criterio_ambiguidade": {
-    "descricao": "Classificacao para o Macroprocesso composto legoloop-studio-apps, modo automacao",
-    "etapas": [
-      "n00_confirmar_modo",
-      "n01_browser_automation",
-      "n02_studio_discovery",
-      "n03_studio_creator",
-      "n04_gate_architect",
-      "n05_auditoria_uiux",
-      "n06_auditoria_ciber",
-      "n07_auditoria_estresse",
-      "n07b_caderno_auditoria",
-      "n08_studio_deploy",
-      "n09_smoke_producao",
-      "n10_catalogo"
-    ]
-  },
-  "etapas": [
-    {"id": "n00_confirmar_modo", "flag_cli": "studio-apps confirmar", "palavras_chave": ["confirmar modo", "modo automacao", "modo.json"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n01_browser_automation", "flag_cli": "browser-automation verificar", "palavras_chave": ["conta google", "chrome 9222", "sessao navegador"], "slash_command": "/legoloop-browser-automation"},
-    {"id": "n02_studio_discovery", "flag_cli": "studio-discovery", "palavras_chave": ["nova onda studio", "descoberta top 10", "wave_manifest"], "slash_command": "/legoloop-studio-discovery"},
-    {"id": "n03_studio_creator", "flag_cli": "studio-creator", "palavras_chave": ["criar apps studio", "fabricar onda", "para-deploy"], "slash_command": "/legoloop-studio-creator"},
-    {"id": "n04_gate_architect", "flag_cli": "studio-architect gate", "palavras_chave": ["gate do architect", "quality gate", "gate.json"], "slash_command": "/legoloop-studio-architect"},
-    {"id": "n05_auditoria_uiux", "flag_cli": "studio-audit uiux", "palavras_chave": ["auditoria uiux", "contraste aaa", "auditoria_uiux"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n06_auditoria_ciber", "flag_cli": "studio-audit ciber", "palavras_chave": ["auditoria ciber", "seguranca do pacote", "auditoria_ciber"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n07_auditoria_estresse", "flag_cli": "studio-audit estresse", "palavras_chave": ["auditoria estresse", "carga e reinicio", "auditoria_estresse"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n07b_caderno_auditoria", "flag_cli": "studio-caderno gerar", "palavras_chave": ["caderno de auditoria", "caderno antes do deploy", "caderno_receipt"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n08_studio_deploy", "flag_cli": "studio-deploy", "palavras_chave": ["deploy studio", "publicar producao", "em-producao"], "slash_command": "/legoloop-studio-deploy"},
-    {"id": "n09_smoke_producao", "flag_cli": "studio-deploy smoke", "palavras_chave": ["smoke test", "smoke producao", "smoke_receipt"], "slash_command": "/legoloop-studio-apps"},
-    {"id": "n10_catalogo", "flag_cli": "studio-catalogo registrar", "palavras_chave": ["catalogo local", "registrar catalogo", "catalogo_suite"], "slash_command": "/legoloop-studio-apps"}
-  ],
-  "pontos_entrada": [
-    "cli:legoloop run processos/legoloop-studio-apps/dag.json",
-    "chat:/legoloop-studio-apps",
-    "studio:Studio Apps"
-  ],
   "regras_deterministicas": [
     {
+      "padrao_slug": "legoloop-studio-apps",
+      "comandos_cli": [
+        "/legoloop-studio-apps"
+      ],
       "artefatos_ativos": [
         "MODO.json",
         "BROWSER_SESSION.json",
@@ -54,11 +22,270 @@
         "SMOKE_RECEIPT.json",
         "CATALOGO_SUITE.json"
       ],
-      "comandos_cli": [
-        "/legoloop-studio-apps"
-      ],
-      "padrao_slug": "legoloop-studio-apps",
       "prioridade": 100
     }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Macroprocesso composto legoloop-studio-apps, modo automacao",
+    "etapas": [
+      "n00_confirmar_modo",
+      "n01_browser_automation",
+      "n02_studio_discovery",
+      "n03_studio_creator",
+      "n04_gate_architect",
+      "n05_auditoria_uiux",
+      "n06_auditoria_ciber",
+      "n07_auditoria_estresse",
+      "n07b_caderno_auditoria",
+      "n08_studio_deploy",
+      "n09_smoke_producao",
+      "n10_catalogo",
+      "n01_confirmar_modo",
+      "n02_browser_automation",
+      "n03_studio_discovery",
+      "n04_studio_creator",
+      "n05_gate_architect",
+      "n06_auditoria_uiux",
+      "n07_auditoria_ciber",
+      "n08_auditoria_estresse",
+      "n09_n07b_caderno_auditoria",
+      "n10_studio_deploy",
+      "n11_smoke_producao",
+      "n12_catalogo"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n00_confirmar_modo",
+      "palavras_chave": [
+        "confirmar modo",
+        "modo automacao",
+        "modo.json"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-apps confirmar"
+    },
+    {
+      "id": "n01_browser_automation",
+      "palavras_chave": [
+        "conta google",
+        "chrome 9222",
+        "sessao navegador"
+      ],
+      "slash_command": "/legoloop-browser-automation",
+      "flag_cli": "browser-automation verificar"
+    },
+    {
+      "id": "n02_studio_discovery",
+      "palavras_chave": [
+        "nova onda studio",
+        "descoberta top 10",
+        "wave_manifest"
+      ],
+      "slash_command": "/legoloop-studio-discovery",
+      "flag_cli": "studio-discovery"
+    },
+    {
+      "id": "n03_studio_creator",
+      "palavras_chave": [
+        "criar apps studio",
+        "fabricar onda",
+        "para-deploy"
+      ],
+      "slash_command": "/legoloop-studio-creator",
+      "flag_cli": "studio-creator"
+    },
+    {
+      "id": "n04_gate_architect",
+      "palavras_chave": [
+        "gate do architect",
+        "quality gate",
+        "gate.json"
+      ],
+      "slash_command": "/legoloop-studio-architect",
+      "flag_cli": "studio-architect gate"
+    },
+    {
+      "id": "n05_auditoria_uiux",
+      "palavras_chave": [
+        "auditoria uiux",
+        "contraste aaa",
+        "auditoria_uiux"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-audit uiux"
+    },
+    {
+      "id": "n06_auditoria_ciber",
+      "palavras_chave": [
+        "auditoria ciber",
+        "seguranca do pacote",
+        "auditoria_ciber"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-audit ciber"
+    },
+    {
+      "id": "n07_auditoria_estresse",
+      "palavras_chave": [
+        "auditoria estresse",
+        "carga e reinicio",
+        "auditoria_estresse"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-audit estresse"
+    },
+    {
+      "id": "n07b_caderno_auditoria",
+      "palavras_chave": [
+        "caderno de auditoria",
+        "caderno antes do deploy",
+        "caderno_receipt"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-caderno gerar"
+    },
+    {
+      "id": "n08_studio_deploy",
+      "palavras_chave": [
+        "deploy studio",
+        "publicar producao",
+        "em-producao"
+      ],
+      "slash_command": "/legoloop-studio-deploy",
+      "flag_cli": "studio-deploy"
+    },
+    {
+      "id": "n09_smoke_producao",
+      "palavras_chave": [
+        "smoke test",
+        "smoke producao",
+        "smoke_receipt"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-deploy smoke"
+    },
+    {
+      "id": "n10_catalogo",
+      "palavras_chave": [
+        "catalogo local",
+        "registrar catalogo",
+        "catalogo_suite"
+      ],
+      "slash_command": "/legoloop-studio-apps",
+      "flag_cli": "studio-catalogo registrar"
+    },
+    {
+      "id": "n01_confirmar_modo",
+      "palavras_chave": [
+        "confirmar modo",
+        "confirmar-modo"
+      ],
+      "slash_command": "/legoloop-studio-apps-confirmar-modo",
+      "flag_cli": "--etapa n01_confirmar_modo"
+    },
+    {
+      "id": "n02_browser_automation",
+      "palavras_chave": [
+        "browser automation",
+        "browser-automation"
+      ],
+      "slash_command": "/legoloop-studio-apps-browser-automation",
+      "flag_cli": "--etapa n02_browser_automation"
+    },
+    {
+      "id": "n03_studio_discovery",
+      "palavras_chave": [
+        "studio discovery",
+        "studio-discovery"
+      ],
+      "slash_command": "/legoloop-studio-apps-studio-discovery",
+      "flag_cli": "--etapa n03_studio_discovery"
+    },
+    {
+      "id": "n04_studio_creator",
+      "palavras_chave": [
+        "studio creator",
+        "studio-creator"
+      ],
+      "slash_command": "/legoloop-studio-apps-studio-creator",
+      "flag_cli": "--etapa n04_studio_creator"
+    },
+    {
+      "id": "n05_gate_architect",
+      "palavras_chave": [
+        "gate architect",
+        "gate-architect"
+      ],
+      "slash_command": "/legoloop-studio-apps-gate-architect",
+      "flag_cli": "--etapa n05_gate_architect"
+    },
+    {
+      "id": "n06_auditoria_uiux",
+      "palavras_chave": [
+        "auditoria uiux",
+        "auditoria-uiux"
+      ],
+      "slash_command": "/legoloop-studio-apps-auditoria-uiux",
+      "flag_cli": "--etapa n06_auditoria_uiux"
+    },
+    {
+      "id": "n07_auditoria_ciber",
+      "palavras_chave": [
+        "auditoria ciber",
+        "auditoria-ciber"
+      ],
+      "slash_command": "/legoloop-studio-apps-auditoria-ciber",
+      "flag_cli": "--etapa n07_auditoria_ciber"
+    },
+    {
+      "id": "n08_auditoria_estresse",
+      "palavras_chave": [
+        "auditoria estresse",
+        "auditoria-estresse"
+      ],
+      "slash_command": "/legoloop-studio-apps-auditoria-estresse",
+      "flag_cli": "--etapa n08_auditoria_estresse"
+    },
+    {
+      "id": "n09_n07b_caderno_auditoria",
+      "palavras_chave": [
+        "n07b caderno auditoria",
+        "n07b-caderno-auditoria"
+      ],
+      "slash_command": "/legoloop-studio-apps-n07b-caderno-auditoria",
+      "flag_cli": "--etapa n09_n07b_caderno_auditoria"
+    },
+    {
+      "id": "n10_studio_deploy",
+      "palavras_chave": [
+        "studio deploy",
+        "studio-deploy"
+      ],
+      "slash_command": "/legoloop-studio-apps-studio-deploy",
+      "flag_cli": "--etapa n10_studio_deploy"
+    },
+    {
+      "id": "n11_smoke_producao",
+      "palavras_chave": [
+        "smoke producao",
+        "smoke-producao"
+      ],
+      "slash_command": "/legoloop-studio-apps-smoke-producao",
+      "flag_cli": "--etapa n11_smoke_producao"
+    },
+    {
+      "id": "n12_catalogo",
+      "palavras_chave": [
+        "catalogo"
+      ],
+      "slash_command": "/legoloop-studio-apps-catalogo",
+      "flag_cli": "--etapa n12_catalogo"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop run processos/legoloop-studio-apps/dag.json",
+    "chat:/legoloop-studio-apps",
+    "studio:Studio Apps"
   ]
 }

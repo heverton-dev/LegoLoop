@@ -44,3 +44,10 @@ legoloop studio-discovery executar --dir "<dir_onda>" --alvo local --json
 - `wave_manifest.json` (`wave_manifest.v1`): gravado atomicamente com identidade normalizada (`Studio <Palavra>`, `studio-<palavra>`, `studio_<palavra>_session`, `studio-<palavra>.zip`), categoria de palavra única (`AC-CAT-001`), cores sem colisão com contraste sRGB WCAG AAA `>= 7.0` (`AC-PALETTE-LOCK-001`) e sub-lotes de no máximo 5 especificações mais 1 sub-lote isolado para o bastão de handoff (`AC-BATCH-001`).
 - `DISCOVERY_RECEIPT.json` (`discovery_receipt.v1`): recibo da auditoria binária (`codigo_saida: 0` se aprovado; `1` com `ErrAuditoriaReprovada` se houver violações em contagem `N+1`, nomes, taxonomia, contraste, colisão de paleta ou chaves extras fora das 12 chaves permitidas de `studio-app.json` em `AC-MANIFEST-001`).
 - Nunca gera código-fonte de aplicações (responsabilidade exclusiva de `legoloop-studio-creator`) nem burla login, 2FA ou CAPTCHA do Google.
+
+## Nós do processo
+
+- n01_planejar_onda (Preparação da onda e verificação opcional de sessão Chrome 9222 via legoloop-browser-automation), script. Gate: `exit_code == 0`.
+- n02_ranquear_candidatos (Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para Top 10), script. Gate: `exit_code == 0`.
+- n03_gerar_manifesto_onda (Geração atômica de wave_manifest.json com taxonomia AC-TAXONOMY-001, cores sRGB AAA e sub-lotes seguros), script. Gate: `exit_code == 0`.
+- n04_auditar_lote (Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json), script. Gate: `exit_code == 0`.

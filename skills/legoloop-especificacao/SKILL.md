@@ -67,3 +67,8 @@ legoloop espinha verificar
 - [ ] O DAG do processo passa com exit code 0 em `legoloop validate`.
 - [ ] Registro da espinha verificado com exit code 0 em `legoloop espinha verificar`.
 - [ ] Stop-Gate 02 de aprovação humana registrado formalmente.
+
+## Nós do processo
+
+- gerar_spec (Geração da SPEC formal pelo comando legoloop fabricar spec a partir da INTENT aprovada), script. Gate: `exit_code == 0`.
+- stop_gate_02 (Stop-Gate 02 humano de validação e aprovação da SPEC), parada humana. Gate: `prompt('Aprovar a SPEC gerada em docs/specs/${DATA}_SPEC_${TEMA}.md?')`.

@@ -1,0 +1,259 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O processo mega pipeline explicado nó a nó</title><style>
+@page { size: A4; margin: 20mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #0F172A; margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8pt; background: #F1F5F9; padding: 0 3px; border-radius: 3px; color: #0B534C; word-break: break-all; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; color: #0F172A; }
+h2 { font-size: 16pt; margin: 0 0 4px; color: #0F172A; }
+h3 { font-size: 11pt; margin: 12px 0 4px; color: #0B534C; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; color: #0B534C; font-weight: 700; text-transform: uppercase; }
+.sub { color: #475569; font-size: 10pt; margin: 0 0 12px; }
+.cover { page-break-after: always; padding-top: 30mm; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 20pt; color: #0B534C; line-height: 1.1; }
+.kpi span { font-size: 8pt; color: #475569; }
+.meta { font-size: 8.2pt; color: #475569; margin-top: 14px; }
+.box { background: #EAF4F2; border: 1px solid #0B534C33; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.sec { page-break-before: always; }
+.fase { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0B534C; }
+.no { break-inside: avoid; border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 11px; overflow: hidden; }
+.nh { background: #0F172A; color: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.nh .id { background: #99F6E4; color: #0F172A; font-weight: 700; font-size: 8.5pt; padding: 1px 7px; border-radius: 10px; }
+.nh .nn { font-weight: 600; font-size: 10pt; flex: 1; }
+.nh .tp { font-size: 7.5pt; color: #CBD5E1; }
+.nh .tp.hum { color: #99F6E4; font-weight: 700; }
+.cl { background: #F1F5F9; font-size: 7.8pt; color: #475569; padding: 3px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th { width: 17%; text-align: left; vertical-align: top; font-size: 7.2pt; color: #0B534C; text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px 3px 9px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+td { vertical-align: top; padding: 3px 9px 3px 6px; border-top: 1px solid #E2E8F0; }
+tr.att td, tr.att th { background: #FFF7E6; color: #5B3A00; }
+tr.att th { color: #7A4E00; }
+tr.leigo td, tr.leigo th { background: #EAF4F2; }
+tr.prof td, tr.prof th { background: #F1F5F9; }
+.gt { font-weight: 600; }
+.gl { color: #0B534C; font-style: italic; font-size: 7.8pt; }
+.tb th { width: auto; text-transform: none; font-size: 8pt; }
+.tb td { font-size: 8.4pt; }
+.diag { break-inside: avoid; }
+ul { margin: 4px 0 4px 16px; padding: 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<div class="cover"><div class="eyebrow">Lego Loop · Dossiê de processo · LegoLoop</div><h1>O processo mega pipeline explicado nó a nó</h1>
+<p class="sub">Para cada um dos 7 <span class="gt">nós</span> <span class="gl">(uma etapa do processo, uma caixa do mapa)</span>: o que recebe, como roda, qual <span class="gt">gate</span> <span class="gl">(porteira: condição que precisa ser verdadeira para o nó contar como pronto)</span> vale e o que entrega. Só com o que está escrito na <span class="gt">DAG</span> <span class="gl">(mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás)</span>.</p><div class="kpis">
+<div class="kpi"><b>7</b><span>nós no grafo</span></div>
+<div class="kpi"><b>2</b><span>clusters declarados</span></div>
+<div class="kpi"><b>7</b><span>contratos IR</span></div>
+<div class="kpi"><b>0</b><span>paradas humanas</span></div>
+<div class="kpi"><b>0</b><span>nós de grupo de agentes</span></div>
+<div class="kpi"><b>1 de 7</b><span>nós com script declarado</span></div>
+</div>
+<div class="box"><b>Como este documento foi escrito.</b> Cada termo técnico é explicado na primeira vez que aparece, em itálico e entre parênteses, e todos reaparecem no glossário final. Cada ficha começa com uma frase em linguagem comum e termina com um bloco “Aprofundando” para quem quer o detalhe técnico.</div>
+<p class="meta">Fonte: <code>pipeline.dag.json</code> · <span class="gt">SHA-256</span> <span class="gl">(tipo de hash muito seguro, usado como selo de integridade)</span> <code>8a9008e4a500025f57b219e9e17915218197465c2492421c4391577ea7d8ec4a</code><br>Gerado em 2026-12-11 23:43 UTC · Sem comparação: primeiro desenho canônico deste processo.</p></div>
+<div class="sec" style="page-break-before:auto"><div class="eyebrow">SEÇÃO 01 · COMO LER</div><h2>Os campos de cada nó</h2>
+<p class="sub">Todo nó tem a mesma ficha. Assim você compara um nó com outro sem reaprender o formato.</p><table class="tb">
+<tr><th>Em uma frase</th><td>O nó explicado em linguagem comum, para qualquer leitor.</td></tr>
+<tr><th>O que recebe</th><td>Os arquivos de entrada e o <span class="gt">contrato</span> <span class="gl">(formato combinado de um arquivo que passa de um nó ao outro)</span> que eles precisam cumprir.</td></tr>
+<tr><th>Gatilho</th><td>O evento que inicia o nó: o fim das dependências ou a ação humana.</td></tr>
+<tr><th>Como processa</th><td>O trabalho do nó, em palavras simples.</td></tr>
+<tr><th>Dependências</th><td>Os nós que precisam terminar antes.</td></tr>
+<tr><th>Motor</th><td>O <span class="gt">motor</span> <span class="gl">(quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa)</span> é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.</td></tr>
+<tr><th>Regras e validações</th><td>Contrato, <span class="gt">limite de tempo</span> <span class="gl">(tempo máximo que um nó pode levar antes de ser interrompido)</span>, tentativas e o que acontece na falha.</td></tr>
+<tr><th>Linters</th><td>Cada <span class="gt">linter</span> <span class="gl">(verificador automático de forma, que aponta erros sem executar o trabalho)</span> é um verificador automático de forma. Se a DAG não declara nenhum, o campo diz isso.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate é a condição que precisa ser verdadeira para o nó contar como pronto.</td></tr>
+<tr><th>O que entrega</th><td>Os arquivos de saída e o contrato que eles cumprem.</td></tr>
+<tr><th>Exemplo</th><td>Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.</td></tr>
+<tr><th>No processo atual</th><td>Como esse nó existe hoje.</td></tr>
+<tr><th>Aprofundando</th><td>O detalhe técnico para quem quer ir além da explicação comum.</td></tr>
+<tr><th>Atenção</th><td>Pontos que pedem decisão ou correção antes de implementar.</td></tr>
+</table><h3>Regras que valem para todos os nós</h3><ul>
+<li>O processo tem 7 nós e nenhuma <span class="gt">parada humana</span> <span class="gl">(ponto em que o processo para e espera uma pessoa decidir)</span>.</li>
+<li>Cada nó grava o arquivo que declara antes de liberar o próximo: docs/intents/${DATA}_INTENT_${TEMA}.md, DESIGN.md, docs/specs/${DATA}_SPEC_${TEMA}.md, docs/reports/SWARM_RUN_REPORT.json.</li>
+</ul>
+</div>
+<div class="sec diag"><div class="eyebrow">SEÇÃO 01 · MAPA DO PROCESSO</div><h2>O grafo inteiro numa página</h2>
+<p class="sub">Cada caixa é um nó. As linhas mostram quem precisa terminar antes de quem. Os nós na mesma linha horizontal podem rodar ao mesmo tempo.</p>
+<svg viewBox="0 0 720 344" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:205mm;font-family:Segoe UI,Arial,sans-serif"><line x1="360.0" y1="68.0" x2="360.0" y2="82.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="360.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="360.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="236.0" x2="360.0" y2="250.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="360.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><rect x="294.0" y="40" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="52" font-size="8" font-weight="700" fill="#0F172A">n01</text><text x="299.0" y="63" font-size="6.6" fill="#334155">Concepção &amp; Alinhamento Socrático</text><rect x="294.0" y="82" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="94" font-size="8" font-weight="700" fill="#0F172A">n02</text><text x="299.0" y="105" font-size="6.6" fill="#334155">Design Pass &amp; Direção Visual</text><rect x="294.0" y="124" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n03</text><text x="299.0" y="147" font-size="6.6" fill="#334155">Tríade de Especificação &amp; Rota</text><rect x="294.0" y="166" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="178" font-size="8" font-weight="700" fill="#0F172A">n04</text><text x="299.0" y="189" font-size="6.6" fill="#334155">Orquestração Swarm por Nível Top…</text><rect x="294.0" y="208" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n05</text><text x="299.0" y="231" font-size="6.6" fill="#334155">Construção TDD por Épico</text><rect x="294.0" y="250" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="262" font-size="8" font-weight="700" fill="#0F172A">n06</text><text x="299.0" y="273" font-size="6.6" fill="#334155">Homologação E2E &amp; Auditoria Full…</text><rect x="294.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n07</text><text x="299.0" y="315" font-size="6.6" fill="#334155">Fechamento Canônico Universal</text><rect x="10" y="12" width="14" height="10" rx="2" fill="#99F6E4" stroke="#0B534C"/><text x="29" y="21" font-size="8" fill="#334155">Parada humana</text><rect x="97" y="12" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A"/><text x="116" y="21" font-size="8" fill="#334155">Grupo de agentes de IA</text><rect x="224" y="12" width="14" height="10" rx="2" fill="#E2E8F0" stroke="#475569"/><text x="243" y="21" font-size="8" fill="#334155">Script ou regra do orquestrador</text></svg>
+</div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · QUEM FAZ O QUÊ</div><h2>Os clusters e seus especialistas</h2>
+<p class="sub">Um <span class="gt">cluster</span> <span class="gl">(equipe de especialistas dedicada a um tema)</span> é uma equipe de <span class="gt">agentes</span> <span class="gl">(programa de IA que lê, decide e age dentro de limites definidos)</span> de IA dedicada a um tema. Cada nó de <span class="gt">grupo de agentes</span> <span class="gl">(nó executado por um líder e seus especialistas de IA)</span> chama o cluster certo. Abaixo, o que cada equipe faz e o que cada <span class="gt">especialista</span> <span class="gl">(agente de IA treinado em uma tarefa estreita)</span> faz dentro dela.</p><table class="tb"><tr><th>Cluster</th><th>O que faz</th><th>Líder e especialistas</th></tr>
+<tr><td><b>Agentic</b></td><td>Execução agêntica em contexto estéril.</td><td><b><span class="gt">Líder</span> <span class="gl">(o agente que coordena o cluster e responde pelo resultado)</span></b> <code>sterile_agent</code></td></tr>
+<tr><td><b>Deterministic</b></td><td>Execução determinística sem LLM.</td><td><b>Líder</b> <code>deterministic_runner</code></td></tr>
+</table></div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · CONTRATOS IR</div><h2>Os 7 contratos e quem os produz</h2>
+<p class="sub">Um contrato é o formato combinado de um arquivo. Quando vários nós escrevem o mesmo contrato, fica difícil saber quem é o dono do dado.</p><table class="tb"><tr><th>Contrato</th><th>O que é</th><th>Campos obrigatórios</th><th>Nós que produzem</th></tr>
+<tr><td><code>N01L1ConcepcaoIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n01</td></tr>
+<tr><td><code>N02L2DesignIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n02</td></tr>
+<tr><td><code>N03L3TriadeIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n03</td></tr>
+<tr><td><code>N04L3bSwarmIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n04</td></tr>
+<tr><td><code>N05L4TddIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n05</td></tr>
+<tr><td><code>N06L5HomologueIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n06</td></tr>
+<tr><td><code>N07L6FecharCanonicoIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n07</td></tr>
+</table></div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 1</div><h2>Concepção &amp; Alinhamento Socrático</h2><div class="sub" style="margin:0">Concepção &amp; Alinhamento Socrático.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n01</span><span class="nn">Concepção &amp; Alinhamento Socrático</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N01L1ConcepcaoIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Concepção &amp; Alinhamento Socrático.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: <code>docs/specs/</code>.</td></tr>
+<tr><th>Gatilho</th><td>É o primeiro nó. Começa quando você inicia a rodada e, por ser parada humana, espera a confirmação.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando legoloop fabricar entrevista. Lê docs/specs/. Grava docs/intents/${DATA}_INTENT_${TEMA}.md.</td></tr>
+<tr><th>Dependências</th><td>nenhuma</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> <span class="gt">Script</span> <span class="gl">(programa fixo que repete sempre os mesmos passos)</span> <code>legoloop fabricar entrevista</code>.<br><b>O que faz:</b> Concepção &amp; Alinhamento Socrático.<br><b>Onde vive:</b> Comando legoloop fabricar entrevista.<br><b>Como entrega:</b> Grava <code>docs/intents/${DATA}_INTENT_${TEMA}.md</code> e o <span class="gt">orquestrador</span> <span class="gl">(o programa que conduz o processo, chama cada nó e guarda o estado)</span> confere o contrato <code>N01L1ConcepcaoIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: <span class="gt">esquema JSON</span> <span class="gl">(modelo que diz quais campos um arquivo precisa ter)</span> mais regras de significado do contrato. <span class="gt">Invariantes</span> <span class="gl">(regra que precisa ser verdadeira sempre, sem exceção)</span> de <code>N01L1ConcepcaoIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve docs/intents/${DATA}_INTENT_${TEMA}.md.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/intents/${DATA}_INTENT_${TEMA}.md&#x27;).<br><code>file_exists(&#x27;docs/intents/${DATA}_INTENT_${TEMA}.md&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/intents/${DATA}_INTENT_${TEMA}.md</code>. Contrato <code>N01L1ConcepcaoIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/specs/.<br><b>Sai:</b> Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n01_l1_concepcao do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Este nó não depende de outro nó. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 2</div><h2>Design Pass &amp; Direção Visual</h2><div class="sub" style="margin:0">Design Pass &amp; Direção Visual.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n02</span><span class="nn">Design Pass &amp; Direção Visual</span><span class="tp ">skill</span></div>
+<div class="cl">Cluster: Agentic · Contrato de saída: <code>N02L2DesignIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Design Pass &amp; Direção Visual.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N01L1ConcepcaoIR@1.0.0</code>. Arquivos: <code>docs/intents/${DATA}_INTENT_${TEMA}.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência skills/impeccable. Lê docs/intents/${DATA}_INTENT_${TEMA}.md. Grava DESIGN.md.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Concepção &amp; Alinhamento Socrático</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>impeccable</code>.<br><b>O que faz:</b> Design Pass &amp; Direção Visual.<br><b>Onde vive:</b> Nó do tipo skill.<br><b>Como entrega:</b> Grava <code>DESIGN.md</code> e o orquestrador confere o contrato <code>N02L2DesignIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N02L2DesignIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve DESIGN.md.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;DESIGN.md&#x27;).<br><code>file_exists(&#x27;DESIGN.md&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>DESIGN.md</code>. Contrato <code>N02L2DesignIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md.<br><b>Sai:</b> Os arquivos DESIGN.md.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n02_l2_design do processo, do tipo skill.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n01_l1_concepcao. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 3</div><h2>Tríade de Especificação &amp; Rota</h2><div class="sub" style="margin:0">Tríade de Especificação &amp; Rota.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n03</span><span class="nn">Tríade de Especificação &amp; Rota</span><span class="tp ">skill</span></div>
+<div class="cl">Cluster: Agentic · Contrato de saída: <code>N03L3TriadeIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Tríade de Especificação &amp; Rota.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N02L2DesignIR@1.0.0</code>. Arquivos: <code>DESIGN.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n02</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência skills/aidd-spec. Lê DESIGN.md. Grava docs/specs/${DATA}_SPEC_${TEMA}.md.</td></tr>
+<tr><th>Dependências</th><td><b>n02</b> Design Pass &amp; Direção Visual</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>aidd-spec</code>.<br><b>O que faz:</b> Tríade de Especificação &amp; Rota.<br><b>Onde vive:</b> Nó do tipo skill.<br><b>Como entrega:</b> Grava <code>docs/specs/${DATA}_SPEC_${TEMA}.md</code> e o orquestrador confere o contrato <code>N03L3TriadeIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N03L3TriadeIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve docs/specs/${DATA}_SPEC_${TEMA}.md.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/specs/${DATA}_SPEC_${TEMA}.md&#x27;).<br><code>file_exists(&#x27;docs/specs/${DATA}_SPEC_${TEMA}.md&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/specs/${DATA}_SPEC_${TEMA}.md</code>. Contrato <code>N03L3TriadeIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos DESIGN.md.<br><b>Sai:</b> Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n03_l3_triade do processo, do tipo skill.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n02_l2_design. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 4</div><h2>Orquestração Swarm por Nível Topológico</h2><div class="sub" style="margin:0">Orquestração Swarm por Nível Topológico.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n04</span><span class="nn">Orquestração Swarm por Nível Topológico</span><span class="tp ">skill</span></div>
+<div class="cl">Cluster: Agentic · Contrato de saída: <code>N04L3bSwarmIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Orquestração Swarm por Nível Topológico.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N03L3TriadeIR@1.0.0</code>. Arquivos: <code>docs/specs/${DATA}_SPEC_${TEMA}.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n03</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência skills/legoloop-swarm. Lê docs/specs/${DATA}_SPEC_${TEMA}.md. Grava docs/reports/SWARM_RUN_REPORT.json.</td></tr>
+<tr><th>Dependências</th><td><b>n03</b> Tríade de Especificação &amp; Rota</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-swarm</code>.<br><b>O que faz:</b> Orquestração Swarm por Nível Topológico.<br><b>Onde vive:</b> skills/legoloop-swarm<br><b>Como entrega:</b> Grava <code>docs/reports/SWARM_RUN_REPORT.json</code> e o orquestrador confere o contrato <code>N04L3bSwarmIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N04L3bSwarmIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve docs/reports/SWARM_RUN_REPORT.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/reports/SWARM_RUN_REPORT.json&#x27;).<br><code>file_exists(&#x27;docs/reports/SWARM_RUN_REPORT.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/reports/SWARM_RUN_REPORT.json</code>. Contrato <code>N04L3bSwarmIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md.<br><b>Sai:</b> Os arquivos docs/reports/SWARM_RUN_REPORT.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n04_l3b_swarm do processo, do tipo skill.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n03_l3_triade. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 5</div><h2>Construção TDD por Épico</h2><div class="sub" style="margin:0">Construção TDD por Épico.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n05</span><span class="nn">Construção TDD por Épico</span><span class="tp ">skill</span></div>
+<div class="cl">Cluster: Agentic · Contrato de saída: <code>N05L4TddIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Construção <span class="gt">TDD</span> <span class="gl">(escrever o teste antes do código)</span> por Épico.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N04L3bSwarmIR@1.0.0</code>. Arquivos: <code>docs/specs/${DATA}_SPEC_${TEMA}.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n04</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência skills/aidd-tdd. Lê docs/specs/${DATA}_SPEC_${TEMA}.md. Grava docs/reports/TDD_REPORT.md.</td></tr>
+<tr><th>Dependências</th><td><b>n04</b> Orquestração Swarm por Nível Topológico</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>aidd-tdd</code>.<br><b>O que faz:</b> Construção TDD por Épico.<br><b>Onde vive:</b> Nó do tipo skill.<br><b>Como entrega:</b> Grava <code>docs/reports/TDD_REPORT.md</code> e o orquestrador confere o contrato <code>N05L4TddIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N05L4TddIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve docs/reports/TDD_REPORT.md.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/reports/TDD_REPORT.md&#x27;).<br><code>file_exists(&#x27;docs/reports/TDD_REPORT.md&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/reports/TDD_REPORT.md</code>. Contrato <code>N05L4TddIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md.<br><b>Sai:</b> Os arquivos docs/reports/TDD_REPORT.md.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n05_l4_tdd do processo, do tipo skill.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n04_l3b_swarm. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 6</div><h2>Homologação E2E &amp; Auditoria Full-Stack</h2><div class="sub" style="margin:0">Homologação E2E &amp; Auditoria Full-Stack.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n06</span><span class="nn">Homologação E2E &amp; Auditoria Full-Stack</span><span class="tp ">skill</span></div>
+<div class="cl">Cluster: Agentic · Contrato de saída: <code>N06L5HomologueIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Homologação E2E &amp; Auditoria Full-Stack.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N05L4TddIR@1.0.0</code>. Arquivos: <code>docs/reports/TDD_REPORT.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n05</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência skills/aidd-homologue. Lê docs/reports/TDD_REPORT.md. Grava docs/reports/REPORT_FINAL.md.</td></tr>
+<tr><th>Dependências</th><td><b>n05</b> Construção TDD por Épico</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>aidd-homologue</code>.<br><b>O que faz:</b> Homologação E2E &amp; Auditoria Full-Stack.<br><b>Onde vive:</b> Nó do tipo skill.<br><b>Como entrega:</b> Grava <code>docs/reports/REPORT_FINAL.md</code> e o orquestrador confere o contrato <code>N06L5HomologueIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N06L5HomologueIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve docs/reports/REPORT_FINAL.md.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/reports/REPORT_FINAL.md&#x27;).<br><code>file_exists(&#x27;docs/reports/REPORT_FINAL.md&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/reports/REPORT_FINAL.md</code>. Contrato <code>N06L5HomologueIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/reports/TDD_REPORT.md.<br><b>Sai:</b> Os arquivos docs/reports/REPORT_FINAL.md.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n06_l5_homologue do processo, do tipo skill.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n05_l4_tdd. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 7</div><h2>Fechamento Canônico Universal</h2><div class="sub" style="margin:0">Fechamento Canônico Universal.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n07</span><span class="nn">Fechamento Canônico Universal</span><span class="tp ">subprocesso</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N07L6FecharCanonicoIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Fechamento Canônico Universal.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N06L5HomologueIR@1.0.0</code>. Arquivos: <code>docs/reports/REPORT_FINAL.md</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n06</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência legoloop-fechar. Lê docs/reports/REPORT_FINAL.md. Grava bin/legoloop.exe.</td></tr>
+<tr><th>Dependências</th><td><b>n06</b> Homologação E2E &amp; Auditoria Full-Stack</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>legoloop-fechar</code>.<br><b>O que faz:</b> Fechamento Canônico Universal.<br><b>Onde vive:</b> Nó do tipo subprocesso.<br><b>Como entrega:</b> Grava <code>bin/legoloop.exe</code> e o orquestrador confere o contrato <code>N07L6FecharCanonicoIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N07L6FecharCanonicoIR@1.0.0</code>: integrity_verified. Limite de tempo (timeout): 300 s por tentativa, até 3 tentativa(s). Escreve bin/legoloop.exe.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;bin/legoloop.exe&#x27;).<br><code>file_exists(&#x27;bin/legoloop.exe&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>bin/legoloop.exe</code>. Contrato <code>N07L6FecharCanonicoIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/reports/REPORT_FINAL.md.<br><b>Sai:</b> Os arquivos bin/legoloop.exe.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n07_l6_fechar_canonico do processo, do tipo subprocesso.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n06_l5_homologue. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="eyebrow">LEITURA PARA A DECISÃO</div><h2>O que lapidar antes de fabricar</h2><p class="sub">Estes pontos saem da leitura nó a nó. Cada um precisa de uma decisão.</p><ul>
+<li><b>Motores ausentes.</b> Só 1 dos 7 nós declaram script. Os outros 6 precisam de adaptador.</li>
+<li><b>Sem parada humana.</b> Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó.</li>
+<li><b>Ordem fixa.</b> Os 7 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06, n07. Cada nó espera o anterior terminar.</li>
+<li><b>O gate decide o avanço.</b> Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists(&#x27;docs/intents/${DATA}_INTENT_${TEMA}.md&#x27;).</li>
+</ul><div class="box"><b>Limite deste dossiê.</b> O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.</div></div><div class="sec"><div class="eyebrow">GLOSSÁRIO</div><h2>Os termos técnicos deste dossiê</h2><p class="sub">Todo termo explicado entre parênteses no texto aparece aqui, em ordem alfabética, com uma explicação mais completa.</p><table class="tb"><tr><th>Termo</th><th>Em uma frase</th><th>Explicação</th></tr>
+<tr><td><b>agente</b></td><td>programa de IA que lê, decide e age dentro de limites definidos</td><td>Um agente usa um modelo de linguagem para executar uma tarefa com ferramentas permitidas. Diferente de um script, ele interpreta o contexto; por isso o processo o cerca de regras, contratos e revisão independente.</td></tr>
+<tr><td><b>cluster</b></td><td>equipe de especialistas dedicada a um tema</td><td>Um cluster reúne um líder e vários especialistas de uma mesma área, por exemplo pesquisa, marca ou qualidade. É como um departamento de uma empresa: cada nó que precisa daquele saber chama o departamento certo.</td></tr>
+<tr><td><b>contrato IR</b></td><td>formato combinado de um arquivo que passa de um nó ao outro</td><td>IR vem de representação intermediária: um formato único que todos os nós entendem. O contrato lista os campos obrigatórios e as regras do arquivo. É como um formulário padrão: se faltar campo, o arquivo não passa.</td></tr>
+<tr><td><b>DAG</b></td><td>mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás</td><td>Sigla de grafo acíclico dirigido. É o mapa do processo: cada caixa é uma etapa e cada seta diz qual etapa precisa terminar antes de outra começar. Acíclico quer dizer que nenhuma seta volta ao começo, então o processo sempre chega ao fim.</td></tr>
+<tr><td><b>especialista</b></td><td>agente de IA treinado em uma tarefa estreita</td><td>Cada especialista cuida de uma tarefa pequena e bem definida, como verificar uma afirmação ou auditar a tipografia. Dividir o trabalho assim reduz erro, porque cada um faz só o que sabe fazer melhor.</td></tr>
+<tr><td><b>esquema JSON</b></td><td>modelo que diz quais campos um arquivo precisa ter</td><td>O esquema descreve campos, tipos e obrigatoriedade. O sistema compara o arquivo com o modelo e recusa o que não encaixa.</td></tr>
+<tr><td><b>gate</b></td><td>porteira: condição que precisa ser verdadeira para o nó contar como pronto</td><td>Um gate é uma checagem de passagem. Se a condição falha, o processo não avança. É como o portão de embarque: sem cartão válido, não entra.</td></tr>
+<tr><td><b>grupo de agentes</b></td><td>nó executado por um líder e seus especialistas de IA</td><td>Em vez de um script fixo, o trabalho do nó é feito por agentes de IA que colaboram. O resultado ainda passa por contrato e gate antes de seguir.</td></tr>
+<tr><td><b>hash</b><br><span class="gl">aparece em rótulo, mapa ou código</span></td><td>impressão digital de um arquivo: muda se o conteúdo mudar</td><td>Um hash é um código curto calculado a partir do conteúdo. Serve para saber se algo mudou sem comparar tudo, e para reaproveitar resultados prontos (cache).</td></tr>
+<tr><td><b>invariante</b></td><td>regra que precisa ser verdadeira sempre, sem exceção</td><td>Uma invariante não muda durante a execução. Se for violada, o processo para em vez de continuar com dado errado.</td></tr>
+<tr><td><b>linter</b></td><td>verificador automático de forma, que aponta erros sem executar o trabalho</td><td>Um linter lê o resultado e confere regras mecânicas, como margens, fontes ou campos obrigatórios. É um corretor ortográfico para qualquer tipo de arquivo.</td></tr>
+<tr><td><b>líder</b></td><td>o agente que coordena o cluster e responde pelo resultado</td><td>O líder divide o trabalho entre os especialistas, junta as respostas e entrega o resultado do nó. Equivale a um gerente de área.</td></tr>
+<tr><td><b>motor</b></td><td>quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa</td><td>O motor é a parte que faz o trabalho. Pode ser um script (código que sempre produz o mesmo resultado), um grupo de agentes de IA ou um humano. O nó descreve o que deve acontecer; o motor faz acontecer.</td></tr>
+<tr><td><b>nó</b></td><td>uma etapa do processo, uma caixa do mapa</td><td>Cada nó é uma etapa com entrada, trabalho e saída bem definidos. Pense numa estação de uma linha de montagem: ela recebe peças, faz uma tarefa e passa o resultado adiante.</td></tr>
+<tr><td><b>orquestrador</b></td><td>o programa que conduz o processo, chama cada nó e guarda o estado</td><td>O orquestrador lê o mapa, decide quem roda agora, confere os resultados, pausa nas paradas humanas e retoma depois. É o maestro: não toca instrumento, mas garante que todos entrem na hora certa.</td></tr>
+<tr><td><b>parada humana</b></td><td>ponto em que o processo para e espera uma pessoa decidir</td><td>Nesses nós o sistema não decide sozinho. Uma pessoa vê o material, aprova ou pede ajuste, e só então o processo retoma do ponto onde parou.</td></tr>
+<tr><td><b>script</b></td><td>programa fixo que repete sempre os mesmos passos</td><td>Um script é um arquivo de código. Com a mesma entrada, produz sempre a mesma saída, o que o torna confiável e barato de repetir.</td></tr>
+<tr><td><b>SHA-256</b></td><td>tipo de hash muito seguro, usado como selo de integridade</td><td>Gera um código de 64 caracteres. Mudar uma vírgula no arquivo muda o código inteiro.</td></tr>
+<tr><td><b>TDD</b></td><td>escrever o teste antes do código</td><td>Sigla de test-driven development. Garante que cada parte tem uma prova automática de que funciona.</td></tr>
+<tr><td><b>timeout</b></td><td>tempo máximo que um nó pode levar antes de ser interrompido</td><td>Evita que uma etapa travada segure o processo para sempre.</td></tr>
+</table></div></body></html>

@@ -1,0 +1,208 @@
+{
+  "titulo": "O processo video explicativo explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo video explicativo",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01RoteiroCopyIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02VozNeuralIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03CortesSincroniaIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04TimelineFramesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05MotionStyleIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06MixFinalFfmpegIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n02, seguem em paralelo: n03, n06."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json, docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav, docs/video-explicativo/${TEMA}/scratch/cortes.json, docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "P1: Roteiro e copy explicativa por cena",
+      "resumo": "P1: Roteiro e copy explicativa por cena.",
+      "nos": [
+        "n01_roteiro_copy"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "P2: Narracao neural PT-BR por cena",
+      "resumo": "P2: Narracao neural PT-BR por cena.",
+      "nos": [
+        "n02_voz_neural"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "P3: Extracao de cortes e duracoes reais da narracao",
+      "resumo": "P3: Extracao de cortes e duracoes reais da narracao.",
+      "nos": [
+        "n03_cortes_sincronia"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "P4: Timeline em frames 30fps sincronizada com a fala",
+      "resumo": "P4: Timeline em frames 30fps sincronizada com a fala.",
+      "nos": [
+        "n04_timeline_frames"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "P5: Renderizacao Remotion sincronizada com library global e ",
+      "resumo": "P5: Renderizacao Remotion sincronizada com library global e Brand JSON.",
+      "nos": [
+        "n05_motion_style"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "P6: Sintese de musica e SFX nos cortes reais + mixagem final",
+      "resumo": "P6: Sintese de musica e SFX nos cortes reais + mixagem final FFmpeg com ducking.",
+      "nos": [
+        "n06_mix_final_ffmpeg"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_roteiro_copy": {
+      "leigo": "O sistema executa este nó: P1: Roteiro e copy explicativa por cena.",
+      "como": "Executa a referência legoloop-video-roteiro. Lê docs/motion-style/library/catalog.json. Grava docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/library/catalog.json.",
+        "sai": "Os arquivos docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json."
+      },
+      "motor": {
+        "faz": "P1: Roteiro e copy explicativa por cena.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json').",
+      "atual": "Nó n01_roteiro_copy do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_voz_neural": {
+      "leigo": "O sistema executa este nó: P2: Narracao neural PT-BR por cena.",
+      "como": "Executa a referência legoloop-video-render-voz. Lê docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json. Grava docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav.",
+      "aprofundando": "Depende de n01_roteiro_copy. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json.",
+        "sai": "Os arquivos docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav."
+      },
+      "motor": {
+        "faz": "P2: Narracao neural PT-BR por cena.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav').",
+      "atual": "Nó n02_voz_neural do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_cortes_sincronia": {
+      "leigo": "O sistema executa este nó: P3: Extracao de cortes e duracoes reais da narracao.",
+      "como": "Executa a referência legoloop-video-render-cortes. Lê docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav. Grava docs/video-explicativo/${TEMA}/scratch/cortes.json.",
+      "aprofundando": "Depende de n02_voz_neural. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav.",
+        "sai": "Os arquivos docs/video-explicativo/${TEMA}/scratch/cortes.json."
+      },
+      "motor": {
+        "faz": "P3: Extracao de cortes e duracoes reais da narracao.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/video-explicativo/${TEMA}/scratch/cortes.json').",
+      "atual": "Nó n03_cortes_sincronia do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/video-explicativo/${TEMA}/scratch/cortes.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_timeline_frames": {
+      "leigo": "O sistema executa este nó: P4: Timeline em frames 30fps sincronizada com a fala.",
+      "como": "Executa a referência legoloop-video-render-timeline. Lê docs/video-explicativo/${TEMA}/scratch/cortes.json. Grava docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json.",
+      "aprofundando": "Depende de n03_cortes_sincronia. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/video-explicativo/${TEMA}/scratch/cortes.json.",
+        "sai": "Os arquivos docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json."
+      },
+      "motor": {
+        "faz": "P4: Timeline em frames 30fps sincronizada com a fala.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json').",
+      "atual": "Nó n04_timeline_frames do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_motion_style": {
+      "leigo": "O sistema executa este nó: P5: Renderizacao Remotion sincronizada com library global e Brand JSON.",
+      "como": "Executa a referência legoloop-motion-style. Lê docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json, docs/motion-style/library/catalog.json. Grava docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4.",
+      "aprofundando": "Depende de n04_timeline_frames. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json, docs/motion-style/library/catalog.json.",
+        "sai": "Os arquivos docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4."
+      },
+      "motor": {
+        "faz": "P5: Renderizacao Remotion sincronizada com library global e Brand JSON.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4').",
+      "atual": "Nó n05_motion_style do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_mix_final_ffmpeg": {
+      "leigo": "O sistema executa este nó: P6: Sintese de musica e SFX nos cortes reais + mixagem final FFmpeg com ducking.",
+      "como": "Executa a referência legoloop-video-render-mix. Lê docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav, docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json, docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4. Grava docs/video-explicativo/${TEMA}/scratch/out/showcase-${TEMA}.mp4.",
+      "aprofundando": "Depende de n02_voz_neural, n04_timeline_frames, n05_motion_style. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav, docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json, docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4.",
+        "sai": "Os arquivos docs/video-explicativo/${TEMA}/scratch/out/showcase-${TEMA}.mp4."
+      },
+      "motor": {
+        "faz": "P6: Sintese de musica e SFX nos cortes reais + mixagem final FFmpeg com ducking.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/video-explicativo/${TEMA}/scratch/out/showcase-${TEMA}.mp4').",
+      "atual": "Nó n06_mix_final_ffmpeg do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/video-explicativo/${TEMA}/scratch/out/showcase-${TEMA}.mp4.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

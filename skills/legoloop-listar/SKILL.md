@@ -57,3 +57,12 @@ Esta skill apenas apresenta dados consultados. **Toda a lógica reside no comand
 
 - `legoloop listar`
 - `legoloop listar --json`
+
+## Nós do processo
+
+- n01_e01 (validar-cofre), skill. Gate: `file_exists('docs/diagrams/listar/manifest.json') && file_exists('docs/diagrams/listar/anticorpos/anticorpos.json')`.
+- n02_e02 (ler-processos), skill. Gate: `file_exists('docs/diagrams/listar/quadrantes.json') && word_count('docs/diagrams/listar/quadrantes.json') >= 30`.
+- n03_e03 (gerar-diagrama), script. Gate: `file_exists('docs/diagrams/listar/src/listar.html') && word_count('docs/diagrams/listar/src/listar.html') > 200`.
+- n04_e04 (micro-animacao), script. Gate: `file_exists('docs/diagrams/listar/animation/listar-anim.html')`.
+- n05_e05 (gate-e-exportacao), script. Gate: `file_exists('docs/diagrams/listar/export/listar-final.html') && exit_code == 0`.
+- n06_e06 (fechamento-e-anticorpos), script. Gate: `file_exists('docs/reports/2026-11-19_REPORT_LISTAR.md')`.

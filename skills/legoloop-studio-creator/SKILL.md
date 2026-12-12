@@ -41,3 +41,8 @@ legoloop studio-creator --alvo chrome --bastao "<bastao.md>" --spec "<spec.md>" 
 - Se houver tela de login ou verificação humana, o Processo interrompe com `ErrSessaoBloqueada` sem tentar contornar.
 - Para personalizar as rodadas e os prompts de afunilamento de melhorias sem alterar código, edite `docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json` (ou passe `--prompts-afunilamento <arquivo.json>`).
 - No contrato `prompts_afunilamento.v2`, defina `rodadas_padrao` na raiz e uma lista `prompts` com múltiplos grupos (`nome`, `prompt` opcional, `rodadas` própria ou `null`/`""` para herdar `rodadas_padrao`, `prompts_por_rodada` e `prompts_finais`), aceitando também objetos `{"prompt": "...", "iteracoes": N}` para repetições variáveis por item.
+
+## Nós do processo
+
+- n01_prevoo_bastao (Pré-voo dos três arquivos e extração do prompt da seção 0.2 do bastão), script. Gate: `exit_code == 0`.
+- n02_executar_gemini (Envio dos três arquivos e prompt ao Gemini via Chrome CDP 9222 ou Gemini.exe UIA), script. Gate: `exit_code == 0`.

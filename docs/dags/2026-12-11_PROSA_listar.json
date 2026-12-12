@@ -1,0 +1,210 @@
+{
+  "titulo": "O processo listar explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo listar",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02E02IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03E03IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04E04IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05E05IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06E06IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/diagrams/listar/manifest.json') && file_exists('docs/diagrams/listar/anticorpos/anticorpos.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/diagrams/listar/manifest.json, docs/diagrams/listar/anticorpos/anticorpos.json, docs/diagrams/listar/quadrantes.json, docs/diagrams/listar/src/listar.html."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "validar-cofre",
+      "resumo": "validar-cofre.",
+      "nos": [
+        "n01_e01"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "ler-processos",
+      "resumo": "ler-processos.",
+      "nos": [
+        "n02_e02"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "gerar-diagrama",
+      "resumo": "gerar-diagrama.",
+      "nos": [
+        "n03_e03"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "micro-animacao",
+      "resumo": "micro-animacao.",
+      "nos": [
+        "n04_e04"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "gate-e-exportacao",
+      "resumo": "gate-e-exportacao.",
+      "nos": [
+        "n05_e05"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "fechamento-e-anticorpos",
+      "resumo": "fechamento-e-anticorpos.",
+      "nos": [
+        "n06_e06"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_e01": {
+      "leigo": "O sistema executa este nó: validar-cofre.",
+      "como": "Executa o comando go run ./cmd/legoloop listar --vault ~/.aidd/canonical --json. Grava docs/diagrams/listar/manifest.json, docs/diagrams/listar/anticorpos/anticorpos.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Os arquivos docs/diagrams/listar/manifest.json, docs/diagrams/listar/anticorpos/anticorpos.json."
+      },
+      "motor": {
+        "faz": "validar-cofre.",
+        "onde": "skills/legoloop-listar",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/diagrams/listar/manifest.json') && file_exists('docs/diagrams/listar/anticorpos/anticorpos.json').",
+      "atual": "Nó n01_e01 do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/diagrams/listar/manifest.json, docs/diagrams/listar/anticorpos/anticorpos.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02": {
+      "leigo": "O sistema executa este nó: ler-processos.",
+      "como": "Executa o comando go run ./cmd/legoloop listar --vault ~/.aidd/canonical --json. Lê docs/diagrams/listar/manifest.json. Grava docs/diagrams/listar/quadrantes.json.",
+      "aprofundando": "Depende de n01_e01. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/diagrams/listar/manifest.json.",
+        "sai": "Os arquivos docs/diagrams/listar/quadrantes.json."
+      },
+      "motor": {
+        "faz": "ler-processos.",
+        "onde": "skills/legoloop-listar",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/diagrams/listar/quadrantes.json') && word_count('docs/diagrams/listar/quadrantes.json') >= 30.",
+      "atual": "Nó n02_e02 do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/diagrams/listar/quadrantes.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03": {
+      "leigo": "O sistema executa este nó: gerar-diagrama.",
+      "como": "Executa o comando legoloop exec skills/legoloop-diagram-design/scripts/gerar_diagrama.py listar. Lê docs/diagrams/listar/quadrantes.json. Grava docs/diagrams/listar/src/listar.html.",
+      "aprofundando": "Depende de n02_e02. O limite de tempo é de 120 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/diagrams/listar/quadrantes.json.",
+        "sai": "Os arquivos docs/diagrams/listar/src/listar.html."
+      },
+      "motor": {
+        "faz": "gerar-diagrama.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_diagrama.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/diagrams/listar/src/listar.html') && word_count('docs/diagrams/listar/src/listar.html') > 200.",
+      "atual": "Nó n03_e03 do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/diagrams/listar/src/listar.html.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e04": {
+      "leigo": "O sistema executa este nó: micro-animacao.",
+      "como": "Executa o comando legoloop exec skills/legoloop-diagram-design/scripts/gerar_animacao.py docs/diagrams/listar/src/listar.html. Lê docs/diagrams/listar/src/listar.html. Grava docs/diagrams/listar/animation/listar-anim.html.",
+      "aprofundando": "Depende de n03_e03. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/diagrams/listar/src/listar.html.",
+        "sai": "Os arquivos docs/diagrams/listar/animation/listar-anim.html."
+      },
+      "motor": {
+        "faz": "micro-animacao.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_animacao.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/diagrams/listar/animation/listar-anim.html').",
+      "atual": "Nó n04_e04 do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/diagrams/listar/animation/listar-anim.html.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e05": {
+      "leigo": "O sistema executa este nó: gate-e-exportacao.",
+      "como": "Executa o comando legoloop exec skills/legoloop-diagram-design/scripts/verify_geometry.py docs/diagrams/listar/src/listar.html. Lê docs/diagrams/listar/src/listar.html, docs/diagrams/listar/animation/listar-anim.html. Grava docs/diagrams/listar/export/listar-final.html.",
+      "aprofundando": "Depende de n04_e04. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/diagrams/listar/src/listar.html, docs/diagrams/listar/animation/listar-anim.html.",
+        "sai": "Os arquivos docs/diagrams/listar/export/listar-final.html."
+      },
+      "motor": {
+        "faz": "gate-e-exportacao.",
+        "onde": "skills/legoloop-diagram-design/scripts/verify_geometry.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/diagrams/listar/export/listar-final.html') && exit_code == 0.",
+      "atual": "Nó n05_e05 do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/diagrams/listar/export/listar-final.html.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e06": {
+      "leigo": "O sistema executa este nó: fechamento-e-anticorpos.",
+      "como": "Executa o comando legoloop exec skills/legoloop-diagram-design/scripts/gerar_relatorio.py listar. Lê docs/diagrams/listar/export/listar-final.html, docs/diagrams/listar/anticorpos/anticorpos.json. Grava docs/reports/2026-11-19_REPORT_LISTAR.md.",
+      "aprofundando": "Depende de n05_e05. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/diagrams/listar/export/listar-final.html, docs/diagrams/listar/anticorpos/anticorpos.json.",
+        "sai": "Os arquivos docs/reports/2026-11-19_REPORT_LISTAR.md."
+      },
+      "motor": {
+        "faz": "fechamento-e-anticorpos.",
+        "onde": "skills/legoloop-diagram-design/scripts/gerar_relatorio.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/2026-11-19_REPORT_LISTAR.md').",
+      "atual": "Nó n06_e06 do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/2026-11-19_REPORT_LISTAR.md.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

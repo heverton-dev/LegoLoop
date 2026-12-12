@@ -42,3 +42,12 @@ A peça `agent-desktop` opera como servidor de ferramentas MCP via entrada e sa�
 agent-desktop mcp
 ```
 Esse comando publica todas as operações de automação desktop para consumo direto por agentes conectados.
+
+## Nós do processo
+
+- n01_diagnostico_adaptador (Diagnóstico do Adaptador e Permissões), unit_no. Gate: `file_exists('status_adaptador.json')`.
+- n02_descoberta_superficies (Descoberta de Superfícies e Janelas Ativas), unit_no. Gate: `file_exists('janelas_ativas.json')`.
+- n03_posicionamento_foco (Foco e Posicionamento de Janela), unit_no. Gate: `file_exists('foco_confirmado.json')`.
+- n04_inspecao_acessibilidade (Captura da Árvore de Acessibilidade), unit_no. Gate: `file_exists('arvore_acessibilidade.json')`.
+- n05_execucao_semantica (Execução Semântica sobre Referências Estáveis), unit_no. Gate: `file_exists('resultado_acao.json')`.
+- n06_verificacao_fechamento (Reinspeção e Confirmação de Estado Final), unit_no. Gate: `file_exists('relatorio_desktop.json')`.

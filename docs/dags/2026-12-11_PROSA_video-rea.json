@@ -1,0 +1,208 @@
+{
+  "titulo": "O processo video rea explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo video rea",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01CrawlerIngestIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02ForensicsDissectionIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03MatrixCurationIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04StopgateApprovalIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05GovernanceFactoryIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06LegopressBookIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/videorea/${SLUG}/scratch/raw.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/videorea/${SLUG}/scratch/raw.json, docs/videorea/${SLUG}/scratch/dossier.json, docs/videorea/${SLUG}/scratch/curation.json, docs/videorea/${SLUG}/scratch/curation.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Ingestão e Download de Metadados e Áudio Bruto",
+      "resumo": "Ingestão e Download de Metadados e Áudio Bruto.",
+      "nos": [
+        "n01_crawler_ingest"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Dissecação Forense, Transcrição Whisper, Cortes, Conceitos, ",
+      "resumo": "Dissecação Forense, Transcrição Whisper, Cortes, Conceitos, Processos e Repositórios.",
+      "nos": [
+        "n02_forensics_dissection"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Curadoria da Matriz Original e Classificação DEVE, PODE e NÃ",
+      "resumo": "Curadoria da Matriz Original e Classificação DEVE, PODE e NÃO PODE.",
+      "nos": [
+        "n03_matrix_curation"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Stop-Gate Humano de Aprovação da Curadoria",
+      "resumo": "Stop-Gate Humano de Aprovação da Curadoria.",
+      "nos": [
+        "n04_stopgate_approval"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Fábrica e Materialização dos Artefatos de Governança",
+      "resumo": "Fábrica e Materialização dos Artefatos de Governança.",
+      "nos": [
+        "n05_governance_factory"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Compilação e Auditoria do Livro Didático LegoPress",
+      "resumo": "Compilação e Auditoria do Livro Didático LegoPress.",
+      "nos": [
+        "n06_legopress_book"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_crawler_ingest": {
+      "leigo": "O sistema executa este nó: Ingestão e Download de Metadados e Áudio Bruto.",
+      "como": "Executa o comando legoloop video-rea ingest --url ${VIDEO_URL} --out docs/videorea/${SLUG}/scratch/raw.json. Lê docs/specs/2026-11-07_SPEC_LEGOLOOP_VIDEO_REA.md. Grava docs/videorea/${SLUG}/scratch/raw.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/2026-11-07_SPEC_LEGOLOOP_VIDEO_REA.md.",
+        "sai": "Os arquivos docs/videorea/${SLUG}/scratch/raw.json."
+      },
+      "motor": {
+        "faz": "Ingestão e Download de Metadados e Áudio Bruto.",
+        "onde": "Comando legoloop video-rea ingest.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/${SLUG}/scratch/raw.json').",
+      "atual": "Nó n01_crawler_ingest do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/${SLUG}/scratch/raw.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_forensics_dissection": {
+      "leigo": "O sistema executa este nó: Dissecação Forense, Transcrição Whisper, Cortes, Conceitos, Processos e Repositórios.",
+      "como": "Executa o comando legoloop video-rea forensics --input docs/videorea/${SLUG}/scratch/raw.json --out docs/videorea/${SLUG}/scratch/dossier.json. Lê docs/videorea/${SLUG}/scratch/raw.json. Grava docs/videorea/${SLUG}/scratch/dossier.json.",
+      "aprofundando": "Depende de n01_crawler_ingest. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/${SLUG}/scratch/raw.json.",
+        "sai": "Os arquivos docs/videorea/${SLUG}/scratch/dossier.json."
+      },
+      "motor": {
+        "faz": "Dissecação Forense, Transcrição Whisper, Cortes, Conceitos, Processos e Repositórios.",
+        "onde": "Comando legoloop video-rea forensics.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/${SLUG}/scratch/dossier.json') && has_pattern('docs/videorea/${SLUG}/scratch/dossier.json', 'repositories').",
+      "atual": "Nó n02_forensics_dissection do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/${SLUG}/scratch/dossier.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_matrix_curation": {
+      "leigo": "O sistema executa este nó: Curadoria da Matriz Original e Classificação DEVE, PODE e NÃO PODE.",
+      "como": "Executa o comando legoloop video-rea curate --dossier docs/videorea/${SLUG}/scratch/dossier.json --out docs/videorea/${SLUG}/scratch/curation.json. Lê docs/videorea/${SLUG}/scratch/dossier.json. Grava docs/videorea/${SLUG}/scratch/curation.json.",
+      "aprofundando": "Depende de n02_forensics_dissection. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/${SLUG}/scratch/dossier.json.",
+        "sai": "Os arquivos docs/videorea/${SLUG}/scratch/curation.json."
+      },
+      "motor": {
+        "faz": "Curadoria da Matriz Original e Classificação DEVE, PODE e NÃO PODE.",
+        "onde": "Comando legoloop video-rea curate.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/${SLUG}/scratch/curation.json') && has_pattern('docs/videorea/${SLUG}/scratch/curation.json', 'findings').",
+      "atual": "Nó n03_matrix_curation do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/${SLUG}/scratch/curation.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_stopgate_approval": {
+      "leigo": "O sistema executa este nó: Stop-Gate Humano de Aprovação da Curadoria.",
+      "como": "Executa o comando legoloop video-rea gate --report docs/videorea/${SLUG}/scratch/curation.json --approve --out docs/videorea/${SLUG}/scratch/curation_approved.json. Lê docs/videorea/${SLUG}/scratch/curation.json. Grava docs/videorea/${SLUG}/scratch/curation.json.",
+      "aprofundando": "Depende de n03_matrix_curation. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/${SLUG}/scratch/curation.json.",
+        "sai": "Os arquivos docs/videorea/${SLUG}/scratch/curation.json."
+      },
+      "motor": {
+        "faz": "Stop-Gate Humano de Aprovação da Curadoria.",
+        "onde": "Comando legoloop video-rea gate.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/${SLUG}/scratch/curation_approved.json').",
+      "atual": "Nó n04_stopgate_approval do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/${SLUG}/scratch/curation.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_governance_factory": {
+      "leigo": "O sistema executa este nó: Fábrica e Materialização dos Artefatos de Governança.",
+      "como": "Executa o comando legoloop video-rea govern --approval docs/videorea/${SLUG}/scratch/curation_approved.json --bundle docs/videorea --out docs/videorea/${SLUG}/scratch/governance_manifest.json. Lê docs/videorea/${SLUG}/scratch/curation_approved.json. Grava docs/videorea/${SLUG}/scratch/governance_manifest.json.",
+      "aprofundando": "Depende de n04_stopgate_approval. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/${SLUG}/scratch/curation_approved.json.",
+        "sai": "Os arquivos docs/videorea/${SLUG}/scratch/governance_manifest.json."
+      },
+      "motor": {
+        "faz": "Fábrica e Materialização dos Artefatos de Governança.",
+        "onde": "Comando legoloop video-rea govern.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/${SLUG}/scratch/governance_manifest.json').",
+      "atual": "Nó n05_governance_factory do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/${SLUG}/scratch/governance_manifest.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_legopress_book": {
+      "leigo": "O sistema executa este nó: Compilação e Auditoria do Livro Didático LegoPress.",
+      "como": "Executa o comando legoloop video-rea book --bundle docs/videorea --out docs/videorea/${SLUG}/scratch/livro_manifest.json. Lê docs/videorea/${SLUG}/scratch/governance_manifest.json. Grava docs/videorea/${SLUG}/scratch/livro_manifest.json.",
+      "aprofundando": "Depende de n05_governance_factory. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/${SLUG}/scratch/governance_manifest.json.",
+        "sai": "Os arquivos docs/videorea/${SLUG}/scratch/livro_manifest.json."
+      },
+      "motor": {
+        "faz": "Compilação e Auditoria do Livro Didático LegoPress.",
+        "onde": "Comando legoloop video-rea book.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/${SLUG}/scratch/livro_manifest.json').",
+      "atual": "Nó n06_legopress_book do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/${SLUG}/scratch/livro_manifest.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

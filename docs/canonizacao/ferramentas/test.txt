@@ -1,0 +1,5 @@
+ok  	github.com/heverton-dev/LegoLoop/internal/fechar	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag	0.509s
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo54	(cached)

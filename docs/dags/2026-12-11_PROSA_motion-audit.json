@@ -1,0 +1,208 @@
+{
+  "titulo": "O processo motion audit explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo motion audit",
+  "clusters": {
+    "cluster_agentic": "Agentic"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01InventariarBibliotecaIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02DiagnosticarV1IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03PesquisarReferenciasWebIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04ImplementarV2IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05AvaliarV2IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06RelatorioAuditoriaIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/motion-style/scratch/audit_queue_${DATA}.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/motion-style/scratch/audit_queue_${DATA}.json, docs/motion-style/scratch/diagnostico_${TEMA}_v1.json, docs/motion-style/scratch/referencias_${TEMA}.json, docs/motion-style/library/${TEMA}.tsx."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Inventariar Pecas da biblioteca de motion graphics",
+      "resumo": "Inventariar Pecas da biblioteca de motion graphics.",
+      "nos": [
+        "n01_inventariar_biblioteca"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Diagnosticar Peca atual (v1) e atribuir nota Antes (0-10)",
+      "resumo": "Diagnosticar Peca atual (v1) e atribuir nota Antes (0-10).",
+      "nos": [
+        "n02_diagnosticar_v1"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Varrer Web e GitHub por referencias abertas superiores de mo",
+      "resumo": "Varrer Web e GitHub por referencias abertas superiores de motion.",
+      "nos": [
+        "n03_pesquisar_referencias_web"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Evoluir Peca para v2 preservando contrato BrandTheme e ident",
+      "resumo": "Evoluir Peca para v2 preservando contrato BrandTheme e identidade nativa.",
+      "nos": [
+        "n04_implementar_v2"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Validar build Remotion, revisar stills v2 e atribuir nota De",
+      "resumo": "Validar build Remotion, revisar stills v2 e atribuir nota Depois (0-10).",
+      "nos": [
+        "n05_avaliar_v2"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Emitir relatorio consolidado Antes vs Depois com justificati",
+      "resumo": "Emitir relatorio consolidado Antes vs Depois com justificativa das notas.",
+      "nos": [
+        "n06_relatorio_auditoria"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_inventariar_biblioteca": {
+      "leigo": "O sistema executa este nó: Inventariar Pecas da biblioteca de motion graphics.",
+      "como": "Executa a referência legoloop-motion-audit. Lê docs/motion-style/library/catalog.json. Grava docs/motion-style/scratch/audit_queue_${DATA}.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/library/catalog.json.",
+        "sai": "Os arquivos docs/motion-style/scratch/audit_queue_${DATA}.json."
+      },
+      "motor": {
+        "faz": "Inventariar Pecas da biblioteca de motion graphics.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/motion-style/scratch/audit_queue_${DATA}.json').",
+      "atual": "Nó n01_inventariar_biblioteca do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/motion-style/scratch/audit_queue_${DATA}.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_diagnosticar_v1": {
+      "leigo": "O sistema executa este nó: Diagnosticar Peca atual (v1) e atribuir nota Antes (0-10).",
+      "como": "Executa a referência legoloop-motion-audit. Lê docs/motion-style/scratch/audit_queue_${DATA}.json. Grava docs/motion-style/scratch/diagnostico_${TEMA}_v1.json.",
+      "aprofundando": "Depende de n01_inventariar_biblioteca. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/scratch/audit_queue_${DATA}.json.",
+        "sai": "Os arquivos docs/motion-style/scratch/diagnostico_${TEMA}_v1.json."
+      },
+      "motor": {
+        "faz": "Diagnosticar Peca atual (v1) e atribuir nota Antes (0-10).",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/motion-style/scratch/diagnostico_${TEMA}_v1.json').",
+      "atual": "Nó n02_diagnosticar_v1 do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/motion-style/scratch/diagnostico_${TEMA}_v1.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_pesquisar_referencias_web": {
+      "leigo": "O sistema executa este nó: Varrer Web e GitHub por referencias abertas superiores de motion.",
+      "como": "Executa a referência legoloop-motion-audit. Lê docs/motion-style/scratch/diagnostico_${TEMA}_v1.json. Grava docs/motion-style/scratch/referencias_${TEMA}.json.",
+      "aprofundando": "Depende de n02_diagnosticar_v1. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/scratch/diagnostico_${TEMA}_v1.json.",
+        "sai": "Os arquivos docs/motion-style/scratch/referencias_${TEMA}.json."
+      },
+      "motor": {
+        "faz": "Varrer Web e GitHub por referencias abertas superiores de motion.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/motion-style/scratch/referencias_${TEMA}.json').",
+      "atual": "Nó n03_pesquisar_referencias_web do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/motion-style/scratch/referencias_${TEMA}.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_implementar_v2": {
+      "leigo": "O sistema executa este nó: Evoluir Peca para v2 preservando contrato BrandTheme e identidade nativa.",
+      "como": "Executa a referência legoloop-motion-audit. Lê docs/motion-style/scratch/referencias_${TEMA}.json. Grava docs/motion-style/library/${TEMA}.tsx.",
+      "aprofundando": "Depende de n03_pesquisar_referencias_web. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/scratch/referencias_${TEMA}.json.",
+        "sai": "Os arquivos docs/motion-style/library/${TEMA}.tsx."
+      },
+      "motor": {
+        "faz": "Evoluir Peca para v2 preservando contrato BrandTheme e identidade nativa.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/motion-style/library/${TEMA}.tsx').",
+      "atual": "Nó n04_implementar_v2 do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/motion-style/library/${TEMA}.tsx.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_avaliar_v2": {
+      "leigo": "O sistema executa este nó: Validar build Remotion, revisar stills v2 e atribuir nota Depois (0-10).",
+      "como": "Executa a referência legoloop-motion-audit. Lê docs/motion-style/library/${TEMA}.tsx. Grava docs/motion-style/scratch/avaliacao_${TEMA}_v2.json.",
+      "aprofundando": "Depende de n04_implementar_v2. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/library/${TEMA}.tsx.",
+        "sai": "Os arquivos docs/motion-style/scratch/avaliacao_${TEMA}_v2.json."
+      },
+      "motor": {
+        "faz": "Validar build Remotion, revisar stills v2 e atribuir nota Depois (0-10).",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/motion-style/scratch/avaliacao_${TEMA}_v2.json').",
+      "atual": "Nó n05_avaliar_v2 do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/motion-style/scratch/avaliacao_${TEMA}_v2.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_relatorio_auditoria": {
+      "leigo": "O sistema executa este nó: Emitir relatorio consolidado Antes vs Depois com justificativa das notas.",
+      "como": "Executa a referência legoloop-motion-audit. Lê docs/motion-style/scratch/avaliacao_${TEMA}_v2.json. Grava docs/reports/${DATA}_REPORT_MOTION_AUDIT.md.",
+      "aprofundando": "Depende de n05_avaliar_v2. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/motion-style/scratch/avaliacao_${TEMA}_v2.json.",
+        "sai": "Os arquivos docs/reports/${DATA}_REPORT_MOTION_AUDIT.md."
+      },
+      "motor": {
+        "faz": "Emitir relatorio consolidado Antes vs Depois com justificativa das notas.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/${DATA}_REPORT_MOTION_AUDIT.md').",
+      "atual": "Nó n06_relatorio_auditoria do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/${DATA}_REPORT_MOTION_AUDIT.md.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

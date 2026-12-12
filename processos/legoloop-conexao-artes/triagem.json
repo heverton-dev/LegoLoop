@@ -23,7 +23,16 @@
       "n04_arte_final",
       "n05_refinamento",
       "n06_exportacao_entrega",
-      "n07_retrospectiva_processo"
+      "n07_retrospectiva_processo",
+      "n01_entrevista",
+      "n02_briefing",
+      "n03_selecao_ativos",
+      "n04_n03a_anatomia_arte",
+      "n05_conceito",
+      "n06_arte_final",
+      "n07_refinamento",
+      "n08_exportacao_entrega",
+      "n09_retrospectiva_processo"
     ]
   },
   "etapas": [
@@ -129,6 +138,83 @@
       ],
       "slash_command": "/legoloop-conexao-artes",
       "flag_cli": "retrospectiva"
+    },
+    {
+      "id": "n01_entrevista",
+      "palavras_chave": [
+        "entrevista"
+      ],
+      "slash_command": "/legoloop-conexao-artes-entrevista",
+      "flag_cli": "--etapa n01_entrevista"
+    },
+    {
+      "id": "n02_briefing",
+      "palavras_chave": [
+        "briefing"
+      ],
+      "slash_command": "/legoloop-conexao-artes-briefing",
+      "flag_cli": "--etapa n02_briefing"
+    },
+    {
+      "id": "n03_selecao_ativos",
+      "palavras_chave": [
+        "selecao ativos",
+        "selecao-ativos"
+      ],
+      "slash_command": "/legoloop-conexao-artes-selecao-ativos",
+      "flag_cli": "--etapa n03_selecao_ativos"
+    },
+    {
+      "id": "n04_n03a_anatomia_arte",
+      "palavras_chave": [
+        "n03a anatomia arte",
+        "n03a-anatomia-arte"
+      ],
+      "slash_command": "/legoloop-conexao-artes-n03a-anatomia-arte",
+      "flag_cli": "--etapa n04_n03a_anatomia_arte"
+    },
+    {
+      "id": "n05_conceito",
+      "palavras_chave": [
+        "conceito"
+      ],
+      "slash_command": "/legoloop-conexao-artes-conceito",
+      "flag_cli": "--etapa n05_conceito"
+    },
+    {
+      "id": "n06_arte_final",
+      "palavras_chave": [
+        "arte final",
+        "arte-final"
+      ],
+      "slash_command": "/legoloop-conexao-artes-arte-final",
+      "flag_cli": "--etapa n06_arte_final"
+    },
+    {
+      "id": "n07_refinamento",
+      "palavras_chave": [
+        "refinamento"
+      ],
+      "slash_command": "/legoloop-conexao-artes-refinamento",
+      "flag_cli": "--etapa n07_refinamento"
+    },
+    {
+      "id": "n08_exportacao_entrega",
+      "palavras_chave": [
+        "exportacao entrega",
+        "exportacao-entrega"
+      ],
+      "slash_command": "/legoloop-conexao-artes-exportacao-entrega",
+      "flag_cli": "--etapa n08_exportacao_entrega"
+    },
+    {
+      "id": "n09_retrospectiva_processo",
+      "palavras_chave": [
+        "retrospectiva processo",
+        "retrospectiva-processo"
+      ],
+      "slash_command": "/legoloop-conexao-artes-retrospectiva-processo",
+      "flag_cli": "--etapa n09_retrospectiva_processo"
     }
   ],
   "pontos_entrada": [

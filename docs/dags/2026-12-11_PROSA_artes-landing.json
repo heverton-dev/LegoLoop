@@ -1,0 +1,117 @@
+{
+  "titulo": "O processo artes landing explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 3 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo artes landing",
+  "clusters": {},
+  "clusters_explica": {},
+  "especialistas": {},
+  "contratos_explica": {},
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('04-entrega/${DATA}_manifesto-entrega.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: 03-producao/psd-revisado.json, 04-entrega/${DATA}_manifesto-entrega.json, ${OUT_DIR}/manifest.json, out/03_validacao.json.",
+    "Disparo do processo: manual."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "P1: Subprocesso legoloop-conexao-artes (campanha de artes)",
+      "resumo": "P1: Subprocesso legoloop-conexao-artes (campanha de artes).",
+      "nos": [
+        "n01_conexao_artes"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "P2: Subprocesso legoloop-layers-extract (camadas do PSD)",
+      "resumo": "P2: Subprocesso legoloop-layers-extract (camadas do PSD).",
+      "nos": [
+        "n02_layers_extract"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "P3: Subprocesso legoloop-layers-to-landing (landing page das",
+      "resumo": "P3: Subprocesso legoloop-layers-to-landing (landing page das camadas).",
+      "nos": [
+        "n03_layers_to_landing"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_conexao_artes": {
+      "leigo": "O sistema executa este nó: P1: Subprocesso legoloop-conexao-artes (campanha de artes).",
+      "como": "Executa a referência legoloop-conexao-artes. Grava 03-producao/psd-revisado.json, 04-entrega/${DATA}_manifesto-entrega.json.",
+      "aprofundando": "Este nó não depende de outro nó.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Os arquivos 03-producao/psd-revisado.json, 04-entrega/${DATA}_manifesto-entrega.json."
+      },
+      "motor": {
+        "faz": "P1: Subprocesso legoloop-conexao-artes (campanha de artes).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('04-entrega/${DATA}_manifesto-entrega.json').",
+      "atual": "Nó n01_conexao_artes do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve 03-producao/psd-revisado.json, 04-entrega/${DATA}_manifesto-entrega.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_layers_extract": {
+      "leigo": "O sistema executa este nó: P2: Subprocesso legoloop-layers-extract (camadas do PSD).",
+      "como": "Executa a referência legoloop-layers-extract. Lê 03-producao/psd-revisado.json, ${PSD_INPUT}. Grava ${OUT_DIR}/manifest.json, out/03_validacao.json.",
+      "aprofundando": "Depende de n01_conexao_artes.",
+      "exemplo": {
+        "entra": "Os arquivos 03-producao/psd-revisado.json, ${PSD_INPUT}.",
+        "sai": "Os arquivos ${OUT_DIR}/manifest.json, out/03_validacao.json."
+      },
+      "motor": {
+        "faz": "P2: Subprocesso legoloop-layers-extract (camadas do PSD).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/03_validacao.json').",
+      "atual": "Nó n02_layers_extract do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve ${OUT_DIR}/manifest.json, out/03_validacao.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_layers_to_landing": {
+      "leigo": "O sistema executa este nó: P3: Subprocesso legoloop-layers-to-landing (landing page das camadas).",
+      "como": "Executa a referência legoloop-layers-to-landing. Lê ${OUT_DIR}/manifest.json. Grava out/06_gauntlet.json.",
+      "aprofundando": "Depende de n02_layers_extract.",
+      "exemplo": {
+        "entra": "Os arquivos ${OUT_DIR}/manifest.json.",
+        "sai": "Os arquivos out/06_gauntlet.json."
+      },
+      "motor": {
+        "faz": "P3: Subprocesso legoloop-layers-to-landing (landing page das camadas).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/06_gauntlet.json').",
+      "atual": "Nó n03_layers_to_landing do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/06_gauntlet.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

@@ -49,3 +49,10 @@ suggested_model: sonnet
 3. **NUNCA** pule nenhum dos três subprocessos do ciclo canônico.
 4. **NUNCA** grave INTENT, SPEC, PLAN, ROUTE ou DAG sem data. O nome é `YYYY-MM-DD_<TIPO>_<TEMA>.<ext>`. NUNCA crie cópia ou alias sem data (`INTENT.md`, `SPEC.md`, `PLAN.md`, `ROUTE.json`).
 5. Rodando pelo runner, informe `--var DATA=AAAA-MM-DD --var TEMA=<TEMA>`. Sem as duas variáveis o runner recusa o DAG.
+
+## Nós do processo
+
+- n01_concepcao (Subprocesso de Concepção e Alinhamento de Intenção), subprocesso. Gate: `file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')`.
+- n02_especificacao (Subprocesso de Especificação Técnica e Critérios de Aceite), subprocesso. Gate: `file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')`.
+- n03_planejamento (Subprocesso de Planejamento Formal de Tickets e DAG), subprocesso. Gate: `file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md')`.
+- n04_dossie_pdf (Dossiê PDF do Ciclo), skill. Gate: `file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf')`.

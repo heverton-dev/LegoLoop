@@ -1,6 +1,6 @@
 {
+  "schema_version": "memoria_execucao.v1",
   "processo": "legoloop-ai-motion-graphics",
-  "etapa_atual": "",
-  "proximo_passo": "",
-  "atualizado_em": "2026-11-14T12:19:57.3150392Z"
+  "sessoes": {},
+  "atualizado_em": "2026-12-11T22:56:07.4303564Z"
 }

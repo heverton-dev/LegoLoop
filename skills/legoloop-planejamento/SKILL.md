@@ -70,3 +70,8 @@ legoloop espinha verificar
 - [ ] O DAG do processo passa com exit code 0 em `legoloop validate`.
 - [ ] Registro da espinha verificado com exit code 0 em `legoloop espinha verificar`.
 - [ ] Stop-Gate 03 de aprovação humana registrado formalmente.
+
+## Nós do processo
+
+- gerar_plano (Geração formal de PLAN, ROUTE e DAG pelo comando legoloop fabricar plano), script. Gate: `exit_code == 0`.
+- stop_gate_03 (Stop-Gate 03 humano de validação e aprovação do plano de execução), parada humana. Gate: `prompt('Aprovar o plano de execução gerado em docs/plans/${DATA}_PLAN_${TEMA}.md?')`.

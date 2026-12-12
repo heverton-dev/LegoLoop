@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-auditoria-atomica",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-auditoria-atomica",
+      "comandos_cli": [
+        "legoloop legoloop-auditoria-atomica",
+        "/legoloop-legoloop-auditoria-atomica"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o processo legoloop-auditoria-atomica",
     "etapas": [
@@ -6,67 +19,104 @@
       "e02_lacunas",
       "e03_tickets",
       "e04_refatoracao",
-      "e05_veredito"
+      "e05_veredito",
+      "n01_e01_dissecao",
+      "n02_e02_lacunas",
+      "n03_e03_tickets",
+      "n04_e04_refatoracao",
+      "n05_e05_veredito"
     ]
   },
   "etapas": [
     {
-      "flag_cli": "--etapa e01_dissecao",
       "id": "e01_dissecao",
       "palavras_chave": [
         "dissecao"
       ],
-      "slash_command": "/legoloop-auditoria-atomica-dissecao"
+      "slash_command": "/legoloop-auditoria-atomica-dissecao",
+      "flag_cli": "--etapa e01_dissecao"
     },
     {
-      "flag_cli": "--etapa e02_lacunas",
       "id": "e02_lacunas",
       "palavras_chave": [
         "lacunas"
       ],
-      "slash_command": "/legoloop-auditoria-atomica-lacunas"
+      "slash_command": "/legoloop-auditoria-atomica-lacunas",
+      "flag_cli": "--etapa e02_lacunas"
     },
     {
-      "flag_cli": "--etapa e03_tickets",
       "id": "e03_tickets",
       "palavras_chave": [
         "tickets"
       ],
-      "slash_command": "/legoloop-auditoria-atomica-tickets"
+      "slash_command": "/legoloop-auditoria-atomica-tickets",
+      "flag_cli": "--etapa e03_tickets"
     },
     {
-      "flag_cli": "--etapa e04_refatoracao",
       "id": "e04_refatoracao",
       "palavras_chave": [
         "refatoracao"
       ],
-      "slash_command": "/legoloop-auditoria-atomica-refatoracao"
+      "slash_command": "/legoloop-auditoria-atomica-refatoracao",
+      "flag_cli": "--etapa e04_refatoracao"
     },
     {
-      "flag_cli": "--etapa e05_veredito",
       "id": "e05_veredito",
       "palavras_chave": [
         "veredito"
       ],
-      "slash_command": "/legoloop-auditoria-atomica-veredito"
+      "slash_command": "/legoloop-auditoria-atomica-veredito",
+      "flag_cli": "--etapa e05_veredito"
+    },
+    {
+      "id": "n01_e01_dissecao",
+      "palavras_chave": [
+        "e01 dissecao",
+        "e01-dissecao"
+      ],
+      "slash_command": "/legoloop-auditoria-atomica-e01-dissecao",
+      "flag_cli": "--etapa n01_e01_dissecao"
+    },
+    {
+      "id": "n02_e02_lacunas",
+      "palavras_chave": [
+        "e02 lacunas",
+        "e02-lacunas"
+      ],
+      "slash_command": "/legoloop-auditoria-atomica-e02-lacunas",
+      "flag_cli": "--etapa n02_e02_lacunas"
+    },
+    {
+      "id": "n03_e03_tickets",
+      "palavras_chave": [
+        "e03 tickets",
+        "e03-tickets"
+      ],
+      "slash_command": "/legoloop-auditoria-atomica-e03-tickets",
+      "flag_cli": "--etapa n03_e03_tickets"
+    },
+    {
+      "id": "n04_e04_refatoracao",
+      "palavras_chave": [
+        "e04 refatoracao",
+        "e04-refatoracao"
+      ],
+      "slash_command": "/legoloop-auditoria-atomica-e04-refatoracao",
+      "flag_cli": "--etapa n04_e04_refatoracao"
+    },
+    {
+      "id": "n05_e05_veredito",
+      "palavras_chave": [
+        "e05 veredito",
+        "e05-veredito"
+      ],
+      "slash_command": "/legoloop-auditoria-atomica-e05-veredito",
+      "flag_cli": "--etapa n05_e05_veredito"
     }
   ],
   "pontos_entrada": [
     "cli",
     "chat",
     "studio"
-  ],
-  "processo": "legoloop-auditoria-atomica",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": null,
-      "comandos_cli": [
-        "legoloop legoloop-auditoria-atomica",
-        "/legoloop-legoloop-auditoria-atomica"
-      ],
-      "padrao_slug": "legoloop-auditoria-atomica",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

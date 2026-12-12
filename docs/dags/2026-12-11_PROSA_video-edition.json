@@ -1,0 +1,381 @@
+{
+  "titulo": "O processo video edition explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 12 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo video edition",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_deterministic": "Deterministic",
+    "cluster_human": "Human"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_deterministic": "Execução determinística sem LLM.",
+    "cluster_human": "Aprovação humana com hash fixado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01IniciarPrepararIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02TranscricaoAlinhamentoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03DecisaoCortesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04SgRevisaoCorteIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05MotionMapaIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06SgRevisaoMotionIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07CameraYunetIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08AssetsDownloadIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N09MotionRenderIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N10EfeitosSonorosSfxIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N11EntregaFinalHibridaIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N12SgEntregaFinalIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n04",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n05."
+    },
+    {
+      "titulo": "Aprovação humana no nó n06",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n07, n08."
+    },
+    {
+      "titulo": "Aprovação humana no nó n12",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n06, seguem em paralelo: n07, n08."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 12 nós e 3 paradas humanas.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav, docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Extração de Áudio Linear PCM 48kHz Stereo",
+      "resumo": "Extração de Áudio Linear PCM 48kHz Stereo.",
+      "nos": [
+        "n01_iniciar_preparar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Transcrição Fonética WhisperX com Word Timestamps",
+      "resumo": "Transcrição Fonética WhisperX com Word Timestamps.",
+      "nos": [
+        "n02_transcricao_alinhamento"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Decisão de Cortes de Silêncio e Gaps com 40ms de Margem",
+      "resumo": "Decisão de Cortes de Silêncio e Gaps com 40ms de Margem.",
+      "nos": [
+        "n03_decisao_cortes"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Stop-Gate Humano: Revisão da Linha de Corte",
+      "resumo": "Stop-Gate Humano: Revisão da Linha de Corte.",
+      "nos": [
+        "n04_sg_revisao_corte"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Mapeamento Semântico de Animações e Overlays",
+      "resumo": "Mapeamento Semântico de Animações e Overlays.",
+      "nos": [
+        "n05_motion_mapa"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Stop-Gate Humano: Aprovação do Storyboard Cinético",
+      "resumo": "Stop-Gate Humano: Aprovação do Storyboard Cinético.",
+      "nos": [
+        "n06_sg_revisao_motion"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35",
+      "resumo": "Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%); Download de Ativos de Mídia e B-Rolls via yt-dlp.",
+      "nos": [
+        "n07_camera_yunet",
+        "n08_assets_download"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "Renderização HyperFrames de Motion Overlays",
+      "resumo": "Renderização HyperFrames de Motion Overlays.",
+      "nos": [
+        "n09_motion_render"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 9",
+      "titulo": "Sound Design Automatizado por Eventos com Ducking -18dB",
+      "resumo": "Sound Design Automatizado por Eventos com Ducking -18dB.",
+      "nos": [
+        "n10_efeitos_sonoros_sfx"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 10",
+      "titulo": "Exportação Híbrida: Master MP4 e Timeline FCPXML",
+      "resumo": "Exportação Híbrida: Master MP4 e Timeline FCPXML.",
+      "nos": [
+        "n11_entrega_final_hibrida"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 11",
+      "titulo": "Stop-Gate Humano: Aprovação Final de Entrega Audiovisual",
+      "resumo": "Stop-Gate Humano: Aprovação Final de Entrega Audiovisual.",
+      "nos": [
+        "n12_sg_entrega_final"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_iniciar_preparar": {
+      "leigo": "O sistema executa este nó: Extração de Áudio Linear PCM 48kHz Stereo.",
+      "como": "Executa o comando ffmpeg -i docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4 -vn -acodec pcm_s16le -ar 48000 -ac 2 docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav."
+      },
+      "motor": {
+        "faz": "Extração de Áudio Linear PCM 48kHz Stereo.",
+        "onde": "Comando ffmpeg -i docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav').",
+      "atual": "Nó n01_iniciar_preparar do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_transcricao_alinhamento": {
+      "leigo": "O sistema executa este nó: Transcrição Fonética WhisperX com Word Timestamps.",
+      "como": "Executa o comando whisperx docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav --output_format json --output_dir docs/videorea/lucas-leite-edicao-claude-code/scratch. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.",
+      "aprofundando": "Depende de n01_iniciar_preparar. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json."
+      },
+      "motor": {
+        "faz": "Transcrição Fonética WhisperX com Word Timestamps.",
+        "onde": "Comando whisperx docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav --output_format.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json').",
+      "atual": "Nó n02_transcricao_alinhamento do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_decisao_cortes": {
+      "leigo": "O sistema executa este nó: Decisão de Cortes de Silêncio e Gaps com 40ms de Margem.",
+      "como": "Executa o comando legoloop exec scripts/corte_silencio.py --input docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json --threshold 0.4 --margin 0.04. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.",
+      "aprofundando": "Depende de n02_transcricao_alinhamento. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json."
+      },
+      "motor": {
+        "faz": "Decisão de Cortes de Silêncio e Gaps com 40ms de Margem.",
+        "onde": "Comando legoloop exec scripts/corte_silencio.py.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json').",
+      "atual": "Nó n03_decisao_cortes do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_sg_revisao_corte": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano: Revisão da Linha de Corte.",
+      "como": "O processo para e espera a resposta da pessoa.",
+      "aprofundando": "Depende de n03_decisao_cortes. O limite de tempo é de 86400 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json') && prompt('Aprovar cortes de silencio e seleção de takes?').",
+      "atual": "Nó n04_sg_revisao_corte do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_motion_mapa": {
+      "leigo": "O sistema executa este nó: Mapeamento Semântico de Animações e Overlays.",
+      "como": "Executa a referência skills/aidd-impeccable. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.",
+      "aprofundando": "Depende de n04_sg_revisao_corte. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json."
+      },
+      "motor": {
+        "faz": "Mapeamento Semântico de Animações e Overlays.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json').",
+      "atual": "Nó n05_motion_mapa do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_sg_revisao_motion": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano: Aprovação do Storyboard Cinético.",
+      "como": "O processo para e espera a resposta da pessoa.",
+      "aprofundando": "Depende de n05_motion_mapa. O limite de tempo é de 86400 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json') && prompt('Aprovar plano de animacoes cineticas e overlays?').",
+      "atual": "Nó n06_sg_revisao_motion do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_camera_yunet": {
+      "leigo": "O sistema executa este nó: Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%).",
+      "como": "Executa o comando legoloop exec scripts/yunet_tracking.py --video docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4 --cuts docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json --motion docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json.",
+      "aprofundando": "Depende de n06_sg_revisao_motion. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json."
+      },
+      "motor": {
+        "faz": "Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%).",
+        "onde": "Comando legoloop exec scripts/yunet_tracking.py.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json').",
+      "atual": "Nó n07_camera_yunet do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_assets_download": {
+      "leigo": "O sistema executa este nó: Download de Ativos de Mídia e B-Rolls via yt-dlp.",
+      "como": "Executa o comando yt-dlp --batch-file docs/videorea/lucas-leite-edicao-claude-code/scratch/asset_urls.txt -P docs/videorea/lucas-leite-edicao-claude-code/scratch/assets --write-info-json. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.",
+      "aprofundando": "Depende de n06_sg_revisao_motion. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json."
+      },
+      "motor": {
+        "faz": "Download de Ativos de Mídia e B-Rolls via yt-dlp.",
+        "onde": "Comando yt-dlp --batch-file docs/videorea/lucas-leite-edicao-claude-code/scratch/asset_urls.txt.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json').",
+      "atual": "Nó n08_assets_download do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_motion_render": {
+      "leigo": "O sistema executa este nó: Renderização HyperFrames de Motion Overlays.",
+      "como": "Executa o comando bun run hyperframes render --composition video_overlays --out docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.",
+      "aprofundando": "Depende de n08_assets_download. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4."
+      },
+      "motor": {
+        "faz": "Renderização HyperFrames de Motion Overlays.",
+        "onde": "Comando bun run hyperframes.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4').",
+      "atual": "Nó n09_motion_render do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_efeitos_sonoros_sfx": {
+      "leigo": "O sistema executa este nó: Sound Design Automatizado por Eventos com Ducking -18dB.",
+      "como": "Executa o comando legoloop exec scripts/mix_sfx.py --camera docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json --motion docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4 --sfx-lib docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx --ducking -18dB. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.",
+      "aprofundando": "Depende de n07_camera_yunet, n09_motion_render. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav."
+      },
+      "motor": {
+        "faz": "Sound Design Automatizado por Eventos com Ducking -18dB.",
+        "onde": "Comando legoloop exec scripts/mix_sfx.py.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav').",
+      "atual": "Nó n10_efeitos_sonoros_sfx do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n11_entrega_final_hibrida": {
+      "leigo": "O sistema executa este nó: Exportação Híbrida: Master MP4 e Timeline FCPXML.",
+      "como": "Executa o comando legoloop exec scripts/export_fcpxml.py --timeline docs/videorea/lucas-leite-edicao-claude-code/scratch/timeline_state.json --out-xml docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml --out-mp4 docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.mp4. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.",
+      "aprofundando": "Depende de n10_efeitos_sonoros_sfx. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml."
+      },
+      "motor": {
+        "faz": "Exportação Híbrida: Master MP4 e Timeline FCPXML.",
+        "onde": "Comando legoloop exec scripts/export_fcpxml.py.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml').",
+      "atual": "Nó n11_entrega_final_hibrida do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n12_sg_entrega_final": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano: Aprovação Final de Entrega Audiovisual.",
+      "como": "O processo para e espera a resposta da pessoa.",
+      "aprofundando": "Depende de n11_entrega_final_hibrida. O limite de tempo é de 86400 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.",
+        "sai": "Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/delivery_approved.json."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml') && prompt('Aprovar entrega final do video?').",
+      "atual": "Nó n12_sg_entrega_final do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/delivery_approved.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

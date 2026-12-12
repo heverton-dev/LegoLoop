@@ -1,77 +1,602 @@
 {
-  "id": "fronteira-ai-driven-2026-11-14",
-  "name": "fronteira-ai-driven",
-  "version": "1.0.0",
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_agentic": {
+      "authorized_tools": [
+        "authorized_tools"
+      ],
+      "execution_mode": "agentic_sterile",
+      "lead_agent": "sterile_agent",
+      "role": "Execução agêntica em contexto estéril",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "fronteira-ai-driven-2026-11-14-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01T01IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02T02IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03T03IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01T01IR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04T05IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01T01IR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05T04IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03T03IR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06T06IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02T02IR@1.0.0.valid",
+          "N05T04IR@1.0.0.valid",
+          "N04T05IR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "1970-01-01T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "id": "fronteira-ai-driven-2026-11-14",
+      "name": "legoloop-fronteira-ai-driven",
+      "node_order": [
+        "T-01",
+        "T-02",
+        "T-03",
+        "T-04",
+        "T-05",
+        "T-06"
+      ],
+      "version": "1.0.0"
+    },
+    "legacy_name": "fronteira-ai-driven-2026-11-14",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
   "nodes": [
     {
-      "id": "T-01",
-      "type": "unit_no",
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "context_in": ["docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"],
-      "context_out": ["internal/orchestrix/prompt.go"],
-      "routing": {"mode": "auto", "combo": "code-pro"},
-      "output": {"artifact": "internal/orchestrix/prompt.go", "gate": "exit_code == 0"},
-      "verification": {"command": "go test ./internal/orchestrix/..."}
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n01_t_01",
+      "input_contracts": [],
+      "legacy_id": "T-01",
+      "name": "T-01",
+      "output_contracts": [
+        "N01T01IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/orchestrix/prompt.go",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "context_in": [
+            "docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "context_out": [
+            "internal/orchestrix/prompt.go"
+          ],
+          "id": "T-01",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/orchestrix/prompt.go",
+            "gate": "exit_code == 0"
+          },
+          "routing": {
+            "combo": "t-codigo-128k",
+            "mode": "auto"
+          },
+          "type": "unit_no",
+          "verification": {
+            "command": "go test ./internal/orchestrix/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
     },
     {
-      "id": "T-02",
-      "type": "unit_no",
-      "nature": "micro",
-      "cognitive_complexity": "medium",
-      "context_in": ["docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"],
-      "context_out": ["internal/router/"],
-      "routing": {"mode": "auto", "combo": "code-pro"},
-      "output": {"artifact": "internal/router/", "gate": "exit_code == 0"},
-      "verification": {"command": "go test ./internal/router/..."}
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n02_t_02",
+      "input_contracts": [],
+      "legacy_id": "T-02",
+      "name": "T-02",
+      "output_contracts": [
+        "N02T02IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/router/",
+        "legacy_node": {
+          "cognitive_complexity": "medium",
+          "context_in": [
+            "docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "context_out": [
+            "internal/router/"
+          ],
+          "id": "T-02",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/router/",
+            "gate": "exit_code == 0"
+          },
+          "routing": {
+            "combo": "t-codigo-128k",
+            "mode": "auto"
+          },
+          "type": "unit_no",
+          "verification": {
+            "command": "go test ./internal/router/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
     },
     {
-      "id": "T-03",
-      "type": "unit_no",
-      "nature": "micro",
-      "cognitive_complexity": "high",
-      "depends_on": ["T-01"],
-      "context_in": ["docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"],
-      "context_out": ["internal/runner/isolated.go"],
-      "routing": {"mode": "auto", "combo": "code-pro"},
-      "output": {"artifact": "internal/runner/isolated.go", "gate": "exit_code == 0"},
-      "verification": {"command": "go test ./internal/runner/..."}
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n01_t_01"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n03_t_03",
+      "input_contracts": [
+        "N01T01IR@1.0.0"
+      ],
+      "legacy_id": "T-03",
+      "name": "T-03",
+      "output_contracts": [
+        "N03T03IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/runner/isolated.go",
+        "legacy_node": {
+          "cognitive_complexity": "high",
+          "context_in": [
+            "docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "context_out": [
+            "internal/runner/isolated.go"
+          ],
+          "depends_on": [
+            "T-01"
+          ],
+          "id": "T-03",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/runner/isolated.go",
+            "gate": "exit_code == 0"
+          },
+          "routing": {
+            "combo": "t-codigo-128k",
+            "mode": "auto"
+          },
+          "type": "unit_no",
+          "verification": {
+            "command": "go test ./internal/runner/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
     },
     {
-      "id": "T-04",
-      "type": "unit_no",
-      "nature": "micro",
-      "cognitive_complexity": "high",
-      "depends_on": ["T-03"],
-      "context_in": ["docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"],
-      "context_out": ["internal/fechar/"],
-      "routing": {"mode": "auto", "combo": "code-pro"},
-      "output": {"artifact": "internal/fechar/", "gate": "exit_code == 0"},
-      "verification": {"command": "go test ./internal/fechar/..."}
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n01_t_01"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n04_t_05",
+      "input_contracts": [
+        "N01T01IR@1.0.0"
+      ],
+      "legacy_id": "T-05",
+      "name": "T-05",
+      "output_contracts": [
+        "N04T05IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "docs/reports/2026-11-14_FRONTEIRA_AI_DRIVEN.md",
+        "legacy_node": {
+          "cognitive_complexity": "high",
+          "context_in": [
+            "docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "context_out": [
+            "docs/reports/2026-11-14_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "depends_on": [
+            "T-01"
+          ],
+          "id": "T-05",
+          "nature": "micro",
+          "output": {
+            "artifact": "docs/reports/2026-11-14_FRONTEIRA_AI_DRIVEN.md",
+            "gate": "exit_code == 0"
+          },
+          "routing": {
+            "combo": "t-codigo-128k",
+            "mode": "auto"
+          },
+          "type": "unit_no",
+          "verification": {
+            "command": "go test ./internal/orchestrix/... ./internal/runner/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
     },
     {
-      "id": "T-05",
-      "type": "unit_no",
-      "nature": "micro",
-      "cognitive_complexity": "high",
-      "depends_on": ["T-01"],
-      "context_in": ["docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"],
-      "context_out": ["internal/orchestrix/prompt.go", "internal/runner/isolated.go"],
-      "routing": {"mode": "auto", "combo": "code-pro"},
-      "output": {"artifact": "internal/orchestrix/integration_test.go", "gate": "exit_code == 0"},
-      "verification": {"command": "go test ./internal/orchestrix/... ./internal/runner/..."}
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n03_t_03"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n05_t_04",
+      "input_contracts": [
+        "N03T03IR@1.0.0"
+      ],
+      "legacy_id": "T-04",
+      "name": "T-04",
+      "output_contracts": [
+        "N05T04IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/fechar/",
+        "legacy_node": {
+          "cognitive_complexity": "high",
+          "context_in": [
+            "docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "context_out": [
+            "internal/fechar/"
+          ],
+          "depends_on": [
+            "T-03"
+          ],
+          "id": "T-04",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/fechar/",
+            "gate": "exit_code == 0"
+          },
+          "routing": {
+            "combo": "t-codigo-128k",
+            "mode": "auto"
+          },
+          "type": "unit_no",
+          "verification": {
+            "command": "go test ./internal/fechar/..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
     },
     {
-      "id": "T-06",
-      "type": "unit_no",
-      "nature": "micro",
-      "cognitive_complexity": "low",
-      "depends_on": ["T-02", "T-04", "T-05"],
-      "context_in": ["docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"],
-      "context_out": ["internal/cli/cli.go"],
-      "routing": {"mode": "auto", "combo": "code-pro"},
-      "output": {"artifact": "internal/cli/cli.go", "gate": "exit_code == 0"},
-      "verification": {"command": "go test -count=1 ./..."}
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n02_t_02",
+        "n05_t_04",
+        "n04_t_05"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n06_t_06",
+      "input_contracts": [
+        "N02T02IR@1.0.0",
+        "N05T04IR@1.0.0",
+        "N04T05IR@1.0.0"
+      ],
+      "legacy_id": "T-06",
+      "name": "T-06",
+      "output_contracts": [
+        "N06T06IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "internal/cli/cli.go",
+        "legacy_node": {
+          "cognitive_complexity": "low",
+          "context_in": [
+            "docs/specs/2026-11-14_SPEC_FRONTEIRA_AI_DRIVEN.md"
+          ],
+          "context_out": [
+            "internal/cli/cli.go"
+          ],
+          "depends_on": [
+            "T-02",
+            "T-04",
+            "T-05"
+          ],
+          "id": "T-06",
+          "nature": "micro",
+          "output": {
+            "artifact": "internal/cli/cli.go",
+            "gate": "exit_code == 0"
+          },
+          "routing": {
+            "combo": "t-codigo-128k",
+            "mode": "auto"
+          },
+          "type": "unit_no",
+          "verification": {
+            "command": "go test -count=1 ./..."
+          }
+        },
+        "script_ref": "lacuna_declarada",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
     }
-  ]
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 6 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 4 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": true,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "legoloop-fronteira-ai-driven"
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n06_t_06"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
 }

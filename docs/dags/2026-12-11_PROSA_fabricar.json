@@ -1,0 +1,268 @@
+{
+  "titulo": "O processo fabricar explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 8 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo fabricar",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_deterministic": "Deterministic",
+    "cluster_human": "Human"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_deterministic": "Execução determinística sem LLM.",
+    "cluster_human": "Aprovação humana com hash fixado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01EntrevistaEscopoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02InventarioLocalIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03CuradoriaFronteiraIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04FusaoAptidaoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05ComposicaoDagIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06SgAprovacaoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07ProjecaoCofreIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08DossiePdfIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n06",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n07."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 8 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06, n07, n08. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 8 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/intents/${DATA}_INTENT_${TEMA}.md, docs/intents/matriz_pecas.json, docs/reports/curadoria_fronteira.md, docs/specs/${DATA}_SPEC_${TEMA}.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Entrevista e Alinhamento de Escopo",
+      "resumo": "Entrevista e Alinhamento de Escopo.",
+      "nos": [
+        "n01_entrevista_escopo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Inventário Local e Varredura da Matriz",
+      "resumo": "Inventário Local e Varredura da Matriz.",
+      "nos": [
+        "n02_inventario_local"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Curadoria Externa e Diagnóstico de Lacunas",
+      "resumo": "Curadoria Externa e Diagnóstico de Lacunas.",
+      "nos": [
+        "n03_curadoria_fronteira"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Fusão por Aptidão e Especificação Canônica",
+      "resumo": "Fusão por Aptidão e Especificação Canônica.",
+      "nos": [
+        "n04_fusao_aptidao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Composição do Grafo DAG e Tríade",
+      "resumo": "Composição do Grafo DAG e Tríade.",
+      "nos": [
+        "n05_composicao_dag"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Stop-Gate de Aprovação Humana",
+      "resumo": "Stop-Gate de Aprovação Humana.",
+      "nos": [
+        "n06_sg_aprovacao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Projeção e Validação Determinística no Cofre",
+      "resumo": "Projeção e Validação Determinística no Cofre.",
+      "nos": [
+        "n07_projecao_cofre"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "Dossiê PDF do Processo Fabricado",
+      "resumo": "Dossiê PDF do Processo Fabricado.",
+      "nos": [
+        "n08_dossie_pdf"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_entrevista_escopo": {
+      "leigo": "O sistema executa este nó: Entrevista e Alinhamento de Escopo.",
+      "como": "Executa a referência skills/legoloop-concepcao. Lê docs/templates/TEMPLATE_INTENT.md. Grava docs/intents/${DATA}_INTENT_${TEMA}.md.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/templates/TEMPLATE_INTENT.md.",
+        "sai": "Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Entrevista e Alinhamento de Escopo.",
+        "onde": "skills/legoloop-concepcao",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md').",
+      "atual": "Nó n01_entrevista_escopo do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/intents/${DATA}_INTENT_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_inventario_local": {
+      "leigo": "O sistema executa este nó: Inventário Local e Varredura da Matriz.",
+      "como": "Executa o comando legoloop matriz ver --json. Lê docs/intents/${DATA}_INTENT_${TEMA}.md. Grava docs/intents/matriz_pecas.json.",
+      "aprofundando": "Depende de n01_entrevista_escopo. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md.",
+        "sai": "Os arquivos docs/intents/matriz_pecas.json."
+      },
+      "motor": {
+        "faz": "Inventário Local e Varredura da Matriz.",
+        "onde": "Comando legoloop matriz ver.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/intents/matriz_pecas.json').",
+      "atual": "Nó n02_inventario_local do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/intents/matriz_pecas.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_curadoria_fronteira": {
+      "leigo": "O sistema executa este nó: Curadoria Externa e Diagnóstico de Lacunas.",
+      "como": "Executa o comando legoloop upgrade --diagnose. Lê docs/intents/matriz_pecas.json. Grava docs/reports/curadoria_fronteira.md.",
+      "aprofundando": "Depende de n02_inventario_local. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/intents/matriz_pecas.json.",
+        "sai": "Os arquivos docs/reports/curadoria_fronteira.md."
+      },
+      "motor": {
+        "faz": "Curadoria Externa e Diagnóstico de Lacunas.",
+        "onde": "Comando legoloop upgrade --diagnose.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/curadoria_fronteira.md').",
+      "atual": "Nó n03_curadoria_fronteira do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/curadoria_fronteira.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_fusao_aptidao": {
+      "leigo": "O sistema executa este nó: Fusão por Aptidão e Especificação Canônica.",
+      "como": "Executa a referência skills/legoloop-matt-pocock. Lê docs/intents/${DATA}_INTENT_${TEMA}.md, docs/intents/matriz_pecas.json, docs/reports/curadoria_fronteira.md. Grava docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "aprofundando": "Depende de n03_curadoria_fronteira. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md, docs/intents/matriz_pecas.json, docs/reports/curadoria_fronteira.md.",
+        "sai": "Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Fusão por Aptidão e Especificação Canônica.",
+        "onde": "skills/legoloop-matt-pocock",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md').",
+      "atual": "Nó n04_fusao_aptidao do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_composicao_dag": {
+      "leigo": "O sistema executa este nó: Composição do Grafo DAG e Tríade.",
+      "como": "Executa a referência skills/legoloop-compor. Lê docs/specs/${DATA}_SPEC_${TEMA}.md. Grava docs/dags/${DATA}_DAG_${TEMA}.json.",
+      "aprofundando": "Depende de n04_fusao_aptidao. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md.",
+        "sai": "Os arquivos docs/dags/${DATA}_DAG_${TEMA}.json."
+      },
+      "motor": {
+        "faz": "Composição do Grafo DAG e Tríade.",
+        "onde": "skills/legoloop-compor",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/dags/${DATA}_DAG_${TEMA}.json').",
+      "atual": "Nó n05_composicao_dag do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/dags/${DATA}_DAG_${TEMA}.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_sg_aprovacao": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate de Aprovação Humana.",
+      "como": "O processo para e espera a resposta da pessoa.",
+      "aprofundando": "Depende de n05_composicao_dag. O limite de tempo é de 86400 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dags/${DATA}_DAG_${TEMA}.json.",
+        "sai": "Os arquivos docs/dags/DAG.approved.json."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') && prompt('Aprovar a gravação do processo canônico no cofre?').",
+      "atual": "Nó n06_sg_aprovacao do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve docs/dags/DAG.approved.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_projecao_cofre": {
+      "leigo": "O sistema executa este nó: Projeção e Validação Determinística no Cofre.",
+      "como": "Executa o comando legoloop validate processos/legoloop-fabricar/dag.json. Lê docs/dags/DAG.approved.json. Grava processos/legoloop-fabricar/dag.json.",
+      "aprofundando": "Depende de n06_sg_aprovacao. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dags/DAG.approved.json.",
+        "sai": "Os arquivos processos/legoloop-fabricar/dag.json."
+      },
+      "motor": {
+        "faz": "Projeção e Validação Determinística no Cofre.",
+        "onde": "Comando legoloop validate processos/legoloop-fabricar/dag.json.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('processos/legoloop-fabricar/dag.json').",
+      "atual": "Nó n07_projecao_cofre do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve processos/legoloop-fabricar/dag.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_dossie_pdf": {
+      "leigo": "O sistema executa este nó: Dossiê PDF do Processo Fabricado.",
+      "como": "Executa a referência skills/legoloop-dossie-pdf. Lê docs/dags/DAG.approved.json, processos/legoloop-fabricar/dag.json. Grava docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf.",
+      "aprofundando": "Depende de n07_projecao_cofre. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dags/DAG.approved.json, processos/legoloop-fabricar/dag.json.",
+        "sai": "Os arquivos docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf."
+      },
+      "motor": {
+        "faz": "Dossiê PDF do Processo Fabricado.",
+        "onde": "skills/legoloop-dossie-pdf",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf').",
+      "atual": "Nó n08_dossie_pdf do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

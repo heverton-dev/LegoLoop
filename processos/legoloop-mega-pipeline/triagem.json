@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "mega-processo",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "mega-processo",
+      "comandos_cli": [
+        "legoloop mega-processo",
+        "/legoloop-mega-processo"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o processo mega-processo",
     "etapas": [
@@ -8,84 +21,141 @@
       "l3b-swarm",
       "l4-tdd",
       "l5-homologue",
-      "l6-fechar-canonico"
+      "l6-fechar-canonico",
+      "n01_l1_concepcao",
+      "n02_l2_design",
+      "n03_l3_triade",
+      "n04_l3b_swarm",
+      "n05_l4_tdd",
+      "n06_l5_homologue",
+      "n07_l6_fechar_canonico"
     ]
   },
   "etapas": [
     {
-      "flag_cli": "--etapa l1-concepcao",
       "id": "l1-concepcao",
       "palavras_chave": [
         "concepcao"
       ],
-      "slash_command": "/mega-processo-concepcao"
+      "slash_command": "/mega-processo-concepcao",
+      "flag_cli": "--etapa l1-concepcao"
     },
     {
-      "flag_cli": "--etapa l2-design",
       "id": "l2-design",
       "palavras_chave": [
         "design"
       ],
-      "slash_command": "/mega-processo-design"
+      "slash_command": "/mega-processo-design",
+      "flag_cli": "--etapa l2-design"
     },
     {
-      "flag_cli": "--etapa l3-triade",
       "id": "l3-triade",
       "palavras_chave": [
         "triade"
       ],
-      "slash_command": "/mega-processo-triade"
+      "slash_command": "/mega-processo-triade",
+      "flag_cli": "--etapa l3-triade"
     },
     {
-      "flag_cli": "--etapa l3b-swarm",
       "id": "l3b-swarm",
       "palavras_chave": [
         "swarm"
       ],
-      "slash_command": "/mega-processo-swarm"
+      "slash_command": "/mega-processo-swarm",
+      "flag_cli": "--etapa l3b-swarm"
     },
     {
-      "flag_cli": "--etapa l4-tdd",
       "id": "l4-tdd",
       "palavras_chave": [
         "tdd"
       ],
-      "slash_command": "/mega-processo-tdd"
+      "slash_command": "/mega-processo-tdd",
+      "flag_cli": "--etapa l4-tdd"
     },
     {
-      "flag_cli": "--etapa l5-homologue",
       "id": "l5-homologue",
       "palavras_chave": [
         "homologue"
       ],
-      "slash_command": "/mega-processo-homologue"
+      "slash_command": "/mega-processo-homologue",
+      "flag_cli": "--etapa l5-homologue"
     },
     {
-      "flag_cli": "--etapa l6-fechar-canonico",
       "id": "l6-fechar-canonico",
       "palavras_chave": [
         "fechar canonico",
         "fechar-canonico"
       ],
-      "slash_command": "/mega-processo-fechar-canonico"
+      "slash_command": "/mega-processo-fechar-canonico",
+      "flag_cli": "--etapa l6-fechar-canonico"
+    },
+    {
+      "id": "n01_l1_concepcao",
+      "palavras_chave": [
+        "l1 concepcao",
+        "l1-concepcao"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l1-concepcao",
+      "flag_cli": "--etapa n01_l1_concepcao"
+    },
+    {
+      "id": "n02_l2_design",
+      "palavras_chave": [
+        "l2 design",
+        "l2-design"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l2-design",
+      "flag_cli": "--etapa n02_l2_design"
+    },
+    {
+      "id": "n03_l3_triade",
+      "palavras_chave": [
+        "l3 triade",
+        "l3-triade"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l3-triade",
+      "flag_cli": "--etapa n03_l3_triade"
+    },
+    {
+      "id": "n04_l3b_swarm",
+      "palavras_chave": [
+        "l3b swarm",
+        "l3b-swarm"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l3b-swarm",
+      "flag_cli": "--etapa n04_l3b_swarm"
+    },
+    {
+      "id": "n05_l4_tdd",
+      "palavras_chave": [
+        "l4 tdd",
+        "l4-tdd"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l4-tdd",
+      "flag_cli": "--etapa n05_l4_tdd"
+    },
+    {
+      "id": "n06_l5_homologue",
+      "palavras_chave": [
+        "l5 homologue",
+        "l5-homologue"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l5-homologue",
+      "flag_cli": "--etapa n06_l5_homologue"
+    },
+    {
+      "id": "n07_l6_fechar_canonico",
+      "palavras_chave": [
+        "l6 fechar canonico",
+        "l6-fechar-canonico"
+      ],
+      "slash_command": "/legoloop-mega-pipeline-l6-fechar-canonico",
+      "flag_cli": "--etapa n07_l6_fechar_canonico"
     }
   ],
   "pontos_entrada": [
     "cli",
     "chat",
     "studio"
-  ],
-  "processo": "mega-processo",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": null,
-      "comandos_cli": [
-        "legoloop mega-processo",
-        "/legoloop-mega-processo"
-      ],
-      "padrao_slug": "mega-processo",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

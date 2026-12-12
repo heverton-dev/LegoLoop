@@ -81,3 +81,14 @@ legoloop validate <caminho do .dag.json gerado>
 - [ ] `legoloop fabricar` terminou com exit code 0.
 - [ ] `legoloop validate` aprovou o `.dag.json` gerado.
 - [ ] Os caminhos criados foram informados ao usuário.
+
+## Nós do processo
+
+- n01_entrevista_escopo (Entrevista e Alinhamento de Escopo), skill. Gate: `file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')`.
+- n02_inventario_local (Inventário Local e Varredura da Matriz), script. Gate: `file_exists('docs/intents/matriz_pecas.json')`.
+- n03_curadoria_fronteira (Curadoria Externa e Diagnóstico de Lacunas), script. Gate: `file_exists('docs/reports/curadoria_fronteira.md')`.
+- n04_fusao_aptidao (Fusão por Aptidão e Especificação Canônica), skill. Gate: `file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md')`.
+- n05_composicao_dag (Composição do Grafo DAG e Tríade), skill. Gate: `file_exists('docs/dags/${DATA}_DAG_${TEMA}.json')`.
+- n06_sg_aprovacao (Stop-Gate de Aprovação Humana), parada humana. Gate: `file_exists('docs/dags/${DATA}_DAG_${TEMA}.json') && prompt('Aprovar a gravação do processo canônico no cofre?')`.
+- n07_projecao_cofre (Projeção e Validação Determinística no Cofre), script. Gate: `file_exists('processos/legoloop-fabricar/dag.json')`.
+- n08_dossie_pdf (Dossiê PDF do Processo Fabricado), skill. Gate: `file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf')`.

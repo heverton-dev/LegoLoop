@@ -1,0 +1,264 @@
+{
+  "titulo": "O processo fechar explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 8 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo fechar",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ManualCheckIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02DiagramDesignIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03BookLegopressIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04SkillHarnessesIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05DagValidationIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06RebuildBinaryIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07GovernanceSyncIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08ReportTelemetryIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 8 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06, n07, n08. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 8 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf, docs/diagrams/fechar/src/fechar.html, docs/dags/2026-12-11_PROSA_layers-extract.json, skills/legoloop-fechar/SKILL.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Exigência do Dossiê PDF",
+      "resumo": "Exigência do Dossiê PDF.",
+      "nos": [
+        "n01_manual_check"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Geração do Diagrama Arquitetural em HTML e SVG",
+      "resumo": "Geração do Diagrama Arquitetural em HTML e SVG.",
+      "nos": [
+        "n02_diagram_design"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Exigência da Prosa e Auditoria Geométrica do Dossiê",
+      "resumo": "Exigência da Prosa e Auditoria Geométrica do Dossiê.",
+      "nos": [
+        "n03_book_legopress"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Instalação e Vínculo da Skill Universal nos Harnesses",
+      "resumo": "Instalação e Vínculo da Skill Universal nos Harnesses.",
+      "nos": [
+        "n04_skill_harnesses"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Validação Topológica e Anti-Ciclo do Grafo DAG",
+      "resumo": "Validação Topológica e Anti-Ciclo do Grafo DAG.",
+      "nos": [
+        "n05_dag_validation"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Recompilação e Instalação Fresca do Binário",
+      "resumo": "Recompilação e Instalação Fresca do Binário.",
+      "nos": [
+        "n06_rebuild_binary"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Sincronização da Governança Viva (AGENTS, MEMORY, README)",
+      "resumo": "Sincronização da Governança Viva (AGENTS, MEMORY, README).",
+      "nos": [
+        "n07_governance_sync"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "Emissão de Relatório de Conclusão com Telemetria e Custos",
+      "resumo": "Emissão de Relatório de Conclusão com Telemetria e Custos.",
+      "nos": [
+        "n08_report_telemetry"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_manual_check": {
+      "leigo": "O sistema executa este nó: Exigência do Dossiê PDF.",
+      "como": "Executa o comando legoloop fechar legoloop-video-motion --dry-run --skip-build. Lê skills/legoloop-dossie-pdf/modelos/prosa.exemplo-dag-v3.json. Grava docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos skills/legoloop-dossie-pdf/modelos/prosa.exemplo-dag-v3.json.",
+        "sai": "Os arquivos docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf."
+      },
+      "motor": {
+        "faz": "Exigência do Dossiê PDF.",
+        "onde": "Comando legoloop fechar legoloop-video-motion.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf').",
+      "atual": "Nó n01_manual_check do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_diagram_design": {
+      "leigo": "O sistema executa este nó: Geração do Diagrama Arquitetural em HTML e SVG.",
+      "como": "Executa a referência legoloop-diagram-design. Lê docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf. Grava docs/diagrams/fechar/src/fechar.html.",
+      "aprofundando": "Depende de n01_manual_check. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf.",
+        "sai": "Os arquivos docs/diagrams/fechar/src/fechar.html."
+      },
+      "motor": {
+        "faz": "Geração do Diagrama Arquitetural em HTML e SVG.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/diagrams/fechar/src/fechar.html').",
+      "atual": "Nó n02_diagram_design do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve docs/diagrams/fechar/src/fechar.html.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_book_legopress": {
+      "leigo": "O sistema executa este nó: Exigência da Prosa e Auditoria Geométrica do Dossiê.",
+      "como": "Executa o comando legoloop legopress auditar docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf. Lê docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf. Grava docs/dags/2026-12-11_PROSA_layers-extract.json.",
+      "aprofundando": "Depende de n02_diagram_design. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf.",
+        "sai": "Os arquivos docs/dags/2026-12-11_PROSA_layers-extract.json."
+      },
+      "motor": {
+        "faz": "Exigência da Prosa e Auditoria Geométrica do Dossiê.",
+        "onde": "Comando legoloop legopress auditar.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/dags/2026-12-11_PROSA_layers-extract.json').",
+      "atual": "Nó n03_book_legopress do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/dags/2026-12-11_PROSA_layers-extract.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_skill_harnesses": {
+      "leigo": "O sistema executa este nó: Instalação e Vínculo da Skill Universal nos Harnesses.",
+      "como": "Executa o comando legoloop instalar-skills --dry-run. Lê docs/dags/2026-12-11_PROSA_layers-extract.json. Grava skills/legoloop-fechar/SKILL.md.",
+      "aprofundando": "Depende de n03_book_legopress. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dags/2026-12-11_PROSA_layers-extract.json.",
+        "sai": "Os arquivos skills/legoloop-fechar/SKILL.md."
+      },
+      "motor": {
+        "faz": "Instalação e Vínculo da Skill Universal nos Harnesses.",
+        "onde": "Comando legoloop instalar-skills --dry-run.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('skills/legoloop-fechar/SKILL.md').",
+      "atual": "Nó n04_skill_harnesses do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve skills/legoloop-fechar/SKILL.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_dag_validation": {
+      "leigo": "O sistema executa este nó: Validação Topológica e Anti-Ciclo do Grafo DAG.",
+      "como": "Executa o comando legoloop validate processos/legoloop-video-motion/dag.json. Lê processos/legoloop-video-motion/dag.json. Grava processos/legoloop-video-motion/dag.json.",
+      "aprofundando": "Depende de n04_skill_harnesses. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos processos/legoloop-video-motion/dag.json.",
+        "sai": "Os arquivos processos/legoloop-video-motion/dag.json."
+      },
+      "motor": {
+        "faz": "Validação Topológica e Anti-Ciclo do Grafo DAG.",
+        "onde": "Comando legoloop validate processos/legoloop-video-motion/dag.json.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('processos/legoloop-video-motion/dag.json').",
+      "atual": "Nó n05_dag_validation do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve processos/legoloop-video-motion/dag.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_rebuild_binary": {
+      "leigo": "O sistema executa este nó: Recompilação e Instalação Fresca do Binário.",
+      "como": "Executa o comando go build -o bin/legoloop.exe ./cmd/legoloop. Lê cmd/legoloop/main.go. Grava bin/legoloop.exe.",
+      "aprofundando": "Depende de n05_dag_validation. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos cmd/legoloop/main.go.",
+        "sai": "Os arquivos bin/legoloop.exe."
+      },
+      "motor": {
+        "faz": "Recompilação e Instalação Fresca do Binário.",
+        "onde": "Comando go build -o.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('bin/legoloop.exe').",
+      "atual": "Nó n06_rebuild_binary do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve bin/legoloop.exe.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_governance_sync": {
+      "leigo": "O sistema executa este nó: Sincronização da Governança Viva (AGENTS, MEMORY, README).",
+      "como": "Executa o comando legoloop doctor --json. Lê bin/legoloop.exe. Grava AGENTS.md.",
+      "aprofundando": "Depende de n06_rebuild_binary. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos bin/legoloop.exe.",
+        "sai": "Os arquivos AGENTS.md."
+      },
+      "motor": {
+        "faz": "Sincronização da Governança Viva (AGENTS, MEMORY, README).",
+        "onde": "Comando legoloop doctor --json.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('AGENTS.md').",
+      "atual": "Nó n07_governance_sync do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve AGENTS.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_report_telemetry": {
+      "leigo": "O sistema executa este nó: Emissão de Relatório de Conclusão com Telemetria e Custos.",
+      "como": "Executa o comando legoloop fechar legoloop-video-motion --dry-run. Lê AGENTS.md. Grava docs/templates/TEMPLATE_REPORT.md.",
+      "aprofundando": "Depende de n07_governance_sync. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos AGENTS.md.",
+        "sai": "Os arquivos docs/templates/TEMPLATE_REPORT.md."
+      },
+      "motor": {
+        "faz": "Emissão de Relatório de Conclusão com Telemetria e Custos.",
+        "onde": "Comando legoloop fechar legoloop-video-motion.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/templates/TEMPLATE_REPORT.md').",
+      "atual": "Nó n08_report_telemetry do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/templates/TEMPLATE_REPORT.md.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

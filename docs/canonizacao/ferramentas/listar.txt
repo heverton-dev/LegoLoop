@@ -1,0 +1,12 @@
+
+=== PROCESSOS NO COFRE (8) ===
+
+NOME                            VERSÃO  NATUREZA  HARNESSES  USADO POR
+legoloop-canonizar              1.0.0   build     -          -
+legoloop-concepcao              1.0.0   qualquer  -          legoloop-web-qa
+legoloop-design-ui              1.0.0   midia     -          -
+legoloop-diagram-design         1.0.0   qualquer  -          -
+legoloop-swarm                  1.6.0   qualquer  -          -
+legoloop-video-rea-relatorio    1.0.0   qualquer  -          -
+legoloop-video-rea-transcrever  1.0.0   qualquer  -          -
+legoloop-web-qa                 1.1.0   software  -          -

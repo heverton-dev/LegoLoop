@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-fronteira-ai-driven",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-fronteira-ai-driven",
+      "comandos_cli": [
+        "legoloop legoloop-fronteira-ai-driven",
+        "/legoloop-fronteira-ai-driven"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o processo legoloop-fronteira-ai-driven",
     "etapas": [
@@ -7,81 +20,128 @@
       "T-03",
       "T-04",
       "T-05",
-      "T-06"
+      "T-06",
+      "n01_t_01",
+      "n02_t_02",
+      "n03_t_03",
+      "n04_t_05",
+      "n05_t_04",
+      "n06_t_06"
     ]
   },
   "etapas": [
     {
-      "flag_cli": "--etapa T-01",
       "id": "T-01",
       "palavras_chave": [
         "T 01",
         "T-01"
       ],
-      "slash_command": "/fronteira-ai-driven-T-01"
+      "slash_command": "/fronteira-ai-driven-T-01",
+      "flag_cli": "--etapa T-01"
     },
     {
-      "flag_cli": "--etapa T-02",
       "id": "T-02",
       "palavras_chave": [
         "T 02",
         "T-02"
       ],
-      "slash_command": "/fronteira-ai-driven-T-02"
+      "slash_command": "/fronteira-ai-driven-T-02",
+      "flag_cli": "--etapa T-02"
     },
     {
-      "flag_cli": "--etapa T-03",
       "id": "T-03",
       "palavras_chave": [
         "T 03",
         "T-03"
       ],
-      "slash_command": "/fronteira-ai-driven-T-03"
+      "slash_command": "/fronteira-ai-driven-T-03",
+      "flag_cli": "--etapa T-03"
     },
     {
-      "flag_cli": "--etapa T-04",
       "id": "T-04",
       "palavras_chave": [
         "T 04",
         "T-04"
       ],
-      "slash_command": "/fronteira-ai-driven-T-04"
+      "slash_command": "/fronteira-ai-driven-T-04",
+      "flag_cli": "--etapa T-04"
     },
     {
-      "flag_cli": "--etapa T-05",
       "id": "T-05",
       "palavras_chave": [
         "T 05",
         "T-05"
       ],
-      "slash_command": "/fronteira-ai-driven-T-05"
+      "slash_command": "/fronteira-ai-driven-T-05",
+      "flag_cli": "--etapa T-05"
     },
     {
-      "flag_cli": "--etapa T-06",
       "id": "T-06",
       "palavras_chave": [
         "T 06",
         "T-06"
       ],
-      "slash_command": "/fronteira-ai-driven-T-06"
+      "slash_command": "/fronteira-ai-driven-T-06",
+      "flag_cli": "--etapa T-06"
+    },
+    {
+      "id": "n01_t_01",
+      "palavras_chave": [
+        "t 01",
+        "t-01"
+      ],
+      "slash_command": "/legoloop-fronteira-ai-driven-t-01",
+      "flag_cli": "--etapa n01_t_01"
+    },
+    {
+      "id": "n02_t_02",
+      "palavras_chave": [
+        "t 02",
+        "t-02"
+      ],
+      "slash_command": "/legoloop-fronteira-ai-driven-t-02",
+      "flag_cli": "--etapa n02_t_02"
+    },
+    {
+      "id": "n03_t_03",
+      "palavras_chave": [
+        "t 03",
+        "t-03"
+      ],
+      "slash_command": "/legoloop-fronteira-ai-driven-t-03",
+      "flag_cli": "--etapa n03_t_03"
+    },
+    {
+      "id": "n04_t_05",
+      "palavras_chave": [
+        "t 05",
+        "t-05"
+      ],
+      "slash_command": "/legoloop-fronteira-ai-driven-t-05",
+      "flag_cli": "--etapa n04_t_05"
+    },
+    {
+      "id": "n05_t_04",
+      "palavras_chave": [
+        "t 04",
+        "t-04"
+      ],
+      "slash_command": "/legoloop-fronteira-ai-driven-t-04",
+      "flag_cli": "--etapa n05_t_04"
+    },
+    {
+      "id": "n06_t_06",
+      "palavras_chave": [
+        "t 06",
+        "t-06"
+      ],
+      "slash_command": "/legoloop-fronteira-ai-driven-t-06",
+      "flag_cli": "--etapa n06_t_06"
     }
   ],
   "pontos_entrada": [
     "cli",
     "chat",
     "studio"
-  ],
-  "processo": "legoloop-fronteira-ai-driven",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": null,
-      "comandos_cli": [
-        "legoloop legoloop-fronteira-ai-driven",
-        "/legoloop-fronteira-ai-driven"
-      ],
-      "padrao_slug": "legoloop-fronteira-ai-driven",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

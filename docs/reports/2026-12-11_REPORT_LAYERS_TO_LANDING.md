@@ -49,8 +49,8 @@ O processo `legoloop-layers-to-landing` foi canonizado com sucesso através do F
 
 | Etapa | Peça / Pilar | Status | Artefato Produzido |
 | :---: | :--- | :---: | :--- |
-| 1 | Manual Operacional | **ok** | `2026-12-11_MANUAL_LAYERS_TO_LANDING.md` |
-| 2 | Livro Didático LegoPress | **ok** | `legoloop-layers-to-landing` |
+| 1 | Dossiê PDF | **ok** | `2026-12-11_DOSSIE_layers-to-landing.pdf` |
+| 2 | Prosa do Dossiê | **ok** | `2026-12-11_PROSA_layers-to-landing.json` |
 | 3 | Skill Canônica Universal | **ok** | `SKILL.md` |
 | 4 | Processo & Grafo DAG | **ok** | `pipeline.dag.json` |
 | 5 | Recompilação Fresca do Binário | **ok** | `legoloop.exe` |
@@ -75,8 +75,8 @@ O processo `legoloop-layers-to-landing` foi canonizado com sucesso através do F
 
 ## 5. Inventário de Artefatos & Linhagem Criptográfica
 
-- `C:\Users\trcnologia\Desktop\LegoLoop\docs\manuals\2026-12-11_MANUAL_LAYERS_TO_LANDING.md`: Etapa 1 (Manual Operacional)
-- `C:\Users\trcnologia\Desktop\LegoLoop\docs\books\legoloop-layers-to-landing`: Etapa 2 (Livro Didático LegoPress)
+- `C:\Users\trcnologia\Desktop\LegoLoop\docs\dossies\2026-12-11_DOSSIE_layers-to-landing.pdf`: Etapa 1 (Dossiê PDF)
+- `C:\Users\trcnologia\Desktop\LegoLoop\docs\dags\2026-12-11_PROSA_layers-to-landing.json`: Etapa 2 (Prosa do Dossiê)
 - `C:\Users\trcnologia\Desktop\LegoLoop\skills\legoloop-layers-to-landing\SKILL.md`: Etapa 3 (Skill Canônica Universal)
 - `C:\Users\trcnologia\Desktop\LegoLoop\processos\legoloop-layers-to-landing\pipeline.dag.json`: Etapa 4 (Processo & Grafo DAG)
 - `C:\Users\trcnologia\Desktop\LegoLoop\bin\legoloop.exe`: Etapa 5 (Recompilação Fresca do Binário)

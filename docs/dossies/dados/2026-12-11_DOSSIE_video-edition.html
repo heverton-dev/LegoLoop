@@ -1,0 +1,370 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>O processo video edition explicado nó a nó</title><style>
+@page { size: A4; margin: 20mm 14mm 17mm 14mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 8.5pt; line-height: 1.3; color: #0F172A; margin: 0; }
+code { font-family: Consolas, monospace; font-size: 8pt; background: #F1F5F9; padding: 0 3px; border-radius: 3px; color: #0B534C; word-break: break-all; }
+h1 { font-size: 30pt; line-height: 1.1; margin: 0 0 8px; color: #0F172A; }
+h2 { font-size: 16pt; margin: 0 0 4px; color: #0F172A; }
+h3 { font-size: 11pt; margin: 12px 0 4px; color: #0B534C; }
+.eyebrow { font-size: 8pt; letter-spacing: .12em; color: #0B534C; font-weight: 700; text-transform: uppercase; }
+.sub { color: #475569; font-size: 10pt; margin: 0 0 12px; }
+.cover { page-break-after: always; padding-top: 30mm; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+.kpi { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 8px; padding: 10px 12px; }
+.kpi b { display: block; font-size: 20pt; color: #0B534C; line-height: 1.1; }
+.kpi span { font-size: 8pt; color: #475569; }
+.meta { font-size: 8.2pt; color: #475569; margin-top: 14px; }
+.box { background: #EAF4F2; border: 1px solid #0B534C33; border-radius: 8px; padding: 9px 12px; margin: 10px 0; }
+.sec { page-break-before: always; }
+.fase { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #0B534C; }
+.no { break-inside: avoid; border: 1px solid #E2E8F0; border-radius: 8px; margin: 0 0 11px; overflow: hidden; }
+.nh { background: #0F172A; color: #fff; padding: 6px 10px; display: flex; align-items: center; gap: 8px; }
+.nh .id { background: #99F6E4; color: #0F172A; font-weight: 700; font-size: 8.5pt; padding: 1px 7px; border-radius: 10px; }
+.nh .nn { font-weight: 600; font-size: 10pt; flex: 1; }
+.nh .tp { font-size: 7.5pt; color: #CBD5E1; }
+.nh .tp.hum { color: #99F6E4; font-weight: 700; }
+.cl { background: #F1F5F9; font-size: 7.8pt; color: #475569; padding: 3px 10px; }
+table { width: 100%; border-collapse: collapse; }
+th { width: 17%; text-align: left; vertical-align: top; font-size: 7.2pt; color: #0B534C; text-transform: uppercase; letter-spacing: .03em; padding: 3px 6px 3px 9px; border-top: 1px solid #E2E8F0; background: #F8FAFC; }
+td { vertical-align: top; padding: 3px 9px 3px 6px; border-top: 1px solid #E2E8F0; }
+tr.att td, tr.att th { background: #FFF7E6; color: #5B3A00; }
+tr.att th { color: #7A4E00; }
+tr.leigo td, tr.leigo th { background: #EAF4F2; }
+tr.prof td, tr.prof th { background: #F1F5F9; }
+.gt { font-weight: 600; }
+.gl { color: #0B534C; font-style: italic; font-size: 7.8pt; }
+.tb th { width: auto; text-transform: none; font-size: 8pt; }
+.tb td { font-size: 8.4pt; }
+.diag { break-inside: avoid; }
+ul { margin: 4px 0 4px 16px; padding: 0; }
+li { margin: 2px 0; }
+</style></head><body>
+<div class="cover"><div class="eyebrow">Lego Loop · Dossiê de processo · LegoLoop</div><h1>O processo video edition explicado nó a nó</h1>
+<p class="sub">Para cada um dos 12 <span class="gt">nós</span> <span class="gl">(uma etapa do processo, uma caixa do mapa)</span>: o que recebe, como roda, qual <span class="gt">gate</span> <span class="gl">(porteira: condição que precisa ser verdadeira para o nó contar como pronto)</span> vale e o que entrega. Só com o que está escrito na <span class="gt">DAG</span> <span class="gl">(mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás)</span>.</p><div class="kpis">
+<div class="kpi"><b>12</b><span>nós no grafo</span></div>
+<div class="kpi"><b>3</b><span>clusters declarados</span></div>
+<div class="kpi"><b>12</b><span>contratos IR</span></div>
+<div class="kpi"><b>0</b><span>paradas humanas</span></div>
+<div class="kpi"><b>0</b><span>nós de grupo de agentes</span></div>
+<div class="kpi"><b>8 de 12</b><span>nós com script declarado</span></div>
+</div>
+<div class="box"><b>Como este documento foi escrito.</b> Cada termo técnico é explicado na primeira vez que aparece, em itálico e entre parênteses, e todos reaparecem no glossário final. Cada ficha começa com uma frase em linguagem comum e termina com um bloco “Aprofundando” para quem quer o detalhe técnico.</div>
+<p class="meta">Fonte: <code>pipeline.dag.json</code> · <span class="gt">SHA-256</span> <span class="gl">(tipo de hash muito seguro, usado como selo de integridade)</span> <code>49caf20664285b4db00f5d38f73ee71130508e4eb0df30af724074d1d90ea9a7</code><br>Gerado em 2026-12-11 23:43 UTC · Sem comparação: primeiro desenho canônico deste processo.</p></div>
+<div class="sec" style="page-break-before:auto"><div class="eyebrow">SEÇÃO 01 · COMO LER</div><h2>Os campos de cada nó</h2>
+<p class="sub">Todo nó tem a mesma ficha. Assim você compara um nó com outro sem reaprender o formato.</p><table class="tb">
+<tr><th>Em uma frase</th><td>O nó explicado em linguagem comum, para qualquer leitor.</td></tr>
+<tr><th>O que recebe</th><td>Os arquivos de entrada e o <span class="gt">contrato</span> <span class="gl">(formato combinado de um arquivo que passa de um nó ao outro)</span> que eles precisam cumprir.</td></tr>
+<tr><th>Gatilho</th><td>O evento que inicia o nó: o fim das dependências ou a ação humana.</td></tr>
+<tr><th>Como processa</th><td>O trabalho do nó, em palavras simples.</td></tr>
+<tr><th>Dependências</th><td>Os nós que precisam terminar antes.</td></tr>
+<tr><th>Motor</th><td>O <span class="gt">motor</span> <span class="gl">(quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa)</span> é quem executa o trabalho. A ficha diz quem é, o que faz, onde vive e como entrega o resultado.</td></tr>
+<tr><th>Regras e validações</th><td>Contrato, <span class="gt">limite de tempo</span> <span class="gl">(tempo máximo que um nó pode levar antes de ser interrompido)</span>, tentativas e o que acontece na falha.</td></tr>
+<tr><th>Linters</th><td>Cada <span class="gt">linter</span> <span class="gl">(verificador automático de forma, que aponta erros sem executar o trabalho)</span> é um verificador automático de forma. Se a DAG não declara nenhum, o campo diz isso.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate é a condição que precisa ser verdadeira para o nó contar como pronto.</td></tr>
+<tr><th>O que entrega</th><td>Os arquivos de saída e o contrato que eles cumprem.</td></tr>
+<tr><th>Exemplo</th><td>Uma entrada e uma saída ilustrativas, para enxergar o nó funcionando.</td></tr>
+<tr><th>No processo atual</th><td>Como esse nó existe hoje.</td></tr>
+<tr><th>Aprofundando</th><td>O detalhe técnico para quem quer ir além da explicação comum.</td></tr>
+<tr><th>Atenção</th><td>Pontos que pedem decisão ou correção antes de implementar.</td></tr>
+</table><h3>Regras que valem para todos os nós</h3><ul>
+<li>O processo tem 12 nós e 3 <span class="gt">paradas humanas</span> <span class="gl">(ponto em que o processo para e espera uma pessoa decidir)</span>.</li>
+<li>Cada nó grava o arquivo que declara antes de liberar o próximo: docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav, docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json.</li>
+</ul>
+</div>
+<div class="sec diag"><div class="eyebrow">SEÇÃO 01 · MAPA DO PROCESSO</div><h2>O grafo inteiro numa página</h2>
+<p class="sub">Cada caixa é um nó. As linhas mostram quem precisa terminar antes de quem. Os nós na mesma linha horizontal podem rodar ao mesmo tempo.</p>
+<svg viewBox="0 0 720 512" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:205mm;font-family:Segoe UI,Arial,sans-serif"><line x1="360.0" y1="68.0" x2="360.0" y2="82.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="110.0" x2="360.0" y2="124.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="152.0" x2="360.0" y2="166.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="194.0" x2="360.0" y2="208.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="236.0" x2="360.0" y2="250.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="290.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="278.0" x2="430.0" y2="292.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="430.0" y1="320.0" x2="360.0" y2="334.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="290.0" y1="320.0" x2="360.0" y2="376.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="362.0" x2="360.0" y2="376.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="404.0" x2="360.0" y2="418.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><line x1="360.0" y1="446.0" x2="360.0" y2="460.0" stroke="#94A3B8" stroke-width="0.8" opacity="0.75"/><rect x="294.0" y="40" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="52" font-size="8" font-weight="700" fill="#0F172A">n01</text><text x="299.0" y="63" font-size="6.6" fill="#334155">Extração de Áudio Linear PCM 48k…</text><rect x="294.0" y="82" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="94" font-size="8" font-weight="700" fill="#0F172A">n02</text><text x="299.0" y="105" font-size="6.6" fill="#334155">Transcrição Fonética WhisperX co…</text><rect x="294.0" y="124" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="136" font-size="8" font-weight="700" fill="#0F172A">n03</text><text x="299.0" y="147" font-size="6.6" fill="#334155">Decisão de Cortes de Silêncio e …</text><rect x="294.0" y="166" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="178" font-size="8" font-weight="700" fill="#0F172A">n04</text><text x="299.0" y="189" font-size="6.6" fill="#334155">Stop-Gate Humano: Revisão da Lin…</text><rect x="294.0" y="208" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="220" font-size="8" font-weight="700" fill="#0F172A">n05</text><text x="299.0" y="231" font-size="6.6" fill="#334155">Mapeamento Semântico de Animaçõe…</text><rect x="294.0" y="250" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="262" font-size="8" font-weight="700" fill="#0F172A">n06</text><text x="299.0" y="273" font-size="6.6" fill="#334155">Stop-Gate Humano: Aprovação do S…</text><rect x="224.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="229.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n07</text><text x="229.0" y="315" font-size="6.6" fill="#334155">Rastreamento Facial YuNet e Enqu…</text><rect x="364.0" y="292" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="369.0" y="304" font-size="8" font-weight="700" fill="#0F172A">n08</text><text x="369.0" y="315" font-size="6.6" fill="#334155">Download de Ativos de Mídia e B-…</text><rect x="294.0" y="334" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="346" font-size="8" font-weight="700" fill="#0F172A">n09</text><text x="299.0" y="357" font-size="6.6" fill="#334155">Renderização HyperFrames de Moti…</text><rect x="294.0" y="376" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="388" font-size="8" font-weight="700" fill="#0F172A">n10</text><text x="299.0" y="399" font-size="6.6" fill="#334155">Sound Design Automatizado por Ev…</text><rect x="294.0" y="418" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="430" font-size="8" font-weight="700" fill="#0F172A">n11</text><text x="299.0" y="441" font-size="6.6" fill="#334155">Exportação Híbrida: Master MP4 e…</text><rect x="294.0" y="460" width="132.0" height="28" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.0"/><text x="299.0" y="472" font-size="8" font-weight="700" fill="#0F172A">n12</text><text x="299.0" y="483" font-size="6.6" fill="#334155">Stop-Gate Humano: Aprovação Fina…</text><rect x="10" y="12" width="14" height="10" rx="2" fill="#99F6E4" stroke="#0B534C"/><text x="29" y="21" font-size="8" fill="#334155">Parada humana</text><rect x="97" y="12" width="14" height="10" rx="2" fill="#FFFFFF" stroke="#0F172A"/><text x="116" y="21" font-size="8" fill="#334155">Grupo de agentes de IA</text><rect x="224" y="12" width="14" height="10" rx="2" fill="#E2E8F0" stroke="#475569"/><text x="243" y="21" font-size="8" fill="#334155">Script ou regra do orquestrador</text></svg>
+</div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · QUEM FAZ O QUÊ</div><h2>Os clusters e seus especialistas</h2>
+<p class="sub">Um <span class="gt">cluster</span> <span class="gl">(equipe de especialistas dedicada a um tema)</span> é uma equipe de <span class="gt">agentes</span> <span class="gl">(programa de IA que lê, decide e age dentro de limites definidos)</span> de IA dedicada a um tema. Cada nó de <span class="gt">grupo de agentes</span> <span class="gl">(nó executado por um líder e seus especialistas de IA)</span> chama o cluster certo. Abaixo, o que cada equipe faz e o que cada <span class="gt">especialista</span> <span class="gl">(agente de IA treinado em uma tarefa estreita)</span> faz dentro dela.</p><table class="tb"><tr><th>Cluster</th><th>O que faz</th><th>Líder e especialistas</th></tr>
+<tr><td><b>Agentic</b></td><td>Execução agêntica em contexto estéril.</td><td><b><span class="gt">Líder</span> <span class="gl">(o agente que coordena o cluster e responde pelo resultado)</span></b> <code>sterile_agent</code></td></tr>
+<tr><td><b>Deterministic</b></td><td>Execução determinística sem LLM.</td><td><b>Líder</b> <code>deterministic_runner</code></td></tr>
+<tr><td><b>Human</b></td><td>Aprovação humana com <span class="gt">hash</span> <span class="gl">(impressão digital de um arquivo: muda se o conteúdo mudar)</span> fixado.</td><td><b>Líder</b> <code>human_approver</code></td></tr>
+</table></div>
+<div class="sec"><div class="eyebrow">SEÇÃO 01 · CONTRATOS IR</div><h2>Os 12 contratos e quem os produz</h2>
+<p class="sub">Um contrato é o formato combinado de um arquivo. Quando vários nós escrevem o mesmo contrato, fica difícil saber quem é o dono do dado.</p><table class="tb"><tr><th>Contrato</th><th>O que é</th><th>Campos obrigatórios</th><th>Nós que produzem</th></tr>
+<tr><td><code>N01IniciarPrepararIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n01</td></tr>
+<tr><td><code>N02TranscricaoAlinhamentoIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n02</td></tr>
+<tr><td><code>N03DecisaoCortesIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n03</td></tr>
+<tr><td><code>N04SgRevisaoCorteIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n04</td></tr>
+<tr><td><code>N05MotionMapaIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n05</td></tr>
+<tr><td><code>N06SgRevisaoMotionIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n06</td></tr>
+<tr><td><code>N07CameraYunetIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n07</td></tr>
+<tr><td><code>N08AssetsDownloadIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n08</td></tr>
+<tr><td><code>N09MotionRenderIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n09</td></tr>
+<tr><td><code>N10EfeitosSonorosSfxIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n10</td></tr>
+<tr><td><code>N11EntregaFinalHibridaIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n11</td></tr>
+<tr><td><code>N12SgEntregaFinalIR@1.0.0</code></td><td>O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.</td><td>2</td><td>n12</td></tr>
+</table></div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 1</div><h2>Extração de Áudio Linear PCM 48kHz Stereo</h2><div class="sub" style="margin:0">Extração de Áudio Linear PCM 48kHz Stereo.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n01</span><span class="nn">Extração de Áudio Linear PCM 48kHz Stereo</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N01IniciarPrepararIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Extração de Áudio Linear PCM 48kHz Stereo.</b></td></tr>
+<tr><th>O que recebe</th><td>Sem contrato de entrada. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4</code>.</td></tr>
+<tr><th>Gatilho</th><td>É o primeiro nó. Começa quando você inicia a rodada e, por ser parada humana, espera a confirmação.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando ffmpeg -i docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4 -vn -acodec pcm_s16le -ar 48000 -ac 2 docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.</td></tr>
+<tr><th>Dependências</th><td>nenhuma</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Extração de Áudio Linear PCM 48kHz Stereo.<br><b>Onde vive:</b> Comando ffmpeg -i docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav</code> e o <span class="gt">orquestrador</span> <span class="gl">(o programa que conduz o processo, chama cada nó e guarda o estado)</span> confere o contrato <code>N01IniciarPrepararIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: <span class="gt">esquema JSON</span> <span class="gl">(modelo que diz quais campos um arquivo precisa ter)</span> mais regras de significado do contrato. <span class="gt">Invariantes</span> <span class="gl">(regra que precisa ser verdadeira sempre, sem exceção)</span> de <code>N01IniciarPrepararIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav</code>. Contrato <code>N01IniciarPrepararIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n01_iniciar_preparar do processo, do tipo <span class="gt">script</span> <span class="gl">(programa fixo que repete sempre os mesmos passos)</span>.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Este nó não depende de outro nó. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 2</div><h2>Transcrição Fonética WhisperX com Word Timestamps</h2><div class="sub" style="margin:0">Transcrição Fonética WhisperX com Word Timestamps.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n02</span><span class="nn">Transcrição Fonética WhisperX com Word Timestamps</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N02TranscricaoAlinhamentoIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Transcrição Fonética WhisperX com Word Timestamps.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N01IniciarPrepararIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n01</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando whisperx docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav --output_format json --output_dir docs/videorea/lucas-leite-edicao-claude-code/scratch. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.</td></tr>
+<tr><th>Dependências</th><td><b>n01</b> Extração de Áudio Linear PCM 48kHz Stereo</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Transcrição Fonética WhisperX com Word Timestamps.<br><b>Onde vive:</b> Comando whisperx docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav --output_format.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json</code> e o orquestrador confere o contrato <code>N02TranscricaoAlinhamentoIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N02TranscricaoAlinhamentoIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json</code>. Contrato <code>N02TranscricaoAlinhamentoIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n02_transcricao_alinhamento do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n01_iniciar_preparar. O limite de tempo é de 600 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 3</div><h2>Decisão de Cortes de Silêncio e Gaps com 40ms de Margem</h2><div class="sub" style="margin:0">Decisão de Cortes de Silêncio e Gaps com 40ms de Margem.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n03</span><span class="nn">Decisão de Cortes de Silêncio e Gaps com 40ms de Margem</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N03DecisaoCortesIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Decisão de Cortes de Silêncio e Gaps com 40ms de Margem.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N02TranscricaoAlinhamentoIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n02</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando legoloop exec scripts/corte_silencio.py --input docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json --threshold 0.4 --margin 0.04. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.</td></tr>
+<tr><th>Dependências</th><td><b>n02</b> Transcrição Fonética WhisperX com Word Timestamps</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>corte_silencio.py</code>.<br><b>O que faz:</b> Decisão de Cortes de Silêncio e Gaps com 40ms de Margem.<br><b>Onde vive:</b> Comando legoloop exec scripts/corte_silencio.py.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json</code> e o orquestrador confere o contrato <code>N03DecisaoCortesIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N03DecisaoCortesIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json</code>. Contrato <code>N03DecisaoCortesIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n03_decisao_cortes do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n02_transcricao_alinhamento. O limite de tempo é de 300 segundos.</td></tr>
+<tr class="att"><th>Atenção</th><td>O comando aponta para scripts/corte_silencio.py, que não existe no repositório.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 4</div><h2>Stop-Gate Humano: Revisão da Linha de Corte</h2><div class="sub" style="margin:0">Stop-Gate Humano: Revisão da Linha de Corte.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n04</span><span class="nn">Stop-Gate Humano: Revisão da Linha de Corte</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Human · Contrato de saída: <code>N04SgRevisaoCorteIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa decide neste nó: Stop-Gate Humano: Revisão da Linha de Corte.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N03DecisaoCortesIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n03</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O processo para e espera a resposta da pessoa.</td></tr>
+<tr><th>Dependências</th><td><b>n03</b> Decisão de Cortes de Silêncio e Gaps com 40ms de Margem</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Pergunta à pessoa e registra a decisão.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json</code> e o orquestrador confere o contrato <code>N04SgRevisaoCorteIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N04SgRevisaoCorteIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json&#x27;) &amp;&amp; prompt(&#x27;Aprovar cortes de silencio e seleção de takes?&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json&#x27;) &amp;&amp; prompt(&#x27;Aprovar cortes de silencio e selecao de takes?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json</code>. Contrato <code>N04SgRevisaoCorteIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cut_decision_list.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n04_sg_revisao_corte do processo, do tipo stop_gate.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n03_decisao_cortes. O limite de tempo é de 86400 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 5</div><h2>Mapeamento Semântico de Animações e Overlays</h2><div class="sub" style="margin:0">Mapeamento Semântico de Animações e Overlays.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n05</span><span class="nn">Mapeamento Semântico de Animações e Overlays</span><span class="tp ">skill</span></div>
+<div class="cl">Cluster: Agentic · Contrato de saída: <code>N05MotionMapaIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Mapeamento Semântico de Animações e Overlays.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N04SgRevisaoCorteIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n04</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa a referência skills/aidd-impeccable. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.</td></tr>
+<tr><th>Dependências</th><td><b>n04</b> Stop-Gate Humano: Revisão da Linha de Corte</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>aidd-impeccable</code>.<br><b>O que faz:</b> Mapeamento Semântico de Animações e Overlays.<br><b>Onde vive:</b> Nó do tipo skill.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json</code> e o orquestrador confere o contrato <code>N05MotionMapaIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N05MotionMapaIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json</code>. Contrato <code>N05MotionMapaIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n05_motion_mapa do processo, do tipo skill.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n04_sg_revisao_corte. O limite de tempo é de 600 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 6</div><h2>Stop-Gate Humano: Aprovação do Storyboard Cinético</h2><div class="sub" style="margin:0">Stop-Gate Humano: Aprovação do Storyboard Cinético.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n06</span><span class="nn">Stop-Gate Humano: Aprovação do Storyboard Cinético</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Human · Contrato de saída: <code>N06SgRevisaoMotionIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa decide neste nó: Stop-Gate Humano: Aprovação do Storyboard Cinético.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N05MotionMapaIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n05</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O processo para e espera a resposta da pessoa.</td></tr>
+<tr><th>Dependências</th><td><b>n05</b> Mapeamento Semântico de Animações e Overlays</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Pergunta à pessoa e registra a decisão.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json</code> e o orquestrador confere o contrato <code>N06SgRevisaoMotionIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N06SgRevisaoMotionIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json&#x27;) &amp;&amp; prompt(&#x27;Aprovar plano de animacoes cineticas e overlays?&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json&#x27;) &amp;&amp; prompt(&#x27;Aprovar plano de animacoes cineticas e overlays?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json</code>. Contrato <code>N06SgRevisaoMotionIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_storyboard.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n06_sg_revisao_motion do processo, do tipo stop_gate.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n05_motion_mapa. O limite de tempo é de 86400 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 7</div><h2>Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35</h2><div class="sub" style="margin:0">Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%); Download de Ativos de Mídia e B-Rolls via yt-dlp.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n07</span><span class="nn">Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%)</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N07CameraYunetIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%).</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N06SgRevisaoMotionIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json</code>, <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n06</b> terminam e seus contratos validam. É um <span class="gt">fan-out</span> <span class="gl">(um nó abre vários caminhos que rodam ao mesmo tempo)</span>: roda ao mesmo tempo que n08.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando legoloop exec scripts/yunet_tracking.py --video docs/videorea/lucas-leite-edicao-claude-code/scratch/raw_video.mp4 --cuts docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json --motion docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json.</td></tr>
+<tr><th>Dependências</th><td><b>n06</b> Stop-Gate Humano: Aprovação do Storyboard Cinético</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>yunet_tracking.py</code>.<br><b>O que faz:</b> Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%).<br><b>Onde vive:</b> Comando legoloop exec scripts/yunet_tracking.py.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json</code> e o orquestrador confere o contrato <code>N07CameraYunetIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N07CameraYunetIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json</code>. Contrato <code>N07CameraYunetIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/cuts_approved.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n07_camera_yunet do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n06_sg_revisao_motion. O limite de tempo é de 600 segundos.</td></tr>
+<tr class="att"><th>Atenção</th><td>O comando aponta para scripts/yunet_tracking.py, que não existe no repositório.</td></tr>
+</table></section>
+<section class="no">
+<div class="nh"><span class="id">n08</span><span class="nn">Download de Ativos de Mídia e B-Rolls via yt-dlp</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N08AssetsDownloadIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Download de Ativos de Mídia e B-Rolls via yt-dlp.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N06SgRevisaoMotionIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n06</b> terminam e seus contratos validam. É um fan-out: roda ao mesmo tempo que n07.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando yt-dlp --batch-file docs/videorea/lucas-leite-edicao-claude-code/scratch/asset_urls.txt -P docs/videorea/lucas-leite-edicao-claude-code/scratch/assets --write-info-json. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.</td></tr>
+<tr><th>Dependências</th><td><b>n06</b> Stop-Gate Humano: Aprovação do Storyboard Cinético</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Download de Ativos de Mídia e B-Rolls via yt-dlp.<br><b>Onde vive:</b> Comando yt-dlp --batch-file docs/videorea/lucas-leite-edicao-claude-code/scratch/asset_urls.txt.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json</code> e o orquestrador confere o contrato <code>N08AssetsDownloadIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N08AssetsDownloadIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json</code>. Contrato <code>N08AssetsDownloadIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_approved.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n08_assets_download do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n06_sg_revisao_motion. O limite de tempo é de 300 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 8</div><h2>Renderização HyperFrames de Motion Overlays</h2><div class="sub" style="margin:0">Renderização HyperFrames de Motion Overlays.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n09</span><span class="nn">Renderização HyperFrames de Motion Overlays</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N09MotionRenderIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Renderização HyperFrames de Motion Overlays.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N08AssetsDownloadIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n08</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando bun run hyperframes render --composition video_overlays --out docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.</td></tr>
+<tr><th>Dependências</th><td><b>n08</b> Download de Ativos de Mídia e B-Rolls via yt-dlp</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Renderização HyperFrames de Motion Overlays.<br><b>Onde vive:</b> Comando bun run hyperframes.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4</code> e o orquestrador confere o contrato <code>N09MotionRenderIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N09MotionRenderIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4</code>. Contrato <code>N09MotionRenderIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/assets_manifest.json.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n09_motion_render do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n08_assets_download. O limite de tempo é de 600 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 9</div><h2>Sound Design Automatizado por Eventos com Ducking -18dB</h2><div class="sub" style="margin:0">Sound Design Automatizado por Eventos com Ducking -18dB.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n10</span><span class="nn">Sound Design Automatizado por Eventos com Ducking -18dB</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N10EfeitosSonorosSfxIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Sound Design Automatizado por Eventos com Ducking -18dB.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N07CameraYunetIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json</code>, <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n07</b>, <b>n09</b> terminam e seus contratos validam. É um <span class="gt">fan-in</span> <span class="gl">(um nó só começa quando todos os caminhos anteriores terminarem)</span>: o nó espera todos os caminhos anteriores.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando legoloop exec scripts/mix_sfx.py --camera docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json --motion docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4 --sfx-lib docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx --ducking -18dB. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.</td></tr>
+<tr><th>Dependências</th><td><b>n07</b> Rastreamento Facial YuNet e Enquadramento Dinâmico (Olhos 35%), <b>n09</b> Renderização HyperFrames de Motion Overlays</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>mix_sfx.py</code>.<br><b>O que faz:</b> Sound Design Automatizado por Eventos com Ducking -18dB.<br><b>Onde vive:</b> Comando legoloop exec scripts/mix_sfx.py.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav</code> e o orquestrador confere o contrato <code>N10EfeitosSonorosSfxIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N10EfeitosSonorosSfxIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav</code>. Contrato <code>N10EfeitosSonorosSfxIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/camera_framing.json, docs/videorea/lucas-leite-edicao-claude-code/scratch/motion_overlays.mp4.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n10_efeitos_sonoros_sfx do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n07_camera_yunet, n09_motion_render. O limite de tempo é de 300 segundos.</td></tr>
+<tr class="att"><th>Atenção</th><td>O comando aponta para scripts/mix_sfx.py, que não existe no repositório.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 10</div><h2>Exportação Híbrida: Master MP4 e Timeline FCPXML</h2><div class="sub" style="margin:0">Exportação Híbrida: Master MP4 e Timeline FCPXML.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n11</span><span class="nn">Exportação Híbrida: Master MP4 e Timeline FCPXML</span><span class="tp ">Script determinístico</span></div>
+<div class="cl">Cluster: Deterministic · Contrato de saída: <code>N11EntregaFinalHibridaIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>O sistema executa este nó: Exportação Híbrida: Master MP4 e Timeline FCPXML.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N10EfeitosSonorosSfxIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n10</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>Executa o comando legoloop exec scripts/export_fcpxml.py --timeline docs/videorea/lucas-leite-edicao-claude-code/scratch/timeline_state.json --out-xml docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml --out-mp4 docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.mp4. Lê docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav. Grava docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.</td></tr>
+<tr><th>Dependências</th><td><b>n10</b> Sound Design Automatizado por Eventos com Ducking -18dB</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Script <code>export_fcpxml.py</code>.<br><b>O que faz:</b> Exportação Híbrida: Master MP4 e Timeline FCPXML.<br><b>Onde vive:</b> Comando legoloop exec scripts/export_fcpxml.py.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml</code> e o orquestrador confere o contrato <code>N11EntregaFinalHibridaIR@1.0.0</code> antes de liberar os nós seguintes. O orquestrador executa o nó e confere o gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N11EntregaFinalHibridaIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml</code>. Contrato <code>N11EntregaFinalHibridaIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/sfx_mix.wav.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n11_entrega_final_hibrida do processo, do tipo script.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n10_efeitos_sonoros_sfx. O limite de tempo é de 600 segundos.</td></tr>
+<tr class="att"><th>Atenção</th><td>O comando aponta para scripts/export_fcpxml.py, que não existe no repositório.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="fase"><div class="eyebrow">SEÇÃO 02 · ETAPA 11</div><h2>Stop-Gate Humano: Aprovação Final de Entrega Audiovisual</h2><div class="sub" style="margin:0">Stop-Gate Humano: Aprovação Final de Entrega Audiovisual.</div></div>
+<section class="no">
+<div class="nh"><span class="id">n12</span><span class="nn">Stop-Gate Humano: Aprovação Final de Entrega Audiovisual</span><span class="tp ">stop_gate</span></div>
+<div class="cl">Cluster: Human · Contrato de saída: <code>N12SgEntregaFinalIR@1.0.0</code></div>
+<table>
+<tr class="leigo"><th>Em uma frase</th><td><b>Uma pessoa decide neste nó: Stop-Gate Humano: Aprovação Final de Entrega Audiovisual.</b></td></tr>
+<tr><th>O que recebe</th><td>Contrato de entrada <code>N11EntregaFinalHibridaIR@1.0.0</code>. Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml</code>.</td></tr>
+<tr><th>Gatilho</th><td>Começa quando <b>n11</b> terminam e seus contratos validam.</td></tr>
+<tr><th>Como processa</th><td>O processo para e espera a resposta da pessoa.</td></tr>
+<tr><th>Dependências</th><td><b>n11</b> Exportação Híbrida: Master MP4 e Timeline FCPXML</td></tr>
+<tr><th>Motor</th><td><b>Quem executa:</b> Nenhum motor declarado na DAG.<br><b>O que faz:</b> Pergunta à pessoa e registra a decisão.<br><b>Onde vive:</b> Conversa com o usuário no harness.<br><b>Como entrega:</b> Grava <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/delivery_approved.json</code> e o orquestrador confere o contrato <code>N12SgEntregaFinalIR@1.0.0</code> antes de liberar os nós seguintes. Parada obrigatória do tipo stop_gate.</td></tr>
+<tr><th>Regras e validações</th><td>Validação: esquema JSON mais regras de significado do contrato. Invariantes de <code>N12SgEntregaFinalIR@1.0.0</code>: integrity_verified. Sem limite de tempo: espera o humano. Uma tentativa. Escreve docs/videorea/lucas-leite-edicao-claude-code/scratch/delivery_approved.json.</td></tr>
+<tr><th>Linters</th><td>Nenhum linter declarado.</td></tr>
+<tr><th>Gate da Etapa</th><td>O gate declarado é: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml&#x27;) &amp;&amp; prompt(&#x27;Aprovar entrega final do video?&#x27;).<br><code>file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml&#x27;) &amp;&amp; prompt(&#x27;Aprovar entrega final do video?&#x27;)</code></td></tr>
+<tr><th>O que entrega</th><td>Arquivos: <code>docs/videorea/lucas-leite-edicao-claude-code/scratch/delivery_approved.json</code>. Contrato <code>N12SgEntregaFinalIR@1.0.0</code>.</td></tr>
+<tr><th>Exemplo</th><td><b>Entra:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/final_edit.fcpxml.<br><b>Sai:</b> Os arquivos docs/videorea/lucas-leite-edicao-claude-code/scratch/delivery_approved.json.<br><i>Exemplo ilustrativo, não é um dado real da rodada.</i></td></tr>
+<tr><th>No processo atual</th><td>Nó n12_sg_entrega_final do processo, do tipo stop_gate.</td></tr>
+<tr class="prof"><th>Aprofundando</th><td>Depende de n11_entrega_final_hibrida. O limite de tempo é de 86400 segundos.</td></tr>
+</table></section>
+</div>
+<div class="sec"><div class="eyebrow">LEITURA PARA A DECISÃO</div><h2>O que lapidar antes de fabricar</h2><p class="sub">Estes pontos saem da leitura nó a nó. Cada um precisa de uma decisão.</p><ul>
+<li><b>Motores ausentes.</b> Só 8 dos 12 nós declaram script. Os outros 4 precisam de adaptador.</li>
+<li><b>Aprovação humana no nó n04.</b> O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n05.</li>
+<li><b>Aprovação humana no nó n06.</b> O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n07, n08.</li>
+<li><b>Aprovação humana no nó n12.</b> O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo.</li>
+<li><b>Caminhos em paralelo.</b> Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n06, seguem em paralelo: n07, n08.</li>
+<li><b>O gate decide o avanço.</b> Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists(&#x27;docs/videorea/lucas-leite-edicao-claude-code/scratch/audio_extracted.wav&#x27;).</li>
+</ul><div class="box"><b>Limite deste dossiê.</b> O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.</div></div><div class="sec"><div class="eyebrow">GLOSSÁRIO</div><h2>Os termos técnicos deste dossiê</h2><p class="sub">Todo termo explicado entre parênteses no texto aparece aqui, em ordem alfabética, com uma explicação mais completa.</p><table class="tb"><tr><th>Termo</th><th>Em uma frase</th><th>Explicação</th></tr>
+<tr><td><b>agente</b></td><td>programa de IA que lê, decide e age dentro de limites definidos</td><td>Um agente usa um modelo de linguagem para executar uma tarefa com ferramentas permitidas. Diferente de um script, ele interpreta o contexto; por isso o processo o cerca de regras, contratos e revisão independente.</td></tr>
+<tr><td><b>cluster</b></td><td>equipe de especialistas dedicada a um tema</td><td>Um cluster reúne um líder e vários especialistas de uma mesma área, por exemplo pesquisa, marca ou qualidade. É como um departamento de uma empresa: cada nó que precisa daquele saber chama o departamento certo.</td></tr>
+<tr><td><b>contrato IR</b></td><td>formato combinado de um arquivo que passa de um nó ao outro</td><td>IR vem de representação intermediária: um formato único que todos os nós entendem. O contrato lista os campos obrigatórios e as regras do arquivo. É como um formulário padrão: se faltar campo, o arquivo não passa.</td></tr>
+<tr><td><b>DAG</b></td><td>mapa do processo: caixas (etapas) ligadas por setas, sem voltar atrás</td><td>Sigla de grafo acíclico dirigido. É o mapa do processo: cada caixa é uma etapa e cada seta diz qual etapa precisa terminar antes de outra começar. Acíclico quer dizer que nenhuma seta volta ao começo, então o processo sempre chega ao fim.</td></tr>
+<tr><td><b>especialista</b></td><td>agente de IA treinado em uma tarefa estreita</td><td>Cada especialista cuida de uma tarefa pequena e bem definida, como verificar uma afirmação ou auditar a tipografia. Dividir o trabalho assim reduz erro, porque cada um faz só o que sabe fazer melhor.</td></tr>
+<tr><td><b>esquema JSON</b></td><td>modelo que diz quais campos um arquivo precisa ter</td><td>O esquema descreve campos, tipos e obrigatoriedade. O sistema compara o arquivo com o modelo e recusa o que não encaixa.</td></tr>
+<tr><td><b>fan-in</b></td><td>um nó só começa quando todos os caminhos anteriores terminarem</td><td>Fan-in é o oposto do fan-out: vários caminhos se juntam num único ponto. O nó de junção espera todos os resultados obrigatórios; se um faltar, ele não inicia.</td></tr>
+<tr><td><b>fan-out</b></td><td>um nó abre vários caminhos que rodam ao mesmo tempo</td><td>Fan-out significa abrir em leque: ao terminar uma etapa, várias outras começam juntas. Ganha-se tempo porque tarefas independentes não esperam umas pelas outras.</td></tr>
+<tr><td><b>gate</b></td><td>porteira: condição que precisa ser verdadeira para o nó contar como pronto</td><td>Um gate é uma checagem de passagem. Se a condição falha, o processo não avança. É como o portão de embarque: sem cartão válido, não entra.</td></tr>
+<tr><td><b>grupo de agentes</b></td><td>nó executado por um líder e seus especialistas de IA</td><td>Em vez de um script fixo, o trabalho do nó é feito por agentes de IA que colaboram. O resultado ainda passa por contrato e gate antes de seguir.</td></tr>
+<tr><td><b>hash</b></td><td>impressão digital de um arquivo: muda se o conteúdo mudar</td><td>Um hash é um código curto calculado a partir do conteúdo. Serve para saber se algo mudou sem comparar tudo, e para reaproveitar resultados prontos (cache).</td></tr>
+<tr><td><b>invariante</b></td><td>regra que precisa ser verdadeira sempre, sem exceção</td><td>Uma invariante não muda durante a execução. Se for violada, o processo para em vez de continuar com dado errado.</td></tr>
+<tr><td><b>linter</b></td><td>verificador automático de forma, que aponta erros sem executar o trabalho</td><td>Um linter lê o resultado e confere regras mecânicas, como margens, fontes ou campos obrigatórios. É um corretor ortográfico para qualquer tipo de arquivo.</td></tr>
+<tr><td><b>líder</b></td><td>o agente que coordena o cluster e responde pelo resultado</td><td>O líder divide o trabalho entre os especialistas, junta as respostas e entrega o resultado do nó. Equivale a um gerente de área.</td></tr>
+<tr><td><b>motor</b></td><td>quem de fato executa o trabalho do nó: um script, um grupo de agentes ou uma pessoa</td><td>O motor é a parte que faz o trabalho. Pode ser um script (código que sempre produz o mesmo resultado), um grupo de agentes de IA ou um humano. O nó descreve o que deve acontecer; o motor faz acontecer.</td></tr>
+<tr><td><b>nó</b></td><td>uma etapa do processo, uma caixa do mapa</td><td>Cada nó é uma etapa com entrada, trabalho e saída bem definidos. Pense numa estação de uma linha de montagem: ela recebe peças, faz uma tarefa e passa o resultado adiante.</td></tr>
+<tr><td><b>orquestrador</b></td><td>o programa que conduz o processo, chama cada nó e guarda o estado</td><td>O orquestrador lê o mapa, decide quem roda agora, confere os resultados, pausa nas paradas humanas e retoma depois. É o maestro: não toca instrumento, mas garante que todos entrem na hora certa.</td></tr>
+<tr><td><b>parada humana</b></td><td>ponto em que o processo para e espera uma pessoa decidir</td><td>Nesses nós o sistema não decide sozinho. Uma pessoa vê o material, aprova ou pede ajuste, e só então o processo retoma do ponto onde parou.</td></tr>
+<tr><td><b>script</b></td><td>programa fixo que repete sempre os mesmos passos</td><td>Um script é um arquivo de código. Com a mesma entrada, produz sempre a mesma saída, o que o torna confiável e barato de repetir.</td></tr>
+<tr><td><b>SHA-256</b></td><td>tipo de hash muito seguro, usado como selo de integridade</td><td>Gera um código de 64 caracteres. Mudar uma vírgula no arquivo muda o código inteiro.</td></tr>
+<tr><td><b>timeout</b></td><td>tempo máximo que um nó pode levar antes de ser interrompido</td><td>Evita que uma etapa travada segure o processo para sempre.</td></tr>
+</table></div></body></html>

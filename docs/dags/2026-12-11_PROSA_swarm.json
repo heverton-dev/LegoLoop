@@ -1,0 +1,210 @@
+{
+  "titulo": "O processo swarm explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo swarm",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_human": "Human"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_human": "Aprovação humana com hash fixado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Tick011IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02Tick012IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03Tick013IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04Tick014IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05Tick015IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06SgFinalIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n06",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Ele é o último nó do processo."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('out/01_niveis.md') && has_pattern('out/01_niveis.md', 'nivel 0') && !has_pattern('out/01_niveis.md', '\\{\\{')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/01_niveis.md, out/02_workers.md, out/03_spawn.md, out/04_coordenacao.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Validar o DAG e calcular os niveis topologicos — peça legolo",
+      "resumo": "Validar o DAG e calcular os niveis topologicos — peça legoloop-loop-map.",
+      "nos": [
+        "n01_tick_01_1"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Registrar os workers do nivel com papel da Matriz e worktree",
+      "resumo": "Registrar os workers do nivel com papel da Matriz e worktree isolado — peça legoloop-matriz.",
+      "nos": [
+        "n02_tick_01_2"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Subir o processo real de cada worker — peça legoloop-swarm-c",
+      "resumo": "Subir o processo real de cada worker — peça legoloop-swarm-cli.",
+      "nos": [
+        "n03_tick_01_3"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Coordenar o nivel pelo quadro em disco — peça legoloop-swarm",
+      "resumo": "Coordenar o nivel pelo quadro em disco — peça legoloop-swarm-cli.",
+      "nos": [
+        "n04_tick_01_4"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Encerrar os workers e conferir a limpeza — peça legoloop-swa",
+      "resumo": "Encerrar os workers e conferir a limpeza — peça legoloop-swarm-cli.",
+      "nos": [
+        "n05_tick_01_5"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Homologação Final",
+      "resumo": "Homologação Final.",
+      "nos": [
+        "n06_sg_final"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_tick_01_1": {
+      "leigo": "O sistema executa este nó: Validar o DAG e calcular os niveis topologicos — peça legoloop-loop-map.",
+      "como": "Executa a referência skills/legoloop-loop-map. Lê docs/specs/2026-11-14_SPEC_SWARM.md. Grava out/01_niveis.md.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/2026-11-14_SPEC_SWARM.md.",
+        "sai": "Os arquivos out/01_niveis.md."
+      },
+      "motor": {
+        "faz": "Validar o DAG e calcular os niveis topologicos — peça legoloop-loop-map.",
+        "onde": "skills/legoloop-loop-map",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/01_niveis.md') && has_pattern('out/01_niveis.md', 'nivel 0') && !has_pattern('out/01_niveis.md', '\\{\\{').",
+      "atual": "Nó n01_tick_01_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve out/01_niveis.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_tick_01_2": {
+      "leigo": "O sistema executa este nó: Registrar os workers do nivel com papel da Matriz e worktree isolado — peça legoloop-matriz.",
+      "como": "Executa a referência skills/legoloop-matriz. Lê out/01_etapa.md. Grava out/02_workers.md.",
+      "aprofundando": "Depende de n01_tick_01_1. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/01_etapa.md.",
+        "sai": "Os arquivos out/02_workers.md."
+      },
+      "motor": {
+        "faz": "Registrar os workers do nivel com papel da Matriz e worktree isolado — peça legoloop-matriz.",
+        "onde": "skills/legoloop-matriz",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/02_workers.md') && has_pattern('out/02_workers.md', 'worktree') && !has_pattern('out/02_workers.md', '\\{\\{').",
+      "atual": "Nó n02_tick_01_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve out/02_workers.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_tick_01_3": {
+      "leigo": "O sistema executa este nó: Subir o processo real de cada worker — peça legoloop-swarm-cli.",
+      "como": "Executa a referência skills/legoloop-swarm-cli. Lê out/02_etapa.md. Grava out/03_spawn.md.",
+      "aprofundando": "Depende de n02_tick_01_2. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/02_etapa.md.",
+        "sai": "Os arquivos out/03_spawn.md."
+      },
+      "motor": {
+        "faz": "Subir o processo real de cada worker — peça legoloop-swarm-cli.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/03_spawn.md') && has_pattern('out/03_spawn.md', 'pid') && !has_pattern('out/03_spawn.md', '\\{\\{').",
+      "atual": "Nó n03_tick_01_3 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve out/03_spawn.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_tick_01_4": {
+      "leigo": "O sistema executa este nó: Coordenar o nivel pelo quadro em disco — peça legoloop-swarm-cli.",
+      "como": "Executa a referência skills/legoloop-swarm-cli. Lê out/03_etapa.md. Grava out/04_coordenacao.md.",
+      "aprofundando": "Depende de n03_tick_01_3. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/03_etapa.md.",
+        "sai": "Os arquivos out/04_coordenacao.md."
+      },
+      "motor": {
+        "faz": "Coordenar o nivel pelo quadro em disco — peça legoloop-swarm-cli.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/04_coordenacao.md') && has_pattern('out/04_coordenacao.md', 'concluid') && !has_pattern('out/04_coordenacao.md', '\\{\\{').",
+      "atual": "Nó n04_tick_01_4 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve out/04_coordenacao.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_tick_01_5": {
+      "leigo": "O sistema executa este nó: Encerrar os workers e conferir a limpeza — peça legoloop-swarm-cli.",
+      "como": "Executa a referência skills/legoloop-swarm-cli. Lê out/04_etapa.md. Grava out/05_encerramento.md.",
+      "aprofundando": "Depende de n04_tick_01_4. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/04_etapa.md.",
+        "sai": "Os arquivos out/05_encerramento.md."
+      },
+      "motor": {
+        "faz": "Encerrar os workers e conferir a limpeza — peça legoloop-swarm-cli.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/05_encerramento.md') && has_pattern('out/05_encerramento.md', 'killed') && !has_pattern('out/05_encerramento.md', '\\{\\{').",
+      "atual": "Nó n05_tick_01_5 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve out/05_encerramento.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_sg_final": {
+      "leigo": "Uma pessoa decide neste nó: Homologação Final.",
+      "como": "O processo para e espera a resposta da pessoa.",
+      "aprofundando": "Depende de n05_tick_01_5. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos cmd/legoloop/main.go.",
+        "sai": "Os arquivos bin/legoloop.exe."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('bin/legoloop.exe').",
+      "atual": "Nó n06_sg_final do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve bin/legoloop.exe.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

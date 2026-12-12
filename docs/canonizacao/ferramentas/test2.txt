@@ -1,0 +1,2 @@
+ok  	github.com/heverton-dev/LegoLoop/internal/processo	2.618s
+ok  	github.com/heverton-dev/LegoLoop/internal/espinha	16.819s

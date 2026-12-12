@@ -1,0 +1,208 @@
+{
+  "titulo": "O processo video motion explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo video motion",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01SilenceClockIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02PunchDetectorIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03AssetSynthesisIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04KineticTypographyIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N053dGlassTicketsIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06MultiAspectRenderIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('scratch/videomotion/words.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: scratch/videomotion/words.json, scratch/videomotion/punched_words.json, scratch/videomotion/assets, scratch/videomotion/typography.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Detecção de Silêncios e Fatiamento de Pausas com Folga de 40",
+      "resumo": "Detecção de Silêncios e Fatiamento de Pausas com Folga de 40ms.",
+      "nos": [
+        "n01_silence_clock"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Detecção de Palavras de Impacto e RMS de Punch Visual",
+      "resumo": "Detecção de Palavras de Impacto e RMS de Punch Visual.",
+      "nos": [
+        "n02_punch_detector"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Síntese de Ilustrações Vetoriais SVG e Cartões 3D",
+      "resumo": "Síntese de Ilustrações Vetoriais SVG e Cartões 3D.",
+      "nos": [
+        "n03_asset_synthesis"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Tipografia Cinética Anton com Realce e Efeito Mola",
+      "resumo": "Tipografia Cinética Anton com Realce e Efeito Mola.",
+      "nos": [
+        "n04_kinetic_typography"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Renderização dos Cartões de Vidro com Oclusão Tridimensional",
+      "resumo": "Renderização dos Cartões de Vidro com Oclusão Tridimensional.",
+      "nos": [
+        "n05_3d_glass_tickets"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Composição Multi-Aspecto (9:16 vertical e 16:9 widescreen)",
+      "resumo": "Composição Multi-Aspecto (9:16 vertical e 16:9 widescreen).",
+      "nos": [
+        "n06_multi_aspect_render"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_silence_clock": {
+      "leigo": "O sistema executa este nó: Detecção de Silêncios e Fatiamento de Pausas com Folga de 40ms.",
+      "como": "Executa o comando legoloop video-motion silence --input input.mp4 --out scratch/videomotion/words.json. Lê docs/specs/2026-11-07_SPEC_VIDEO_MOTION_PROCESSO.md. Grava scratch/videomotion/words.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/2026-11-07_SPEC_VIDEO_MOTION_PROCESSO.md.",
+        "sai": "Os arquivos scratch/videomotion/words.json."
+      },
+      "motor": {
+        "faz": "Detecção de Silêncios e Fatiamento de Pausas com Folga de 40ms.",
+        "onde": "Comando legoloop video-motion silence.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/videomotion/words.json').",
+      "atual": "Nó n01_silence_clock do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/videomotion/words.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_punch_detector": {
+      "leigo": "O sistema executa este nó: Detecção de Palavras de Impacto e RMS de Punch Visual.",
+      "como": "Executa o comando legoloop video-motion punch --words scratch/videomotion/words.json --out scratch/videomotion/punched_words.json. Lê scratch/videomotion/words.json. Grava scratch/videomotion/punched_words.json.",
+      "aprofundando": "Depende de n01_silence_clock. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/videomotion/words.json.",
+        "sai": "Os arquivos scratch/videomotion/punched_words.json."
+      },
+      "motor": {
+        "faz": "Detecção de Palavras de Impacto e RMS de Punch Visual.",
+        "onde": "Comando legoloop video-motion punch.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/videomotion/punched_words.json').",
+      "atual": "Nó n02_punch_detector do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/videomotion/punched_words.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_asset_synthesis": {
+      "leigo": "O sistema executa este nó: Síntese de Ilustrações Vetoriais SVG e Cartões 3D.",
+      "como": "Executa o comando legoloop video-motion assets --words scratch/videomotion/punched_words.json --out scratch/videomotion/assets. Lê scratch/videomotion/punched_words.json. Grava scratch/videomotion/assets.",
+      "aprofundando": "Depende de n02_punch_detector. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/videomotion/punched_words.json.",
+        "sai": "Os arquivos scratch/videomotion/assets."
+      },
+      "motor": {
+        "faz": "Síntese de Ilustrações Vetoriais SVG e Cartões 3D.",
+        "onde": "Comando legoloop video-motion assets.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/videomotion/assets').",
+      "atual": "Nó n03_asset_synthesis do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/videomotion/assets.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_kinetic_typography": {
+      "leigo": "O sistema executa este nó: Tipografia Cinética Anton com Realce e Efeito Mola.",
+      "como": "Executa o comando legoloop video-motion typography --words scratch/videomotion/punched_words.json --out scratch/videomotion/typography.json. Lê scratch/videomotion/assets. Grava scratch/videomotion/typography.json.",
+      "aprofundando": "Depende de n03_asset_synthesis. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/videomotion/assets.",
+        "sai": "Os arquivos scratch/videomotion/typography.json."
+      },
+      "motor": {
+        "faz": "Tipografia Cinética Anton com Realce e Efeito Mola.",
+        "onde": "Comando legoloop video-motion typography.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/videomotion/typography.json').",
+      "atual": "Nó n04_kinetic_typography do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/videomotion/typography.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_3d_glass_tickets": {
+      "leigo": "O sistema executa este nó: Renderização dos Cartões de Vidro com Oclusão Tridimensional.",
+      "como": "Executa o comando legoloop video-motion glass --assets scratch/videomotion/assets --out scratch/videomotion/tickets. Lê scratch/videomotion/typography.json. Grava scratch/videomotion/tickets.",
+      "aprofundando": "Depende de n04_kinetic_typography. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/videomotion/typography.json.",
+        "sai": "Os arquivos scratch/videomotion/tickets."
+      },
+      "motor": {
+        "faz": "Renderização dos Cartões de Vidro com Oclusão Tridimensional.",
+        "onde": "Comando legoloop video-motion glass.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/videomotion/tickets').",
+      "atual": "Nó n05_3d_glass_tickets do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/videomotion/tickets.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_multi_aspect_render": {
+      "leigo": "O sistema executa este nó: Composição Multi-Aspecto (9:16 vertical e 16:9 widescreen).",
+      "como": "Executa o comando legoloop video-motion render --tickets scratch/videomotion/tickets --out dist/motion_render.mp4. Lê scratch/videomotion/tickets. Grava dist/motion_render.mp4.",
+      "aprofundando": "Depende de n05_3d_glass_tickets. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/videomotion/tickets.",
+        "sai": "Os arquivos dist/motion_render.mp4."
+      },
+      "motor": {
+        "faz": "Composição Multi-Aspecto (9:16 vertical e 16:9 widescreen).",
+        "onde": "Comando legoloop video-motion render.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('dist/motion_render.mp4').",
+      "atual": "Nó n06_multi_aspect_render do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve dist/motion_render.mp4.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

@@ -118,3 +118,9 @@ legoloop upgrade "<caminho_do_arquivo>" --apply
 2. **Zero Stubs:** A peça reescrita deve ser 100% funcional, testável e pronta para produção sem `TODO` ou mocks simulados.
 3. **Preservação de Propósito:** A elevação melhora a forma, a robustez e o rigor da peça, mas NUNCA desvirtua o objetivo original que o usuário criou para ela.
 4. **Delegação Mecânica ao LegoLoop:** O diagnóstico e o selo de aprovação pertencem estritamente à CLI `legoloop upgrade` com flags `--diagnose` e `--apply`. O agente não inventa notas ou scores à mão.
+
+## Nós do processo
+
+- n01_diagnostico (Diagnóstico mecânico de lacunas e nota atual da peça), script. Gate: `exit_code == 0`.
+- n02_elevar_peca (Reescrita e elevação da peça para o Padrão Ouro), skill. Gate: `file_exists('out/02_peca_elevada.md')`.
+- n03_aplicar_gate (Aplicação do gate mecânico de aprovação Padrão Ouro), script. Gate: `file_exists('out/upgrade_result.json') && exit_code == 0`.

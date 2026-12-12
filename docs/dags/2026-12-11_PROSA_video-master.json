@@ -1,0 +1,173 @@
+{
+  "titulo": "O processo video master explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 5 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo video master",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ForensicsIntakeIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02Motion3dEngineIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03WhiteboardSvgEngineIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04AutoEditorReelsIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05ChannelCloneBookIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n01, seguem em paralelo: n02, n03."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 5 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json, docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json, scratch/videomaster/whiteboard_preview.svg, testdata/fixtures/video_master_fixture_3s.mp4."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Forense Audiovisual & Intake",
+      "resumo": "Forense Audiovisual & Intake.",
+      "nos": [
+        "n01_forensics_intake"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Motor de Motion Graphics 3D",
+      "resumo": "Motor de Motion Graphics 3D; Motor Whiteboard SVG Autônomo.",
+      "nos": [
+        "n02_motion_3d_engine",
+        "n03_whiteboard_svg_engine"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Auto-Editor de Vídeos Verticais Reels/TikTok",
+      "resumo": "Auto-Editor de Vídeos Verticais Reels/TikTok.",
+      "nos": [
+        "n04_auto_editor_reels"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Livro Didático & Clonagem Canônica",
+      "resumo": "Livro Didático & Clonagem Canônica.",
+      "nos": [
+        "n05_channel_clone_book"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_forensics_intake": {
+      "leigo": "O sistema executa este nó: Forense Audiovisual & Intake.",
+      "como": "Executa o comando legoloop video rea docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json. Grava docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Os arquivos docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json."
+      },
+      "motor": {
+        "faz": "Forense Audiovisual & Intake.",
+        "onde": "Comando legoloop video rea.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json').",
+      "atual": "Nó n01_forensics_intake do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_motion_3d_engine": {
+      "leigo": "O sistema executa este nó: Motor de Motion Graphics 3D.",
+      "como": "Executa o comando legoloop video motion docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json. Lê docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json. Grava docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json.",
+      "aprofundando": "Depende de n01_forensics_intake. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json.",
+        "sai": "Os arquivos docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json."
+      },
+      "motor": {
+        "faz": "Motor de Motion Graphics 3D.",
+        "onde": "Comando legoloop video motion.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json').",
+      "atual": "Nó n02_motion_3d_engine do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_whiteboard_svg_engine": {
+      "leigo": "O sistema executa este nó: Motor Whiteboard SVG Autônomo.",
+      "como": "Executa o comando legoloop video whiteboard scratch/videomaster/whiteboard_preview.svg. Lê docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json. Grava scratch/videomaster/whiteboard_preview.svg.",
+      "aprofundando": "Depende de n01_forensics_intake. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/2026-11-07_DOSSIER_VIDEO_MASTER.json.",
+        "sai": "Os arquivos scratch/videomaster/whiteboard_preview.svg."
+      },
+      "motor": {
+        "faz": "Motor Whiteboard SVG Autônomo.",
+        "onde": "Comando legoloop video whiteboard.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/videomaster/whiteboard_preview.svg').",
+      "atual": "Nó n03_whiteboard_svg_engine do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/videomaster/whiteboard_preview.svg.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_auto_editor_reels": {
+      "leigo": "O sistema executa este nó: Auto-Editor de Vídeos Verticais Reels/TikTok.",
+      "como": "Executa o comando legoloop video reels testdata/fixtures/video_master_fixture_3s.mp4. Lê docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json, scratch/videomaster/whiteboard_preview.svg. Grava testdata/fixtures/video_master_fixture_3s.mp4.",
+      "aprofundando": "Depende de n02_motion_3d_engine, n03_whiteboard_svg_engine. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/2026-11-07_CURATION_VIDEO_MASTER.json, scratch/videomaster/whiteboard_preview.svg.",
+        "sai": "Os arquivos testdata/fixtures/video_master_fixture_3s.mp4."
+      },
+      "motor": {
+        "faz": "Auto-Editor de Vídeos Verticais Reels/TikTok.",
+        "onde": "Comando legoloop video reels.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('testdata/fixtures/video_master_fixture_3s.mp4').",
+      "atual": "Nó n04_auto_editor_reels do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve testdata/fixtures/video_master_fixture_3s.mp4.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_channel_clone_book": {
+      "leigo": "O sistema executa este nó: Livro Didático & Clonagem Canônica.",
+      "como": "Executa o comando legoloop video book docs/books/video-master/livro.json. Lê testdata/fixtures/video_master_fixture_3s.mp4. Grava docs/books/video-master/livro.json.",
+      "aprofundando": "Depende de n04_auto_editor_reels. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos testdata/fixtures/video_master_fixture_3s.mp4.",
+        "sai": "Os arquivos docs/books/video-master/livro.json."
+      },
+      "motor": {
+        "faz": "Livro Didático & Clonagem Canônica.",
+        "onde": "Comando legoloop video book.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/books/video-master/livro.json').",
+      "atual": "Nó n05_channel_clone_book do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/books/video-master/livro.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

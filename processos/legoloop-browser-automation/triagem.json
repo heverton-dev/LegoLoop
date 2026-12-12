@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-browser-automation",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-browser-automation",
+      "comandos_cli": [
+        "legoloop browser-automation",
+        "/legoloop-browser-automation"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o Processo legoloop-browser-automation",
     "etapas": [
@@ -9,7 +22,6 @@
   },
   "etapas": [
     {
-      "flag_cli": "listar",
       "id": "n01_listar_contas",
       "palavras_chave": [
         "listar contas",
@@ -17,10 +29,10 @@
         "local state",
         "contas google"
       ],
-      "slash_command": "/legoloop-browser-automation-listar"
+      "slash_command": "/legoloop-browser-automation-listar",
+      "flag_cli": "listar"
     },
     {
-      "flag_cli": "abrir",
       "id": "n02_abrir_navegador",
       "palavras_chave": [
         "abrir chrome",
@@ -29,10 +41,10 @@
         "trocar conta",
         "selecionar conta"
       ],
-      "slash_command": "/legoloop-browser-automation-abrir"
+      "slash_command": "/legoloop-browser-automation-abrir",
+      "flag_cli": "abrir"
     },
     {
-      "flag_cli": "verificar",
       "id": "n03_verificar_sessao",
       "palavras_chave": [
         "verificar login",
@@ -40,7 +52,8 @@
         "browser_session",
         "autenticado"
       ],
-      "slash_command": "/legoloop-browser-automation"
+      "slash_command": "/legoloop-browser-automation",
+      "flag_cli": "verificar"
     }
   ],
   "pontos_entrada": [
@@ -51,18 +64,5 @@
     "cli:legoloop browser-automation verificar",
     "chat:/legoloop-browser-automation",
     "studio:Browser Automation"
-  ],
-  "processo": "legoloop-browser-automation",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [],
-      "comandos_cli": [
-        "legoloop browser-automation",
-        "/legoloop-browser-automation"
-      ],
-      "padrao_slug": "legoloop-browser-automation",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

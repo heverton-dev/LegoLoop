@@ -5,12 +5,12 @@ Dossiê: 📄 PDF gerado e verificado | ⏳ sem PDF
 
 | # | Processo | Papel | Canonização | Dossiê PDF |
 |---|----------|-------|-------------|-----------|
-| 1 | legoloop-layers-to-landing | Peça 3: layers vira landing | ✅ | ⏳ gerar |
+| 1 | legoloop-layers-to-landing | Peça 3: layers vira landing | ✅ (fechar 2026-12-11) | 📄 `docs/dossies/2026-12-11_DOSSIE_layers-to-landing.pdf` (aguarda aprovação humana) |
 | 2 | legoloop-layers-extract | Peça 2: extração de layers | ✅ (fechar 9/9, 2026-12-11) | 📄 `docs/dossies/2026-12-11_DOSSIE_layers-extract.pdf` (aguarda aprovação humana) |
-| 3 | legoloop-conexao-artes | Peça 1: artes da Conexão | 🔧 revisar contra a sessão 49cbd42c | ⏳ |
-| 4 | legoloop-studio-deploy | Peça 4: deploy no Launcher pessoal | 🔧 revisar | ⏳ |
-| 5 | legoloop-kraften-deploy | Peça 4: deploy no Launcher empresarial | 🔧 revisar | ⏳ |
-| 6 | legoloop-dossie-pdf | Dossiê em PDF | 🔧 revisar | ⏳ |
+| 3 | legoloop-conexao-artes | Peça 1: artes da Conexão | ✅ (fechar 9/9, 2026-12-11; seção de nós na SKILL; prosa nova) | 📄 `docs/dossies/2026-12-11_DOSSIE_conexao-artes.pdf` (17 pág.; aguarda aprovação humana) |
+| 4 | legoloop-studio-deploy | Peça 4: deploy no Launcher pessoal | ✅ (fechar 9/9; DAG de docs/dags sincronizado com processos/; seção de nós na SKILL) | 📄 `docs/dossies/2026-12-11_DOSSIE_studio-deploy.pdf` |
+| 5 | legoloop-kraften-deploy | Peça 4: deploy no Launcher empresarial | ✅ (fechar 9/9) | 📄 `docs/dossies/2026-12-11_DOSSIE_kraften-deploy.pdf` |
+| 6 | legoloop-dossie-pdf | Dossiê em PDF | ✅ (fechar 9/9) | 📄 `docs/dossies/2026-12-11_DOSSIE_dossie-pdf.pdf` |
 | 7 | legoloop-github-publisher | Publicação limpa no GitHub (sessão 2ff4962f) | ✅ (fechar 9/9, 2026-12-11) | 📄 `docs/dossies/2026-12-11_DOSSIE_github-publisher.pdf` (aguarda aprovação humana) |
 | 8 | legoloop-video-generativo | Vídeo generativo agnóstico por contrato IR (sessão 1fb3d4ff) | ✅ | ⬜ |
 | 9 | legoloop-artes-agnostico | Artes agnósticas à marca (sessão 49cbd42c) | ✅ | ⬜ |

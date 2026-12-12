@@ -45,3 +45,9 @@ legoloop browser-automation verificar --url "https://gemini.google.com/app" --sa
 - Recibo auditável gravado atomicamente em `<dir>/BROWSER_SESSION.json` com `status: "pronto"` quando autenticado.
 - Se a página exigir login Google, 2FA ou verificação humana, o Processo interrompe com `status: "login_necessario"` e `ErrSessaoBloqueada` (exit 1), orientando o humano a entrar na janela aberta sem contornar o bloqueio.
 - Qualquer Processo consumidor (como `legoloop-studio-creator` e futuros Processos compostos) reutiliza `browser.SessaoCDP` e o perfil ativo salvo por esta Peça.
+
+## Nós do processo
+
+- n01_listar_contas (Descoberta determinística das contas cadastradas no Local State da pasta de automação), script. Gate: `exit_code == 0`.
+- n02_abrir_navegador (Abertura persistente do Chrome na porta CDP 9222 com a conta selecionada), script. Gate: `exit_code == 0`.
+- n03_verificar_sessao (Verificação de sessão autenticada via CDP e gravação atômica de BROWSER_SESSION.json), script. Gate: `exit_code == 0`.

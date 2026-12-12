@@ -1,0 +1,376 @@
+{
+  "titulo": "O processo studio apps explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 12 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo studio apps",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ConfirmarModoIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02BrowserAutomationIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03StudioDiscoveryIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04StudioCreatorIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05GateArchitectIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06AuditoriaUiuxIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07AuditoriaCiberIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08AuditoriaEstresseIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N09N07bCadernoAuditoriaIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N10StudioDeployIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N11SmokeProducaoIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N12CatalogoIR@2.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n06, seguem em paralelo: n07, n10."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 12 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: MODO.json, BROWSER_SESSION.json, wave_manifest.json, DISCOVERY_RECEIPT.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Confere MODO.json: so o modo automacao segue neste Processo",
+      "resumo": "Confere MODO.json: so o modo automacao segue neste Processo.",
+      "nos": [
+        "n01_confirmar_modo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browse",
+      "resumo": "P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browser-automation).",
+      "nos": [
+        "n02_browser_automation"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "P2: Prepara a onda: adapta Processo canonizado, executa Enge",
+      "resumo": "P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json.",
+      "nos": [
+        "n03_studio_discovery"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "P3: Fabricacao do pacote no chat, com os prompts de afunilam",
+      "resumo": "P3: Fabricacao do pacote no chat, com os prompts de afunilamento pelo caminho explicito (legoloop studio-creator).",
+      "nos": [
+        "n04_studio_creator"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Gate do architect sobre o zip extraido em pasta de trabalho",
+      "resumo": "Gate do architect sobre o zip extraido em pasta de trabalho.",
+      "nos": [
+        "n05_gate_architect"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Auditoria de UI/UX do pacote",
+      "resumo": "Auditoria de UI/UX do pacote.",
+      "nos": [
+        "n06_auditoria_uiux"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Auditoria de ciberseguranca do pacote",
+      "resumo": "Auditoria de ciberseguranca do pacote.",
+      "nos": [
+        "n07_auditoria_ciber"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "Auditoria de estresse, reinicio e backup do pacote",
+      "resumo": "Auditoria de estresse, reinicio e backup do pacote.",
+      "nos": [
+        "n08_auditoria_estresse"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 9",
+      "titulo": "Caderno de auditoria do app: docs/caderno-auditoria.html com",
+      "resumo": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-.",
+      "nos": [
+        "n09_n07b_caderno_auditoria"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 10",
+      "titulo": "P4: Deploy universal, GitHub satelite e movimentacao para em",
+      "resumo": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-cadern.",
+      "nos": [
+        "n10_studio_deploy"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 11",
+      "titulo": "Smoke test em produção: HTTPS 200, certificado e rota Traefi",
+      "resumo": "Smoke test em produção: HTTPS 200, certificado e rota Traefik.",
+      "nos": [
+        "n11_smoke_producao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 12",
+      "titulo": "Registro do app no catalogo local projetos/studio-apps/CATAL",
+      "resumo": "Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json.",
+      "nos": [
+        "n12_catalogo"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_confirmar_modo": {
+      "leigo": "O sistema executa este nó: Confere MODO.json: so o modo automacao segue neste Processo.",
+      "como": "Executa o comando legoloop studio-apps confirmar --modo automacao --onda $ONDA. Lê MODO.json. Grava MODO.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 30 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos MODO.json.",
+        "sai": "Os arquivos MODO.json."
+      },
+      "motor": {
+        "faz": "Confere MODO.json: so o modo automacao segue neste Processo.",
+        "onde": "Comando legoloop studio-apps confirmar.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n01_confirmar_modo do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve MODO.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_browser_automation": {
+      "leigo": "O sistema executa este nó: P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browser-automation).",
+      "como": "Executa a referência legoloop-browser-automation. Lê MODO.json. Grava BROWSER_SESSION.json.",
+      "aprofundando": "Depende de n01_confirmar_modo. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos MODO.json.",
+        "sai": "Os arquivos BROWSER_SESSION.json."
+      },
+      "motor": {
+        "faz": "P1: Sessao Chrome 9222 e conta Google ativa (legoloop-browser-automation).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n02_browser_automation do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve BROWSER_SESSION.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_studio_discovery": {
+      "leigo": "O sistema executa este nó: P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json.",
+      "como": "Executa o comando legoloop studio-apps preparar-onda --onda $ONDA --categoria $CATEGORIA --vertical $VERTICAL --ancora $ANCORA --alvo chrome --json. Lê MODO.json, BROWSER_SESSION.json. Grava wave_manifest.json, DISCOVERY_RECEIPT.json.",
+      "aprofundando": "Depende de n02_browser_automation. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos MODO.json, BROWSER_SESSION.json.",
+        "sai": "Os arquivos wave_manifest.json, DISCOVERY_RECEIPT.json."
+      },
+      "motor": {
+        "faz": "P2: Prepara a onda: adapta Processo canonizado, executa Engenharia Reversa Profunda (Craft CLI) ou studio-discovery conforme MODO.json.",
+        "onde": "Comando legoloop studio-apps preparar-onda.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n03_studio_discovery do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve wave_manifest.json, DISCOVERY_RECEIPT.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_studio_creator": {
+      "leigo": "O sistema executa este nó: P3: Fabricacao do pacote no chat, com os prompts de afunilamento pelo caminho explicito (legoloop studio-creator).",
+      "como": "Executa o comando legoloop studio-creator --perfil $PERFIL --conta $CONTA --spec $SPEC_APP --mestre $SPEC_MESTRE --bastao $BASTAO --prompts-afunilamento docs/references/ref-legoloop-studio-apps/prompts_afunilamento.json --onda $ONDA --json. Lê BROWSER_SESSION.json, wave_manifest.json, DISCOVERY_RECEIPT.json. Grava CREATOR_RECEIPT.json.",
+      "aprofundando": "Depende de n03_studio_discovery. O limite de tempo é de 900 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos BROWSER_SESSION.json, wave_manifest.json, DISCOVERY_RECEIPT.json.",
+        "sai": "Os arquivos CREATOR_RECEIPT.json."
+      },
+      "motor": {
+        "faz": "P3: Fabricacao do pacote no chat, com os prompts de afunilamento pelo caminho explicito (legoloop studio-creator).",
+        "onde": "Comando legoloop studio-creator --perfil.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n04_studio_creator do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve CREATOR_RECEIPT.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_gate_architect": {
+      "leigo": "O sistema executa este nó: Gate do architect sobre o zip extraido em pasta de trabalho.",
+      "como": "Executa o comando legoloop studio-architect gate --onda $ONDA --slug $SLUG --json. Lê CREATOR_RECEIPT.json. Grava gate.json.",
+      "aprofundando": "Depende de n04_studio_creator. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos CREATOR_RECEIPT.json.",
+        "sai": "Os arquivos gate.json."
+      },
+      "motor": {
+        "faz": "Gate do architect sobre o zip extraido em pasta de trabalho.",
+        "onde": "Comando legoloop studio-architect gate.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n05_gate_architect do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve gate.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_auditoria_uiux": {
+      "leigo": "O sistema executa este nó: Auditoria de UI/UX do pacote.",
+      "como": "Executa o comando legoloop studio-audit uiux --onda $ONDA --slug $SLUG --json. Lê gate.json. Grava AUDITORIA_UIUX.json.",
+      "aprofundando": "Depende de n05_gate_architect. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos gate.json.",
+        "sai": "Os arquivos AUDITORIA_UIUX.json."
+      },
+      "motor": {
+        "faz": "Auditoria de UI/UX do pacote.",
+        "onde": "Comando legoloop studio-audit uiux.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n06_auditoria_uiux do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve AUDITORIA_UIUX.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_auditoria_ciber": {
+      "leigo": "O sistema executa este nó: Auditoria de ciberseguranca do pacote.",
+      "como": "Executa o comando legoloop studio-audit ciber --onda $ONDA --slug $SLUG --json. Lê AUDITORIA_UIUX.json. Grava AUDITORIA_CIBER.json.",
+      "aprofundando": "Depende de n06_auditoria_uiux. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos AUDITORIA_UIUX.json.",
+        "sai": "Os arquivos AUDITORIA_CIBER.json."
+      },
+      "motor": {
+        "faz": "Auditoria de ciberseguranca do pacote.",
+        "onde": "Comando legoloop studio-audit ciber.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n07_auditoria_ciber do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve AUDITORIA_CIBER.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_auditoria_estresse": {
+      "leigo": "O sistema executa este nó: Auditoria de estresse, reinicio e backup do pacote.",
+      "como": "Executa o comando legoloop studio-audit estresse --onda $ONDA --slug $SLUG --json. Lê AUDITORIA_CIBER.json. Grava AUDITORIA_ESTRESSE.json.",
+      "aprofundando": "Depende de n07_auditoria_ciber. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos AUDITORIA_CIBER.json.",
+        "sai": "Os arquivos AUDITORIA_ESTRESSE.json."
+      },
+      "motor": {
+        "faz": "Auditoria de estresse, reinicio e backup do pacote.",
+        "onde": "Comando legoloop studio-audit estresse.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n08_auditoria_estresse do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve AUDITORIA_ESTRESSE.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_n07b_caderno_auditoria": {
+      "leigo": "O sistema executa este nó: Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001).",
+      "como": "Executa o comando legoloop studio-caderno gerar --onda $ONDA --slug $SLUG --json. Lê AUDITORIA_UIUX.json, AUDITORIA_CIBER.json, AUDITORIA_ESTRESSE.json. Grava CADERNO_RECEIPT.json.",
+      "aprofundando": "Depende de n08_auditoria_estresse. O limite de tempo é de 900 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos AUDITORIA_UIUX.json, AUDITORIA_CIBER.json, AUDITORIA_ESTRESSE.json.",
+        "sai": "Os arquivos CADERNO_RECEIPT.json."
+      },
+      "motor": {
+        "faz": "Caderno de auditoria do app: docs/caderno-auditoria.html com prints reais 1280px e 390px, metricas, painel de auditoria e prompt de iteracao. Roda depois das tres auditorias e antes do deploy (AC-REA-005 e AC-SEP-001).",
+        "onde": "Comando legoloop studio-caderno gerar.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n09_n07b_caderno_auditoria do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve CADERNO_RECEIPT.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_studio_deploy": {
+      "leigo": "O sistema executa este nó: P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar).",
+      "como": "Executa a referência legoloop-studio-deploy. Lê AUDITORIA_UIUX.json, AUDITORIA_CIBER.json, AUDITORIA_ESTRESSE.json, CADERNO_RECEIPT.json. Grava DEPLOY_RECEIPT.json.",
+      "aprofundando": "Depende de n06_auditoria_uiux, n07_auditoria_ciber, n08_auditoria_estresse, n09_n07b_caderno_auditoria. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos AUDITORIA_UIUX.json, AUDITORIA_CIBER.json, AUDITORIA_ESTRESSE.json, CADERNO_RECEIPT.json.",
+        "sai": "Os arquivos DEPLOY_RECEIPT.json."
+      },
+      "motor": {
+        "faz": "P4: Deploy universal, GitHub satelite e movimentacao para em-producao (legoloop-studio-deploy), com os tres recibos de auditoria e o caderno de auditoria aprovado pelo operador (legoloop studio-caderno aprovar).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n10_studio_deploy do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve DEPLOY_RECEIPT.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n11_smoke_producao": {
+      "leigo": "O sistema executa este nó: Smoke test em produção: HTTPS 200, certificado e rota Traefik.",
+      "como": "Executa o comando legoloop studio-deploy smoke --slug $SLUG --url $URL_PUBLICA --onda $ONDA --json. Lê DEPLOY_RECEIPT.json. Grava SMOKE_RECEIPT.json.",
+      "aprofundando": "Depende de n10_studio_deploy. O limite de tempo é de 120 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos DEPLOY_RECEIPT.json.",
+        "sai": "Os arquivos SMOKE_RECEIPT.json."
+      },
+      "motor": {
+        "faz": "Smoke test em produção: HTTPS 200, certificado e rota Traefik.",
+        "onde": "Comando legoloop studio-deploy smoke.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n11_smoke_producao do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve SMOKE_RECEIPT.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n12_catalogo": {
+      "leigo": "O sistema executa este nó: Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json.",
+      "como": "Executa o comando legoloop studio-catalogo registrar --slug $SLUG --onda $ONDA --json. Lê SMOKE_RECEIPT.json. Grava CATALOGO_SUITE.json.",
+      "aprofundando": "Depende de n11_smoke_producao. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos SMOKE_RECEIPT.json.",
+        "sai": "Os arquivos CATALOGO_SUITE.json."
+      },
+      "motor": {
+        "faz": "Registro do app no catalogo local projetos/studio-apps/CATALOGO_SUITE.json.",
+        "onde": "Comando legoloop studio-catalogo registrar.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n12_catalogo do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve CATALOGO_SUITE.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

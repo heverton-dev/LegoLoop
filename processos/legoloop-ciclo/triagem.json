@@ -18,7 +18,11 @@
       "concepcao",
       "especificacao",
       "planejamento",
-      "dossie_pdf"
+      "dossie_pdf",
+      "n01_concepcao",
+      "n02_especificacao",
+      "n03_planejamento",
+      "n04_dossie_pdf"
     ]
   },
   "etapas": [
@@ -67,6 +71,39 @@
       ],
       "slash_command": "/legoloop-ciclo-dossie",
       "flag_cli": "--etapa dossie_pdf"
+    },
+    {
+      "id": "n01_concepcao",
+      "palavras_chave": [
+        "concepcao"
+      ],
+      "slash_command": "/legoloop-ciclo-concepcao",
+      "flag_cli": "--etapa n01_concepcao"
+    },
+    {
+      "id": "n02_especificacao",
+      "palavras_chave": [
+        "especificacao"
+      ],
+      "slash_command": "/legoloop-ciclo-especificacao",
+      "flag_cli": "--etapa n02_especificacao"
+    },
+    {
+      "id": "n03_planejamento",
+      "palavras_chave": [
+        "planejamento"
+      ],
+      "slash_command": "/legoloop-ciclo-planejamento",
+      "flag_cli": "--etapa n03_planejamento"
+    },
+    {
+      "id": "n04_dossie_pdf",
+      "palavras_chave": [
+        "dossie pdf",
+        "dossie-pdf"
+      ],
+      "slash_command": "/legoloop-ciclo-dossie-pdf",
+      "flag_cli": "--etapa n04_dossie_pdf"
     }
   ],
   "pontos_entrada": [

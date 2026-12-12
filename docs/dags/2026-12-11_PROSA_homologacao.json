@@ -1,0 +1,406 @@
+{
+  "titulo": "O processo homologacao explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 15 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo homologacao",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Tick011IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02Tick013IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03Tick022IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04Tick042IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05Tick012IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06Tick021IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07Tick031IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08Tick032IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N09Tick051IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N10Tick052IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N11Tick041IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N12Tick061IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N13Tick062IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N14Tick071IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N15Tick072IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n01, seguem em paralelo: n05, n06."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0 && file_exists('docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json') && file_exists('internal/runner/isolated.go')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 15 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json, internal/runner/isolated.go, internal/runner/isolated_test.go, cmd/legoloop/main.go."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Desbloqueio de suite Go, DAGs e remocao de segredos trackead",
+      "resumo": "Desbloqueio de suite Go, DAGs e remocao de segredos trackeados; Taxonomia ASD-STE100 zerada e migracao para combos certificados; Substituicao integral de stubs de midia em motion e videorea; Contrato .",
+      "nos": [
+        "n01_tick_01_1",
+        "n02_tick_01_3",
+        "n03_tick_02_2",
+        "n04_tick_04_2"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Paridade 1:1 Schema v2 com Parser Go, Peca Gatilho e pares R",
+      "resumo": "Paridade 1:1 Schema v2 com Parser Go, Peca Gatilho e pares ROUTE e DAG; Blindagem Path Jail, CORS/CSRF, data race SSE e ordem do runner.",
+      "nos": [
+        "n05_tick_01_2",
+        "n06_tick_02_1"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "MCP Router operacional e executor real de no mcp STDIO",
+      "resumo": "MCP Router operacional e executor real de no mcp STDIO; Paridade CLI, harnesses, skills e fechar 100% real sem stubs; Swarm UI unificado, zero XSS, preservacao de estado e gestao de workers; Desbloque.",
+      "nos": [
+        "n07_tick_03_1",
+        "n08_tick_03_2",
+        "n09_tick_05_1",
+        "n10_tick_05_2"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Integracao dos 9 motores N10 em produção e resiliencia Orche",
+      "resumo": "Integracao dos 9 motores N10 em produção e resiliencia Orchestrix; Layout responsivo, inspetor recuperavel, modais e seletor de tema.",
+      "nos": [
+        "n11_tick_04_1",
+        "n12_tick_06_1"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Contraste WCAG AA, guildas legiveis e acessibilidade ARIA",
+      "resumo": "Contraste WCAG AA, guildas legiveis e acessibilidade ARIA.",
+      "nos": [
+        "n13_tick_06_2"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Verificacao cega independente e auditoria E2E (Etapa 5)",
+      "resumo": "Verificacao cega independente e auditoria E2E (Etapa 5).",
+      "nos": [
+        "n14_tick_07_1"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Fechamento canonico universal (Etapa 6 - Lei #11)",
+      "resumo": "Fechamento canonico universal (Etapa 6 - Lei #11).",
+      "nos": [
+        "n15_tick_07_2"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_tick_01_1": {
+      "leigo": "O sistema executa este nó: Desbloqueio de suite Go, DAGs e remocao de segredos trackeados.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json, internal/runner/isolated.go, RELATORIO_AUDITORIA_GEMINI4.md, AUDITORIA_FONTE.txt, legoloop.exe. Grava docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json, internal/runner/isolated.go, internal/runner/isolated_test.go.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json, internal/runner/isolated.go, RELATORIO_AUDITORIA_GEMINI4.md, AUDITORIA_FONTE.txt, legoloop.exe.",
+        "sai": "Os arquivos docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json, internal/runner/isolated.go, internal/runner/isolated_test.go."
+      },
+      "motor": {
+        "faz": "Desbloqueio de suite Go, DAGs e remocao de segredos trackeados.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json') && file_exists('internal/runner/isolated.go').",
+      "atual": "Nó n01_tick_01_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve docs/dags/2026-11-14_DAG_AUDITORIA_E2E_SWARM.json, internal/runner/isolated.go, internal/runner/isolated_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_tick_01_3": {
+      "leigo": "O sistema executa este nó: Taxonomia ASD-STE100 zerada e migracao para combos certificados.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê cmd/legoloop/main.go, cmd/legoloop/migrar.go, cmd/legoloop/triagem.go, cmd/legoloop/triagem_test.go, docs/templates/, internal/studiodoc/store.go, internal/router/, skills/. Grava cmd/legoloop/main.go, docs/templates/templates_test.go, internal/studiodoc/store.go, internal/router/router.go.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos cmd/legoloop/main.go, cmd/legoloop/migrar.go, cmd/legoloop/triagem.go, cmd/legoloop/triagem_test.go, docs/templates/, internal/studiodoc/store.go, internal/router/, skills/.",
+        "sai": "Os arquivos cmd/legoloop/main.go, docs/templates/templates_test.go, internal/studiodoc/store.go, internal/router/router.go."
+      },
+      "motor": {
+        "faz": "Taxonomia ASD-STE100 zerada e migracao para combos certificados.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('docs/templates/templates_test.go').",
+      "atual": "Nó n02_tick_01_3 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve cmd/legoloop/main.go, docs/templates/templates_test.go, internal/studiodoc/store.go, internal/router/router.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_tick_02_2": {
+      "leigo": "O sistema executa este nó: Substituicao integral de stubs de midia em motion e videorea.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/motion/encode.go, internal/motion/render.go, internal/videorea/cartoon_render.go. Grava internal/motion/encode.go, internal/motion/render.go, internal/motion/motion_real_test.go, internal/videorea/cartoon_render.go, internal/videorea/cartoon_render_test.go.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/encode.go, internal/motion/render.go, internal/videorea/cartoon_render.go.",
+        "sai": "Os arquivos internal/motion/encode.go, internal/motion/render.go, internal/motion/motion_real_test.go, internal/videorea/cartoon_render.go, internal/videorea/cartoon_render_test.go."
+      },
+      "motor": {
+        "faz": "Substituicao integral de stubs de midia em motion e videorea.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/motion_real_test.go').",
+      "atual": "Nó n03_tick_02_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/encode.go, internal/motion/render.go, internal/motion/motion_real_test.go, internal/videorea/cartoon_render.go, internal/videorea/cartoon_render_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_tick_04_2": {
+      "leigo": "O sistema executa este nó: Contrato unico de Swarm Board, file-lock e spawn/kill real.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/board/swarm.go, internal/board/swarm_discovery.go, internal/board/swarm_runtime.go, internal/board/swarm_runtime_test.go. Grava internal/board/swarm.go, internal/board/swarm_discovery.go, internal/board/swarm_runtime.go, internal/board/swarm_runtime_test.go, internal/board/swarm_unified_test.go.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/board/swarm.go, internal/board/swarm_discovery.go, internal/board/swarm_runtime.go, internal/board/swarm_runtime_test.go.",
+        "sai": "Os arquivos internal/board/swarm.go, internal/board/swarm_discovery.go, internal/board/swarm_runtime.go, internal/board/swarm_runtime_test.go, internal/board/swarm_unified_test.go."
+      },
+      "motor": {
+        "faz": "Contrato unico de Swarm Board, file-lock e spawn/kill real.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/board/swarm_unified_test.go').",
+      "atual": "Nó n04_tick_04_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/board/swarm.go, internal/board/swarm_discovery.go, internal/board/swarm_runtime.go, internal/board/swarm_runtime_test.go, internal/board/swarm_unified_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_tick_01_2": {
+      "leigo": "O sistema executa este nó: Paridade 1:1 Schema v2 com Parser Go, Peca Gatilho e pares ROUTE e DAG.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê schemas/dag.v2.json, internal/dag/types.go, internal/dag/parse.go, internal/dag/schema_v2.go, internal/graph/ontology.go, internal/graph/index.go. Grava schemas/dag.v2.json, internal/dag/types.go, internal/dag/parse.go, internal/dag/schema_v2.go, internal/dag/parity_v2_test.go, internal/graph/ontology.go, internal/graph/index.go, docs/dags/2026-11-10_DAG_DISSECAR.json, docs/dags/2026-11-13_DAG_STUDIO_PAPEIS_E_COMBOS.json, docs/dags/2026-11-14_DAG_DESIGN_UI.json, docs/dags/2026-11-14_DAG_SWARM.json.",
+      "aprofundando": "Depende de n01_tick_01_1. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos schemas/dag.v2.json, internal/dag/types.go, internal/dag/parse.go, internal/dag/schema_v2.go, internal/graph/ontology.go, internal/graph/index.go.",
+        "sai": "Os arquivos schemas/dag.v2.json, internal/dag/types.go, internal/dag/parse.go, internal/dag/schema_v2.go, internal/dag/parity_v2_test.go, internal/graph/ontology.go, internal/graph/index.go, docs/dags/2026-11-10_DAG_DISSECAR.json, docs/dags/2026-11-13_DAG_STUDIO_PAPEIS_E_COMBOS.json, docs/dags/2026-11-14_DAG_DESIGN_UI.json, docs/dags/2026-11-14_DAG_SWARM.json."
+      },
+      "motor": {
+        "faz": "Paridade 1:1 Schema v2 com Parser Go, Peca Gatilho e pares ROUTE e DAG.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/dag/parity_v2_test.go').",
+      "atual": "Nó n05_tick_01_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve schemas/dag.v2.json, internal/dag/types.go, internal/dag/parse.go, internal/dag/schema_v2.go, internal/dag/parity_v2_test.go, internal/graph/ontology.go, internal/graph/index.go, docs/dags/2026-11-10_DAG_DISSECAR.json, docs/dags/2026-11-13_DAG_STUDIO_PAPEIS_E_COMBOS.json, docs/dags/2026-11-14_DAG_DESIGN_UI.json, docs/dags/2026-11-14_DAG_SWARM.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_tick_02_1": {
+      "leigo": "O sistema executa este nó: Blindagem Path Jail, CORS/CSRF, data race SSE e ordem do runner.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/studio/reveal.go, internal/studio/piece_actions.go, internal/studio/security.go, internal/studio/run_api.go, internal/studio/server.go, internal/studio/processos_api.go, internal/runner/runner.go. Grava internal/studio/reveal.go, internal/studio/piece_actions.go, internal/studio/security.go, internal/studio/run_api.go, internal/studio/server.go, internal/studio/security_hardening_test.go, internal/runner/runner.go, internal/runner/runner_test.go.",
+      "aprofundando": "Depende de n01_tick_01_1. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/studio/reveal.go, internal/studio/piece_actions.go, internal/studio/security.go, internal/studio/run_api.go, internal/studio/server.go, internal/studio/processos_api.go, internal/runner/runner.go.",
+        "sai": "Os arquivos internal/studio/reveal.go, internal/studio/piece_actions.go, internal/studio/security.go, internal/studio/run_api.go, internal/studio/server.go, internal/studio/security_hardening_test.go, internal/runner/runner.go, internal/runner/runner_test.go."
+      },
+      "motor": {
+        "faz": "Blindagem Path Jail, CORS/CSRF, data race SSE e ordem do runner.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/studio/security_hardening_test.go').",
+      "atual": "Nó n06_tick_02_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/studio/reveal.go, internal/studio/piece_actions.go, internal/studio/security.go, internal/studio/run_api.go, internal/studio/server.go, internal/studio/security_hardening_test.go, internal/runner/runner.go, internal/runner/runner_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_tick_03_1": {
+      "leigo": "O sistema executa este nó: MCP Router operacional e executor real de no mcp STDIO.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/cli/mcp_router.go, internal/mcp/router.go, internal/mcp/swarm_tools.go, internal/orchestrix/orchestrix.go, internal/runner/runner.go. Grava internal/cli/mcp_router.go, internal/mcp/router.go, internal/mcp/swarm_tools.go, internal/mcp/router_stdio_test.go, internal/orchestrix/mcp_client.go, internal/orchestrix/mcp_client_test.go.",
+      "aprofundando": "Depende de n05_tick_01_2, n04_tick_04_2. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/cli/mcp_router.go, internal/mcp/router.go, internal/mcp/swarm_tools.go, internal/orchestrix/orchestrix.go, internal/runner/runner.go.",
+        "sai": "Os arquivos internal/cli/mcp_router.go, internal/mcp/router.go, internal/mcp/swarm_tools.go, internal/mcp/router_stdio_test.go, internal/orchestrix/mcp_client.go, internal/orchestrix/mcp_client_test.go."
+      },
+      "motor": {
+        "faz": "MCP Router operacional e executor real de no mcp STDIO.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/orchestrix/mcp_client.go').",
+      "atual": "Nó n07_tick_03_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/cli/mcp_router.go, internal/mcp/router.go, internal/mcp/swarm_tools.go, internal/mcp/router_stdio_test.go, internal/orchestrix/mcp_client.go, internal/orchestrix/mcp_client_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_tick_03_2": {
+      "leigo": "O sistema executa este nó: Paridade CLI, harnesses, skills e fechar 100% real sem stubs.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/cli/, internal/fechar/, skills/embed.go, internal/processo/vinculo.go, internal/assets/scanner.go. Grava internal/cli/cli.go, internal/cli/remover.go, internal/cli/stept.go, internal/cli/sync_harnesses.go, internal/cli/fechar.go, internal/fechar/fechar.go, internal/fechar/types.go, internal/fechar/fechar_real_test.go, skills/embed.go, internal/processo/vinculo.go, internal/assets/scanner.go.",
+      "aprofundando": "Depende de n02_tick_01_3, n06_tick_02_1. O limite de tempo é de 360 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/cli/, internal/fechar/, skills/embed.go, internal/processo/vinculo.go, internal/assets/scanner.go.",
+        "sai": "Os arquivos internal/cli/cli.go, internal/cli/remover.go, internal/cli/stept.go, internal/cli/sync_harnesses.go, internal/cli/fechar.go, internal/fechar/fechar.go, internal/fechar/types.go, internal/fechar/fechar_real_test.go, skills/embed.go, internal/processo/vinculo.go, internal/assets/scanner.go."
+      },
+      "motor": {
+        "faz": "Paridade CLI, harnesses, skills e fechar 100% real sem stubs.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/fechar/fechar_real_test.go').",
+      "atual": "Nó n08_tick_03_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/cli/cli.go, internal/cli/remover.go, internal/cli/stept.go, internal/cli/sync_harnesses.go, internal/cli/fechar.go, internal/fechar/fechar.go, internal/fechar/types.go, internal/fechar/fechar_real_test.go, skills/embed.go, internal/processo/vinculo.go, internal/assets/scanner.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_tick_05_1": {
+      "leigo": "O sistema executa este nó: Swarm UI unificado, zero XSS, preservacao de estado e gestao de workers.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/cli/swarm_ui.go, internal/studio/swarm_api.go, internal/studio/static/swarm.js, internal/studio/static/swarm.html. Grava internal/cli/swarm_ui.go, internal/studio/swarm_api.go, internal/studio/static/swarm.js, internal/studio/static/swarm.html, internal/studio/swarm_security_test.go.",
+      "aprofundando": "Depende de n06_tick_02_1, n04_tick_04_2. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/cli/swarm_ui.go, internal/studio/swarm_api.go, internal/studio/static/swarm.js, internal/studio/static/swarm.html.",
+        "sai": "Os arquivos internal/cli/swarm_ui.go, internal/studio/swarm_api.go, internal/studio/static/swarm.js, internal/studio/static/swarm.html, internal/studio/swarm_security_test.go."
+      },
+      "motor": {
+        "faz": "Swarm UI unificado, zero XSS, preservacao de estado e gestao de workers.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/studio/swarm_security_test.go').",
+      "atual": "Nó n09_tick_05_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/cli/swarm_ui.go, internal/studio/swarm_api.go, internal/studio/static/swarm.js, internal/studio/static/swarm.html, internal/studio/swarm_security_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_tick_05_2": {
+      "leigo": "O sistema executa este nó: Desbloqueio E2E do Studio (#btn-run, ErrSemMatriz, Gatilho, SVG e Combos).",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/studio/static/app.js, internal/studio/static/inspector.js, internal/studio/static/lego-item-modal.js, internal/studio/fabricar_api.go, internal/studio/compose.go, internal/studio/templates.json. Grava internal/studio/static/app.js, internal/studio/static/inspector.js, internal/studio/static/lego-item-modal.js, internal/studio/fabricar_api.go, internal/studio/compose.go, internal/studio/templates.json, internal/studio/studio_e2e_flow_test.go.",
+      "aprofundando": "Depende de n05_tick_01_2, n06_tick_02_1. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/studio/static/app.js, internal/studio/static/inspector.js, internal/studio/static/lego-item-modal.js, internal/studio/fabricar_api.go, internal/studio/compose.go, internal/studio/templates.json.",
+        "sai": "Os arquivos internal/studio/static/app.js, internal/studio/static/inspector.js, internal/studio/static/lego-item-modal.js, internal/studio/fabricar_api.go, internal/studio/compose.go, internal/studio/templates.json, internal/studio/studio_e2e_flow_test.go."
+      },
+      "motor": {
+        "faz": "Desbloqueio E2E do Studio (#btn-run, ErrSemMatriz, Gatilho, SVG e Combos).",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/studio/studio_e2e_flow_test.go').",
+      "atual": "Nó n10_tick_05_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/studio/static/app.js, internal/studio/static/inspector.js, internal/studio/static/lego-item-modal.js, internal/studio/fabricar_api.go, internal/studio/compose.go, internal/studio/templates.json, internal/studio/studio_e2e_flow_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n11_tick_04_1": {
+      "leigo": "O sistema executa este nó: Integracao dos 9 motores N10 em produção e resiliencia Orchestrix.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/runner/, internal/orchestrix/, internal/brain/, internal/combo/, internal/cli/commands.go. Grava internal/runner/runner.go, internal/runner/n10_integration_test.go, internal/orchestrix/orchestrix.go, internal/orchestrix/backends.go, internal/orchestrix/unit_harness.go, internal/cli/commands.go.",
+      "aprofundando": "Depende de n06_tick_02_1, n07_tick_03_1. O limite de tempo é de 360 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/runner/, internal/orchestrix/, internal/brain/, internal/combo/, internal/cli/commands.go.",
+        "sai": "Os arquivos internal/runner/runner.go, internal/runner/n10_integration_test.go, internal/orchestrix/orchestrix.go, internal/orchestrix/backends.go, internal/orchestrix/unit_harness.go, internal/cli/commands.go."
+      },
+      "motor": {
+        "faz": "Integracao dos 9 motores N10 em produção e resiliencia Orchestrix.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/runner/n10_integration_test.go').",
+      "atual": "Nó n11_tick_04_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/runner/runner.go, internal/runner/n10_integration_test.go, internal/orchestrix/orchestrix.go, internal/orchestrix/backends.go, internal/orchestrix/unit_harness.go, internal/cli/commands.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n12_tick_06_1": {
+      "leigo": "O sistema executa este nó: Layout responsivo, inspetor recuperavel, modais e seletor de tema.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/studio/static/index.html, internal/studio/static/inventario.html, internal/studio/static/swarm.html, internal/studio/static/style.css, internal/studio/static/ui.js. Grava internal/studio/static/index.html, internal/studio/static/inventario.html, internal/studio/static/swarm.html, internal/studio/static/style.css, internal/studio/static/ui.js, internal/studio/static_test.go.",
+      "aprofundando": "Depende de n09_tick_05_1, n10_tick_05_2. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/studio/static/index.html, internal/studio/static/inventario.html, internal/studio/static/swarm.html, internal/studio/static/style.css, internal/studio/static/ui.js.",
+        "sai": "Os arquivos internal/studio/static/index.html, internal/studio/static/inventario.html, internal/studio/static/swarm.html, internal/studio/static/style.css, internal/studio/static/ui.js, internal/studio/static_test.go."
+      },
+      "motor": {
+        "faz": "Layout responsivo, inspetor recuperavel, modais e seletor de tema.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/studio/static/style.css').",
+      "atual": "Nó n12_tick_06_1 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/studio/static/index.html, internal/studio/static/inventario.html, internal/studio/static/swarm.html, internal/studio/static/style.css, internal/studio/static/ui.js, internal/studio/static_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n13_tick_06_2": {
+      "leigo": "O sistema executa este nó: Contraste WCAG AA, guildas legiveis e acessibilidade ARIA.",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê internal/studio/static/style.css, internal/studio/static/palette.js, internal/studio/static/swarm.js, internal/studio/static_test.go. Grava internal/studio/static/style.css, internal/studio/static/palette.js, internal/studio/static/swarm.js, internal/studio/static_test.go.",
+      "aprofundando": "Depende de n12_tick_06_1. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/studio/static/style.css, internal/studio/static/palette.js, internal/studio/static/swarm.js, internal/studio/static_test.go.",
+        "sai": "Os arquivos internal/studio/static/style.css, internal/studio/static/palette.js, internal/studio/static/swarm.js, internal/studio/static_test.go."
+      },
+      "motor": {
+        "faz": "Contraste WCAG AA, guildas legiveis e acessibilidade ARIA.",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/studio/static/palette.js').",
+      "atual": "Nó n13_tick_06_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/studio/static/style.css, internal/studio/static/palette.js, internal/studio/static/swarm.js, internal/studio/static_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n14_tick_07_1": {
+      "leigo": "O sistema executa este nó: Verificacao cega independente e auditoria E2E (Etapa 5).",
+      "como": "Executa o comando go test -count=1 ./.... Lê bin/legoloop.exe, cmd/, internal/, tools/, schemas/, skills/. Grava bin/legoloop.exe, scratch/gates/TICK-07.1.json.",
+      "aprofundando": "Depende de n03_tick_02_2, n08_tick_03_2, n11_tick_04_1, n13_tick_06_2. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos bin/legoloop.exe, cmd/, internal/, tools/, schemas/, skills/.",
+        "sai": "Os arquivos bin/legoloop.exe, scratch/gates/TICK-07.1.json."
+      },
+      "motor": {
+        "faz": "Verificacao cega independente e auditoria E2E (Etapa 5).",
+        "onde": "Comando go test -count=1.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('bin/legoloop.exe').",
+      "atual": "Nó n14_tick_07_1 do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve bin/legoloop.exe, scratch/gates/TICK-07.1.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n15_tick_07_2": {
+      "leigo": "O sistema executa este nó: Fechamento canonico universal (Etapa 6 - Lei #11).",
+      "como": "O nó do tipo unit_no executa o que o nome declara. Lê docs/specs/2026-11-14_SPEC_HOMOLOGACAO_ECOSISTEMA.md, docs/dags/2026-11-14_DAG_HOMOLOGACAO_ECOSISTEMA.json. Grava docs/manuals/2026-11-14_MANUAL_FUNCAO_HOMOLOGACAO_ECOSISTEMA_LEGOLOOP.md, docs/books/homologacao-ecosistema/livro.json, skills/legoloop-homologacao/SKILL.md, docs/reports/2026-11-14_REPORT_HOMOLOGACAO_ECOSISTEMA.md.",
+      "aprofundando": "Depende de n14_tick_07_1. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/2026-11-14_SPEC_HOMOLOGACAO_ECOSISTEMA.md, docs/dags/2026-11-14_DAG_HOMOLOGACAO_ECOSISTEMA.json.",
+        "sai": "Os arquivos docs/manuals/2026-11-14_MANUAL_FUNCAO_HOMOLOGACAO_ECOSISTEMA_LEGOLOOP.md, docs/books/homologacao-ecosistema/livro.json, skills/legoloop-homologacao/SKILL.md, docs/reports/2026-11-14_REPORT_HOMOLOGACAO_ECOSISTEMA.md."
+      },
+      "motor": {
+        "faz": "Fechamento canonico universal (Etapa 6 - Lei #11).",
+        "onde": "Nó do tipo unit_no.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('docs/reports/2026-11-14_REPORT_HOMOLOGACAO_ECOSISTEMA.md') && file_exists('skills/legoloop-homologacao/SKILL.md').",
+      "atual": "Nó n15_tick_07_2 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve docs/manuals/2026-11-14_MANUAL_FUNCAO_HOMOLOGACAO_ECOSISTEMA_LEGOLOOP.md, docs/books/homologacao-ecosistema/livro.json, skills/legoloop-homologacao/SKILL.md, docs/reports/2026-11-14_REPORT_HOMOLOGACAO_ECOSISTEMA.md.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

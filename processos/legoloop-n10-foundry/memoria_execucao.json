@@ -1,6 +1,6 @@
 {
+  "schema_version": "memoria_execucao.v1",
   "processo": "legoloop-n10-foundry",
-  "etapa_atual": "",
-  "proximo_passo": "",
-  "atualizado_em": "2026-11-14T12:19:57.3208125Z"
+  "sessoes": {},
+  "atualizado_em": "2026-12-11T23:27:48.8057391Z"
 }

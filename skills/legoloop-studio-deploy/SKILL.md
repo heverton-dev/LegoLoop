@@ -36,3 +36,8 @@ legoloop studio-deploy --env "<caminho\.env>" --perfil PESSOAL --nicho marketing
 ```powershell
 legoloop studio-deploy --env "<caminho\.env>" --perfil PESSOAL --modo swarm --zip "<servico.zip>" --em-producao "<pacotes\em-producao>"
 ```
+
+## Nós do processo
+
+- n01_conferir_env (Conferência segura do .env sem expor segredos no chat), script. Gate: `exit_code == 0`.
+- n02_publicar_e_mover (Deploy agnóstico (Launcher ou Swarm), GitHub satélite, gates e mudança para em-producao), script. Gate: `exit_code == 0`.

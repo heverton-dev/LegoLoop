@@ -29,7 +29,22 @@
       "TICK-06.1",
       "TICK-06.2",
       "TICK-07.1",
-      "TICK-07.2"
+      "TICK-07.2",
+      "n01_tick_01_1",
+      "n02_tick_01_3",
+      "n03_tick_02_2",
+      "n04_tick_04_2",
+      "n05_tick_01_2",
+      "n06_tick_02_1",
+      "n07_tick_03_1",
+      "n08_tick_03_2",
+      "n09_tick_05_1",
+      "n10_tick_05_2",
+      "n11_tick_04_1",
+      "n12_tick_06_1",
+      "n13_tick_06_2",
+      "n14_tick_07_1",
+      "n15_tick_07_2"
     ]
   },
   "etapas": [
@@ -167,6 +182,141 @@
       ],
       "slash_command": "/legoloop-homologacao-TICK-07.2",
       "flag_cli": "--etapa TICK-07.2"
+    },
+    {
+      "id": "n01_tick_01_1",
+      "palavras_chave": [
+        "tick 01 1",
+        "tick-01-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-01-1",
+      "flag_cli": "--etapa n01_tick_01_1"
+    },
+    {
+      "id": "n02_tick_01_3",
+      "palavras_chave": [
+        "tick 01 3",
+        "tick-01-3"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-01-3",
+      "flag_cli": "--etapa n02_tick_01_3"
+    },
+    {
+      "id": "n03_tick_02_2",
+      "palavras_chave": [
+        "tick 02 2",
+        "tick-02-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-02-2",
+      "flag_cli": "--etapa n03_tick_02_2"
+    },
+    {
+      "id": "n04_tick_04_2",
+      "palavras_chave": [
+        "tick 04 2",
+        "tick-04-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-04-2",
+      "flag_cli": "--etapa n04_tick_04_2"
+    },
+    {
+      "id": "n05_tick_01_2",
+      "palavras_chave": [
+        "tick 01 2",
+        "tick-01-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-01-2",
+      "flag_cli": "--etapa n05_tick_01_2"
+    },
+    {
+      "id": "n06_tick_02_1",
+      "palavras_chave": [
+        "tick 02 1",
+        "tick-02-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-02-1",
+      "flag_cli": "--etapa n06_tick_02_1"
+    },
+    {
+      "id": "n07_tick_03_1",
+      "palavras_chave": [
+        "tick 03 1",
+        "tick-03-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-03-1",
+      "flag_cli": "--etapa n07_tick_03_1"
+    },
+    {
+      "id": "n08_tick_03_2",
+      "palavras_chave": [
+        "tick 03 2",
+        "tick-03-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-03-2",
+      "flag_cli": "--etapa n08_tick_03_2"
+    },
+    {
+      "id": "n09_tick_05_1",
+      "palavras_chave": [
+        "tick 05 1",
+        "tick-05-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-05-1",
+      "flag_cli": "--etapa n09_tick_05_1"
+    },
+    {
+      "id": "n10_tick_05_2",
+      "palavras_chave": [
+        "tick 05 2",
+        "tick-05-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-05-2",
+      "flag_cli": "--etapa n10_tick_05_2"
+    },
+    {
+      "id": "n11_tick_04_1",
+      "palavras_chave": [
+        "tick 04 1",
+        "tick-04-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-04-1",
+      "flag_cli": "--etapa n11_tick_04_1"
+    },
+    {
+      "id": "n12_tick_06_1",
+      "palavras_chave": [
+        "tick 06 1",
+        "tick-06-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-06-1",
+      "flag_cli": "--etapa n12_tick_06_1"
+    },
+    {
+      "id": "n13_tick_06_2",
+      "palavras_chave": [
+        "tick 06 2",
+        "tick-06-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-06-2",
+      "flag_cli": "--etapa n13_tick_06_2"
+    },
+    {
+      "id": "n14_tick_07_1",
+      "palavras_chave": [
+        "tick 07 1",
+        "tick-07-1"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-07-1",
+      "flag_cli": "--etapa n14_tick_07_1"
+    },
+    {
+      "id": "n15_tick_07_2",
+      "palavras_chave": [
+        "tick 07 2",
+        "tick-07-2"
+      ],
+      "slash_command": "/legoloop-homologacao-tick-07-2",
+      "flag_cli": "--etapa n15_tick_07_2"
     }
   ],
   "pontos_entrada": [

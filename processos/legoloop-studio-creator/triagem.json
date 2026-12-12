@@ -1,4 +1,18 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-studio-creator",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-studio-creator",
+      "comandos_cli": [
+        "legoloop studio-creator",
+        "legoloop gemini-creator",
+        "/legoloop-studio-creator"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o Processo legoloop-studio-creator",
     "etapas": [
@@ -8,7 +22,6 @@
   },
   "etapas": [
     {
-      "flag_cli": "--dry-run",
       "id": "n01_prevoo_bastao",
       "palavras_chave": [
         "bastao",
@@ -16,10 +29,10 @@
         "dry-run",
         "pre-voo"
       ],
-      "slash_command": "/legoloop-studio-creator-prevoo"
+      "slash_command": "/legoloop-studio-creator-prevoo",
+      "flag_cli": "--dry-run"
     },
     {
-      "flag_cli": "--alvo chrome|gemini-app",
       "id": "n02_executar_gemini",
       "palavras_chave": [
         "gemini",
@@ -27,26 +40,13 @@
         "gemini.exe",
         "lote"
       ],
-      "slash_command": "/legoloop-studio-creator"
+      "slash_command": "/legoloop-studio-creator",
+      "flag_cli": "--alvo chrome|gemini-app"
     }
   ],
   "pontos_entrada": [
     "cli:legoloop studio-creator",
     "chat:/legoloop-studio-creator",
     "studio:Studio Creator"
-  ],
-  "processo": "legoloop-studio-creator",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": [],
-      "comandos_cli": [
-        "legoloop studio-creator",
-        "legoloop gemini-creator",
-        "/legoloop-studio-creator"
-      ],
-      "padrao_slug": "legoloop-studio-creator",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

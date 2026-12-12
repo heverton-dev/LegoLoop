@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-ai-motion-graphics",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-ai-motion-graphics",
+      "comandos_cli": [
+        "legoloop legoloop-ai-motion-graphics",
+        "/legoloop-ai-motion-graphics"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o processo legoloop-ai-motion-graphics",
     "etapas": [
@@ -18,172 +31,329 @@
       "sg_e04",
       "t11_skill",
       "t12_book",
-      "sg_final"
+      "sg_final",
+      "n01_t01_types",
+      "n02_t02_suggest",
+      "n03_t03_vet_e01",
+      "n04_sg_e01",
+      "n05_t04_build",
+      "n06_t05_vet_e02",
+      "n07_sg_e02",
+      "n08_t06_render",
+      "n09_t07_encode",
+      "n10_t08_vet_e03",
+      "n11_sg_e03",
+      "n12_t09_sync",
+      "n13_t10_vet_e04",
+      "n14_sg_e04",
+      "n15_t11_skill",
+      "n16_t12_book",
+      "n17_sg_final"
     ]
   },
   "etapas": [
     {
-      "flag_cli": "--etapa t01_types",
       "id": "t01_types",
       "palavras_chave": [
         "types"
       ],
-      "slash_command": "/ai-motion-graphics-types"
+      "slash_command": "/ai-motion-graphics-types",
+      "flag_cli": "--etapa t01_types"
     },
     {
-      "flag_cli": "--etapa t02_suggest",
       "id": "t02_suggest",
       "palavras_chave": [
         "suggest"
       ],
-      "slash_command": "/ai-motion-graphics-suggest"
+      "slash_command": "/ai-motion-graphics-suggest",
+      "flag_cli": "--etapa t02_suggest"
     },
     {
-      "flag_cli": "--etapa t03_vet_e01",
       "id": "t03_vet_e01",
       "palavras_chave": [
         "vet e01",
         "vet-e01"
       ],
-      "slash_command": "/ai-motion-graphics-vet-e01"
+      "slash_command": "/ai-motion-graphics-vet-e01",
+      "flag_cli": "--etapa t03_vet_e01"
     },
     {
-      "flag_cli": "--etapa sg_e01",
       "id": "sg_e01",
       "palavras_chave": [
         "sg e01",
         "sg-e01"
       ],
-      "slash_command": "/ai-motion-graphics-sg-e01"
+      "slash_command": "/ai-motion-graphics-sg-e01",
+      "flag_cli": "--etapa sg_e01"
     },
     {
-      "flag_cli": "--etapa t04_build",
       "id": "t04_build",
       "palavras_chave": [
         "build"
       ],
-      "slash_command": "/ai-motion-graphics-build"
+      "slash_command": "/ai-motion-graphics-build",
+      "flag_cli": "--etapa t04_build"
     },
     {
-      "flag_cli": "--etapa t05_vet_e02",
       "id": "t05_vet_e02",
       "palavras_chave": [
         "vet e02",
         "vet-e02"
       ],
-      "slash_command": "/ai-motion-graphics-vet-e02"
+      "slash_command": "/ai-motion-graphics-vet-e02",
+      "flag_cli": "--etapa t05_vet_e02"
     },
     {
-      "flag_cli": "--etapa sg_e02",
       "id": "sg_e02",
       "palavras_chave": [
         "sg e02",
         "sg-e02"
       ],
-      "slash_command": "/ai-motion-graphics-sg-e02"
+      "slash_command": "/ai-motion-graphics-sg-e02",
+      "flag_cli": "--etapa sg_e02"
     },
     {
-      "flag_cli": "--etapa t06_render",
       "id": "t06_render",
       "palavras_chave": [
         "render"
       ],
-      "slash_command": "/ai-motion-graphics-render"
+      "slash_command": "/ai-motion-graphics-render",
+      "flag_cli": "--etapa t06_render"
     },
     {
-      "flag_cli": "--etapa t07_encode",
       "id": "t07_encode",
       "palavras_chave": [
         "encode"
       ],
-      "slash_command": "/ai-motion-graphics-encode"
+      "slash_command": "/ai-motion-graphics-encode",
+      "flag_cli": "--etapa t07_encode"
     },
     {
-      "flag_cli": "--etapa t08_vet_e03",
       "id": "t08_vet_e03",
       "palavras_chave": [
         "vet e03",
         "vet-e03"
       ],
-      "slash_command": "/ai-motion-graphics-vet-e03"
+      "slash_command": "/ai-motion-graphics-vet-e03",
+      "flag_cli": "--etapa t08_vet_e03"
     },
     {
-      "flag_cli": "--etapa sg_e03",
       "id": "sg_e03",
       "palavras_chave": [
         "sg e03",
         "sg-e03"
       ],
-      "slash_command": "/ai-motion-graphics-sg-e03"
+      "slash_command": "/ai-motion-graphics-sg-e03",
+      "flag_cli": "--etapa sg_e03"
     },
     {
-      "flag_cli": "--etapa t09_sync",
       "id": "t09_sync",
       "palavras_chave": [
         "sync"
       ],
-      "slash_command": "/ai-motion-graphics-sync"
+      "slash_command": "/ai-motion-graphics-sync",
+      "flag_cli": "--etapa t09_sync"
     },
     {
-      "flag_cli": "--etapa t10_vet_e04",
       "id": "t10_vet_e04",
       "palavras_chave": [
         "vet e04",
         "vet-e04"
       ],
-      "slash_command": "/ai-motion-graphics-vet-e04"
+      "slash_command": "/ai-motion-graphics-vet-e04",
+      "flag_cli": "--etapa t10_vet_e04"
     },
     {
-      "flag_cli": "--etapa sg_e04",
       "id": "sg_e04",
       "palavras_chave": [
         "sg e04",
         "sg-e04"
       ],
-      "slash_command": "/ai-motion-graphics-sg-e04"
+      "slash_command": "/ai-motion-graphics-sg-e04",
+      "flag_cli": "--etapa sg_e04"
     },
     {
-      "flag_cli": "--etapa t11_skill",
       "id": "t11_skill",
       "palavras_chave": [
         "skill"
       ],
-      "slash_command": "/ai-motion-graphics-skill"
+      "slash_command": "/ai-motion-graphics-skill",
+      "flag_cli": "--etapa t11_skill"
     },
     {
-      "flag_cli": "--etapa t12_book",
       "id": "t12_book",
       "palavras_chave": [
         "book"
       ],
-      "slash_command": "/ai-motion-graphics-book"
+      "slash_command": "/ai-motion-graphics-book",
+      "flag_cli": "--etapa t12_book"
     },
     {
-      "flag_cli": "--etapa sg_final",
       "id": "sg_final",
       "palavras_chave": [
         "sg final",
         "sg-final"
       ],
-      "slash_command": "/ai-motion-graphics-sg-final"
+      "slash_command": "/ai-motion-graphics-sg-final",
+      "flag_cli": "--etapa sg_final"
+    },
+    {
+      "id": "n01_t01_types",
+      "palavras_chave": [
+        "t01 types",
+        "t01-types"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t01-types",
+      "flag_cli": "--etapa n01_t01_types"
+    },
+    {
+      "id": "n02_t02_suggest",
+      "palavras_chave": [
+        "t02 suggest",
+        "t02-suggest"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t02-suggest",
+      "flag_cli": "--etapa n02_t02_suggest"
+    },
+    {
+      "id": "n03_t03_vet_e01",
+      "palavras_chave": [
+        "t03 vet e01",
+        "t03-vet-e01"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t03-vet-e01",
+      "flag_cli": "--etapa n03_t03_vet_e01"
+    },
+    {
+      "id": "n04_sg_e01",
+      "palavras_chave": [
+        "sg e01",
+        "sg-e01"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-sg-e01",
+      "flag_cli": "--etapa n04_sg_e01"
+    },
+    {
+      "id": "n05_t04_build",
+      "palavras_chave": [
+        "t04 build",
+        "t04-build"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t04-build",
+      "flag_cli": "--etapa n05_t04_build"
+    },
+    {
+      "id": "n06_t05_vet_e02",
+      "palavras_chave": [
+        "t05 vet e02",
+        "t05-vet-e02"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t05-vet-e02",
+      "flag_cli": "--etapa n06_t05_vet_e02"
+    },
+    {
+      "id": "n07_sg_e02",
+      "palavras_chave": [
+        "sg e02",
+        "sg-e02"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-sg-e02",
+      "flag_cli": "--etapa n07_sg_e02"
+    },
+    {
+      "id": "n08_t06_render",
+      "palavras_chave": [
+        "t06 render",
+        "t06-render"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t06-render",
+      "flag_cli": "--etapa n08_t06_render"
+    },
+    {
+      "id": "n09_t07_encode",
+      "palavras_chave": [
+        "t07 encode",
+        "t07-encode"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t07-encode",
+      "flag_cli": "--etapa n09_t07_encode"
+    },
+    {
+      "id": "n10_t08_vet_e03",
+      "palavras_chave": [
+        "t08 vet e03",
+        "t08-vet-e03"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t08-vet-e03",
+      "flag_cli": "--etapa n10_t08_vet_e03"
+    },
+    {
+      "id": "n11_sg_e03",
+      "palavras_chave": [
+        "sg e03",
+        "sg-e03"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-sg-e03",
+      "flag_cli": "--etapa n11_sg_e03"
+    },
+    {
+      "id": "n12_t09_sync",
+      "palavras_chave": [
+        "t09 sync",
+        "t09-sync"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t09-sync",
+      "flag_cli": "--etapa n12_t09_sync"
+    },
+    {
+      "id": "n13_t10_vet_e04",
+      "palavras_chave": [
+        "t10 vet e04",
+        "t10-vet-e04"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t10-vet-e04",
+      "flag_cli": "--etapa n13_t10_vet_e04"
+    },
+    {
+      "id": "n14_sg_e04",
+      "palavras_chave": [
+        "sg e04",
+        "sg-e04"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-sg-e04",
+      "flag_cli": "--etapa n14_sg_e04"
+    },
+    {
+      "id": "n15_t11_skill",
+      "palavras_chave": [
+        "t11 skill",
+        "t11-skill"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t11-skill",
+      "flag_cli": "--etapa n15_t11_skill"
+    },
+    {
+      "id": "n16_t12_book",
+      "palavras_chave": [
+        "t12 book",
+        "t12-book"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-t12-book",
+      "flag_cli": "--etapa n16_t12_book"
+    },
+    {
+      "id": "n17_sg_final",
+      "palavras_chave": [
+        "sg final",
+        "sg-final"
+      ],
+      "slash_command": "/legoloop-ai-motion-graphics-sg-final",
+      "flag_cli": "--etapa n17_sg_final"
     }
   ],
   "pontos_entrada": [
     "cli",
     "chat",
     "studio"
-  ],
-  "processo": "legoloop-ai-motion-graphics",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": null,
-      "comandos_cli": [
-        "legoloop legoloop-ai-motion-graphics",
-        "/legoloop-ai-motion-graphics"
-      ],
-      "padrao_slug": "legoloop-ai-motion-graphics",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

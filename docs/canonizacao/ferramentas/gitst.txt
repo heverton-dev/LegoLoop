@@ -1,0 +1,237 @@
+ M .codebase-memory/artifact.json
+ M .codebase-memory/graph.db.zst
+ M MEMORY.md
+ M docs/PROCESSOS_CANONIZADOS.md
+ M docs/canonizacao/2026-12-11_CHECKLIST_CANONIZACAO.md
+ M docs/dags/2026-11-14_DAG_FRONTEIRA_AI_DRIVEN.json
+ M docs/dags/2026-11-15_DAG_WEB_QA.json
+ M docs/dags/2026-11-17_DAG_AUDITORIA_ATOMICA.json
+ M docs/dags/2026-12-01_DAG_BROWSER_AUTOMATION.json
+ M docs/dags/2026-12-01_DAG_STUDIO_DEPLOY.json
+ M docs/dags/2026-12-01_DAG_STUDIO_DISCOVERY.json
+ M docs/dags/2026-12-10_DAG_FABRICAR.v5.json
+ M docs/reports/2026-12-11_REPORT_LAYERS_TO_LANDING.md
+ M espinha/registro.json
+ M processos/legoloop-addy-osmani/memoria_execucao.json
+ M processos/legoloop-addy-osmani/triagem.json
+ M processos/legoloop-ai-motion-graphics/memoria_execucao.json
+ M processos/legoloop-ai-motion-graphics/triagem.json
+ M processos/legoloop-auditoria-atomica/memoria_execucao.json
+ M processos/legoloop-auditoria-atomica/triagem.json
+ M processos/legoloop-auditoria-processos/memoria_execucao.json
+ M processos/legoloop-browser-automation/triagem.json
+ M processos/legoloop-cadeia-fabricacao/memoria_execucao.json
+ M processos/legoloop-canal-redc/memoria_execucao.json
+ M processos/legoloop-cartoon-shorts/memoria_execucao.json
+ M processos/legoloop-ciclo/triagem.json
+ M processos/legoloop-conexao-artes/memoria_execucao.json
+ M processos/legoloop-conexao-artes/triagem.json
+ M processos/legoloop-design-ui/memoria_execucao.json
+ M processos/legoloop-dissecar/memoria_execucao.json
+ M processos/legoloop-fabricar-apps/memoria_execucao.json
+ M processos/legoloop-fabricar-pecas/memoria_execucao.json
+ M processos/legoloop-fabricar-processos/memoria_execucao.json
+ M processos/legoloop-fabricar/memoria_execucao.json
+ M processos/legoloop-fechar/memoria_execucao.json
+ M processos/legoloop-fronteira-ai-driven/memoria_execucao.json
+ M processos/legoloop-fronteira-ai-driven/triagem.json
+ M processos/legoloop-homologacao/memoria_execucao.json
+ M processos/legoloop-homologacao/triagem.json
+ M processos/legoloop-impeccable-design/memoria_execucao.json
+ M processos/legoloop-impeccable-design/triagem.json
+ M processos/legoloop-lauren-tan/memoria_execucao.json
+ M processos/legoloop-lauren-tan/triagem.json
+ M processos/legoloop-listar/triagem.json
+ M processos/legoloop-matt-pocock/memoria_execucao.json
+ M processos/legoloop-matt-pocock/triagem.json
+ M processos/legoloop-mega-pipeline/memoria_execucao.json
+ M processos/legoloop-mega-pipeline/triagem.json
+ M processos/legoloop-motion-audit/triagem.json
+ M processos/legoloop-n10-foundry/memoria_execucao.json
+ M processos/legoloop-piece-upgrader/memoria_execucao.json
+ M processos/legoloop-planejamento/triagem.json
+ M processos/legoloop-reversa-app/memoria_execucao.json
+ M processos/legoloop-studio-apps-harness/triagem.json
+ M processos/legoloop-studio-apps/triagem.json
+ M processos/legoloop-studio-creator/triagem.json
+ M processos/legoloop-studio-discovery/triagem.json
+ M processos/legoloop-swarm/memoria_execucao.json
+ M processos/legoloop-swarm/triagem.json
+ M processos/legoloop-triagem/memoria_execucao.json
+ M processos/legoloop-triagem/triagem.json
+ M processos/legoloop-video-edition/memoria_execucao.json
+ M processos/legoloop-video-explicativo/triagem.json
+ M processos/legoloop-video-master/memoria_execucao.json
+ M processos/legoloop-video-motion/memoria_execucao.json
+ M processos/legoloop-video-rea/memoria_execucao.json
+ M processos/legoloop-web-qa/memoria_execucao.json
+ M skills/legoloop-agent-desktop/SKILL.md
+ M skills/legoloop-ai-motion-graphics/SKILL.md
+ M skills/legoloop-auditoria-processos/SKILL.md
+ M skills/legoloop-browser-automation/SKILL.md
+ M skills/legoloop-ciclo/SKILL.md
+ M skills/legoloop-dossie-pdf/scripts/gerar_dossie.py
+ M skills/legoloop-dossie-pdf/scripts/verificar_dossie.py
+ M skills/legoloop-especificacao/SKILL.md
+ M skills/legoloop-fabricar/SKILL.md
+ M skills/legoloop-listar/SKILL.md
+ M skills/legoloop-piece-upgrader/SKILL.md
+ M skills/legoloop-planejamento/SKILL.md
+ M skills/legoloop-studio-creator/SKILL.md
+ M skills/legoloop-studio-deploy/SKILL.md
+ M skills/legoloop-studio-discovery/SKILL.md
+ M skills/legoloop-swarm/SKILL.md
+ M skills/legoloop-video-explicativo/SKILL.md
+?? docs/canonizacao/2026-12-11_LOTE_FINAL.md
+?? docs/canonizacao/ferramentas/
+?? docs/dags/2026-12-11_DAG_ARTES_LANDING.json
+?? docs/dags/2026-12-11_PROSA_addy-osmani.json
+?? docs/dags/2026-12-11_PROSA_ai-motion-graphics.json
+?? docs/dags/2026-12-11_PROSA_artes-landing.json
+?? docs/dags/2026-12-11_PROSA_conexao-artes.json
+?? docs/dags/2026-12-11_PROSA_fabricar.json
+?? docs/dags/2026-12-11_PROSA_fechar.json
+?? docs/dags/2026-12-11_PROSA_homologacao.json
+?? docs/dags/2026-12-11_PROSA_listar.json
+?? docs/dags/2026-12-11_PROSA_matt-pocock.json
+?? docs/dags/2026-12-11_PROSA_mega-pipeline.json
+?? docs/dags/2026-12-11_PROSA_motion-audit.json
+?? docs/dags/2026-12-11_PROSA_studio-apps-harness.json
+?? docs/dags/2026-12-11_PROSA_studio-apps.json
+?? docs/dags/2026-12-11_PROSA_swarm.json
+?? docs/dags/2026-12-11_PROSA_video-edition.json
+?? docs/dags/2026-12-11_PROSA_video-explicativo.json
+?? docs/dags/2026-12-11_PROSA_video-master.json
+?? docs/dags/2026-12-11_PROSA_video-motion.json
+?? docs/dags/2026-12-11_PROSA_video-rea.json
+?? docs/dags/2026-12-11_PROSA_web-qa.json
+?? docs/dossies/2026-12-11_DOSSIE_addy-osmani.pdf
+?? docs/dossies/2026-12-11_DOSSIE_ai-motion-graphics.pdf
+?? docs/dossies/2026-12-11_DOSSIE_artes-landing.pdf
+?? docs/dossies/2026-12-11_DOSSIE_conexao-artes.pdf
+?? docs/dossies/2026-12-11_DOSSIE_fabricar.pdf
+?? docs/dossies/2026-12-11_DOSSIE_fechar.pdf
+?? docs/dossies/2026-12-11_DOSSIE_homologacao.pdf
+?? docs/dossies/2026-12-11_DOSSIE_listar.pdf
+?? docs/dossies/2026-12-11_DOSSIE_matt-pocock.pdf
+?? docs/dossies/2026-12-11_DOSSIE_mega-pipeline.pdf
+?? docs/dossies/2026-12-11_DOSSIE_motion-audit.pdf
+?? docs/dossies/2026-12-11_DOSSIE_studio-apps-harness.pdf
+?? docs/dossies/2026-12-11_DOSSIE_studio-apps.pdf
+?? docs/dossies/2026-12-11_DOSSIE_swarm.pdf
+?? docs/dossies/2026-12-11_DOSSIE_video-edition.pdf
+?? docs/dossies/2026-12-11_DOSSIE_video-explicativo.pdf
+?? docs/dossies/2026-12-11_DOSSIE_video-master.pdf
+?? docs/dossies/2026-12-11_DOSSIE_video-motion.pdf
+?? docs/dossies/2026-12-11_DOSSIE_video-rea.pdf
+?? docs/dossies/2026-12-11_DOSSIE_web-qa.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_addy-osmani.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_addy-osmani.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_addy-osmani.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_ai-motion-graphics.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_ai-motion-graphics.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_ai-motion-graphics.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_artes-landing.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_artes-landing.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_artes-landing.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_conexao-artes.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_conexao-artes.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_conexao-artes.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_fabricar.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_fabricar.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_fabricar.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_fechar.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_fechar.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_fechar.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_homologacao.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_homologacao.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_homologacao.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_listar.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_listar.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_listar.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_matt-pocock.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_matt-pocock.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_matt-pocock.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_mega-pipeline.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_mega-pipeline.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_mega-pipeline.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_motion-audit.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_motion-audit.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_motion-audit.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_studio-apps-harness.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_studio-apps-harness.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_studio-apps-harness.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_studio-apps.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_studio-apps.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_studio-apps.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_swarm.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_swarm.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_swarm.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-edition.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-edition.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-edition.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-explicativo.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-explicativo.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-explicativo.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-master.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-master.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-master.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-motion.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-motion.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-motion.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-rea.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-rea.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_video-rea.raw.pdf
+?? docs/dossies/dados/2026-12-11_DOSSIE_web-qa.glossario.json
+?? docs/dossies/dados/2026-12-11_DOSSIE_web-qa.html
+?? docs/dossies/dados/2026-12-11_DOSSIE_web-qa.raw.pdf
+?? docs/reports/2026-12-11_REPORT_ADDY_OSMANI.md
+?? docs/reports/2026-12-11_REPORT_AGENT_DESKTOP.md
+?? docs/reports/2026-12-11_REPORT_AI_MOTION_GRAPHICS.md
+?? docs/reports/2026-12-11_REPORT_ARTES_LANDING.md
+?? docs/reports/2026-12-11_REPORT_AUDITORIA_ATOMICA.md
+?? docs/reports/2026-12-11_REPORT_AUDITORIA_PROCESSOS.md
+?? docs/reports/2026-12-11_REPORT_BROWSER_AUTOMATION.md
+?? docs/reports/2026-12-11_REPORT_CADEIA_FABRICACAO.md
+?? docs/reports/2026-12-11_REPORT_CANAL_REDC.md
+?? docs/reports/2026-12-11_REPORT_CARTOON_SHORTS.md
+?? docs/reports/2026-12-11_REPORT_CICLO.md
+?? docs/reports/2026-12-11_REPORT_CONEXAO_ARTES.md
+?? docs/reports/2026-12-11_REPORT_DESIGN_UI.md
+?? docs/reports/2026-12-11_REPORT_DISSECAR.md
+?? docs/reports/2026-12-11_REPORT_DOSSIE_PDF.md
+?? docs/reports/2026-12-11_REPORT_ESPECIFICACAO.md
+?? docs/reports/2026-12-11_REPORT_FABRICAR.md
+?? docs/reports/2026-12-11_REPORT_FABRICAR_APPS.md
+?? docs/reports/2026-12-11_REPORT_FABRICAR_PECAS.md
+?? docs/reports/2026-12-11_REPORT_FABRICAR_PROCESSOS.md
+?? docs/reports/2026-12-11_REPORT_FECHAR.md
+?? docs/reports/2026-12-11_REPORT_FRONTEIRA_AI_DRIVEN.md
+?? docs/reports/2026-12-11_REPORT_HOMOLOGACAO.md
+?? docs/reports/2026-12-11_REPORT_IMPECCABLE_DESIGN.md
+?? docs/reports/2026-12-11_REPORT_KRAFTEN_DEPLOY.md
+?? docs/reports/2026-12-11_REPORT_LAUREN_TAN.md
+?? docs/reports/2026-12-11_REPORT_LISTAR.md
+?? docs/reports/2026-12-11_REPORT_MATT_POCOCK.md
+?? docs/reports/2026-12-11_REPORT_MEGA_PIPELINE.md
+?? docs/reports/2026-12-11_REPORT_MOTION_AUDIT.md
+?? docs/reports/2026-12-11_REPORT_N10_FOUNDRY.md
+?? docs/reports/2026-12-11_REPORT_PIECE_UPGRADER.md
+?? docs/reports/2026-12-11_REPORT_PLANEJAMENTO.md
+?? docs/reports/2026-12-11_REPORT_REVERSA_APP.md
+?? docs/reports/2026-12-11_REPORT_STUDIO_APPS.md
+?? docs/reports/2026-12-11_REPORT_STUDIO_APPS_HARNESS.md
+?? docs/reports/2026-12-11_REPORT_STUDIO_CREATOR.md
+?? docs/reports/2026-12-11_REPORT_STUDIO_DEPLOY.md
+?? docs/reports/2026-12-11_REPORT_STUDIO_DISCOVERY.md
+?? docs/reports/2026-12-11_REPORT_SWARM.md
+?? docs/reports/2026-12-11_REPORT_TRIAGEM.md
+?? docs/reports/2026-12-11_REPORT_VIDEO_EDITION.md
+?? docs/reports/2026-12-11_REPORT_VIDEO_EXPLICATIVO.md
+?? docs/reports/2026-12-11_REPORT_VIDEO_MASTER.md
+?? docs/reports/2026-12-11_REPORT_VIDEO_MOTION.md
+?? docs/reports/2026-12-11_REPORT_VIDEO_REA.md
+?? docs/reports/2026-12-11_REPORT_WEB_QA.md
+?? processos/legoloop-artes-landing/
+?? skills/legoloop-artes-landing/
+?? skills/legoloop-dossie-pdf/scripts/gerar_prosa_base.py

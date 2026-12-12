@@ -1,0 +1,93 @@
+{
+  "description": "Macroprocesso composto: a campanha de artes vira camadas PNG e depois landing page. Encadeia legoloop-conexao-artes, legoloop-layers-extract e legoloop-layers-to-landing.",
+  "entradas": [
+    {
+      "artefato": "03-producao/psd-revisado.json",
+      "comando": "legoloop-conexao-artes",
+      "produzido_por": "legoloop-conexao-artes"
+    },
+    {
+      "artefato": "${OUT_DIR}/manifest.json",
+      "comando": "legoloop-layers-extract",
+      "produzido_por": "legoloop-layers-extract"
+    }
+  ],
+  "id": "legoloop-artes-landing",
+  "name": "legoloop-artes-landing",
+  "nodes": [
+    {
+      "context_in": [],
+      "context_out": [
+        "03-producao/psd-revisado.json",
+        "04-entrega/${DATA}_manifesto-entrega.json"
+      ],
+      "id": "n01_conexao_artes",
+      "name": "P1: Subprocesso legoloop-conexao-artes (campanha de artes)",
+      "nature": "micro",
+      "output": {
+        "artifact": "04-entrega/${DATA}_manifesto-entrega.json",
+        "gate": "file_exists('04-entrega/${DATA}_manifesto-entrega.json')"
+      },
+      "ref": "legoloop-conexao-artes",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "subprocesso"
+    },
+    {
+      "context_in": [
+        "03-producao/psd-revisado.json",
+        "${PSD_INPUT}"
+      ],
+      "context_out": [
+        "${OUT_DIR}/manifest.json",
+        "out/03_validacao.json"
+      ],
+      "depends_on": [
+        "n01_conexao_artes"
+      ],
+      "id": "n02_layers_extract",
+      "name": "P2: Subprocesso legoloop-layers-extract (camadas do PSD)",
+      "nature": "micro",
+      "output": {
+        "artifact": "out/03_validacao.json",
+        "gate": "file_exists('out/03_validacao.json')"
+      },
+      "ref": "legoloop-layers-extract",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "subprocesso"
+    },
+    {
+      "context_in": [
+        "${OUT_DIR}/manifest.json"
+      ],
+      "context_out": [
+        "out/06_gauntlet.json"
+      ],
+      "depends_on": [
+        "n02_layers_extract"
+      ],
+      "id": "n03_layers_to_landing",
+      "name": "P3: Subprocesso legoloop-layers-to-landing (landing page das camadas)",
+      "nature": "micro",
+      "output": {
+        "artifact": "out/06_gauntlet.json",
+        "gate": "file_exists('out/06_gauntlet.json')"
+      },
+      "ref": "legoloop-layers-to-landing",
+      "routing": {
+        "mode": "manual",
+        "model": "sonnet"
+      },
+      "type": "subprocesso"
+    }
+  ],
+  "trigger": {
+    "type": "manual"
+  },
+  "version": "1.0.0"
+}

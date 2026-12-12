@@ -49,3 +49,12 @@ Para animar a interface real da aplicação em 3D (com zoom, cursor, clique e ca
 ```bash
 legoloop validate processos/legoloop-video-explicativo
 ```
+
+## Nós do processo
+
+- n01_roteiro_copy (P1: Roteiro e copy explicativa por cena), subprocesso. Gate: `file_exists('docs/video-explicativo/${TEMA}/scratch/${DATA}_ROTEIRO_${TEMA}.json')`.
+- n02_voz_neural (P2: Narracao neural PT-BR por cena), subprocesso. Gate: `file_exists('docs/video-explicativo/${TEMA}/scratch/audio/narracao_48k.wav')`.
+- n03_cortes_sincronia (P3: Extracao de cortes e duracoes reais da narracao), subprocesso. Gate: `file_exists('docs/video-explicativo/${TEMA}/scratch/cortes.json')`.
+- n04_timeline_frames (P4: Timeline em frames 30fps sincronizada com a fala), subprocesso. Gate: `file_exists('docs/video-explicativo/${TEMA}/scratch/timeline_sincronizada.json')`.
+- n05_motion_style (P5: Renderizacao Remotion sincronizada com library global e Brand JSON), subprocesso. Gate: `file_exists('docs/video-explicativo/${TEMA}/scratch/out/video_motion_crf14.mp4')`.
+- n06_mix_final_ffmpeg (P6: Sintese de musica e SFX nos cortes reais + mixagem final FFmpeg com ducking), subprocesso. Gate: `file_exists('docs/video-explicativo/${TEMA}/scratch/out/showcase-${TEMA}.mp4')`.

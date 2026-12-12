@@ -1,0 +1,62 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-artes-landing",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-artes-landing",
+      "comandos_cli": [
+        "legoloop legoloop-artes-landing"
+      ],
+      "artefatos_ativos": [
+        "04-entrega/manifesto-entrega.json",
+        "out/03_validacao.json",
+        "out/06_gauntlet.json"
+      ],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Processo legoloop-artes-landing",
+    "etapas": [
+      "n01_conexao_artes",
+      "n02_layers_extract",
+      "n03_layers_to_landing"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_conexao_artes",
+      "palavras_chave": [
+        "campanha de artes",
+        "psd da campanha",
+        "entrega de artes"
+      ],
+      "slash_command": "/legoloop-artes-landing-n01_conexao_artes",
+      "flag_cli": "--etapa n01_conexao_artes"
+    },
+    {
+      "id": "n02_layers_extract",
+      "palavras_chave": [
+        "extrair camadas",
+        "camadas do psd",
+        "png das camadas"
+      ],
+      "slash_command": "/legoloop-artes-landing-n02_layers_extract",
+      "flag_cli": "--etapa n02_layers_extract"
+    },
+    {
+      "id": "n03_layers_to_landing",
+      "palavras_chave": [
+        "landing page",
+        "landing das camadas",
+        "pagina de campanha"
+      ],
+      "slash_command": "/legoloop-artes-landing-n03_layers_to_landing",
+      "flag_cli": "--etapa n03_layers_to_landing"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop legoloop-artes-landing",
+    "chat:/legoloop-artes-landing"
+  ]
+}

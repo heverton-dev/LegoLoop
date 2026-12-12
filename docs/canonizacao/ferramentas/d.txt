@@ -1,0 +1,8 @@
+C:\Users\trcnologia\AppData\Local\uv\cache\archive-v0\4WAeyUI0obqMV6Qr\Lib\site-packages\fitz\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+html: C:\Users\trcnologia\Desktop\LegoLoop\docs\dossies\dados\2026-12-11_DOSSIE_artes-landing.html 22864 bytes | termos definidos no texto: 12 | só em rótulo ou código: 4
+chrome saiu com 0
+pdf: C:\Users\trcnologia\Desktop\LegoLoop\docs\dossies\2026-12-11_DOSSIE_artes-landing.pdf 8 paginas 240078 bytes
+termos do glossário em uso: 16
+páginas: 8 | nós: 3 | palavras: ~2058
+OK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.

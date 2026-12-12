@@ -1,0 +1,78 @@
+{
+ "addy-osmani": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_addy-osmani.html 40292 bytes | termos definidos no texto: 20 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_addy-osmani.pdf 15 paginas 412740 bytes\ntermos do glossário em uso: 21\npáginas: 15 | nós: 7 | palavras: ~3576\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "ai-motion-graphics": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_ai-motion-graphics.html 76751 bytes | termos definidos no texto: 22 | só em rótulo ou código: 0\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_ai-motion-graphics.pdf 25 paginas 745865 bytes\ntermos do glossário em uso: 22\npáginas: 25 | nós: 17 | palavras: ~6906\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "fabricar": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_fabricar.html 43879 bytes | termos definidos no texto: 19 | só em rótulo ou código: 0\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_fabricar.pdf 15 paginas 440751 bytes\ntermos do glossário em uso: 19\npáginas: 15 | nós: 8 | palavras: ~3859\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "fechar": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_fechar.html 43875 bytes | termos definidos no texto: 18 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_fechar.pdf 15 paginas 433274 bytes\ntermos do glossário em uso: 19\npáginas: 15 | nós: 8 | palavras: ~3917\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "homologacao": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_homologacao.html 88322 bytes | termos definidos no texto: 20 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_homologacao.pdf 23 paginas 832181 bytes\ntermos do glossário em uso: 21\npáginas: 23 | nós: 15 | palavras: ~7260\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "listar": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_listar.html 36931 bytes | termos definidos no texto: 18 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_listar.pdf 13 paginas 369793 bytes\ntermos do glossário em uso: 19\npáginas: 13 | nós: 6 | palavras: ~3153\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "matt-pocock": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_matt-pocock.html 36634 bytes | termos definidos no texto: 19 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_matt-pocock.pdf 14 paginas 379495 bytes\ntermos do glossário em uso: 20\npáginas: 14 | nós: 6 | palavras: ~3352\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "mega-pipeline": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_mega-pipeline.html 39276 bytes | termos definidos no texto: 19 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_mega-pipeline.pdf 15 paginas 408978 bytes\ntermos do glossário em uso: 20\npáginas: 15 | nós: 7 | palavras: ~3573\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "motion-audit": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_motion-audit.html 38259 bytes | termos definidos no texto: 18 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_motion-audit.pdf 13 paginas 377771 bytes\ntermos do glossário em uso: 19\npáginas: 13 | nós: 6 | palavras: ~3457\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "studio-apps": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_studio-apps.html 60455 bytes | termos definidos no texto: 20 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_studio-apps.pdf 20 paginas 592284 bytes\ntermos do glossário em uso: 21\npáginas: 20 | nós: 12 | palavras: ~5736\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "studio-apps-harness": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_studio-apps-harness.html 53120 bytes | termos definidos no texto: 20 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_studio-apps-harness.pdf 18 paginas 524773 bytes\ntermos do glossário em uso: 21\npáginas: 18 | nós: 10 | palavras: ~5081\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "swarm": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_swarm.html 37893 bytes | termos definidos no texto: 19 | só em rótulo ou código: 0\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_swarm.pdf 13 paginas 378211 bytes\ntermos do glossário em uso: 19\npáginas: 13 | nós: 6 | palavras: ~3546\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "video-edition": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_video-edition.html 66274 bytes | termos definidos no texto: 21 | só em rótulo ou código: 0\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_video-edition.pdf 20 paginas 600343 bytes\ntermos do glossário em uso: 21\npáginas: 20 | nós: 12 | palavras: ~5399\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "video-explicativo": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_video-explicativo.html 40669 bytes | termos definidos no texto: 20 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_video-explicativo.pdf 14 paginas 392956 bytes\ntermos do glossário em uso: 21\npáginas: 14 | nós: 6 | palavras: ~3642\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "video-master": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_video-master.html 35336 bytes | termos definidos no texto: 20 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_video-master.pdf 13 paginas 351175 bytes\ntermos do glossário em uso: 21\npáginas: 13 | nós: 5 | palavras: ~3231\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "video-motion": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_video-motion.html 37758 bytes | termos definidos no texto: 18 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_video-motion.pdf 13 paginas 372758 bytes\ntermos do glossário em uso: 19\npáginas: 13 | nós: 6 | palavras: ~3481\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "video-rea": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_video-rea.html 38959 bytes | termos definidos no texto: 18 | só em rótulo ou código: 1\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_video-rea.pdf 13 paginas 374887 bytes\ntermos do glossário em uso: 19\npáginas: 13 | nós: 6 | palavras: ~3442\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ },
+ "web-qa": {
+  "ok": true,
+  "det": "já existia"
+ },
+ "artes-landing": {
+  "ok": true,
+  "det": "C:\\Users\\trcnologia\\AppData\\Local\\uv\\cache\\archive-v0\\4WAeyUI0obqMV6Qr\\Lib\\site-packages\\fitz\\__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\n  warnings.warn(\nhtml: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\dados\\2026-12-11_DOSSIE_artes-landing.html 22864 bytes | termos definidos no texto: 12 | só em rótulo ou código: 4\nchrome saiu com 0\npdf: C:\\Users\\trcnologia\\Desktop\\LegoLoop\\docs\\dossies\\2026-12-11_DOSSIE_artes-landing.pdf 8 paginas 240078 bytes\ntermos do glossário em uso: 16\npáginas: 8 | nós: 3 | palavras: ~2058\nOK: nós, rótulos, mapa, clusters, glossário, cabeçalho, rodapé, gate, comando e prosa conferem.\n"
+ }
+}

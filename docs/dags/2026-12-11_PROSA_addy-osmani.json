@@ -1,0 +1,236 @@
+{
+  "titulo": "O processo addy osmani explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 7 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo addy osmani",
+  "clusters": {
+    "cluster_agentic": "Agentic"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Subprocesso1AlinharContextoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02Subprocesso2EspecificarRestricoesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03Subprocesso3PlanejarTicketsIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04Subprocesso4ConstruirTddIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05Subprocesso5RuntimeWebperfIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06Subprocesso6ReviewHardeningIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07Subprocesso7ObservabilidadeShipIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 7 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06, n07. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 7 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: docs/intents/${DATA}_INTENT_${TEMA}.md, docs/specs/${DATA}_SPEC_${TEMA}.md, docs/plans/${DATA}_PLAN_${TEMA}.md, docs/reports/TDD_REPORT.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Alinhamento & Contexto",
+      "resumo": "Alinhamento & Contexto.",
+      "nos": [
+        "n01_subprocesso_1_alinhar_contexto"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Especificação & Restrições",
+      "resumo": "Especificação & Restrições.",
+      "nos": [
+        "n02_subprocesso_2_especificar_restricoes"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Decomposição Tracer-Bullet",
+      "resumo": "Decomposição Tracer-Bullet.",
+      "nos": [
+        "n03_subprocesso_3_planejar_tickets"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Construção TDD Cirúrgica",
+      "resumo": "Construção TDD Cirúrgica.",
+      "nos": [
+        "n04_subprocesso_4_construir_tdd"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Runtime Real & Web Vitals",
+      "resumo": "Runtime Real & Web Vitals.",
+      "nos": [
+        "n05_subprocesso_5_runtime_webperf"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Auditoria 5 Eixos & Hardening",
+      "resumo": "Auditoria 5 Eixos & Hardening.",
+      "nos": [
+        "n06_subprocesso_6_review_hardening"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Observabilidade & Ship",
+      "resumo": "Observabilidade & Ship.",
+      "nos": [
+        "n07_subprocesso_7_observabilidade_ship"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_subprocesso_1_alinhar_contexto": {
+      "leigo": "O sistema executa este nó: Alinhamento & Contexto.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/specs/. Grava docs/intents/${DATA}_INTENT_${TEMA}.md.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/.",
+        "sai": "Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Alinhamento & Contexto.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/intents/${DATA}_INTENT_${TEMA}.md').",
+      "atual": "Nó n01_subprocesso_1_alinhar_contexto do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/intents/${DATA}_INTENT_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_subprocesso_2_especificar_restricoes": {
+      "leigo": "O sistema executa este nó: Especificação & Restrições.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/intents/${DATA}_INTENT_${TEMA}.md. Grava docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "aprofundando": "Depende de n01_subprocesso_1_alinhar_contexto. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/intents/${DATA}_INTENT_${TEMA}.md.",
+        "sai": "Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Especificação & Restrições.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md').",
+      "atual": "Nó n02_subprocesso_2_especificar_restricoes do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_subprocesso_3_planejar_tickets": {
+      "leigo": "O sistema executa este nó: Decomposição Tracer-Bullet.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/specs/${DATA}_SPEC_${TEMA}.md. Grava docs/plans/${DATA}_PLAN_${TEMA}.md.",
+      "aprofundando": "Depende de n02_subprocesso_2_especificar_restricoes. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md.",
+        "sai": "Os arquivos docs/plans/${DATA}_PLAN_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Decomposição Tracer-Bullet.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md').",
+      "atual": "Nó n03_subprocesso_3_planejar_tickets do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/plans/${DATA}_PLAN_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_subprocesso_4_construir_tdd": {
+      "leigo": "O sistema executa este nó: Construção TDD Cirúrgica.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/plans/${DATA}_PLAN_${TEMA}.md. Grava docs/reports/TDD_REPORT.md.",
+      "aprofundando": "Depende de n03_subprocesso_3_planejar_tickets. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/plans/${DATA}_PLAN_${TEMA}.md.",
+        "sai": "Os arquivos docs/reports/TDD_REPORT.md."
+      },
+      "motor": {
+        "faz": "Construção TDD Cirúrgica.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/TDD_REPORT.md').",
+      "atual": "Nó n04_subprocesso_4_construir_tdd do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/TDD_REPORT.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_subprocesso_5_runtime_webperf": {
+      "leigo": "O sistema executa este nó: Runtime Real & Web Vitals.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/reports/TDD_REPORT.md. Grava docs/reports/PERF_REPORT.md.",
+      "aprofundando": "Depende de n04_subprocesso_4_construir_tdd. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/reports/TDD_REPORT.md.",
+        "sai": "Os arquivos docs/reports/PERF_REPORT.md."
+      },
+      "motor": {
+        "faz": "Runtime Real & Web Vitals.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/PERF_REPORT.md').",
+      "atual": "Nó n05_subprocesso_5_runtime_webperf do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/PERF_REPORT.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_subprocesso_6_review_hardening": {
+      "leigo": "O sistema executa este nó: Auditoria 5 Eixos & Hardening.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/reports/PERF_REPORT.md. Grava docs/reports/CODE_REVIEW.md.",
+      "aprofundando": "Depende de n05_subprocesso_5_runtime_webperf. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/reports/PERF_REPORT.md.",
+        "sai": "Os arquivos docs/reports/CODE_REVIEW.md."
+      },
+      "motor": {
+        "faz": "Auditoria 5 Eixos & Hardening.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/CODE_REVIEW.md').",
+      "atual": "Nó n06_subprocesso_6_review_hardening do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/CODE_REVIEW.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_subprocesso_7_observabilidade_ship": {
+      "leigo": "O sistema executa este nó: Observabilidade & Ship.",
+      "como": "Executa a referência skills/aidd-osmani. Lê docs/reports/CODE_REVIEW.md. Grava docs/reports/SHIP_REPORT.md.",
+      "aprofundando": "Depende de n06_subprocesso_6_review_hardening. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/reports/CODE_REVIEW.md.",
+        "sai": "Os arquivos docs/reports/SHIP_REPORT.md."
+      },
+      "motor": {
+        "faz": "Observabilidade & Ship.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/SHIP_REPORT.md').",
+      "atual": "Nó n07_subprocesso_7_observabilidade_ship do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/SHIP_REPORT.md.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

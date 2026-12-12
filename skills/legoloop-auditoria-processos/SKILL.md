@@ -49,3 +49,10 @@ Conduz a homologação de qualquer Processo (`processos/<slug>/`) executando um 
    - `legoloop espinha verificar`
    - ferramenta de taxonomia (`go run ./tools/taxlinter`) sobre as pastas alteradas
 4. Fechar o ciclo com `legoloop fechar "<slug>"` e atualizar documentação viva + grafo de código.
+
+## Nós do processo
+
+- n01_visao_geral (Leitura estrutural e abertura do caderno de auditoria), skill. Gate: `file_exists('docs/sessions/${DATA}_CADERNO_AUDITORIA_${TEMA}.md')`.
+- n02_auditoria_nos (Inspeção real nó a nó com registro de achados e anticorpos), skill. Gate: `file_exists('out/02_achados_nos.md')`.
+- n03_refatoracao_lote (Aplicação em lote de correções, anticorpos e documentação), skill. Gate: `file_exists('out/03_lote_aplicado.md')`.
+- n04_gates_validacao (Execução dos portões mecânicos da espinha e validação final), script. Gate: `exit_code == 0`.

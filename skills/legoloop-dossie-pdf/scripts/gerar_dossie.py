@@ -29,12 +29,56 @@ def achar_raiz(dag):
         p = pai
 
 
+CAMINHO_NO_GATE = re.compile(r"['\"]((?:[\w.-]+/)+[\w.-]+\.\w{1,5})['\"]")
+
+
+def aviso_cli_desconhecido(toks):
+    return 'O CLI não conhece o comando legoloop %s.' % toks
+
+
+def aviso_gate_arquivo(cam):
+    return 'O gate cita %s, que o nó não declara como entrada nem como saída.' % cam
+
+
+def cli_desconhecido(n, raiz):
+    # roda `legoloop <sub> --help` e devolve "sub1 sub2" se o CLI diz que o comando é desconhecido
+    cmd = [x for x in (n.get('command') or []) if isinstance(x, str)]
+    exe = os.path.join(raiz, 'bin', 'legoloop.exe') if raiz else None
+    if not (exe and os.path.exists(exe) and cmd and os.path.basename(cmd[0]).lower().split('.')[0] == 'legoloop'):
+        return None
+    toks = []
+    for x in cmd[1:]:
+        if x.startswith('-') or re.search(r'[{}$]', x):
+            break
+        toks.append(x)
+    if not toks:
+        return None
+    try:
+        r = subprocess.run([exe] + toks[:2] + ['--help'], stdin=subprocess.DEVNULL, capture_output=True,
+                           text=True, encoding='utf-8', errors='replace', timeout=20)
+    except subprocess.TimeoutExpired:
+        return None
+    if 'desconhecido' in ((r.stdout or '') + (r.stderr or '')).lower():
+        return ' '.join(toks[:2])
+    return None
+
+
 def avisos_de_fidelidade(n, raiz):
     # avisos que a DAG e o disco provam sobre um nó; o verificador exige que estejam no PDF
     out = []
     gate = (n.get('verification') or {}).get('gate') or (n.get('output') or {}).get('gate')
     if n.get('type') in ('human_gate', 'stop_gate') and gate and 'prompt(' not in str(gate):
         out.append(AVISO_SEM_PERGUNTA)
+    if gate:
+        o2 = n.get('output') or {}
+        sai = {str(x).replace('\\', '/') for x in (n.get('context_out') or ([o2['artifact']] if o2.get('artifact') else []))}
+        ent = {str(x).replace('\\', '/') for x in (n.get('context_in') or [])}
+        for cam in CAMINHO_NO_GATE.findall(str(gate)):
+            if cam.replace('\\', '/') not in sai | ent:
+                out.append(aviso_gate_arquivo(cam))
+    tk = cli_desconhecido(n, raiz)
+    if tk:
+        out.append(aviso_cli_desconhecido(tk))
     if raiz:
         for x in n.get('command') or []:
             if isinstance(x, str) and EXT_SCRIPT.search(x) and not re.search(r'[{}$*]', x) and not os.path.exists(os.path.join(raiz, x)):

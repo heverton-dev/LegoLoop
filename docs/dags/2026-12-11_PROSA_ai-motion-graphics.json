@@ -1,0 +1,528 @@
+{
+  "titulo": "O processo ai motion graphics explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 17 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo ai motion graphics",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_deterministic": "Deterministic",
+    "cluster_human": "Human"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_deterministic": "Execução determinística sem LLM.",
+    "cluster_human": "Aprovação humana com hash fixado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01T01TypesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02T02SuggestIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03T03VetE01IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04SgE01IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05T04BuildIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06T05VetE02IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07SgE02IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08T06RenderIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N09T07EncodeIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N10T08VetE03IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N11SgE03IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N12T09SyncIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N13T10VetE04IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N14SgE04IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N15T11SkillIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N16T12BookIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N17SgFinalIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n04",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n05."
+    },
+    {
+      "titulo": "Aprovação humana no nó n07",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n08."
+    },
+    {
+      "titulo": "Aprovação humana no nó n11",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n12."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n01, seguem em paralelo: n02, n04."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0 && file_exists('internal/motion/types.go') && file_exists('internal/motion/types_test.go')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 17 nós e 5 paradas humanas.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: internal/motion/types.go, internal/motion/types_test.go, internal/motion/suggest.go, internal/motion/suggest_test.go."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Tipos, contrato e validação de Request",
+      "resumo": "Tipos, contrato e validação de Request.",
+      "nos": [
+        "n01_t01_types"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Motor de sugestão de repos por cenário",
+      "resumo": "Motor de sugestão de repos por cenário.",
+      "nos": [
+        "n02_t02_suggest"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Verificação estática do motor de seleção",
+      "resumo": "Verificação estática do motor de seleção.",
+      "nos": [
+        "n03_t03_vet_e01"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Stop-Gate Humano do Épico 01",
+      "resumo": "Stop-Gate Humano do Épico 01.",
+      "nos": [
+        "n04_sg_e01"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Gerador HTML/WebGL com Three.js",
+      "resumo": "Gerador HTML/WebGL com Three.js.",
+      "nos": [
+        "n05_t04_build"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Verificação estática do gerador HTML",
+      "resumo": "Verificação estática do gerador HTML.",
+      "nos": [
+        "n06_t05_vet_e02"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Stop-Gate Humano do Épico 02",
+      "resumo": "Stop-Gate Humano do Épico 02.",
+      "nos": [
+        "n07_sg_e02"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "Captura de frames via Playwright",
+      "resumo": "Captura de frames via Playwright.",
+      "nos": [
+        "n08_t06_render"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 9",
+      "titulo": "Conversão frames → MP4 via FFmpeg",
+      "resumo": "Conversão frames → MP4 via FFmpeg.",
+      "nos": [
+        "n09_t07_encode"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 10",
+      "titulo": "Teste de integração com limite de tempo",
+      "resumo": "Teste de integração com limite de tempo.",
+      "nos": [
+        "n10_t08_vet_e03"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 11",
+      "titulo": "Stop-Gate Humano do Épico 03",
+      "resumo": "Stop-Gate Humano do Épico 03.",
+      "nos": [
+        "n11_sg_e03"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 12",
+      "titulo": "Detecção de beats via Librosa",
+      "resumo": "Detecção de beats via Librosa.",
+      "nos": [
+        "n12_t09_sync"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 13",
+      "titulo": "Verificação estática do sync de áudio",
+      "resumo": "Verificação estática do sync de áudio.",
+      "nos": [
+        "n13_t10_vet_e04"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 14",
+      "titulo": "Stop-Gate Humano do Épico 04",
+      "resumo": "Stop-Gate Humano do Épico 04.",
+      "nos": [
+        "n14_sg_e04"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 15",
+      "titulo": "Skill canônica universal",
+      "resumo": "Skill canônica universal.",
+      "nos": [
+        "n15_t11_skill"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 16",
+      "titulo": "Livro Didático LegoPress",
+      "resumo": "Livro Didático LegoPress.",
+      "nos": [
+        "n16_t12_book"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 17",
+      "titulo": "Homologação Final (Regressão Global e Recompilação Fresca)",
+      "resumo": "Homologação Final (Regressão Global e Recompilação Fresca).",
+      "nos": [
+        "n17_sg_final"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_t01_types": {
+      "leigo": "O sistema executa este nó: Tipos, contrato e validação de Request.",
+      "como": "Executa o comando go test -v ./internal/motion/.... Lê internal/motion/types.go. Grava internal/motion/types.go, internal/motion/types_test.go.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/types.go.",
+        "sai": "Os arquivos internal/motion/types.go, internal/motion/types_test.go."
+      },
+      "motor": {
+        "faz": "Tipos, contrato e validação de Request.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/types.go') && file_exists('internal/motion/types_test.go').",
+      "atual": "Nó n01_t01_types do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/types.go, internal/motion/types_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_t02_suggest": {
+      "leigo": "O sistema executa este nó: Motor de sugestão de repos por cenário.",
+      "como": "Executa o comando go test -v ./internal/motion/.... Lê internal/motion/suggest.go. Grava internal/motion/suggest.go, internal/motion/suggest_test.go.",
+      "aprofundando": "Depende de n01_t01_types. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/suggest.go.",
+        "sai": "Os arquivos internal/motion/suggest.go, internal/motion/suggest_test.go."
+      },
+      "motor": {
+        "faz": "Motor de sugestão de repos por cenário.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/suggest.go') && file_exists('internal/motion/suggest_test.go').",
+      "atual": "Nó n02_t02_suggest do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/suggest.go, internal/motion/suggest_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_t03_vet_e01": {
+      "leigo": "O sistema executa este nó: Verificação estática do motor de seleção.",
+      "como": "Executa o comando go vet ./internal/motion/.... Lê internal/motion/suggest.go, internal/motion/types.go.",
+      "aprofundando": "Depende de n02_t02_suggest. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/suggest.go, internal/motion/types.go.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Verificação estática do motor de seleção.",
+        "onde": "Comando go vet ./internal/motion/....",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n03_t03_vet_e01 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_sg_e01": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano do Épico 01.",
+      "como": "O processo para e espera a resposta da pessoa. A pergunta é: Evidências do Épico 01 aprovadas? Autoriza iniciar o Épico 02?",
+      "aprofundando": "Depende de n01_t01_types, n02_t02_suggest, n03_t03_vet_e01. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Nó n04_sg_e01 do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_t04_build": {
+      "leigo": "O sistema executa este nó: Gerador HTML/WebGL com Three.js.",
+      "como": "Executa o comando go test -v ./internal/motion/.... Lê internal/motion/build.go. Grava internal/motion/build.go, internal/motion/build_test.go.",
+      "aprofundando": "Depende de n04_sg_e01. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/build.go.",
+        "sai": "Os arquivos internal/motion/build.go, internal/motion/build_test.go."
+      },
+      "motor": {
+        "faz": "Gerador HTML/WebGL com Three.js.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/build.go') && file_exists('internal/motion/build_test.go').",
+      "atual": "Nó n05_t04_build do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/build.go, internal/motion/build_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_t05_vet_e02": {
+      "leigo": "O sistema executa este nó: Verificação estática do gerador HTML.",
+      "como": "Executa o comando go vet ./internal/motion/.... Lê internal/motion/build.go.",
+      "aprofundando": "Depende de n05_t04_build. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/build.go.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Verificação estática do gerador HTML.",
+        "onde": "Comando go vet ./internal/motion/....",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n06_t05_vet_e02 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_sg_e02": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano do Épico 02.",
+      "como": "O processo para e espera a resposta da pessoa. A pergunta é: Evidências do Épico 02 aprovadas? Autoriza iniciar o Épico 03?",
+      "aprofundando": "Depende de n05_t04_build, n06_t05_vet_e02. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Nó n07_sg_e02 do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_t06_render": {
+      "leigo": "O sistema executa este nó: Captura de frames via Playwright.",
+      "como": "Executa o comando go test -v ./internal/motion/.... Lê internal/motion/render.go. Grava internal/motion/render.go, internal/motion/render_test.go.",
+      "aprofundando": "Depende de n07_sg_e02. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/render.go.",
+        "sai": "Os arquivos internal/motion/render.go, internal/motion/render_test.go."
+      },
+      "motor": {
+        "faz": "Captura de frames via Playwright.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/render.go') && file_exists('internal/motion/render_test.go').",
+      "atual": "Nó n08_t06_render do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/render.go, internal/motion/render_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_t07_encode": {
+      "leigo": "O sistema executa este nó: Conversão frames → MP4 via FFmpeg.",
+      "como": "Executa o comando go test -v ./internal/motion/.... Lê internal/motion/encode.go. Grava internal/motion/encode.go, internal/motion/encode_test.go.",
+      "aprofundando": "Depende de n08_t06_render. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/encode.go.",
+        "sai": "Os arquivos internal/motion/encode.go, internal/motion/encode_test.go."
+      },
+      "motor": {
+        "faz": "Conversão frames → MP4 via FFmpeg.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/encode.go') && file_exists('internal/motion/encode_test.go').",
+      "atual": "Nó n09_t07_encode do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/encode.go, internal/motion/encode_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_t08_vet_e03": {
+      "leigo": "O sistema executa este nó: Teste de integração com limite de tempo.",
+      "como": "Executa o comando go test -v -timeout 300s ./internal/motion/.... Lê internal/motion/render.go, internal/motion/encode.go. Grava internal/motion/render_test.go, internal/motion/encode_test.go.",
+      "aprofundando": "Depende de n09_t07_encode. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/render.go, internal/motion/encode.go.",
+        "sai": "Os arquivos internal/motion/render_test.go, internal/motion/encode_test.go."
+      },
+      "motor": {
+        "faz": "Teste de integração com limite de tempo.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n10_t08_vet_e03 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/render_test.go, internal/motion/encode_test.go.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n11_sg_e03": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano do Épico 03.",
+      "como": "O processo para e espera a resposta da pessoa. A pergunta é: Evidências do Épico 03 aprovadas? Autoriza iniciar o Épico 04?",
+      "aprofundando": "Depende de n08_t06_render, n09_t07_encode, n10_t08_vet_e03. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Nó n11_sg_e03 do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n12_t09_sync": {
+      "leigo": "O sistema executa este nó: Detecção de beats via Librosa.",
+      "como": "Executa o comando go test -v ./internal/motion/.... Lê internal/motion/sync.go, scripts/beat_detect.py. Grava internal/motion/sync.go, internal/motion/sync_test.go, scripts/beat_detect.py.",
+      "aprofundando": "Depende de n11_sg_e03. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/sync.go, scripts/beat_detect.py.",
+        "sai": "Os arquivos internal/motion/sync.go, internal/motion/sync_test.go, scripts/beat_detect.py."
+      },
+      "motor": {
+        "faz": "Detecção de beats via Librosa.",
+        "onde": "Comando go test -v.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('internal/motion/sync.go') && file_exists('scripts/beat_detect.py').",
+      "atual": "Nó n12_t09_sync do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Escreve internal/motion/sync.go, internal/motion/sync_test.go, scripts/beat_detect.py.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n13_t10_vet_e04": {
+      "leigo": "O sistema executa este nó: Verificação estática do sync de áudio.",
+      "como": "Executa o comando go vet ./internal/motion/.... Lê internal/motion/sync.go.",
+      "aprofundando": "Depende de n12_t09_sync. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos internal/motion/sync.go.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Verificação estática do sync de áudio.",
+        "onde": "Comando go vet ./internal/motion/....",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n13_t10_vet_e04 do processo, do tipo unit_no.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n14_sg_e04": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate Humano do Épico 04.",
+      "como": "O processo para e espera a resposta da pessoa. A pergunta é: Evidências do Épico 04 aprovadas? Autoriza iniciar o Épico 05?",
+      "aprofundando": "Depende de n12_t09_sync, n13_t10_vet_e04. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Nenhum arquivo de saída declarado."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Nó n14_sg_e04 do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Nenhuma escrita declarada.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n15_t11_skill": {
+      "leigo": "O sistema executa este nó: Skill canônica universal.",
+      "como": "Executa o comando legoloop instalar-skills --json. Lê docs/videorea/ai-motion-graphics-10-repos/dossier.json. Grava skills/ai-motion-graphics/SKILL.md.",
+      "aprofundando": "Depende de n14_sg_e04. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/ai-motion-graphics-10-repos/dossier.json.",
+        "sai": "Os arquivos skills/ai-motion-graphics/SKILL.md."
+      },
+      "motor": {
+        "faz": "Skill canônica universal.",
+        "onde": "Comando legoloop instalar-skills --json.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('skills/ai-motion-graphics/SKILL.md').",
+      "atual": "Nó n15_t11_skill do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve skills/ai-motion-graphics/SKILL.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n16_t12_book": {
+      "leigo": "O sistema executa este nó: Livro Didático LegoPress.",
+      "como": "Executa o comando legoloop video-rea book --bundle docs/books/ai-motion-graphics. Lê docs/videorea/ai-motion-graphics-10-repos/curation.json. Grava docs/books/ai-motion-graphics/.",
+      "aprofundando": "Depende de n15_t11_skill. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/videorea/ai-motion-graphics-10-repos/curation.json.",
+        "sai": "Os arquivos docs/books/ai-motion-graphics/."
+      },
+      "motor": {
+        "faz": "Livro Didático LegoPress.",
+        "onde": "Comando legoloop video-rea book.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('docs/books/ai-motion-graphics/livro.json').",
+      "atual": "Nó n16_t12_book do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/books/ai-motion-graphics/.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n17_sg_final": {
+      "leigo": "Uma pessoa decide neste nó: Homologação Final (Regressão Global e Recompilação Fresca).",
+      "como": "O processo para e espera a resposta da pessoa.",
+      "aprofundando": "Depende de n15_t11_skill, n16_t12_book. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos cmd/legoloop/main.go.",
+        "sai": "Os arquivos bin/legoloop.exe."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('bin/legoloop.exe').",
+      "atual": "Nó n17_sg_final do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve bin/legoloop.exe.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

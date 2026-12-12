@@ -81,3 +81,87 @@ Registro gravado pelo `legoloop fechar` (etapa 6). Cada Processo tem `skills/<no
 * **Processo Canonizado `legoloop-video-roteiro-entrevista` (2026-12-11):** `skills/legoloop-video-roteiro-entrevista/SKILL.md` · `docs/reports/`
 
 * **Processo Canonizado `legoloop-video-roteiro-redacao` (2026-12-11):** `skills/legoloop-video-roteiro-redacao/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-addy-osmani` (2026-12-11):** `skills/legoloop-addy-osmani/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-agent-desktop` (2026-12-11):** `skills/legoloop-agent-desktop/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-ai-motion-graphics` (2026-12-11):** `skills/legoloop-ai-motion-graphics/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-auditoria-atomica` (2026-12-11):** `skills/legoloop-auditoria-atomica/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-auditoria-processos` (2026-12-11):** `skills/legoloop-auditoria-processos/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-browser-automation` (2026-12-11):** `skills/legoloop-browser-automation/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-cadeia-fabricacao` (2026-12-11):** `skills/legoloop-cadeia-fabricacao/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-canal-redc` (2026-12-11):** `skills/legoloop-canal-redc/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-cartoon-shorts` (2026-12-11):** `skills/legoloop-cartoon-shorts/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-ciclo` (2026-12-11):** `skills/legoloop-ciclo/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-design-ui` (2026-12-11):** `skills/legoloop-design-ui/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-dissecar` (2026-12-11):** `skills/legoloop-dissecar/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-especificacao` (2026-12-11):** `skills/legoloop-especificacao/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-fabricar-apps` (2026-12-11):** `skills/legoloop-fabricar-apps/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-fabricar-pecas` (2026-12-11):** `skills/legoloop-fabricar-pecas/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-fabricar-processos` (2026-12-11):** `skills/legoloop-fabricar-processos/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-fronteira-ai-driven` (2026-12-11):** `skills/legoloop-fronteira-ai-driven/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-impeccable-design` (2026-12-11):** `skills/legoloop-impeccable-design/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-lauren-tan` (2026-12-11):** `skills/legoloop-lauren-tan/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-n10-foundry` (2026-12-11):** `skills/legoloop-n10-foundry/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-piece-upgrader` (2026-12-11):** `skills/legoloop-piece-upgrader/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-planejamento` (2026-12-11):** `skills/legoloop-planejamento/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-reversa-app` (2026-12-11):** `skills/legoloop-reversa-app/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-studio-creator` (2026-12-11):** `skills/legoloop-studio-creator/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-studio-discovery` (2026-12-11):** `skills/legoloop-studio-discovery/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-triagem` (2026-12-11):** `skills/legoloop-triagem/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-fabricar` (2026-12-11):** `skills/legoloop-fabricar/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-fechar` (2026-12-11):** `skills/legoloop-fechar/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-homologacao` (2026-12-11):** `skills/legoloop-homologacao/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-listar` (2026-12-11):** `skills/legoloop-listar/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-matt-pocock` (2026-12-11):** `skills/legoloop-matt-pocock/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-mega-pipeline` (2026-12-11):** `skills/legoloop-mega-pipeline/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-motion-audit` (2026-12-11):** `skills/legoloop-motion-audit/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-studio-apps` (2026-12-11):** `skills/legoloop-studio-apps/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-studio-apps-harness` (2026-12-11):** `skills/legoloop-studio-apps-harness/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-swarm` (2026-12-11):** `skills/legoloop-swarm/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-edition` (2026-12-11):** `skills/legoloop-video-edition/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-explicativo` (2026-12-11):** `skills/legoloop-video-explicativo/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-master` (2026-12-11):** `skills/legoloop-video-master/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-motion` (2026-12-11):** `skills/legoloop-video-motion/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-video-rea` (2026-12-11):** `skills/legoloop-video-rea/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-artes-landing` (2026-12-11):** `skills/legoloop-artes-landing/SKILL.md` · `docs/reports/`

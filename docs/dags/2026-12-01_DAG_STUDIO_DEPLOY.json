@@ -1,401 +1,88 @@
 {
-  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+  "id": "legoloop-studio-deploy",
+  "name": "legoloop-studio-deploy",
+  "version": "1.0.0",
+  "schema_version": 2,
   "date": "2026-12-01",
-  "description": "Espelho executável da ROUTE 2026-12-01_ROUTE_STUDIO_DEPLOY",
+  "description": "Processo determinístico universal de deploy via Dockerfile e stack YAML: leitura segura do .env sem segredos no chat, guias passo a passo por provedor, publicação via Launcher (cookie) ou Swarm direto por SSH, provisionamento de Launcher ausente, sincronização do repositório satélite no GitHub, gates binários e movimentação de para-deploy para em-producao.",
+  "upstream_signatures": {
+    "intent": "docs/intents/2026-12-01_INTENT_STUDIO_DEPLOY.md",
+    "spec": "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md",
+    "plan": "docs/plans/2026-12-01_PLAN_STUDIO_DEPLOY.md",
+    "route": "docs/routes/2026-12-01_ROUTE_STUDIO_DEPLOY.json"
+  },
   "execution_strategy": {
+    "supervision_level": "epic",
     "concurrency": {
-      "harness_capability": "subagent_cli_isolated",
-      "max_parallel_subagents": 2,
-      "mode": "hybrid",
-      "rate_limit_throttle_ms": 500
+      "mode": "sequential",
+      "max_parallel_subagents": 0,
+      "harness_capability": "subagent_cli_isolated"
     },
     "default_isolation": {
+      "workspace": "local",
       "executor": "orchestrix_hermetic",
       "subagents_allowed": false,
-      "workspace": "local",
       "write_boundary": "strict"
     },
-    "default_timeout_sec": 180,
-    "max_parallel_workers": 2,
-    "rollback_on_failure": "abort_processo",
+    "max_parallel_workers": 1,
+    "tdd_enforced": true,
+    "default_timeout_sec": 300,
+    "rollback_on_failure": "abort_and_pause",
     "rollback_policy": {
-      "action": "abort_and_clean",
-      "git_strategy": "discard_uncommitted",
-      "preserve_artifacts": true
-    },
-    "supervision_level": "epic",
-    "tdd_enforced": true
-  },
-  "name": "legoloop-studio-deploy",
-  "nodes": [
-    {
-      "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/studiodeploy/"
-      ],
-      "context_in": [
-        "internal/studiodeploy/types.go",
-        "internal/studiodeploy/env_guia.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md"
-      ],
-      "context_out": [
-        "internal/studiodeploy/types.go",
-        "internal/studiodeploy/env_guia.go",
-        "internal/studiodeploy/env_guia_test.go"
-      ],
-      "depends_on": [],
-      "id": "TICK-SD-01",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
-      },
-      "name": "tick_sd_01",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-01.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodeploy/types.go') \u0026\u0026 file_exists('internal/studiodeploy/env_guia.go') \u0026\u0026 file_exists('internal/studiodeploy/env_guia_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E01.1, AC-E01.2",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodeploy/env_guia_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 ./internal/studiodeploy/"
-      }
-    },
-    {
-      "depends_on": [
-        "TICK-SD-01"
-      ],
-      "id": "SG-E01",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
-      },
-      "name": "sg_e01",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E01.json",
-        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
-    },
-    {
-      "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/studiodeploy/"
-      ],
-      "context_in": [
-        "internal/studiodeploy/pacote.go",
-        "internal/studiodeploy/launcher_cookie.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md"
-      ],
-      "context_out": [
-        "internal/studiodeploy/pacote.go",
-        "internal/studiodeploy/launcher_cookie.go",
-        "internal/studiodeploy/launcher_cookie_test.go"
-      ],
-      "depends_on": [
-        "TICK-SD-01",
-        "SG-E01"
-      ],
-      "id": "TICK-SD-02",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
-      },
-      "name": "tick_sd_02",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-02.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodeploy/pacote.go') \u0026\u0026 file_exists('internal/studiodeploy/launcher_cookie.go') \u0026\u0026 file_exists('internal/studiodeploy/launcher_cookie_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E02.1, AC-E02.2",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodeploy/launcher_cookie_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 ./internal/studiodeploy/"
-      }
-    },
-    {
-      "depends_on": [
-        "TICK-SD-02"
-      ],
-      "id": "SG-E02",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
-      },
-      "name": "sg_e02",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E02.json",
-        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
-    },
-    {
-      "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/studiodeploy/"
-      ],
-      "context_in": [
-        "internal/studiodeploy/swarm_ssh.go",
-        "internal/studiodeploy/github_satelite.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md"
-      ],
-      "context_out": [
-        "internal/studiodeploy/swarm_ssh.go",
-        "internal/studiodeploy/github_satelite.go",
-        "internal/studiodeploy/infra_test.go"
-      ],
-      "depends_on": [
-        "TICK-SD-02",
-        "SG-E02"
-      ],
-      "id": "TICK-SD-03",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
-      },
-      "name": "tick_sd_03",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-03.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodeploy/swarm_ssh.go') \u0026\u0026 file_exists('internal/studiodeploy/github_satelite.go') \u0026\u0026 file_exists('internal/studiodeploy/infra_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E03.1, AC-E03.2",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodeploy/infra_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 ./internal/studiodeploy/"
-      }
-    },
-    {
-      "depends_on": [
-        "TICK-SD-03"
-      ],
-      "id": "SG-E03",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
-      },
-      "name": "sg_e03",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E03.json",
-        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
-    },
-    {
-      "command": [
-        "go",
-        "test",
-        "-count=1",
-        "-cover",
-        "./internal/studiodeploy/"
-      ],
-      "context_in": [
-        "internal/studiodeploy/runner.go",
-        "internal/cli/studio_deploy.go",
-        "processos/legoloop-studio-deploy/pipeline.dag.json",
-        "skills/legoloop-studio-deploy/SKILL.md",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DEPLOY.md"
-      ],
-      "context_out": [
-        "internal/studiodeploy/runner.go",
-        "internal/studiodeploy/runner_test.go",
-        "internal/cli/studio_deploy.go",
-        "internal/cli/studio_deploy_test.go",
-        "processos/legoloop-studio-deploy/pipeline.dag.json",
-        "skills/legoloop-studio-deploy/SKILL.md"
-      ],
-      "depends_on": [
-        "TICK-SD-03",
-        "SG-E03"
-      ],
-      "id": "TICK-SD-04",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
-      },
-      "name": "tick_sd_04",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-04.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodeploy/runner.go') \u0026\u0026 file_exists('internal/studiodeploy/runner_test.go') \u0026\u0026 file_exists('internal/cli/studio_deploy.go') \u0026\u0026 file_exists('internal/cli/studio_deploy_test.go') \u0026\u0026 file_exists('processos/legoloop-studio-deploy/pipeline.dag.json') \u0026\u0026 file_exists('skills/legoloop-studio-deploy/SKILL.md')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E04.1, AC-E04.2",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodeploy/runner_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 -cover ./internal/studiodeploy/"
-      }
-    },
-    {
-      "depends_on": [
-        "TICK-SD-04"
-      ],
-      "id": "SG-FINAL",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "name": "sg_final",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-FINAL.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
+      "action": "abort_and_pause",
+      "git_strategy": "none",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": false
     }
-  ],
-  "progresso": "docs/progress/2026-12-01_plan-studio-deploy/progresso.json",
+  },
   "trigger": {
     "type": "manual"
   },
-  "upstream_signatures": {
-    "intent": "a9ef9f697bf2ec0a6593ad38016260c08db5af43090c2ab127548d7d96e3ef94",
-    "plan": "15f6b9ab80caa55b2eb40baeb0efedc2ea006dc1a3b6a4c92be3e8847a38904d",
-    "spec": "d8c43502526496b7cbd0ea57c21e93bfde93acc24e2b7f447ced42b32def7f28"
-  },
-  "version": "1.0.0"
+  "nodes": [
+    {
+      "id": "n01_conferir_env",
+      "name": "Conferência segura do .env sem expor segredos no chat",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-deploy", "--conferir", "--env", "$ENV_PATH", "--perfil", "$PERFIL", "--nicho", "$NICHO", "--json"],
+      "ref": "legoloop studio-deploy --conferir",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 30,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": [],
+      "context_out": ["env_resumo.json"],
+      "output": {"artifact": "env_resumo.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E01.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 30},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": []
+    },
+    {
+      "id": "n02_publicar_e_mover",
+      "name": "Deploy agnóstico (Launcher ou Swarm), GitHub satélite, gates e mudança para em-producao",
+      "nature": "micro",
+      "type": "script",
+      "command": ["legoloop", "studio-deploy", "--env", "$ENV_PATH", "--perfil", "$PERFIL", "--nicho", "$NICHO", "--zip", "$ZIP", "--em-producao", "$EM_PRODUCAO", "--repo-satelite", "$REPO_SATELITE", "--saida", "$SAIDA", "--auditoria", "$SAIDA", "--json"],
+      "ref": "legoloop studio-deploy",
+      "routing": {"mode": "manual", "harness": "legoloop", "via": "oficial", "model": "none", "effort": "low", "fallback": "none"},
+      "timeout_sec": 300,
+      "isolation": {"executor": "orchestrix_hermetic", "subagents_allowed": false, "workspace": "local", "write_boundary": "strict"},
+      "tooling": {"runtime": "legoloop"},
+      "context_in": ["env_resumo.json"],
+      "context_out": ["DEPLOY_RECEIPT.json"],
+      "output": {"artifact": "DEPLOY_RECEIPT.json", "gate": "exit_code == 0"},
+      "spec_ref": "AC-E04.1",
+      "status": "pending",
+      "execution": {"mode": "isolated"},
+      "limits": {"max_attempts": 1, "timeout_seconds": 300},
+      "rollback_strategy": "abort_and_pause",
+      "verification": {"gate": "exit_code == 0"},
+      "depends_on": ["n01_conferir_env"]
+    }
+  ]
 }

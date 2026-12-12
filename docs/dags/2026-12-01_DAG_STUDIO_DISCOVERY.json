@@ -1,484 +1,659 @@
 {
-  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
-  "date": "2026-12-01",
-  "description": "Espelho executável da ROUTE 2026-12-01_ROUTE_STUDIO_DISCOVERY",
-  "execution_strategy": {
-    "concurrency": {
-      "harness_capability": "subagent_cli_isolated",
-      "max_parallel_subagents": 2,
-      "mode": "hybrid",
-      "rate_limit_throttle_ms": 500
-    },
-    "default_isolation": {
-      "executor": "orchestrix_hermetic",
-      "subagents_allowed": false,
-      "workspace": "local",
-      "write_boundary": "strict"
-    },
-    "default_timeout_sec": 180,
-    "max_parallel_workers": 2,
-    "rollback_on_failure": "abort_processo",
-    "rollback_policy": {
-      "action": "abort_and_clean",
-      "git_strategy": "discard_uncommitted",
-      "preserve_artifacts": true
-    },
-    "supervision_level": "epic",
-    "tdd_enforced": true
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
   },
-  "name": "legoloop-studio-discovery",
+  "dag_id": "legoloop-studio-discovery-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01PlanejarOndaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02RanquearCandidatosIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01PlanejarOndaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03GerarManifestoOndaIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02RanquearCandidatosIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04AuditarLoteIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03GerarManifestoOndaIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-01T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-01",
+      "description": "Processo determinístico de descoberta de mercado, ranqueamento 30/30/20/20 (Top 50 para Top 10), normalização AC-TAXONOMY-001, contraste sRGB WCAG AAA, manifesto de onda wave_manifest.json em sub-lotes seguros e auditoria binária com DISCOVERY_RECEIPT.json.",
+      "execution_strategy": {
+        "concurrency": {
+          "harness_capability": "subagent_cli_isolated",
+          "max_parallel_subagents": 0,
+          "mode": "sequential"
+        },
+        "default_isolation": {
+          "executor": "orchestrix_hermetic",
+          "subagents_allowed": false,
+          "workspace": "local",
+          "write_boundary": "strict"
+        },
+        "default_timeout_sec": 300,
+        "max_parallel_workers": 1,
+        "rollback_on_failure": "abort_and_pause",
+        "rollback_policy": {
+          "action": "abort_and_pause",
+          "commit_on_node_pass": false,
+          "git_strategy": "none",
+          "preserve_artifacts": true
+        },
+        "supervision_level": "epic",
+        "tdd_enforced": true
+      },
+      "id": "legoloop-studio-discovery",
+      "name": "legoloop-studio-discovery",
+      "node_order": [
+        "n01_planejar_onda",
+        "n02_ranquear_candidatos",
+        "n03_gerar_manifesto_onda",
+        "n04_auditar_lote"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {
+        "intent": "docs/intents/2026-12-01_INTENT_STUDIO_DISCOVERY.md",
+        "plan": "docs/plans/2026-12-01_PLAN_STUDIO_DISCOVERY.md",
+        "route": "docs/routes/2026-12-01_ROUTE_STUDIO_DISCOVERY.json",
+        "spec": "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      },
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-studio-discovery",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
   "nodes": [
     {
+      "cluster_id": "cluster_deterministic",
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/studiodiscovery/"
+        "legoloop",
+        "studio-discovery",
+        "planejar",
+        "--vertical",
+        "$VERTICAL",
+        "--categoria",
+        "$CATEGORIA",
+        "--ancora",
+        "$ANCORA",
+        "--json"
       ],
-      "context_in": [
-        "internal/studiodiscovery/types.go",
-        "internal/studiodiscovery/ranking.go",
-        "internal/studiodiscovery/cores.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
-      ],
-      "context_out": [
-        "internal/studiodiscovery/types.go",
-        "internal/studiodiscovery/ranking.go",
-        "internal/studiodiscovery/cores.go",
-        "internal/studiodiscovery/ranking_cores_test.go"
-      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [],
-      "id": "TICK-SD-01",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
-      },
-      "name": "tick_sd_01",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-01.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodiscovery/types.go') \u0026\u0026 file_exists('internal/studiodiscovery/ranking.go') \u0026\u0026 file_exists('internal/studiodiscovery/cores.go') \u0026\u0026 file_exists('internal/studiodiscovery/ranking_cores_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E01.1, AC-E01.2",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodiscovery/ranking_cores_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 ./internal/studiodiscovery/"
-      }
-    },
-    {
-      "depends_on": [
-        "TICK-SD-01"
+      "execution_type": "deterministic",
+      "id": "n01_planejar_onda",
+      "input_contracts": [],
+      "legacy_id": "n01_planejar_onda",
+      "name": "Preparação da onda e verificação opcional de sessão Chrome 9222 via legoloop-browser-automation",
+      "output_contracts": [
+        "N01PlanejarOndaIR@1.0.0"
       ],
-      "id": "SG-E01",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "name": "sg_e01",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E01.json",
-        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
+      "runtime_binding": {
+        "artifact_path": "plano_descoberta.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "planejar",
+            "--vertical",
+            "$VERTICAL",
+            "--categoria",
+            "$CATEGORIA",
+            "--ancora",
+            "$ANCORA",
+            "--json"
+          ],
+          "context_in": [],
+          "context_out": [
+            "plano_descoberta.json"
+          ],
+          "depends_on": [],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n01_planejar_onda",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Preparação da onda e verificação opcional de sessão Chrome 9222 via legoloop-browser-automation",
+          "nature": "micro",
+          "output": {
+            "artifact": "plano_descoberta.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery planejar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E04.1",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery planejar",
+        "status": "requires_runtime_adapter"
       },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
+      "wave": 0
     },
     {
+      "cluster_id": "cluster_deterministic",
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/studiodiscovery/"
+        "legoloop",
+        "studio-discovery",
+        "ranquear",
+        "--entrada",
+        "$CANDIDATOS",
+        "--limite",
+        "10",
+        "--json"
       ],
-      "context_in": [
-        "internal/studiodiscovery/manifesto.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
-      ],
-      "context_out": [
-        "internal/studiodiscovery/manifesto.go",
-        "internal/studiodiscovery/manifesto_test.go"
-      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [
-        "TICK-SD-01",
-        "SG-E01"
+        "n01_planejar_onda"
       ],
-      "id": "TICK-SD-02",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
+      "execution_type": "deterministic",
+      "id": "n02_ranquear_candidatos",
+      "input_contracts": [
+        "N01PlanejarOndaIR@1.0.0"
+      ],
+      "legacy_id": "n02_ranquear_candidatos",
+      "name": "Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para Top 10",
+      "output_contracts": [
+        "N02RanquearCandidatosIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
+      "runtime_binding": {
+        "artifact_path": "ranking_top10.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "ranquear",
+            "--entrada",
+            "$CANDIDATOS",
+            "--limite",
+            "10",
+            "--json"
+          ],
+          "context_in": [
+            "plano_descoberta.json"
+          ],
+          "context_out": [
+            "ranking_top10.json"
+          ],
+          "depends_on": [
+            "n01_planejar_onda"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n02_ranquear_candidatos",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Ranqueamento determinístico 30/30/20/20 e deduplicação do universo de 50 candidatos para Top 10",
+          "nature": "micro",
+          "output": {
+            "artifact": "ranking_top10.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery ranquear",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E01.1",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery ranquear",
+        "status": "requires_runtime_adapter"
       },
-      "name": "tick_sd_02",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-02.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodiscovery/manifesto.go') \u0026\u0026 file_exists('internal/studiodiscovery/manifesto_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E02.1",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodiscovery/manifesto_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 ./internal/studiodiscovery/"
-      }
+      "wave": 1
     },
     {
-      "depends_on": [
-        "TICK-SD-02"
-      ],
-      "id": "SG-E02",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
-      },
-      "name": "sg_e02",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E02.json",
-        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
-    },
-    {
+      "cluster_id": "cluster_deterministic",
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "-cover",
-        "./internal/studiodiscovery/"
+        "legoloop",
+        "studio-discovery",
+        "manifesto",
+        "--entrada",
+        "ranking_top10.json",
+        "--saida",
+        "$SAIDA",
+        "--json"
       ],
-      "context_in": [
-        "internal/studiodiscovery/auditor.go",
-        "internal/studiodiscovery/runner.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
-      ],
-      "context_out": [
-        "internal/studiodiscovery/auditor.go",
-        "internal/studiodiscovery/auditor_test.go",
-        "internal/studiodiscovery/runner.go",
-        "internal/studiodiscovery/runner_test.go"
-      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [
-        "TICK-SD-02",
-        "SG-E02"
+        "n02_ranquear_candidatos"
       ],
-      "id": "TICK-SD-03",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
+      "execution_type": "deterministic",
+      "id": "n03_gerar_manifesto_onda",
+      "input_contracts": [
+        "N02RanquearCandidatosIR@1.0.0"
+      ],
+      "legacy_id": "n03_gerar_manifesto_onda",
+      "name": "Geração atômica de wave_manifest.json com taxonomia AC-TAXONOMY-001, cores sRGB AAA e sub-lotes seguros",
+      "output_contracts": [
+        "N03GerarManifestoOndaIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
+      "runtime_binding": {
+        "artifact_path": "wave_manifest.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "manifesto",
+            "--entrada",
+            "ranking_top10.json",
+            "--saida",
+            "$SAIDA",
+            "--json"
+          ],
+          "context_in": [
+            "ranking_top10.json"
+          ],
+          "context_out": [
+            "wave_manifest.json"
+          ],
+          "depends_on": [
+            "n02_ranquear_candidatos"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n03_gerar_manifesto_onda",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 60
+          },
+          "name": "Geração atômica de wave_manifest.json com taxonomia AC-TAXONOMY-001, cores sRGB AAA e sub-lotes seguros",
+          "nature": "micro",
+          "output": {
+            "artifact": "wave_manifest.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery manifesto",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E02.1",
+          "status": "pending",
+          "timeout_sec": 60,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery manifesto",
+        "status": "requires_runtime_adapter"
       },
-      "name": "tick_sd_03",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-03.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/studiodiscovery/auditor.go') \u0026\u0026 file_exists('internal/studiodiscovery/auditor_test.go') \u0026\u0026 file_exists('internal/studiodiscovery/runner.go') \u0026\u0026 file_exists('internal/studiodiscovery/runner_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E03.1",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/studiodiscovery/auditor_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 -cover ./internal/studiodiscovery/"
-      }
+      "wave": 2
     },
     {
-      "depends_on": [
-        "TICK-SD-03"
-      ],
-      "id": "SG-E03",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
-      },
-      "name": "sg_e03",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E03.json",
-        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
-    },
-    {
+      "cluster_id": "cluster_deterministic",
       "command": [
-        "go",
-        "test",
-        "-count=1",
-        "./internal/cli",
-        "-run",
-        "StudioDiscovery"
+        "legoloop",
+        "studio-discovery",
+        "auditar",
+        "--dir",
+        "$SAIDA",
+        "--manifesto",
+        "wave_manifest.json",
+        "--json"
       ],
-      "context_in": [
-        "internal/cli/cli.go",
-        "internal/cli/studio_discovery.go",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
-      ],
-      "context_out": [
-        "internal/cli/cli.go",
-        "internal/cli/studio_discovery.go",
-        "internal/cli/studio_discovery_test.go"
-      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
       "depends_on": [
-        "TICK-SD-03",
-        "SG-E03"
+        "n03_gerar_manifesto_onda"
       ],
-      "id": "TICK-SD-04",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
-      },
-      "name": "tick_sd_04",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-04.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/cli.go') \u0026\u0026 file_exists('internal/cli/studio_discovery.go') \u0026\u0026 file_exists('internal/cli/studio_discovery_test.go')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E04.1",
-      "status": "PENDING",
-      "test_seam": {
-        "file": "internal/cli/studio_discovery_test.go",
-        "signature": "",
-        "type": "highest_seam"
-      },
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no",
-      "verification": {
-        "exit_code": 0,
-        "test_command": "go test -count=1 ./internal/cli -run StudioDiscovery"
-      }
-    },
-    {
-      "depends_on": [
-        "TICK-SD-04"
+      "execution_type": "deterministic",
+      "id": "n04_auditar_lote",
+      "input_contracts": [
+        "N03GerarManifestoOndaIR@1.0.0"
       ],
-      "id": "SG-E04",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "none"
-      },
-      "name": "sg_e04",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-E04.json",
-        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
-    },
-    {
-      "context_in": [
-        "processos/legoloop-studio-discovery/pipeline.dag.json",
-        "processos/legoloop-studio-discovery/triagem.json",
-        "processos/legoloop-studio-discovery/anticorpos.json",
-        "processos/legoloop-studio-discovery/ANTICORPOS.md",
-        "processos/legoloop-studio-discovery/memoria_execucao.json",
-        "skills/legoloop-studio-discovery/SKILL.md",
-        "docs/manuals/2026-12-01_MANUAL_STUDIO_DISCOVERY.md",
-        "espinha/registro.json",
-        "docs/specs/2026-12-01_SPEC_STUDIO_DISCOVERY.md"
+      "legacy_id": "n04_auditar_lote",
+      "name": "Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json",
+      "output_contracts": [
+        "N04AuditarLoteIR@1.0.0"
       ],
-      "context_out": [
-        "processos/legoloop-studio-discovery/pipeline.dag.json",
-        "processos/legoloop-studio-discovery/triagem.json",
-        "processos/legoloop-studio-discovery/anticorpos.json",
-        "processos/legoloop-studio-discovery/ANTICORPOS.md",
-        "processos/legoloop-studio-discovery/memoria_execucao.json",
-        "skills/legoloop-studio-discovery/SKILL.md",
-        "docs/manuals/2026-12-01_MANUAL_STUDIO_DISCOVERY.md",
-        "espinha/registro.json"
-      ],
-      "depends_on": [
-        "TICK-SD-04",
-        "SG-E04"
-      ],
-      "id": "TICK-SD-05",
-      "isolation": {
-        "executor": "orchestrix_hermetic",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
+      "quality_gate": {
+        "expression": "exit_code == 0",
+        "min_score": 1,
+        "type": "gate_expression"
       },
-      "limits": {
-        "max_completion_tokens": 600,
-        "max_duration_sec": 180,
-        "max_prompt_tokens": 16000
+      "runtime_binding": {
+        "artifact_path": "DISCOVERY_RECEIPT.json",
+        "legacy_node": {
+          "command": [
+            "legoloop",
+            "studio-discovery",
+            "auditar",
+            "--dir",
+            "$SAIDA",
+            "--manifesto",
+            "wave_manifest.json",
+            "--json"
+          ],
+          "context_in": [
+            "wave_manifest.json"
+          ],
+          "context_out": [
+            "DISCOVERY_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n03_gerar_manifesto_onda"
+          ],
+          "execution": {
+            "mode": "isolated"
+          },
+          "id": "n04_auditar_lote",
+          "isolation": {
+            "executor": "orchestrix_hermetic",
+            "subagents_allowed": false,
+            "workspace": "local",
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 90
+          },
+          "name": "Auditoria binária determinística dos N+1 arquivos, 12 chaves AC-MANIFEST-001 e gravação de DISCOVERY_RECEIPT.json",
+          "nature": "micro",
+          "output": {
+            "artifact": "DISCOVERY_RECEIPT.json",
+            "gate": "exit_code == 0"
+          },
+          "ref": "legoloop studio-discovery auditar",
+          "rollback_strategy": "abort_and_pause",
+          "routing": {
+            "effort": "low",
+            "fallback": "none",
+            "harness": "legoloop",
+            "mode": "manual",
+            "model": "none",
+            "via": "oficial"
+          },
+          "spec_ref": "AC-E03.1",
+          "status": "pending",
+          "timeout_sec": 90,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "exit_code == 0"
+          }
+        },
+        "script_ref": "skills/legoloop studio-discovery auditar",
+        "status": "requires_runtime_adapter"
       },
-      "name": "tick_sd_05",
-      "nature": "micro",
-      "output": {
-        "artifact": "scratch/gates/TICK-SD-05.json",
-        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe espinha verificar')"
-      },
-      "rollback_strategy": "stash_changes",
-      "routing": {
-        "effort": "high",
-        "fallback": "flash",
-        "mode": "suggested",
-        "model": "code-pro"
-      },
-      "spec_ref": "AC-E05.1",
-      "status": "PENDING",
-      "tooling": {
-        "harness": "9router",
-        "mcps_allowed": [],
-        "mcps_required": false,
-        "runtime": "legoloop"
-      },
-      "type": "unit_no"
-    },
-    {
-      "depends_on": [
-        "TICK-SD-05"
-      ],
-      "id": "SG-FINAL",
-      "isolation": {
-        "executor": "local_process",
-        "subagents_allowed": false,
-        "workspace": "local",
-        "write_boundary": "strict"
-      },
-      "name": "sg_final",
-      "nature": "nano",
-      "output": {
-        "artifact": "scratch/gates/SG-FINAL.json",
-        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
-      },
-      "routing": {
-        "mode": "manual",
-        "model": "human/operator"
-      },
-      "status": "PENDING",
-      "type": "stop_gate"
+      "wave": 3
     }
   ],
-  "progresso": "docs/progress/2026-12-01_plan-studio-discovery/progresso.json",
-  "trigger": {
-    "type": "manual"
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
   },
-  "upstream_signatures": {
-    "intent": "b2ebf97f49ba08640f9adc33c832853102ec480e9ffec188babf4e94e442764a",
-    "plan": "244dd0ba6e7263e979a57ee433b9693a3c8f915b15737545b8c5f71fd17a6657",
-    "spec": "04065a70695c023a08bbe214e0f82cdf6f4ad74fa149cec1f72ad6aa392927d6"
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 4 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 4 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Processo determinístico de descoberta de mercado, ranqueamento 30/30/20/20 (Top 50 para Top 10), normalização AC-TAXONOMY-001, contraste sRGB WCAG AAA, manifesto de onda wave_manifest.json em sub-lotes seguros e auditoria binária com DISCOVERY_RECEIPT.json."
   },
-  "version": "1.0.0"
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n04_auditar_lote"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
 }

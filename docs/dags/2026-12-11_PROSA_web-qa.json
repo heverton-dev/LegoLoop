@@ -1,0 +1,352 @@
+{
+  "titulo": "O processo web qa explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 12 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo web qa",
+  "clusters": {
+    "cluster_agentic": "Agentic",
+    "cluster_deterministic": "Deterministic",
+    "cluster_human": "Human"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril.",
+    "cluster_deterministic": "Execução determinística sem LLM.",
+    "cluster_human": "Aprovação humana com hash fixado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01PreflightIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02BootEDescobertaIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03LinksLycheeIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04ObscuraEPlaywrightIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05RenderlintEDesignIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06AxeAcessibilidadeIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07UnlighthouseRotasIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08LostPixelVisualIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N09SgBaselineVisualIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N10RelatorioConsolidadoIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N11EntrevistaCorrecaoIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N12GovernancaBuildIR@1.1.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n09",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n10."
+    },
+    {
+      "titulo": "Caminhos em paralelo",
+      "texto": "Alguns nós rodam ao mesmo tempo e outros esperam todos os caminhos anteriores. Depois de n02, seguem em paralelo: n03, n04, n05."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: exit_code == 0."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 12 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: scratch/webqa/preflight.json, scratch/webqa/routes_manifest.json, scratch/webqa/lychee.json, scratch/webqa/playwright_obscura.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Preflight estrito das 8 ferramentas obrigatórias",
+      "resumo": "Preflight estrito das 8 ferramentas obrigatórias.",
+      "nos": [
+        "n01_preflight"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Boot opcional de app local e descoberta de rotas e viewports",
+      "resumo": "Boot opcional de app local e descoberta de rotas e viewports.",
+      "nos": [
+        "n02_boot_e_descoberta"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Auditoria determinística de links e assets com lychee",
+      "resumo": "Auditoria determinística de links e assets com lychee; Inspeção de rotas, console e navegação com obscura e playwright; Auditoria de botões mortos, layout e tokens com renderlint e aidd-linter-design;.",
+      "nos": [
+        "n03_links_lychee",
+        "n04_obscura_e_playwright",
+        "n05_renderlint_e_design",
+        "n06_axe_acessibilidade",
+        "n07_unlighthouse_rotas"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Regressão visual open-source e snapshot inicial com lost-pix",
+      "resumo": "Regressão visual open-source e snapshot inicial com lost-pixel.",
+      "nos": [
+        "n08_lost_pixel_visual"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Stop-Gate humano de promoção da baseline visual (lost-pixel)",
+      "resumo": "Stop-Gate humano de promoção da baseline visual (lost-pixel).",
+      "nos": [
+        "n09_sg_baseline_visual"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Consolidação de relatório JSON + Markdown em docs/qa-web/",
+      "resumo": "Consolidação de relatório JSON + Markdown em docs/qa-web/.",
+      "nos": [
+        "n10_relatorio_consolidado"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Entrevista socrática de afunilamento sobre correções do rela",
+      "resumo": "Entrevista socrática de afunilamento sobre correções do relatório.",
+      "nos": [
+        "n11_entrevista_correcao"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "Geração da cadeia INTERVIEW -> INTENT -> SPEC -> PLAN -> ROU",
+      "resumo": "Geração da cadeia INTERVIEW -> INTENT -> SPEC -> PLAN -> ROUTE -> DAG -> SWARM para BUILD.",
+      "nos": [
+        "n12_governanca_build"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_preflight": {
+      "leigo": "O sistema executa este nó: Preflight estrito das 8 ferramentas obrigatórias.",
+      "como": "Executa o comando node tools/webqa/webqa.mjs preflight --json. Grava scratch/webqa/preflight.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 60 segundos.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Os arquivos scratch/webqa/preflight.json."
+      },
+      "motor": {
+        "faz": "Preflight estrito das 8 ferramentas obrigatórias.",
+        "onde": "Comando node tools/webqa/webqa.mjs preflight.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n01_preflight do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/preflight.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_boot_e_descoberta": {
+      "leigo": "O sistema executa este nó: Boot opcional de app local e descoberta de rotas e viewports.",
+      "como": "Executa o comando node tools/webqa/webqa.mjs discover --url var.target_url. Lê scratch/webqa/preflight.json. Grava scratch/webqa/routes_manifest.json.",
+      "aprofundando": "Depende de n01_preflight. O limite de tempo é de 120 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/preflight.json.",
+        "sai": "Os arquivos scratch/webqa/routes_manifest.json."
+      },
+      "motor": {
+        "faz": "Boot opcional de app local e descoberta de rotas e viewports.",
+        "onde": "Comando node tools/webqa/webqa.mjs discover.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('scratch/webqa/routes_manifest.json').",
+      "atual": "Nó n02_boot_e_descoberta do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/routes_manifest.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_links_lychee": {
+      "leigo": "O sistema executa este nó: Auditoria determinística de links e assets com lychee.",
+      "como": "Executa o comando lychee --format json --no-progress var.target_url. Lê scratch/webqa/routes_manifest.json. Grava scratch/webqa/lychee.json.",
+      "aprofundando": "Depende de n02_boot_e_descoberta. O limite de tempo é de 180 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/routes_manifest.json.",
+        "sai": "Os arquivos scratch/webqa/lychee.json."
+      },
+      "motor": {
+        "faz": "Auditoria determinística de links e assets com lychee.",
+        "onde": "Comando lychee --format json.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n03_links_lychee do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/lychee.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_obscura_e_playwright": {
+      "leigo": "O sistema executa este nó: Inspeção de rotas, console e navegação com obscura e playwright.",
+      "como": "Executa o comando obscura --allow-private-network fetch var.target_url. Lê scratch/webqa/routes_manifest.json. Grava scratch/webqa/playwright_obscura.json.",
+      "aprofundando": "Depende de n02_boot_e_descoberta. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/routes_manifest.json.",
+        "sai": "Os arquivos scratch/webqa/playwright_obscura.json."
+      },
+      "motor": {
+        "faz": "Inspeção de rotas, console e navegação com obscura e playwright.",
+        "onde": "Comando obscura --allow-private-network fetch.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n04_obscura_e_playwright do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/playwright_obscura.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_renderlint_e_design": {
+      "leigo": "O sistema executa este nó: Auditoria de botões mortos, layout e tokens com renderlint e aidd-linter-design.",
+      "como": "Executa a referência skills/aidd-linter-design. Lê scratch/webqa/routes_manifest.json. Grava scratch/webqa/renderlint_design.json.",
+      "aprofundando": "Depende de n02_boot_e_descoberta. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/routes_manifest.json.",
+        "sai": "Os arquivos scratch/webqa/renderlint_design.json."
+      },
+      "motor": {
+        "faz": "Auditoria de botões mortos, layout e tokens com renderlint e aidd-linter-design.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0 && file_exists('scratch/webqa/renderlint_design.json').",
+      "atual": "Nó n05_renderlint_e_design do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/renderlint_design.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_axe_acessibilidade": {
+      "leigo": "O sistema executa este nó: Auditoria de acessibilidade WCAG (critical e serious) com axe-core.",
+      "como": "Executa o comando axe var.target_url --exit. Lê scratch/webqa/routes_manifest.json. Grava scratch/webqa/axe.json.",
+      "aprofundando": "Depende de n02_boot_e_descoberta. O limite de tempo é de 240 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/routes_manifest.json.",
+        "sai": "Os arquivos scratch/webqa/axe.json."
+      },
+      "motor": {
+        "faz": "Auditoria de acessibilidade WCAG (critical e serious) com axe-core.",
+        "onde": "Comando axe var.target_url --exit.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n06_axe_acessibilidade do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/axe.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_unlighthouse_rotas": {
+      "leigo": "O sistema executa este nó: Varredura Lighthouse multi-rota (nota mínima 90) com unlighthouse.",
+      "como": "Executa o comando unlighthouse-ci --site var.target_url --budget 90. Lê scratch/webqa/routes_manifest.json. Grava scratch/webqa/unlighthouse.json.",
+      "aprofundando": "Depende de n02_boot_e_descoberta. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/routes_manifest.json.",
+        "sai": "Os arquivos scratch/webqa/unlighthouse.json."
+      },
+      "motor": {
+        "faz": "Varredura Lighthouse multi-rota (nota mínima 90) com unlighthouse.",
+        "onde": "Comando unlighthouse-ci --site var.target_url.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: exit_code == 0.",
+      "atual": "Nó n07_unlighthouse_rotas do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/unlighthouse.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_lost_pixel_visual": {
+      "leigo": "O sistema executa este nó: Regressão visual open-source e snapshot inicial com lost-pixel.",
+      "como": "Executa o comando lost-pixel. Lê scratch/webqa/playwright_obscura.json. Grava scratch/webqa/lost_pixel.json.",
+      "aprofundando": "Depende de n04_obscura_e_playwright. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/playwright_obscura.json.",
+        "sai": "Os arquivos scratch/webqa/lost_pixel.json."
+      },
+      "motor": {
+        "faz": "Regressão visual open-source e snapshot inicial com lost-pixel.",
+        "onde": "Comando lost-pixel.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/webqa/lost_pixel.json').",
+      "atual": "Nó n08_lost_pixel_visual do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/lost_pixel.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n09_sg_baseline_visual": {
+      "leigo": "Uma pessoa decide neste nó: Stop-Gate humano de promoção da baseline visual (lost-pixel).",
+      "como": "O processo para e espera a resposta da pessoa. A pergunta é: Aprovar baseline visual ou confirmar diff do lost-pixel?",
+      "aprofundando": "Depende de n08_lost_pixel_visual. O limite de tempo é de 3600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/lost_pixel.json.",
+        "sai": "Os arquivos scratch/webqa/baseline_aprovada.json."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Nó n09_sg_baseline_visual do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/baseline_aprovada.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n10_relatorio_consolidado": {
+      "leigo": "O sistema executa este nó: Consolidação de relatório JSON + Markdown em docs/qa-web/.",
+      "como": "Executa o comando node tools/webqa/webqa.mjs run --url var.target_url --alvo var.alvo. Lê scratch/webqa/lychee.json, scratch/webqa/renderlint_design.json, scratch/webqa/axe.json, scratch/webqa/unlighthouse.json, scratch/webqa/baseline_aprovada.json. Grava docs/qa-web/RELATORIO_QA_WEB.json, docs/qa-web/RELATORIO_QA_WEB.md.",
+      "aprofundando": "Depende de n03_links_lychee, n05_renderlint_e_design, n06_axe_acessibilidade, n07_unlighthouse_rotas, n09_sg_baseline_visual. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/lychee.json, scratch/webqa/renderlint_design.json, scratch/webqa/axe.json, scratch/webqa/unlighthouse.json, scratch/webqa/baseline_aprovada.json.",
+        "sai": "Os arquivos docs/qa-web/RELATORIO_QA_WEB.json, docs/qa-web/RELATORIO_QA_WEB.md."
+      },
+      "motor": {
+        "faz": "Consolidação de relatório JSON + Markdown em docs/qa-web/.",
+        "onde": "Comando node tools/webqa/webqa.mjs run.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/qa-web/RELATORIO_QA_WEB.md') && file_exists('docs/qa-web/RELATORIO_QA_WEB.json').",
+      "atual": "Nó n10_relatorio_consolidado do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve docs/qa-web/RELATORIO_QA_WEB.json, docs/qa-web/RELATORIO_QA_WEB.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n11_entrevista_correcao": {
+      "leigo": "O sistema executa este nó: Entrevista socrática de afunilamento sobre correções do relatório.",
+      "como": "Executa a referência skills/aidd-grill. Lê docs/qa-web/RELATORIO_QA_WEB.md, docs/qa-web/RELATORIO_QA_WEB.json. Grava scratch/webqa/INTERVIEW_CORRECAO.md.",
+      "aprofundando": "Depende de n10_relatorio_consolidado. O limite de tempo é de 900 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/qa-web/RELATORIO_QA_WEB.md, docs/qa-web/RELATORIO_QA_WEB.json.",
+        "sai": "Os arquivos scratch/webqa/INTERVIEW_CORRECAO.md."
+      },
+      "motor": {
+        "faz": "Entrevista socrática de afunilamento sobre correções do relatório.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('scratch/webqa/INTERVIEW_CORRECAO.md') && word_count('scratch/webqa/INTERVIEW_CORRECAO.md') >= 50.",
+      "atual": "Nó n11_entrevista_correcao do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve scratch/webqa/INTERVIEW_CORRECAO.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n12_governanca_build": {
+      "leigo": "O sistema executa este nó: Geração da cadeia INTERVIEW -> INTENT -> SPEC -> PLAN -> ROUTE -> DAG -> SWARM para BUILD.",
+      "como": "Executa a referência skills/legoloop-fabricar. Lê scratch/webqa/INTERVIEW_CORRECAO.md, docs/qa-web/RELATORIO_QA_WEB.json. Grava docs/qa-web/PACOTE_BUILD_SWARM.json.",
+      "aprofundando": "Depende de n11_entrevista_correcao. O limite de tempo é de 900 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos scratch/webqa/INTERVIEW_CORRECAO.md, docs/qa-web/RELATORIO_QA_WEB.json.",
+        "sai": "Os arquivos docs/qa-web/PACOTE_BUILD_SWARM.json."
+      },
+      "motor": {
+        "faz": "Geração da cadeia INTERVIEW -> INTENT -> SPEC -> PLAN -> ROUTE -> DAG -> SWARM para BUILD.",
+        "onde": "skills/legoloop-fabricar",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/qa-web/PACOTE_BUILD_SWARM.json').",
+      "atual": "Nó n12_governanca_build do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/qa-web/PACOTE_BUILD_SWARM.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

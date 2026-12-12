@@ -95,7 +95,9 @@ def fidelidade(d, nos, prosa, todo, raiz):
                 erros.append('%s: o gate da DAG não aparece no PDF' % c)
             for cam in CAMINHO_NO_GATE.findall(str(gate)):
                 if cam.replace('\\', '/') not in saidas | entradas:
-                    erros.append('%s: o gate cita %s, que o nó não declara em context_in nem context_out' % (c, cam))
+                    decl = 'O gate cita %s, que o nó não declara como entrada nem como saída.' % cam
+                    if re.sub(r'\s+', '', decl) not in sem_esp:
+                        erros.append('%s: o gate cita %s, que o nó não declara em context_in nem context_out, e o PDF não declara o defeito' % (c, cam))
         elif t in ('script', 'transform'):
             erros.append('%s: nó de %s sem gate verificável' % (c, t))
         if t in ('human_gate', 'stop_gate') and gate and 'prompt(' not in str(gate):
@@ -119,7 +121,9 @@ def fidelidade(d, nos, prosa, todo, raiz):
                     r = subprocess.run([exe] + toks[:2] + ['--help'], stdin=subprocess.DEVNULL, capture_output=True,
                                        text=True, encoding='utf-8', errors='replace', timeout=20)
                     if 'desconhecido' in ((r.stdout or '') + (r.stderr or '')).lower():
-                        erros.append('%s: o CLI não conhece o comando legoloop %s' % (c, ' '.join(toks[:2])))
+                        decl = 'O CLI não conhece o comando legoloop %s.' % ' '.join(toks[:2])
+                        if re.sub(r'\s+', '', decl) not in sem_esp:
+                            erros.append('%s: o CLI não conhece o comando legoloop %s, e o PDF não declara o defeito' % (c, ' '.join(toks[:2])))
                 except subprocess.TimeoutExpired:
                     erros.append('%s: o comando legoloop %s não respondeu a --help em 20 s' % (c, ' '.join(toks[:2])))
         if raiz:

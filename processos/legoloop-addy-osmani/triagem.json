@@ -1,4 +1,17 @@
 {
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-addy-osmani",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-addy-osmani",
+      "comandos_cli": [
+        "legoloop legoloop-addy-osmani",
+        "/legoloop-addy-osmani"
+      ],
+      "artefatos_ativos": null,
+      "prioridade": 100
+    }
+  ],
   "criterio_ambiguidade": {
     "descricao": "Classificação para o processo legoloop-addy-osmani",
     "etapas": [
@@ -8,90 +21,147 @@
       "subprocesso-4-construir-tdd",
       "subprocesso-5-runtime-webperf",
       "subprocesso-6-review-hardening",
-      "subprocesso-7-observabilidade-ship"
+      "subprocesso-7-observabilidade-ship",
+      "n01_subprocesso_1_alinhar_contexto",
+      "n02_subprocesso_2_especificar_restricoes",
+      "n03_subprocesso_3_planejar_tickets",
+      "n04_subprocesso_4_construir_tdd",
+      "n05_subprocesso_5_runtime_webperf",
+      "n06_subprocesso_6_review_hardening",
+      "n07_subprocesso_7_observabilidade_ship"
     ]
   },
   "etapas": [
     {
-      "flag_cli": "--etapa subprocesso-1-alinhar-contexto",
       "id": "subprocesso-1-alinhar-contexto",
       "palavras_chave": [
         "subprocesso 1 alinhar contexto",
         "subprocesso-1-alinhar-contexto"
       ],
-      "slash_command": "/addy-osmani-subprocesso-1-alinhar-contexto"
+      "slash_command": "/addy-osmani-subprocesso-1-alinhar-contexto",
+      "flag_cli": "--etapa subprocesso-1-alinhar-contexto"
     },
     {
-      "flag_cli": "--etapa subprocesso-2-especificar-restricoes",
       "id": "subprocesso-2-especificar-restricoes",
       "palavras_chave": [
         "subprocesso 2 especificar restricoes",
         "subprocesso-2-especificar-restricoes"
       ],
-      "slash_command": "/addy-osmani-subprocesso-2-especificar-restricoes"
+      "slash_command": "/addy-osmani-subprocesso-2-especificar-restricoes",
+      "flag_cli": "--etapa subprocesso-2-especificar-restricoes"
     },
     {
-      "flag_cli": "--etapa subprocesso-3-planejar-tickets",
       "id": "subprocesso-3-planejar-tickets",
       "palavras_chave": [
         "subprocesso 3 planejar tickets",
         "subprocesso-3-planejar-tickets"
       ],
-      "slash_command": "/addy-osmani-subprocesso-3-planejar-tickets"
+      "slash_command": "/addy-osmani-subprocesso-3-planejar-tickets",
+      "flag_cli": "--etapa subprocesso-3-planejar-tickets"
     },
     {
-      "flag_cli": "--etapa subprocesso-4-construir-tdd",
       "id": "subprocesso-4-construir-tdd",
       "palavras_chave": [
         "subprocesso 4 construir tdd",
         "subprocesso-4-construir-tdd"
       ],
-      "slash_command": "/addy-osmani-subprocesso-4-construir-tdd"
+      "slash_command": "/addy-osmani-subprocesso-4-construir-tdd",
+      "flag_cli": "--etapa subprocesso-4-construir-tdd"
     },
     {
-      "flag_cli": "--etapa subprocesso-5-runtime-webperf",
       "id": "subprocesso-5-runtime-webperf",
       "palavras_chave": [
         "subprocesso 5 runtime webperf",
         "subprocesso-5-runtime-webperf"
       ],
-      "slash_command": "/addy-osmani-subprocesso-5-runtime-webperf"
+      "slash_command": "/addy-osmani-subprocesso-5-runtime-webperf",
+      "flag_cli": "--etapa subprocesso-5-runtime-webperf"
     },
     {
-      "flag_cli": "--etapa subprocesso-6-review-hardening",
       "id": "subprocesso-6-review-hardening",
       "palavras_chave": [
         "subprocesso 6 review hardening",
         "subprocesso-6-review-hardening"
       ],
-      "slash_command": "/addy-osmani-subprocesso-6-review-hardening"
+      "slash_command": "/addy-osmani-subprocesso-6-review-hardening",
+      "flag_cli": "--etapa subprocesso-6-review-hardening"
     },
     {
-      "flag_cli": "--etapa subprocesso-7-observabilidade-ship",
       "id": "subprocesso-7-observabilidade-ship",
       "palavras_chave": [
         "subprocesso 7 observabilidade ship",
         "subprocesso-7-observabilidade-ship"
       ],
-      "slash_command": "/addy-osmani-subprocesso-7-observabilidade-ship"
+      "slash_command": "/addy-osmani-subprocesso-7-observabilidade-ship",
+      "flag_cli": "--etapa subprocesso-7-observabilidade-ship"
+    },
+    {
+      "id": "n01_subprocesso_1_alinhar_contexto",
+      "palavras_chave": [
+        "subprocesso 1 alinhar contexto",
+        "subprocesso-1-alinhar-contexto"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-1-alinhar-contexto",
+      "flag_cli": "--etapa n01_subprocesso_1_alinhar_contexto"
+    },
+    {
+      "id": "n02_subprocesso_2_especificar_restricoes",
+      "palavras_chave": [
+        "subprocesso 2 especificar restricoes",
+        "subprocesso-2-especificar-restricoes"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-2-especificar-restricoes",
+      "flag_cli": "--etapa n02_subprocesso_2_especificar_restricoes"
+    },
+    {
+      "id": "n03_subprocesso_3_planejar_tickets",
+      "palavras_chave": [
+        "subprocesso 3 planejar tickets",
+        "subprocesso-3-planejar-tickets"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-3-planejar-tickets",
+      "flag_cli": "--etapa n03_subprocesso_3_planejar_tickets"
+    },
+    {
+      "id": "n04_subprocesso_4_construir_tdd",
+      "palavras_chave": [
+        "subprocesso 4 construir tdd",
+        "subprocesso-4-construir-tdd"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-4-construir-tdd",
+      "flag_cli": "--etapa n04_subprocesso_4_construir_tdd"
+    },
+    {
+      "id": "n05_subprocesso_5_runtime_webperf",
+      "palavras_chave": [
+        "subprocesso 5 runtime webperf",
+        "subprocesso-5-runtime-webperf"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-5-runtime-webperf",
+      "flag_cli": "--etapa n05_subprocesso_5_runtime_webperf"
+    },
+    {
+      "id": "n06_subprocesso_6_review_hardening",
+      "palavras_chave": [
+        "subprocesso 6 review hardening",
+        "subprocesso-6-review-hardening"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-6-review-hardening",
+      "flag_cli": "--etapa n06_subprocesso_6_review_hardening"
+    },
+    {
+      "id": "n07_subprocesso_7_observabilidade_ship",
+      "palavras_chave": [
+        "subprocesso 7 observabilidade ship",
+        "subprocesso-7-observabilidade-ship"
+      ],
+      "slash_command": "/legoloop-addy-osmani-subprocesso-7-observabilidade-ship",
+      "flag_cli": "--etapa n07_subprocesso_7_observabilidade_ship"
     }
   ],
   "pontos_entrada": [
     "cli",
     "chat",
     "studio"
-  ],
-  "processo": "legoloop-addy-osmani",
-  "regras_deterministicas": [
-    {
-      "artefatos_ativos": null,
-      "comandos_cli": [
-        "legoloop legoloop-addy-osmani",
-        "/legoloop-addy-osmani"
-      ],
-      "padrao_slug": "legoloop-addy-osmani",
-      "prioridade": 100
-    }
-  ],
-  "schema_version": "triagem.v1"
+  ]
 }

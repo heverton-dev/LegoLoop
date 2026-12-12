@@ -19,7 +19,12 @@
       "t2-fabricar-13-artefatos",
       "t3-pontos-entrada",
       "t4-saneamento-processos",
-      "t5-portoes-fechamento"
+      "t5-portoes-fechamento",
+      "n01_t1_motor_triagem",
+      "n02_t2_fabricar_13_artefatos",
+      "n03_t3_pontos_entrada",
+      "n04_t4_saneamento_processos",
+      "n05_t5_portoes_fechamento"
     ]
   },
   "etapas": [
@@ -67,6 +72,51 @@
       ],
       "slash_command": "/legoloop-triagem-portoes-fechamento",
       "flag_cli": "--etapa t5-portoes-fechamento"
+    },
+    {
+      "id": "n01_t1_motor_triagem",
+      "palavras_chave": [
+        "t1 motor triagem",
+        "t1-motor-triagem"
+      ],
+      "slash_command": "/legoloop-triagem-t1-motor-triagem",
+      "flag_cli": "--etapa n01_t1_motor_triagem"
+    },
+    {
+      "id": "n02_t2_fabricar_13_artefatos",
+      "palavras_chave": [
+        "t2 fabricar 13 artefatos",
+        "t2-fabricar-13-artefatos"
+      ],
+      "slash_command": "/legoloop-triagem-t2-fabricar-13-artefatos",
+      "flag_cli": "--etapa n02_t2_fabricar_13_artefatos"
+    },
+    {
+      "id": "n03_t3_pontos_entrada",
+      "palavras_chave": [
+        "t3 pontos entrada",
+        "t3-pontos-entrada"
+      ],
+      "slash_command": "/legoloop-triagem-t3-pontos-entrada",
+      "flag_cli": "--etapa n03_t3_pontos_entrada"
+    },
+    {
+      "id": "n04_t4_saneamento_processos",
+      "palavras_chave": [
+        "t4 saneamento processos",
+        "t4-saneamento-processos"
+      ],
+      "slash_command": "/legoloop-triagem-t4-saneamento-processos",
+      "flag_cli": "--etapa n04_t4_saneamento_processos"
+    },
+    {
+      "id": "n05_t5_portoes_fechamento",
+      "palavras_chave": [
+        "t5 portoes fechamento",
+        "t5-portoes-fechamento"
+      ],
+      "slash_command": "/legoloop-triagem-t5-portoes-fechamento",
+      "flag_cli": "--etapa n05_t5_portoes_fechamento"
     }
   ],
   "pontos_entrada": [

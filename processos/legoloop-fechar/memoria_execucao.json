@@ -1,6 +1,6 @@
 {
+  "schema_version": "memoria_execucao.v1",
   "processo": "legoloop-fechar",
-  "etapa_atual": "",
-  "proximo_passo": "",
-  "atualizado_em": "2026-11-14T12:19:57.3202965Z"
+  "sessoes": {},
+  "atualizado_em": "2026-12-11T23:47:30.047656Z"
 }

@@ -135,6 +135,20 @@
           "artifact_path",
           "checksum_sha256"
         ]
+      },
+      "N08N08DossiePdfIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N07N07ProjecaoCofreIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
       }
     },
     "enforcement_mode": "strict_executable_boundary",
@@ -363,6 +377,36 @@
         "status": "requires_runtime_adapter"
       },
       "wave": 6
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n07_n07_projecao_cofre"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n08_n08_dossie_pdf",
+      "input_contracts": [
+        "N07N07ProjecaoCofreIR@1.0.0"
+      ],
+      "legacy_id": "n08_dossie_pdf",
+      "name": "Dossiê PDF do Processo Fabricado",
+      "output_contracts": [
+        "N08N08DossiePdfIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('docs/dossies/${DATA}_DOSSIE_${TEMA}.pdf')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-dossie-pdf",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 7
     }
   ],
   "observability": {
@@ -387,8 +431,8 @@
     "trace_propagation": "W3C-TraceContext"
   },
   "process_conformation_analysis": {
-    "atomic_decomposition_rationale": "O processo tem 7 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 7 ondas.",
-    "complexity_tier": "micro",
+    "atomic_decomposition_rationale": "O processo tem 8 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 8 ondas.",
+    "complexity_tier": "standard",
     "parallelism_opportunities_detected": false,
     "requires_human_approval_gates": false,
     "requires_independent_qa": false,

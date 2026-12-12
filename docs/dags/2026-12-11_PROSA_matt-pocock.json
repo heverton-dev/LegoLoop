@@ -1,0 +1,208 @@
+{
+  "titulo": "O processo matt pocock explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 6 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo matt pocock",
+  "clusters": {
+    "cluster_agentic": "Agentic"
+  },
+  "clusters_explica": {
+    "cluster_agentic": "Execução agêntica em contexto estéril."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01Subprocesso1AlinharDominioIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02Subprocesso2EspecificarIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03Subprocesso3PlanejarTicketsIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04Subprocesso4ConstruirTddIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05Subprocesso5ReviewAuditarIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06Subprocesso6RetroAmbienteIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 6 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('GLOSSARY.md')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 6 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: GLOSSARY.md, docs/specs/${DATA}_SPEC_${TEMA}.md, docs/plans/${DATA}_PLAN_${TEMA}.md, docs/reports/TDD_REPORT.md."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Grilling & Alinhamento de Domínio",
+      "resumo": "Grilling & Alinhamento de Domínio.",
+      "nos": [
+        "n01_subprocesso_1_alinhar_dominio"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Especificação & Restrições Invariantes",
+      "resumo": "Especificação & Restrições Invariantes.",
+      "nos": [
+        "n02_subprocesso_2_especificar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Tickets em Grafo Acíclico (DAG)",
+      "resumo": "Tickets em Grafo Acíclico (DAG).",
+      "nos": [
+        "n03_subprocesso_3_planejar_tickets"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Construção TDD Cirúrgica (Zero Stubs)",
+      "resumo": "Construção TDD Cirúrgica (Zero Stubs).",
+      "nos": [
+        "n04_subprocesso_4_construir_tdd"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Code Review de 2 Eixos & Hardening",
+      "resumo": "Code Review de 2 Eixos & Hardening.",
+      "nos": [
+        "n05_subprocesso_5_review_auditar"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Retroalimentação do Ambiente & Governança",
+      "resumo": "Retroalimentação do Ambiente & Governança.",
+      "nos": [
+        "n06_subprocesso_6_retro_ambiente"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_subprocesso_1_alinhar_dominio": {
+      "leigo": "O sistema executa este nó: Grilling & Alinhamento de Domínio.",
+      "como": "Executa a referência skills/aidd-pocock. Lê docs/specs/. Grava GLOSSARY.md.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/.",
+        "sai": "Os arquivos GLOSSARY.md."
+      },
+      "motor": {
+        "faz": "Grilling & Alinhamento de Domínio.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('GLOSSARY.md').",
+      "atual": "Nó n01_subprocesso_1_alinhar_dominio do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve GLOSSARY.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_subprocesso_2_especificar": {
+      "leigo": "O sistema executa este nó: Especificação & Restrições Invariantes.",
+      "como": "Executa a referência skills/aidd-pocock. Lê GLOSSARY.md. Grava docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "aprofundando": "Depende de n01_subprocesso_1_alinhar_dominio. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos GLOSSARY.md.",
+        "sai": "Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Especificação & Restrições Invariantes.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/specs/${DATA}_SPEC_${TEMA}.md').",
+      "atual": "Nó n02_subprocesso_2_especificar do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/specs/${DATA}_SPEC_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_subprocesso_3_planejar_tickets": {
+      "leigo": "O sistema executa este nó: Tickets em Grafo Acíclico (DAG).",
+      "como": "Executa a referência skills/aidd-pocock. Lê docs/specs/${DATA}_SPEC_${TEMA}.md. Grava docs/plans/${DATA}_PLAN_${TEMA}.md.",
+      "aprofundando": "Depende de n02_subprocesso_2_especificar. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/specs/${DATA}_SPEC_${TEMA}.md.",
+        "sai": "Os arquivos docs/plans/${DATA}_PLAN_${TEMA}.md."
+      },
+      "motor": {
+        "faz": "Tickets em Grafo Acíclico (DAG).",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/plans/${DATA}_PLAN_${TEMA}.md').",
+      "atual": "Nó n03_subprocesso_3_planejar_tickets do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/plans/${DATA}_PLAN_${TEMA}.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_subprocesso_4_construir_tdd": {
+      "leigo": "O sistema executa este nó: Construção TDD Cirúrgica (Zero Stubs).",
+      "como": "Executa a referência skills/aidd-pocock. Lê docs/plans/${DATA}_PLAN_${TEMA}.md. Grava docs/reports/TDD_REPORT.md.",
+      "aprofundando": "Depende de n03_subprocesso_3_planejar_tickets. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/plans/${DATA}_PLAN_${TEMA}.md.",
+        "sai": "Os arquivos docs/reports/TDD_REPORT.md."
+      },
+      "motor": {
+        "faz": "Construção TDD Cirúrgica (Zero Stubs).",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/TDD_REPORT.md').",
+      "atual": "Nó n04_subprocesso_4_construir_tdd do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/TDD_REPORT.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_subprocesso_5_review_auditar": {
+      "leigo": "O sistema executa este nó: Code Review de 2 Eixos & Hardening.",
+      "como": "Executa a referência skills/aidd-pocock. Lê docs/reports/TDD_REPORT.md. Grava docs/reports/CODE_REVIEW.md.",
+      "aprofundando": "Depende de n04_subprocesso_4_construir_tdd. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/reports/TDD_REPORT.md.",
+        "sai": "Os arquivos docs/reports/CODE_REVIEW.md."
+      },
+      "motor": {
+        "faz": "Code Review de 2 Eixos & Hardening.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/CODE_REVIEW.md').",
+      "atual": "Nó n05_subprocesso_5_review_auditar do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/CODE_REVIEW.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_subprocesso_6_retro_ambiente": {
+      "leigo": "O sistema executa este nó: Retroalimentação do Ambiente & Governança.",
+      "como": "Executa a referência skills/aidd-pocock. Lê docs/reports/CODE_REVIEW.md. Grava docs/reports/RETRO.md.",
+      "aprofundando": "Depende de n05_subprocesso_5_review_auditar. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos docs/reports/CODE_REVIEW.md.",
+        "sai": "Os arquivos docs/reports/RETRO.md."
+      },
+      "motor": {
+        "faz": "Retroalimentação do Ambiente & Governança.",
+        "onde": "Nó do tipo skill.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('docs/reports/RETRO.md').",
+      "atual": "Nó n06_subprocesso_6_retro_ambiente do processo, do tipo skill.",
+      "atencao": [],
+      "regras": "Escreve docs/reports/RETRO.md.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

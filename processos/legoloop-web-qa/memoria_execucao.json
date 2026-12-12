@@ -1,6 +1,6 @@
 {
+  "schema_version": "memoria_execucao.v1",
   "processo": "legoloop-web-qa",
-  "etapa_atual": "",
-  "proximo_passo": "",
-  "atualizado_em": "2026-11-15T16:12:46.47411300Z"
+  "sessoes": {},
+  "atualizado_em": "2026-12-12T00:05:28.8919895Z"
 }
