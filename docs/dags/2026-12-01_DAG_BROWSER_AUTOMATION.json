@@ -1,530 +1,483 @@
 {
-  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
-  "clusters": {
-    "cluster_deterministic": {
-      "authorized_tools": [
-        "script_runner"
-      ],
-      "execution_mode": "deterministic_only",
-      "lead_agent": "deterministic_runner",
-      "role": "Execução determinística sem LLM",
-      "runtime_integration": "requires_runtime_adapter",
-      "subagents": []
-    }
-  },
-  "dag_id": "legoloop-browser-automation-ir-v5",
-  "dynamic_routing_engine": {
-    "enabled": true,
-    "routes": {
-      "route_a_primary": {
-        "compiler_profile": "ir_v5_full",
-        "description": "Execução completa dos nós na ordem das ondas"
-      },
-      "route_b_safe_fallback": {
-        "compiler_profile": "ir_v5_safe",
-        "description": "Rota segura determinística"
-      }
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "date": "2026-12-01",
+  "description": "Espelho executável da ROUTE 2026-12-01_ROUTE_BROWSER_AUTOMATION",
+  "execution_strategy": {
+    "concurrency": {
+      "harness_capability": "subagent_cli_isolated",
+      "max_parallel_subagents": 2,
+      "mode": "hybrid",
+      "rate_limit_throttle_ms": 500
     },
-    "selection_rules": [
-      {
-        "if": "all_contracts_resolved",
-        "select": "route_a_primary"
-      },
-      {
-        "default": "route_b_safe_fallback"
-      }
-    ],
-    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
-  },
-  "ir_contract_registry": {
-    "contracts": {
-      "N01ListarContasIR@1.0.0": {
-        "failure_policy": "retry_then_escalate",
-        "postconditions": [
-          "integrity_verified"
-        ],
-        "preconditions": [
-          "input_accessible"
-        ],
-        "provisional": true,
-        "required_fields": [
-          "artifact_path",
-          "checksum_sha256"
-        ]
-      },
-      "N02AbrirNavegadorIR@1.0.0": {
-        "failure_policy": "retry_then_escalate",
-        "postconditions": [
-          "integrity_verified"
-        ],
-        "preconditions": [
-          "N01ListarContasIR@1.0.0.valid"
-        ],
-        "provisional": true,
-        "required_fields": [
-          "artifact_path",
-          "checksum_sha256"
-        ]
-      },
-      "N03VerificarSessaoIR@1.0.0": {
-        "failure_policy": "retry_then_escalate",
-        "postconditions": [
-          "integrity_verified"
-        ],
-        "preconditions": [
-          "N02AbrirNavegadorIR@1.0.0.valid"
-        ],
-        "provisional": true,
-        "required_fields": [
-          "artifact_path",
-          "checksum_sha256"
-        ]
-      }
+    "default_isolation": {
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false,
+      "workspace": "local",
+      "write_boundary": "strict"
     },
-    "enforcement_mode": "strict_executable_boundary",
-    "hash_algorithm": "sha256",
-    "registry_version": "5.4.0"
-  },
-  "metadata": {
-    "created_at": "2026-12-01T00:00:00Z",
-    "design_principles": [
-      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
-      "Hermetic Sterile Context Isolation (Zero Context Forking)",
-      "Zero-Token Deterministic Execution for Scripts",
-      "IR-First Executable Contracts with Transitive Flow Verification",
-      "Nanometric Atomic Node Decomposition",
-      "Honest Runtime Adapter Declarations"
-    ],
-    "domain": "desconhecida",
-    "legacy": {
-      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
-      "date": "2026-12-01",
-      "description": "Processo determinístico de automação de navegador Chrome/Edge na porta CDP 9222 com pasta isolada, descoberta de contas no Local State, seleção e troca de perfil ativo e verificação de sessão autenticada sem senhas em arquivo.",
-      "execution_strategy": {
-        "concurrency": {
-          "harness_capability": "subagent_cli_isolated",
-          "max_parallel_subagents": 0,
-          "mode": "sequential"
-        },
-        "default_isolation": {
-          "executor": "orchestrix_hermetic",
-          "subagents_allowed": false,
-          "workspace": "local",
-          "write_boundary": "strict"
-        },
-        "default_timeout_sec": 300,
-        "max_parallel_workers": 1,
-        "rollback_on_failure": "abort_and_pause",
-        "rollback_policy": {
-          "action": "abort_and_pause",
-          "commit_on_node_pass": false,
-          "git_strategy": "none",
-          "preserve_artifacts": true
-        },
-        "supervision_level": "epic",
-        "tdd_enforced": true
-      },
-      "id": "legoloop-browser-automation",
-      "name": "legoloop-browser-automation",
-      "node_order": [
-        "n01_listar_contas",
-        "n02_abrir_navegador",
-        "n03_verificar_sessao"
-      ],
-      "schema_version": 2,
-      "trigger": {
-        "type": "manual"
-      },
-      "upstream_signatures": {
-        "intent": "docs/intents/2026-12-01_INTENT_BROWSER_AUTOMATION.md",
-        "plan": "docs/plans/2026-12-01_PLAN_BROWSER_AUTOMATION.md",
-        "route": "docs/routes/2026-12-01_ROUTE_BROWSER_AUTOMATION.json",
-        "spec": "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
-      },
-      "version": "1.0.0"
+    "default_timeout_sec": 180,
+    "max_parallel_workers": 2,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_clean",
+      "git_strategy": "discard_uncommitted",
+      "preserve_artifacts": true
     },
-    "legacy_name": "legoloop-browser-automation",
-    "legacy_version": "1.0.0",
-    "nivel_legoloop": "",
-    "organization": "legoloop"
+    "supervision_level": "epic",
+    "tdd_enforced": true
   },
+  "name": "legoloop-browser-automation",
   "nodes": [
     {
-      "cluster_id": "cluster_deterministic",
       "command": [
-        "legoloop",
-        "browser-automation",
-        "listar",
-        "--json"
+        "go",
+        "test",
+        "-count=1",
+        "./internal/browser/"
       ],
-      "context_budget": {
-        "llm_tokens_budget": 0,
-        "max_input_tokens": 0
-      },
+      "context_in": [
+        "internal/browser/perfis.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/browser/perfis.go",
+        "internal/browser/perfis_test.go"
+      ],
       "depends_on": [],
-      "execution_type": "deterministic",
-      "id": "n01_listar_contas",
-      "input_contracts": [],
-      "legacy_id": "n01_listar_contas",
-      "name": "Descoberta determinística das contas cadastradas no Local State da pasta de automação",
-      "output_contracts": [
-        "N01ListarContasIR@1.0.0"
-      ],
-      "quality_gate": {
-        "expression": "exit_code == 0",
-        "min_score": 1,
-        "type": "gate_expression"
+      "id": "TICK-BA-01",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
       },
-      "runtime_binding": {
-        "artifact_path": "contas.json",
-        "legacy_node": {
-          "command": [
-            "legoloop",
-            "browser-automation",
-            "listar",
-            "--json"
-          ],
-          "context_in": [],
-          "context_out": [
-            "contas.json"
-          ],
-          "depends_on": [],
-          "execution": {
-            "mode": "isolated"
-          },
-          "id": "n01_listar_contas",
-          "isolation": {
-            "executor": "orchestrix_hermetic",
-            "subagents_allowed": false,
-            "workspace": "local",
-            "write_boundary": "strict"
-          },
-          "limits": {
-            "max_attempts": 1,
-            "timeout_seconds": 30
-          },
-          "name": "Descoberta determinística das contas cadastradas no Local State da pasta de automação",
-          "nature": "micro",
-          "output": {
-            "artifact": "contas.json",
-            "gate": "exit_code == 0"
-          },
-          "ref": "legoloop browser-automation listar",
-          "rollback_strategy": "abort_and_pause",
-          "routing": {
-            "effort": "low",
-            "fallback": "none",
-            "harness": "legoloop",
-            "mode": "manual",
-            "model": "none",
-            "via": "oficial"
-          },
-          "spec_ref": "AC-E01.1",
-          "status": "pending",
-          "timeout_sec": 30,
-          "tooling": {
-            "runtime": "legoloop"
-          },
-          "type": "script",
-          "verification": {
-            "gate": "exit_code == 0"
-          }
-        },
-        "script_ref": "skills/legoloop browser-automation listar",
-        "status": "requires_runtime_adapter"
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
       },
-      "wave": 0
+      "name": "tick_ba_01",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-01.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/perfis.go') \u0026\u0026 file_exists('internal/browser/perfis_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E01.1, AC-E01.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/browser/perfis_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/browser/"
+      }
     },
     {
-      "cluster_id": "cluster_deterministic",
-      "command": [
-        "legoloop",
-        "browser-automation",
-        "abrir",
-        "--perfil",
-        "$PERFIL",
-        "--porta",
-        "$PORTA",
-        "--json"
-      ],
-      "context_budget": {
-        "llm_tokens_budget": 0,
-        "max_input_tokens": 0
-      },
       "depends_on": [
-        "n01_listar_contas"
+        "TICK-BA-01"
       ],
-      "execution_type": "deterministic",
-      "id": "n02_abrir_navegador",
-      "input_contracts": [
-        "N01ListarContasIR@1.0.0"
-      ],
-      "legacy_id": "n02_abrir_navegador",
-      "name": "Abertura persistente do Chrome na porta CDP 9222 com a conta selecionada",
-      "output_contracts": [
-        "N02AbrirNavegadorIR@1.0.0"
-      ],
-      "quality_gate": {
-        "expression": "exit_code == 0",
-        "min_score": 1,
-        "type": "gate_expression"
+      "id": "SG-E01",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
       },
-      "runtime_binding": {
-        "artifact_path": "abertura.json",
-        "legacy_node": {
-          "command": [
-            "legoloop",
-            "browser-automation",
-            "abrir",
-            "--perfil",
-            "$PERFIL",
-            "--porta",
-            "$PORTA",
-            "--json"
-          ],
-          "context_in": [
-            "contas.json"
-          ],
-          "context_out": [
-            "abertura.json"
-          ],
-          "depends_on": [
-            "n01_listar_contas"
-          ],
-          "execution": {
-            "mode": "isolated"
-          },
-          "id": "n02_abrir_navegador",
-          "isolation": {
-            "executor": "orchestrix_hermetic",
-            "subagents_allowed": false,
-            "workspace": "local",
-            "write_boundary": "strict"
-          },
-          "limits": {
-            "max_attempts": 1,
-            "timeout_seconds": 60
-          },
-          "name": "Abertura persistente do Chrome na porta CDP 9222 com a conta selecionada",
-          "nature": "micro",
-          "output": {
-            "artifact": "abertura.json",
-            "gate": "exit_code == 0"
-          },
-          "ref": "legoloop browser-automation abrir",
-          "rollback_strategy": "abort_and_pause",
-          "routing": {
-            "effort": "low",
-            "fallback": "none",
-            "harness": "legoloop",
-            "mode": "manual",
-            "model": "none",
-            "via": "oficial"
-          },
-          "spec_ref": "AC-E02.1",
-          "status": "pending",
-          "timeout_sec": 60,
-          "tooling": {
-            "runtime": "legoloop"
-          },
-          "type": "script",
-          "verification": {
-            "gate": "exit_code == 0"
-          }
-        },
-        "script_ref": "skills/legoloop browser-automation abrir",
-        "status": "requires_runtime_adapter"
+      "name": "sg_e01",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E01.json",
+        "gate": "prompt('Evidências do Épico 01 aprovadas? Autoriza iniciar o próximo épico?')"
       },
-      "wave": 1
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
     },
     {
-      "cluster_id": "cluster_deterministic",
       "command": [
-        "legoloop",
-        "browser-automation",
-        "verificar",
-        "--url",
-        "$URL",
-        "--saida",
-        "$SAIDA",
-        "--json"
+        "go",
+        "test",
+        "-count=1",
+        "./internal/browser/"
       ],
-      "context_budget": {
-        "llm_tokens_budget": 0,
-        "max_input_tokens": 0
-      },
+      "context_in": [
+        "internal/browser/browser.go",
+        "internal/browser/cdp.go",
+        "internal/browser/sessao.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/browser/browser.go",
+        "internal/browser/cdp.go",
+        "internal/browser/sessao.go",
+        "internal/browser/sessao_test.go"
+      ],
       "depends_on": [
-        "n02_abrir_navegador"
+        "TICK-BA-01",
+        "SG-E01"
       ],
-      "execution_type": "deterministic",
-      "id": "n03_verificar_sessao",
-      "input_contracts": [
-        "N02AbrirNavegadorIR@1.0.0"
-      ],
-      "legacy_id": "n03_verificar_sessao",
-      "name": "Verificação de sessão autenticada via CDP e gravação atômica de BROWSER_SESSION.json",
-      "output_contracts": [
-        "N03VerificarSessaoIR@1.0.0"
-      ],
-      "quality_gate": {
-        "expression": "exit_code == 0",
-        "min_score": 1,
-        "type": "gate_expression"
+      "id": "TICK-BA-02",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
       },
-      "runtime_binding": {
-        "artifact_path": "BROWSER_SESSION.json",
-        "legacy_node": {
-          "command": [
-            "legoloop",
-            "browser-automation",
-            "verificar",
-            "--url",
-            "$URL",
-            "--saida",
-            "$SAIDA",
-            "--json"
-          ],
-          "context_in": [
-            "abertura.json"
-          ],
-          "context_out": [
-            "BROWSER_SESSION.json"
-          ],
-          "depends_on": [
-            "n02_abrir_navegador"
-          ],
-          "execution": {
-            "mode": "isolated"
-          },
-          "id": "n03_verificar_sessao",
-          "isolation": {
-            "executor": "orchestrix_hermetic",
-            "subagents_allowed": false,
-            "workspace": "local",
-            "write_boundary": "strict"
-          },
-          "limits": {
-            "max_attempts": 1,
-            "timeout_seconds": 90
-          },
-          "name": "Verificação de sessão autenticada via CDP e gravação atômica de BROWSER_SESSION.json",
-          "nature": "micro",
-          "output": {
-            "artifact": "BROWSER_SESSION.json",
-            "gate": "exit_code == 0"
-          },
-          "ref": "legoloop browser-automation verificar",
-          "rollback_strategy": "abort_and_pause",
-          "routing": {
-            "effort": "low",
-            "fallback": "none",
-            "harness": "legoloop",
-            "mode": "manual",
-            "model": "none",
-            "via": "oficial"
-          },
-          "spec_ref": "AC-E02.2",
-          "status": "pending",
-          "timeout_sec": 90,
-          "tooling": {
-            "runtime": "legoloop"
-          },
-          "type": "script",
-          "verification": {
-            "gate": "exit_code == 0"
-          }
-        },
-        "script_ref": "skills/legoloop browser-automation verificar",
-        "status": "requires_runtime_adapter"
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
       },
-      "wave": 2
+      "name": "tick_ba_02",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-02.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/browser/browser.go') \u0026\u0026 file_exists('internal/browser/cdp.go') \u0026\u0026 file_exists('internal/browser/sessao.go') \u0026\u0026 file_exists('internal/browser/sessao_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E02.1, AC-E02.2",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/browser/sessao_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/browser/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-02"
+      ],
+      "id": "SG-E02",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e02",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E02.json",
+        "gate": "prompt('Evidências do Épico 02 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/geminicreator/"
+      ],
+      "context_in": [
+        "internal/geminicreator/chrome_cdp.go",
+        "internal/geminicreator/chrome_driver.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/geminicreator/chrome_cdp.go",
+        "internal/geminicreator/chrome_driver.go",
+        "internal/geminicreator/chrome_driver_test.go"
+      ],
+      "depends_on": [
+        "TICK-BA-02",
+        "SG-E02"
+      ],
+      "id": "TICK-BA-03",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_03",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-03.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/geminicreator/chrome_cdp.go') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver.go') \u0026\u0026 file_exists('internal/geminicreator/chrome_driver_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E03.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/geminicreator/chrome_driver_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/geminicreator/"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-03"
+      ],
+      "id": "SG-E03",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e03",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E03.json",
+        "gate": "prompt('Evidências do Épico 03 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "command": [
+        "go",
+        "test",
+        "-count=1",
+        "./internal/cli",
+        "-run",
+        "BrowserAutomation"
+      ],
+      "context_in": [
+        "internal/cli/cli.go",
+        "internal/cli/browser_automation.go",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "internal/cli/cli.go",
+        "internal/cli/browser_automation.go",
+        "internal/cli/browser_automation_test.go"
+      ],
+      "depends_on": [
+        "TICK-BA-02",
+        "SG-E03"
+      ],
+      "id": "TICK-BA-04",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_04",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-04.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('internal/cli/cli.go') \u0026\u0026 file_exists('internal/cli/browser_automation.go') \u0026\u0026 file_exists('internal/cli/browser_automation_test.go')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E04.1",
+      "status": "PENDING",
+      "test_seam": {
+        "file": "internal/cli/browser_automation_test.go",
+        "signature": "",
+        "type": "highest_seam"
+      },
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no",
+      "verification": {
+        "exit_code": 0,
+        "test_command": "go test -count=1 ./internal/cli -run BrowserAutomation"
+      }
+    },
+    {
+      "depends_on": [
+        "TICK-BA-04"
+      ],
+      "id": "SG-E04",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "none"
+      },
+      "name": "sg_e04",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-E04.json",
+        "gate": "prompt('Evidências do Épico 04 aprovadas? Autoriza iniciar o próximo épico?')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
+    },
+    {
+      "context_in": [
+        "processos/legoloop-browser-automation/pipeline.dag.json",
+        "processos/legoloop-browser-automation/triagem.json",
+        "processos/legoloop-browser-automation/anticorpos.json",
+        "processos/legoloop-browser-automation/ANTICORPOS.md",
+        "processos/legoloop-browser-automation/memoria_execucao.json",
+        "skills/legoloop-browser-automation/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_BROWSER_AUTOMATION.md",
+        "espinha/registro.json",
+        "docs/specs/2026-12-01_SPEC_BROWSER_AUTOMATION.md"
+      ],
+      "context_out": [
+        "processos/legoloop-browser-automation/pipeline.dag.json",
+        "processos/legoloop-browser-automation/triagem.json",
+        "processos/legoloop-browser-automation/anticorpos.json",
+        "processos/legoloop-browser-automation/ANTICORPOS.md",
+        "processos/legoloop-browser-automation/memoria_execucao.json",
+        "skills/legoloop-browser-automation/SKILL.md",
+        "docs/manuals/2026-12-01_MANUAL_BROWSER_AUTOMATION.md",
+        "espinha/registro.json"
+      ],
+      "depends_on": [
+        "TICK-BA-03",
+        "TICK-BA-04",
+        "SG-E04"
+      ],
+      "id": "TICK-BA-05",
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "limits": {
+        "max_completion_tokens": 600,
+        "max_duration_sec": 180,
+        "max_prompt_tokens": 16000
+      },
+      "name": "tick_ba_05",
+      "nature": "micro",
+      "output": {
+        "artifact": "scratch/gates/TICK-BA-05.json",
+        "gate": "prompt('Execute manualmente e confirme exit code 0: go build -o bin/legoloop.exe ./cmd/legoloop \u0026\u0026 ./bin/legoloop.exe espinha verificar')"
+      },
+      "rollback_strategy": "stash_changes",
+      "routing": {
+        "effort": "high",
+        "fallback": "flash",
+        "mode": "suggested",
+        "model": "code-pro"
+      },
+      "spec_ref": "AC-E05.1",
+      "status": "PENDING",
+      "tooling": {
+        "harness": "9router",
+        "mcps_allowed": [],
+        "mcps_required": false,
+        "runtime": "legoloop"
+      },
+      "type": "unit_no"
+    },
+    {
+      "depends_on": [
+        "TICK-BA-05"
+      ],
+      "id": "SG-FINAL",
+      "isolation": {
+        "executor": "local_process",
+        "subagents_allowed": false,
+        "workspace": "local",
+        "write_boundary": "strict"
+      },
+      "name": "sg_final",
+      "nature": "nano",
+      "output": {
+        "artifact": "scratch/gates/SG-FINAL.json",
+        "gate": "exit_code == 0 \u0026\u0026 file_exists('bin/legoloop.exe')"
+      },
+      "routing": {
+        "mode": "manual",
+        "model": "human/operator"
+      },
+      "status": "PENDING",
+      "type": "stop_gate"
     }
   ],
-  "observability": {
-    "exporters": [
-      "structured_jsonl_audit_log",
-      "otlp_grpc"
-    ],
-    "mandatory_span_attributes": [
-      "dag.id",
-      "dag.version",
-      "run.id",
-      "node.id",
-      "cluster.id",
-      "ir.contract.in",
-      "ir.contract.out",
-      "ir.digest.sha256",
-      "context.isolation.mode",
-      "tokens.input",
-      "tokens.output"
-    ],
-    "standard": "OpenTelemetry-1.x",
-    "trace_propagation": "W3C-TraceContext"
+  "progresso": "docs/progress/2026-12-01_plan-browser-automation/progresso.json",
+  "trigger": {
+    "type": "manual"
   },
-  "process_conformation_analysis": {
-    "atomic_decomposition_rationale": "O processo tem 3 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 3 ondas.",
-    "complexity_tier": "micro",
-    "parallelism_opportunities_detected": false,
-    "requires_human_approval_gates": false,
-    "requires_independent_qa": false,
-    "source_process_summary": "Processo determinístico de automação de navegador Chrome/Edge na porta CDP 9222 com pasta isolada, descoberta de contas no Local State, seleção e troca de perfil ativo e verificação de sessão autenticada sem senhas em arquivo."
+  "upstream_signatures": {
+    "intent": "4c00675325d70d1e79895203b1c1b37c3025d510db0141605233322a7b42bfd5",
+    "plan": "1231ca60986381e078d2381bf4d801588a56621b1b26c05a8c0b9f4adb423370",
+    "spec": "0a2b837e4d3b3e479b4cc5345c72df244ba6f78666fa38e2de330adfa77fda19"
   },
-  "runtime_execution_policy": {
-    "budget_governance": {
-      "alert_threshold_pct": 80,
-      "default_max_input_tokens_per_agent_node": 16000,
-      "hard_stop_action": "pause_and_escalate_hitl",
-      "max_cost_usd_per_run": 3,
-      "max_tokens_per_run": 200000
-    },
-    "context_isolation_policy": {
-      "allow_full_repo_scan": false,
-      "allowed_context_sources": [
-        "input_contracts",
-        "authorized_tools",
-        "node_minimal_system_prompt"
-      ],
-      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
-      "inherit_parent_history": false,
-      "mode": "hermetic_ir_only",
-      "prompt_caching": true
-    },
-    "default_timeout_seconds": 300,
-    "engine_target": "legoloop-runtime-adapter",
-    "idempotency": {
-      "cache_store": "local_run_cache",
-      "enabled": true,
-      "isolation_level": "per_node_ephemeral_workspace",
-      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
-    },
-    "max_parallel_subagents": 8,
-    "max_parallel_workers": 4,
-    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
-    "retry_and_recovery": {
-      "backoff_multiplier": 2,
-      "circuit_breaker": {
-        "cooldown_seconds": 60,
-        "failure_threshold": 3,
-        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
-      },
-      "initial_delay_seconds": 5,
-      "max_attempts": 3,
-      "rollback_policy": "checkpoint_state_restore_not_abort",
-      "strategy": "exponential_backoff_with_jitter"
-    },
-    "tdd_policy": {
-      "enabled": true,
-      "enforce_on_stages": [
-        "n03_verificar_sessao"
-      ],
-      "fail_fast_on_contract_violation": true,
-      "runner": "legoloop_gate"
-    },
-    "trigger": {
-      "config": {},
-      "type": "manual"
-    }
-  },
-  "status": "generated_from_process",
-  "version": "5.4.0"
+  "version": "1.0.0"
 }

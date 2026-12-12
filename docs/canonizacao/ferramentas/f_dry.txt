@@ -1,0 +1,16 @@
+✗ Fechamento do processo slug-inexistente-zzz (legoloop-slug-inexistente-zzz) falhou: há etapa em erro.
+  [1/9] Dossiê PDF: error (C:\Users\trcnologia\Desktop\LegoLoop\docs\dossies\<data>_DOSSIE_slug-inexistente-zzz.pdf)
+        fechar: artefato obrigatório ausente: dossiê PDF em docs/dossies/<data>_DOSSIE_slug-inexistente-zzz.pdf
+  [2/9] Prosa do Dossiê: error (C:\Users\trcnologia\Desktop\LegoLoop\docs\dags\<data>_PROSA_slug-inexistente-zzz.json)
+        fechar: artefato obrigatório ausente: prosa do dossiê em docs/dags/<data>_PROSA_slug-inexistente-zzz.json
+  [3/9] Skill Canônica Universal: error (C:\Users\trcnologia\Desktop\LegoLoop\skills\legoloop-slug-inexistente-zzz\SKILL.md)
+        fechar: artefato obrigatório ausente: skill canônica (SKILL.md) em skills/legoloop-slug-inexistente-zzz/SKILL.md
+  [4/9] Processo & Grafo DAG: error (C:\Users\trcnologia\Desktop\LegoLoop\processos\legoloop-slug-inexistente-zzz\pipeline.dag.json)
+        fechar: artefato obrigatório ausente: DAG do processo em processos/legoloop-slug-inexistente-zzz/pipeline.dag.json
+  [5/9] Recompilação Fresca do Binário: ok (C:\Users\trcnologia\Desktop\LegoLoop\bin\legoloop.exe)
+  [6/9] Governança Viva (AGENTS e MEMORY): skipped ()
+        etapas anteriores falharam; a canonização não foi registrada
+  [7/9] Reindexação do Grafo Semântico: ok (C:\Users\trcnologia\Desktop\LegoLoop\.codebase-memory\graph.db.zst)
+  [8/9] Portões Mecânicos & Commit: ok (C:\Users\trcnologia\Desktop\LegoLoop\go.mod)
+  [9/9] Relatório de Conclusão & Telemetria: ok (C:\Users\trcnologia\Desktop\LegoLoop\docs\reports\2026-12-11_REPORT_SLUG_INEXISTENTE_ZZZ.md)
+  📄 Relatório: C:\Users\trcnologia\Desktop\LegoLoop\docs\reports\2026-12-11_REPORT_SLUG_INEXISTENTE_ZZZ.md

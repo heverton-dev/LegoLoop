@@ -1,0 +1,1 @@
+ok  	github.com/heverton-dev/LegoLoop/internal/cli	55.415s

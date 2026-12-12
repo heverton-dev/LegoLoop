@@ -1,1 +1,1 @@
-ok  	github.com/heverton-dev/LegoLoop/internal/fechar	0.772s
+ok  	github.com/heverton-dev/LegoLoop/internal/fechar	0.887s

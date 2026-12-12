@@ -1,0 +1,29 @@
+{
+  "slug": "legoloop-artes-landing",
+  "aceito": true,
+  "ids": [
+    {
+      "legacy_id": "n01_conexao_artes",
+      "id": "n01_conexao_artes"
+    },
+    {
+      "legacy_id": "n02_layers_extract",
+      "id": "n02_layers_extract"
+    },
+    {
+      "legacy_id": "n03_layers_to_landing",
+      "id": "n03_layers_to_landing"
+    }
+  ],
+  "valido_go": true,
+  "valido_python": "PASS",
+  "cobertura": {
+    "artefatos": 3,
+    "gates": 3,
+    "faltando": []
+  },
+  "bloqueios": [
+    "subprocesso",
+    "trigger"
+  ]
+}

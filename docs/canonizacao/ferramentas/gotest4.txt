@@ -1,0 +1,6 @@
+?   	github.com/heverton-dev/LegoLoop/skills	[no test files]
+ok  	github.com/heverton-dev/LegoLoop/internal/skills	0.904s
+ok  	github.com/heverton-dev/LegoLoop/internal/golden	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/redc	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/artefato	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/caminhos	1.250s

@@ -17,7 +17,7 @@ Execute o Processo legoloop-swarm com o comando:
 
 ## Nós do processo
 
-- n01_tick_01_1 (Validar o DAG e calcular os niveis topologicos — peça legoloop-loop-map), unit_no. Gate: `file_exists('out/01_niveis.md') && has_pattern('out/01_niveis.md', 'nivel 0') && !has_pattern('out/01_niveis.md', '\{\{')`.
+- n01_tick_01_1 (Validar o DAG e calcular os niveis topologicos), unit_no. Gate: `file_exists('out/01_niveis.md') && has_pattern('out/01_niveis.md', 'nivel 0') && !has_pattern('out/01_niveis.md', '\{\{')`.
 - n02_tick_01_2 (Registrar os workers do nivel com papel da Matriz e worktree isolado — peça legoloop-matriz), unit_no. Gate: `file_exists('out/02_workers.md') && has_pattern('out/02_workers.md', 'worktree') && !has_pattern('out/02_workers.md', '\{\{')`.
 - n03_tick_01_3 (Subir o processo real de cada worker — peça legoloop-swarm-cli), unit_no. Gate: `file_exists('out/03_spawn.md') && has_pattern('out/03_spawn.md', 'pid') && !has_pattern('out/03_spawn.md', '\{\{')`.
 - n04_tick_01_4 (Coordenar o nivel pelo quadro em disco — peça legoloop-swarm-cli), unit_no. Gate: `file_exists('out/04_coordenacao.md') && has_pattern('out/04_coordenacao.md', 'concluid') && !has_pattern('out/04_coordenacao.md', '\{\{')`.

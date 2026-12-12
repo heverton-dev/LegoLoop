@@ -114,8 +114,8 @@ func TestOndaTresV5(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(slugs) != 12 {
-		t.Fatalf("a onda 3 deveria ter 12 Processos, veio %d: %v", len(slugs), slugs)
+	if len(slugs) != 13 {
+		t.Fatalf("a onda 3 deveria ter 13 Processos (12 + legoloop-artes-landing, macro de 3 subprocessos), veio %d: %v", len(slugs), slugs)
 	}
 	for _, slug := range slugs {
 		provarGravado(t, slug)

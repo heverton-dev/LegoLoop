@@ -1,0 +1,1 @@
+ok  	github.com/heverton-dev/LegoLoop/internal/migrar	58.356s

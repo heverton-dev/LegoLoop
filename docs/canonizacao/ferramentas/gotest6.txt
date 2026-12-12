@@ -1,0 +1,18 @@
+ok  	github.com/heverton-dev/LegoLoop/internal/assets	1.636s
+?   	github.com/heverton-dev/LegoLoop/tools/adequar5por5	[no test files]
+?   	github.com/heverton-dev/LegoLoop/tools/ajuste5por5	[no test files]
+?   	github.com/heverton-dev/LegoLoop/tools/auditoriaatomica	[no test files]
+ok  	github.com/heverton-dev/LegoLoop/tools/cobertura	(cached)
+?   	github.com/heverton-dev/LegoLoop/tools/funclen	[no test files]
+ok  	github.com/heverton-dev/LegoLoop/tools/mutar	(cached)
+ok  	github.com/heverton-dev/LegoLoop/tools/release	(cached)
+ok  	github.com/heverton-dev/LegoLoop/tools/route2dag	0.155s
+?   	github.com/heverton-dev/LegoLoop/tools/skillgate	[no test files]
+ok  	github.com/heverton-dev/LegoLoop/tools/syncforks	(cached)
+ok  	github.com/heverton-dev/LegoLoop/tools/taxlinter	(cached)
+ok  	github.com/heverton-dev/LegoLoop/tools/ticketgate	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/fechar	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag	0.457s
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo54	(cached)

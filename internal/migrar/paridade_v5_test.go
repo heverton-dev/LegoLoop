@@ -89,8 +89,8 @@ func TestParidadeV5Piloto(t *testing.T) {
 
 func TestParidadeV5(t *testing.T) {
 	slugs := slugsDosGravados(t)
-	if len(slugs) != 59 {
-		t.Fatalf("esperava 59 Processos gravados (piloto + 37 + 8 + 13), vieram %d", len(slugs))
+	if len(slugs) != 60 {
+		t.Fatalf("esperava 60 Processos gravados (piloto + 34 + 12 + 13), vieram %d", len(slugs))
 	}
 	for _, slug := range slugs {
 		provarParidade(t, slug)

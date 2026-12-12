@@ -180,7 +180,11 @@ func auditDAGParity(repoDir, slug, procDAGPath string) error {
 	if len(matches) == 0 {
 		return nil
 	}
-	par, err := processo.CheckParity(matches[len(matches)-1], procDAGPath)
+	espelho := matches[len(matches)-1]
+	if espelhoDeRoute(repoDir, espelho) {
+		return nil
+	}
+	par, err := processo.CheckParity(espelho, procDAGPath)
 	if err != nil {
 		return err
 	}
@@ -188,6 +192,15 @@ func auditDAGParity(repoDir, slug, procDAGPath string) error {
 		return ErrDAGDivergente
 	}
 	return nil
+}
+
+// espelhoDeRoute diz se o DAG de docs/dags nasceu de uma ROUTE (docs/routes/<data>_ROUTE_<tema>.json).
+// Esse espelho vem de outro gerador e os testes de route2dag o guardam; a paridade por hash
+// com a pasta de Processos não vale para ele.
+func espelhoDeRoute(repoDir, espelho string) bool {
+	nome := strings.Replace(filepath.Base(espelho), "_DAG_", "_ROUTE_", 1)
+	_, err := os.Stat(filepath.Join(repoDir, "docs", "routes", nome))
+	return err == nil
 }
 
 func upperSlug(slug string) string {

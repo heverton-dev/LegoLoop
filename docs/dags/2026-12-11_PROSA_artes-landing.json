@@ -1,13 +1,21 @@
 {
-  "titulo": "O processo artes landing explicado nó a nó",
+  "titulo": "O processo dags explicado nó a nó",
   "marca": "LegoLoop",
   "subtitulo": "Para cada um dos 3 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
   "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
-  "cabecalho_direita": "LegoLoop · Processo artes landing",
-  "clusters": {},
-  "clusters_explica": {},
+  "cabecalho_direita": "LegoLoop · Processo dags",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
   "especialistas": {},
-  "contratos_explica": {},
+  "contratos_explica": {
+    "N01ConexaoArtesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02LayersExtractIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03LayersToLandingIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
   "decisoes": [
     {
       "titulo": "Sem parada humana",
@@ -24,8 +32,7 @@
   ],
   "regras_globais": [
     "O processo tem 3 nós e nenhuma parada humana.",
-    "Cada nó grava o arquivo que declara antes de liberar o próximo: 03-producao/psd-revisado.json, 04-entrega/${DATA}_manifesto-entrega.json, ${OUT_DIR}/manifest.json, out/03_validacao.json.",
-    "Disparo do processo: manual."
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: 03-producao/psd-revisado.json, 04-entrega/${DATA}_manifesto-entrega.json, ${OUT_DIR}/manifest.json, out/03_validacao.json."
   ],
   "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
   "etapas": [

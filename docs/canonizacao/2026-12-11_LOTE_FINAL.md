@@ -29,3 +29,15 @@
 - Os espelhos v2 de 2026-11 ficam intactos para o teste `TestSchemaV2AndTriggerParity` (`internal/dag/parity_v2_test.go:246-249`).
 - Provas: `go test` dag, fechar, processo e espinha com rc=0; `fechar` dos 3 com rc=0; `espinha verificar` com rc=0.
 - Nenhum código Go mudou.
+
+## Fechamento do repositório (2026-12-12)
+
+- A paridade por hash do `fechar` não vale para espelho gerado de ROUTE (`docs/routes/<data>_ROUTE_<tema>.json`). Função `espelhoDeRoute` em `internal/fechar/fechar.go`.
+- Isso substitui a solução dos espelhos datados: os 4 espelhos datados foram removidos e os 5 espelhos v2 sobrescritos voltaram à versão de `1486248d`.
+- O `artes-landing` passou pelo `migrar-v5` (`--gravar` e `--swap`). O dossiê PDF foi regenerado a partir do DAG v5 (11 páginas) e a prosa foi refeita.
+- A etapa 6 do `fechar` só registra se as etapas 1 a 4 passarem.
+- Contadores atualizados: skills nativas 106, onda 3 com 13, gravados 60, baseline B3 com 60 v5, 60 ids e 83 legados.
+- Baselines B1 a B3 e F4 regravados: mudanças intencionais de gates dos DAGs pequenos `video-*`, do `STUDIO_DEPLOY` e do nó novo do `FABRICAR.v5`.
+- Termo proibido removido da skill `legoloop-swarm` (linha 20).
+- Provas: `go test ./...` com 104 de 104 pacotes sem falha; `gofmt` limpo; `go vet` limpo; `espinha verificar` rc=0; `fechar` dos 9 processos afetados rc=0.
+- Defeitos de DAG declarados nos dossiês e sem correção: canal-redc (n03), video-motion (n04 a n06), video-master (n01 a n05), gate do ai-motion-graphics n16. Cada um exige decisão de projeto do processo.

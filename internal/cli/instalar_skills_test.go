@@ -14,9 +14,9 @@ import (
 )
 
 func TestInstalarSkills(t *testing.T) {
-	// 0. Quantidade canônica de funções nativas (89 em 2026-12-02; 98 em 2026-12-09, com as skills filmaker, brain, compor, kraften-deploy e outras; 99 em 2026-12-11, com legoloop-dossie-pdf; 100 em 2026-12-11, com legoloop-layers-extract; 101 em 2026-12-11, com legoloop-layers-to-landing; 102 em 2026-12-11, com legoloop-github-publisher; 103 em 2026-12-11, com legoloop-video-generativo; 104 em 2026-12-11, com legoloop-artes-agnostico; 105 em 2026-12-11, com legoloop-video-tutorial). Acrescentar skill nativa exige atualizar este número.
-	if len(skills.FuncoesNativas) != 105 {
-		t.Fatalf("esperava 105 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
+	// 0. Quantidade canônica de funções nativas (89 em 2026-12-02; 98 em 2026-12-09, com as skills filmaker, brain, compor, kraften-deploy e outras; 99 em 2026-12-11, com legoloop-dossie-pdf; 100 em 2026-12-11, com legoloop-layers-extract; 101 em 2026-12-11, com legoloop-layers-to-landing; 102 em 2026-12-11, com legoloop-github-publisher; 103 em 2026-12-11, com legoloop-video-generativo; 104 em 2026-12-11, com legoloop-artes-agnostico; 105 em 2026-12-11, com legoloop-video-tutorial; 106 em 2026-12-11, com legoloop-artes-landing). Acrescentar skill nativa exige atualizar este número.
+	if len(skills.FuncoesNativas) != 106 {
+		t.Fatalf("esperava 106 funções nativas em skills.FuncoesNativas, obteve %d (%v)", len(skills.FuncoesNativas), skills.FuncoesNativas)
 	}
 	for _, nome := range []string{"legoloop-video-rea-transcrever", "legoloop-video-rea-relatorio", "legoloop-auditoria-atomica", "legoloop-diagram-design", "legoloop-matriz", "legoloop-diorama-roteiro", "legoloop-diorama-ativos", "legoloop-video-feature"} {
 		if _, err := skills.ObterSkill(nome); err != nil {
