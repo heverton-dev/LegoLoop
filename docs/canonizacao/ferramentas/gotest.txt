@@ -1,0 +1,7 @@
+ok  	github.com/heverton-dev/LegoLoop/internal/dag	0.523s
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/dag/v5/oraculo54	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/fechar	(cached)
+ok  	github.com/heverton-dev/LegoLoop/internal/processo	2.215s
+ok  	github.com/heverton-dev/LegoLoop/internal/espinha	15.907s

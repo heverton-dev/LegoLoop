@@ -21,3 +21,11 @@
 - Fora do macro: `studio-deploy`, porque os DAGs não têm artefato em comum com a landing.
 - Arquivos criados: DAG em `processos/` e `docs/dags/2026-12-11_DAG_ARTES_LANDING.json`, `skills/legoloop-artes-landing/SKILL.md`, prosa, dossiê PDF e registro em `espinha/registro.json`.
 - O `fechar` passou nas 9 etapas (`docs/reports/2026-12-11_REPORT_ARTES_LANDING.md`).
+
+## Conflito de paridade resolvido (2026-12-11)
+
+- O `auditDAGParity` escolhe o último arquivo `*_DAG_<SLUG>.json` em ordem alfabética (`internal/fechar/fechar.go:173`).
+- Os 3 espelhos novos `docs/dags/2026-12-11_DAG_{DISSECAR,DESIGN_UI,SWARM}.json` copiam `processos/`. O `fechar` lê esses arquivos.
+- Os espelhos v2 de 2026-11 ficam intactos para o teste `TestSchemaV2AndTriggerParity` (`internal/dag/parity_v2_test.go:246-249`).
+- Provas: `go test` dag, fechar, processo e espinha com rc=0; `fechar` dos 3 com rc=0; `espinha verificar` com rc=0.
+- Nenhum código Go mudou.
