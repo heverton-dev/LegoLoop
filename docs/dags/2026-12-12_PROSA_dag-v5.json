@@ -1,0 +1,236 @@
+{
+  "titulo": "O processo dag v5 explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 7 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo dag v5",
+  "clusters": {
+    "cluster_deterministic": "Deterministic"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01E01ChecarLegadoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02E02RegerarV5IR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03E03TrocarArquivoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04E04RegravarBaselinesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05E05ValidarDagIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06E06FecharProcessoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07E07TestarPacotesIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 7 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06, n07. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('out/01_legado.json') && has_pattern('out/01_legado.json', '\"exit_code\":\\s*0')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 7 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/01_legado.json, out/02_regerar.json, out/03_trocar.json, out/04_baselines.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "Conferir o legado editado em .legoloop-bak",
+      "resumo": "Conferir o legado editado em .legoloop-bak.",
+      "nos": [
+        "n01_e01_checar_legado"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "Regerar o v5 com migrar-v5",
+      "resumo": "Regerar o v5 com migrar-v5.",
+      "nos": [
+        "n02_e02_regerar_v5"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "Mover o v5 novo sobre o pipeline.dag.json",
+      "resumo": "Mover o v5 novo sobre o pipeline.dag.json.",
+      "nos": [
+        "n03_e03_trocar_arquivo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "Regravar os baselines B1 a B3",
+      "resumo": "Regravar os baselines B1 a B3.",
+      "nos": [
+        "n04_e04_regravar_baselines"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "Validar o DAG com legoloop validate",
+      "resumo": "Validar o DAG com legoloop validate.",
+      "nos": [
+        "n05_e05_validar_dag"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "Fechar o processo com legoloop fechar",
+      "resumo": "Fechar o processo com legoloop fechar.",
+      "nos": [
+        "n06_e06_fechar_processo"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "Provar com go test dos 7 pacotes",
+      "resumo": "Provar com go test dos 7 pacotes.",
+      "nos": [
+        "n07_e07_testar_pacotes"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_e01_checar_legado": {
+      "leigo": "O sistema executa este nó: Conferir o legado editado em .legoloop-bak.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/01_legado.json checar-legado --slug ${SLUG}. Lê processos/${SLUG}/.legoloop-bak/pipeline.dag.json. Grava out/01_legado.json.",
+      "aprofundando": "Este nó não depende de outro nó. O limite de tempo é de 120 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos processos/${SLUG}/.legoloop-bak/pipeline.dag.json.",
+        "sai": "Os arquivos out/01_legado.json."
+      },
+      "motor": {
+        "faz": "Conferir o legado editado em .legoloop-bak.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/01_legado.json') && has_pattern('out/01_legado.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n01_e01_checar_legado do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/01_legado.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_e02_regerar_v5": {
+      "leigo": "O sistema executa este nó: Regerar o v5 com migrar-v5.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/02_regerar.json regerar --slug ${SLUG}. Lê out/01_legado.json. Grava out/02_regerar.json.",
+      "aprofundando": "Depende de n01_e01_checar_legado. O limite de tempo é de 300 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/01_legado.json.",
+        "sai": "Os arquivos out/02_regerar.json."
+      },
+      "motor": {
+        "faz": "Regerar o v5 com migrar-v5.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/02_regerar.json') && has_pattern('out/02_regerar.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n02_e02_regerar_v5 do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/02_regerar.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_e03_trocar_arquivo": {
+      "leigo": "O sistema executa este nó: Mover o v5 novo sobre o pipeline.dag.json.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/03_trocar.json trocar --slug ${SLUG}. Lê out/02_regerar.json. Grava out/03_trocar.json.",
+      "aprofundando": "Depende de n02_e02_regerar_v5. O limite de tempo é de 120 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/02_regerar.json.",
+        "sai": "Os arquivos out/03_trocar.json."
+      },
+      "motor": {
+        "faz": "Mover o v5 novo sobre o pipeline.dag.json.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/03_trocar.json') && has_pattern('out/03_trocar.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n03_e03_trocar_arquivo do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/03_trocar.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_e04_regravar_baselines": {
+      "leigo": "O sistema executa este nó: Regravar os baselines B1 a B3.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/04_baselines.json baselines --slug ${SLUG}. Lê out/03_trocar.json. Grava out/04_baselines.json.",
+      "aprofundando": "Depende de n03_e03_trocar_arquivo. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/03_trocar.json.",
+        "sai": "Os arquivos out/04_baselines.json."
+      },
+      "motor": {
+        "faz": "Regravar os baselines B1 a B3.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/04_baselines.json') && has_pattern('out/04_baselines.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n04_e04_regravar_baselines do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/04_baselines.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_e05_validar_dag": {
+      "leigo": "O sistema executa este nó: Validar o DAG com legoloop validate.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/05_validar.json validar --slug ${SLUG}. Lê out/04_baselines.json. Grava out/05_validar.json.",
+      "aprofundando": "Depende de n04_e04_regravar_baselines. O limite de tempo é de 120 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/04_baselines.json.",
+        "sai": "Os arquivos out/05_validar.json."
+      },
+      "motor": {
+        "faz": "Validar o DAG com legoloop validate.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/05_validar.json') && has_pattern('out/05_validar.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n05_e05_validar_dag do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/05_validar.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_e06_fechar_processo": {
+      "leigo": "O sistema executa este nó: Fechar o processo com legoloop fechar.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/06_fechar.json fechar --slug ${SLUG}. Lê out/05_validar.json. Grava out/06_fechar.json.",
+      "aprofundando": "Depende de n05_e05_validar_dag. O limite de tempo é de 600 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/05_validar.json.",
+        "sai": "Os arquivos out/06_fechar.json."
+      },
+      "motor": {
+        "faz": "Fechar o processo com legoloop fechar.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/06_fechar.json') && has_pattern('out/06_fechar.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n06_e06_fechar_processo do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/06_fechar.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_e07_testar_pacotes": {
+      "leigo": "O sistema executa este nó: Provar com go test dos 7 pacotes.",
+      "como": "Executa o comando python -I skills/legoloop-dag-v5/scripts/dag_v5.py --saida out/07_testes.json testar --slug ${SLUG}. Lê out/06_fechar.json. Grava out/07_testes.json.",
+      "aprofundando": "Depende de n06_e06_fechar_processo. O limite de tempo é de 1200 segundos.",
+      "exemplo": {
+        "entra": "Os arquivos out/06_fechar.json.",
+        "sai": "Os arquivos out/07_testes.json."
+      },
+      "motor": {
+        "faz": "Provar com go test dos 7 pacotes.",
+        "onde": "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/07_testes.json') && has_pattern('out/07_testes.json', '\"exit_code\":\\s*0').",
+      "atual": "Nó n07_e07_testar_pacotes do processo, do tipo script.",
+      "atencao": [],
+      "regras": "Escreve out/07_testes.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

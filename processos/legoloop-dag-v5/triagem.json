@@ -1,0 +1,101 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-dag-v5",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-dag-v5",
+      "comandos_cli": [
+        "legoloop run processos/legoloop-dag-v5/pipeline.dag.json",
+        "/legoloop-dag-v5"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o Processo legoloop-dag-v5",
+    "etapas": [
+      "n01_e01_checar_legado",
+      "n02_e02_regerar_v5",
+      "n03_e03_trocar_arquivo",
+      "n04_e04_regravar_baselines",
+      "n05_e05_validar_dag",
+      "n06_e06_fechar_processo",
+      "n07_e07_testar_pacotes"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_e01_checar_legado",
+      "palavras_chave": [
+        "conferir legado",
+        "legado em bak",
+        "corrigir dag v5"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "checar-legado"
+    },
+    {
+      "id": "n02_e02_regerar_v5",
+      "palavras_chave": [
+        "regerar v5",
+        "migrar-v5 regravar",
+        "gerar dag v5"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "regerar"
+    },
+    {
+      "id": "n03_e03_trocar_arquivo",
+      "palavras_chave": [
+        "trocar pipeline dag",
+        "mover v5",
+        "swap do dag"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "trocar"
+    },
+    {
+      "id": "n04_e04_regravar_baselines",
+      "palavras_chave": [
+        "regravar baselines",
+        "baseline b1 b3",
+        "gravar baseline"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "baselines"
+    },
+    {
+      "id": "n05_e05_validar_dag",
+      "palavras_chave": [
+        "validar dag",
+        "legoloop validate"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "validar"
+    },
+    {
+      "id": "n06_e06_fechar_processo",
+      "palavras_chave": [
+        "fechar processo",
+        "legoloop fechar"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "fechar"
+    },
+    {
+      "id": "n07_e07_testar_pacotes",
+      "palavras_chave": [
+        "testar pacotes",
+        "go test dag",
+        "provar paridade"
+      ],
+      "slash_command": "/legoloop-dag-v5",
+      "flag_cli": "testar"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat"
+  ]
+}

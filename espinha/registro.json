@@ -437,6 +437,9 @@
       "slug": "legoloop-github-publisher"
     },
     {
+      "slug": "legoloop-dag-v5"
+    },
+    {
       "slug": "legoloop-video-generativo"
     },
     {
@@ -992,6 +995,12 @@
       "contrato": "Gravacao deterministica de commit apos verificacao de Gates",
       "motor": "internal/commit",
       "nome": "commit"
+    },
+    {
+      "camada": "espinha",
+      "contrato": "Varredura de segredos em texto puro nos transcripts, sem imprimir valores",
+      "motor": "internal/leakscan",
+      "nome": "leak-scan"
     },
     {
       "camada": "espinha",

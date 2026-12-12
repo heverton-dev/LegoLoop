@@ -1,0 +1,980 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-dag-v5-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01ChecarLegadoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02RegerarV5IR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01ChecarLegadoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03TrocarArquivoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02RegerarV5IR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04RegravarBaselinesIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03TrocarArquivoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05ValidarDagIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04RegravarBaselinesIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E06FecharProcessoIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E05ValidarDagIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07E07TestarPacotesIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06E06FecharProcessoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-12T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "$schema": "https://legoloop.dev/schemas/dag.v2.json",
+      "date": "2026-12-12",
+      "description": "Corrige um DAG v5 já migrado sem quebrar a paridade com o montador. Confere o legado editado em .legoloop-bak, regera o v5 com migrar-v5, troca o arquivo, regrava os baselines B1 a B3 e prova com validate, fechar e go test.",
+      "execution_strategy": {
+        "default_timeout_sec": 600,
+        "execution_modes": [
+          "cli",
+          "agente"
+        ],
+        "harness_support": [
+          "any"
+        ],
+        "load": "lazy",
+        "max_parallel_workers": 1,
+        "os_support": [
+          "windows",
+          "linux",
+          "macos"
+        ],
+        "requires": {
+          "class": "micro"
+        },
+        "rollback_on_failure": "abort_processo",
+        "supervision_level": "micro"
+      },
+      "id": "legoloop-dag-v5",
+      "name": "legoloop-dag-v5",
+      "node_order": [
+        "e01_checar_legado",
+        "e02_regerar_v5",
+        "e03_trocar_arquivo",
+        "e04_regravar_baselines",
+        "e05_validar_dag",
+        "e06_fechar_processo",
+        "e07_testar_pacotes"
+      ],
+      "schema_version": 2,
+      "trigger": {
+        "type": "manual"
+      },
+      "upstream_signatures": {},
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-dag-v5",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/01_legado.json",
+        "checar-legado",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "deterministic",
+      "id": "n01_e01_checar_legado",
+      "input_contracts": [],
+      "legacy_id": "e01_checar_legado",
+      "name": "Conferir o legado editado em .legoloop-bak",
+      "output_contracts": [
+        "N01E01ChecarLegadoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_legado.json') \u0026\u0026 has_pattern('out/01_legado.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/01_legado.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/01_legado.json",
+            "checar-legado",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "processos/${SLUG}/.legoloop-bak/pipeline.dag.json"
+          ],
+          "context_out": [
+            "out/01_legado.json"
+          ],
+          "depends_on": [],
+          "id": "e01_checar_legado",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 120
+          },
+          "name": "Conferir o legado editado em .legoloop-bak",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/01_legado.json",
+            "gate": "file_exists('out/01_legado.json') \u0026\u0026 has_pattern('out/01_legado.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-01",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/01_legado.json') \u0026\u0026 has_pattern('out/01_legado.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/02_regerar.json",
+        "regerar",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_e01_checar_legado"
+      ],
+      "execution_type": "deterministic",
+      "id": "n02_e02_regerar_v5",
+      "input_contracts": [
+        "N01E01ChecarLegadoIR@1.0.0"
+      ],
+      "legacy_id": "e02_regerar_v5",
+      "name": "Regerar o v5 com migrar-v5",
+      "output_contracts": [
+        "N02E02RegerarV5IR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/02_regerar.json') \u0026\u0026 has_pattern('out/02_regerar.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_regerar.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/02_regerar.json",
+            "regerar",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "out/01_legado.json"
+          ],
+          "context_out": [
+            "out/02_regerar.json"
+          ],
+          "depends_on": [
+            "e01_checar_legado"
+          ],
+          "id": "e02_regerar_v5",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 300
+          },
+          "name": "Regerar o v5 com migrar-v5",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/02_regerar.json",
+            "gate": "file_exists('out/02_regerar.json') \u0026\u0026 has_pattern('out/02_regerar.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-02",
+          "status": "PENDING",
+          "timeout_sec": 300,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/02_regerar.json') \u0026\u0026 has_pattern('out/02_regerar.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/03_trocar.json",
+        "trocar",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_e02_regerar_v5"
+      ],
+      "execution_type": "deterministic",
+      "id": "n03_e03_trocar_arquivo",
+      "input_contracts": [
+        "N02E02RegerarV5IR@1.0.0"
+      ],
+      "legacy_id": "e03_trocar_arquivo",
+      "name": "Mover o v5 novo sobre o pipeline.dag.json",
+      "output_contracts": [
+        "N03E03TrocarArquivoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_trocar.json') \u0026\u0026 has_pattern('out/03_trocar.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_trocar.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/03_trocar.json",
+            "trocar",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "out/02_regerar.json"
+          ],
+          "context_out": [
+            "out/03_trocar.json"
+          ],
+          "depends_on": [
+            "e02_regerar_v5"
+          ],
+          "id": "e03_trocar_arquivo",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 120
+          },
+          "name": "Mover o v5 novo sobre o pipeline.dag.json",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_trocar.json",
+            "gate": "file_exists('out/03_trocar.json') \u0026\u0026 has_pattern('out/03_trocar.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-03",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/03_trocar.json') \u0026\u0026 has_pattern('out/03_trocar.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/04_baselines.json",
+        "baselines",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n03_e03_trocar_arquivo"
+      ],
+      "execution_type": "deterministic",
+      "id": "n04_e04_regravar_baselines",
+      "input_contracts": [
+        "N03E03TrocarArquivoIR@1.0.0"
+      ],
+      "legacy_id": "e04_regravar_baselines",
+      "name": "Regravar os baselines B1 a B3",
+      "output_contracts": [
+        "N04E04RegravarBaselinesIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_baselines.json') \u0026\u0026 has_pattern('out/04_baselines.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_baselines.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/04_baselines.json",
+            "baselines",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "out/03_trocar.json"
+          ],
+          "context_out": [
+            "out/04_baselines.json"
+          ],
+          "depends_on": [
+            "e03_trocar_arquivo"
+          ],
+          "id": "e04_regravar_baselines",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Regravar os baselines B1 a B3",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_baselines.json",
+            "gate": "file_exists('out/04_baselines.json') \u0026\u0026 has_pattern('out/04_baselines.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-04",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/04_baselines.json') \u0026\u0026 has_pattern('out/04_baselines.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/05_validar.json",
+        "validar",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n04_e04_regravar_baselines"
+      ],
+      "execution_type": "deterministic",
+      "id": "n05_e05_validar_dag",
+      "input_contracts": [
+        "N04E04RegravarBaselinesIR@1.0.0"
+      ],
+      "legacy_id": "e05_validar_dag",
+      "name": "Validar o DAG com legoloop validate",
+      "output_contracts": [
+        "N05E05ValidarDagIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/05_validar.json') \u0026\u0026 has_pattern('out/05_validar.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/05_validar.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/05_validar.json",
+            "validar",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "out/04_baselines.json"
+          ],
+          "context_out": [
+            "out/05_validar.json"
+          ],
+          "depends_on": [
+            "e04_regravar_baselines"
+          ],
+          "id": "e05_validar_dag",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 120
+          },
+          "name": "Validar o DAG com legoloop validate",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/05_validar.json",
+            "gate": "file_exists('out/05_validar.json') \u0026\u0026 has_pattern('out/05_validar.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-05",
+          "status": "PENDING",
+          "timeout_sec": 120,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/05_validar.json') \u0026\u0026 has_pattern('out/05_validar.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/06_fechar.json",
+        "fechar",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_e05_validar_dag"
+      ],
+      "execution_type": "deterministic",
+      "id": "n06_e06_fechar_processo",
+      "input_contracts": [
+        "N05E05ValidarDagIR@1.0.0"
+      ],
+      "legacy_id": "e06_fechar_processo",
+      "name": "Fechar o processo com legoloop fechar",
+      "output_contracts": [
+        "N06E06FecharProcessoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_fechar.json') \u0026\u0026 has_pattern('out/06_fechar.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_fechar.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/06_fechar.json",
+            "fechar",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "out/05_validar.json"
+          ],
+          "context_out": [
+            "out/06_fechar.json"
+          ],
+          "depends_on": [
+            "e05_validar_dag"
+          ],
+          "id": "e06_fechar_processo",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 600
+          },
+          "name": "Fechar o processo com legoloop fechar",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_fechar.json",
+            "gate": "file_exists('out/06_fechar.json') \u0026\u0026 has_pattern('out/06_fechar.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-06",
+          "status": "PENDING",
+          "timeout_sec": 600,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/06_fechar.json') \u0026\u0026 has_pattern('out/06_fechar.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "command": [
+        "uv",
+        "run",
+        "python",
+        "-I",
+        "skills/legoloop-dag-v5/scripts/dag_v5.py",
+        "--saida",
+        "out/07_testes.json",
+        "testar",
+        "--slug",
+        "${SLUG}"
+      ],
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_e06_fechar_processo"
+      ],
+      "execution_type": "deterministic",
+      "id": "n07_e07_testar_pacotes",
+      "input_contracts": [
+        "N06E06FecharProcessoIR@1.0.0"
+      ],
+      "legacy_id": "e07_testar_pacotes",
+      "name": "Provar com go test dos 7 pacotes",
+      "output_contracts": [
+        "N07E07TestarPacotesIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/07_testes.json') \u0026\u0026 has_pattern('out/07_testes.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/07_testes.json",
+        "legacy_node": {
+          "command": [
+            "uv",
+            "run",
+            "python",
+            "-I",
+            "skills/legoloop-dag-v5/scripts/dag_v5.py",
+            "--saida",
+            "out/07_testes.json",
+            "testar",
+            "--slug",
+            "${SLUG}"
+          ],
+          "context_in": [
+            "out/06_fechar.json"
+          ],
+          "context_out": [
+            "out/07_testes.json"
+          ],
+          "depends_on": [
+            "e06_fechar_processo"
+          ],
+          "id": "e07_testar_pacotes",
+          "isolation": {
+            "write_boundary": "strict"
+          },
+          "limits": {
+            "max_attempts": 1,
+            "timeout_seconds": 1200
+          },
+          "name": "Provar com go test dos 7 pacotes",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/07_testes.json",
+            "gate": "file_exists('out/07_testes.json') \u0026\u0026 has_pattern('out/07_testes.json', '\"exit_code\":\\s*0')"
+          },
+          "ref": "skills/legoloop-dag-v5",
+          "rollback_strategy": "stash_changes",
+          "routing": {
+            "effort": "low",
+            "harness": "local",
+            "mode": "manual",
+            "model": "script/deterministico",
+            "via": "oficial"
+          },
+          "spec_ref": "DV5-07",
+          "status": "PENDING",
+          "timeout_sec": 1200,
+          "tooling": {
+            "runtime": "legoloop"
+          },
+          "type": "script",
+          "verification": {
+            "gate": "file_exists('out/07_testes.json') \u0026\u0026 has_pattern('out/07_testes.json', '\"exit_code\":\\s*0')"
+          }
+        },
+        "script_ref": "skills/legoloop-dag-v5",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 7 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 7 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Corrige um DAG v5 já migrado sem quebrar a paridade com o montador. Confere o legado editado em .legoloop-bak, regera o v5 com migrar-v5, troca o arquivo, regrava os baselines B1 a B3 e prova com validate, fechar e go test."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n07_e07_testar_pacotes"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}

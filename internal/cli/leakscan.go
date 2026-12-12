@@ -36,7 +36,10 @@ func cmdLeakScan(_ context.Context, args []string, d Deps) int {
 	if *jsonOut {
 		enc := json.NewEncoder(d.Stdout)
 		enc.SetIndent("", "  ")
-		_ = enc.Encode(achados)
+		if err := enc.Encode(achados); err != nil {
+			fmt.Fprintf(d.Stderr, "erro: %v\n", err)
+			return 1
+		}
 	} else {
 		for _, a := range achados {
 			fmt.Fprintf(d.Stdout, "%s (%d bytes)\n", a.Caminho, a.Bytes)

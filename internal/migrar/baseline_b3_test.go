@@ -164,14 +164,14 @@ func TestBaselineB3AceitaBackupNumerado(t *testing.T) {
 }
 
 // TestBaselineB3CobreOsCinquentaEDois garante a cobertura do ciclo 4: 52 v5, 52 ids,
-// os 75 legados e o estado do piloto. Baseline regravado em 2026-12-11 (canonização): 60 v5, 60 ids e 83 legados.
+// os 75 legados e o estado do piloto. Baseline regravado em 2026-12-12 (legoloop-dag-v5): 61 v5, 61 ids e 84 legados.
 func TestBaselineB3CobreOsCinquentaEDois(t *testing.T) {
 	b, err := os.ReadFile(arquivoBaselineB3)
 	if err != nil {
 		t.Fatalf("baseline ausente: %v", err)
 	}
 	dag, ids := "pipe"+"line.dag.v5.json", "ids.v5.json"
-	quer := map[string]int{dag: 60, ids: 60, "pipe" + "line.dag.json": 83}
+	quer := map[string]int{dag: 61, ids: 61, "pipe" + "line.dag.json": 84}
 	for sufixo, n := range quer {
 		if got := contarSufixo(string(b), sufixo); got != n {
 			t.Errorf("baseline tem %d linhas de %s, esperado %d", got, sufixo, n)

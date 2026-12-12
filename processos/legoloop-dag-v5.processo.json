@@ -1,0 +1,16 @@
+{
+  "nome": "legoloop-dag-v5",
+  "versao": "1.0.0",
+  "natureza": "build",
+  "objetivo": "Corrigir um DAG v5 já migrado sem quebrar a paridade com o montador. Confere o legado editado em .legoloop-bak, regera o v5 com migrar-v5, troca o arquivo, regrava os baselines B1 a B3 e prova com validate, fechar e go test.",
+  "criado_em": "2026-12-12T12:00:00.0000000Z",
+  "etapas": [
+    {"id": "e01_checar_legado", "titulo": "Conferir o legado editado em .legoloop-bak", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["processos/${SLUG}/.legoloop-bak/pipeline.dag.json"], "produz": {"caminho": "out/01_legado.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/01_legado.json') && has_pattern('out/01_legado.json', '\"exit_code\":\\s*0')", "depende": []},
+    {"id": "e02_regerar_v5", "titulo": "Regerar o v5 com migrar-v5", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["out/01_legado.json"], "produz": {"caminho": "out/02_regerar.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/02_regerar.json') && has_pattern('out/02_regerar.json', '\"exit_code\":\\s*0')", "depende": ["e01_checar_legado"]},
+    {"id": "e03_trocar_arquivo", "titulo": "Mover o v5 novo sobre o pipeline.dag.json", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["out/02_regerar.json"], "produz": {"caminho": "out/03_trocar.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/03_trocar.json') && has_pattern('out/03_trocar.json', '\"exit_code\":\\s*0')", "depende": ["e02_regerar_v5"]},
+    {"id": "e04_regravar_baselines", "titulo": "Regravar os baselines B1 a B3", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["out/03_trocar.json"], "produz": {"caminho": "out/04_baselines.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/04_baselines.json') && has_pattern('out/04_baselines.json', '\"exit_code\":\\s*0')", "depende": ["e03_trocar_arquivo"]},
+    {"id": "e05_validar_dag", "titulo": "Validar o DAG com legoloop validate", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["out/04_baselines.json"], "produz": {"caminho": "out/05_validar.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/05_validar.json') && has_pattern('out/05_validar.json', '\"exit_code\":\\s*0')", "depende": ["e04_regravar_baselines"]},
+    {"id": "e06_fechar_processo", "titulo": "Fechar o processo com legoloop fechar", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["out/05_validar.json"], "produz": {"caminho": "out/06_fechar.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/06_fechar.json') && has_pattern('out/06_fechar.json', '\"exit_code\":\\s*0')", "depende": ["e05_validar_dag"]},
+    {"id": "e07_testar_pacotes", "titulo": "Provar com go test dos 7 pacotes", "tipo": "script", "peca": "legoloop-dag-v5", "consome": ["out/06_fechar.json"], "produz": {"caminho": "out/07_testes.json", "tipo": "json", "promete": true}, "gate": "file_exists('out/07_testes.json') && has_pattern('out/07_testes.json', '\"exit_code\":\\s*0')", "depende": ["e06_fechar_processo"]}
+  ]
+}

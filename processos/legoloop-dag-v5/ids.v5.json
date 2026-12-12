@@ -1,0 +1,30 @@
+[
+  {
+    "legacy_id": "e01_checar_legado",
+    "id": "n01_e01_checar_legado"
+  },
+  {
+    "legacy_id": "e02_regerar_v5",
+    "id": "n02_e02_regerar_v5"
+  },
+  {
+    "legacy_id": "e03_trocar_arquivo",
+    "id": "n03_e03_trocar_arquivo"
+  },
+  {
+    "legacy_id": "e04_regravar_baselines",
+    "id": "n04_e04_regravar_baselines"
+  },
+  {
+    "legacy_id": "e05_validar_dag",
+    "id": "n05_e05_validar_dag"
+  },
+  {
+    "legacy_id": "e06_fechar_processo",
+    "id": "n06_e06_fechar_processo"
+  },
+  {
+    "legacy_id": "e07_testar_pacotes",
+    "id": "n07_e07_testar_pacotes"
+  }
+]
