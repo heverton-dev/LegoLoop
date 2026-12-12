@@ -165,7 +165,7 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"dissecar": cmdDissecar,
 		"refinar":  cmdRefinar, "remover": cmdRemover, "renomear": cmdRenomear, "compor": cmdCompor, "forjar": cmdForjar, "instalar": cmdInstalar, "atualizar": cmdAtualizar, "instalar-skills": cmdInstalarSkills, "skills-custo": cmdSkillsCusto, "skills-migrar": cmdSkillsMigrar,
 		"stept": cmdStept, "sync-harnesses": cmdSyncHarnesses, "mcp-router": cmdMcpRouter, "mcp-registry": cmdMcpRegistry, "bootstrap": cmdBootstrap,
-		"legopress": cmdLegoPress, "video-motion": cmdVideoMotion, "video-rea": cmdVideoRea, "fechar": cmdFechar, "commit": cmdCommit,
+		"legopress": cmdLegoPress, "video-motion": cmdVideoMotion, "video-rea": cmdVideoRea, "fechar": cmdFechar, "commit": cmdCommit, "leak-scan": cmdLeakScan,
 		"rota": cmdRota, "homologar": cmdHomologar, "canal": cmdCanal, "cartoon-shorts": cmdCartoonShorts, "legoloop-cartoon-shorts": cmdCartoonShorts,
 		"progresso": cmdProgresso, "swarm": cmdSwarm, "web-qa": cmdWebQA, "sessoes": cmdSessoes, "anticorpos": cmdAnticorpos, "graduacao": cmdGraduacao, "espinha": cmdEspinha, "dag-v5": cmdDagV5, "dag": cmdDag,
 		"video-roteiro": cmdDioramaRoteiro, "video-ativos": cmdDioramaAtivos, "video-render": cmdVideoRender, "video-distribuicao": cmdVideoDistribuicao, "video-inventario": cmdVideoInventario, "video-animado": cmdVideoAnimado,
