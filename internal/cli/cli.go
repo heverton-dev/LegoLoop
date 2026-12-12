@@ -144,6 +144,7 @@ Comandos:
   kraften-deploy --zip PACOTE.zip --app ID --subdominio SUB --alvo HOST [opções]  alias depreciado de studio-deploy
   studio-deploy  --env ARQ --zip PACOTE.zip [opções]                              deploy universal via Dockerfile + Swarm, .env seguro e GitHub satélite
   commit [-m MSG] [--no-push] [--no-gate] [--no-instalar] [--no-cofre] [--dry-run]            commit, push, rebuild, troca do binário do PATH (o antigo vira .old) e skills no Cofre
+  leak-scan [--json] [PASTA...]                                                   varre transcripts em busca de segredos em texto puro, sem imprimir valores (exit 1 se achar)
   studio-audit <uiux|ciber|estresse> --dest DIR --slug SLUG [--zip ARQ]           três auditorias do pacote; reprovada grava CORRECOES_<slug>.md
   studio-catalogo registrar --slug SLUG --dest DIR [--catalogo ARQ]               registra o app aprovado em pacotes/CATALOGO_SUITE.json (sem tocar o Launcher)
   studio-caderno <gerar|validar|aprovar> --slug SLUG [--onda NOME] [--por NOME]   antes do deploy (o deploy exige o caderno aprovado): docs/caderno-auditoria.html com prints reais, métricas e prompt de iteração
