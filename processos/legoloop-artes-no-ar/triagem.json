@@ -1,0 +1,62 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-artes-no-ar",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-artes-no-ar",
+      "comandos_cli": [
+        "legoloop legoloop-artes-no-ar"
+      ],
+      "artefatos_ativos": [
+        "out/06_gauntlet.json",
+        "out/02_aprovacao_pacote.json",
+        "DEPLOY_RECEIPT.json"
+      ],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificacao para o Processo legoloop-artes-no-ar",
+    "etapas": [
+      "n01_artes_landing",
+      "n02_aprovar_pacote",
+      "n03_studio_deploy"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_artes_landing",
+      "palavras_chave": [
+        "campanha de artes até a landing",
+        "artes para landing",
+        "landing da campanha"
+      ],
+      "slash_command": "/legoloop-artes-no-ar-n01_artes_landing",
+      "flag_cli": "--etapa n01_artes_landing"
+    },
+    {
+      "id": "n02_aprovar_pacote",
+      "palavras_chave": [
+        "aprovar pacote",
+        "aprovar zip",
+        "conferir env"
+      ],
+      "slash_command": "/legoloop-artes-no-ar-n02_aprovar_pacote",
+      "flag_cli": "--etapa n02_aprovar_pacote"
+    },
+    {
+      "id": "n03_studio_deploy",
+      "palavras_chave": [
+        "publicar landing",
+        "deploy da landing",
+        "landing no ar"
+      ],
+      "slash_command": "/legoloop-artes-no-ar-n03_studio_deploy",
+      "flag_cli": "--etapa n03_studio_deploy"
+    }
+  ],
+  "pontos_entrada": [
+    "cli:legoloop legoloop-artes-no-ar",
+    "chat:/legoloop-artes-no-ar"
+  ]
+}

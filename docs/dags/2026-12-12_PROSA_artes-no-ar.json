@@ -1,0 +1,126 @@
+{
+  "titulo": "O processo artes no ar explicado nó a nó",
+  "marca": "LegoLoop",
+  "subtitulo": "Para cada um dos 3 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
+  "cabecalho_direita": "LegoLoop · Processo artes no ar",
+  "clusters": {
+    "cluster_deterministic": "Deterministic",
+    "cluster_human": "Human"
+  },
+  "clusters_explica": {
+    "cluster_deterministic": "Execução determinística sem LLM.",
+    "cluster_human": "Aprovação humana com hash fixado."
+  },
+  "especialistas": {},
+  "contratos_explica": {
+    "N01ArtesLandingIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02AprovarPacoteIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03StudioDeployIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
+  },
+  "decisoes": [
+    {
+      "titulo": "Aprovação humana no nó n02",
+      "texto": "O processo para neste nó e espera a resposta de uma pessoa. Só depois dela rodam: n03."
+    },
+    {
+      "titulo": "Ordem fixa",
+      "texto": "Os 3 nós rodam em sequência, na ordem n01, n02, n03. Cada nó espera o anterior terminar."
+    },
+    {
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('out/06_gauntlet.json')."
+    }
+  ],
+  "regras_globais": [
+    "O processo tem 3 nós e 1 parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/06_gauntlet.json, ${ZIP}, out/02_aprovacao_pacote.json, DEPLOY_RECEIPT.json."
+  ],
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
+  "etapas": [
+    {
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "P1: Subprocesso legoloop-artes-landing (campanha de artes at",
+      "resumo": "P1: Subprocesso legoloop-artes-landing (campanha de artes até a landing).",
+      "nos": [
+        "n01_artes_landing"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "P2: Aprovação humana do pacote zip e do .env",
+      "resumo": "P2: Aprovação humana do pacote zip e do .env.",
+      "nos": [
+        "n02_aprovar_pacote"
+      ]
+    },
+    {
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "P3: Subprocesso legoloop-studio-deploy (landing no ar)",
+      "resumo": "P3: Subprocesso legoloop-studio-deploy (landing no ar).",
+      "nos": [
+        "n03_studio_deploy"
+      ]
+    }
+  ],
+  "nos": {
+    "n01_artes_landing": {
+      "leigo": "O sistema executa este nó: P1: Subprocesso legoloop-artes-landing (campanha de artes até a landing).",
+      "como": "Executa a referência legoloop-artes-landing. Grava out/06_gauntlet.json, ${ZIP}.",
+      "aprofundando": "Este nó não depende de outro nó.",
+      "exemplo": {
+        "entra": "Nenhum arquivo de entrada declarado.",
+        "sai": "Os arquivos out/06_gauntlet.json, ${ZIP}."
+      },
+      "motor": {
+        "faz": "P1: Subprocesso legoloop-artes-landing (campanha de artes até a landing).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/06_gauntlet.json').",
+      "atual": "Nó n01_artes_landing do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/06_gauntlet.json, ${ZIP}.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_aprovar_pacote": {
+      "leigo": "Uma pessoa decide neste nó: P2: Aprovação humana do pacote zip e do .env.",
+      "como": "O processo para e espera a resposta da pessoa. A pergunta é: Aprova o deploy do zip informado em ${ZIP}, com o .env conferido por studio-deploy --conferir?",
+      "aprofundando": "Depende de n01_artes_landing.",
+      "exemplo": {
+        "entra": "Os arquivos out/06_gauntlet.json, ${ZIP}.",
+        "sai": "Os arquivos out/02_aprovacao_pacote.json."
+      },
+      "motor": {
+        "faz": "Pergunta à pessoa e registra a decisão.",
+        "onde": "Conversa com o usuário no harness.",
+        "como": "Parada obrigatória do tipo stop_gate."
+      },
+      "gate": "A pessoa responde sim à pergunta do nó.",
+      "atual": "Nó n02_aprovar_pacote do processo, do tipo stop_gate.",
+      "atencao": [],
+      "regras": "Escreve out/02_aprovacao_pacote.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_studio_deploy": {
+      "leigo": "O sistema executa este nó: P3: Subprocesso legoloop-studio-deploy (landing no ar).",
+      "como": "Executa a referência legoloop-studio-deploy. Lê out/02_aprovacao_pacote.json, ${ZIP}, ${ENV_PATH}. Grava DEPLOY_RECEIPT.json.",
+      "aprofundando": "Depende de n02_aprovar_pacote.",
+      "exemplo": {
+        "entra": "Os arquivos out/02_aprovacao_pacote.json, ${ZIP}, ${ENV_PATH}.",
+        "sai": "Os arquivos DEPLOY_RECEIPT.json."
+      },
+      "motor": {
+        "faz": "P3: Subprocesso legoloop-studio-deploy (landing no ar).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('DEPLOY_RECEIPT.json').",
+      "atual": "Nó n03_studio_deploy do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve DEPLOY_RECEIPT.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
+}

@@ -869,3 +869,5 @@ Documentos: `docs/{intents,specs,plans,routes}/2026-11-03_*_LEGOLOOP_FABRICAR.*`
 * **Processo Canonizado `legoloop-artes-landing` (2026-12-11):** `skills/legoloop-artes-landing/SKILL.md` · `docs/reports/`
 
 * **Processo Canonizado `legoloop-dag-v5` (2026-12-12):** `skills/legoloop-dag-v5/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-artes-no-ar` (2026-12-12):** `skills/legoloop-artes-no-ar/SKILL.md` · `docs/reports/`

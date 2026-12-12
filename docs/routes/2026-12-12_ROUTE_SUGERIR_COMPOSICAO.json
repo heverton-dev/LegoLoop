@@ -1,0 +1,330 @@
+{
+  "$schema": "https://legoloop.dev/schemas/route.v2.json",
+  "schema_version": 2,
+  "template_version": "2.2.0",
+  "name": "legoloop-sugerir-composicao",
+  "version": "1.0.0",
+  "date": "2026-12-12",
+  "session_id": "4881b19b-1452-4c64-a814-8f7d4868f31e",
+  "intent_ref": "docs/intents/2026-12-12_INTENT_SUGERIR_COMPOSICAO.md",
+  "spec_ref": "docs/specs/2026-12-12_SPEC_SUGERIR_COMPOSICAO.md",
+  "plan_ref": "docs/plans/2026-12-12_PLAN_SUGERIR_COMPOSICAO.md",
+  "initiative_ref": "I-SUGERIR-COMPOSICAO",
+  "upstream_signatures": {
+    "intent": {
+      "path": "docs/intents/2026-12-12_INTENT_SUGERIR_COMPOSICAO.md",
+      "sha256": "1f8cbc8cd6f859835ac522ff175729c110273ea8c168f6172c944192b1de3441"
+    },
+    "spec": {
+      "path": "docs/specs/2026-12-12_SPEC_SUGERIR_COMPOSICAO.md",
+      "sha256": "ec1713839b9a1a1012b7fc3b6524c406cbd99e2ec6820e663172ff210d55ef44"
+    },
+    "plan": {
+      "path": "docs/plans/2026-12-12_PLAN_SUGERIR_COMPOSICAO.md",
+      "sha256": "d8a02d42571262a6bf3e3fb4cec8d751689c97ee9ac99f8c0c9ee1fc7351750f"
+    }
+  },
+  "execution_strategy": {
+    "supervision_level": "micro",
+    "concurrency": {
+      "mode": "hybrid",
+      "max_parallel_subagents": 2,
+      "harness_capability": "subagent_cli_isolated",
+      "rate_limit_throttle_ms": 500
+    },
+    "default_isolation": {
+      "workspace": "local",
+      "executor": "orchestrix_hermetic",
+      "subagents_allowed": false
+    },
+    "max_parallel_workers": 2,
+    "tdd_enforced": true,
+    "default_timeout_sec": 180,
+    "rollback_on_failure": "abort_processo",
+    "rollback_policy": {
+      "action": "abort_and_pause",
+      "git_strategy": "checkpoint_commit",
+      "preserve_artifacts": true,
+      "commit_on_node_pass": true
+    }
+  },
+  "nodes": [
+    {
+      "id": "TICK-01.1",
+      "initiative_id": "I-SUGERIR-COMPOSICAO",
+      "epic_id": "E01",
+      "label": "Contratos, validação, sanitização e nota 0-10",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": [],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "t-codigo-128k",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/suggest/suggest.go",
+          "internal/reputation/scorer.go",
+          "internal/combo/combo.go"
+        ],
+        "spec_anchor": "docs/specs/2026-12-12_SPEC_SUGERIR_COMPOSICAO.md#AC-E01.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.1,AC-E01.4,AC-NF.1",
+      "test_target": "internal/suggest/composicao_test.go:TestPedidoValidacaoENota",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/suggest/composicao.go",
+          "internal/suggest/composicao_test.go"
+        ],
+        "verify": [
+          ["go", "test", "-count=1", "-v", "./internal/suggest/..."]
+        ],
+        "gate": "exit_code == 0 && file_exists('internal/suggest/composicao.go') && file_exists('internal/suggest/composicao_test.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-01.2",
+      "initiative_id": "I-SUGERIR-COMPOSICAO",
+      "epic_id": "E01",
+      "label": "Descoberta geral, filtro por tema e deduplicação",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": ["TICK-01.1"],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "t-codigo-128k",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/suggest/composicao.go",
+          "internal/matriz/vocab.go",
+          "internal/matriz/rank.go",
+          "internal/listar"
+        ],
+        "spec_anchor": "docs/specs/2026-12-12_SPEC_SUGERIR_COMPOSICAO.md#AC-E01.2",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E01.2,AC-E01.3",
+      "test_target": "internal/suggest/composicao_test.go:TestSugerirComposicoesModosEDeduplicacao",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/suggest/composicao.go",
+          "internal/suggest/composicao_test.go"
+        ],
+        "verify": [
+          ["go", "test", "-count=1", "-v", "./internal/suggest/..."]
+        ],
+        "gate": "exit_code == 0"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-02.1",
+      "initiative_id": "I-SUGERIR-COMPOSICAO",
+      "epic_id": "E02",
+      "label": "CLI sugerir-composicao, escolha numerada e execução encadeada",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "tdd_red_green",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 16000,
+        "max_output_tokens": 600
+      },
+      "depends_on": ["TICK-01.2"],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "t-codigo-128k",
+        "effort": "high",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/cli",
+          "internal/suggest/composicao.go",
+          "internal/fabricar",
+          "internal/compor"
+        ],
+        "spec_anchor": "docs/specs/2026-12-12_SPEC_SUGERIR_COMPOSICAO.md#AC-E02.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.1,AC-E02.2",
+      "test_target": "internal/cli/sugerir_composicao_test.go:TestCLISugerirComposicaoEscolhaECanonizacao",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "internal/cli/sugerir_composicao.go",
+          "internal/cli/sugerir_composicao_test.go"
+        ],
+        "verify": [
+          ["go", "test", "-count=1", "-v", "./internal/cli/..."]
+        ],
+        "gate": "exit_code == 0 && file_exists('internal/cli/sugerir_composicao.go')"
+      },
+      "telemetry": null
+    },
+    {
+      "id": "TICK-02.2",
+      "initiative_id": "I-SUGERIR-COMPOSICAO",
+      "epic_id": "E02",
+      "label": "Canonização do processo legoloop-sugerir-composicao e gate global",
+      "nature": "micro",
+      "extreme": false,
+      "class_rule": "nature=micro",
+      "type": "unit_no",
+      "ref": null,
+      "status": "PENDING",
+      "execution_mode": "sequential",
+      "isolation": {
+        "workspace": "local",
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "write_boundary": "strict"
+      },
+      "timeout_sec": 180,
+      "retry_policy": {
+        "max_retries": 1,
+        "backoff_ms": 1000,
+        "fallback_model_on_retry": true
+      },
+      "token_budget": {
+        "max_input_tokens": 12000,
+        "max_output_tokens": 400
+      },
+      "depends_on": ["TICK-02.1"],
+      "routing": {
+        "mode": "suggested",
+        "harness": "9router",
+        "model": "t-chat-128k",
+        "effort": "low",
+        "fallback": {
+          "harness": "antigravity",
+          "model": "flash"
+        }
+      },
+      "tooling": {
+        "runtime": "legoloop",
+        "mcps_required": false,
+        "mcps_allowed": []
+      },
+      "inputs": {
+        "source_files": [
+          "internal/cli/sugerir_composicao.go",
+          "processos/legoloop-canonizar.processo.json"
+        ],
+        "spec_anchor": "docs/specs/2026-12-12_SPEC_SUGERIR_COMPOSICAO.md#AC-NF.1",
+        "context_artifacts": []
+      },
+      "spec_ref": "AC-E02.1,AC-NF.1",
+      "test_target": "go test -count=1 ./...",
+      "defects": [],
+      "rollback_strategy": "stash_changes",
+      "output": {
+        "artifacts": [
+          "processos/legoloop-sugerir-composicao",
+          "bin/legoloop.exe"
+        ],
+        "verify": [
+          ["go", "build", "-o", "bin/legoloop.exe", "./cmd/legoloop"]
+        ],
+        "gate": "exit_code == 0 && file_exists('bin/legoloop.exe')"
+      },
+      "telemetry": null
+    }
+  ]
+}

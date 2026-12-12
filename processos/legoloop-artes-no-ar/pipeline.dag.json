@@ -1,0 +1,390 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_deterministic": {
+      "authorized_tools": [
+        "script_runner"
+      ],
+      "execution_mode": "deterministic_only",
+      "lead_agent": "deterministic_runner",
+      "role": "Execução determinística sem LLM",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    },
+    "cluster_human": {
+      "authorized_tools": [
+        "approval_console"
+      ],
+      "execution_mode": "human_gated",
+      "lead_agent": "human_approver",
+      "role": "Aprovação humana com hash fixado",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-artes-no-ar-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01ArtesLandingIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02AprovarPacoteIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01ArtesLandingIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03StudioDeployIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02AprovarPacoteIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "1970-01-01T00:00:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "desconhecida",
+    "legacy": {
+      "description": "Megaprocesso composto: a campanha de artes vira landing page (legoloop-artes-landing), a pessoa aprova o pacote zip e o .env, e a landing vai ao ar (legoloop-studio-deploy).",
+      "entradas": [
+        {
+          "artefato": "out/06_gauntlet.json",
+          "comando": "legoloop-artes-landing",
+          "produzido_por": "legoloop-artes-landing"
+        },
+        {
+          "artefato": "${ZIP}",
+          "comando": "legoloop-studio-deploy",
+          "produzido_por": "legoloop-artes-landing"
+        }
+      ],
+      "id": "legoloop-artes-no-ar",
+      "name": "legoloop-artes-no-ar",
+      "node_order": [
+        "n01_artes_landing",
+        "n02_aprovar_pacote",
+        "n03_studio_deploy"
+      ],
+      "trigger": {
+        "type": "manual"
+      },
+      "version": "1.0.0"
+    },
+    "legacy_name": "legoloop-artes-no-ar",
+    "legacy_version": "1.0.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [],
+      "execution_type": "subprocess_call",
+      "id": "n01_artes_landing",
+      "input_contracts": [],
+      "legacy_id": "n01_artes_landing",
+      "name": "P1: Subprocesso legoloop-artes-landing (campanha de artes até a landing)",
+      "output_contracts": [
+        "N01ArtesLandingIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_gauntlet.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_gauntlet.json",
+        "legacy_node": {
+          "context_in": [],
+          "context_out": [
+            "out/06_gauntlet.json",
+            "${ZIP}"
+          ],
+          "id": "n01_artes_landing",
+          "name": "P1: Subprocesso legoloop-artes-landing (campanha de artes até a landing)",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_gauntlet.json",
+            "gate": "file_exists('out/06_gauntlet.json')"
+          },
+          "ref": "legoloop-artes-landing",
+          "routing": {
+            "mode": "manual",
+            "model": "sonnet"
+          },
+          "type": "subprocesso"
+        },
+        "script_ref": "legoloop-artes-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_human",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n01_artes_landing"
+      ],
+      "execution_type": "human_in_the_loop",
+      "hash_pinned": true,
+      "id": "n02_aprovar_pacote",
+      "input_contracts": [
+        "N01ArtesLandingIR@1.0.0"
+      ],
+      "legacy_id": "n02_aprovar_pacote",
+      "name": "P2: Aprovação humana do pacote zip e do .env",
+      "output_contracts": [
+        "N02AprovarPacoteIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova o deploy do zip informado em ${ZIP}, com o .env conferido por studio-deploy --conferir?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/02_aprovacao_pacote.json",
+        "legacy_node": {
+          "context_in": [
+            "out/06_gauntlet.json",
+            "${ZIP}"
+          ],
+          "context_out": [
+            "out/02_aprovacao_pacote.json"
+          ],
+          "depends_on": [
+            "n01_artes_landing"
+          ],
+          "id": "n02_aprovar_pacote",
+          "name": "P2: Aprovação humana do pacote zip e do .env",
+          "nature": "nano",
+          "output": {
+            "artifact": "out/02_aprovacao_pacote.json",
+            "gate": "prompt('Aprova o deploy do zip informado em ${ZIP}, com o .env conferido por studio-deploy --conferir?')"
+          },
+          "ref": "skills/legoloop-artes-no-ar",
+          "routing": {
+            "mode": "manual",
+            "model": "humano"
+          },
+          "type": "stop_gate"
+        },
+        "script_ref": "skills/legoloop-artes-no-ar",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n02_aprovar_pacote"
+      ],
+      "execution_type": "subprocess_call",
+      "id": "n03_studio_deploy",
+      "input_contracts": [
+        "N02AprovarPacoteIR@1.0.0"
+      ],
+      "legacy_id": "n03_studio_deploy",
+      "name": "P3: Subprocesso legoloop-studio-deploy (landing no ar)",
+      "output_contracts": [
+        "N03StudioDeployIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('DEPLOY_RECEIPT.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "DEPLOY_RECEIPT.json",
+        "legacy_node": {
+          "context_in": [
+            "out/02_aprovacao_pacote.json",
+            "${ZIP}",
+            "${ENV_PATH}"
+          ],
+          "context_out": [
+            "DEPLOY_RECEIPT.json"
+          ],
+          "depends_on": [
+            "n02_aprovar_pacote"
+          ],
+          "id": "n03_studio_deploy",
+          "name": "P3: Subprocesso legoloop-studio-deploy (landing no ar)",
+          "nature": "micro",
+          "output": {
+            "artifact": "DEPLOY_RECEIPT.json",
+            "gate": "file_exists('DEPLOY_RECEIPT.json')"
+          },
+          "ref": "legoloop-studio-deploy",
+          "routing": {
+            "mode": "manual",
+            "model": "sonnet"
+          },
+          "type": "subprocesso"
+        },
+        "script_ref": "legoloop-studio-deploy",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 3 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 3 ondas.",
+    "complexity_tier": "micro",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": true,
+    "requires_independent_qa": false,
+    "source_process_summary": "Megaprocesso composto: a campanha de artes vira landing page (legoloop-artes-landing), a pessoa aprova o pacote zip e o .env, e a landing vai ao ar (legoloop-studio-deploy)."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n03_studio_deploy"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}
