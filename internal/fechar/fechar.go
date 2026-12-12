@@ -87,9 +87,18 @@ func executarEtapas(ctx context.Context, d *Deps, slug, canon, sessaoID string, 
 		return fecharDAG(d, slug, canon, sessaoID, dry)
 	})
 	runEtapaRebuild(d, res, dry, naturezaDoProcesso(d.VaultDir, canon, slug))
-	runEtapa(d, res, 6, "Governança Viva (AGENTS e MEMORY)", func() (string, error) {
-		return fecharGovernanca(d, slug, canon, dry)
-	})
+	if res.Sucesso {
+		runEtapa(d, res, 6, "Governança Viva (AGENTS e MEMORY)", func() (string, error) {
+			return fecharGovernanca(d, slug, canon, dry)
+		})
+	} else {
+		res.Etapas = append(res.Etapas, EtapaStatus{
+			Etapa:   6,
+			Nome:    "Governança Viva (AGENTS e MEMORY)",
+			Status:  "skipped",
+			Detalhe: "etapas anteriores falharam; a canonização não foi registrada",
+		})
+	}
 	runEtapa(d, res, 7, "Reindexação do Grafo Semântico", func() (string, error) {
 		return fecharGrafo(d, dry)
 	})
