@@ -542,6 +542,9 @@
       "slug": "legoloop-studio-discovery"
     },
     {
+      "slug": "legoloop-sugerir-composicao"
+    },
+    {
       "slug": "legoloop-swarm"
     },
     {
@@ -1178,6 +1181,12 @@
       "contrato": "Descoberta deterministica de mercado para novas ondas da Suite Studio: ranking 30/30/20/20 (Top 50 para Top 10), taxonomia AC-TAXONOMY-001, contraste sRGB WCAG AAA, wave_manifest.json em sub-lotes seguros e auditoria binaria com DISCOVERY_RECEIPT.json",
       "motor": "internal/studiodiscovery",
       "nome": "studio-discovery"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Sugestao deterministica de novas composicoes (modo geral ou por tema) com nome sugerido, pecas da matriz, paragrafo unico, resultado, nota 0-10, deduplicacao e execucao encadeada de fabricacao, canonizacao e verificacao da espinha",
+      "motor": "internal/suggest",
+      "nome": "sugerir-composicao"
     }
   ]
 }

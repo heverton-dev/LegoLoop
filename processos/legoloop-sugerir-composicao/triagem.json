@@ -1,0 +1,48 @@
+{
+  "schema_version": "triagem.v1",
+  "processo": "legoloop-sugerir-composicao",
+  "regras_deterministicas": [
+    {
+      "padrao_slug": "legoloop-sugerir-composicao",
+      "comandos_cli": [
+        "legoloop sugerir-composicao",
+        "/legoloop-sugerir-composicao"
+      ],
+      "artefatos_ativos": [],
+      "prioridade": 100
+    }
+  ],
+  "criterio_ambiguidade": {
+    "descricao": "Classificação para o processo legoloop-sugerir-composicao",
+    "etapas": [
+      "n01_sugerir",
+      "n02_fabricar",
+      "n03_canonizar"
+    ]
+  },
+  "etapas": [
+    {
+      "id": "n01_sugerir",
+      "palavras_chave": ["sugerir", "composicao", "tema", "nota"],
+      "slash_command": "/legoloop-sugerir-composicao-sugerir",
+      "flag_cli": "--etapa n01_sugerir"
+    },
+    {
+      "id": "n02_fabricar",
+      "palavras_chave": ["escolher", "fabricar", "compor"],
+      "slash_command": "/legoloop-sugerir-composicao-fabricar",
+      "flag_cli": "--etapa n02_fabricar"
+    },
+    {
+      "id": "n03_canonizar",
+      "palavras_chave": ["canonizar", "espinha", "fechar"],
+      "slash_command": "/legoloop-sugerir-composicao-canonizar",
+      "flag_cli": "--etapa n03_canonizar"
+    }
+  ],
+  "pontos_entrada": [
+    "cli",
+    "chat",
+    "studio"
+  ]
+}

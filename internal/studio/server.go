@@ -151,6 +151,7 @@ func (s *Server) registerStaticRoutes(mux *http.ServeMux) {
 
 func (s *Server) registerAPIRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /api/suggest", s.handleSuggest)
+	mux.HandleFunc("GET /api/suggest/composicoes", s.handleSuggestComposicoes)
 	mux.HandleFunc("GET /api/assets", s.handleAssets)
 	mux.HandleFunc("GET /api/assets/{kind}", s.handleAssetsKind)
 	mux.HandleFunc("POST /api/assets/rescan", s.handleAssetsRescan)
@@ -195,6 +196,7 @@ func (s *Server) registerProcessoRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/processos/refinar", s.handleProcessosRefinar)
 	mux.HandleFunc("POST /api/processos/remover", s.handleProcessosRemover)
 	mux.HandleFunc("POST /api/processos/compor", s.handleProcessosCompor)
+	mux.HandleFunc("POST /api/processos/sugerir-composicao", s.handleProcessosSugerirComposicao)
 	mux.HandleFunc("GET /api/dag", s.handleDAGStatus)
 	mux.HandleFunc("GET /api/dag/{id}", s.handleDAGGet)
 	mux.HandleFunc("GET /api/processos/ativos", s.handleProcessosAtivos)

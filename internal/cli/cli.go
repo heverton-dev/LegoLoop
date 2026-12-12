@@ -186,6 +186,7 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"studio-apps":        cmdStudioApps,
 		"chat-perfil":        cmdChatPerfil,
 		"studio-discovery":   cmdStudioDiscovery,
+		"sugerir-composicao": cmdSugerirComposicao,
 	}
 }
 
