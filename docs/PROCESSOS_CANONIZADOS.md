@@ -169,3 +169,5 @@ Registro gravado pelo `legoloop fechar` (etapa 6). Cada Processo tem `skills/<no
 * **Processo Canonizado `legoloop-dag-v5` (2026-12-12):** `skills/legoloop-dag-v5/SKILL.md` · `docs/reports/`
 
 * **Processo Canonizado `legoloop-artes-no-ar` (2026-12-12):** `skills/legoloop-artes-no-ar/SKILL.md` · `docs/reports/`
+
+* **Processo Canonizado `legoloop-showcase-landing` (2026-12-13):** `skills/legoloop-showcase-landing/SKILL.md` · `docs/reports/`

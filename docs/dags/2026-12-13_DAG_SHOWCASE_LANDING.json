@@ -1,0 +1,92 @@
+{
+  "$schema": "https://legoloop.dev/schemas/dag.v1.json",
+  "id": "legoloop-showcase-landing",
+  "name": "legoloop-showcase-landing",
+  "description": "Transformar aplicativo ou Processo canonizado LegoLoop em landing page editorial com design system, logo, tipografia, MCP nativo, GitHub publisher e deploy isolado em subdominio Docker Swarm",
+  "version": "1.0.0",
+  "nivel": "NANO",
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "e01",
+      "name": "Transformar",
+      "type": "skill",
+      "nature": "micro",
+      "cognitive_complexity": "simples",
+      "ref": "skills/curadoria-externa-transformar",
+      "timeout_sec": 600,
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "medium",
+        "fallback": "code-fast"
+      },
+      "output": {
+        "artifact": "out/01_transformar.md",
+        "gate": "file_exists('out/01_transformar.md') \u0026\u0026 word_count('out/01_transformar.md') \u003e= 30 \u0026\u0026 !has_pattern('out/01_transformar.md', '\\{\\{')"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local"
+      },
+      "token_budget": {
+        "max_completion_tokens": 3000,
+        "max_prompt_tokens": 10000
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_out": [
+        "out/01_transformar.md"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "id": "e02",
+      "name": "Publicar",
+      "type": "skill",
+      "nature": "micro",
+      "cognitive_complexity": "simples",
+      "ref": "skills/laravel-security",
+      "depends_on": [
+        "e01"
+      ],
+      "timeout_sec": 600,
+      "routing": {
+        "mode": "suggested",
+        "model": "sonnet",
+        "effort": "medium",
+        "fallback": "code-fast"
+      },
+      "inputs": {
+        "e01": "file('out/01_transformar.md')"
+      },
+      "output": {
+        "artifact": "out/02_publicar.md",
+        "gate": "file_exists('out/02_publicar.md') \u0026\u0026 word_count('out/02_publicar.md') \u003e= 30 \u0026\u0026 !has_pattern('out/02_publicar.md', '\\{\\{')"
+      },
+      "isolation": {
+        "executor": "orchestrix_hermetic",
+        "subagents_allowed": false,
+        "workspace": "local"
+      },
+      "token_budget": {
+        "max_completion_tokens": 3000,
+        "max_prompt_tokens": 10000
+      },
+      "tooling": {
+        "runtime": "legoloop"
+      },
+      "context_in": [
+        "out/01_transformar.md"
+      ],
+      "context_out": [
+        "out/02_publicar.md"
+      ],
+      "status": "PENDING"
+    }
+  ]
+}

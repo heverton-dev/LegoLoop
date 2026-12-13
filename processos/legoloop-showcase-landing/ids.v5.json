@@ -1,0 +1,22 @@
+[
+  {
+    "legacy_id": "n01_impeccable_design",
+    "id": "n01_impeccable_design"
+  },
+  {
+    "legacy_id": "n02_design_ui",
+    "id": "n02_design_ui"
+  },
+  {
+    "legacy_id": "n03_layers_to_landing",
+    "id": "n03_layers_to_landing"
+  },
+  {
+    "legacy_id": "n04_github_publisher",
+    "id": "n04_github_publisher"
+  },
+  {
+    "legacy_id": "n05_studio_deploy",
+    "id": "n05_studio_deploy"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "nome": "legoloop-pagina-viva-v1",
+  "versao": "1.1.0",
+  "natureza": "build",
+  "objetivo": "Iniciar identicamente ao viral-short (kickoff, escolha ou busca de canal, estudo, rota e pitch de 3 histórias) e produzir vídeo curto animado (50-60s) no padrão Página Viva V3 com voz pm_santa, SRT BPE limpo, Veo 3.1 Lite, thumbnails consistentes, SFX nativos e 19 anticorpos.",
+  "criado_em": "2026-12-12T19:08:00.0000000Z",
+  "etapas": [
+    {
+      "id": "e01_kickoff_canal",
+      "titulo": "Kickoff inicial: escolher busca automática de canal, canal próprio ou estilo catalogado + duração, legendas e elenco",
+      "tipo": "manual",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["references/estilos.md"],
+      "produz": {"caminho": "out/01_kickoff.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/01_kickoff.json') && has_pattern('out/01_kickoff.json', '\"canal_modo\"')",
+      "depende": []
+    },
+    {
+      "id": "e02_estudo_estilo",
+      "titulo": "Selecionar blueprint, estudar canal, definir rota (HyperFrames vs Remotion) e fechar 14 blocos do estilo",
+      "tipo": "stop_gate",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/01_kickoff.json", "references/estilos.md"],
+      "produz": {"caminho": "out/02_estudo.json", "tipo": "json", "promete": false},
+      "gate": "prompt('Confirma a rota, o style_id e a ficha visual extraída?')",
+      "depende": ["e01_kickoff_canal"]
+    },
+    {
+      "id": "e03_historia",
+      "titulo": "Apresentar 3 sugestões de histórias reais (ou validar tema próprio) e definir Character Anchor sem nomes próprios",
+      "tipo": "stop_gate",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/02_estudo.json"],
+      "produz": {"caminho": "out/03_historia.json", "tipo": "json", "promete": false},
+      "gate": "prompt('Qual das 3 histórias (ou tema) devemos produzir?')",
+      "depende": ["e02_estudo_estilo"]
+    },
+    {
+      "id": "e04_roteiro_voz",
+      "titulo": "Gerar roteiro 50-60s, voz padrão pm_santa, words.json e subtitles.srt (BPE agrupado)",
+      "tipo": "script",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/03_historia.json"],
+      "produz": {"caminho": "out/04_audio_srt.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/04_audio_srt.json') && file_exists('assets/subtitles.srt') && has_pattern('out/04_audio_srt.json', '\"exit_code\":\\s*0')",
+      "depende": ["e03_historia"]
+    },
+    {
+      "id": "e05_prompts_gate",
+      "titulo": "Compilar prompts_flow.json (SHOT A/B + AC-ROTAS-01..19) e validar projeto Flow novo isolado",
+      "tipo": "stop_gate",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/04_audio_srt.json", "references/anticorpos.md"],
+      "produz": {"caminho": "out/05_aprovacao_flow.json", "tipo": "json", "promete": false},
+      "gate": "prompt('Projeto Flow exclusivo validado? Aprova gastar 50 créditos com estes 5 prompts (SHOT A/B)?')",
+      "depende": ["e04_roteiro_voz"]
+    },
+    {
+      "id": "e06_flow_assets",
+      "titulo": "Gerar 5 clipes Veo 3.1 Lite, validar mean_diff >= 0.8 e gerar thumbnails 9:16/16:9 via reference_images",
+      "tipo": "script",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/05_aprovacao_flow.json"],
+      "produz": {"caminho": "out/06_flow_assets.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/06_flow_assets.json') && has_pattern('out/06_flow_assets.json', '\"exit_code\":\\s*0')",
+      "depende": ["e05_prompts_gate"]
+    },
+    {
+      "id": "e07_render_qc",
+      "titulo": "Montar Página Viva V3 (SFX + BGM -14 LUFS), renderizar clean feed e auditar frames",
+      "tipo": "script",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/06_flow_assets.json", "out/04_audio_srt.json"],
+      "produz": {"caminho": "out/07_render_qc.json", "tipo": "json", "promete": true},
+      "gate": "file_exists('out/07_render_qc.json') && has_pattern('out/07_render_qc.json', '\"exit_code\":\\s*0')",
+      "depende": ["e06_flow_assets"]
+    },
+    {
+      "id": "e08_entrega",
+      "titulo": "Aprovação humana do clean feed final, thumbnails e SRT",
+      "tipo": "stop_gate",
+      "peca": "legoloop-pagina-viva-v1",
+      "consome": ["out/07_render_qc.json"],
+      "produz": {"caminho": "out/08_entrega.json", "tipo": "json", "promete": false},
+      "gate": "prompt('Aprova o vídeo clean feed final, thumbnails e SRT?')",
+      "depende": ["e07_render_qc"]
+    }
+  ]
+}

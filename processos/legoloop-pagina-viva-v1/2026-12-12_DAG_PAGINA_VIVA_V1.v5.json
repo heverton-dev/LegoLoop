@@ -1,0 +1,523 @@
+{
+  "architecture_pattern": "IR-First Dynamic Multi-Cluster Orchestration (Hermetic Sterile Context + Transitive IR Flow + Process-Adaptive Topology)",
+  "clusters": {
+    "cluster_agentic": {
+      "authorized_tools": [
+        "authorized_tools"
+      ],
+      "execution_mode": "agentic_sterile",
+      "lead_agent": "sterile_agent",
+      "role": "Execução agêntica em contexto estéril",
+      "runtime_integration": "requires_runtime_adapter",
+      "subagents": []
+    }
+  },
+  "dag_id": "legoloop-pagina-viva-v1-ir-v5",
+  "dynamic_routing_engine": {
+    "enabled": true,
+    "routes": {
+      "route_a_primary": {
+        "compiler_profile": "ir_v5_full",
+        "description": "Execução completa dos nós na ordem das ondas"
+      },
+      "route_b_safe_fallback": {
+        "compiler_profile": "ir_v5_safe",
+        "description": "Rota segura determinística"
+      }
+    },
+    "selection_rules": [
+      {
+        "if": "all_contracts_resolved",
+        "select": "route_a_primary"
+      },
+      {
+        "default": "route_b_safe_fallback"
+      }
+    ],
+    "workspace_template": "runs/{run_id}/routes/{route_id}/ir-v5"
+  },
+  "ir_contract_registry": {
+    "contracts": {
+      "N01E01KickoffCanalIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N02E02EstudoEstiloIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N01E01KickoffCanalIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N03E03HistoriaIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N02E02EstudoEstiloIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N04E04RoteiroVozIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N03E03HistoriaIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N05E05PromptsGateIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N04E04RoteiroVozIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06E06FlowAssetsIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05E05PromptsGateIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07E07RenderQcIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06E06FlowAssetsIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N08E08EntregaIR@1.1.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N07E07RenderQcIR@1.1.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      }
+    },
+    "enforcement_mode": "strict_executable_boundary",
+    "hash_algorithm": "sha256",
+    "registry_version": "5.4.0"
+  },
+  "metadata": {
+    "created_at": "2026-12-12T19:08:00Z",
+    "design_principles": [
+      "Dynamic Process-Adaptive Topology (No Fixed Node/Cluster Counts)",
+      "Hermetic Sterile Context Isolation (Zero Context Forking)",
+      "Zero-Token Deterministic Execution for Scripts",
+      "IR-First Executable Contracts with Transitive Flow Verification",
+      "Nanometric Atomic Node Decomposition",
+      "Honest Runtime Adapter Declarations"
+    ],
+    "domain": "build",
+    "legacy_name": "legoloop-pagina-viva-v1",
+    "legacy_version": "1.1.0",
+    "nivel_legoloop": "",
+    "organization": "legoloop"
+  },
+  "nodes": [
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n01_e01_kickoff_canal",
+      "input_contracts": [],
+      "legacy_id": "e01_kickoff_canal",
+      "name": "Kickoff inicial: escolher busca automática de canal, canal próprio ou estilo catalogado + duração, legendas e elenco",
+      "output_contracts": [
+        "N01E01KickoffCanalIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/01_kickoff.json') \u0026\u0026 has_pattern('out/01_kickoff.json', '\"canal_modo\"')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 0
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n01_e01_kickoff_canal"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n02_e02_estudo_estilo",
+      "input_contracts": [
+        "N01E01KickoffCanalIR@1.1.0"
+      ],
+      "legacy_id": "e02_estudo_estilo",
+      "name": "Selecionar blueprint, estudar canal, definir rota (HyperFrames vs Remotion) e fechar 14 blocos do estilo",
+      "output_contracts": [
+        "N02E02EstudoEstiloIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Confirma a rota, o style_id e a ficha visual extraída?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 1
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n02_e02_estudo_estilo"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n03_e03_historia",
+      "input_contracts": [
+        "N02E02EstudoEstiloIR@1.1.0"
+      ],
+      "legacy_id": "e03_historia",
+      "name": "Apresentar 3 sugestões de histórias reais (ou validar tema próprio) e definir Character Anchor sem nomes próprios",
+      "output_contracts": [
+        "N03E03HistoriaIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Qual das 3 histórias (ou tema) devemos produzir?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 2
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n03_e03_historia"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n04_e04_roteiro_voz",
+      "input_contracts": [
+        "N03E03HistoriaIR@1.1.0"
+      ],
+      "legacy_id": "e04_roteiro_voz",
+      "name": "Gerar roteiro 50-60s, voz padrão pm_santa, words.json e subtitles.srt (BPE agrupado)",
+      "output_contracts": [
+        "N04E04RoteiroVozIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_audio_srt.json') \u0026\u0026 file_exists('assets/subtitles.srt') \u0026\u0026 has_pattern('out/04_audio_srt.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 3
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n04_e04_roteiro_voz"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n05_e05_prompts_gate",
+      "input_contracts": [
+        "N04E04RoteiroVozIR@1.1.0"
+      ],
+      "legacy_id": "e05_prompts_gate",
+      "name": "Compilar prompts_flow.json (SHOT A/B + AC-ROTAS-01..19) e validar projeto Flow novo isolado",
+      "output_contracts": [
+        "N05E05PromptsGateIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Projeto Flow exclusivo validado? Aprova gastar 50 créditos com estes 5 prompts (SHOT A/B)?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n05_e05_prompts_gate"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n06_e06_flow_assets",
+      "input_contracts": [
+        "N05E05PromptsGateIR@1.1.0"
+      ],
+      "legacy_id": "e06_flow_assets",
+      "name": "Gerar 5 clipes Veo 3.1 Lite, validar mean_diff \u003e= 0.8 e gerar thumbnails 9:16/16:9 via reference_images",
+      "output_contracts": [
+        "N06E06FlowAssetsIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_flow_assets.json') \u0026\u0026 has_pattern('out/06_flow_assets.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n06_e06_flow_assets"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n07_e07_render_qc",
+      "input_contracts": [
+        "N06E06FlowAssetsIR@1.1.0"
+      ],
+      "legacy_id": "e07_render_qc",
+      "name": "Montar Página Viva V3 (SFX + BGM -14 LUFS), renderizar clean feed e auditar frames",
+      "output_contracts": [
+        "N07E07RenderQcIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/07_render_qc.json') \u0026\u0026 has_pattern('out/07_render_qc.json', '\"exit_code\":\\s*0')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_agentic",
+      "context_budget": {
+        "llm_tokens_budget": 3000,
+        "max_input_tokens": 10000
+      },
+      "depends_on": [
+        "n07_e07_render_qc"
+      ],
+      "deterministic_linters": [
+        "taxlinter"
+      ],
+      "execution_type": "agentic_cluster",
+      "id": "n08_e08_entrega",
+      "input_contracts": [
+        "N07E07RenderQcIR@1.1.0"
+      ],
+      "legacy_id": "e08_entrega",
+      "name": "Aprovação humana do clean feed final, thumbnails e SRT",
+      "output_contracts": [
+        "N08E08EntregaIR@1.1.0"
+      ],
+      "quality_gate": {
+        "expression": "prompt('Aprova o vídeo clean feed final, thumbnails e SRT?')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "script_ref": "skills/legoloop-pagina-viva-v1",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 7
+    }
+  ],
+  "observability": {
+    "exporters": [
+      "structured_jsonl_audit_log",
+      "otlp_grpc"
+    ],
+    "mandatory_span_attributes": [
+      "dag.id",
+      "dag.version",
+      "run.id",
+      "node.id",
+      "cluster.id",
+      "ir.contract.in",
+      "ir.contract.out",
+      "ir.digest.sha256",
+      "context.isolation.mode",
+      "tokens.input",
+      "tokens.output"
+    ],
+    "standard": "OpenTelemetry-1.x",
+    "trace_propagation": "W3C-TraceContext"
+  },
+  "process_conformation_analysis": {
+    "atomic_decomposition_rationale": "O processo tem 8 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 8 ondas.",
+    "complexity_tier": "standard",
+    "parallelism_opportunities_detected": false,
+    "requires_human_approval_gates": false,
+    "requires_independent_qa": false,
+    "source_process_summary": "Iniciar identicamente ao viral-short (kickoff, escolha ou busca de canal, estudo, rota e pitch de 3 histórias) e produzir vídeo curto animado (50-60s) no padrão Página Viva V3 com voz pm_santa, SRT BPE limpo, Veo 3.1 Lite, thumbnails consistentes, SFX nativos e 19 anticorpos."
+  },
+  "runtime_execution_policy": {
+    "budget_governance": {
+      "alert_threshold_pct": 80,
+      "default_max_input_tokens_per_agent_node": 16000,
+      "hard_stop_action": "pause_and_escalate_hitl",
+      "max_cost_usd_per_run": 3,
+      "max_tokens_per_run": 200000
+    },
+    "context_isolation_policy": {
+      "allow_full_repo_scan": false,
+      "allowed_context_sources": [
+        "input_contracts",
+        "authorized_tools",
+        "node_minimal_system_prompt"
+      ],
+      "ephemeral_lifecycle": "destroy_context_immediately_after_output_ir",
+      "inherit_parent_history": false,
+      "mode": "hermetic_ir_only",
+      "prompt_caching": true
+    },
+    "default_timeout_seconds": 300,
+    "engine_target": "legoloop-runtime-adapter",
+    "idempotency": {
+      "cache_store": "local_run_cache",
+      "enabled": true,
+      "isolation_level": "per_node_ephemeral_workspace",
+      "key_formula": "sha256(run_id + ':' + node_id + ':' + contract_version + ':' + input_ir_digest)"
+    },
+    "max_parallel_subagents": 8,
+    "max_parallel_workers": 4,
+    "orchestration_semantics": "state-machine-graph + durable-execution + sterile-agent-lambdas",
+    "retry_and_recovery": {
+      "backoff_multiplier": 2,
+      "circuit_breaker": {
+        "cooldown_seconds": 60,
+        "failure_threshold": 3,
+        "fallback_action": "route_to_deterministic_safe_profile_or_hitl"
+      },
+      "initial_delay_seconds": 5,
+      "max_attempts": 3,
+      "rollback_policy": "checkpoint_state_restore_not_abort",
+      "strategy": "exponential_backoff_with_jitter"
+    },
+    "tdd_policy": {
+      "enabled": true,
+      "enforce_on_stages": [
+        "n08_e08_entrega"
+      ],
+      "fail_fast_on_contract_violation": true,
+      "runner": "legoloop_gate"
+    },
+    "trigger": {
+      "config": {},
+      "type": "manual"
+    }
+  },
+  "status": "generated_from_process",
+  "version": "5.4.0"
+}
