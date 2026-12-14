@@ -11,6 +11,15 @@
       "pacote": "legoloop-dossie-pdf",
       "causa_raiz": "Uso apenas de `invariants` nos contratos e omissao da lista `clusters` na raiz gerou tabela de contratos com 0 campos obrigatorios e ocultou a secao de clusters.",
       "timestamp": "2026-12-11"
+    },
+    {
+      "assinatura": "sha256:ac0d0551e0029c6c9b7be19f45eaa48f09999216066d00000000000000000002",
+      "erro": "Sessao 9c6c9b7b-e19f-45ea-a48f-09999216066d gerou 2026-12-13_DOSSIE_showcase-landing.pdf (58 KB, fora do padrao) e PROSA invalido via script Playwright ad-hoc, pulando gerar_dossie.py e verificar_dossie.py.",
+      "antidoto": "AC-DOSSIE-002 (critica): nunca gerar prosa.json ou PDF de dossie por script ad-hoc; sempre usar gerar_prosa_base.py, completar_prosa.py, gerar_dossie.py e validar com verificar_dossie.py (exit 0).",
+      "recorrencias": 1,
+      "pacote": "legoloop-dossie-pdf",
+      "causa_raiz": "Agente ignorou os scripts oficiais de skills/legoloop-dossie-pdf/scripts/ e nao executou verificar_dossie.py antes do fechamento.",
+      "timestamp": "2026-12-14"
     }
   ]
 }

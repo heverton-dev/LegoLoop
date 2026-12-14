@@ -1,201 +1,265 @@
 {
   "titulo": "O processo showcase landing explicado nó a nó",
   "marca": "LegoLoop",
-  "subtitulo": "Para cada um dos 8 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG v5.4.",
-  "comparado_com": "Evolução da vitrine única multi-rota (/, /tutoriais, /implantacao) validada em 7 pilotos reais.",
+  "subtitulo": "Para cada um dos 8 nós: o que recebe, como roda, qual gate vale e o que entrega. Só com o que está escrito na DAG.",
+  "comparado_com": "Sem comparação: primeiro desenho canônico deste processo.",
   "cabecalho_direita": "LegoLoop · Processo showcase landing",
   "clusters": {
     "cluster_deterministic": "Deterministic"
   },
   "clusters_explica": {
-    "cluster_deterministic": "Execução determinística com contratos IR transitivos e validação por gate."
+    "cluster_deterministic": "Execução determinística sem LLM."
   },
   "especialistas": {},
   "contratos_explica": {
-    "N00TutoriaisIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256, tutorials_json_path.",
-    "N01ConsultarLibraryIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N02ImpeccableDesignIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N03DesignUiIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N04CapturaPlaywrightIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N05BuildShowcaseGoIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N06GateVisualPreviewIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N07GithubPublisherIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256.",
-    "N08StudioDeployIR@1.0.0": "Contrato declara campos obrigatórios: artifact_path, checksum_sha256."
+    "N00TutoriaisIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256, tutorials_json_path.",
+    "N01ConsultarLibraryIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N02ImpeccableDesignIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N03DesignUiIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N04CapturaPlaywrightIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N05BuildShowcaseGoIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N06GateVisualPreviewIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N07GithubPublisherIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256.",
+    "N08StudioDeployIR@1.0.0": "O contrato declara estes campos obrigatórios: artifact_path, checksum_sha256."
   },
   "decisoes": [
     {
-      "titulo": "Arquitetura multi-rota em binário único Go",
-      "texto": "A rota / entrega a vitrine comercial, /tutoriais entrega o portal de aulas 1080p e /implantacao entrega a especificação técnica e nós do DAG."
+      "titulo": "Sem parada humana",
+      "texto": "Nenhum nó pede a resposta de uma pessoa. O avanço depende só dos gates automáticos de cada nó."
     },
     {
-      "titulo": "Encadeamento linear em 8 ondas",
-      "texto": "Os 8 nós rodam em sequência da consulta à library até o deploy Docker Swarm."
+      "titulo": "Ordem fixa",
+      "texto": "Os 8 nós rodam em sequência, na ordem n01, n02, n03, n04, n05, n06, n07, n08. Cada nó espera o anterior terminar."
     },
     {
-      "titulo": "Gate determinístico por nó",
-      "texto": "Cada nó só libera a etapa seguinte após validar file_exists() e integridade SHA-256."
+      "titulo": "O gate decide o avanço",
+      "texto": "Cada nó declara um gate. O nó só conta como pronto quando esse gate passa. Exemplo no nó n01: file_exists('out/00_library.json')."
     }
   ],
   "regras_globais": [
-    "O processo tem 8 nós e zero dependências de runtime externo no binário final (embed.FS).",
-    "Scrollbars <= 3px, zero travessões (substituídos por •), zero crases literais no HTML e zero /studio-admin.",
-    "Responsividade validada de 320px a 1280px sem overflow horizontal."
+    "O processo tem 8 nós e nenhuma parada humana.",
+    "Cada nó grava o arquivo que declara antes de liberar o próximo: out/00_library.json, DESIGN.md, out/01_planejar.md, out/02_midia_real.json."
   ],
-  "limite": "O dossiê descreve o que está escrito no pipeline.dag.json v5.4 e nos 7 pilotos validados.",
+  "limite": "O dossiê descreve o que está escrito no arquivo do processo. Este dossiê não executou o grafo.",
   "etapas": [
     {
-      "secao": "SEÇÃO 01 · WAVE 0",
-      "titulo": "P0: Consultar library/catalogo.json e selecionar ou modelar template",
-      "resumo": "Executa n01_consultar_library (subprocess_call) e produz out/00_library.json.",
+      "secao": "SEÇÃO 02 · ETAPA 1",
+      "titulo": "P0: Consultar library/catalogo.json e selecionar ou modelar ",
+      "resumo": "P0: Consultar library/catalogo.json e selecionar ou modelar template.",
       "nos": [
-        {
-          "id": "n01_consultar_library",
-          "nome": "P0: Consultar library/catalogo.json e selecionar ou modelar template",
-          "gate": "file_exists('out/00_library.json')",
-          "entrada": [],
-          "saida": [
-            "N01ConsultarLibraryIR@1.0.0"
-          ]
-        }
+        "n01_consultar_library"
       ]
     },
     {
-      "secao": "SEÇÃO 02 · WAVE 1",
-      "titulo": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8)",
-      "resumo": "Executa n02_impeccable_design (subprocess_call) e produz DESIGN.md.",
+      "secao": "SEÇÃO 02 · ETAPA 2",
+      "titulo": "P1: Subprocesso legoloop-impeccable-design (design system pr",
+      "resumo": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8).",
       "nos": [
-        {
-          "id": "n02_impeccable_design",
-          "nome": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8)",
-          "gate": "file_exists('DESIGN.md')",
-          "entrada": [
-            "N01ConsultarLibraryIR@1.0.0"
-          ],
-          "saida": [
-            "N02ImpeccableDesignIR@1.0.0"
-          ]
-        }
+        "n02_impeccable_design"
       ]
     },
     {
-      "secao": "SEÇÃO 03 · WAVE 2",
-      "titulo": "P2: Subprocesso legoloop-design-ui (dobras dinamicas mobile-first, aba Tutoriais e barra GitHub/Downloads/CLI)",
-      "resumo": "Executa n03_design_ui (subprocess_call) e produz out/01_planejar.md.",
+      "secao": "SEÇÃO 02 · ETAPA 3",
+      "titulo": "P2: Subprocesso legoloop-design-ui (dobras dinamicas, ancora",
+      "resumo": "P2: Subprocesso legoloop-design-ui (dobras dinamicas, ancora visual e barra GitHub/Downloads/CLI).",
       "nos": [
-        {
-          "id": "n03_design_ui",
-          "nome": "P2: Subprocesso legoloop-design-ui (dobras dinamicas mobile-first, aba Tutoriais e barra GitHub/Downloads/CLI)",
-          "gate": "file_exists('out/01_planejar.md')",
-          "entrada": [
-            "N02ImpeccableDesignIR@1.0.0"
-          ],
-          "saida": [
-            "N03DesignUiIR@1.0.0"
-          ]
-        }
+        "n03_design_ui"
       ]
     },
     {
-      "secao": "SEÇÃO 04 · WAVE 3",
-      "titulo": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright",
-      "resumo": "Executa n04_captura_playwright (subprocess_call) e produz out/02_midia_real.json.",
+      "secao": "SEÇÃO 02 · ETAPA 4",
+      "titulo": "P3: Capturar prints multi-viewport (1280/768/390) e video re",
+      "resumo": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright.",
       "nos": [
-        {
-          "id": "n04_captura_playwright",
-          "nome": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright",
-          "gate": "file_exists('out/02_midia_real.json')",
-          "entrada": [
-            "N03DesignUiIR@1.0.0"
-          ],
-          "saida": [
-            "N04CapturaPlaywrightIR@1.0.0",
-            "N00TutoriaisIR@1.0.0"
-          ]
-        }
+        "n04_captura_playwright"
       ]
     },
     {
-      "secao": "SEÇÃO 05 · WAVE 4",
-      "titulo": "P4: Gerar binario Go unificado multi-rota (/, /tutoriais, /implantacao) mobile-first, MCP e docker-stack.yml",
-      "resumo": "Executa n05_build_showcase_go (subprocess_call) e produz out/03_gauntlet_showcase.json.",
+      "secao": "SEÇÃO 02 · ETAPA 5",
+      "titulo": "P4: Gerar landing dinamica em binario Go, /tutoriais e /impl",
+      "resumo": "P4: Gerar landing dinamica em binario Go, /tutoriais e /implantacao, MCP e docker-stack.yml.",
       "nos": [
-        {
-          "id": "n05_build_showcase_go",
-          "nome": "P4: Gerar binario Go unificado multi-rota (/, /tutoriais, /implantacao) mobile-first, MCP e docker-stack.yml",
-          "gate": "file_exists('out/03_gauntlet_showcase.json')",
-          "entrada": [
-            "N04CapturaPlaywrightIR@1.0.0",
-            "N00TutoriaisIR@1.0.0"
-          ],
-          "saida": [
-            "N05BuildShowcaseGoIR@1.0.0"
-          ]
-        }
+        "n05_build_showcase_go"
       ]
     },
     {
-      "secao": "SEÇÃO 06 · WAVE 5",
-      "titulo": "P5: Auditar responsividade (320/360/390/768/1280px) + studio-audit uiux e aprovar preview local",
-      "resumo": "Executa n06_gate_visual_preview (subprocess_call) e produz out/04_preview_aprovado.json.",
+      "secao": "SEÇÃO 02 · ETAPA 6",
+      "titulo": "P5: Auditar com Playwright e aprovar preview local antes de ",
+      "resumo": "P5: Auditar com Playwright e aprovar preview local antes de publicar.",
       "nos": [
-        {
-          "id": "n06_gate_visual_preview",
-          "nome": "P5: Auditar responsividade (320/360/390/768/1280px) + studio-audit uiux e aprovar preview local",
-          "gate": "file_exists('out/04_preview_aprovado.json')",
-          "entrada": [
-            "N05BuildShowcaseGoIR@1.0.0"
-          ],
-          "saida": [
-            "N06GateVisualPreviewIR@1.0.0"
-          ]
-        }
+        "n06_gate_visual_preview"
       ]
     },
     {
-      "secao": "SEÇÃO 07 · WAVE 6",
-      "titulo": "P6: Subprocesso legoloop-github-publisher (repositorio isolado)",
-      "resumo": "Executa n07_github_publisher (subprocess_call) e produz out/06_publicacao.json.",
+      "secao": "SEÇÃO 02 · ETAPA 7",
+      "titulo": "P6: Subprocesso legoloop-github-publisher (repositorio isola",
+      "resumo": "P6: Subprocesso legoloop-github-publisher (repositorio isolado).",
       "nos": [
-        {
-          "id": "n07_github_publisher",
-          "nome": "P6: Subprocesso legoloop-github-publisher (repositorio isolado)",
-          "gate": "file_exists('out/06_publicacao.json')",
-          "entrada": [
-            "N06GateVisualPreviewIR@1.0.0"
-          ],
-          "saida": [
-            "N07GithubPublisherIR@1.0.0"
-          ]
-        }
+        "n07_github_publisher"
       ]
     },
     {
-      "secao": "SEÇÃO 08 · WAVE 7",
-      "titulo": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)",
-      "resumo": "Executa n08_studio_deploy (subprocess_call) e produz out/05_deploy_landing.json.",
+      "secao": "SEÇÃO 02 · ETAPA 8",
+      "titulo": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio",
+      "resumo": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm).",
       "nos": [
-        {
-          "id": "n08_studio_deploy",
-          "nome": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)",
-          "gate": "file_exists('out/05_deploy_landing.json')",
-          "entrada": [
-            "N07GithubPublisherIR@1.0.0"
-          ],
-          "saida": [
-            "N08StudioDeployIR@1.0.0"
-          ]
-        }
+        "n08_studio_deploy"
       ]
     }
   ],
   "nos": {
-    "n01_consultar_library": "P0: Consultar library/catalogo.json e selecionar ou modelar template",
-    "n02_impeccable_design": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8)",
-    "n03_design_ui": "P2: Subprocesso legoloop-design-ui (dobras dinamicas mobile-first, aba Tutoriais e barra GitHub/Downloads/CLI)",
-    "n04_captura_playwright": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright",
-    "n05_build_showcase_go": "P4: Gerar binario Go unificado multi-rota (/, /tutoriais, /implantacao) mobile-first, MCP e docker-stack.yml",
-    "n06_gate_visual_preview": "P5: Auditar responsividade (320/360/390/768/1280px) + studio-audit uiux e aprovar preview local",
-    "n07_github_publisher": "P6: Subprocesso legoloop-github-publisher (repositorio isolado)",
-    "n08_studio_deploy": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)"
-  }
+    "n01_consultar_library": {
+      "leigo": "O sistema executa este nó: P0: Consultar library/catalogo.json e selecionar ou modelar template.",
+      "como": "Executa a referência legoloop-showcase-landing. Lê library/catalogo.json. Grava out/00_library.json.",
+      "aprofundando": "Este nó não depende de outro nó.",
+      "exemplo": {
+        "entra": "Os arquivos library/catalogo.json.",
+        "sai": "Os arquivos out/00_library.json."
+      },
+      "motor": {
+        "faz": "P0: Consultar library/catalogo.json e selecionar ou modelar template.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/00_library.json').",
+      "atual": "Nó n01_consultar_library do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/00_library.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n02_impeccable_design": {
+      "leigo": "O sistema executa este nó: P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8).",
+      "como": "Executa a referência legoloop-impeccable-design. Lê out/00_library.json. Grava DESIGN.md.",
+      "aprofundando": "Depende de n01_consultar_library.",
+      "exemplo": {
+        "entra": "Os arquivos out/00_library.json.",
+        "sai": "Os arquivos DESIGN.md."
+      },
+      "motor": {
+        "faz": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('DESIGN.md').",
+      "atual": "Nó n02_impeccable_design do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve DESIGN.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n03_design_ui": {
+      "leigo": "O sistema executa este nó: P2: Subprocesso legoloop-design-ui (dobras dinamicas, ancora visual e barra GitHub/Downloads/CLI).",
+      "como": "Executa a referência legoloop-design-ui. Lê DESIGN.md, out/00_library.json. Grava out/01_planejar.md.",
+      "aprofundando": "Depende de n02_impeccable_design.",
+      "exemplo": {
+        "entra": "Os arquivos DESIGN.md, out/00_library.json.",
+        "sai": "Os arquivos out/01_planejar.md."
+      },
+      "motor": {
+        "faz": "P2: Subprocesso legoloop-design-ui (dobras dinamicas, ancora visual e barra GitHub/Downloads/CLI).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/01_planejar.md').",
+      "atual": "Nó n03_design_ui do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/01_planejar.md.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n04_captura_playwright": {
+      "leigo": "O sistema executa este nó: P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright.",
+      "como": "Executa a referência legoloop-showcase-landing. Lê out/01_planejar.md. Grava out/02_midia_real.json.",
+      "aprofundando": "Depende de n03_design_ui.",
+      "exemplo": {
+        "entra": "Os arquivos out/01_planejar.md.",
+        "sai": "Os arquivos out/02_midia_real.json."
+      },
+      "motor": {
+        "faz": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/02_midia_real.json').",
+      "atual": "Nó n04_captura_playwright do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/02_midia_real.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n05_build_showcase_go": {
+      "leigo": "O sistema executa este nó: P4: Gerar landing dinamica em binario Go, /tutoriais e /implantacao, MCP e docker-stack.yml.",
+      "como": "Executa a referência legoloop-layers-to-landing. Lê out/01_planejar.md, out/02_midia_real.json. Grava out/03_gauntlet_showcase.json.",
+      "aprofundando": "Depende de n04_captura_playwright.",
+      "exemplo": {
+        "entra": "Os arquivos out/01_planejar.md, out/02_midia_real.json.",
+        "sai": "Os arquivos out/03_gauntlet_showcase.json."
+      },
+      "motor": {
+        "faz": "P4: Gerar landing dinamica em binario Go, /tutoriais e /implantacao, MCP e docker-stack.yml.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/03_gauntlet_showcase.json').",
+      "atual": "Nó n05_build_showcase_go do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/03_gauntlet_showcase.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n06_gate_visual_preview": {
+      "leigo": "O sistema executa este nó: P5: Auditar com Playwright e aprovar preview local antes de publicar.",
+      "como": "Executa a referência legoloop-showcase-landing. Lê out/03_gauntlet_showcase.json. Grava out/04_preview_aprovado.json.",
+      "aprofundando": "Depende de n05_build_showcase_go.",
+      "exemplo": {
+        "entra": "Os arquivos out/03_gauntlet_showcase.json.",
+        "sai": "Os arquivos out/04_preview_aprovado.json."
+      },
+      "motor": {
+        "faz": "P5: Auditar com Playwright e aprovar preview local antes de publicar.",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/04_preview_aprovado.json').",
+      "atual": "Nó n06_gate_visual_preview do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/04_preview_aprovado.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n07_github_publisher": {
+      "leigo": "O sistema executa este nó: P6: Subprocesso legoloop-github-publisher (repositorio isolado).",
+      "como": "Executa a referência legoloop-github-publisher. Lê out/04_preview_aprovado.json. Grava out/06_publicacao.json.",
+      "aprofundando": "Depende de n06_gate_visual_preview.",
+      "exemplo": {
+        "entra": "Os arquivos out/04_preview_aprovado.json.",
+        "sai": "Os arquivos out/06_publicacao.json."
+      },
+      "motor": {
+        "faz": "P6: Subprocesso legoloop-github-publisher (repositorio isolado).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/06_publicacao.json').",
+      "atual": "Nó n07_github_publisher do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/06_publicacao.json.",
+      "linters": "Nenhum linter declarado."
+    },
+    "n08_studio_deploy": {
+      "leigo": "O sistema executa este nó: P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm).",
+      "como": "Executa a referência legoloop-studio-deploy. Lê out/06_publicacao.json. Grava out/05_deploy_landing.json.",
+      "aprofundando": "Depende de n07_github_publisher.",
+      "exemplo": {
+        "entra": "Os arquivos out/06_publicacao.json.",
+        "sai": "Os arquivos out/05_deploy_landing.json."
+      },
+      "motor": {
+        "faz": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm).",
+        "onde": "Nó do tipo subprocesso.",
+        "como": "O orquestrador executa o nó e confere o gate."
+      },
+      "gate": "O gate declarado é: file_exists('out/05_deploy_landing.json').",
+      "atual": "Nó n08_studio_deploy do processo, do tipo subprocesso.",
+      "atencao": [],
+      "regras": "Escreve out/05_deploy_landing.json.",
+      "linters": "Nenhum linter declarado."
+    }
+  },
+  "glossario": {}
 }
