@@ -38,7 +38,22 @@
   },
   "ir_contract_registry": {
     "contracts": {
-      "N01ImpeccableDesignIR@1.0.0": {
+      "N00TutoriaisIR@1.0.0": {
+        "failure_policy": "fallback_local_webm",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "input_accessible"
+        ],
+        "provisional": false,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256",
+          "tutorials_json_path"
+        ]
+      },
+      "N01ConsultarLibraryIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
@@ -52,13 +67,13 @@
           "checksum_sha256"
         ]
       },
-      "N02DesignUiIR@1.0.0": {
+      "N02ImpeccableDesignIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N01ImpeccableDesignIR@1.0.0.valid"
+          "N01ConsultarLibraryIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -66,13 +81,13 @@
           "checksum_sha256"
         ]
       },
-      "N03LayersToLandingIR@1.0.0": {
+      "N03DesignUiIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N02DesignUiIR@1.0.0.valid"
+          "N02ImpeccableDesignIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -80,13 +95,13 @@
           "checksum_sha256"
         ]
       },
-      "N04GithubPublisherIR@1.0.0": {
+      "N04CapturaPlaywrightIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N03LayersToLandingIR@1.0.0.valid"
+          "N03DesignUiIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -94,13 +109,55 @@
           "checksum_sha256"
         ]
       },
-      "N05StudioDeployIR@1.0.0": {
+      "N05BuildShowcaseGoIR@1.0.0": {
         "failure_policy": "retry_then_escalate",
         "postconditions": [
           "integrity_verified"
         ],
         "preconditions": [
-          "N04GithubPublisherIR@1.0.0.valid"
+          "N04CapturaPlaywrightIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N06GateVisualPreviewIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N05BuildShowcaseGoIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N07GithubPublisherIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N06GateVisualPreviewIR@1.0.0.valid"
+        ],
+        "provisional": true,
+        "required_fields": [
+          "artifact_path",
+          "checksum_sha256"
+        ]
+      },
+      "N08StudioDeployIR@1.0.0": {
+        "failure_policy": "retry_then_escalate",
+        "postconditions": [
+          "integrity_verified"
+        ],
+        "preconditions": [
+          "N07GithubPublisherIR@1.0.0.valid"
         ],
         "provisional": true,
         "required_fields": [
@@ -125,42 +182,19 @@
     ],
     "domain": "desconhecida",
     "legacy": {
-      "description": "Macroprocesso composto: transforma aplicativo ou Processo canonizado LegoLoop em landing page editorial desvinculada com design system, logo, tipografia, MCP nativo, repositorio GitHub e deploy em subdominio Docker Swarm.",
-      "entradas": [
-        {
-          "artefato": "DESIGN.md",
-          "comando": "legoloop-impeccable-design",
-          "produzido_por": "legoloop-impeccable-design"
-        },
-        {
-          "artefato": "out/01_planejar.md",
-          "comando": "legoloop-design-ui",
-          "produzido_por": "legoloop-design-ui"
-        },
-        {
-          "artefato": "out/06_gauntlet.json",
-          "comando": "legoloop-layers-to-landing",
-          "produzido_por": "legoloop-layers-to-landing"
-        },
-        {
-          "artefato": "out/06_publicacao.json",
-          "comando": "legoloop-github-publisher",
-          "produzido_por": "legoloop-github-publisher"
-        }
-      ],
+      "description": "Transforma um aplicativo ou Processo canonizado LegoLoop em landing page editorial dinamica via library (orca-app-v1 e addy-process-v1), design system proprietario ou fallback spec_suite_studio_apps_v8, midia Playwright, MCP nativo e deploy Docker Swarm.",
       "id": "legoloop-showcase-landing",
       "name": "legoloop-showcase-landing",
       "node_order": [
+        "n00_consultar_library",
         "n01_impeccable_design",
         "n02_design_ui",
-        "n03_layers_to_landing",
-        "n04_github_publisher",
-        "n05_studio_deploy"
-      ],
-      "trigger": {
-        "type": "manual"
-      },
-      "version": "1.0.0"
+        "n03_captura_playwright",
+        "n04_build_showcase_go",
+        "n05_gate_visual_preview",
+        "n06_github_publisher",
+        "n07_studio_deploy"
+      ]
     },
     "legacy_name": "legoloop-showcase-landing",
     "legacy_version": "1.0.0",
@@ -176,40 +210,43 @@
       },
       "depends_on": [],
       "execution_type": "subprocess_call",
-      "id": "n01_impeccable_design",
+      "id": "n01_consultar_library",
       "input_contracts": [],
-      "legacy_id": "n01_impeccable_design",
-      "name": "P1: Subprocesso legoloop-impeccable-design (identidade, logo e tipografia)",
+      "legacy_id": "n00_consultar_library",
+      "name": "P0: Consultar library/catalogo.json e selecionar ou modelar template",
       "output_contracts": [
-        "N01ImpeccableDesignIR@1.0.0"
+        "N01ConsultarLibraryIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('DESIGN.md')",
+        "expression": "file_exists('out/00_library.json')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "DESIGN.md",
+        "artifact_path": "out/00_library.json",
         "legacy_node": {
-          "context_in": [],
-          "context_out": [
-            "DESIGN.md"
+          "context_in": [
+            "library/catalogo.json"
           ],
-          "id": "n01_impeccable_design",
-          "name": "P1: Subprocesso legoloop-impeccable-design (identidade, logo e tipografia)",
+          "context_out": [
+            "out/00_library.json"
+          ],
+          "depends_on": [],
+          "id": "n00_consultar_library",
+          "name": "P0: Consultar library/catalogo.json e selecionar ou modelar template",
           "nature": "micro",
           "output": {
-            "artifact": "DESIGN.md",
-            "gate": "file_exists('DESIGN.md')"
+            "artifact": "out/00_library.json",
+            "gate": "file_exists('out/00_library.json')"
           },
-          "ref": "legoloop-impeccable-design",
+          "ref": "legoloop-showcase-landing",
           "routing": {
-            "mode": "manual",
-            "model": "sonnet"
+            "mode": "auto",
+            "combo": "padrao"
           },
           "type": "subprocesso"
         },
-        "script_ref": "legoloop-impeccable-design",
+        "script_ref": "legoloop-showcase-landing",
         "status": "requires_runtime_adapter"
       },
       "wave": 0
@@ -221,50 +258,50 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n01_impeccable_design"
+        "n01_consultar_library"
       ],
       "execution_type": "subprocess_call",
-      "id": "n02_design_ui",
+      "id": "n02_impeccable_design",
       "input_contracts": [
-        "N01ImpeccableDesignIR@1.0.0"
+        "N01ConsultarLibraryIR@1.0.0"
       ],
-      "legacy_id": "n02_design_ui",
-      "name": "P2: Subprocesso legoloop-design-ui (direcao editorial e motion)",
+      "legacy_id": "n01_impeccable_design",
+      "name": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8)",
       "output_contracts": [
-        "N02DesignUiIR@1.0.0"
+        "N02ImpeccableDesignIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('out/01_planejar.md')",
+        "expression": "file_exists('DESIGN.md')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "out/01_planejar.md",
+        "artifact_path": "DESIGN.md",
         "legacy_node": {
           "context_in": [
-            "DESIGN.md"
+            "out/00_library.json"
           ],
           "context_out": [
-            "out/01_planejar.md"
+            "DESIGN.md"
           ],
           "depends_on": [
-            "n01_impeccable_design"
+            "n00_consultar_library"
           ],
-          "id": "n02_design_ui",
-          "name": "P2: Subprocesso legoloop-design-ui (direcao editorial e motion)",
+          "id": "n01_impeccable_design",
+          "name": "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8)",
           "nature": "micro",
           "output": {
-            "artifact": "out/01_planejar.md",
-            "gate": "file_exists('out/01_planejar.md')"
+            "artifact": "DESIGN.md",
+            "gate": "file_exists('DESIGN.md')"
           },
-          "ref": "legoloop-design-ui",
+          "ref": "legoloop-impeccable-design",
           "routing": {
-            "mode": "manual",
-            "model": "sonnet"
+            "mode": "auto",
+            "combo": "padrao"
           },
           "type": "subprocesso"
         },
-        "script_ref": "legoloop-design-ui",
+        "script_ref": "legoloop-impeccable-design",
         "status": "requires_runtime_adapter"
       },
       "wave": 1
@@ -276,51 +313,51 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n02_design_ui"
+        "n02_impeccable_design"
       ],
       "execution_type": "subprocess_call",
-      "id": "n03_layers_to_landing",
+      "id": "n03_design_ui",
       "input_contracts": [
-        "N02DesignUiIR@1.0.0"
+        "N02ImpeccableDesignIR@1.0.0"
       ],
-      "legacy_id": "n03_layers_to_landing",
-      "name": "P3: Subprocesso legoloop-layers-to-landing (binario Go, MCP e stack Swarm)",
+      "legacy_id": "n02_design_ui",
+      "name": "P2: Subprocesso legoloop-design-ui (dobras dinamicas mobile-first, aba Tutoriais e barra GitHub/Downloads/CLI)",
       "output_contracts": [
-        "N03LayersToLandingIR@1.0.0"
+        "N03DesignUiIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('out/06_gauntlet.json')",
+        "expression": "file_exists('out/01_planejar.md')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "out/06_gauntlet.json",
+        "artifact_path": "out/01_planejar.md",
         "legacy_node": {
           "context_in": [
             "DESIGN.md",
-            "out/01_planejar.md"
+            "out/00_library.json"
           ],
           "context_out": [
-            "out/06_gauntlet.json"
+            "out/01_planejar.md"
           ],
           "depends_on": [
-            "n02_design_ui"
+            "n01_impeccable_design"
           ],
-          "id": "n03_layers_to_landing",
-          "name": "P3: Subprocesso legoloop-layers-to-landing (binario Go, MCP e stack Swarm)",
+          "id": "n02_design_ui",
+          "name": "P2: Subprocesso legoloop-design-ui (dobras dinamicas, ancora visual e barra GitHub/Downloads/CLI)",
           "nature": "micro",
           "output": {
-            "artifact": "out/06_gauntlet.json",
-            "gate": "file_exists('out/06_gauntlet.json')"
+            "artifact": "out/01_planejar.md",
+            "gate": "file_exists('out/01_planejar.md')"
           },
-          "ref": "legoloop-layers-to-landing",
+          "ref": "legoloop-design-ui",
           "routing": {
-            "mode": "manual",
-            "model": "sonnet"
+            "mode": "auto",
+            "combo": "padrao"
           },
           "type": "subprocesso"
         },
-        "script_ref": "legoloop-layers-to-landing",
+        "script_ref": "legoloop-design-ui",
         "status": "requires_runtime_adapter"
       },
       "wave": 2
@@ -332,50 +369,51 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n03_layers_to_landing"
+        "n03_design_ui"
       ],
       "execution_type": "subprocess_call",
-      "id": "n04_github_publisher",
+      "id": "n04_captura_playwright",
       "input_contracts": [
-        "N03LayersToLandingIR@1.0.0"
+        "N03DesignUiIR@1.0.0"
       ],
-      "legacy_id": "n04_github_publisher",
-      "name": "P4: Subprocesso legoloop-github-publisher (repositorio isolado)",
+      "legacy_id": "n03_captura_playwright",
+      "name": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright",
       "output_contracts": [
-        "N04GithubPublisherIR@1.0.0"
+        "N04CapturaPlaywrightIR@1.0.0",
+        "N00TutoriaisIR@1.0.0"
       ],
       "quality_gate": {
-        "expression": "file_exists('out/06_publicacao.json')",
+        "expression": "file_exists('out/02_midia_real.json')",
         "min_score": 1,
         "type": "gate_expression"
       },
       "runtime_binding": {
-        "artifact_path": "out/06_publicacao.json",
+        "artifact_path": "out/02_midia_real.json",
         "legacy_node": {
           "context_in": [
-            "out/06_gauntlet.json"
+            "out/01_planejar.md"
           ],
           "context_out": [
-            "out/06_publicacao.json"
+            "out/02_midia_real.json"
           ],
           "depends_on": [
-            "n03_layers_to_landing"
+            "n02_design_ui"
           ],
-          "id": "n04_github_publisher",
-          "name": "P4: Subprocesso legoloop-github-publisher (repositorio isolado)",
+          "id": "n03_captura_playwright",
+          "name": "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright",
           "nature": "micro",
           "output": {
-            "artifact": "out/06_publicacao.json",
-            "gate": "file_exists('out/06_publicacao.json')"
+            "artifact": "out/02_midia_real.json",
+            "gate": "file_exists('out/02_midia_real.json')"
           },
-          "ref": "legoloop-github-publisher",
+          "ref": "legoloop-showcase-landing",
           "routing": {
-            "mode": "manual",
-            "model": "sonnet"
+            "mode": "auto",
+            "combo": "padrao"
           },
           "type": "subprocesso"
         },
-        "script_ref": "legoloop-github-publisher",
+        "script_ref": "legoloop-showcase-landing",
         "status": "requires_runtime_adapter"
       },
       "wave": 3
@@ -387,17 +425,184 @@
         "max_input_tokens": 0
       },
       "depends_on": [
-        "n04_github_publisher"
+        "n04_captura_playwright"
       ],
       "execution_type": "subprocess_call",
-      "id": "n05_studio_deploy",
+      "id": "n05_build_showcase_go",
       "input_contracts": [
-        "N04GithubPublisherIR@1.0.0"
+        "N04CapturaPlaywrightIR@1.0.0",
+        "N00TutoriaisIR@1.0.0"
       ],
-      "legacy_id": "n05_studio_deploy",
-      "name": "P5: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)",
+      "legacy_id": "n04_build_showcase_go",
+      "name": "P4: Gerar binario Go unificado multi-rota (/, /tutoriais, /implantacao) mobile-first, MCP e docker-stack.yml",
       "output_contracts": [
-        "N05StudioDeployIR@1.0.0"
+        "N05BuildShowcaseGoIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/03_gauntlet_showcase.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/03_gauntlet_showcase.json",
+        "legacy_node": {
+          "context_in": [
+            "out/01_planejar.md",
+            "out/02_midia_real.json"
+          ],
+          "context_out": [
+            "out/03_gauntlet_showcase.json"
+          ],
+          "depends_on": [
+            "n03_captura_playwright"
+          ],
+          "id": "n04_build_showcase_go",
+          "name": "P4: Gerar landing dinamica em binario Go, /tutoriais e /implantacao, MCP e docker-stack.yml",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/03_gauntlet_showcase.json",
+            "gate": "file_exists('out/03_gauntlet_showcase.json')"
+          },
+          "ref": "legoloop-layers-to-landing",
+          "routing": {
+            "mode": "auto",
+            "combo": "padrao"
+          },
+          "type": "subprocesso"
+        },
+        "script_ref": "legoloop-layers-to-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 4
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n05_build_showcase_go"
+      ],
+      "execution_type": "subprocess_call",
+      "id": "n06_gate_visual_preview",
+      "input_contracts": [
+        "N05BuildShowcaseGoIR@1.0.0"
+      ],
+      "legacy_id": "n05_gate_visual_preview",
+      "name": "P5: Auditar responsividade (320/360/390/768/1280px) + studio-audit uiux e aprovar preview local",
+      "output_contracts": [
+        "N06GateVisualPreviewIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/04_preview_aprovado.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/04_preview_aprovado.json",
+        "legacy_node": {
+          "context_in": [
+            "out/03_gauntlet_showcase.json"
+          ],
+          "context_out": [
+            "out/04_preview_aprovado.json"
+          ],
+          "depends_on": [
+            "n04_build_showcase_go"
+          ],
+          "id": "n05_gate_visual_preview",
+          "name": "P5: Auditar com Playwright e aprovar preview local antes de publicar",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/04_preview_aprovado.json",
+            "gate": "file_exists('out/04_preview_aprovado.json')"
+          },
+          "ref": "legoloop-showcase-landing",
+          "routing": {
+            "mode": "auto",
+            "combo": "padrao"
+          },
+          "type": "subprocesso"
+        },
+        "script_ref": "legoloop-showcase-landing",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 5
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n06_gate_visual_preview"
+      ],
+      "execution_type": "subprocess_call",
+      "id": "n07_github_publisher",
+      "input_contracts": [
+        "N06GateVisualPreviewIR@1.0.0"
+      ],
+      "legacy_id": "n06_github_publisher",
+      "name": "P6: Subprocesso legoloop-github-publisher (repositorio isolado)",
+      "output_contracts": [
+        "N07GithubPublisherIR@1.0.0"
+      ],
+      "quality_gate": {
+        "expression": "file_exists('out/06_publicacao.json')",
+        "min_score": 1,
+        "type": "gate_expression"
+      },
+      "runtime_binding": {
+        "artifact_path": "out/06_publicacao.json",
+        "legacy_node": {
+          "context_in": [
+            "out/04_preview_aprovado.json"
+          ],
+          "context_out": [
+            "out/06_publicacao.json"
+          ],
+          "depends_on": [
+            "n05_gate_visual_preview"
+          ],
+          "id": "n06_github_publisher",
+          "name": "P6: Subprocesso legoloop-github-publisher (repositorio isolado)",
+          "nature": "micro",
+          "output": {
+            "artifact": "out/06_publicacao.json",
+            "gate": "file_exists('out/06_publicacao.json')"
+          },
+          "ref": "legoloop-github-publisher",
+          "routing": {
+            "mode": "auto",
+            "combo": "padrao"
+          },
+          "type": "subprocesso"
+        },
+        "script_ref": "legoloop-github-publisher",
+        "status": "requires_runtime_adapter"
+      },
+      "wave": 6
+    },
+    {
+      "cluster_id": "cluster_deterministic",
+      "context_budget": {
+        "llm_tokens_budget": 0,
+        "max_input_tokens": 0
+      },
+      "depends_on": [
+        "n07_github_publisher"
+      ],
+      "execution_type": "subprocess_call",
+      "id": "n08_studio_deploy",
+      "input_contracts": [
+        "N07GithubPublisherIR@1.0.0"
+      ],
+      "legacy_id": "n07_studio_deploy",
+      "name": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)",
+      "output_contracts": [
+        "N08StudioDeployIR@1.0.0"
       ],
       "quality_gate": {
         "expression": "file_exists('out/05_deploy_landing.json')",
@@ -408,17 +613,16 @@
         "artifact_path": "out/05_deploy_landing.json",
         "legacy_node": {
           "context_in": [
-            "out/06_gauntlet.json",
             "out/06_publicacao.json"
           ],
           "context_out": [
             "out/05_deploy_landing.json"
           ],
           "depends_on": [
-            "n04_github_publisher"
+            "n06_github_publisher"
           ],
-          "id": "n05_studio_deploy",
-          "name": "P5: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)",
+          "id": "n07_studio_deploy",
+          "name": "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)",
           "nature": "micro",
           "output": {
             "artifact": "out/05_deploy_landing.json",
@@ -426,15 +630,15 @@
           },
           "ref": "legoloop-studio-deploy",
           "routing": {
-            "mode": "manual",
-            "model": "sonnet"
+            "mode": "auto",
+            "combo": "padrao"
           },
           "type": "subprocesso"
         },
         "script_ref": "legoloop-studio-deploy",
         "status": "requires_runtime_adapter"
       },
-      "wave": 4
+      "wave": 7
     }
   ],
   "observability": {
@@ -459,12 +663,12 @@
     "trace_propagation": "W3C-TraceContext"
   },
   "process_conformation_analysis": {
-    "atomic_decomposition_rationale": "O processo tem 5 etapas, uma por nó. O tier micro cobre a faixa de 3 a 7 nós. As dependências formam 5 ondas.",
-    "complexity_tier": "micro",
+    "atomic_decomposition_rationale": "O processo tem 8 etapas, uma por nó. O tier standard cobre a faixa de 8 a 18 nós. As dependências formam 8 ondas.",
+    "complexity_tier": "standard",
     "parallelism_opportunities_detected": false,
     "requires_human_approval_gates": false,
     "requires_independent_qa": false,
-    "source_process_summary": "Macroprocesso composto: transforma aplicativo ou Processo canonizado LegoLoop em landing page editorial desvinculada com design system, logo, tipografia, MCP nativo, repositorio GitHub e deploy em subdominio Docker Swarm."
+    "source_process_summary": "Transforma um aplicativo ou Processo canonizado LegoLoop em landing page editorial dinamica via library (orca-app-v1 e addy-process-v1), design system proprietario ou fallback spec_suite_studio_apps_v8, midia Playwright, MCP nativo e deploy Docker Swarm."
   },
   "runtime_execution_policy": {
     "budget_governance": {
@@ -512,7 +716,7 @@
     "tdd_policy": {
       "enabled": true,
       "enforce_on_stages": [
-        "n05_studio_deploy"
+        "n08_studio_deploy"
       ],
       "fail_fast_on_contract_violation": true,
       "runner": "legoloop_gate"

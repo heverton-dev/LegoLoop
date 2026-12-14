@@ -8,9 +8,12 @@
         "legoloop legoloop-showcase-landing"
       ],
       "artefatos_ativos": [
+        "out/00_library.json",
         "DESIGN.md",
         "out/01_planejar.md",
-        "out/06_gauntlet.json",
+        "out/02_midia_real.json",
+        "out/03_gauntlet_showcase.json",
+        "out/04_preview_aprovado.json",
         "out/06_publicacao.json",
         "out/05_deploy_landing.json"
       ],
@@ -20,67 +23,93 @@
   "criterio_ambiguidade": {
     "descricao": "Classificacao para o Processo legoloop-showcase-landing",
     "etapas": [
-      "n01_impeccable_design",
-      "n02_design_ui",
-      "n03_layers_to_landing",
-      "n04_github_publisher",
-      "n05_studio_deploy"
+      "n01_consultar_library",
+      "n02_impeccable_design",
+      "n03_design_ui",
+      "n04_captura_playwright",
+      "n05_build_showcase_go",
+      "n06_gate_visual_preview",
+      "n07_github_publisher",
+      "n08_studio_deploy"
     ]
   },
   "etapas": [
     {
-      "id": "n01_impeccable_design",
+      "id": "n01_consultar_library",
       "palavras_chave": [
-        "design system",
-        "logo e tipografia",
-        "tokens visuais"
+        "n01_consultar_library",
+        "P0: Consultar library/catalogo.json e selecionar ou modelar template"
       ],
-      "slash_command": "/legoloop-showcase-landing-n01_impeccable_design",
-      "flag_cli": "--etapa n01_impeccable_design"
+      "slash_command": "/legoloop-showcase-landing-n01_consultar_library",
+      "flag_cli": "--etapa n01_consultar_library"
     },
     {
-      "id": "n02_design_ui",
+      "id": "n02_impeccable_design",
       "palavras_chave": [
-        "direcao editorial",
-        "motion scroll",
-        "planejar landing"
+        "n02_impeccable_design",
+        "P1: Subprocesso legoloop-impeccable-design (design system proprietario ou fallback v8)"
       ],
-      "slash_command": "/legoloop-showcase-landing-n02_design_ui",
-      "flag_cli": "--etapa n02_design_ui"
+      "slash_command": "/legoloop-showcase-landing-n02_impeccable_design",
+      "flag_cli": "--etapa n02_impeccable_design"
     },
     {
-      "id": "n03_layers_to_landing",
+      "id": "n03_design_ui",
       "palavras_chave": [
-        "gerar landing page",
-        "binario go",
-        "mcp nativo"
+        "n03_design_ui",
+        "P2: Subprocesso legoloop-design-ui (dobras dinamicas mobile-first, aba Tutoriais e barra GitHub/Downloads/CLI)"
       ],
-      "slash_command": "/legoloop-showcase-landing-n03_layers_to_landing",
-      "flag_cli": "--etapa n03_layers_to_landing"
+      "slash_command": "/legoloop-showcase-landing-n03_design_ui",
+      "flag_cli": "--etapa n03_design_ui"
     },
     {
-      "id": "n04_github_publisher",
+      "id": "n04_captura_playwright",
       "palavras_chave": [
-        "publicar github",
-        "repositorio isolado",
-        "sala limpa"
+        "n04_captura_playwright",
+        "P3: Capturar prints multi-viewport (1280/768/390) e video real via Playwright"
       ],
-      "slash_command": "/legoloop-showcase-landing-n04_github_publisher",
-      "flag_cli": "--etapa n04_github_publisher"
+      "slash_command": "/legoloop-showcase-landing-n04_captura_playwright",
+      "flag_cli": "--etapa n04_captura_playwright"
     },
     {
-      "id": "n05_studio_deploy",
+      "id": "n05_build_showcase_go",
       "palavras_chave": [
-        "deploy swarm",
-        "subdominio landing",
-        "docker stack"
+        "n05_build_showcase_go",
+        "P4: Gerar binario Go unificado multi-rota (/, /tutoriais, /implantacao) mobile-first, MCP e docker-stack.yml"
       ],
-      "slash_command": "/legoloop-showcase-landing-n05_studio_deploy",
-      "flag_cli": "--etapa n05_studio_deploy"
+      "slash_command": "/legoloop-showcase-landing-n05_build_showcase_go",
+      "flag_cli": "--etapa n05_build_showcase_go"
+    },
+    {
+      "id": "n06_gate_visual_preview",
+      "palavras_chave": [
+        "n06_gate_visual_preview",
+        "P5: Auditar responsividade (320/360/390/768/1280px) + studio-audit uiux e aprovar preview local"
+      ],
+      "slash_command": "/legoloop-showcase-landing-n06_gate_visual_preview",
+      "flag_cli": "--etapa n06_gate_visual_preview"
+    },
+    {
+      "id": "n07_github_publisher",
+      "palavras_chave": [
+        "n07_github_publisher",
+        "P6: Subprocesso legoloop-github-publisher (repositorio isolado)"
+      ],
+      "slash_command": "/legoloop-showcase-landing-n07_github_publisher",
+      "flag_cli": "--etapa n07_github_publisher"
+    },
+    {
+      "id": "n08_studio_deploy",
+      "palavras_chave": [
+        "n08_studio_deploy",
+        "P7: Subprocesso legoloop-studio-deploy (deploy em subdominio Swarm)"
+      ],
+      "slash_command": "/legoloop-showcase-landing-n08_studio_deploy",
+      "flag_cli": "--etapa n08_studio_deploy"
     }
   ],
   "pontos_entrada": [
-    "cli:legoloop legoloop-showcase-landing",
-    "chat:/legoloop-showcase-landing"
+    "cli",
+    "chat",
+    "studio"
   ]
 }

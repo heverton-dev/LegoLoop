@@ -1,5 +1,127 @@
 {
   "schema_version": "anticorpos.v1",
   "processo": "legoloop-showcase-landing",
-  "anticorpos": []
+  "globais": [],
+  "dominio": [
+    {
+      "assinatura": "sha256:c08345bfc92139c123f26e18e8a1a56b6c3b3590077953c4b30d415269f2811f",
+      "erro": "AC-SHOWCASE-DS-001",
+      "antidoto": "Herdar design system proprietario do alvo quando existir; na ausencia, aplicar fallback obrigatorio spec_suite_studio_apps_v8.md Secao 7.2 (tema claro #F8F9FA, header 56px sem badge, rodape licenca esquerda / desenvolvedor direita, scrollbar <= 3px 70% transparencia)",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:86e5865c11f484027beeaa7e27a6b53aeac136c82953eba9ecea96a2e2745a9b",
+      "erro": "AC-SHOWCASE-DYN-001",
+      "antidoto": "Proibido reutilizar molde de PSD/combos/WhatsApp; consultar library/ e gerar dobras dinamicas conforme orca-app-v1 ou addy-process-v1",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:48e097362cbb89c30b414bf91122ef2a32cb8735fc98226d8fb2541e1f05d5a9",
+      "erro": "AC-SHOWCASE-MEDIA-001",
+      "antidoto": "Em alvos App, capturar prints reais via Playwright em 1280px, 768px e 390px e video .webm em execucao real",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:8b20c84de5404b472cee6e712417d0f1b8b1f5a28249840a5b94e97a5349e3ab",
+      "erro": "AC-SHOWCASE-DIST-001",
+      "antidoto": "Processos nativos LegoLoop apontam GitHub/Releases para heverton-dev/LegoLoop e servem Dossie PDF oficial somente se existir em docs/books/<slug>/ (proibido PDF sintetico); apps/skills independentes usam URLs reais sem 404; comando CLI usa pre-wrap sem scrollbar",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:c5fcb2a9d429d3d50f3c17f0bd6a267169ff9b77d22ef57b69efd5921612ff86",
+      "erro": "AC-SHOWCASE-100DVH-001",
+      "antidoto": "Cada dobra cabe em 100dvh sem espacos vazios artificiais entre secoes; exploradores paginados (max 7 registros) mantem min-height fixa para nao pular na ultima pagina",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:f4beb482de1a8578d9fc96810bf6f1843a015dbee7150b0a3bf95bb59b7e361d",
+      "erro": "AC-SHOWCASE-GATE-001",
+      "antidoto": "Validar 1280px e 390px via Playwright (0 console errors, 0 overflow, 0 links 404, 0 scrollbar em CLI) e exigir aprovacao humana no preview local",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:93bce2ce1371b7c7ad6d158876e620429ff47dfe3d7f96201561761aeb3710f0",
+      "erro": "AC-SHOWCASE-FAVICON-001",
+      "antidoto": "Harmonizar o simbolo vetorial e a cor foco do favicon.svg com o logotipo .brand-squircle exibido no cabecalho da landing page",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:edb355cc4a7d8c2c7006dd7450b5a2c0aeefed8d542e18a2da8d63b8e403e800",
+      "erro": "AC-SHOWCASE-DUAL-001",
+      "antidoto": "Todo showcase nasce em binario Go unico com 3 rotas canonicas: / (comercial pura, botoes Hero 1 linha, 3 dobras + video em loop nos mockups), /tutoriais e /implantacao (tecnica)",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:a0f0733f41d47a96243dfbb54a4f86afc8cc3b65da68f1d5de64108461784e55",
+      "erro": "AC-SHOWCASE-TUTORIAL-001",
+      "antidoto": "Servir /tutoriais em layout de plataforma de cursos (sidebar esquerda com cards de altura fixa + paginacao + player 1080p a direita), legendas .vtt/.srt via CC, velocidades 1x-2x e 4 modos visuais SVG (Normal, Esticado, PiP, Tela Cheia)",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:4445b7362b0cb5a88447249be62efdf677f7d2c9cf2cd4a42a55f3cddeeb41ea",
+      "erro": "AC-SHOWCASE-HIGHLIGHT-001",
+      "antidoto": "Injetar cursor, spotlight e ripple na cor --kf-app-brand durante o Playwright e aplicar zoom suave no boundingBox do elemento interagido",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:c764f3a6f1a30f753aee9ba5ac056afa3380e468e3b02f23d0e786adad6ed347",
+      "erro": "AC-SHOWCASE-MOBILE-001",
+      "antidoto": "Layout mobile-first (menu drawer <768px, alvos >=44px, player fluido, zero overflow) validado em 320px, 360px, 390px, 768px e 1280px via Playwright + studio-audit uiux",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:9ffe248b814d37324ec7475327a25e838380b290c396edc7b4ec2ac23b3c1fbd",
+      "erro": "AC-SHOWCASE-TABBTN-001",
+      "antidoto": "Estilizar .tab-btn com border-radius 8px e estado .is-active na cor --kf-app-brand",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:6707f29f1babe73c0470caf7b45c1ef709329565d5c3249f3af84f7c957d95ad",
+      "erro": "AC-SHOWCASE-HTMLCODE-001",
+      "antidoto": "Proibido crases literais no HTML; usar <code>...</code>",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:e313dce298fba908ce46f6d20658680b4a41ccd5ed2a4ef9b1c472e97679f1a0",
+      "erro": "AC-SHOWCASE-VIDEOSTEP-001",
+      "antidoto": "Video tutorial 1080p renderiza passo unico por etapa para evitar duplicacao visual",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    },
+    {
+      "assinatura": "sha256:28f116620c5be664caf0ece9fee3c51c3eca6eae92c78af5251f51ce36cb8dcb",
+      "erro": "AC-SHOWCASE-HEROSPACE-001",
+      "antidoto": "Garantir gap >= 12px em .hero-copy e espacamento entre .cli-box, .cta-row e .trust-pills",
+      "recorrencias": 1,
+      "pacote": "processos/legoloop-showcase-landing",
+      "timestamp": "2026-12-13T19:55:00Z"
+    }
+  ]
 }

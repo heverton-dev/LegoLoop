@@ -15,14 +15,14 @@ harness_support: [any]
 # legoloop-pagina-viva-v1 — Pipeline Canônico de Vídeo Animado
 
 > **Autor:** LegoLoop  
-> **Versão:** 1.3.0  
-> **Origem:** `viral-short-v2` + Laboratório `proj--video-animado-002` (`ep-001` a `ep-008`, anticorpos `AC-ROTAS-01` a `AC-ROTAS-21`).
+> **Versão:** 1.3.1  
+> **Origem:** `viral-short-v2` + Laboratório `proj--video-animado-002` (`ep-001` a `ep-009`, anticorpos `AC-ROTAS-01` a `AC-ROTAS-22`).
 
 ---
 
 ## 0. Phase 0 — Auditoria Automática de Ambiente (sem perguntar)
 
-Antes do Passo 1, executar 1 comando rápido para validar OS, `yt-dlp --version`, `ffmpeg -version`, `whisper-cli --help`, `node --version`, `python -c "import numpy, PIL"`, `npx hyperframes --version`, Chrome na porta `:9222` e servidor `flow-mcp`, imprimindo tabela `READY / MISSING` com versões e caminhos. Instalar o que faltar sem perguntar; apenas o login no Google Flow é manual pelo usuário.
+Antes do Passo 1, executar `python scripts/preflight_env.py --install` (manifesto em `requirements.txt`) para validar OS, **Kokoro TTS (`pm_santa` obrigatório — condição *sine qua non*)**, `yt-dlp`, `ffmpeg`, `whisper-cli`, `node`, `uv`, `npx hyperframes --version`, Chrome na porta `:9222` e servidor `flow-mcp`, imprimindo tabela `READY / MISSING`. Instalar automaticamente o que faltar sem perguntar; apenas o login no Google Flow é manual pelo usuário.
 
 ---
 
@@ -62,17 +62,17 @@ Perguntar ao usuário em uma única chamada:
 ### Scaffold Obrigatório do Episódio
 Criar sempre em `episodios/ep-NNN-slug-kebab/` com exatamente estas subpastas (nunca deixar `.py`/`.mjs` soltos na raiz):
 - `01-estudo/` (`blueprint/`, `estudo/`, `study.json`)
-- `02-roteiro-voz/` (`script.txt`, `prompts_flow.json`)
-- `03-ativos/` (`voice.wav`, `words.json`, `sfx_veo.wav`, `bgm_historico.wav`, `scene-01..05.mp4`, `ref_protagonista.png`, `thumbnail_*`)
+- `02-roteiro-voz/` (`script.txt`, `roteiro_voz.json`, `prompts_flow.json`)
+- `03-ativos/` (`voice.wav`, `voice_segments.json`, `words.json`, `sfx_veo.wav`, `bgm_historico.wav`, `scene-01..05.mp4`, `ref_protagonista.png`, `thumbnail_*`)
 - `04-montagem/` (`index.html`, `.hyperframes/`, `package.json`, `intermediarios/`, `qc/`)
 - `05-entrega/` (`ep-NNN-slug-kebab.mp4`, `ep-NNN-slug-kebab.srt`, `thumbnail-16x9.*`, `thumbnail-9x16.*`, `08_entrega.json`)
 - `scripts/` (todos os `.py` e `.mjs` auxiliares)
 
-### Passo 5 — Roteiro com Arco Completo, Voz Padrão (`pm_santa`) e SRT Limpo (`e04_roteiro_voz`)
-1. Validar fatos em `2+` fontes e escrever `02-roteiro-voz/script.txt` em PT-BR com arco completo (sem teto rígido de 60s): **Gancho (`0–3s`) -> Escalada -> Ápice -> Desfecho satisfatório -> Pergunta/Curiosidade/Convite falado** (proibido final seco).
+### Passo 5 — Roteiro com Arco Completo, Voz Modulada (`pm_santa`) e SRT Limpo (`e04_roteiro_voz`)
+1. Validar fatos em `2+` fontes e escrever `02-roteiro-voz/script.txt` e `02-roteiro-voz/roteiro_voz.json` em PT-BR com arco completo (sem teto rígido de 60s): **Gancho (`0–3s`) -> Escalada -> Ápice -> Desfecho satisfatório -> Pergunta/Curiosidade/Convite falado** (proibido final seco), marcando cada segmento com `emotion` de `biblioteca/voz/presets.json` (`gancho`, `narrativo`, `suspense`, `urgencia`, `introspectivo`, `alegria`, `climax`, `desfecho`).
 2. Definir **Character Anchor** imutável por personagem recorrente, **sem nomes próprios de figuras históricas reais** (`AC-ROTAS-09`). Quando `cast_mode = mascot_actors`, usar o elenco fixo de **9 mascotes neutros** (`biblioteca/elenco/mascotes-neutros.md`) e citar os nomes do trio na abertura se o template for `maquina-do-tempo`.
-3. Gravar locução exclusivamente com **`pm_santa`** (Kokoro TTS), salvo pedido explícito do usuário por outra voz.
-4. Transcrever `voice.wav` com `whisper-cli -ojf`, **agrupar sub-tokens BPE** (juntando tokens sem espaço inicial ao anterior), alinhar ao `script.txt` e gerar `words.json` + `subtitles.srt` (`AC-ROTAS-14`).
+3. Gravar locução obrigatoriamente com **`Kokoro pm_santa` modulado** (`tools/voice_kokoro_modulado.py` + `biblioteca/voz/presets.json`, referência `biblioteca/voz/pm-santa-modulado/amostra_oficial.wav`) (`AC-ROTAS-22`). Motores opcionais (`Edge TTS`, `Qwen3-TTS-0.6B-Base`, `F5-TTS-pt-br`) só são usados sob pedido explícito do usuário — **nunca usar `F5-TTS-pt-br` (`cc-by-nc-4.0`) em vídeos comerciais**.
+4. Transcrever `voice.wav` com `whisper-cli -ojf`, **agrupar sub-tokens BPE** (juntando tokens sem espaço inicial ao anterior), alinhar ao texto original preservando `emotion` e `segment_id` em `03-ativos/words.json`, gerar `03-ativos/voice_segments.json` e exportar `.srt` limpo em `05-entrega/` (`AC-ROTAS-14`).
 
 ### Passo 6 — Prompts Blindados & Stop-Gate Flow (`e05_prompts_gate`)
 1. Compilar `02-roteiro-voz/prompts_flow.json` ancorado no `style_id` (carregando os 14 blocos de `biblioteca/estilos/<style_id>/estilo.md` + `ancora.png`).

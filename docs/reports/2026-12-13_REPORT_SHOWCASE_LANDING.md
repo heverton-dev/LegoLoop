@@ -49,12 +49,12 @@ O processo `legoloop-showcase-landing` foi canonizado com sucesso através do Fe
 
 | Etapa | Peça / Pilar | Status | Artefato Produzido |
 | :---: | :--- | :---: | :--- |
-| 1 | Dossiê PDF | **error** | `<data>_DOSSIE_showcase-landing.pdf` |
-| 2 | Prosa do Dossiê | **error** | `<data>_PROSA_showcase-landing.json` |
+| 1 | Dossiê PDF | **ok** | `2026-12-13_DOSSIE_showcase-landing.pdf` |
+| 2 | Prosa do Dossiê | **ok** | `2026-12-13_PROSA_showcase-landing.json` |
 | 3 | Skill Canônica Universal | **ok** | `SKILL.md` |
 | 4 | Processo & Grafo DAG | **ok** | `pipeline.dag.json` |
 | 5 | Recompilação Fresca do Binário | **ok** | `legoloop.exe` |
-| 6 | Governança Viva (AGENTS e MEMORY) | **skipped** | `` |
+| 6 | Governança Viva (AGENTS e MEMORY) | **ok** | `AGENTS.md, PROCESSOS_CANONIZADOS.md, MEMORY.md` |
 | 7 | Reindexação do Grafo Semântico | **ok** | `graph.db.zst` |
 | 8 | Portões Mecânicos & Commit | **error** | `go.mod` |
 
@@ -75,11 +75,12 @@ O processo `legoloop-showcase-landing` foi canonizado com sucesso através do Fe
 
 ## 5. Inventário de Artefatos & Linhagem Criptográfica
 
-- `C:\Users\trcnologia\Desktop\LegoLoop\docs\dossies\<data>_DOSSIE_showcase-landing.pdf`: Etapa 1 (Dossiê PDF)
-- `C:\Users\trcnologia\Desktop\LegoLoop\docs\dags\<data>_PROSA_showcase-landing.json`: Etapa 2 (Prosa do Dossiê)
+- `C:\Users\trcnologia\Desktop\LegoLoop\docs\dossies\2026-12-13_DOSSIE_showcase-landing.pdf`: Etapa 1 (Dossiê PDF)
+- `C:\Users\trcnologia\Desktop\LegoLoop\docs\dags\2026-12-13_PROSA_showcase-landing.json`: Etapa 2 (Prosa do Dossiê)
 - `C:\Users\trcnologia\Desktop\LegoLoop\skills\legoloop-showcase-landing\SKILL.md`: Etapa 3 (Skill Canônica Universal)
 - `C:\Users\trcnologia\Desktop\LegoLoop\processos\legoloop-showcase-landing\pipeline.dag.json`: Etapa 4 (Processo & Grafo DAG)
 - `C:\Users\trcnologia\Desktop\LegoLoop\bin\legoloop.exe`: Etapa 5 (Recompilação Fresca do Binário)
+- `AGENTS.md, PROCESSOS_CANONIZADOS.md, MEMORY.md`: Etapa 6 (Governança Viva (AGENTS e MEMORY))
 - `C:\Users\trcnologia\Desktop\LegoLoop\.codebase-memory\graph.db.zst`: Etapa 7 (Reindexação do Grafo Semântico)
 - `C:\Users\trcnologia\Desktop\LegoLoop\go.mod`: Etapa 8 (Portões Mecânicos & Commit)
 

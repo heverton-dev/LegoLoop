@@ -1,0 +1,36 @@
+{
+  "schema": "showcase.library.v1",
+  "output_root": "projetos/showcases/<slug>",
+  "variants": ["tecnica", "comercial"],
+  "protocol_reference": "docs/references/ref-legoloop-studio-apps/spec_suite_studio_apps_v8.md",
+  "selection_policy": {
+    "detect_target_type": true,
+    "allow_user_modeling": true,
+    "modeling_outputs": [
+      "ficha_tecnica.md",
+      "ancora_visual.png"
+    ]
+  },
+  "templates": [
+    {
+      "id": "orca-app-v1",
+      "target_type": "app",
+      "reference": "https://orca.dev/",
+      "ficha_tecnica": "library/orca-app-v1/ficha_tecnica.md",
+      "ancora_visual": "library/orca-app-v1/ancora_visual.png",
+      "requires_playwright_media": true,
+      "viewports": ["1280x800", "768x1024", "390x844"],
+      "quick_actions": ["github", "executables", "cli"]
+    },
+    {
+      "id": "addy-process-v1",
+      "target_type": "processo",
+      "reference": "https://skills.addy.ie/",
+      "ficha_tecnica": "library/addy-process-v1/ficha_tecnica.md",
+      "ancora_visual": "library/addy-process-v1/ancora_visual.png",
+      "requires_playwright_media": false,
+      "viewports": ["1280x800", "768x1024", "390x844"],
+      "quick_actions": ["github", "executables_optional", "cli"]
+    }
+  ]
+}
