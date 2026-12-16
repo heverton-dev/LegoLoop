@@ -1,0 +1,11 @@
+# Dependencias Python obrigatorias do Cluster de Voz (Kokoro pm_santa modulado)
+# Uso recomendado via uv ou venv dedicado (~/tools/kokoro/.venv ou LEGOLOOP_KOKORO_PYTHON).
+kokoro==0.9.4
+soundfile>=0.12.1
+numpy>=1.26.0
+misaki>=0.9.4
+espeakng-loader>=0.2.4
+
+# Nota sobre PyTorch e binarios externos (validados pelo scripts/preflight_env.py):
+# - Python: torch>=2.6.0 (CUDA cu124 recomendado na RTX 3050, ou CPU)
+# - Sistema: ffmpeg, whisper-cli (+ ggml-base.bin), yt-dlp, node, npx hyperframes, uv

@@ -3,11 +3,14 @@ package mcp
 import (
 	"bufio"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
 	"sync"
+
+	"github.com/heverton-dev/LegoLoop/internal/vetores"
 )
 
 // SkillItem representa uma skill ou Processo indexado pelo motor.
@@ -42,19 +45,31 @@ type SkillMatch struct {
 	Subprocessos []string `json:"subprocessos,omitempty"`
 }
 
-// SkillEngine gerencia o índice FTS5 + BM25 de skills e Processos com recarga automática.
+// SkillEngine gerencia o índice FTS5 + BM25 + vetores semânticos L2 de skills e Processos com recarga automática.
 type SkillEngine struct {
 	mu           sync.RWMutex
 	skills       map[string]SkillItem
+	vetoresIdx   map[string][]float32
 	skillDirs    []string
 	processoDirs []string
 	assinatura   string
 	fts          *ftsIndex
+	vStore       *vetores.Store
 }
 
 // NewSkillEngine instancia um novo motor de skills e Processos.
 func NewSkillEngine() *SkillEngine {
-	return &SkillEngine{skills: make(map[string]SkillItem)}
+	return &SkillEngine{
+		skills:     make(map[string]SkillItem),
+		vetoresIdx: make(map[string][]float32),
+	}
+}
+
+// ConectarVetores acopla um Store SQLite WAL para ponderar resultados pela telemetria histórica real.
+func (e *SkillEngine) ConectarVetores(st *vetores.Store) {
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	e.vStore = st
 }
 
 // Close libera o índice SQLite em memória.
@@ -112,15 +127,153 @@ func (e *SkillEngine) Get(id string) (SkillItem, bool) {
 	return item, ok
 }
 
-// Search busca skills e Processos relevantes via SQLite FTS5 + BM25 com recarga automática.
+// Search busca skills e Processos relevantes combinando SQLite FTS5 + BM25, cosseno vetorial L2 e telemetria.
 func (e *SkillEngine) Search(query string, topK int) []SkillMatch {
+	return e.SearchModo(query, topK, "hibrido")
+}
+
+// SearchModo executa busca no modo escolhido: "hibrido" (padrao), "bm25" ou "vetorial".
+func (e *SkillEngine) SearchModo(query string, topK int, modo string) []SkillMatch {
 	e.recarregarSeAlterado()
 	e.mu.RLock()
 	defer e.mu.RUnlock()
-	if e.fts != nil {
-		return e.fts.buscar(query, e.skills, topK)
+
+	modoNorm := strings.ToLower(strings.TrimSpace(modo))
+	if modoNorm == "" {
+		modoNorm = "hibrido"
 	}
-	return e.buscarFallbackLocked(query, topK)
+
+	if modoNorm == "bm25" {
+		if e.fts != nil {
+			return e.fts.buscar(query, e.skills, topK)
+		}
+		return e.buscarFallbackLocked(query, topK)
+	}
+
+	var lexMatches []SkillMatch
+	if e.fts != nil {
+		lexMatches = e.fts.buscar(query, e.skills, len(e.skills)+10)
+	} else {
+		lexMatches = e.buscarFallbackLocked(query, len(e.skills)+10)
+	}
+
+	qVec := vetores.GerarVetorSemantico(query, vetores.DimensaoPadrao)
+	if modoNorm == "vetorial" {
+		var matches []SkillMatch
+		for id, item := range e.skills {
+			cos := math.Max(0, vetores.Cosseno(qVec, e.vetorLocked(id, item)))
+			if cos < 0.16 {
+				continue
+			}
+			score := cos + e.priorTelemetriaLocked(id)
+			matches = append(matches, construirSkillMatch(item, score))
+		}
+		return topMatches(matches, topK)
+	}
+
+	// Modo híbrido: preserva 100% da precisão lexical (BM25) quando há matches lexicais e
+	// ativa recuperação puramente vetorial apenas quando o cosseno supera o limiar anti-ruído.
+	if len(lexMatches) == 0 {
+		if querySoRuidoMetadados(query) {
+			return nil
+		}
+		var matches []SkillMatch
+		for id, item := range e.skills {
+			cos := math.Max(0, vetores.Cosseno(qVec, e.vetorLocked(id, item)))
+			if cos < 0.24 {
+				continue
+			}
+			score := cos + e.priorTelemetriaLocked(id)
+			matches = append(matches, construirSkillMatch(item, score))
+		}
+		return topMatches(matches, topK)
+	}
+
+	lexMap := make(map[string]float64, len(lexMatches))
+	maxLex := 0.0
+	for _, m := range lexMatches {
+		lexMap[m.ID] = m.Score
+		if m.Score > maxLex {
+			maxLex = m.Score
+		}
+	}
+
+	qNorm := strings.ToLower(strings.TrimSpace(strings.ReplaceAll(query, "_", "-")))
+	qHyphen := strings.Join(strings.Fields(qNorm), "-")
+
+	merged := make([]SkillMatch, 0, len(lexMatches)+4)
+	seen := make(map[string]bool, len(lexMatches)+4)
+	for id, lexScore := range lexMap {
+		item, ok := e.skills[id]
+		if !ok {
+			continue
+		}
+		seen[id] = true
+		cos := math.Max(0, vetores.Cosseno(qVec, e.vetorLocked(id, item)))
+		lexNorm := lexScore
+		if maxLex > 0 {
+			lexNorm = lexScore / maxLex
+		}
+		score := 0.72*lexNorm + 0.23*cos + e.priorTelemetriaLocked(id)
+		if strings.EqualFold(id, qHyphen) || strings.EqualFold(item.Nome, qHyphen) {
+			score += 0.50
+		}
+		merged = append(merged, construirSkillMatch(item, math.Round(score*10000)/10000))
+	}
+
+	// Incorpora candidatos semânticos fortes que não bateram lexicalmente.
+	for id, item := range e.skills {
+		if seen[id] {
+			continue
+		}
+		cos := math.Max(0, vetores.Cosseno(qVec, e.vetorLocked(id, item)))
+		if cos >= 0.30 {
+			score := 0.23*cos + e.priorTelemetriaLocked(id)
+			merged = append(merged, construirSkillMatch(item, math.Round(score*10000)/10000))
+		}
+	}
+	return topMatches(merged, topK)
+}
+
+func (e *SkillEngine) vetorLocked(id string, item SkillItem) []float32 {
+	if v, ok := e.vetoresIdx[id]; ok {
+		return v
+	}
+	return vetores.GerarVetorSemantico(textoParaVetorSkill(item), vetores.DimensaoPadrao)
+}
+
+func (e *SkillEngine) priorTelemetriaLocked(id string) float64 {
+	if e.vStore == nil {
+		return 0
+	}
+	taxa, err := e.vStore.TaxasReais("skill:" + id)
+	if err != nil || taxa.Total == 0 {
+		taxa, err = e.vStore.TaxasReais(id)
+		if err != nil || taxa.Total == 0 {
+			return 0
+		}
+	}
+	return 0.08 * (0.6*taxa.QCMedio + 0.4*taxa.PassRate)
+}
+
+func textoParaVetorSkill(item SkillItem) string {
+	return strings.TrimSpace(item.ID + " " + strings.ReplaceAll(item.ID, "-", " ") + " " + item.Nome + " " + item.Resumo + " " + strings.Join(item.PalavrasChave, " "))
+}
+
+func querySoRuidoMetadados(query string) bool {
+	toks := vetores.Tokenizar(query)
+	if len(toks) == 0 {
+		return true
+	}
+	for _, t := range toks {
+		switch t {
+		case "processo", "canonico", "general", "skill":
+			continue
+		default:
+			return false
+		}
+	}
+	return true
 }
 
 func (e *SkillEngine) buscarFallbackLocked(query string, topK int) []SkillMatch {
@@ -176,7 +329,12 @@ func (e *SkillEngine) reconstruirIndiceLocked() error {
 		return err
 	}
 	antigo := e.fts
+	vetIdx := make(map[string][]float32, len(novo))
+	for id, item := range novo {
+		vetIdx[id] = vetores.GerarVetorSemantico(textoParaVetorSkill(item), vetores.DimensaoPadrao)
+	}
 	e.skills = novo
+	e.vetoresIdx = vetIdx
 	e.fts = fts
 	e.assinatura = calcularAssinaturaFontes(e.skillDirs, e.processoDirs)
 	if antigo != nil {

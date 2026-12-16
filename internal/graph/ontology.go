@@ -44,11 +44,13 @@ const (
 	Spec             ArtifactType = "Artifact:Spec"
 	Code             ArtifactType = "Artifact:Code"
 	Audit            ArtifactType = "Artifact:Audit"
+	ChannelOrBrief   ArtifactType = "Artifact:ChannelOrBrief"
+	CleanFeedMaster  ArtifactType = "Artifact:CleanFeedMaster"
 )
 
 // ArtifactTypes lista a ontologia completa, na ordem do Processo.
 func ArtifactTypes() []ArtifactType {
-	return []ArtifactType{Idea, URL, RenderedPage, ReverseStructure, DesignTokens, Briefing, Spec, Code, Audit}
+	return []ArtifactType{Idea, URL, RenderedPage, ReverseStructure, DesignTokens, Briefing, Spec, Code, Audit, ChannelOrBrief, CleanFeedMaster}
 }
 
 // ParseArtifactType valida que o tipo pertence à ontologia (aceita com ou sem prefixo).

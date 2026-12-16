@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "vetor_indice.v1",
+  "title": "LegoLoop Vector Index & Telemetry Contract v1",
+  "description": "Contrato canonico interoperavel entre o kernel Go (SQLite WAL) e motores Python para representacao vetorial dupla (semantica + assinatura numerica), clustering e loop fechado de telemetria/QC.",
+  "type": "object",
+  "required": ["schema_version", "embedding", "documents", "telemetry_events"],
+  "properties": {
+    "schema_version": { "const": "vetor_indice.v1" },
+    "embedding": {
+      "type": "object",
+      "required": ["method", "dim", "l2_normalized"],
+      "properties": {
+        "method": { "type": "string", "enum": ["hash-ngram-l2-v1", "tfidf-svd-l2-v1"] },
+        "dim": { "type": "integer", "minimum": 32, "maximum": 2048 },
+        "l2_normalized": { "type": "boolean" }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/vector_document" }
+    },
+    "clusters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/cluster_summary" }
+    },
+    "telemetry_events": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/telemetry_event" }
+    }
+  },
+  "$defs": {
+    "vector_document": {
+      "type": "object",
+      "required": ["id", "source_repo", "kind", "title", "text", "hash_sha256", "sem_vec"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "source_repo": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["skill", "processo", "anticorpo", "estilo", "template", "rea_analise", "episodio", "scene_ir", "schema"]
+        },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "file_path": { "type": "string" },
+        "hash_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "sem_vec": { "type": "array", "items": { "type": "number" } },
+        "num_vec": { "$ref": "#/$defs/numeric_signature" },
+        "cluster_id": { "type": ["integer", "null"] },
+        "reputation_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "qc_pass_rate": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "numeric_signature": {
+      "type": "object",
+      "properties": {
+        "duration_s": { "type": "number", "minimum": 0 },
+        "fps": { "type": "number", "minimum": 0 },
+        "lufs": { "type": "number" },
+        "ducking_db": { "type": "number" },
+        "snr_db": { "type": "number" },
+        "live_action_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+        "code_render_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+        "still_motion_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+        "scrim_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "credits_cost": { "type": "number", "minimum": 0 },
+        "wcag_min_contrast": { "type": "number", "minimum": 0 }
+      }
+    },
+    "cluster_summary": {
+      "type": "object",
+      "required": ["cluster_id", "space", "label", "size", "centroid"],
+      "properties": {
+        "cluster_id": { "type": "integer", "minimum": 0 },
+        "space": { "type": "string", "enum": ["semantic", "numeric_media"] },
+        "label": { "type": "string" },
+        "size": { "type": "integer", "minimum": 0 },
+        "centroid": { "type": "array", "items": { "type": "number" } },
+        "top_terms": { "type": "array", "items": { "type": "string" } },
+        "member_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "telemetry_event": {
+      "type": "object",
+      "required": ["event_id", "target_id", "target_kind", "success", "created_at"],
+      "properties": {
+        "event_id": { "type": "string" },
+        "target_id": { "type": "string" },
+        "target_kind": { "type": "string" },
+        "repo": { "type": "string" },
+        "success": { "type": "boolean" },
+        "qc_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "duration_s": { "type": "number", "minimum": 0 },
+        "credits_used": { "type": "number", "minimum": 0 },
+        "metrics": { "type": "object" },
+        "created_at": { "type": "string" }
+      }
+    }
+  }
+}

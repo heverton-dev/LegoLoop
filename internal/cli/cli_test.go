@@ -510,7 +510,7 @@ func TestUsageParidadeComHandlersEHelpExit0(t *testing.T) {
 		"doctor", "canonize", "validate", "run", "route", "studio", "forge",
 		"import", "upgrade", "fabricar", "matriz", "listar", "dissecar",
 		"refinar", "remover", "compor", "instalar-skills", "stept", "sync-harnesses",
-		"bootstrap", "legopress", "video-motion", "video-rea", "fechar",
+		"bootstrap", "legopress", "video-motion", "video-rea", "video", "video-estudio", "fechar",
 		"rota", "homologar", "canal", "cartoon-shorts", "swarm",
 	} {
 		d, out, errb := deps(t)

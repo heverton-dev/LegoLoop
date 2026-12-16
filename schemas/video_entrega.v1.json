@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "id": "video_entrega.v1",
+  "description": "Manifesto canônico de entrega do processo legoloop-video-estudio (out/08_entrega.json e 05-entrega/08_entrega.json).",
+  "type": "object",
+  "properties": {
+    "schema_version": { "const": "video_entrega.v1" },
+    "skill_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "author": { "type": "string", "minLength": 1 },
+    "license": { "type": "string", "minLength": 1 },
+    "exit_code": { "type": "integer", "minimum": 0 },
+    "episodio_slug": { "type": "string" },
+    "template_id": { "type": "string" },
+    "style_id": { "type": "string" },
+    "cast_mode": { "type": "string" },
+    "motor": { "type": "string" },
+    "creditos_gastos": { "type": "integer", "minimum": 0 },
+    "entregaveis": {
+      "type": "object",
+      "properties": {
+        "mp4_clean_feed": { "type": "string" },
+        "srt_externo": { "type": "string" },
+        "thumb_9x16": { "type": "string" },
+        "thumb_16x9": { "type": "string" },
+        "episodio_manifesto": { "type": "string" }
+      },
+      "required": ["mp4_clean_feed", "srt_externo", "thumb_9x16", "thumb_16x9", "episodio_manifesto"]
+    },
+    "qc": {
+      "type": "object",
+      "properties": {
+        "aprovado": { "type": "boolean" },
+        "lufs": { "type": "number" },
+        "mean_diff_min": { "type": "number", "minimum": 0 },
+        "console_errors": { "type": "integer", "minimum": 0 },
+        "clean_feed_verified": { "type": "boolean" }
+      },
+      "required": ["aprovado", "lufs", "mean_diff_min", "console_errors", "clean_feed_verified"]
+    },
+    "checksum_sha256": { "type": "string" }
+  },
+  "required": [
+    "schema_version",
+    "exit_code",
+    "episodio_slug",
+    "template_id",
+    "style_id",
+    "cast_mode",
+    "motor",
+    "creditos_gastos",
+    "entregaveis",
+    "qc",
+    "checksum_sha256"
+  ]
+}

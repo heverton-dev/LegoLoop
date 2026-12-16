@@ -29,22 +29,44 @@ func FindCompatible(target Item, all []Item) []CompatibleItem {
 	return out
 }
 
+func splitTypes(raw string) []string {
+	var out []string
+	for _, part := range strings.Split(raw, ",") {
+		if t := strings.TrimSpace(part); t != "" {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+func hasTypeOverlap(a, b string) string {
+	bList := splitTypes(b)
+	for _, ta := range splitTypes(a) {
+		for _, tb := range bList {
+			if strings.EqualFold(ta, tb) {
+				return ta
+			}
+		}
+	}
+	return ""
+}
+
 func matchCompatibility(target, it Item, tConsumes, tProduces string) (CompatibleItem, bool) {
 	itConsumes := it.Meta["consumes"]
 	itProduces := it.Meta["produces"]
 
-	if tProduces != "" && itConsumes != "" && strings.EqualFold(tProduces, itConsumes) {
+	if matched := hasTypeOverlap(tProduces, itConsumes); matched != "" {
 		return CompatibleItem{
 			Item:   it,
 			Role:   "downstream",
-			Reason: fmt.Sprintf("Consome a saída '%s' produzida por esta peça", tProduces),
+			Reason: fmt.Sprintf("Consome a saída '%s' produzida por esta peça", matched),
 		}, true
 	}
-	if tConsumes != "" && itProduces != "" && strings.EqualFold(tConsumes, itProduces) {
+	if matched := hasTypeOverlap(tConsumes, itProduces); matched != "" {
 		return CompatibleItem{
 			Item:   it,
 			Role:   "upstream",
-			Reason: fmt.Sprintf("Produz a entrada '%s' consumida por esta peça", tConsumes),
+			Reason: fmt.Sprintf("Produz a entrada '%s' consumida por esta peça", matched),
 		}, true
 	}
 	return matchAuxiliaryCompatibility(target, it)

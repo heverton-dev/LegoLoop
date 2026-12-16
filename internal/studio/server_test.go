@@ -81,7 +81,7 @@ func TestBlocksEndpoint(t *testing.T) {
 		Matrix map[string][]string `json:"matrix"`
 	}
 	decode(t, rec, &body)
-	if len(body.Blocks) != 8 || len(body.Types) != 9 || len(body.Matrix["interview"]) != 1 {
+	if len(body.Blocks) != 8 || len(body.Types) != len(graph.ArtifactTypes()) || len(body.Matrix["interview"]) != 1 {
 		t.Fatalf("payload = %+v", body)
 	}
 }

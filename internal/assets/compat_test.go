@@ -41,3 +41,38 @@ func TestFindCompatibleItems(t *testing.T) {
 		t.Errorf("skillB não foi detectada como compatível downstream de skillA: %+v", compA)
 	}
 }
+
+func TestFindCompatibleMultipleTypes(t *testing.T) {
+	upstream := Item{
+		Kind: KindSkill,
+		Name: "legoloop-video-rea",
+		Meta: map[string]string{"consumes": "Artifact:URL", "produces": "Artifact:ChannelOrBrief"},
+	}
+	estudio := Item{
+		Kind: KindSkill,
+		Name: "legoloop-video-estudio",
+		Meta: map[string]string{
+			"consumes": "Artifact:Idea, Artifact:URL, Artifact:Briefing, Artifact:ChannelOrBrief",
+			"produces": "Artifact:CleanFeedMaster",
+		},
+	}
+	downstream := Item{
+		Kind: KindSkill,
+		Name: "legoloop-video-distribuicao",
+		Meta: map[string]string{"consumes": "Artifact:CleanFeedMaster", "produces": "Artifact:Audit"},
+	}
+
+	comp := FindCompatible(estudio, []Item{upstream, estudio, downstream})
+	var gotUp, gotDown bool
+	for _, c := range comp {
+		if c.Item.Name == "legoloop-video-rea" && c.Role == "upstream" {
+			gotUp = true
+		}
+		if c.Item.Name == "legoloop-video-distribuicao" && c.Role == "downstream" {
+			gotDown = true
+		}
+	}
+	if !gotUp || !gotDown {
+		t.Errorf("esperava upstream e downstream compatíveis, obteve: %+v", comp)
+	}
+}

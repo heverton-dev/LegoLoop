@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "scene_ir.v1",
+  "title": "LegoLoop Editable Scene Intermediate Representation v1",
+  "description": "Representacao intermediaria parametrica e enderecavel por ID de camada/no para cenas audiovisuais (inspirada em composicao programatica SVG/codigo antes da rasterizacao).",
+  "type": "object",
+  "required": ["schema_version", "episode_slug", "scene_id", "template_id", "style_id", "canvas", "palette", "nodes"],
+  "properties": {
+    "schema_version": { "const": "scene_ir.v1" },
+    "episode_slug": { "type": "string" },
+    "scene_id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+    "template_id": { "type": "string" },
+    "style_id": { "type": "string" },
+    "visual_engine": { "type": "string" },
+    "duration_s": { "type": "number", "minimum": 0.2 },
+    "canvas": {
+      "type": "object",
+      "required": ["width", "height", "background_hex"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 120 },
+        "height": { "type": "integer", "minimum": 120 },
+        "background_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "grid_enabled": { "type": "boolean" }
+      }
+    },
+    "caption_safe_zone": {
+      "type": "object",
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "w": { "type": "number" },
+        "h": { "type": "number" },
+        "min_contrast": { "type": "number", "minimum": 1.0 }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "required": ["bg_hex", "surface_hex", "primary_hex", "accent_hex", "text_hex"],
+      "properties": {
+        "bg_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "surface_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "primary_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "accent_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "text_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "muted_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/scene_node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/scene_edge" }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "from_pan_x": { "type": "number" },
+        "from_pan_y": { "type": "number" },
+        "to_pan_x": { "type": "number" },
+        "to_pan_y": { "type": "number" },
+        "from_scale": { "type": "number", "minimum": 0.2 },
+        "to_scale": { "type": "number", "minimum": 0.2 },
+        "ease": { "type": "string" }
+      }
+    },
+    "numeric_metrics": {
+      "type": "object",
+      "properties": {
+        "node_count": { "type": "integer" },
+        "edge_count": { "type": "integer" },
+        "overlap_count": { "type": "integer" },
+        "safe_zone_violations": { "type": "integer" },
+        "min_wcag_contrast": { "type": "number" },
+        "visual_density": { "type": "number" }
+      }
+    }
+  },
+  "$defs": {
+    "scene_node": {
+      "type": "object",
+      "required": ["id", "layer", "kind", "bbox"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+        "layer": { "type": "string", "enum": ["background", "midground", "diagram", "actor", "foreground", "hud"] },
+        "kind": { "type": "string", "enum": ["card", "badge", "pill", "text", "code_block", "node_box", "actor_anchor", "scrim", "circle_highlight"] },
+        "bbox": {
+          "type": "object",
+          "required": ["x", "y", "w", "h"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "w": { "type": "number", "minimum": 1 },
+            "h": { "type": "number", "minimum": 1 }
+          }
+        },
+        "z_index": { "type": "integer" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "style": {
+          "type": "object",
+          "properties": {
+            "fill_hex": { "type": "string" },
+            "stroke_hex": { "type": "string" },
+            "stroke_width": { "type": "number", "minimum": 0 },
+            "radius": { "type": "number", "minimum": 0 },
+            "text_hex": { "type": "string" },
+            "font_size": { "type": "number", "minimum": 8 },
+            "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "anim": {
+          "type": "object",
+          "properties": {
+            "preset": { "type": "string" },
+            "delay_s": { "type": "number", "minimum": 0 },
+            "duration_s": { "type": "number", "minimum": 0.05 },
+            "ease": { "type": "string" }
+          }
+        }
+      }
+    },
+    "scene_edge": {
+      "type": "object",
+      "required": ["id", "from_id", "to_id"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-zA-Z0-9_-]+$" },
+        "from_id": { "type": "string" },
+        "to_id": { "type": "string" },
+        "kind": { "type": "string", "enum": ["arrow", "dashed", "pulse"] },
+        "stroke_hex": { "type": "string" },
+        "stroke_width": { "type": "number", "minimum": 0.5 },
+        "label": { "type": "string" },
+        "anim": {
+          "type": "object",
+          "properties": {
+            "draw_stroke": { "type": "boolean" },
+            "delay_s": { "type": "number", "minimum": 0 },
+            "duration_s": { "type": "number", "minimum": 0.05 }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "id": "legoloop-video-estudio",
+  "name": "legoloop-video-estudio",
+  "description": "Estúdio canônico multi-motor de vídeo animado (9:16 e 16:9) com separação entre nós determinísticos, agênticos multimodais e Stop-Gate humano.",
+  "version": "1.5.0",
+  "schema_version": 2,
+  "date": "2026-12-16",
+  "execution_strategy": {
+    "mode": "sequential_waves",
+    "rollback_on_failure": "abort_processo"
+  },
+  "upstream_signatures": {
+    "skill": "skills/legoloop-video-estudio/SKILL.md",
+    "schema": "schemas/video_entrega.v1.json"
+  },
+  "trigger": {
+    "type": "manual"
+  },
+  "nodes": [
+    {
+      "id": "e00_preflight",
+      "name": "Preflight determinístico de ambiente",
+      "type": "script",
+      "nature": "deterministico",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#phase-0",
+      "status": "pending",
+      "command": [
+        "python",
+        "skills/legoloop-video-estudio/scripts/preflight_env.py",
+        "--install",
+        "--json",
+        "--out",
+        "out/00_preflight.json"
+      ],
+      "context_in": [],
+      "context_out": ["out/00_preflight.json"],
+      "isolation": { "write_boundary": ["out/"] },
+      "limits": { "timeout_sec": 300 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["python"] },
+      "verification": { "type": "exit_code" },
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "via": "cli",
+        "model": "deterministic-script",
+        "effort": "low"
+      },
+      "output": {
+        "artifact": "out/00_preflight.json",
+        "gate": "file_exists('out/00_preflight.json') && has_pattern('out/00_preflight.json', '\"exit_code\":\\s*0')"
+      }
+    },
+    {
+      "id": "e01_blueprint",
+      "name": "Seleção do canal e do blueprint",
+      "type": "skill",
+      "nature": "agêntico",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-2",
+      "status": "pending",
+      "ref": "legoloop-video-estudio",
+      "depends_on": ["e00_preflight"],
+      "context_in": ["out/00_preflight.json"],
+      "context_out": ["out/01_blueprint.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/"] },
+      "limits": { "max_retries": 2 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["yt-dlp", "search_web"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "auto",
+        "harness": "antigravity",
+        "via": "9router",
+        "combo": "t-agente-128k",
+        "effort": "medium"
+      },
+      "output": {
+        "artifact": "out/01_blueprint.json",
+        "gate": "file_exists('out/01_blueprint.json')"
+      }
+    },
+    {
+      "id": "e02_estudo_estilo",
+      "name": "Estudo do canal, clonagem de estilo e roteamento",
+      "type": "skill",
+      "nature": "multimodal",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-3",
+      "status": "pending",
+      "ref": "legoloop-video-estudio",
+      "depends_on": ["e01_blueprint"],
+      "context_in": ["out/01_blueprint.json"],
+      "context_out": ["out/02_estudo_estilo.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/", "biblioteca/estilos/"] },
+      "limits": { "max_retries": 2 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["ffmpeg", "python"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "auto",
+        "harness": "antigravity",
+        "via": "9router",
+        "combo": "t-visao-128k",
+        "effort": "high"
+      },
+      "output": {
+        "artifact": "out/02_estudo_estilo.json",
+        "gate": "file_exists('out/02_estudo_estilo.json')"
+      }
+    },
+    {
+      "id": "e03_historia",
+      "name": "Pitch de 3 histórias e escolha do tema",
+      "type": "skill",
+      "nature": "criativo",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-4",
+      "status": "pending",
+      "ref": "legoloop-video-estudio",
+      "depends_on": ["e02_estudo_estilo"],
+      "context_in": ["out/02_estudo_estilo.json"],
+      "context_out": ["out/03_historia.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/"] },
+      "limits": { "max_retries": 2 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["search_web", "ask_question"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "auto",
+        "harness": "antigravity",
+        "via": "9router",
+        "combo": "t-raciocinio-128k",
+        "effort": "high"
+      },
+      "output": {
+        "artifact": "out/03_historia.json",
+        "gate": "file_exists('out/03_historia.json')"
+      }
+    },
+    {
+      "id": "e04_roteiro_voz",
+      "name": "Roteiro, locução pm_santa e SRT limpo",
+      "type": "skill",
+      "nature": "criativo",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-5",
+      "status": "pending",
+      "ref": "legoloop-video-estudio",
+      "depends_on": ["e03_historia"],
+      "context_in": ["out/03_historia.json"],
+      "context_out": ["out/04_roteiro_voz.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/"] },
+      "limits": { "max_retries": 2 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["python", "whisper-cli"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "auto",
+        "harness": "antigravity",
+        "via": "9router",
+        "combo": "t-agente-128k",
+        "effort": "medium"
+      },
+      "output": {
+        "artifact": "out/04_roteiro_voz.json",
+        "gate": "file_exists('out/04_roteiro_voz.json')"
+      }
+    },
+    {
+      "id": "e05_prompts_gate",
+      "name": "Prompts blindados e Stop-Gate humano Flow",
+      "type": "stop_gate",
+      "nature": "barreira_humana",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-6",
+      "status": "pending",
+      "depends_on": ["e04_roteiro_voz"],
+      "context_in": ["out/04_roteiro_voz.json"],
+      "context_out": ["out/05_prompts_gate.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/"] },
+      "limits": { "max_retries": 1 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["approval_console"] },
+      "verification": { "type": "human_approval" },
+      "routing": {
+        "mode": "manual",
+        "harness": "antigravity",
+        "via": "human",
+        "model": "human-approver",
+        "effort": "low"
+      },
+      "output": {
+        "artifact": "out/05_prompts_gate.json",
+        "gate": "file_exists('out/05_prompts_gate.json')"
+      }
+    },
+    {
+      "id": "e06_flow_assets",
+      "name": "Geração de clipes, gate de movimento e thumbnails",
+      "type": "skill",
+      "nature": "multimodal",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-7",
+      "status": "pending",
+      "ref": "legoloop-video-estudio",
+      "depends_on": ["e05_prompts_gate"],
+      "context_in": ["out/05_prompts_gate.json"],
+      "context_out": ["out/06_flow_assets.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/"] },
+      "limits": { "max_retries": 2 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["flow-mcp", "ffmpeg"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "auto",
+        "harness": "antigravity",
+        "via": "9router",
+        "combo": "t-visao-128k",
+        "effort": "high"
+      },
+      "output": {
+        "artifact": "out/06_flow_assets.json",
+        "gate": "file_exists('out/06_flow_assets.json')"
+      }
+    },
+    {
+      "id": "e07_render_qc",
+      "name": "Montagem no template, clean feed e QC visual",
+      "type": "skill",
+      "nature": "multimodal",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-8",
+      "status": "pending",
+      "ref": "legoloop-video-estudio",
+      "depends_on": ["e06_flow_assets"],
+      "context_in": ["out/06_flow_assets.json"],
+      "context_out": ["out/07_render_qc.json"],
+      "isolation": { "write_boundary": ["out/", "episodios/"] },
+      "limits": { "max_retries": 2 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["ffmpeg", "hyperframes", "node"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "auto",
+        "harness": "antigravity",
+        "via": "9router",
+        "combo": "t-visao-128k",
+        "effort": "high"
+      },
+      "output": {
+        "artifact": "out/07_render_qc.json",
+        "gate": "file_exists('out/07_render_qc.json')"
+      }
+    },
+    {
+      "id": "e08_entrega",
+      "name": "Validação final determinística de entrega",
+      "type": "script",
+      "nature": "deterministico",
+      "spec_ref": "skills/legoloop-video-estudio/SKILL.md#passo-8",
+      "status": "pending",
+      "command": [
+        "python",
+        "-c",
+        "import pathlib, sys; sys.exit(0 if pathlib.Path('out/08_entrega.json').exists() else 1)"
+      ],
+      "depends_on": ["e07_render_qc"],
+      "context_in": ["out/07_render_qc.json"],
+      "context_out": ["out/08_entrega.json"],
+      "isolation": { "write_boundary": ["out/"] },
+      "limits": { "timeout_sec": 60 },
+      "rollback_strategy": "abort_processo",
+      "tooling": { "allowed": ["python"] },
+      "verification": { "type": "gate_expression" },
+      "routing": {
+        "mode": "manual",
+        "harness": "local",
+        "via": "cli",
+        "model": "deterministic-script",
+        "effort": "low"
+      },
+      "output": {
+        "artifact": "out/08_entrega.json",
+        "schema": "schemas/video_entrega.v1.json",
+        "gate": "file_exists('out/08_entrega.json') && schema_valid('schemas/video_entrega.v1.json', 'out/08_entrega.json') && no_stubs('out/08_entrega.json') && has_pattern('out/08_entrega.json', '\"exit_code\":\\s*0')"
+      }
+    }
+  ]
+}

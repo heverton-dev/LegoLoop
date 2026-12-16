@@ -147,3 +147,42 @@ func TestSkillInvalidoExit(t *testing.T) {
 		}
 	}
 }
+
+// TestPrefixoLegoloopNaoDuplicaEPropagaArguments garante que slugs iniciados por
+// legoloop- não geram legoloop-legoloop- e distribuem aliases com $ARGUMENTS.
+func TestPrefixoLegoloopNaoDuplicaEPropagaArguments(t *testing.T) {
+	base, dirProc, home, vault := montarCenario(t, []string{"claude"})
+	procPref := filepath.Join(dirProc, "legoloop-demo-video")
+	if err := os.MkdirAll(procPref, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(caminhos.CaminhoDAG(procPref), []byte(dagUmNo), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	aliasDir := filepath.Join(base, "skills", "legoloop-demo-video", "comandos")
+	if err := os.MkdirAll(aliasDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(aliasDir, "demo-video.md"), []byte("---\nname: demo-video\ndescription: Atalho\n---\nArgs: $ARGUMENTS\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	code, out, errb := rodarInstalar(t, home, vault, dirProc)
+	if code != 0 {
+		t.Fatalf("instalar-skills code=%d out=%s err=%s", code, out, errb)
+	}
+	cmdsDir := filepath.Join(home, ".claude", "commands")
+	if _, err := os.Stat(filepath.Join(cmdsDir, "legoloop-legoloop-demo-video.md")); err == nil {
+		t.Fatal("gerou prefixo duplicado legoloop-legoloop-demo-video.md")
+	}
+	canon, err := os.ReadFile(filepath.Join(cmdsDir, "legoloop-demo-video.md"))
+	if err != nil {
+		t.Fatalf("comando canônico ausente: %v", err)
+	}
+	if !strings.Contains(string(canon), "$ARGUMENTS") || !strings.Contains(string(canon), "legoloop exec legoloop-demo-video") {
+		t.Errorf("conteúdo inesperado do comando canônico: %s", canon)
+	}
+	if _, err := os.Stat(filepath.Join(cmdsDir, "demo-video.md")); err != nil {
+		t.Errorf("alias curto demo-video.md não distribuído: %v", err)
+	}
+}

@@ -96,6 +96,12 @@ function defaultRouting(block) {
     const fb = all.find((m) => m !== block.suggested_model) || "";
     return { mode: "suggested", model: block.suggested_model, fallback: fb };
   }
+  if (typeof resolveComboName === "function" && typeof CERTIFIED_COMBOS !== "undefined") {
+    const combo = resolveComboName(block.suggested_model);
+    if (CERTIFIED_COMBOS.includes(combo) && state.inv.router_online) {
+      return { mode: "auto", combo };
+    }
+  }
   return { mode: "manual", model: all[0] || "", fallback: "" };
 }
 

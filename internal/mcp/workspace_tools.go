@@ -12,17 +12,18 @@ import (
 )
 
 // Servidores embutidos do router, acessíveis por call_mcp_tool sem subir processo externo:
-//   - ws:       bash, read_file, write_file, edit_file (o trabalho de shell e arquivos);
-//   - legoloop: swarm_* (o quadro Swarm).
+//   - ws / fast: bash, read_file, write_file, edit_file e ferramentas de lote (batch_search, quick_outline, read_slices, apply_edits, run_checks);
+//   - legoloop:  swarm_* (o quadro Swarm) e skills/processos.
 const (
 	servidorWs       = "ws"
+	servidorFast     = "fast"
 	servidorLegoloop = "legoloop"
 	limiteSaidaWs    = 30000
 	timeoutBashWs    = 120 * time.Second
 )
 
-// descricaoGateway anuncia os servidores embutidos em poucos bytes: é a única descrição que o modelo recebe.
-const descricaoGateway = "ws: bash, read_file, write_file, edit_file. legoloop: skill_search, call_skill, mcp_search, instalar, swarm_*, graduacao. Erro mostra o uso."
+// descricaoGateway anuncia os servidores embutidos em poucos bytes (<= 200 bytes): é a única descrição que o modelo recebe.
+const descricaoGateway = "ws/fast: bash, read_file, write_file, edit_file, batch_search, quick_outline, read_slices, apply_edits, run_checks. legoloop: skill_search, call_skill, mcp_search, instalar, swarm_*. Erro mostra uso."
 
 // gatewayToolDefs é a única ferramenta exposta em modo gateway (piso de contexto).
 func gatewayToolDefs() []map[string]any {
@@ -47,6 +48,12 @@ func (r *Router) runEmbutido(id any, srv, tool string, args map[string]any) (JSO
 		return r.runLegoloop(id, tool, args)
 	case servidorWs:
 		out, err := runWs(tool, args)
+		if err != nil {
+			return r.toolCallError(id, err.Error()), true
+		}
+		return r.toolCallText(id, out), true
+	case servidorFast:
+		out, err := runFast(tool, args)
 		if err != nil {
 			return r.toolCallError(id, err.Error()), true
 		}
@@ -89,8 +96,10 @@ func runWs(tool string, args map[string]any) (string, error) {
 		return wsWrite(args)
 	case "edit_file":
 		return wsEdit(args)
+	case "batch_search", "quick_outline", "read_slices", "apply_edits", "run_checks":
+		return runFast(tool, args)
 	}
-	return "", fmt.Errorf("ws: ferramenta desconhecida %q (use bash, read_file, write_file, edit_file)", tool)
+	return "", fmt.Errorf("ws: ferramenta desconhecida %q (use bash, read_file, write_file, edit_file, batch_search, quick_outline, read_slices, apply_edits, run_checks)", tool)
 }
 
 func shellDisponivel() string {

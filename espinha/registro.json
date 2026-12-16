@@ -560,6 +560,9 @@
       "slug": "legoloop-video-edition"
     },
     {
+      "slug": "legoloop-video-estudio"
+    },
+    {
       "slug": "legoloop-video-master"
     },
     {
@@ -1190,6 +1193,36 @@
       "contrato": "Sugestao deterministica de novas composicoes (modo geral ou por tema) com nome sugerido, pecas da matriz, paragrafo unico, resultado, nota 0-10, deduplicacao e execucao encadeada de fabricacao, canonizacao e verificacao da espinha",
       "motor": "internal/suggest",
       "nome": "sugerir-composicao"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Processo canonico legoloop-video-estudio com 11 parametros opcionais e fallback interativo no Passo 1",
+      "motor": "internal/cli",
+      "nome": "video-estudio"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Alias canonico do processo legoloop-video-estudio (/legoloop-video-estudio)",
+      "motor": "internal/cli",
+      "nome": "legoloop-video-estudio"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Orquestrador e roteador unificado /video com ranking vetorial sem limite fixo de rotas",
+      "motor": "internal/cli",
+      "nome": "video"
+    },
+    {
+      "camada": "dominio",
+      "contrato": "Alias canonico do orquestrador e roteador unificado /legoloop-video",
+      "motor": "internal/cli",
+      "nome": "legoloop-video"
+    },
+    {
+      "camada": "nucleo",
+      "contrato": "Indice vetorial SQLite WAL (schema vetor_indice.v1), embeddings semanticos L2, busca hibrida BM25 + cosseno + telemetria, clustering K-Means deterministico e loop fechado de reputacao",
+      "motor": "internal/vetores",
+      "nome": "vetores"
     }
   ]
 }

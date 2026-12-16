@@ -218,6 +218,7 @@ const CERTIFIED_COMBOS = [
 ];
 
 const LEGACY_COMBO_MAP = {
+  "sonnet": "t-agente-128k",
   "code-pro": "t-codigo-128k",
   "code-fast": "t-chat-128k",
   "fast": "t-chat-128k",
@@ -501,9 +502,13 @@ function renderNodePanel(body, node) {
   }
   children.push(modeSwitch(node), ...routingFields(node));
   if (!node.piece && node.routing?.mode !== "auto" && block.suggested_model) {
-    children.push(el("p", "note", hasModel(block.suggested_model)
-      ? `Sugestão de benchmark: ${block.suggested_model}`
-      : `Sugestão ${block.suggested_model} não está no inventário desta máquina.`));
+    const resolvedCombo = resolveComboName(block.suggested_model);
+    const noteText = CERTIFIED_COMBOS.includes(resolvedCombo)
+      ? `Combo certificado (9Router): ${resolvedCombo}`
+      : (hasModel(block.suggested_model)
+          ? `Sugestão de benchmark: ${block.suggested_model}`
+          : `Sugestão ${block.suggested_model} não está no inventário desta máquina.`);
+    children.push(el("p", "note", noteText));
   }
   children.push(executionSection(node), renderSlots(node, sug, rerender, draft), renderNeighbors(sug, (n) => addNeighbor(node, n)), swap, del);
   body.replaceChildren(...children);

@@ -148,3 +148,68 @@ description: Entrevista guiada
 		t.Errorf("aidd-legoloop-interview não recebeu inferência ontológica: %+v", inferida.Meta)
 	}
 }
+
+func TestSkillFrontmatterOperacional(t *testing.T) {
+	cfg, home, _ := testCfg(t)
+	root := filepath.Join(home, ".claude", "skills")
+
+	write(t, filepath.Join(root, "video-estudio", "SKILL.md"), `---
+name: legoloop-video-estudio
+description: Estúdio de vídeo
+consumes: [Artifact:Idea, Artifact:ChannelOrBrief]
+produces: Artifact:CleanFeedMaster
+artifact: out/08_entrega.json
+gate: file_exists('out/08_entrega.json')
+suggested_model: sonnet
+load: lazy
+execution_modes: [cli, agente, estudio, batch]
+os_support: [windows, linux, macos]
+harness_support: [antigravity, claude-code, codex, cli]
+---
+`)
+
+	it := mustFind(t, scanKind(t, cfg, KindSkill), "legoloop-video-estudio")
+	if it.Meta["load"] != "lazy" ||
+		it.Meta["execution_modes"] != "cli, agente, estudio, batch" ||
+		it.Meta["os_support"] != "windows, linux, macos" ||
+		it.Meta["harness_support"] != "antigravity, claude-code, codex, cli" {
+		t.Errorf("metadados operacionais incorretos: %+v", it.Meta)
+	}
+}
+
+func TestSkillFrontmatterMetadadosVideoEstudio(t *testing.T) {
+	skillDir := filepath.Join("..", "..", "skills", "legoloop-video-estudio")
+	skillPath := filepath.Join(skillDir, "SKILL.md")
+	raw, err := os.ReadFile(skillPath)
+	if err != nil {
+		t.Fatalf("ler SKILL.md: %v", err)
+	}
+	content := string(raw)
+	name, _, meta := parseFrontmatter(raw)
+	if name != "legoloop-video-estudio" {
+		t.Fatalf("name = %q, esperado legoloop-video-estudio", name)
+	}
+	if meta["author"] != "Heverton Eduardo Peres" {
+		t.Errorf("author = %q, esperado Heverton Eduardo Peres", meta["author"])
+	}
+	if meta["version"] != "1.5.0" {
+		t.Errorf("version = %q, esperado 1.5.0", meta["version"])
+	}
+	if meta["status"] != "canonical" {
+		t.Errorf("status = %q, esperado canonical", meta["status"])
+	}
+	if meta["license"] != "MIT" {
+		t.Errorf("license = %q, esperado MIT", meta["license"])
+	}
+	if !strings.Contains(meta["replaces"], "viral-short-v2") || !strings.Contains(meta["replaces"], "legoloop-pagina-viva-v1") {
+		t.Errorf("replaces inesperado: %q", meta["replaces"])
+	}
+	if !strings.Contains(content, "> **Versão:** 1.5.0") {
+		t.Errorf("corpo de SKILL.md sem '> **Versão:** 1.5.0'")
+	}
+	for _, extra := range []string{"LICENSE", "CHANGELOG.md"} {
+		if _, err := os.Stat(filepath.Join(skillDir, extra)); err != nil {
+			t.Errorf("arquivo obrigatório ausente em %s: %v", extra, err)
+		}
+	}
+}

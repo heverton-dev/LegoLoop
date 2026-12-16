@@ -151,10 +151,13 @@ Comandos:
   studio-architect <classificar|especificacao|fundacao|fatia|gate|empacotar> [opções]  nós determinísticos do Processo de engenharia de apps Go da Suíte Studio
   motion-style --source ARQ_OU_URL --out DIR [--brand BRAND.md] [--style ESTILO.md] [--script TEXTO] [--json]  recria estilo de motion graphic em Remotion com WAV 48kHz
   video-feature --spec MANIFESTO.json [--raiz DIR] [--public DIR] [--remotion DIR] [--json]  gera vídeo vertical 9:16 (1080x1920) de funcionalidade em 3 atos
+  video         [consulta] [--q TXT] [--top-k N] [--json]                        orquestrador e roteador unificado de processos de vídeo (sem teto de rotas)
+  video-estudio [--tema T] [--canal C] [--estilo E] [--template T] [...]         processo canônico de vídeo animado/explicativo (parâmetros omitidos são interativos)
   studio-creator --spec ARQ --mestre ARQ [--bastao ARQ] [--alvo chrome|gemini-app] [--lote] [--dry-run] [--json]  automatiza criação de apps da Suíte Studio via Chrome 9222 ou Gemini.exe UIA
   gemini-creator [opções]  alias depreciado de studio-creator (aviso em stderr)
   browser-automation <listar|selecionar|atual|abrir|verificar> [opções]  gerencia contas do navegador de automação (porta 9222) e verifica login
   studio-discovery   <planejar|ranquear|manifesto|auditar|executar> [opções]  descoberta determinística de ondas, paleta AAA, manifesto e auditoria da Suíte Studio
+  vetores            <indexar|buscar|cluster|telemetria|status> [opções]      índice vetorial SQLite WAL, clustering K-Means e telemetria
   version
 `
 
@@ -186,7 +189,12 @@ func mapaComandos() map[string]func(context.Context, []string, Deps) int {
 		"studio-apps":        cmdStudioApps,
 		"chat-perfil":        cmdChatPerfil,
 		"studio-discovery":   cmdStudioDiscovery,
-		"sugerir-composicao": cmdSugerirComposicao,
+		"sugerir-composicao":     cmdSugerirComposicao,
+		"vetores":                cmdVetores,
+		"video":                  cmdVideo,
+		"legoloop-video":         cmdVideo,
+		"video-estudio":          cmdVideoEstudio,
+		"legoloop-video-estudio": cmdVideoEstudio,
 	}
 }
 

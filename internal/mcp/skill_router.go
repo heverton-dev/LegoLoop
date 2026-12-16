@@ -28,7 +28,8 @@ func (r *Router) callSkillSearch(id any, args map[string]any) JSONRPCResponse {
 	if v, ok := args["top_k"].(float64); ok && v >= 1 {
 		topK = int(v)
 	}
-	matches := r.skills.Search(query, topK)
+	modo, _ := args["modo"].(string)
+	matches := r.skills.SearchModo(query, topK, modo)
 	if matches == nil {
 		matches = []SkillMatch{}
 	}
@@ -93,12 +94,13 @@ func skillToolDefs() []map[string]any {
 	return []map[string]any{
 		{
 			"name":        "skill_search",
-			"description": "Busca skills e Processos no cofre por FTS5 + BM25 com recarga automatica.",
+			"description": "Busca skills e Processos no cofre por busca hibrida (FTS5/BM25 + cosseno vetorial L2 + telemetria).",
 			"inputSchema": map[string]any{
 				"type": "object",
 				"properties": map[string]any{
 					"query": map[string]any{"type": "string", "description": "Termos de busca"},
 					"top_k": map[string]any{"type": "integer", "description": "Maximo de resultados"},
+					"modo":  map[string]any{"type": "string", "enum": []string{"hibrido", "bm25", "vetorial"}, "description": "Estrategia de ranqueamento (padrao: hibrido)"},
 				},
 				"required": []string{"query"},
 			},

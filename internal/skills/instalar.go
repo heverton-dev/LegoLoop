@@ -40,6 +40,19 @@ type Relatorio struct {
 	Status    string   `json:"status"`
 }
 
+type comandoSpec struct {
+	slug  string
+	dados []byte
+}
+
+// nomeComandoProcesso evita duplicar "legoloop-" quando o slug já possui o prefixo canônico.
+func nomeComandoProcesso(slug string) string {
+	if strings.HasPrefix(slug, "legoloop-") {
+		return slug
+	}
+	return "legoloop-" + slug
+}
+
 // Instalar valida todas as skills e as distribui para o Cofre e os harnesses.
 // A validação roda antes de qualquer gravação: skill inválida aborta tudo.
 func Instalar(op Opcao) (*Relatorio, error) {
@@ -55,6 +68,7 @@ func Instalar(op Opcao) (*Relatorio, error) {
 	if err := validarNativas(nat); err != nil {
 		return nil, err
 	}
+	anexarComandosNativos(op, nat, cmds)
 	hs := processo.DetectarHarnesses(processo.OSFS(), op.Home)
 	return distribuir(op, hs, nat, skProc, cmds)
 }
@@ -92,16 +106,15 @@ func processosComDAG(dir string) ([]string, error) {
 	return slugs, nil
 }
 
-// carregarSkillsProcesso reúne a skill e o comando de cada Processo. A skill
-// vem do disco quando o usuário já a tem; senão é gerada. Tudo é validado
-// antes de qualquer gravação.
-func carregarSkillsProcesso(op Opcao) (map[string][]byte, map[string][]byte, error) {
+// carregarSkillsProcesso reúne a skill e os comandos de cada Processo. A skill
+// e os comandos vêm do disco quando o usuário já os tem; senão são gerados.
+func carregarSkillsProcesso(op Opcao) (map[string][]byte, map[string]comandoSpec, error) {
 	slugs, err := processosComDAG(op.DirProcessos)
 	if err != nil {
 		return nil, nil, err
 	}
 	sk := make(map[string][]byte, len(slugs))
-	cmds := make(map[string][]byte, len(slugs))
+	cmds := make(map[string]comandoSpec, len(slugs))
 	for _, slug := range slugs {
 		camSk := filepath.Join(op.DirSkills, slug, "SKILL.md")
 		dados, err := lerOuGerar(camSk, slug, gerarSkillProcesso)
@@ -112,9 +125,39 @@ func carregarSkillsProcesso(op Opcao) (map[string][]byte, map[string][]byte, err
 			return nil, nil, err
 		}
 		sk[slug] = dados
-		cmds["legoloop-"+slug] = gerarComandoProcesso(slug)
+		carregarComandosDaPasta(op.DirSkills, slug, cmds)
+		cmdCan := nomeComandoProcesso(slug)
+		if _, ok := cmds[cmdCan]; !ok {
+			cmds[cmdCan] = comandoSpec{slug: slug, dados: gerarComandoProcesso(slug, cmdCan)}
+		}
 	}
 	return sk, cmds, nil
+}
+
+func anexarComandosNativos(op Opcao, nat map[string][]byte, cmds map[string]comandoSpec) {
+	for nome := range nat {
+		carregarComandosDaPasta(op.DirSkills, nome, cmds)
+	}
+}
+
+func carregarComandosDaPasta(dirSkills, slug string, cmds map[string]comandoSpec) {
+	padrao := filepath.Join(dirSkills, slug, "comandos", "*.md")
+	arqs, err := filepath.Glob(padrao)
+	if err != nil {
+		return
+	}
+	for _, arq := range arqs {
+		base := filepath.Base(arq)
+		nome := strings.TrimSuffix(base, ".md")
+		if strings.HasPrefix(nome, "legoloop-legoloop-") {
+			continue
+		}
+		dados, err := os.ReadFile(arq)
+		if err != nil {
+			continue
+		}
+		cmds[nome] = comandoSpec{slug: slug, dados: dados}
+	}
 }
 
 func lerOuGerar(caminho, slug string, gerar func(string) []byte) ([]byte, error) {
@@ -173,7 +216,7 @@ func chavePreenchida(cab, chave string) bool {
 }
 
 // distribuir grava projeto, Cofre e harnesses depois da validação total.
-func distribuir(op Opcao, hs []processo.Harness, nat, skProc, cmds map[string][]byte) (*Relatorio, error) {
+func distribuir(op Opcao, hs []processo.Harness, nat, skProc map[string][]byte, cmds map[string]comandoSpec) (*Relatorio, error) {
 	res := &Relatorio{Vault: op.Vault, DryRun: op.DryRun, Status: "ok"}
 	for _, h := range hs {
 		res.Harnesses = append(res.Harnesses, h.Nome)
@@ -218,7 +261,7 @@ func publicar(op Opcao, hs []processo.Harness, nome string, dados []byte) ([]str
 		}
 	}
 	var vs []processo.Vinculo
-	if op.politica().Vincula(nome) {
+	if op.politica().Vincula(nome) || frontmatterLoad(dados) == "eager" {
 		vs = processo.PlanejarVinculos(hs, nome, dirCofre)
 	}
 	out := make([]string, 0, len(vs))
@@ -234,12 +277,12 @@ func publicar(op Opcao, hs []processo.Harness, nome string, dados []byte) ([]str
 }
 
 // distribuirComandos grava cada comando no projeto e em todos os harnesses.
-func distribuirComandos(op Opcao, hs []processo.Harness, cmds map[string][]byte, res *Relatorio) error {
-	for _, nome := range ordenarChaves(cmds) {
+func distribuirComandos(op Opcao, hs []processo.Harness, cmds map[string]comandoSpec, res *Relatorio) error {
+	for _, nome := range ordenarChavesCmd(cmds) {
+		spec := cmds[nome]
 		res.Comandos = append(res.Comandos, nome)
-		slug := strings.TrimPrefix(nome, "legoloop-")
-		camProj := filepath.Join(op.DirSkills, slug, "comandos", nome+".md")
-		if err := gravarSeNovo(camProj, cmds[nome], op.DryRun); err != nil {
+		camProj := filepath.Join(op.DirSkills, spec.slug, "comandos", nome+".md")
+		if err := gravarSeNovo(camProj, spec.dados, op.DryRun); err != nil {
 			return err
 		}
 		if op.DryRun {
@@ -247,7 +290,7 @@ func distribuirComandos(op Opcao, hs []processo.Harness, cmds map[string][]byte,
 		}
 		for _, h := range hs {
 			dest := filepath.Join(filepath.Dir(h.Skills), "commands", nome+".md")
-			if err := gravarArquivo(dest, cmds[nome]); err != nil {
+			if err := gravarArquivo(dest, spec.dados); err != nil {
 				return err
 			}
 		}
@@ -275,6 +318,15 @@ func gravarArquivo(dest string, dados []byte) error {
 	return nil
 }
 
+func ordenarChavesCmd(m map[string]comandoSpec) []string {
+	ks := make([]string, 0, len(m))
+	for k := range m {
+		ks = append(ks, k)
+	}
+	sort.Strings(ks)
+	return ks
+}
+
 func ordenarChaves(m map[string][]byte) []string {
 	ks := make([]string, 0, len(m))
 	for k := range m {
@@ -282,6 +334,25 @@ func ordenarChaves(m map[string][]byte) []string {
 	}
 	sort.Strings(ks)
 	return ks
+}
+
+// frontmatterLoad lê o valor do campo load: no frontmatter YAML (--- ... ---).
+func frontmatterLoad(dados []byte) string {
+	texto := strings.ReplaceAll(strings.TrimPrefix(string(dados), "\xef\xbb\xbf"), "\r\n", "\n")
+	linhas := strings.Split(texto, "\n")
+	if len(linhas) == 0 || strings.TrimSpace(linhas[0]) != "---" {
+		return ""
+	}
+	for i := 1; i < len(linhas); i++ {
+		if strings.TrimSpace(linhas[i]) == "---" {
+			break
+		}
+		k, v, ok := strings.Cut(linhas[i], ":")
+		if ok && strings.TrimSpace(k) == "load" {
+			return strings.ToLower(strings.Trim(strings.TrimSpace(v), `"'`))
+		}
+	}
+	return ""
 }
 
 // gerarSkillProcesso gera a skill universal de um Processo. O corpo delega a
@@ -293,10 +364,11 @@ func gerarSkillProcesso(slug string) []byte {
 	return []byte(corpo)
 }
 
-// gerarComandoProcesso gera o comando /legoloop-<slug> de um Processo.
-func gerarComandoProcesso(slug string) []byte {
-	corpo := "---\nname: legoloop-" + slug + "\ndescription: Executa o Processo " + slug +
+// gerarComandoProcesso gera o slash command canônico de um Processo, repassando $ARGUMENTS.
+func gerarComandoProcesso(slug, nomeCmd string) []byte {
+	corpo := "---\nname: " + nomeCmd + "\ndescription: Executa o Processo " + slug +
 		" pelo comando legoloop exec.\n---\n\nExecute o Processo " + slug +
-		" com o comando:\n\n    legoloop exec " + slug + "\n"
+		" com o comando:\n\n    legoloop exec " + slug +
+		"\n\nArgumentos opcionais recebidos: $ARGUMENTS\n"
 	return []byte(corpo)
 }
